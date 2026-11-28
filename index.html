@@ -3537,6 +3537,9 @@ html.rd :focus-visible{outline:3px solid var(--pop);outline-offset:2px;border-ra
 /* top bar */
 html.rd .top{background:var(--bg);border-bottom:1px solid var(--rule)}
 html.rd body::before{background:var(--bg)}
+/* iPhone Safari blurs the strip under the clock when the topmost fixed layer is see-through (the grain).
+   So the grain starts under the top bar, and the top bar + the strip above it are plain paper: Safari tints instead of blurring (Noa, Nov 28 2026) */
+html.rd body::after{top:calc(env(safe-area-inset-top,0px) + var(--hdr-h,61px) + var(--va-h,0px))}
 html.rd .brand small{display:inline-block;font:400 10px/1.2 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);-webkit-text-fill-color:currentColor;background:none;margin-left:6px}
 html.rd .brand span{font:300 26px/1 var(--display);letter-spacing:.06em;text-transform:uppercase;background:none;color:var(--ink);-webkit-text-fill-color:currentColor}
 html.rd .theme-btn{border-radius:0;border:1px solid var(--rule);background:transparent;font:700 13px var(--mono);box-shadow:none}
@@ -4400,6 +4403,9 @@ html:not(.rd) .wl-card.rd-only{display:none!important}html.rd .wl-card.rd-no{dis
 .w-sense .m{margin-top:2px}.w-sense .ex{margin-top:4px;font-style:italic;opacity:.9}
 .w-sense .note-actions{margin-top:8px;flex-wrap:wrap;gap:6px}
 #v-interview .linklike{color:var(--c-sky,#4F9DF0);font-weight:700;text-decoration:underline;text-underline-offset:2px}
+
+/* keyboard hints only where there's a keyboard (phones and tablets: hidden) */
+@media (hover:none) and (pointer:coarse){ .kbd-hint{display:none!important} }
 </style>
 
 <header class="top">
@@ -5726,13 +5732,13 @@ document.addEventListener("click",e=>{ const a=e.target.closest("a.brand"); if(!
   <div class="field"><label for="qaMeaning">Spanish translation <span class="opt">(optional)</span></label><input id="qaMeaning" type="text" placeholder="Leave it empty and we’ll add it for you"></div>
   <div class="field"><label for="qaExample">Example sentence <span class="opt">(optional)</span></label><input id="qaExample" type="text"></div>
   <div class="field"><label for="qaNote">Notes <span class="opt">(optional)</span></label><input id="qaNote" type="text" placeholder="e.g. Informal. Similar to &quot;work out&quot;."></div>
-  <div class="note-actions"><button class="pill-btn pill-green" type="submit">Save word</button><span class="count">Enter saves · Esc closes</span></div>
+  <div class="note-actions"><button class="pill-btn pill-green" type="submit">Save word</button><span class="count kbd-hint">Enter saves · Esc closes</span></div>
 </form>
 
 <script src="js/h-50318c6ae140.js"></script>
 <script>
 /* ---- a newer Hibi is online: refresh quietly when it's safe, or offer a button ---- */
-(function(){ const BUILD="20261128112014"; let hiddenAt=0, shown=false;
+(function(){ const BUILD="20261128163947"; let hiddenAt=0, shown=false;
   const busy=()=>!!(window.__csBusy&&window.__csBusy());
   async function latest(){ try{ const r=await fetch("version.json?t="+Date.now(),{cache:"no-store"}); if(!r.ok) return null; const j=await r.json(); return j&&j.v||null; }catch(e){ return null; } }
   function offer(){ if(shown) return; shown=true; const b=document.createElement("div"); b.className="cs-upd"; b.setAttribute("role","status");
@@ -6225,7 +6231,7 @@ document.addEventListener("click",e=>{ const b=e.target.closest("[data-ppet]"); 
 (function(){ let t=0; const d=document.documentElement;
   addEventListener("scroll",()=>{ if(innerWidth>700) return; d.classList.add("cs-scrolling"); clearTimeout(t); t=setTimeout(()=>d.classList.remove("cs-scrolling"),900); },{passive:true});
 })();
-</script><script src="js/h-541c6ef65ad8.js"></script>
+</script><script src="js/h-68c90ecf58a8.js"></script>
 <script type="module" src="m-8f6d7ea1a751.js"></script>
 <script>
 /* live board: which cards get "+ My notebook" */

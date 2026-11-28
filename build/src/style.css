@@ -2322,3 +2322,6 @@ html:not(.rd) .wl-card.rd-only{display:none!important}html.rd .wl-card.rd-no{dis
 .w-sense .m{margin-top:2px}.w-sense .ex{margin-top:4px;font-style:italic;opacity:.9}
 .w-sense .note-actions{margin-top:8px;flex-wrap:wrap;gap:6px}
 #v-interview .linklike{color:var(--c-sky,#4F9DF0);font-weight:700;text-decoration:underline;text-underline-offset:2px}
+
+/* keyboard hints only where there's a keyboard (phones and tablets: hidden) */
+@media (hover:none) and (pointer:coarse){ .kbd-hint{display:none!important} }

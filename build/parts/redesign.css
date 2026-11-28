@@ -45,6 +45,9 @@ html.rd :focus-visible{outline:3px solid var(--pop);outline-offset:2px;border-ra
 /* top bar */
 html.rd .top{background:var(--bg);border-bottom:1px solid var(--rule)}
 html.rd body::before{background:var(--bg)}
+/* iPhone Safari blurs the strip under the clock when the topmost fixed layer is see-through (the grain).
+   So the grain starts under the top bar, and the top bar + the strip above it are plain paper: Safari tints instead of blurring (Noa, Nov 28 2026) */
+html.rd body::after{top:calc(env(safe-area-inset-top,0px) + var(--hdr-h,61px) + var(--va-h,0px))}
 html.rd .brand small{display:inline-block;font:400 10px/1.2 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);-webkit-text-fill-color:currentColor;background:none;margin-left:6px}
 html.rd .brand span{font:300 26px/1 var(--display);letter-spacing:.06em;text-transform:uppercase;background:none;color:var(--ink);-webkit-text-fill-color:currentColor}
 html.rd .theme-btn{border-radius:0;border:1px solid var(--rule);background:transparent;font:700 13px var(--mono);box-shadow:none}
