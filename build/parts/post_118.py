@@ -518,3 +518,11 @@ if '2026-1128-sweep' not in s:
   ]},
 ''',1)
     open(p,"w",encoding="utf-8").write(s)
+s=open(p,encoding="utf-8").read()
+if '2026-1129-wordfam' not in s:
+    s=s.replace(a,a+'''  {id:"2026-1129-wordfam", date:"November 29, 2026", title:"Your words: other uses + word family", items:[
+    ["🔀","Other uses","words that are used in more than one way (run, a run, run out of…) get little pills on top of their card in <b>My notebook</b>. Tap one to see that use and save it as a new word.","words"],
+    ["🌳","Word family","tap <b>🌳 Word family</b> on any word: its noun, verb, adjective, adverb and opposite, plus common chunks to save. Then <b>Try them all</b>: say or type one sentence with them and Hibi checks your English.","words"]
+  ]},
+''',1)
+    open(p,"w",encoding="utf-8").write(s)

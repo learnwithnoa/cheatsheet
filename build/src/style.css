@@ -2325,3 +2325,41 @@ html:not(.rd) .wl-card.rd-only{display:none!important}html.rd .wl-card.rd-no{dis
 
 /* keyboard hints only where there's a keyboard (phones and tablets: hidden) */
 @media (hover:none) and (pointer:coarse){ .kbd-hint{display:none!important} }
+
+/* ---- word cards: other uses (pills on the top edge) + 🌳 word family (Nov 29 2026) ---- */
+.wcard{position:relative}
+.wcard.has-uses{margin-top:18px;padding-top:22px}
+.wuses{position:absolute;top:-14px;left:50%;transform:translateX(-50%);display:flex;gap:6px;flex-wrap:nowrap;max-width:calc(100% - 16px);overflow-x:auto;scrollbar-width:none;z-index:1}
+.wuses::-webkit-scrollbar{display:none}
+.wuse{flex:0 0 auto;font-family:inherit;font-weight:700;font-size:12px;line-height:1;text-transform:uppercase;letter-spacing:.04em;padding:7px 11px;min-height:28px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink,inherit);cursor:pointer;white-space:nowrap;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.wuse:hover{border-color:var(--accent,#2b7de9)}
+.wuse.on{background:var(--accent,#2b7de9);border-color:var(--accent,#2b7de9);color:#fff}
+.wuse-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);font-size:13px;color:var(--muted)}
+.wuse-foot .pill-btn{font-size:13px;padding:7px 12px}
+.wuse-saved{font-weight:700;color:var(--ink,inherit)}
+.wfam-btn{display:inline-block;margin-top:8px;padding:6px 11px;border:1.5px solid var(--line);border-radius:999px;background:transparent;color:var(--ink,inherit);font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.wfam-btn:hover,.wfam-btn[aria-expanded="true"]{border-color:var(--accent,#2b7de9)}
+.wfam{grid-column:1/-1;margin-top:2px;border-top:1.5px solid var(--line);padding-top:4px;min-width:0}
+.wfam-r{display:grid;grid-template-columns:96px minmax(0,1fr);gap:10px;padding:7px 0;border-bottom:1px dashed var(--line);align-items:baseline}
+.wfam-k{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.wfam-v b{display:block}
+.wfam-v i{display:block;font-size:13.5px;color:var(--muted)}
+.wfam-ch{padding:9px 0 4px;display:flex;flex-direction:column;gap:7px}
+.wfam-ch>div{display:flex;flex-wrap:wrap;gap:6px}
+.wfam-c{padding:6px 10px;border-radius:999px;border:1.5px solid var(--line);background:color-mix(in srgb,#f5c542 18%,transparent);color:var(--ink,inherit);font:inherit;font-size:13.5px;font-weight:600;cursor:pointer}
+.wfam-c.saved{cursor:default;background:color-mix(in srgb,#22c55e 16%,transparent)}
+.wtry{margin-top:10px;padding:12px;border-radius:12px;background:color-mix(in srgb,var(--accent,#2b7de9) 7%,transparent);display:flex;flex-direction:column;gap:6px}
+.wtry-h{font-size:15px}
+.wtry p{margin:0}
+.wtry textarea{width:100%;box-sizing:border-box;font:inherit;font-size:15px;padding:8px 10px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink,inherit);resize:vertical}
+.wtry-b{display:flex;gap:8px;align-items:center}
+.wtry-b .swap.on{background:#e11d48;color:#fff}
+.wtry-r{display:flex;flex-direction:column;gap:5px;margin-top:4px;padding:10px;border-radius:10px;background:var(--surface);border:1px solid var(--line)}
+.wtry-v{align-self:flex-start;font-size:12px;font-weight:800;padding:3px 8px;border-radius:999px;background:color-mix(in srgb,#f5c542 30%,transparent)}
+.wtry-v.ok{background:color-mix(in srgb,#22c55e 25%,transparent)}
+.wtry-fx s{color:var(--muted)}
+.wtry-fx small{display:block;color:var(--muted)}
+.wtry-best small{display:block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.wtry-kept{font-weight:700;font-size:13px}
+.wtry-r .swap{align-self:flex-start}
+@media (max-width:480px){.wfam-r{grid-template-columns:1fr;gap:2px}}

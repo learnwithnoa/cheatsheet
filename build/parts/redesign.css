@@ -887,3 +887,25 @@ html.rd:has(:is(#authPanel,#csPanel,#musicPanel,#tmPanel,#clBellPanel,#clDm):not
 html.rd .rd-look [aria-checked="true"]{background:var(--ink)!important;color:var(--bg)!important;border-color:var(--ink)!important}
 html.rd .wl-card span b{font:inherit!important;font-weight:700!important;text-transform:none!important;letter-spacing:0!important}
 html.rd .wl-step[data-step="0"] .wl-cards{grid-template-columns:repeat(2,1fr)!important}@media (min-width:760px){html.rd .wl-step[data-step="0"] .wl-cards{grid-template-columns:repeat(4,1fr)!important}}
+
+/* word cards: other uses + word family, Tech Grunge (Nov 29 2026) */
+html.rd .wcard.has-uses{margin-top:20px}
+html.rd .wuse{border-radius:0;border:2px solid var(--ink);background:var(--pop);color:var(--pop-ink);font:700 11px/1 var(--mono);letter-spacing:.12em;box-shadow:3px 3px 0 var(--ink)}
+html.rd .wuse.on{background:var(--ink);color:var(--bg);box-shadow:none}
+html.rd .wuse:hover{border-color:var(--ink);transform:translate(-1px,-1px)}
+html.rd .wuse-foot{border-top:1.5px dashed var(--rule);font:400 11px var(--mono);text-transform:uppercase;letter-spacing:.08em}
+html.rd .wuse-foot .pill-btn,html.rd .wtry .pill-btn{border-radius:0!important;font:700 11px var(--mono)!important;text-transform:uppercase;letter-spacing:.1em}
+html.rd .wfam-btn{border-radius:0;border:2px solid var(--ink);font:700 11px var(--mono);text-transform:uppercase;letter-spacing:.12em;padding:8px 12px}
+html.rd .wfam-btn[aria-expanded="true"]{background:var(--ink);color:var(--bg)}
+html.rd .wfam{border-top:2px solid var(--ink)}
+html.rd .wfam-r{border-bottom:1.5px dashed var(--rule)}
+html.rd .wfam-k{font:700 11px var(--mono);letter-spacing:.12em}
+html.rd .wfam-c{border-radius:0;border:2px solid var(--ink);background:var(--pop);color:var(--pop-ink);box-shadow:3px 3px 0 var(--ink)}
+html.rd .wfam-c.saved{background:var(--card,var(--surface));color:var(--ink);box-shadow:none}
+html.rd .wtry{border-radius:0;border:2px solid var(--ink);background:var(--surface);box-shadow:var(--shadow)}
+html.rd .wtry-h{font:800 22px/1 var(--display);text-transform:uppercase}
+html.rd .wtry textarea,html.rd .wtry-r{border-radius:0;border:2px solid var(--ink)}
+html.rd .wtry-v{border-radius:0;border:1.5px solid var(--ink);background:var(--pop);color:var(--pop-ink);font:700 11px var(--mono);letter-spacing:.1em;text-transform:uppercase}
+html.rd .wtry-v.ok{background:var(--hl1);color:#111}
+html.rd .wtry-best small,html.rd .wtry-kept{font-family:var(--mono)}
+html.rd.cs-simple .wfam-btn{display:none!important}

@@ -493,10 +493,15 @@ function renderWords(){
       '<div class="note-actions"><button class="pill-btn" type="submit">Save changes</button><button class="swap" type="button" data-cancel>Cancel</button></div></form>';
     const isNew = x.sample || isPending(x);
     const picked=wSel&&fcPick.includes(x.id);
-    return '<article class="card wcard'+(picked?' picked':'')+'">'+'<span class="w-lead">'+(x.sample?'':'<label class="w-chkw" title="Pick for flashcards"><input type="checkbox" class="w-chk" data-wpick="'+x.id+'" aria-label="Pick '+esc(x.w)+' for flashcards"'+(picked?' checked':'')+'></label>')+sayBtn(x.w.replace(/\(.*?\)/g,""))+'</span>'+
-      '<div><div class="w">'+esc(x.w)+(x.pos?' <span class="pos">'+esc(x.pos)+'</span>':'')+'</div>'+(x.pr?'<div class="wpr" title="How to say it (CAPITALS = the strong part)"><span aria-hidden="true">🗣️</span> '+esc(x.pr)+'</div>':'')+(x.m?'<div class="m">'+esc(x.m)+'</div>':'')+(x.def?'<div class="wdef">'+esc(x.def)+'</div>':'')+(x.e?'<div class="ex">'+esc(x.e)+'</div>':'')+(x.mix&&x.mix.w&&!(window.csBeginnerOn&&window.csBeginnerOn())?'<div class="wmix">💡 <b>Easy to mix up:</b> '+esc(x.mix.w)+(x.mix.es?' = '+esc(x.mix.es):'')+'</div>':'')+(x.own?'<div class="wown">✍️ '+esc(x.own)+'</div>':(x.sample?'':'<button class="wown-add" type="button" data-ownw="'+x.id+'">✍️ Write my own sentence</button>'))+(x.n?'<div class="wn">📝 '+esc(x.n)+'</div>':'')+
+    /* Nov 29 2026: other uses of the word (pills on the top edge) and its word family */
+    const beg=!!(window.csBeginnerOn&&window.csBeginnerOn()), us=!beg&&Array.isArray(x.senses)&&x.senses.length?x.senses:null, ui=us?Math.min(+((window.__wUse||{})[x.id])||0,us.length):0, cu=ui?us[ui-1]:null;
+    return '<article class="card wcard'+(picked?' picked':'')+(us?' has-uses':'')+'">'+(us?usesBar(x,us,ui):'')+'<span class="w-lead">'+(x.sample?'':'<label class="w-chkw" title="Pick for flashcards"><input type="checkbox" class="w-chk" data-wpick="'+x.id+'" aria-label="Pick '+esc(x.w)+' for flashcards"'+(picked?' checked':'')+'></label>')+sayBtn((cu&&cu.w||x.w).replace(/\(.*?\)/g,""))+'</span>'+
+      (cu?'<div><div class="w">'+esc(cu.w||x.w)+'</div>'+(cu.es?'<div class="m">'+esc(cu.es)+'</div>':'')+(cu.def?'<div class="wdef">'+esc(cu.def)+'</div>':'')+(cu.ex?'<div class="ex">'+esc(cu.ex)+'</div>':'')+
+        '<div class="wuse-foot"><span>Another use of “'+esc(x.w)+'”</span>'+(words.some(y=>y!==x&&norm(y.w)===norm(cu.w||x.w)&&norm(y.m||"")===norm(cu.es||""))?'<span class="wuse-saved">✓ In your words</span>':'<button class="pill-btn" type="button" data-use-save="'+x.id+'|'+(ui-1)+'">+ Save as a new word</button>')+'</div>':
+      '<div><div class="w">'+esc(x.w)+(x.pos&&!us?' <span class="pos">'+esc(x.pos)+'</span>':'')+'</div>'+(x.pr?'<div class="wpr" title="How to say it (CAPITALS = the strong part)"><span aria-hidden="true">🗣️</span> '+esc(x.pr)+'</div>':'')+(x.m?'<div class="m">'+esc(x.m)+'</div>':'')+(x.def?'<div class="wdef">'+esc(x.def)+'</div>':'')+(x.e?'<div class="ex">'+esc(x.e)+'</div>':'')+(x.mix&&x.mix.w&&!beg?'<div class="wmix">💡 <b>Easy to mix up:</b> '+esc(x.mix.w)+(x.mix.es?' = '+esc(x.mix.es):'')+'</div>':'')+(x.own?'<div class="wown">✍️ '+esc(x.own)+'</div>':(x.sample?'':'<button class="wown-add" type="button" data-ownw="'+x.id+'">✍️ Write my own sentence</button>'))+(x.n?'<div class="wn">📝 '+esc(x.n)+'</div>':'')+
+      (x.sample||beg?'':'<button class="wfam-btn" type="button" data-fam="'+x.id+'" aria-expanded="'+(window.__wFamOpen===x.id)+'">🌳 Word family '+(window.__wFamOpen===x.id?'▴':'▾')+'</button>'))+
       '<div class="meta">'+(x.sample?'<span class="badge ex">example</span>':'<span class="badge wnum" title="Word number (in the order you added them)">#'+nums.get(x.id)+'</span>')+''+(x.imp?'<span class="badge ex">imported</span>':'')+'<span class="badge date">'+fmtDate(x.t)+'</span></div></div>'+
-      (x.sample?'<span></span>':'<div class="wbtns"><button class="del edit" type="button" data-edit="'+x.id+'" aria-label="Edit '+esc(x.w)+'">Edit</button><button class="del" type="button" data-del="'+x.id+'" aria-label="Delete '+esc(x.w)+'">Delete</button></div>')+'</article>';
+      (x.sample?'<span></span>':'<div class="wbtns"><button class="del edit" type="button" data-edit="'+x.id+'" aria-label="Edit '+esc(x.w)+'">Edit</button><button class="del" type="button" data-del="'+x.id+'" aria-label="Delete '+esc(x.w)+'">Delete</button></div>')+(!cu&&!beg&&!x.sample&&window.__wFamOpen===x.id?famHTML(x):'')+'</article>';
   }).join("")+(wLeft>0?'<div class="w-more"><button class="pill-btn" type="button" id="wMore">Show more words <small>('+wLeft+' more)</small></button></div>':"");
   if(window.__wMoreWatch) window.__wMoreWatch();
 }
@@ -506,6 +511,66 @@ function sensesHTML(x){
   const L=x.senses||[]; if(!L.length) return '<p class="muted small">“'+esc(x.w)+'” has just one common meaning. 👍</p>';
   return '<div class="w-senses">'+L.map((s,i)=>'<div class="w-sense"><div><b>'+esc(s.def)+'</b>'+(s.pos?' <span class="pos">'+esc(s.pos)+'</span>':'')+'</div>'+(s.es?'<div class="m">'+esc(s.es)+'</div>':'')+(s.ex?'<div class="ex">'+esc(s.ex)+'</div>':'')+
     '<div class="note-actions"><button class="swap" type="button" data-sense-use="'+i+'">Use this meaning</button><button class="swap" type="button" data-sense-new="'+i+'">Save as a new word</button></div></div>').join("")+'</div>';
+}
+/* Nov 29 2026 (Noa): every word with other common uses gets pills on the top edge of its card: the saved use first, then the others;
+   tapping one shows that use on the card, with "+ Save as a new word" */
+function useLabel(s,us,mainPos){ const p=String(s.pos||"").trim(); const dup=!p||p===mainPos||us.filter(o=>o.pos===p).length>1; return dup?"other meaning":p; }
+function usesBar(x,us,ui){
+  const mainPos=String(x.pos||"").trim();
+  const pills=[{l:mainPos||"this word",i:0}].concat(us.map((s,k)=>({l:useLabel(s,us,mainPos),i:k+1})));
+  return '<div class="wuses" role="group" aria-label="Other uses of '+esc(x.w)+'">'+pills.map(p=>'<button type="button" class="wuse'+(p.i===ui?' on':'')+'" data-use="'+x.id+'|'+p.i+'" aria-pressed="'+(p.i===ui)+'">'+(p.i&&p.i!==ui?'+ ':'')+esc(p.l)+'</button>').join("")+'</div>';
+}
+/* 🌳 Word family (from Noa's reel idea): the word's other forms + common chunks, then "Try them all": one sentence, Hibi checks only the English */
+const FAMROWS=[["noun","Noun"],["verb","Verb"],["adjective","Adjective"],["adverb","Adverb"],["opposite","Opposite"]];
+function famHTML(x){
+  const f=x.fam, st=(window.__wFamSt||{})[x.id]||"";
+  if(!f) return '<div class="wfam" aria-live="polite"><p class="muted small">'+(st==="err"?'Couldn’t look that up right now. <button class="swap" type="button" data-fam-retry="'+x.id+'">Try again</button>':'Finding the word family…')+'</p></div>';
+  const rows=FAMROWS.filter(r=>f[r[0]]&&f[r[0]].w).map(r=>'<div class="wfam-r"><span class="wfam-k">'+r[1]+'</span><span class="wfam-v"><b>'+esc(f[r[0]].w)+'</b>'+(f[r[0]].ex?'<i>'+esc(f[r[0]].ex)+'</i>':'')+'</span></div>').join("")+
+    (f.register?'<div class="wfam-r"><span class="wfam-k">Register</span><span class="wfam-v"><b>'+esc(f.register)+'</b></span></div>':'');
+  const have=c=>words.some(y=>norm(y.w)===norm(c));
+  const chunks=(f.chunks||[]).length?'<div class="wfam-ch"><span class="wfam-k">Common chunks · tap to save</span><div>'+f.chunks.map(c=>have(c)?'<span class="wfam-c saved">✓ '+esc(c)+'</span>':'<button type="button" class="wfam-c" data-famchunk="'+esc(c)+'">+ '+esc(c)+'</button>').join("")+'</div></div>':'';
+  const t=(window.__wTry||{})[x.id]||{}, res=t.res;
+  const tryBox='<div class="wtry"><b class="wtry-h">Try them all</b><p class="muted small">Use two or more of these in one sentence. Say it or type it: Hibi only checks your English.</p>'+
+    '<label class="sr-only" for="wtry-'+x.id+'">Your sentence</label><textarea id="wtry-'+x.id+'" rows="2" data-tryin="'+x.id+'" placeholder="Your sentence…">'+esc(t.text||"")+'</textarea>'+
+    '<div class="wtry-b">'+((window.SpeechRecognition||window.webkitSpeechRecognition)?'<button class="swap" type="button" data-trymic="'+x.id+'" aria-label="Say it out loud">🎤</button>':'')+'<button class="pill-btn" type="button" data-trychk="'+x.id+'"'+(t.busy?' disabled':'')+'>'+(t.busy?'Checking…':'Check my English')+'</button></div>'+
+    (res?'<div class="wtry-r" aria-live="polite">'+(res.err?'<p class="muted small">Couldn’t check it right now. Try again in a moment.</p>':
+      '<span class="wtry-v'+(res.ok?' ok':'')+'">'+(res.ok?'✓ Natural English!':'Almost · '+res.fixes.length+' small fix'+(res.fixes.length===1?'':'es'))+'</span>'+
+      res.fixes.map(z=>'<div class="wtry-fx"><s>'+esc(z.from)+'</s> → <b>'+esc(z.to)+'</b>'+(z.why?'<small>'+esc(z.why)+'</small>':'')+'</div>').join("")+
+      (res.better&&!res.ok?'<div class="wtry-best"><small>Say it like this</small>'+esc(res.better)+'</div>':'')+
+      (res.used&&res.used.length?'<small class="muted">You used: '+res.used.map(esc).join(" · ")+'</small>':'')+
+      (x.own===(res.ok?t.checked:res.better)?'<span class="wtry-kept">✓ Saved as your own sentence</span>':'<button class="swap" type="button" data-trykeep="'+x.id+'">✍️ Keep as my own sentence</button>'))+'</div>':'')+'</div>';
+  return '<div class="wfam">'+rows+chunks+tryBox+'</div>';
+}
+async function loadFam(id){
+  const x=words.find(y=>y.id===id); if(!x||x.fam) return; window.__wFamSt=window.__wFamSt||{}; window.__wFamSt[id]="busy";
+  try{
+    if(!aiOK()) throw new Error("no AI");
+    const p="A Spanish-speaking learner of English (from Chile) saved this in their vocabulary list:\n"+JSON.stringify({word:x.w,spanish:x.m||"",meaning:x.def||""})+
+      "\nGive its WORD FAMILY as a learner would find useful. For each of noun, verb, adjective, adverb and opposite: {\"w\":\"the form (with its usual preposition or pattern, e.g. proud (of), pride yourself on (+ -ing))\",\"ex\":\"a short natural example, "+(csBeginner()?"A2, 4 to 8 words":"B1-B2, 6 to 12 words")+"\"}, or null when that form doesn't exist or nobody uses it. "+
+      "register: one or two words (neutral, formal, informal, slang) and, if useful, max 6 more words on where to use it. chunks: 2 to 4 very common chunks, collocations or idioms with this word (not the word itself). Use American English. "+
+      "Reply with ONLY JSON like {\"noun\":{\"w\":\"\",\"ex\":\"\"},\"verb\":null,\"adjective\":{...},\"adverb\":{...},\"opposite\":{...},\"register\":\"neutral\",\"chunks\":[\"...\"]}.";
+    const r=await window.__csSample(p); const o=aiJSON(r&&r.text); if(!o||typeof o!=="object"||Array.isArray(o)) throw new Error("bad answer");
+    const f={}; FAMROWS.forEach(([k])=>{ const v=o[k]; if(v&&typeof v==="object"&&v.w) f[k]={w:String(v.w).trim().slice(0,60),ex:String(v.ex||"").trim().slice(0,160)}; });
+    if(o.register) f.register=String(o.register).trim().slice(0,60);
+    f.chunks=(Array.isArray(o.chunks)?o.chunks:[]).map(c=>String(c||"").trim().slice(0,50)).filter(c=>c&&norm(c)!==norm(x.w)).slice(0,4);
+    x.fam=f; delete window.__wFamSt[id]; LS.set("ncs-words",words);
+  }catch(e){ window.__wFamSt[id]="err"; }
+  if(window.__wFamOpen===id) renderWords();
+}
+async function checkTry(id){
+  const x=words.find(y=>y.id===id); if(!x) return; window.__wTry=window.__wTry||{}; const t=window.__wTry[id]=window.__wTry[id]||{};
+  const ta=document.getElementById("wtry-"+id); if(ta) t.text=ta.value; const s=String(t.text||"").trim(); if(!s){ if(ta) ta.focus(); return; }
+  t.busy=true; t.res=null; renderWords();
+  try{
+    if(!aiOK()) throw new Error("no AI");
+    const forms=[x.w].concat(FAMROWS.map(([k])=>x.fam&&x.fam[k]&&x.fam[k].w).filter(Boolean),(x.fam&&x.fam.chunks)||[]);
+    const p="A Spanish-speaking learner of English (from Chile) wrote one sentence practising these forms: "+JSON.stringify(forms)+".\nTheir sentence: "+JSON.stringify(s.slice(0,400))+
+      "\nCheck ONLY the English (grammar, word choice, prepositions, natural phrasing), not the content or opinions. Be kind and brief. Reply with ONLY JSON: {\"ok\":true or false (true when it's correct and natural),\"fixes\":[{\"from\":\"the exact wrong part\",\"to\":\"the fix\",\"why\":\"max 8 simple words\"}] (max 4, empty when ok),\"better\":\"the whole sentence corrected (same as theirs when ok)\",\"used\":[\"which of the forms they used\"]}.";
+    const r=await window.__csSample(p); const o=aiJSON(r&&r.text); if(!o||typeof o!=="object") throw new Error("bad answer");
+    const fixes=(Array.isArray(o.fixes)?o.fixes:[]).filter(z=>z&&z.from&&z.to).slice(0,4).map(z=>({from:String(z.from).slice(0,80),to:String(z.to).slice(0,80),why:String(z.why||"").slice(0,60)}));
+    t.res={ok:!!o.ok&&!fixes.length,fixes,better:String(o.better||s).trim().slice(0,300),used:(Array.isArray(o.used)?o.used:[]).map(u=>String(u).slice(0,40)).slice(0,6)}; t.checked=s;
+  }catch(e){ t.res={err:1}; }
+  t.busy=false; renderWords();
 }
 async function showSenses(id){
   const x=words.find(y=>y.id===id), box=document.getElementById("ed-senses"); if(!x||!box) return;
@@ -533,6 +598,7 @@ document.getElementById("noteForm").addEventListener("submit",e=>{
   w.value=""; m.value=""; ex.value=""; nn.value=""; w.focus();
 });
 wSearch.addEventListener("input",renderWords);
+wList.addEventListener("input",e=>{ const ta=e.target.closest&&e.target.closest("[data-tryin]"); if(!ta) return; window.__wTry=window.__wTry||{}; (window.__wTry[ta.dataset.tryin]=window.__wTry[ta.dataset.tryin]||{}).text=ta.value; });
 wList.addEventListener("submit",e=>{
   const f=e.target.closest("[data-editform]"); if(!f) return; e.preventDefault();
   const x=words.find(y=>y.id===f.dataset.editform); if(!x) return;
@@ -565,6 +631,22 @@ wList.addEventListener("click",e=>{
   const sw=e.target.closest("[data-sense-new]"); if(sw){ const x=words.find(y=>y.id===editingId), sn=x&&x.senses&&x.senses[+sw.dataset.senseNew]; if(!sn) return;
     words.push(Object.assign({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),w:x.w,m:sn.es,def:sn.def,e:sn.ex,t:Date.now(),ai:1},sn.pos?{pos:sn.pos}:{},x.pr?{pr:x.pr}:{}));
     LS.set("ncs-words",words); sw.disabled=true; sw.textContent="✓ Saved as a new word"; toast("Saved as a new word"); return; }
+  /* other uses (pills) and the word family */
+  const ub=e.target.closest("[data-use]"); if(ub){ const [id,i]=ub.dataset.use.split("|"); window.__wUse=window.__wUse||{}; window.__wUse[id]=+i; renderWords(); const nb=wList.querySelector('[data-use="'+id+'|'+i+'"]'); if(nb) nb.focus({preventScroll:true}); return; }
+  const usv=e.target.closest("[data-use-save]"); if(usv){ const [id,i]=usv.dataset.useSave.split("|"), x=words.find(y=>y.id===id), sn=x&&x.senses&&x.senses[+i]; if(!sn) return;
+    words.push(Object.assign({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),w:sn.w||x.w,m:sn.es,def:sn.def,e:sn.ex,t:Date.now(),ai:1,senses:[]},sn.pos?{pos:sn.pos}:{},(!sn.w||norm(sn.w)===norm(x.w))&&x.pr?{pr:x.pr}:{}));
+    LS.set("ncs-words",words); renderWords(); toast("Saved as a new word"); return; }
+  const fb=e.target.closest("[data-fam]"); if(fb){ const id=fb.dataset.fam; window.__wFamOpen=window.__wFamOpen===id?null:id; renderWords(); if(window.__wFamOpen===id) loadFam(id); return; }
+  const fr=e.target.closest("[data-fam-retry]"); if(fr){ const id=fr.dataset.famRetry; (window.__wFamSt||{})[id]=""; renderWords(); loadFam(id); return; }
+  const fc=e.target.closest("[data-famchunk]"); if(fc){ const c=fc.dataset.famchunk; if(addWord(c,"","","")){ const keepOpen=window.__wFamOpen; window.__wFamOpen=keepOpen; renderWords(); } return; }
+  const tc=e.target.closest("[data-trychk]"); if(tc){ checkTry(tc.dataset.trychk); return; }
+  const tk=e.target.closest("[data-trykeep]"); if(tk){ const id=tk.dataset.trykeep, x=words.find(y=>y.id===id), t=(window.__wTry||{})[id]; if(!x||!t||!t.res) return; x.own=(t.res.ok?t.checked:t.res.better).slice(0,300); LS.set("ncs-words",words); renderWords(); toast("Saved as your own sentence"); return; }
+  const tm=e.target.closest("[data-trymic]"); if(tm){ const id=tm.dataset.trymic, SRc=window.SpeechRecognition||window.webkitSpeechRecognition; if(!SRc) return;
+    if(window.__wTryRec){ try{ window.__wTryRec.stop(); }catch(_){} return; }
+    const rec=new SRc(); rec.lang="en-US"; rec.interimResults=false; rec.maxAlternatives=1; window.__wTryRec=rec; tm.classList.add("on"); tm.textContent="⏺";
+    rec.onresult=ev=>{ const said=Array.from(ev.results).map(r=>r[0].transcript).join(" ").trim(); if(!said) return; window.__wTry=window.__wTry||{}; const t=window.__wTry[id]=window.__wTry[id]||{}; const ta=document.getElementById("wtry-"+id); t.text=((ta?ta.value:t.text||"")+" "+said).trim(); if(ta) ta.value=t.text; };
+    rec.onend=rec.onerror=()=>{ window.__wTryRec=null; const b=wList.querySelector('[data-trymic="'+id+'"]'); if(b){ b.classList.remove("on"); b.textContent="🎤"; } };
+    try{ rec.start(); }catch(_){ window.__wTryRec=null; } return; }
   const ow=e.target.closest("[data-ownw]"); if(ow){ editingId=ow.dataset.ownw; renderWords(); const i=document.getElementById("ed-own"); if(i){ i.focus(); i.scrollIntoView({block:"center",behavior:"smooth"}); } return; }
   const ed=e.target.closest("[data-edit]"); if(ed){ editingId=ed.dataset.edit; renderWords(); const i=document.getElementById("ed-w"); if(i){ i.focus(); } return; }
   if(e.target.closest("[data-cancel]")){ editingId=null; renderWords(); return; }
@@ -1733,7 +1815,8 @@ async function enrichBatch(list,fs){
     (!want("e")?"- ex: always an empty string (the student writes their own examples)\n":"- ex: an example sentence using the word ONLY if \"example\" is empty, otherwise an empty string. "+exampleRule()+"\n")+
     (want("pr")?"- pr: ONLY if \"short\" is true, "+PR_RULE+". If \"short\" is false: an empty string\n":"- pr: always an empty string\n")+
     (want("def")?"- mix: ONLY when Spanish speakers very often confuse this word with a similar-looking English word or expression (e.g. catch on / catch up, borrow / lend, embarrassed / pregnant): {\"w\":\"the look-alike\",\"es\":\"its Spanish meaning, 2-5 words\"}. Otherwise null. Most words get null.\n":"- mix: always null\n")+
-    "Use American English. Never change the student's word. Reply with ONLY a JSON array like [{\"id\":\"...\",\"pos\":\"...\",\"def\":\"...\",\"es\":\"...\",\"ex\":\"...\",\"pr\":\"...\",\"mix\":null}].\n\nITEMS:\n"+JSON.stringify(items);
+    (want("def")?"- uses: the OTHER common uses of exactly this word or expression (another part of speech, e.g. run → a run; a different common meaning, e.g. fine → a fine; or a very common phrasal verb or idiom built on it, e.g. run → run out of), NOT the one in def. Max 3, most useful first, skip rare or technical ones; most words get an empty list. Each: {\"pos\":\"one of the parts of speech above\",\"w\":\"how it looks in that use, e.g. a run, run out of\",\"def\":\"max 10 words\",\"es\":\"Spanish, 1-5 words\",\"ex\":\"a natural example, "+(csBeginner()?"A2, 4 to 8 words":"B1-B2, 8 to 15 words")+"\"}\n":"")+
+    "Use American English. Never change the student's word. Reply with ONLY a JSON array like [{\"id\":\"...\",\"pos\":\"...\",\"def\":\"...\",\"es\":\"...\",\"ex\":\"...\",\"pr\":\"...\",\"mix\":null"+(want("def")?",\"uses\":[]":"")+"}].\n\nITEMS:\n"+JSON.stringify(items);
   const r=await window.__csSample(p);
   const arr=aiJSON(r&&r.text); if(!Array.isArray(arr)) throw new Error("The AI's answer didn't make sense");
   let n=0;
@@ -1743,6 +1826,7 @@ async function enrichBatch(list,fs){
     if(want("m")&&!x.m&&a.es) x.m=String(a.es).trim().slice(0,140);
     if(want("e")&&!x.e&&a.ex){ x.e=String(a.ex).trim().slice(0,220); x.aiEx=1; }
     if(want("pr")&&isShort(x)&&!x.pr){ const v=String(a.pr||"").replace(/[\/\[\]]/g,"").trim().slice(0,60); if(v) x.pr=v; else x.prTried=1; }
+    if(want("def")&&Array.isArray(a.uses)&&!Array.isArray(x.senses)) x.senses=cleanUses(a.uses,x);
     if(want("def")){ const mx=a.mix&&typeof a.mix==="object"&&a.mix.w?{w:String(a.mix.w).trim().slice(0,40),es:String(a.mix.es||"").trim().slice(0,60)}:null; if(mx&&norm(mx.w)!==norm(x.w)) x.mix=mx; else delete x.mix; }
     if(!(fs.length===1&&fs[0]==="pr")) x.ai=1; n++; });
   saveWordsNow();
@@ -1755,8 +1839,25 @@ window.__wSenses=async function(x){
     "\nList the OTHER common meanings or uses of exactly this word or expression (a different meaning, or the same word as another part of speech), NOT the one that matches their Spanish translation. Max 3, the most useful first; skip rare or technical ones. For each: pos (one of: "+POS_LIST.join(", ")+"), def (a very short, simple English meaning, max 10 words), es (natural Spanish translation, 1-5 words), ex (a natural example sentence, "+(csBeginner()?"A2 level, 4 to 8 words":"B1 to B2 level, 8 to 15 words")+"). If the word really has only one common meaning, return an empty list. Use American English. Reply with ONLY a JSON array like [{\"pos\":\"...\",\"def\":\"...\",\"es\":\"...\",\"ex\":\"...\"}].";
   const r=await window.__csSample(p);
   const arr=aiJSON(r&&r.text); if(!Array.isArray(arr)) throw new Error("The AI's answer didn't make sense");
-  return arr.filter(s=>s&&s.def).slice(0,3).map(s=>({pos:cleanPos(s.pos),def:String(s.def).trim().slice(0,140),es:String(s.es||"").trim().slice(0,140),ex:String(s.ex||"").trim().slice(0,220)}));
+  return cleanUses(arr,x);
 };
+function cleanUses(arr,x){ return (arr||[]).filter(s=>s&&typeof s==="object"&&s.def).slice(0,3).map(s=>Object.assign({pos:cleanPos(s.pos),def:String(s.def).trim().slice(0,140),es:String(s.es||"").trim().slice(0,140),ex:String(s.ex||"").trim().slice(0,220)},
+  s.w&&norm(s.w)!==norm(x.w)?{w:String(s.w).trim().slice(0,50)}:{})); }
+/* Nov 29 2026: words saved before the pills existed get their other uses quietly, 15 at a time (a few batches each time Hibi opens) */
+let usRuns=0, usBusy=false;
+async function usesBackfill(){ if(usBusy||usRuns>=4||!aiOK()||window.__csViewAsMode||window.__csPreview) return; if(window.csBeginnerOn&&window.csBeginnerOn()) return;
+  const list=words.filter(x=>x&&x.w&&!x.sample&&!Array.isArray(x.senses)&&(x.m||x.def)).slice(-15); if(!list.length) return;
+  usBusy=true; usRuns++;
+  try{
+    const items=list.map(x=>({id:x.id,word:x.w,spanish:x.m||"",meaning:x.def||""}));
+    const p="A Spanish-speaking learner of English (from Chile) has these words in their vocabulary list. For EACH, list the OTHER common uses of exactly this word or expression (another part of speech, e.g. run → a run; a different common meaning, e.g. fine → a fine; or a very common phrasal verb or idiom built on it, e.g. run → run out of), NOT the one that matches their Spanish and meaning. Max 3 per word, most useful first, skip rare or technical ones; most words get an empty list. Each use: {\"pos\":\"one of: "+POS_LIST.join(", ")+"\",\"w\":\"how it looks in that use\",\"def\":\"max 10 words\",\"es\":\"Spanish, 1-5 words\",\"ex\":\"a natural example, "+(csBeginner()?"A2, 4 to 8 words":"B1-B2, 8 to 15 words")+"\"}. Use American English. Reply with ONLY a JSON array like [{\"id\":\"...\",\"uses\":[]}].\n\nITEMS:\n"+JSON.stringify(items);
+    const r=await window.__csSample(p); const arr=aiJSON(r&&r.text); if(!Array.isArray(arr)) throw new Error("bad answer");
+    arr.forEach(a=>{ const x=words.find(w=>w&&a&&w.id===a.id); if(x&&!Array.isArray(x.senses)) x.senses=cleanUses(Array.isArray(a.uses)?a.uses:[],x); });
+    LS.set("ncs-words",words); renderWords();
+  }catch(e){ console.warn("other uses",e); }
+  usBusy=false; if(usRuns<4) setTimeout(usesBackfill,5000); }
+setTimeout(()=>{ if(aiOK()) usesBackfill(); },15000);
+window.addEventListener("cs-sample-ready",()=>setTimeout(usesBackfill,8000));
 /* auto-fill follows the student's ⚙️ Auto-fill choices (Nov 20 2026) */
 const needsInfo=x=>x&&x.w&&!x.sample&&!x.ai&&missF(x,fillF());
 let enrQ=new Set(), enrT=null, enrBusy=false;
