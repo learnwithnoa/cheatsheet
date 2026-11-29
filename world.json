@@ -1,6 +1,54 @@
 {
   "days": [
     {
+      "date": "2026-11-29",
+      "by": "claude",
+      "items": [
+        {
+          "k": "celebrate",
+          "emoji": "🐆",
+          "title": "Happy International Jaguar Day!",
+          "text": "Today, November 29, is International Jaguar Day! The jaguar is the only big cat in the Americas and the third-biggest cat in the world, almost 2.5 metres long. Most of them live in the Amazon and the Pantanal wetlands.",
+          "word": "big cat",
+          "mean": "a large wild animal of the cat family, like a lion, tiger or jaguar",
+          "tr": "felino grande",
+          "es": "¡Hoy es el Día Internacional del Jaguar, el único gran felino de América!",
+          "q": "Which wild animal from your country would you love to see in real life, and why?",
+          "link": "https://www.worldanimalprotection.org/our-campaigns/sentience/animal-awareness-days/international-jaguar-day/",
+          "src": "World Animal Protection",
+          "kind": "read"
+        },
+        {
+          "k": "space",
+          "emoji": "💥",
+          "title": "A star exploded, and the south can see it!",
+          "text": "In early November, a sky survey spotted a supernova, a giant star explosion, in a galaxy 50 million light-years away. It got much brighter in just days. The best part? It's in the southern sky, so Chile has a front-row seat!",
+          "word": "spotted",
+          "mean": "saw or noticed something, often something hard to see",
+          "tr": "detectó / divisó",
+          "es": "¡Una estrella explotó en una galaxia lejana y se ve desde el hemisferio sur!",
+          "q": "What would you most like to see through a big telescope, and why?",
+          "link": "https://www.skyatnightmagazine.com/news/supernova-sn-2026ahvu",
+          "src": "BBC Sky at Night Magazine",
+          "kind": "read"
+        },
+        {
+          "k": "good",
+          "emoji": "🌲",
+          "title": "The world's first wooden data center",
+          "text": "In Falun, Sweden, a company built a data center, a building full of computers, out of wood! It runs on 100% clean energy from water and wind. Even better, its extra heat helps dry wood pellets that heat the local community.",
+          "word": "runs on",
+          "mean": "uses something as its power or energy",
+          "tr": "funciona con",
+          "es": "¡En Suecia construyeron el primer centro de datos de madera del mundo!",
+          "q": "If you could build anything out of wood, what would you build?",
+          "link": "https://www.goodgoodgood.co/articles/good-news-this-week-november-28-2026",
+          "src": "Good Good Good",
+          "kind": "read"
+        }
+      ]
+    },
+    {
       "date": "2026-11-28",
       "by": "claude",
       "items": [
