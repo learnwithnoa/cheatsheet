@@ -37,7 +37,7 @@
   const lesOf=v=>((v&&v.lessons)||[]).filter(x=>x&&x.id);
   /* ===== English Map (from Session Zero; ?map#coaching opens it) ===== */
   const MAP_P="cs-open-map";
-  try{ const sp=new URLSearchParams(location.search); if(sp.has("map")){ sessionStorage.setItem(MAP_P,"1"); history.replaceState(null,"",location.pathname+"#coaching"); } }catch(e){}
+  try{ const sp=new URLSearchParams(location.search); if(sp.has("map")){ sessionStorage.setItem(MAP_P,"1"); sp.delete("map"); const q=sp.toString(); history.replaceState(null,"",location.pathname+(q?"?"+q:"")+"#coaching"); } }catch(e){}  /* keeps ?viewas= (Noa's "🗺️ English Map" link) */
   const LV=["A1","A2","B1","B2","C1","C2"];
   const MODNM={prs:"Present simple",th:"There is / there are",ps:"Past simple",pp:"Present perfect",ing:"Verb + -ing",cou:"Could vs was able to",iq:"Indirect questions",fut:"Talking about the future",wo:"Word order and object pronouns",int:"Job interviews",ed:"-ed endings"};
   function mapHTML(v){ const m=v.map||{}, lv=String(m.level||v.level||"").toUpperCase().match(/[ABC][12]/), cur=lv?lv[0]:"", first=(v.name||"").split(" ")[0];
