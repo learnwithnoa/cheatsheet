@@ -521,7 +521,7 @@ if '2026-1128-sweep' not in s:
 s=open(p,encoding="utf-8").read()
 if '2026-1129-wordfam' not in s:
     s=s.replace(a,a+'''  {id:"2026-1129-wordfam", date:"November 29, 2026", title:"Your words: other uses + word family", items:[
-    ["🔀","Other uses","words that are used in more than one way (run, a run, run out of…) get little pills on top of their card in <b>My notebook</b>. Tap one to see that use and save it as a new word.","words"],
+    ["🔀","Other uses","words that are used in more than one way (run, a run, run out of…) get little pills on top of their card in <b>My notebook</b>. Tap one to see that use: it's already part of your words.","words"],
     ["🌳","Word family","tap <b>🌳 Word family</b> on any word: its noun, verb, adjective, adverb and opposite, plus common chunks to save. Then <b>Try them all</b>: say or type one sentence with them and Hibi checks your English.","words"]
   ]},
 ''',1)
@@ -531,6 +531,14 @@ if '2026-1130-summer' not in s:
     s=s.replace(a,a+'''  {id:"2026-1130-summer", date:"November 30, 2026", aud:"club", title:"Club summer schedule", items:[
     ["☀️","Word Up Thursday is taking a break","For the next few months the club runs on a summer schedule: <b>Deep Dive Monday</b>, <b>Wildcard Wednesday</b> and <b>Free Talk Friday</b>. You still get new vocabulary and expressions in every class, and Thursday recordings stay in the Library.","club"],
     ["💻","New: the Focus Room","we're testing a co-working space: <b>Wednesdays at 10:00</b> (Chile time), 90 minutes of working together on Zoom. Cameras on, mics off, with a short chat break in English. The link is on the club page.","club"]
+  ]},
+''',1)
+    open(p,"w",encoding="utf-8").write(s)
+s=open(p,encoding="utf-8").read()
+if '2026-1130-uses' not in s:
+    s=s.replace(a,a+'''  {id:"2026-1130-uses", date:"November 30, 2026", title:"Every use of a word, already saved", items:[
+    ["🔀","Other uses are part of your word","when a word has more than one use (like <i>fart</i> as a noun and a verb), the pills on its card in <b>My notebook</b> show each use with the same details: how to say it, Spanish, meaning and example. No need to save it again.","words"],
+    ["✍️","Your own sentence for each use","tap <b>✍️ Write my own sentence</b> under any use to practice that meaning too.","words"]
   ]},
 ''',1)
     open(p,"w",encoding="utf-8").write(s)

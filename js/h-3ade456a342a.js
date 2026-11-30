@@ -496,12 +496,14 @@ function renderWords(){
     /* Nov 29 2026: other uses of the word (pills on the top edge) and its word family */
     const beg=!!(window.csBeginnerOn&&window.csBeginnerOn()), us=!beg&&Array.isArray(x.senses)&&x.senses.length?x.senses:null, ui=us?Math.min(+((window.__wUse||{})[x.id])||0,us.length):0, cu=ui?us[ui-1]:null;
     return '<article class="card wcard'+(picked?' picked':'')+(us?' has-uses':'')+'">'+(us?usesBar(x,us,ui):'')+'<span class="w-lead">'+(x.sample?'':'<label class="w-chkw" title="Pick for flashcards"><input type="checkbox" class="w-chk" data-wpick="'+x.id+'" aria-label="Pick '+esc(x.w)+' for flashcards"'+(picked?' checked':'')+'></label>')+sayBtn((cu&&cu.w||x.w).replace(/\(.*?\)/g,""))+'</span>'+
-      (cu?'<div><div class="w">'+esc(cu.w||x.w)+'</div>'+(cu.es?'<div class="m">'+esc(cu.es)+'</div>':'')+(cu.def?'<div class="wdef">'+esc(cu.def)+'</div>':'')+(cu.ex?'<div class="ex">'+esc(cu.ex)+'</div>':'')+
-        '<div class="wuse-foot"><span>Another use of “'+esc(x.w)+'”</span>'+(words.some(y=>y!==x&&norm(y.w)===norm(cu.w||x.w)&&norm(y.m||"")===norm(cu.es||""))?'<span class="wuse-saved">✓ In your words</span>':'<button class="pill-btn" type="button" data-use-save="'+x.id+'|'+(ui-1)+'">+ Save as a new word</button>')+'</div>':
-      '<div><div class="w">'+esc(x.w)+(x.pos&&!us?' <span class="pos">'+esc(x.pos)+'</span>':'')+'</div>'+(x.pr?'<div class="wpr" title="How to say it (CAPITALS = the strong part)"><span aria-hidden="true">🗣️</span> '+esc(x.pr)+'</div>':'')+(x.m?'<div class="m">'+esc(x.m)+'</div>':'')+(x.def?'<div class="wdef">'+esc(x.def)+'</div>':'')+(x.e?'<div class="ex">'+esc(x.e)+'</div>':'')+(x.mix&&x.mix.w&&!beg?'<div class="wmix">💡 <b>Easy to mix up:</b> '+esc(x.mix.w)+(x.mix.es?' = '+esc(x.mix.es):'')+'</div>':'')+(x.own?'<div class="wown">✍️ '+esc(x.own)+'</div>':(x.sample?'':'<button class="wown-add" type="button" data-ownw="'+x.id+'">✍️ Write my own sentence</button>'))+(x.n?'<div class="wn">📝 '+esc(x.n)+'</div>':'')+
+      /* Nov 30 2026 (Noa): every use of a word is already part of the word bank: same card (pronunciation, Spanish, meaning, example,
+         own sentence, word family) whichever pill is on, and no "Save as a new word" (it made duplicates, e.g. "fart" as a verb) */
+      ((()=>{ const same=cu&&(!cu.w||norm(cu.w)===norm(x.w)), V=cu?{w:cu.w||x.w,pr:same?x.pr:(cu.pr||""),m:cu.es,def:cu.def,e:cu.ex}:x;
+        return '<div><div class="w">'+esc(V.w)+(x.pos&&!us?' <span class="pos">'+esc(x.pos)+'</span>':'')+'</div>'+(V.pr?'<div class="wpr" title="How to say it (CAPITALS = the strong part)"><span aria-hidden="true">🗣️</span> '+esc(V.pr)+'</div>':'')+(V.m?'<div class="m">'+esc(V.m)+'</div>':'')+(V.def?'<div class="wdef">'+esc(V.def)+'</div>':'')+(V.e?'<div class="ex">'+esc(V.e)+'</div>':'')+
+          (cu?ownUseHTML(x,ui-1,cu):((x.mix&&x.mix.w&&!beg?'<div class="wmix">💡 <b>Easy to mix up:</b> '+esc(x.mix.w)+(x.mix.es?' = '+esc(x.mix.es):'')+'</div>':'')+(x.own?'<div class="wown">✍️ '+esc(x.own)+'</div>':(x.sample?'':'<button class="wown-add" type="button" data-ownw="'+x.id+'">✍️ Write my own sentence</button>'))+(x.n?'<div class="wn">📝 '+esc(x.n)+'</div>':''))); })()+
       (x.sample||beg?'':'<button class="wfam-btn" type="button" data-fam="'+x.id+'" aria-expanded="'+(window.__wFamOpen===x.id)+'">🌳 Word family '+(window.__wFamOpen===x.id?'▴':'▾')+'</button>'))+
       '<div class="meta">'+(x.sample?'<span class="badge ex">example</span>':'<span class="badge wnum" title="Word number (in the order you added them)">#'+nums.get(x.id)+'</span>')+''+(x.imp?'<span class="badge ex">imported</span>':'')+'<span class="badge date">'+fmtDate(x.t)+'</span></div></div>'+
-      (x.sample?'<span></span>':'<div class="wbtns"><button class="del edit" type="button" data-edit="'+x.id+'" aria-label="Edit '+esc(x.w)+'">Edit</button><button class="del" type="button" data-del="'+x.id+'" aria-label="Delete '+esc(x.w)+'">Delete</button></div>')+(!cu&&!beg&&!x.sample&&window.__wFamOpen===x.id?famHTML(x):'')+'</article>';
+      (x.sample?'<span></span>':'<div class="wbtns"><button class="del edit" type="button" data-edit="'+x.id+'" aria-label="Edit '+esc(x.w)+'">Edit</button><button class="del" type="button" data-del="'+x.id+'" aria-label="Delete '+esc(x.w)+'">Delete</button></div>')+(!beg&&!x.sample&&window.__wFamOpen===x.id?famHTML(x):'')+'</article>';
   }).join("")+(wLeft>0?'<div class="w-more"><button class="pill-btn" type="button" id="wMore">Show more words <small>('+wLeft+' more)</small></button></div>':"");
   if(window.__wMoreWatch) window.__wMoreWatch();
 }
@@ -510,15 +512,21 @@ function isPending(x){ return !x.imp && x.t>lastCopy; }
 function sensesHTML(x){
   const L=x.senses||[]; if(!L.length) return '<p class="muted small">“'+esc(x.w)+'” has just one common meaning. 👍</p>';
   return '<div class="w-senses">'+L.map((s,i)=>'<div class="w-sense"><div><b>'+esc(s.def)+'</b>'+(s.pos?' <span class="pos">'+esc(s.pos)+'</span>':'')+'</div>'+(s.es?'<div class="m">'+esc(s.es)+'</div>':'')+(s.ex?'<div class="ex">'+esc(s.ex)+'</div>':'')+
-    '<div class="note-actions"><button class="swap" type="button" data-sense-use="'+i+'">Use this meaning</button><button class="swap" type="button" data-sense-new="'+i+'">Save as a new word</button></div></div>').join("")+'</div>';
+    '<div class="note-actions"><button class="swap" type="button" data-sense-use="'+i+'">Use this meaning</button></div></div>').join("")+'</div>';
 }
 /* Nov 29 2026 (Noa): every word with other common uses gets pills on the top edge of its card: the saved use first, then the others;
-   tapping one shows that use on the card, with "+ Save as a new word" */
+   tapping one shows that use on the card (Nov 30 2026: as part of the same word, no "Save as a new word") */
+function ownUseHTML(x,i,cu){ const k=x.id+'|'+i;
+  if(window.__wOwnUse===k) return '<div class="wown-use"><input type="text" class="wown-in" data-owninp="'+k+'" maxlength="300" value="'+esc(cu.own||"")+'" placeholder="Write a sentence of your own with this use" aria-label="My own sentence"><button class="pill-btn" type="button" data-ownsave="'+k+'">Save</button><button class="swap" type="button" data-owncancel>Cancel</button></div>';
+  return cu.own?'<button class="wown wown-btn" type="button" data-ownuse="'+k+'" title="Edit your sentence">✍️ '+esc(cu.own)+'</button>':'<button class="wown-add" type="button" data-ownuse="'+k+'">✍️ Write my own sentence</button>'; }
+function saveOwnUse(k){ const [id,i]=k.split("|"), x=words.find(y=>y.id===id), sn=x&&x.senses&&x.senses[+i], inp=wList.querySelector('[data-owninp="'+k+'"]'); if(!sn||!inp) return;
+  const v=inp.value.trim().slice(0,300); if(v) sn.own=v; else delete sn.own; LS.set("ncs-words",words); window.__wOwnUse=null; renderWords(); if(v) toast("Saved your sentence"); }
+wList.addEventListener("keydown",e=>{ const inp=e.target.closest&&e.target.closest("[data-owninp]"); if(!inp) return; if(e.key==="Enter"){ e.preventDefault(); saveOwnUse(inp.dataset.owninp); } else if(e.key==="Escape"){ e.preventDefault(); window.__wOwnUse=null; renderWords(); } });
 function useLabel(s,us,mainPos){ const p=String(s.pos||"").trim(); const dup=!p||p===mainPos||us.filter(o=>o.pos===p).length>1; return dup?"other meaning":p; }
 function usesBar(x,us,ui){
   const mainPos=String(x.pos||"").trim();
   const pills=[{l:mainPos||"this word",i:0}].concat(us.map((s,k)=>({l:useLabel(s,us,mainPos),i:k+1})));
-  return '<div class="wuses" role="group" aria-label="Other uses of '+esc(x.w)+'">'+pills.map(p=>'<button type="button" class="wuse'+(p.i===ui?' on':'')+'" data-use="'+x.id+'|'+p.i+'" aria-pressed="'+(p.i===ui)+'">'+(p.i&&p.i!==ui?'+ ':'')+esc(p.l)+'</button>').join("")+'</div>';
+  return '<div class="wuses" role="group" aria-label="Other uses of '+esc(x.w)+'">'+pills.map(p=>'<button type="button" class="wuse'+(p.i===ui?' on':'')+'" data-use="'+x.id+'|'+p.i+'" aria-pressed="'+(p.i===ui)+'">'+esc(p.l)+'</button>').join("")+'</div>';
 }
 /* 🌳 Word family (from Noa's reel idea): the word's other forms + common chunks, then "Try them all": one sentence, Hibi checks only the English */
 const FAMROWS=[["noun","Noun"],["verb","Verb"],["adjective","Adjective"],["adverb","Adverb"],["opposite","Opposite"]];
@@ -633,6 +641,9 @@ wList.addEventListener("click",e=>{
     LS.set("ncs-words",words); sw.disabled=true; sw.textContent="✓ Saved as a new word"; toast("Saved as a new word"); return; }
   /* other uses (pills) and the word family */
   const ub=e.target.closest("[data-use]"); if(ub){ const [id,i]=ub.dataset.use.split("|"); window.__wUse=window.__wUse||{}; window.__wUse[id]=+i; renderWords(); const nb=wList.querySelector('[data-use="'+id+'|'+i+'"]'); if(nb) nb.focus({preventScroll:true}); return; }
+  const ou=e.target.closest("[data-ownuse]"); if(ou){ window.__wOwnUse=ou.dataset.ownuse; renderWords(); const inp=wList.querySelector('[data-owninp="'+ou.dataset.ownuse+'"]'); if(inp){ inp.focus(); inp.setSelectionRange(inp.value.length,inp.value.length); } return; }
+  const os=e.target.closest("[data-ownsave]"); if(os){ saveOwnUse(os.dataset.ownsave); return; }
+  if(e.target.closest("[data-owncancel]")){ window.__wOwnUse=null; renderWords(); return; }
   const usv=e.target.closest("[data-use-save]"); if(usv){ const [id,i]=usv.dataset.useSave.split("|"), x=words.find(y=>y.id===id), sn=x&&x.senses&&x.senses[+i]; if(!sn) return;
     words.push(Object.assign({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),w:sn.w||x.w,m:sn.es,def:sn.def,e:sn.ex,t:Date.now(),ai:1,senses:[]},sn.pos?{pos:sn.pos}:{},(!sn.w||norm(sn.w)===norm(x.w))&&x.pr?{pr:x.pr}:{}));
     LS.set("ncs-words",words); renderWords(); toast("Saved as a new word"); return; }
@@ -5486,12 +5497,16 @@ document.addEventListener("click",e=>{ if(e.target.closest("[data-welcome]")) op
 /* ---------------- what's new (changelog) ---------------- */
 // Add new entries at the TOP. The popup shows the newest entry once to returning students.
 const CHANGELOG=[
+  {id:"2026-1130-uses", date:"November 30, 2026", title:"Every use of a word, already saved", items:[
+    ["🔀","Other uses are part of your word","when a word has more than one use (like <i>fart</i> as a noun and a verb), the pills on its card in <b>My notebook</b> show each use with the same details: how to say it, Spanish, meaning and example. No need to save it again.","words"],
+    ["✍️","Your own sentence for each use","tap <b>✍️ Write my own sentence</b> under any use to practice that meaning too.","words"]
+  ]},
   {id:"2026-1130-summer", date:"November 30, 2026", aud:"club", title:"Club summer schedule", items:[
     ["☀️","Word Up Thursday is taking a break","For the next few months the club runs on a summer schedule: <b>Deep Dive Monday</b>, <b>Wildcard Wednesday</b> and <b>Free Talk Friday</b>. You still get new vocabulary and expressions in every class, and Thursday recordings stay in the Library.","club"],
     ["💻","New: the Focus Room","we're testing a co-working space: <b>Wednesdays at 10:00</b> (Chile time), 90 minutes of working together on Zoom. Cameras on, mics off, with a short chat break in English. The link is on the club page.","club"]
   ]},
   {id:"2026-1129-wordfam", date:"November 29, 2026", title:"Your words: other uses + word family", items:[
-    ["🔀","Other uses","words that are used in more than one way (run, a run, run out of…) get little pills on top of their card in <b>My notebook</b>. Tap one to see that use and save it as a new word.","words"],
+    ["🔀","Other uses","words that are used in more than one way (run, a run, run out of…) get little pills on top of their card in <b>My notebook</b>. Tap one to see that use: it's already part of your words.","words"],
     ["🌳","Word family","tap <b>🌳 Word family</b> on any word: its noun, verb, adjective, adverb and opposite, plus common chunks to save. Then <b>Try them all</b>: say or type one sentence with them and Hibi checks your English.","words"]
   ]},
   {id:"2026-1128-sweep", date:"November 28, 2026", title:"Little fixes all around", items:[

@@ -4469,6 +4469,11 @@ html:not(.rd) .wl-card.rd-only{display:none!important}html.rd .wl-card.rd-no{dis
 
 /* What's new: club-only entries (aud:"club") are hidden for people who aren't in the club */
 html:not(.cs-inclub) #clList [data-aud="club"]{display:none!important}
+
+/* Nov 30 2026: own sentence for another use of a word (pills) */
+.wcard .wown-btn{display:block;width:100%;border-top:0;border-right:0;border-bottom:0;box-shadow:none;text-align:left;font:inherit;font-size:14.5px;color:inherit;cursor:pointer}
+.wcard .wown-use{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;align-items:center}
+.wcard .wown-in{flex:1 1 200px;min-width:0;font:inherit;font-size:14.5px;padding:7px 10px;border-radius:10px;border:1px solid var(--line,#ccd);background:var(--card,#fff);color:inherit}
 </style>
 
 <header class="top">
@@ -5696,7 +5701,7 @@ document.addEventListener("click",e=>{ const a=e.target.closest("a.brand"); if(!
     <p class="wl-lede">Your English companion from <b>Learn with Noa</b>. Here's what it does:</p>
     <div class="wl-cards">
       <div class="wl-card"><span class="wl-ico" aria-hidden="true">📚</span><b>Look things up</b><span>Grammar, verbs and phrases, short and clear. Plus a <b>Translator</b> and <b>I'm stuck!</b> for when a word won't come. Keep it open in class.</span></div>
-      <div class="wl-card"><span class="wl-ico" aria-hidden="true">📝</span><b>Save your words</b><span>Your own notebook, with meanings and examples added for you. Words with other uses get little pills on top, and <b>🌳 Word family</b> shows all their forms.</span></div>
+      <div class="wl-card"><span class="wl-ico" aria-hidden="true">📝</span><b>Save your words</b><span>Your own notebook, with meanings and examples added for you. Words with other uses get little pills on top (each use is already part of your word), and <b>🌳 Word family</b> shows all their forms.</span></div>
       <div class="wl-card"><span class="wl-ico" aria-hidden="true">🎯</span><b>Practice</b><span>Short rounds, a few minutes a day.</span></div>
       <div class="wl-card rd-no"><span class="wl-ico" aria-hidden="true">🏠</span><b>Your Home</b><span>A word of the day, a thought for today and three little news stories from around the world. <b>✏️ Arrange</b> puts the cards in your order.</span></div>
       <div class="wl-card rd-only"><span class="wl-ico" aria-hidden="true">🏠</span><b>Your Home</b><span><b>Today.log</b> lists what's waiting for you today: tap a line to jump there. Fold any card with <b>▾</b>.</span></div>
@@ -5798,10 +5803,10 @@ document.addEventListener("click",e=>{ const a=e.target.closest("a.brand"); if(!
   <div class="note-actions"><button class="pill-btn pill-green" type="submit">Save word</button><span class="count kbd-hint">Enter saves · Esc closes</span></div>
 </form>
 
-<script src="js/h-7ac3bc2a6104.js"></script>
+<script src="js/h-3ade456a342a.js"></script>
 <script>
 /* ---- a newer Hibi is online: refresh quietly when it's safe, or offer a button ---- */
-(function(){ const BUILD="20261130131720"; let hiddenAt=0, shown=false;
+(function(){ const BUILD="20261130143150"; let hiddenAt=0, shown=false;
   const busy=()=>!!(window.__csBusy&&window.__csBusy());
   async function latest(){ try{ const r=await fetch("version.json?t="+Date.now(),{cache:"no-store"}); if(!r.ok) return null; const j=await r.json(); return j&&j.v||null; }catch(e){ return null; } }
   function offer(){ if(shown) return; shown=true; const b=document.createElement("div"); b.className="cs-upd"; b.setAttribute("role","status");
