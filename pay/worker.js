@@ -747,6 +747,47 @@ async function trialLog(env, uid, entry) {          // Noa's list (users/{Noa}/d
   if (i >= 0) list[i] = { ...list[i], ...entry }; else list.unshift({ uid, ...entry });
   await setJ(env, TEACHER, "t-trials", list.slice(0, 200));
 }
+// Nov 30 2026: ended free trials lose the club in their OWN hourly run (cron "7 * * * *"), from the first run after midnight Chile
+// time after their last day. Before, the 6:00 payment check did it, but that run does many requests for every member and ran out of
+// Cloudflare's per-run request budget before reaching some trials (Julian's ended Nov 29 and he kept access). At most 2 people per run, so it
+// always fits; the rest go next hour. t-hubmeta.endTrialsNow = [emails] ends those trials right away (then the list is emptied).
+// Kept in the club (never removed): role.keepClub, t-hubmeta.keepTrials [emails], or free / pays-directly on Noa's club list.
+async function logErr(env, where, msg) {
+  try { const cur = plain(await fs(env, "GET", "billingConfig/errors")) || {}; const list = JSON.parse(cur.list || "[]");
+    list.unshift({ at: new Date().toISOString(), where, msg: String(msg).slice(0, 160) }); await patch(env, "billingConfig/errors", { list: JSON.stringify(list.slice(0, 5)) }); } catch (e) {}
+}
+async function endTrials(env, max = 2) {
+  const meta = (await getJ(env, TEACHER, "t-hubmeta")) || {};
+  const now = (meta.endTrialsNow || []).map(normEmail), keep = (meta.keepTrials || []).map(normEmail);
+  const freeList = ((meta.club && meta.club.members) || []).filter((m) => ["free", "direct"].includes(m.status)).map((m) => normEmail(m.email));
+  const list = (await getJ(env, TEACHER, "t-trials")) || [], day = chileNow().day, out = [], doneNow = [];
+  let n = 0;
+  for (const t of list) {
+    if (t.status !== "trial" || !t.uid) continue;
+    const em = normEmail(t.email || ""), forced = !!em && now.includes(em);
+    if (!forced && !(t.until && day > t.until)) continue;
+    if (n >= max) { out.push({ status: "next run" }); continue; }
+    n++;
+    try {
+      const b = await getBill(env, t.uid);
+      if (b.status !== "trial" || b.subscriptionId || b.mpId || b.ppSubId) {   // they joined (or Noa changed it): just fix Noa's list
+        const st = ["active", "grace", "canceling", "pending"].includes(b.status) ? "joined" : (b.status || "trial-ended");
+        await trialLog(env, t.uid, { status: st }); out.push({ status: st }); if (forced) doneNow.push(em); continue;
+      }
+      const role = plain(await fs(env, "GET", `roles/${t.uid}`)) || {};
+      const kept = role.keepClub === true || keep.includes(em) || freeList.includes(em);
+      if (!kept) await removeClub(env, t.uid);
+      const status = kept ? "trial-kept" : "trial-ended";
+      await saveBill(env, t.uid, { status });
+      await trialLog(env, t.uid, { status, ended: Date.now() });
+      await trackerRow(env, { email: b.email || em, status, note: kept ? "Kept in the club by Noa." : "" });
+      out.push({ status }); if (forced) doneNow.push(em);
+    } catch (e) { out.push({ error: String(e.message).slice(0, 120) }); await logErr(env, "end trials", e.message); }
+  }
+  if (doneNow.length) { const m2 = (await getJ(env, TEACHER, "t-hubmeta")) || {}; m2.endTrialsNow = (m2.endTrialsNow || []).filter((x) => !doneNow.includes(normEmail(x))); await setJ(env, TEACHER, "t-hubmeta", m2); }
+  return { ended: out.filter((x) => x.status === "trial-ended").length, kept: out.filter((x) => x.status === "trial-kept").length, joined: out.filter((x) => x.status === "joined").length,
+    waiting: out.filter((x) => x.status === "next run").length, errors: out.filter((x) => x.error).length };
+}
 // Trials Noa gave by hand (before Hibi had its own trial button): t-hubmeta.manualTrials = [{email, until: "YYYY-MM-DD" (last day), start?, len?}].
 // Each becomes a real Hibi trial once: the "Your membership" card with "Stay in the club", and the nightly check ends it the day after "until".
 async function manualTrials(env) {
@@ -814,20 +855,7 @@ async function nightly(env) {
     const uid = d.name.split("/").pop(); let b = plain(d);
     try {
       { const done = await pendingSync(env, uid, b); if (done) { out.push({ uid, status: done }); b = await getBill(env, uid); } }
-      if (b.status === "trial" && !b.subscriptionId) {
-        if (b.trialUntil && today() > b.trialUntil) {
-          // if Noa changed this person's club setting himself after the trial began (e.g. they paid another way), leave it
-          const role = plain(await fs(env, "GET", `roles/${uid}`)) || {};
-          const kept = role.at && b.trialStart && role.at > b.trialStart && role.club === true;
-          if (!kept) await removeClub(env, uid);
-          const status = kept ? "trial-kept" : "trial-ended";
-          await saveBill(env, uid, { status });
-          await trialLog(env, uid, { status, ended: Date.now() });
-          await trackerRow(env, { email: b.email, status, note: kept ? "Kept in the club by Noa." : "" });
-          out.push({ uid, status });
-        }
-        continue;
-      }
+      if (b.status === "trial" && !b.subscriptionId) continue;   // ended trials: endTrials (its own hourly run, see below)
       if (b.provider !== "paypal" && b.subscriptionId && !sameEnv(env, b)) {   // a Flow sandbox test from before going live: clear it so no fake membership shows
         if (b.status !== "none") { await saveBill(env, uid, { status: "none", subscriptionId: null, card: null, paidThrough: null }); out.push({ uid, status: "test cleared" }); }
         continue;
@@ -1068,7 +1096,8 @@ export default {
         case "/api/ytfeed": return json(await ytFeed(env), 200, req);
         case "/api/move-notify": return json(await skoolMoveNotify(env), 200, req);   // sends due Skool-move reminders now (each only once, 10:00–20:59 Chile; counts only)
         case "/api/pending-sweep": return json(await pendingSweep(env), 200, req);
-        case "/api/manual-trials": return json(await manualTrials(env), 200, req);   // only counts, no names (the deploy log is public)   // refreshes the club playlist list now (public videos only, no personal data)
+        case "/api/manual-trials": return json(await manualTrials(env), 200, req);
+        case "/api/end-trials": return json(await endTrials(env), 200, req);   // only counts, no names (the deploy log is public)   // only counts, no names (the deploy log is public)   // refreshes the club playlist list now (public videos only, no personal data)
         case "/api/subscribe": return await subscribe(env, req, url);
         case "/api/card-return": return await cardReturn(env, req, url);
         case "/api/cancel": return await cancel(env, req);
@@ -1116,5 +1145,7 @@ export default {
       return json({ error: "Something went wrong with the payment helper. Please try again, or message Noa." , detail: String(e.message).slice(0, 200) }, 500, req);
     }
   },
-  async scheduled(event, env, ctx) { ctx.waitUntil(Promise.all([manualTrials(env).catch((e) => console.log("manual trials", e.message)).then(() => event.cron === "0 9 * * *" ? nightly(env) : unreadMail(env).catch((e) => console.log("unread mail", e.message)).then(() => pendingSweep(env)).catch((e) => console.log("pending sweep", e.message)).then(() => skoolMoveNotify(env)).catch((e) => console.log("move notify", e.message)).then(() => calSync(env)).catch((e) => console.log("calendar", e.message))), ytFeed(env)])); },
+  async scheduled(event, env, ctx) {
+    if (event.cron === "7 * * * *") { ctx.waitUntil(endTrials(env).catch((e) => logErr(env, "end trials", e.message))); return; }   // its own run = its own request budget
+    ctx.waitUntil(Promise.all([manualTrials(env).catch((e) => console.log("manual trials", e.message)).then(() => event.cron === "0 9 * * *" ? nightly(env) : unreadMail(env).catch((e) => console.log("unread mail", e.message)).then(() => pendingSweep(env)).catch((e) => console.log("pending sweep", e.message)).then(() => skoolMoveNotify(env)).catch((e) => console.log("move notify", e.message)).then(() => calSync(env)).catch((e) => console.log("calendar", e.message))), ytFeed(env)])); },
 };

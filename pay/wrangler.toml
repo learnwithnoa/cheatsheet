@@ -11,4 +11,4 @@ YT_PLAYLIST = "PLGcDEByiGa7g"   # Noa's English Club playlist on YouTube (the he
 FIREBASE_API_KEY = "AIzaSyAPhkFh-6mMzlILQh_-RVq6aJJ2o2Q7Raw"
 
 [triggers]
-crons = ["0 9 * * *", "23 * * * *"]   # 6:00 Chile time: check payments · every hour: email people about messages unread for 12 h
+crons = ["0 9 * * *", "23 * * * *", "7 * * * *"]   # 6:00 Chile time: check payments · every hour: email people about messages unread for 12 h · every hour at :07: end free trials whose last day has passed
