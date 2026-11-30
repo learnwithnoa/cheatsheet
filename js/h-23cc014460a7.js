@@ -918,11 +918,23 @@ function fcList(){
   if(fcSet==="pick"){ const p=new Set(fcPick); return l.filter(x=>p.has(x.id)); }
   return l;
 }
+/* Nov 30 2026 (Noa): every other use of a word (its pills in My notebook) is its own flashcard too; the card says which part of speech
+   it tests, and the back can show the word's other uses. Card ids: the word's id, or id~1, id~2… for its other uses. */
+function fcUsesOf(x){ return (!(window.csBeginnerOn&&window.csBeginnerOn())&&Array.isArray(x.senses))?x.senses.filter(s=>s&&s.def):[]; }
+function fcPosOf(x,s,us){ if(!s) return String(x.pos||"").trim(); const p=String(s.pos||"").trim(); return (!p||p===String(x.pos||"").trim()||us.filter(o=>o.pos===p).length>1)?"other meaning":p; }
+function fcExpand(l){ const out=[]; l.forEach(x=>{ const us=fcUsesOf(x); out.push(us.length?Object.assign({},x,{_base:x,_ui:0,_pos:fcPosOf(x,null,us)}):x);
+  us.forEach((s,i)=>out.push({id:x.id+"~"+(i+1),w:s.w||x.w,m:s.es||"",def:s.def,e:s.ex||"",t:x.t,_base:x,_ui:i+1,_pos:fcPosOf(x,s,us)})); }); return out; }
+function fcCards(){ let c=fcExpand(fcSet==="hard"?allWords().filter(x=>x.w):fcList()); if(fcSet==="hard") c=c.filter(y=>y.id in fcStats&&fcStats[y.id]<=1); return c; }
+let fcUsesOpen=false;
+function fcUsesHTML(x){ const b=x._base; if(!b) return ""; const us=fcUsesOf(b); if(!us.length) return "";
+  const rows=[{pos:fcPosOf(b,null,us),w:b.w,m:b.m,def:b.def,i:0}].concat(us.map((s,i)=>({pos:fcPosOf(b,s,us),w:s.w||b.w,m:s.es,def:s.def,i:i+1}))).filter(r=>r.i!==x._ui);
+  return '<span class="fc-uses"><span role="button" tabindex="0" class="fc-uses-btn" data-fcuses aria-expanded="'+fcUsesOpen+'">🔀 Other uses of “'+esc(b.w)+'” ('+rows.length+') '+(fcUsesOpen?'▴':'▾')+'</span>'+
+    (fcUsesOpen?'<span class="fc-uses-l">'+rows.map(r=>'<span class="fc-use">'+(r.pos?'<span class="pos">'+esc(r.pos)+'</span> ':'')+'<b>'+esc(r.w)+'</b>'+(r.m?' · '+esc(r.m):'')+(r.def?'<small>'+esc(r.def)+'</small>':'')+'</span>').join("")+'</span>':'')+'</span>'; }
 function fcSetMode(m){ fcSet=m; try{ localStorage.setItem("cs-fcset",m); }catch(e){} fcOrder=[]; fcShuffle(); renderFlash(); }
 const FC_EMPTY={new20:"",week:"You haven't saved any words in the last 7 days. Add a few on your <b>Home</b> page, or practice a different set.",
   hard:"No hard words yet. Words you mark <b>✗ Didn't know</b> show up here, so you can practice just those.",
   pick:"You haven't picked any words yet. Go to <b>My notebook</b>, tap <b>Choose words</b>, tick the ones you want and press <b>Practice these</b>."};
-function fcShuffle(){ const l=fcList(); fcOrder=l.map(x=>x.id).sort(()=>Math.random()-.5).sort((a,b)=>fcBoxOf(a)-fcBoxOf(b)); fcIdx=0; fcFlipped=false; }
+function fcShuffle(){ const l=fcCards(); fcOrder=l.map(x=>x.id).sort(()=>Math.random()-.5).sort((a,b)=>fcBoxOf(a)-fcBoxOf(b)); fcIdx=0; fcFlipped=false; }
 /* tap words on the back of a flashcard to save them (tap neighbours to make a phrase) */
 let fcSel=[];
 function fcToks(t){ return t.split(/(\s+)/).map(p=>/\S/.test(p)?'<span class="fc-tok" data-tok>'+p+'</span>':p).join(""); }
@@ -935,6 +947,8 @@ function fcPaintSel(){
   bar.hidden=false; bar.innerHTML='<span class="fc-pick-w">“'+esc(fcClean(phrase))+'”</span><span role="button" tabindex="0" class="fc-pick-add" data-fcadd>+ Save to My notebook</span><span role="button" tabindex="0" class="fc-pick-x" data-fcclear aria-label="Clear">×</span>';
 }
 fcBack.addEventListener("click",e=>{
+  if(e.target.closest("[data-fcuses]")){ e.stopPropagation(); e.preventDefault(); fcUsesOpen=!fcUsesOpen; renderFlash(); return; }
+  if(e.target.closest(".fc-uses-l")){ e.stopPropagation(); return; }
   const tok=e.target.closest("[data-tok]"), add=e.target.closest("[data-fcadd]"), clr=e.target.closest("[data-fcclear]");
   if(!tok&&!add&&!clr) return;
   e.stopPropagation(); e.preventDefault();
@@ -949,7 +963,7 @@ fcBack.addEventListener("click",e=>{
   fcPaintSel();
 },true);
 function renderFlash(){
-  const all=allWords().filter(x=>x.w), list=fcList();
+  const all=allWords().filter(x=>x.w), list=fcCards();
   document.querySelectorAll("[data-fcset]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.fcset===fcSet)));
   const pn=new Set(all.map(x=>x.id)); document.getElementById("fcPickN").textContent=fcPick.filter(i=>pn.has(i)).length?"("+fcPick.filter(i=>pn.has(i)).length+")":"";
   document.querySelector(".fc-set").hidden=!all.length;
@@ -963,10 +977,11 @@ function renderFlash(){
   fcOrder=fcOrder.filter(i=>ids.has(i)); list.forEach(x=>{ if(!fcOrder.includes(x.id)) fcOrder.push(x.id); });
   if(fcIdx>=fcOrder.length) fcIdx=0;
   const x=list.find(y=>y.id===fcOrder[fcIdx]);
-  const en='<b>'+esc(x.w)+'</b>', es='<b>'+esc(x.m||"(no translation yet)")+'</b>';
-  const ex=(x.def?'<small class="fc-def">'+(x.pos?'<span class="pos">'+esc(x.pos)+'</span> ':'')+esc(x.def)+'</small>':'')+(x.e?'<i>'+esc(x.e)+'</i>':'')+(x.n?'<small class="fc-note">📝 '+esc(x.n)+'</small>':'');
+  const fpos=x._pos||"", posTag=fpos?'<span class="fc-pos">'+esc(fpos)+'</span>':'';
+  const enB='<b>'+esc(x.w)+'</b>', esB='<b>'+esc(x.m||"(no translation yet)")+'</b>', en=enB+posTag, es=esB+posTag;
+  const ex=(x.def?'<small class="fc-def">'+(x.pos&&!x._base?'<span class="pos">'+esc(x.pos)+'</span> ':'')+esc(x.def)+'</small>':'')+(x.e?'<i>'+esc(x.e)+'</i>':'')+(x.n?'<small class="fc-note">📝 '+esc(x.n)+'</small>':'');
   fcFront.innerHTML= fcSpanishFirst? es : en;
-  fcBack.innerHTML= (fcSpanishFirst? en : es) + ex.replace(/(<small class="fc-def">(?:<span class="pos">[^<]*<\/span> )?)([^<]*)(<\/small>)/,(m,a,b,c)=>a+fcToks(b)+c).replace(/<i>([^<]*)<\/i>/,(m,b)=>'<i>'+fcToks(b)+'</i>') + '<span class="fc-pickbar" id="fcPickBar" hidden></span>';
+  fcBack.innerHTML= (fcSpanishFirst? enB : esB) + ex.replace(/(<small class="fc-def">(?:<span class="pos">[^<]*<\/span> )?)([^<]*)(<\/small>)/,(m,a,b,c)=>a+fcToks(b)+c).replace(/<i>([^<]*)<\/i>/,(m,b)=>'<i>'+fcToks(b)+'</i>') + fcUsesHTML(x) + '<span class="fc-pickbar" id="fcPickBar" hidden></span>';
   fcSel=[];
   fcBack.hidden=!fcFlipped; fcHint.textContent= fcFlipped? "Did you know it? · Tap any word to save it" : "Tap to flip";
   document.getElementById("fcAnswer").hidden=!fcFlipped;
@@ -977,7 +992,7 @@ function renderFlash(){
   document.getElementById("fcDir").textContent= fcSpanishFirst? "Start in English" : "Start in Spanish";
 }
 function fcAnswer(knew){
-  const id=fcOrder[fcIdx]; if(!id) return;
+  const id=fcOrder[fcIdx]; if(!id) return; fcUsesOpen=false;
   if(knew){ fcStats[id]=Math.min(5,fcBoxOf(id)+1); fcIdx++; }
   else { fcStats[id]=0; fcOrder.splice(fcIdx,1); fcOrder.splice(Math.min(fcIdx+3,fcOrder.length),0,id); }
   LS.set("ncs-fc",fcStats);
@@ -5499,7 +5514,8 @@ document.addEventListener("click",e=>{ if(e.target.closest("[data-welcome]")) op
 const CHANGELOG=[
   {id:"2026-1130-uses", date:"November 30, 2026", title:"Every use of a word, already saved", items:[
     ["🔀","Other uses are part of your word","when a word has more than one use (like <i>fart</i> as a noun and a verb), the pills on its card in <b>My notebook</b> show each use with the same details: how to say it, Spanish, meaning and example. No need to save it again.","words"],
-    ["✍️","Your own sentence for each use","tap <b>✍️ Write my own sentence</b> under any use to practice that meaning too.","words"]
+    ["✍️","Your own sentence for each use","tap <b>✍️ Write my own sentence</b> under any use to practice that meaning too.","words"],
+    ["🃏","Flashcards for every use","each use gets its own flashcard, with a tag that says which one it tests (noun, verb…). Flip it and tap <b>🔀 Other uses</b> to see the rest.","quiz"]
   ]},
   {id:"2026-1130-summer", date:"November 30, 2026", aud:"club", title:"Club summer schedule", items:[
     ["☀️","Word Up Thursday is taking a break","For the next few months the club runs on a summer schedule: <b>Deep Dive Monday</b>, <b>Wildcard Wednesday</b> and <b>Free Talk Friday</b>. You still get new vocabulary and expressions in every class, and Thursday recordings stay in the Library.","club"],

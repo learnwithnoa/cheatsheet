@@ -538,7 +538,8 @@ s=open(p,encoding="utf-8").read()
 if '2026-1130-uses' not in s:
     s=s.replace(a,a+'''  {id:"2026-1130-uses", date:"November 30, 2026", title:"Every use of a word, already saved", items:[
     ["🔀","Other uses are part of your word","when a word has more than one use (like <i>fart</i> as a noun and a verb), the pills on its card in <b>My notebook</b> show each use with the same details: how to say it, Spanish, meaning and example. No need to save it again.","words"],
-    ["✍️","Your own sentence for each use","tap <b>✍️ Write my own sentence</b> under any use to practice that meaning too.","words"]
+    ["✍️","Your own sentence for each use","tap <b>✍️ Write my own sentence</b> under any use to practice that meaning too.","words"],
+    ["🃏","Flashcards for every use","each use gets its own flashcard, with a tag that says which one it tests (noun, verb…). Flip it and tap <b>🔀 Other uses</b> to see the rest.","quiz"]
   ]},
 ''',1)
     open(p,"w",encoding="utf-8").write(s)

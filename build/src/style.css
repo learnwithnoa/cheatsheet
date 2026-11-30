@@ -2371,3 +2371,15 @@ html:not(.cs-inclub) #clList [data-aud="club"]{display:none!important}
 .wcard .wown-btn{display:block;width:100%;border-top:0;border-right:0;border-bottom:0;box-shadow:none;text-align:left;font:inherit;font-size:14.5px;color:inherit;cursor:pointer}
 .wcard .wown-use{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;align-items:center}
 .wcard .wown-in{flex:1 1 200px;min-width:0;font:inherit;font-size:14.5px;padding:7px 10px;border-radius:10px;border:1px solid var(--line,#ccd);background:var(--card,#fff);color:inherit}
+
+/* Nov 30 2026: flashcards for a word's other uses: which part of speech the card tests + "Other uses" on the back */
+.fc-pos{display:block;width:max-content;margin:8px auto 0;font:700 11.5px var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--royal);background:color-mix(in srgb,var(--royal) 12%,var(--surface));border-radius:999px;padding:3px 10px}
+.fc-back .fc-pos{margin-top:4px}
+.fc-uses{display:block;margin-top:8px}
+.fc-uses-btn{display:inline-block;font:700 13px var(--body);color:var(--royal);background:none;border:1.5px solid color-mix(in srgb,var(--royal) 35%,transparent);border-radius:999px;padding:4px 12px;cursor:pointer}
+.fc-uses-btn:focus-visible{outline:3px solid var(--bright)}
+.fc-uses-l{display:flex;flex-direction:column;gap:6px;margin-top:8px;text-align:left;cursor:default}
+.fc-use{display:block;padding:8px 10px;border-radius:10px;background:color-mix(in srgb,var(--royal) 6%,var(--surface));font-size:14px;color:var(--ink)}
+.fc-use .pos{display:inline-block;font:700 10.5px var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--royal);background:color-mix(in srgb,var(--royal) 12%,var(--surface));border-radius:6px;padding:1px 6px;vertical-align:1px;margin-right:4px}
+.fc-back .fc-use b{font-size:14.5px;color:var(--ink)}
+.fc-use small{display:block;margin-top:2px;font-size:13px;color:var(--muted)}
