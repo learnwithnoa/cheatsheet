@@ -225,6 +225,7 @@ details.logc>form{margin:0 10px 10px!important}
 @media (max-width:640px){header .tag,#saving{display:none}.top{gap:8px;padding:8px 12px}.brand span{font-size:18px}header .btn{padding:6px 10px;font-size:13px}}
 @media (max-width:480px){header .bt-l{display:none}}
 .tint{--k:var(--c-sky);background:color-mix(in srgb,var(--k) 14%,var(--surface));border:1.5px solid color-mix(in srgb,var(--k) 45%,var(--line))}
+.emt-wrap{display:grid;gap:12px;margin-top:6px}.emt{border:1px solid var(--line,#ddd);border-radius:14px;padding:14px 16px;line-height:1.5}.emt p{margin:6px 0}.emt-hd{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:4px}.emt-lv{background:var(--c-pink);color:#fff;border-radius:99px;padding:1px 9px;font-size:12px;font-weight:800}.emt-hd .linkb{margin-left:auto}.emt-l{font-weight:800;margin:10px 0 2px}.emt-f{margin:0;padding-left:20px}.emt-f li{margin:4px 0}.emt-old>summary{cursor:pointer;font-weight:700;padding:8px 0}.emt-old .emt{opacity:.92}
 .k-green{--k:var(--c-green)}.k-amber{--k:var(--c-amber)}.k-sky{--k:var(--c-sky)}.k-violet{--k:var(--c-violet)}.k-pink{--k:var(--c-pink)}.k-teal{--k:var(--c-teal)}.k-coral{--k:var(--c-coral)}.k-red{--k:var(--c-red)}
 .kc{color:var(--k)}
 h1.hubt{background:linear-gradient(90deg,var(--c-sky),var(--c-violet) 45%,var(--c-pink));-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -690,7 +691,7 @@ function alertsFor(s) {
     const dl = deadline(p, st.first); if (dl) { const d = days(today(), dl); if (d < 0 && st.left > 0) out.push({ lvl: "bad", i: "⏰", t: `${s.name}: pack expired ${fmtShort(dl)} with ${st.left} ${p.unit} unused` }); else if (d >= 0 && d <= 7 && st.left > 0) out.push({ lvl: "warn", i: "⏰", t: `${s.name}: pack ends ${fmtShort(dl)} (${d === 0 ? "today" : d === 1 ? "tomorrow" : "in " + d + " days"}), ${st.left} ${p.unit} left` }); }
   }
   tzReminders(s, today(), 21, 2).forEach(r => out.push({ kind: "tz", lvl: "warn", i: "🕐", t: r.text }));
-  if (s.map && Array.isArray(s.map.reviews)) { const due = s.map.reviews.filter(d => !(s.map.reviewed || []).includes(d)).find(d => days(today(), d) <= 3); if (due) out.push({ kind: "map", lvl: "info", i: "🗺️", t: `${s.name}: revisit the English Map together (${days(today(), due) < 0 ? "was due " : "due "}${fmtShort(due)}). Look back at the 1-month goal and the 3 focus areas.`, due }); }
+  if (s.map && Array.isArray(s.map.reviews)) { const due = s.map.reviews.filter(d => !(s.map.reviewed || []).includes(d)).find(d => days(today(), d) <= 3); if (due) out.push({ kind: "map", lvl: "info", i: "🗺️", t: `${s.name}: revisit the English Map together (${days(today(), due) < 0 ? "was due " : "due "}${fmtShort(due)}). Look back at the goals and the 3 focus areas.`, due }); }
   const lc = lastClass(s); if (lc && days(lc, today()) >= 14) out.push({ lvl: "info", i: "💤", t: `${s.name}: no class since ${fmtShort(lc)}` });
   return out.map(a => ({ ...a, id: s.id }));
 }
@@ -1029,8 +1030,8 @@ function renderDetail() {
   const s = S_(); const box = $("detail");
   if (!s) { box.innerHTML = ""; return; }
   const p = curPack(s), st = p ? packStats(s, p) : null, en = engagement(s), r = roles[s.id];
-  const links = [`<a class="lkb" href="index.html?viewas=${encodeURIComponent(s.id)}#coaching" title="Opens Hibi showing exactly what ${esc(s.name.split(" ")[0])} sees (read-only)">👁 Their My coaching</a>`, s.map && (s.map.level || s.map.where) ? `<a class="lkb" href="index.html?viewas=${encodeURIComponent(s.id)}#coaching" onclick="try{sessionStorage.setItem('cs-open-map','1')}catch(e){}" title="Opens ${esc(s.name.split(" ")[0])}'s English Map, as they see it (read-only)">🗺️ English Map</a>` : "",emailUI(s) ? `<span class="lkb lkb-em">${emailUI(s)}</span>` : "", s.boleta ? `<button type="button" class="lkb lkb-q" data-copy="${esc(s.boleta)}" title="Copy for the SII">🧾 Boleta ${esc(s.boleta)}</button>` : ""].filter(Boolean).join("");
-  const tabs = TABS.concat(s.other.length ? [["other", "Other tabs", "k-teal"]] : []);
+  const links = [`<a class="lkb" href="index.html?viewas=${encodeURIComponent(s.id)}#coaching" title="Opens Hibi showing exactly what ${esc(s.name.split(" ")[0])} sees (read-only)">👁 Their My coaching</a>`, hasMap(s) ? `<button type="button" class="lkb" data-tab="map" title="${esc(s.name.split(" ")[0])}'s English Maps, right here">🗺️ English Map${(s.mapHist || []).length ? " (" + (1 + s.mapHist.length) + ")" : ""}</button>` : "",emailUI(s) ? `<span class="lkb lkb-em">${emailUI(s)}</span>` : "", s.boleta ? `<button type="button" class="lkb lkb-q" data-copy="${esc(s.boleta)}" title="Copy for the SII">🧾 Boleta ${esc(s.boleta)}</button>` : ""].filter(Boolean).join("");
+  const tabs = TABS.concat(hasMap(s) ? [["map", "🗺️ English Map", "k-pink"]] : [], s.other.length ? [["other", "Other tabs", "k-teal"]] : []);
   box.innerHTML = `<div class="dh"><span class="av${avSync(s)}" style="--av:${avc(s)};width:44px;height:44px;font-size:16px${avIn(s).st}">${avIn(s).html}</span><h2><span class="nm-wrap">${esc(s.name)}${en ? `<sup class="eng-pill ${en.k}" title="Engagement: ${en.lvl} (${esc(en.parts.join(" · "))})">${en.k === "k-green" ? "🔥" : en.k === "k-amber" ? "🙂" : "💤"} ${en.lvl}</sup>` : ""}</span></h2>
     ${(() => { const LV = ["A1", "A2", "A2-B1", "B1", "B1-B2", "B2", "B2-C1", "C1", "C2"], fromLevel = String(s.level || "").toUpperCase().replace(/[–—]/g, "-").replace(/\s+/g, ""), cur = s.cefr || (LV.includes(fromLevel) ? fromLevel : "");
       return `<label class="cefr-pick" title="Their English level (tap to change). Hibi grades their practice for it, and it shows in the Buddy park"><span class="cp-k">Level</span><b>${cur || "Set…"}</b><span class="cp-car" aria-hidden="true">▾</span><select data-f="cefr" aria-label="English level">${(cur ? [] : [""]).concat(LV).map(l => `<option value="${l}" ${cur === l ? "selected" : ""}>${l || "Set level…"}</option>`).join("")}</select></label>`; })()}
@@ -1051,7 +1052,7 @@ function renderDetail() {
     ${(() => { const m = [since(s), s.prevCourses || "", r ? `✓ On Hibi (${r.club === true ? "private + club" : "private student"})${hibiSeen(s) ? " · last active " + new Date(hibiSeen(s) + "T12:00").toLocaleDateString("en-US", { month: "short", day: "numeric" }) : ""}` : "Not linked to a Hibi account yet (links when they sign in with their email)"].filter(Boolean);
       return `<details class="dmeta"><summary>${esc(m[0] || "ℹ️ About")}</summary>${esc(m.slice(1).join(" · "))}</details>`; })()}
     <div class="tabs">${tabs.map(([k, l, c]) => `<button type="button" class="seg ${c}" data-tab="${k}" aria-pressed="${tab === k}">${l}${k === "words" ? ` (${new Set(s.words.map(w => nw(w.w)).concat((appWords[s.id] || []).map(w => nw(w && w.w)))).size})` : ""}</button>`).join("")}</div>
-    <div id="tabBody">${({ classes: tClasses, packs: tPacks, info: tInfo, words: tWords, other: tOther }[tab] || tClasses)(s)}</div>`;
+    <div id="tabBody">${({ classes: tClasses, packs: tPacks, info: tInfo, words: tWords, map: tMap, other: tOther }[tab] || tClasses)(s)}</div>`;
 }
 const packOpts = (s, sel) => `<option value="">— no pack —</option>` + s.packs.slice().reverse().map(p => `<option value="${p.id}" ${sel === p.id ? "selected" : ""}>${esc(p.label.slice(0, 60))}${p.archived ? " (old)" : ""}</option>`).join("");
 const sel = (id, opts, v) => `<select id="${id}">${opts.map(o => `<option ${o === v ? "selected" : ""}>${o}</option>`).join("")}</select>`;
@@ -1233,6 +1234,25 @@ async function wordAct(s, key, kind, vals) {
     if (kind === "del") s.words.splice(i, 1); else Object.assign(w, { w: vals.w, pos: vals.pos, def: vals.def, tr: vals.m, ex: vals.e });
     wEdit = null; save(s, false, kind === "del" ? "Removed a sheet word" : "Edited a sheet word"); renderDetail();
   }
+}
+const hasMap = s => !!(s.map && (s.map.level || s.map.where));
+function mapCard(s, m, cur) {
+  const md = t => esc(t || "").replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>");
+  const next = (m.reviews || []).filter(d => !(m.reviewed || []).includes(d)).sort()[0];
+  return `<div class="emt">
+    ${cur ? `<div class="emt-hd"><b>Current map · ${m.date ? fmtShort(m.date) : "no date"}</b>${m.level ? `<span class="emt-lv">${esc(m.level)}</span>` : ""}` : `<div class="emt-hd">`}${cur ? `<a class="linkb" href="index.html?viewas=${encodeURIComponent(s.id)}#coaching" onclick="try{sessionStorage.setItem('cs-open-map','1')}catch(e){}" title="What ${esc(s.name.split(" ")[0])} sees (read-only)">👁 as they see it</a>` : ""}</div>
+    ${m.where ? `<p>📍 ${md(m.where)}</p>` : ""}
+    ${m.power ? `<p>⭐ <b>${esc(m.power.title || "")}</b>${m.power.quote ? ` · <i>“${esc(m.power.quote)}”</i>` : ""}${m.power.note ? `<br><span class="muted">${md(m.power.note)}</span>` : ""}</p>` : ""}
+    ${(m.focus || []).length ? `<div class="emt-l">🎯 Focus areas</div><ol class="emt-f">${m.focus.map(f => `<li><b>${esc(f.t || "")}</b>${f.said ? ` · <s>${esc(f.said)}</s>` : ""}${f.fix ? ` → ${esc(f.fix)}` : ""}${f.tip ? `<br><span class="muted small">💡 ${md(f.tip)}</span>` : ""}</li>`).join("")}</ol>` : ""}
+    ${(m.route || []).length || m.goal ? `<div class="emt-l">🚀 Route</div><ul class="emt-f">${(m.route || []).map(r => `<li><b>${esc(r.when || "")}:</b> ${esc(r.what || "")}</li>`).join("")}${m.goal ? `<li><b>🏁 Goal:</b> ${esc(m.goal)}</li>` : ""}</ul>` : ""}
+    ${(m.routine || []).length ? `<p class="small">📚 ${m.routine.map(r => `<b>${esc(r.k || "")}</b> ${esc(r.v || "")}`).join(" · ")}</p>` : ""}
+    ${m.how ? `<p class="small">🧭 ${md(m.how)}</p>` : ""}
+    ${(m.reviews || []).length ? `<p class="small muted">🗓️ Check-ins: ${m.reviews.map(d => fmtShort(d) + ((m.reviewed || []).includes(d) ? " ✓" : "")).join(" · ")}${cur && next ? ` · next: <b>${fmtShort(next)}</b>` : ""}</p>` : ""}
+  </div>`;
+}
+function tMap(s) {
+  const old = (s.mapHist || []).slice().sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")));
+  return `<div class="emt-wrap">${mapCard(s, s.map, true)}${old.map(m => `<details class="emt-old"><summary>🗺️ Earlier map · ${m.date ? fmtShort(m.date) : "no date"}${m.level ? " · " + esc(m.level) : ""}</summary>${mapCard(s, m, false)}</details>`).join("")}</div>`;
 }
 function tOther(s) { return s.other.map(o => `<h3>${esc(o.tab)}</h3><div class="tbl"><table><tbody>${o.rows.map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`).join(""); }
 
