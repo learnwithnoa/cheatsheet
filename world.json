@@ -1,6 +1,54 @@
 {
   "days": [
     {
+      "date": "2026-11-30",
+      "by": "claude",
+      "items": [
+        {
+          "k": "celebrate",
+          "emoji": "🏴",
+          "title": "Happy St Andrew's Day, Scotland!",
+          "text": "Today, November 30, is St Andrew's Day, Scotland's national holiday. People enjoy traditional food and go to a ceilidh, a party with Scottish music and dancing, where they dance the night away!",
+          "word": "dance the night away",
+          "mean": "to dance for many hours, until very late",
+          "tr": "bailar toda la noche",
+          "es": "¡Hoy Escocia celebra San Andrés con comida típica, música y baile!",
+          "q": "What is your favourite way to celebrate a holiday in your country?",
+          "link": "https://www.visitscotland.com/see-do/events/st-andrews-day/",
+          "src": "VisitScotland",
+          "kind": "read"
+        },
+        {
+          "k": "space",
+          "emoji": "🌘",
+          "title": "The Moon hides Jupiter, over Chile!",
+          "text": "Today, the Moon passes right in front of Jupiter and hides the giant planet for a short time. Only a narrow path can see it, and it crosses parts of Chile and Argentina! In some places it happens in daylight, so it's tricky to watch.",
+          "word": "tricky",
+          "mean": "difficult, needing care or skill",
+          "tr": "complicado",
+          "es": "¡Hoy la Luna tapa a Júpiter y se puede ver desde partes de Chile!",
+          "q": "What's the most amazing thing you have ever seen in the sky?",
+          "link": "https://starwalk.space/en/news/night-sky-tonight",
+          "src": "Star Walk",
+          "kind": "read"
+        },
+        {
+          "k": "good",
+          "emoji": "🏊",
+          "title": "She swam almost the whole California coast!",
+          "text": "Swimmer Catherine Breed swam about 900 miles along the coast of California, from the Oregon border south toward Mexico. It took her 111 days of swimming, a little every day, with a support team by her side. What a challenge!",
+          "word": "challenge",
+          "mean": "something difficult that tests your strength or skill",
+          "tr": "desafío",
+          "es": "¡Una nadadora recorrió casi toda la costa de California en 111 días!",
+          "q": "What's a big challenge you would love to try one day?",
+          "link": "https://www.globalpositivenewsnetwork.com/good-news-this-week-november-22nd-2026/",
+          "src": "Global Positive News Network",
+          "kind": "read"
+        }
+      ]
+    },
+    {
       "date": "2026-11-29",
       "by": "claude",
       "items": [
