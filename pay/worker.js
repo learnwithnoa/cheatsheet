@@ -572,6 +572,12 @@ async function mpFinalize(env, id, sub) {
   if (upFrom && b.paidThrough && b.paidThrough > paidThrough) paidThrough = b.paidThrough;
   await saveBill(env, uid, { provider: "mp", mpId: id, mpEnv: mpEnv(env), kind, amount, currency: "CLP", card: "Mercado Pago", status: "active",
     paidThrough, graceUntil: null, since: b.since || today(), mpPending: null, mpUpFrom: null, upgraded: upFrom ? today() : (b.upgraded || null) });
+  // a promo price for the first months (t-hubmeta.clubPrices[email].promo {months, then}): the price goes up by itself later (promoRun)
+  if (kind === "m" && !upFrom && !b.promoDone) { try { const lp = await legacyPrice(env, b.email, b.name);
+    if (lp && lp.promo && Number(lp.promo.then) > amount) { const until = addDays(today(), Math.max(1, Number(lp.promo.months) || 2) * 30 - 3);
+      await patch(env, `billing/${uid}`, { promoUntil: until, promoThen: Number(lp.promo.then) });
+      const cur = plain(await fs(env, "GET", "billingConfig/promos")) || {}; const list = JSON.parse(cur.list || "[]").filter((x) => x.uid !== uid);
+      list.push({ uid, until, then: Number(lp.promo.then) }); await patch(env, "billingConfig/promos", { list: JSON.stringify(list) }); } } catch (e) { console.log("promo", e.message); } }
   await grantClub(env, uid, b.name || "");
   if (b.trialUsed && !upFrom) { await trialLog(env, uid, { status: "joined", joined: Date.now() }).catch(() => {}); await trackerRow(env, { email: b.email, status: "joined" }); }
   return uid;
@@ -787,6 +793,26 @@ async function endTrials(env, max = 2) {
   if (doneNow.length) { const m2 = (await getJ(env, TEACHER, "t-hubmeta")) || {}; m2.endTrialsNow = (m2.endTrialsNow || []).filter((x) => !doneNow.includes(normEmail(x))); await setJ(env, TEACHER, "t-hubmeta", m2); }
   return { ended: out.filter((x) => x.status === "trial-ended").length, kept: out.filter((x) => x.status === "trial-kept").length, joined: out.filter((x) => x.status === "joined").length,
     waiting: out.filter((x) => x.status === "next run").length, errors: out.filter((x) => x.error).length };
+}
+// Nov 30 2026: promo prices (e.g. Julian: $25.000 the first 2 months, then $35.000). About 3 days before the first full-price charge,
+// the Mercado Pago subscription's amount goes up to the normal price (runs with endTrials, its own hourly run). Noa tells the member beforehand.
+async function promoRun(env, max = 2) {
+  const cur = plain(await fs(env, "GET", "billingConfig/promos")) || {}, list = JSON.parse(cur.list || "[]"), day = chileNow().day;
+  let n = 0, changed = false; const out = [];
+  for (const p of list) {
+    if (p.done || !p.uid || !p.until || day < p.until) continue;
+    if (n++ >= max) break;
+    try {
+      const b = await getBill(env, p.uid);
+      if (b.provider === "mp" && b.mpId && b.mpEnv === mpEnv(env) && ["active", "grace"].includes(b.status) && b.kind === "m") {
+        await mp(env, "PUT", `/preapproval/${b.mpId}`, { auto_recurring: { transaction_amount: Number(p.then), currency_id: "CLP" } });
+        await saveBill(env, p.uid, { amount: Number(p.then), promoDone: today() }); out.push("raised");
+      } else out.push("skipped");
+      p.done = today(); changed = true;
+    } catch (e) { out.push("error"); await logErr(env, "promo price", e.message); }
+  }
+  if (changed) await patch(env, "billingConfig/promos", { list: JSON.stringify(list) });
+  return out;
 }
 // Trials Noa gave by hand (before Hibi had its own trial button): t-hubmeta.manualTrials = [{email, until: "YYYY-MM-DD" (last day), start?, len?}].
 // Each becomes a real Hibi trial once: the "Your membership" card with "Stay in the club", and the nightly check ends it the day after "until".
@@ -1146,6 +1172,6 @@ export default {
     }
   },
   async scheduled(event, env, ctx) {
-    if (event.cron === "7 * * * *") { ctx.waitUntil(endTrials(env).catch((e) => logErr(env, "end trials", e.message))); return; }   // its own run = its own request budget
+    if (event.cron === "7 * * * *") { ctx.waitUntil(endTrials(env).catch((e) => logErr(env, "end trials", e.message)).then(() => promoRun(env)).catch((e) => logErr(env, "promo price", e.message))); return; }   // its own run = its own request budget
     ctx.waitUntil(Promise.all([manualTrials(env).catch((e) => console.log("manual trials", e.message)).then(() => event.cron === "0 9 * * *" ? nightly(env) : unreadMail(env).catch((e) => console.log("unread mail", e.message)).then(() => pendingSweep(env)).catch((e) => console.log("pending sweep", e.message)).then(() => skoolMoveNotify(env)).catch((e) => console.log("move notify", e.message)).then(() => calSync(env)).catch((e) => console.log("calendar", e.message))), ytFeed(env)])); },
 };
