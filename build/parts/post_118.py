@@ -526,3 +526,10 @@ if '2026-1129-wordfam' not in s:
   ]},
 ''',1)
     open(p,"w",encoding="utf-8").write(s)
+s=open(p,encoding="utf-8").read()
+if '2026-1130-summer' not in s:
+    s=s.replace(a,a+'''  {id:"2026-1130-summer", date:"November 30, 2026", title:"Club summer schedule", items:[
+    ["☀️","Word Up Thursday is taking a break","For the next few months the club runs on a summer schedule: <b>Deep Dive Monday</b>, <b>Wildcard Wednesday</b> and <b>Free Talk Friday</b>. You still get new vocabulary and expressions in every class, and Thursday recordings stay in the Library.","club"]
+  ]},
+''',1)
+    open(p,"w",encoding="utf-8").write(s)
