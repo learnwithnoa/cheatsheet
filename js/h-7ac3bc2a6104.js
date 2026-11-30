@@ -5486,8 +5486,9 @@ document.addEventListener("click",e=>{ if(e.target.closest("[data-welcome]")) op
 /* ---------------- what's new (changelog) ---------------- */
 // Add new entries at the TOP. The popup shows the newest entry once to returning students.
 const CHANGELOG=[
-  {id:"2026-1130-summer", date:"November 30, 2026", title:"Club summer schedule", items:[
-    ["☀️","Word Up Thursday is taking a break","For the next few months the club runs on a summer schedule: <b>Deep Dive Monday</b>, <b>Wildcard Wednesday</b> and <b>Free Talk Friday</b>. You still get new vocabulary and expressions in every class, and Thursday recordings stay in the Library.","club"]
+  {id:"2026-1130-summer", date:"November 30, 2026", aud:"club", title:"Club summer schedule", items:[
+    ["☀️","Word Up Thursday is taking a break","For the next few months the club runs on a summer schedule: <b>Deep Dive Monday</b>, <b>Wildcard Wednesday</b> and <b>Free Talk Friday</b>. You still get new vocabulary and expressions in every class, and Thursday recordings stay in the Library.","club"],
+    ["💻","New: the Focus Room","we're testing a co-working space: <b>Wednesdays at 10:00</b> (Chile time), 90 minutes of working together on Zoom. Cameras on, mics off, with a short chat break in English. The link is on the club page.","club"]
   ]},
   {id:"2026-1129-wordfam", date:"November 29, 2026", title:"Your words: other uses + word family", items:[
     ["🔀","Other uses","words that are used in more than one way (run, a run, run out of…) get little pills on top of their card in <b>My notebook</b>. Tap one to see that use and save it as a new word.","words"],
@@ -5970,16 +5971,24 @@ const CHANGELOG=[
     ["💬","Feedback","send feedback anytime from the bottom of any page.","feedback"]
   ]}
 ];
-const CL_POP=CHANGELOG.find(e=>!e.quiet), CL_LATEST=CL_POP.id; window.__csClLatest=CL_LATEST;
+/* Nov 30 2026 (Noa): entries with aud:"club" are only for club members (and trials): others never see them, in the list or the pop-up */
+const CL_VIS=e=>!e.aud||(e.aud==="club"&&!!window.__csClub);
+const CL_POP0=CHANGELOG.find(e=>!e.quiet), CL_LATEST=CL_POP0.id; window.__csClLatest=CL_LATEST;
+let CL_POP=CHANGELOG.find(e=>!e.quiet&&!e.aud)||CL_POP0;
+const clInClub=()=>{ document.documentElement.classList.toggle("cs-inclub",!!window.__csClub); };
+clInClub(); document.addEventListener("cs-club",clInClub);
 function clItems(e){
   return '<ul class="cl-items">'+e.items.filter(it=>it[3]!=="backup").map(([ic,b,t,go])=>'<li><span class="cl-ic" aria-hidden="true">'+ic+'</span><div><b>'+b+':</b> '+t+(go?' <button class="foot-link cl-go" type="button" '+(go==="music"?'data-openmusic':'data-go="'+go+'"')+'>'+(go==="music"?'Try it':'Open')+' →</button>':'')+'</div></li>').join("")+'</ul>';
 }
 const CL_T=e=>{ const t=Date.parse(e.date); return isNaN(t)?0:t; }, CL_CUT=CL_T(CHANGELOG[0])-14*864e5;
-document.getElementById("clList").innerHTML=CHANGELOG.map((e,i)=>(i>0&&CL_T(e)&&CL_T(e)<CL_CUT?'<div class="cl-old" hidden>':'<div>')+'<article class="card cl-entry"><div class="cl-head"><span class="cl-date">'+e.date+'</span>'+(i===0?'<span class="badge new">latest</span>':'')+'</div><h2 class="cl-title">'+e.title+'</h2>'+clItems(e)+'</article></div>').join("")+'<button type="button" class="swap cl-older" id="clOlder">Show older updates</button>';
+document.getElementById("clList").innerHTML=CHANGELOG.map((e,i)=>{ const au=e.aud?' data-aud="'+e.aud+'"':''; return (i>0&&CL_T(e)&&CL_T(e)<CL_CUT?'<div class="cl-old"'+au+' hidden>':'<div'+au+'>')+'<article class="card cl-entry"><div class="cl-head"><span class="cl-date">'+e.date+'</span>'+(i===0?'<span class="badge new">latest</span>':'')+'</div><h2 class="cl-title">'+e.title+'</h2>'+clItems(e)+'</article></div>'; }).join("")+'<button type="button" class="swap cl-older" id="clOlder">Show older updates</button>';
 (function(){ const b=document.getElementById("clOlder"); if(!document.querySelector("#clList .cl-old")){ b.remove(); return; } b.addEventListener("click",()=>{ document.querySelectorAll("#clList .cl-old").forEach(x=>x.hidden=false); b.remove(); }); })();
 const wn=document.getElementById("whatsnew"), wnBd=document.getElementById("wnBackdrop");
-document.getElementById("wnBody").innerHTML='<p class="cl-date" style="margin:0 0 6px">'+CL_POP.date+' · '+CL_POP.title+'</p>'+clItems(CL_POP);
-function wnWeekly(){ const seen=String(LS.get("ncs-seen-version","")); const out=[]; for(const e of CHANGELOG){ if(e.id===seen) break; if(!e.quiet) out.push(e); if(out.length>=8) break; }
+const wnFill=()=>{ CL_POP=CHANGELOG.find(e=>!e.quiet&&CL_VIS(e))||CL_POP0; document.getElementById("wnBody").innerHTML='<p class="cl-date" style="margin:0 0 6px">'+CL_POP.date+' · '+CL_POP.title+'</p>'+clItems(CL_POP); };
+wnFill();
+/* anything new since they last looked that this person is meant to see? */
+const wnUnseen=()=>{ const seen=String(LS.get("ncs-seen-version","")); for(const e of CHANGELOG){ if(e.id===seen) return false; if(!e.quiet&&CL_VIS(e)) return true; } return true; };
+function wnWeekly(){ const seen=String(LS.get("ncs-seen-version","")); const out=[]; for(const e of CHANGELOG){ if(e.id===seen) break; if(!e.quiet&&CL_VIS(e)) out.push(e); if(out.length>=8) break; }
   if(out.length>1) document.getElementById("wnBody").innerHTML='<p class="cl-date" style="margin:0 0 8px">Your weekly summary · '+out.length+' updates</p>'+out.map(e=>'<h3 class="wn-wk-h">'+e.title+' <small>'+e.date+'</small></h3>'+clItems(e)).join(""); }
 function openWN(){ LS.set("ncs-wnlast",Date.now()); const l=document.getElementById("wnLess"); if(l){ const p=String(LS.get("ncs-wnpref","all")); l.textContent=p==="week"?"Turn these pop-ups off":"See fewer of these"; l.dataset.to=p==="week"?"none":"week"; } wn.hidden=false; wnBd.hidden=false; setTimeout(()=>document.getElementById("wnOk").focus(),30); }
 function closeWN(){ wn.hidden=true; wnBd.hidden=true; LS.set("ncs-seen-version",CL_LATEST); }
@@ -5994,8 +6003,12 @@ document.addEventListener("click",e=>{ if(e.target.closest("[data-openmusic]")){
 if(!LS.get("ncs-welcomed",0)) LS.set("ncs-seen-version",CL_LATEST);
 else if(LS.get("ncs-seen-version","")!==CL_LATEST){
   const wnPref=String(LS.get("ncs-wnpref","all")), wnLast=+LS.get("ncs-wnlast",0)||0;
-  if(document.documentElement.classList.contains("cs-calm")||wnPref==="none"||(wnPref==="week"&&Date.now()-wnLast<7*864e5)){ const f=document.querySelector('footer [data-go="changelog"]'); if(f) f.classList.add("cs-new"); }
-  else { if(wnPref==="week") wnWeekly(); setTimeout(openWN,500); }
+  /* wait until we know if they're in the club (usually instant, from this device's copy), then decide */
+  const wnGo=()=>{ wnFill();
+    if(!wnUnseen()){ LS.set("ncs-seen-version",CL_LATEST); return; }
+    if(document.documentElement.classList.contains("cs-calm")||wnPref==="none"||(wnPref==="week"&&Date.now()-wnLast<7*864e5)){ const f=document.querySelector('footer [data-go="changelog"]'); if(f) f.classList.add("cs-new"); }
+    else { if(wnPref==="week") wnWeekly(); openWN(); } };
+  setTimeout(()=>{ if(window.__csClubKnown) wnGo(); else { let done=false; const go=()=>{ if(done) return; done=true; wnGo(); }; document.addEventListener("cs-club",()=>setTimeout(go,0),{once:true}); setTimeout(go,4000); } },500);
 }
 document.addEventListener("click",e=>{ if(e.target.closest('[data-go="changelog"]')){ LS.set("ncs-seen-version",CL_LATEST); document.querySelectorAll(".cs-new").forEach(x=>x.classList.remove("cs-new")); } });
 })();

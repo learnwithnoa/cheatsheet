@@ -2363,3 +2363,6 @@ html:not(.rd) .wl-card.rd-only{display:none!important}html.rd .wl-card.rd-no{dis
 .wtry-kept{font-weight:700;font-size:13px}
 .wtry-r .swap{align-self:flex-start}
 @media (max-width:480px){.wfam-r{grid-template-columns:1fr;gap:2px}}
+
+/* What's new: club-only entries (aud:"club") are hidden for people who aren't in the club */
+html:not(.cs-inclub) #clList [data-aud="club"]{display:none!important}

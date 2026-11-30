@@ -4466,6 +4466,9 @@ html:not(.rd) .wl-card.rd-only{display:none!important}html.rd .wl-card.rd-no{dis
 .wtry-kept{font-weight:700;font-size:13px}
 .wtry-r .swap{align-self:flex-start}
 @media (max-width:480px){.wfam-r{grid-template-columns:1fr;gap:2px}}
+
+/* What's new: club-only entries (aud:"club") are hidden for people who aren't in the club */
+html:not(.cs-inclub) #clList [data-aud="club"]{display:none!important}
 </style>
 
 <header class="top">
@@ -5795,10 +5798,10 @@ document.addEventListener("click",e=>{ const a=e.target.closest("a.brand"); if(!
   <div class="note-actions"><button class="pill-btn pill-green" type="submit">Save word</button><span class="count kbd-hint">Enter saves · Esc closes</span></div>
 </form>
 
-<script src="js/h-761cb40fde06.js"></script>
+<script src="js/h-7ac3bc2a6104.js"></script>
 <script>
 /* ---- a newer Hibi is online: refresh quietly when it's safe, or offer a button ---- */
-(function(){ const BUILD="20261130115451"; let hiddenAt=0, shown=false;
+(function(){ const BUILD="20261130122417"; let hiddenAt=0, shown=false;
   const busy=()=>!!(window.__csBusy&&window.__csBusy());
   async function latest(){ try{ const r=await fetch("version.json?t="+Date.now(),{cache:"no-store"}); if(!r.ok) return null; const j=await r.json(); return j&&j.v||null; }catch(e){ return null; } }
   function offer(){ if(shown) return; shown=true; const b=document.createElement("div"); b.className="cs-upd"; b.setAttribute("role","status");

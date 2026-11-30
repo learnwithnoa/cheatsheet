@@ -115,6 +115,7 @@ Pages updates about a minute after the push. End commit messages with the attrib
 ## Every change, every time
 
 - Update **What's new** (the `CHANGELOG` list, added in `build/parts/post_118.py`; newest first, short, plain English, member-facing)
+  (club-only news: add `aud:"club"` to the entry, then only club members and trials see it, in the list and the pop-up; Noa, Nov 30 2026)
   and anything else on the site that describes the feature — especially the **"How this page works"** tour. Noa asks for this every time.
 - Check the design on a phone: spacing, text size, nothing cut off, works in light and dark mode.
 - Spanish on Hibi may use ¿ and ¡ (Noa's other Spanish copy never does).

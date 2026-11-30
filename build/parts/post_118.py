@@ -528,8 +528,9 @@ if '2026-1129-wordfam' not in s:
     open(p,"w",encoding="utf-8").write(s)
 s=open(p,encoding="utf-8").read()
 if '2026-1130-summer' not in s:
-    s=s.replace(a,a+'''  {id:"2026-1130-summer", date:"November 30, 2026", title:"Club summer schedule", items:[
-    ["☀️","Word Up Thursday is taking a break","For the next few months the club runs on a summer schedule: <b>Deep Dive Monday</b>, <b>Wildcard Wednesday</b> and <b>Free Talk Friday</b>. You still get new vocabulary and expressions in every class, and Thursday recordings stay in the Library.","club"]
+    s=s.replace(a,a+'''  {id:"2026-1130-summer", date:"November 30, 2026", aud:"club", title:"Club summer schedule", items:[
+    ["☀️","Word Up Thursday is taking a break","For the next few months the club runs on a summer schedule: <b>Deep Dive Monday</b>, <b>Wildcard Wednesday</b> and <b>Free Talk Friday</b>. You still get new vocabulary and expressions in every class, and Thursday recordings stay in the Library.","club"],
+    ["💻","New: the Focus Room","we're testing a co-working space: <b>Wednesdays at 10:00</b> (Chile time), 90 minutes of working together on Zoom. Cameras on, mics off, with a short chat break in English. The link is on the club page.","club"]
   ]},
 ''',1)
     open(p,"w",encoding="utf-8").write(s)
