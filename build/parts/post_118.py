@@ -1,7 +1,7 @@
 # after ext patches: buddy.js cache version + What's new entry for the two new modules
 import sys, re
 p=sys.argv[1]; s=open(p,encoding="utf-8").read()
-s=re.sub(r'buddy\.js\?v=\d+','buddy.js?v=83',s)
+s=re.sub(r'buddy\.js\?v=\d+','buddy.js?v=84',s)
 a='const CHANGELOG=[\n'
 assert s.count(a)==1
 if '2026-1113-mods' not in s:
@@ -540,6 +540,13 @@ if '2026-1130-uses' not in s:
     ["🔀","Other uses are part of your word","when a word has more than one use (like <i>fart</i> as a noun and a verb), the pills on its card in <b>My notebook</b> show each use with the same details: how to say it, Spanish, meaning and example. No need to save it again.","words"],
     ["✍️","Your own sentence for each use","tap <b>✍️ Write my own sentence</b> under any use to practice that meaning too.","words"],
     ["🃏","Flashcards for every use","each use gets its own flashcard, with a tag that says which one it tests (noun, verb…). Flip it and tap <b>🔀 Other uses</b> to see the rest.","quiz"]
+  ]},
+''',1)
+    open(p,"w",encoding="utf-8").write(s)
+s=open(p,encoding="utf-8").read()
+if '2026-1201-seas' not in s:
+    s=s.replace(a,a+'''  {id:"2026-1201-seas", date:"December 1, 2026", title:"Holiday outfits, your choice", items:[
+    ["🎅","Your buddy dresses up for the holidays","in December your study buddy wears a Santa hat. Don't want it? Open your buddy's home and tap <b>Take it off</b> (or turn off <b>🎄 Holiday outfits</b> in ⚙️ Settings). It works for every holiday outfit.","notes"]
   ]},
 ''',1)
     open(p,"w",encoding="utf-8").write(s)

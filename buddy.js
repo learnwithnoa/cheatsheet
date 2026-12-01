@@ -718,6 +718,7 @@ html.cs-calm .ms-scene *{animation:none!important}html.cs-calm .ms-music .ms-dis
 .bd-chip:focus-visible{outline:3px solid var(--bright,#5BD38E)}
 .bd-chip .bd-new{font:800 9.5px var(--mono,monospace);background:#E5533D;color:#fff;border-radius:6px;padding:1px 4px}
 .bd-small{font-size:12.5px;color:var(--muted,#777);margin:6px 0 0;line-height:1.45}
+.bd-seas{margin:8px 0 0}.bd-linkb{background:none;border:0;padding:0;font:inherit;font-weight:700;color:var(--royal,#2563eb);text-decoration:underline;cursor:pointer}
 .bd-prog{margin:4px 0 2px;font-size:13.5px}.bd-gmod{margin:8px 0 2px;font-size:13.5px}.bd-gmod .duel-gear{margin-top:4px}
 .bd-bar{height:9px;border-radius:9px;background:var(--line,#ddd);overflow:hidden;margin:5px 0 8px}
 .bd-bar i{display:block;height:100%;background:var(--green,#2E8B57);border-radius:9px}
@@ -1194,6 +1195,7 @@ html.cs-calm .bd-z{animation:none;opacity:.8}
       const tile = (k, ico, t, sub) => `<button class="bd-tile" type="button" data-sec="${k}"><span class="bd-tile-ico" aria-hidden="true">${ico}</span><b>${t}</b><span>${sub}</span></button>`;
       body = `<div class="bd-name"><input id="bdNameIn" type="text" maxlength="16" value="${esc(nameOf())}" aria-label="Your buddy's name" autocomplete="off"><span class="bd-treats" title="Treats">🍪 ${S.t | 0} / ${MAXT}</span></div>
       <div class="bd-row" style="margin-top:10px"><button class="bd-b go" type="button" data-m="feed">🍪 Feed</button><button class="bd-b" type="button" data-m="pet">✋ Pet</button></div>
+      ${(() => { const se = season(); return se ? `<p class="bd-small bd-seas">${S.seas !== false ? `${se.ico} ${esc(se.name)}: on for the holidays.` : `${se.ico} Holiday outfit off.`} <button class="bd-linkb" type="button" data-seas="${S.seas !== false ? "off" : "on"}">${S.seas !== false ? "Take it off" : "Put it back on"}</button></p>` : ""; })()}
       <div class="bd-lv"><span><b>Level ${l}</b> 💛${l >= 10 ? " · best friends!" : nxt ? ` · next: ${esc(LV_WHAT[l])}` : ""}</span><div class="bd-bar" aria-hidden="true"><i style="width:${pctL}%"></i></div></div>
       <div class="bd-tiles">
         ${tile("wardrobe", "👕", "Wardrobe", "Hats, glasses & more" + nb(newIn(["head", "face", "neck"])))}
@@ -1236,7 +1238,7 @@ html.cs-calm .bd-z{animation:none;opacity:.8}
     } else if (sec === "settings") {
       const se = season();
       body = `<label class="bd-row bd-set"><input type="checkbox" id="bdSnd" ${S.snd !== false ? "checked" : ""}> 🔊 Buddy sounds <span class="bd-small" style="margin:0">(sometimes, when you tap a buddy)</span></label>
-      <label class="bd-row bd-set"><input type="checkbox" id="bdSeas" ${S.seas !== false ? "checked" : ""}> 🗓️ Seasonal outfits${se ? ` <span class="bd-small" style="margin:0">(now: ${se.ico} ${esc(se.name)})</span>` : ` <span class="bd-small" style="margin:0">(Halloween, Christmas, Fiestas Patrias and more)</span>`}</label>
+      <label class="bd-row bd-set"><input type="checkbox" id="bdSeas" ${S.seas !== false ? "checked" : ""}> 🎄 Holiday outfits${se ? ` <span class="bd-small" style="margin:0">(now: ${se.ico} ${esc(se.name)})</span>` : ` <span class="bd-small" style="margin:0">(Halloween, Christmas, Fiestas Patrias and more)</span>`}</label>
       ${document.documentElement.classList.contains("rd") ? (() => { let cur = ""; try { cur = (localStorage.getItem("ncs-tama") || "").replace(/"/g, ""); } catch (e) {}
         const C = [["", "Classic", ""], ["pink", "Pink", "#FF6FB5"], ["lime", "Lime", "#B8E62E"], ["yellow", "Yellow", "#F2D21B"], ["orange", "Orange", "#FF8A3D"], ["mint", "Mint", "#5CE0B0"], ["purple", "Purple", "#A98BFF"], ["black", "Black", "#2A2A2E"], ["white", "White", "#F2F0E8"]];
         let clr = false; try { clr = /1/.test(localStorage.getItem("ncs-tama-clear") || ""); } catch (e) {}
@@ -1347,6 +1349,8 @@ html.cs-calm .bd-z{animation:none;opacity:.8}
     if (mode === "adopt") { draft.n = e.target.value; const b = modal.querySelector('[data-m="adopt"]'); if (b) b.textContent = "Adopt " + (draft.n.trim() || SP[draft.a].name) + "!"; return; }
     S.n = e.target.value.slice(0, 16); save(); const sb = modal.querySelector('.bd-foot [data-m="save"]'); if (sb) sb.textContent = dirty() ? "Save changes" : "Save";
   });
+  /* Dec 1 2026 (Noa): holiday outfits are on by default; one tap in the buddy's home takes them off (or puts them back) */
+  modal.addEventListener("click", e => { const b = e.target.closest("[data-seas]"); if (!b) return; S.seas = b.dataset.seas === "on"; save(); renderModal(); });
   modal.addEventListener("change", e => { if (e.target.id === "bdSnd") { S.snd = e.target.checked; save(); renderModal(); if (S.snd) animalSound(animal(), true); return; } if (e.target.id === "bdSeas") { S.seas = e.target.checked; save(); renderModal(); return; } if (e.target.id === "bdShiny") { S.shiny = e.target.checked; save(); renderModal(); } });
   function toastMsg(t) { if (typeof window.toast === "function") window.toast(t); else say(esc(t), "", 3500); }
 

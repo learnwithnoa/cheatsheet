@@ -5512,6 +5512,9 @@ document.addEventListener("click",e=>{ if(e.target.closest("[data-welcome]")) op
 /* ---------------- what's new (changelog) ---------------- */
 // Add new entries at the TOP. The popup shows the newest entry once to returning students.
 const CHANGELOG=[
+  {id:"2026-1201-seas", date:"December 1, 2026", title:"Holiday outfits, your choice", items:[
+    ["🎅","Your buddy dresses up for the holidays","in December your study buddy wears a Santa hat. Don't want it? Open your buddy's home and tap <b>Take it off</b> (or turn off <b>🎄 Holiday outfits</b> in ⚙️ Settings). It works for every holiday outfit.","notes"]
+  ]},
   {id:"2026-1130-uses", date:"November 30, 2026", title:"Every use of a word, already saved", items:[
     ["🔀","Other uses are part of your word","when a word has more than one use (like <i>fart</i> as a noun and a verb), the pills on its card in <b>My notebook</b> show each use with the same details: how to say it, Spanish, meaning and example. No need to save it again.","words"],
     ["✍️","Your own sentence for each use","tap <b>✍️ Write my own sentence</b> under any use to practice that meaning too.","words"],
