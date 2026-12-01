@@ -47,6 +47,8 @@ Usage:
   HUB_PASSWORD=... python3 hubsync.py club-info '{"schedule":[{"wd":1,"ico":"🧠","name":"Deep Dive Monday","time":"20:00","dur":90,"desc":"...","zoom":"https://..."}],"links":[{"title":"...","url":"https://...","note":"..."}]}'
   HUB_PASSWORD=... python3 hubsync.py access-requests   people asking to join Hibi (Noa approves them on Hibi, Home → 🔔)
   HUB_PASSWORD=... python3 hubsync.py access-sync        approve every existing account · access-add <email> ['Name']   approve one email
+  HUB_PASSWORD=... python3 hubsync.py club-rec-nowords   recordings still missing "Words from this class" · club-rec-board-words <date>   fill them from that class's live board
+      (Noa, Dec 1 2026: EVERY recording gets words: club-add-rec takes "vocab", else uses the live board, else warns; club-board fills them too)
   HUB_PASSWORD=... python3 hubsync.py club-recs   ·   club-add-rec '{"url":"https://youtu.be/…","date":"YYYY-MM-DD","wd":3,"topic":"…","summary":"…"}'
       YouTube recordings in the club Library (wd = weekday of the class: 1 Mon, 3 Wed, 4 Thu, 5 Fri). Skips links already there.
   HUB_PASSWORD=... python3 hubsync.py club-episodes  ·  club-add-episode '{"url":"https://drive.google.com/file/d/…/view","date":"<week Monday>","title":"…","notes":"what we cover","vocab":[{"w":"word","tr":"Spanish","ex":"example"}]}'  ·  club-del-episode <id>
@@ -471,6 +473,38 @@ def _txt(x, n=1200):
     return re.sub(r"[ \t]+", " ", str(x or "")).strip()[:n]
 
 
+# Dec 1 2026 (Noa): every club recording in the Library gets "Words from this class". When there's no vocab yet, take it from that class's
+# saved live board: the word cards (part of speech at the start of the meaning, or a words/expressions/video section), Spanish from
+# "Spanish: …" / "🇨🇱 …", first example sentence.
+_POS = re.compile(r"^\s*(?:🇨🇱[^·]*·\s*)?\(?(noun|verb|adjective|adverb|idiom|phrasal verb|expression|phrase|preposition|interjection|slang)\b", re.I)
+def _board_vocab(tok, date):
+    day = datetime.date.fromisoformat(str(date)[:10]); wd = (day.weekday() + 1) % 7
+    wk = (day - datetime.timedelta(days=day.weekday())).isoformat()
+    r = http("GET", f"{BASE}/clubStats/_boards_" + wk.replace("-", ""), token=tok) or {}
+    try:
+        b = (json.loads(r.get("fields", {}).get("json", {}).get("stringValue") or "{}").get("boards") or {}).get(str(wd)) or {}
+    except ValueError:
+        b = {}
+    out = []
+    for c in b.get("cards") or []:
+        t, mean, sec = (c.get("text") or "").strip(), c.get("meaning") or "", (c.get("section") or "")
+        if not t or c.get("style") == "wrap" or not mean or t.endswith("?") or re.search(r"your task|catch at least", (c.get("example") or "") + mean, re.I):
+            continue
+        if c.get("english") and re.search(r"spanish|🇨🇱", sec, re.I):   # a Spanish/Chilean idiom: the English version is the word to learn
+            out.append({"w": _txt(c["english"], 120), "tr": _txt(t, 200), "ex": _txt(mean.split("\n")[0], 300)}); continue
+        posm = _POS.search(mean) or re.search(r"\((noun|verb|adjective|adverb|idiom|phrasal verb|expression|phrase)", t, re.I)
+        es = re.search(r"Spanish:\s*([^\n]+)", mean) or re.search(r"🇨🇱\s*([^·\n]+)", mean)
+        if not (posm or es or (re.search(r"word|expression|vocab|caught|phrasal|idiom|slang", sec, re.I) and len(t) <= 60)):
+            continue
+        defn = re.sub(r"^\s*(?:🇨🇱[^·]*·\s*)?", "", mean.split("\n")[0]).strip()
+        defn = re.sub(r"^\(?(noun|verb|adjective|adverb|idiom|phrasal verb|expression|phrase)[^·]*·\s*", "", defn, flags=re.I)
+        defn = re.sub(r"^\((?:noun|verbs?|adjective|adverb|idiom|phrasal verb|expression|phrase)\)\s*", "", defn, flags=re.I)
+        if not es and len(defn) > 140: defn = re.split(r"(?<=[.!?])\s", defn)[0]
+        tr = (es.group(1).strip() if es else "") or defn
+        ex = re.split(r"\s+·\s+|\s+/\s+", (c.get("example") or "").strip())[0]
+        w = re.sub(r"\s*\((?:noun|verb|adjective|adverb|idiom|phrasal verb|expression|phrase)[^)]*\)\s*$", "", t, flags=re.I) or t
+        out.append({"w": _txt(w, 120), "tr": _txt(tr, 200), "ex": _txt(ex, 300)})
+    return out[:40]
 def _url(x):
     x = str(x or "").strip()
     return x if re.match(r"^https://", x) else ""
@@ -928,6 +962,10 @@ def main():
             rec["name"] = _txt(d["name"], 80)
         if d.get("diff"):
             rec["diff"] = max(1, min(10, int(d["diff"]))); rec["diffWhy"] = _txt(d.get("diffWhy"), 160)
+        voc = [{k: _txt(v.get(k), n) for k, n in (("w", 120), ("tr", 200), ("ex", 300)) if v.get(k)} for v in (d.get("vocab") or []) if isinstance(v, dict) and _txt(v.get("w"), 120)][:40]
+        voc = voc or _board_vocab(tok, rec["date"])
+        if voc: rec["vocab"] = voc
+        else: print("WARNING: no 'Words from this class' for this recording. Add them now: club-rec-set " + rec["date"] + " '{\"vocab\":[…]}' (from the chat, transcript or recording)", file=sys.stderr)
         lst.append(rec)
         http("PATCH", f"{BASE}/clubStats/_recordings", {"fields": {"uid": {"stringValue": "_recordings"}, "json": {"stringValue": json.dumps({"list": lst}, ensure_ascii=False)}}}, token=tok)
         print(json.dumps({"ok": True, "id": rec["id"], "count": len(lst)})); return
@@ -1022,7 +1060,28 @@ def main():
             weeks = {}
         weeks[wk] = sorted(set((weeks.get(wk) or []) + [wd]))
         http("PATCH", f"{BASE}/clubStats/_boards", {"fields": {"uid": {"stringValue": "_boards"}, "json": {"stringValue": json.dumps({"weeks": weeks})}}}, token=tok)
-        print(json.dumps({"ok": True, "week": wk, "wd": wd, "cards": len(cards), "link": SITE + "#club"})); return
+        # the recording of this class (if it's already in the Library) gets its "Words from this class" from the board when it has none
+        rr = http("GET", f"{BASE}/clubStats/_recordings", token=tok) or {}
+        rl = json.loads(rr.get("fields", {}).get("json", {}).get("stringValue") or "{}").get("list") or []
+        bv = _board_vocab(tok, day.isoformat()); filled = 0
+        for x in rl:
+            if x.get("date") == day.isoformat() and not x.get("vocab") and bv: x["vocab"] = bv; filled += 1
+        if filled:
+            http("PATCH", f"{BASE}/clubStats/_recordings", {"fields": {"uid": {"stringValue": "_recordings"}, "json": {"stringValue": json.dumps({"list": rl}, ensure_ascii=False)}}}, token=tok)
+        print(json.dumps({"ok": True, "week": wk, "wd": wd, "cards": len(cards), "recordingWords": filled, "link": SITE + "#club"})); return
+    if cmd in ("club-rec-nowords", "club-rec-board-words"):
+        # club-rec-nowords: Library recordings still missing "Words from this class" (for the nightly email) · club-rec-board-words <date>: fill them from that class's live board
+        r = http("GET", f"{BASE}/clubStats/_recordings", token=tok) or {}
+        lst = json.loads(r.get("fields", {}).get("json", {}).get("stringValue") or "{}").get("list") or []
+        if cmd == "club-rec-nowords":
+            print(json.dumps([{"date": x.get("date"), "wd": x.get("wd"), "topic": x.get("topic")} for x in lst if not x.get("vocab")], ensure_ascii=False)); return
+        hit = [x for x in lst if x.get("date") == a[1]]
+        v = _board_vocab(tok, a[1])
+        if not hit or not v:
+            raise SystemExit("no recording on that date" if not hit else "no saved live board with words for that date")
+        for x in hit: x["vocab"] = v
+        http("PATCH", f"{BASE}/clubStats/_recordings", {"fields": {"uid": {"stringValue": "_recordings"}, "json": {"stringValue": json.dumps({"list": lst}, ensure_ascii=False)}}}, token=tok)
+        print(json.dumps({"ok": True, "words": [x["w"] for x in v]}, ensure_ascii=False)); return
     if cmd == "club-rec-set":
         # change a Library recording: club-rec-set <id or YYYY-MM-DD> '{"summary":"…","diff":6,"diffWhy":"…","topic":"…"}'
         d = json.loads(a[2]) if not a[2].startswith("@") else json.load(open(a[2][1:], encoding="utf-8"))
