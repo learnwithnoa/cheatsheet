@@ -96,17 +96,24 @@ async function gTokenAI(env) {
   return d.access_token;
 }
 const AI_MODELS = ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "gemini-3.5-flash"];
+let aiNoVertex = 0;   // the service account has no Vertex AI permission: skip that route for 10 minutes
 async function aiGenerate(env, prompt) {
-  const tok = await gTokenAI(env), proj = aiTokCache.project; let last = "";
-  for (const m of AI_MODELS) {
-    const r = await fetch(`https://aiplatform.googleapis.com/v1/projects/${proj}/locations/global/publishers/google/models/${m}:generateContent`, { method: "POST", headers: { authorization: "Bearer " + tok, "content-type": "application/json" },
-      body: JSON.stringify({ contents: [{ role: "user", parts: [{ text: String(prompt).slice(0, 24000) }] }], generationConfig: { temperature: 0.2 } }) });
-    const d = await r.json().catch(() => ({}));
-    if (r.ok) { const t = ((((d.candidates || [])[0] || {}).content || {}).parts || []).map((p) => p.text || "").join(""); return { text: t.trim(), model: m }; }
-    last = r.status + " " + ((d.error && d.error.message) || "").slice(0, 120);
-    if (r.status === 401 || r.status === 403) break;   // no permission: the other models won't work either
+  const body = JSON.stringify({ contents: [{ role: "user", parts: [{ text: String(prompt).slice(0, 24000) }] }], generationConfig: { temperature: 0.2 } });
+  const proj = JSON.parse(env.FIREBASE_SERVICE_ACCOUNT).project_id, errs = [];
+  const routes = [];
+  if (Date.now() > aiNoVertex) routes.push(["vertex", async (m) => fetch(`https://aiplatform.googleapis.com/v1/projects/${proj}/locations/global/publishers/google/models/${m}:generateContent`, { method: "POST", headers: { authorization: "Bearer " + (await gTokenAI(env)), "content-type": "application/json" }, body })]);
+  // the same Firebase AI service Hibi uses in the browser (paid, then free), called with the web key
+  routes.push(["fb-paid", async (m) => fetch(`https://firebasevertexai.googleapis.com/v1beta/projects/${proj}/locations/global/publishers/google/models/${m}:generateContent`, { method: "POST", headers: { "x-goog-api-key": env.FIREBASE_API_KEY, "content-type": "application/json" }, body })]);
+  routes.push(["fb-free", async (m) => fetch(`https://firebasevertexai.googleapis.com/v1beta/projects/${proj}/models/${m}:generateContent`, { method: "POST", headers: { "x-goog-api-key": env.FIREBASE_API_KEY, "content-type": "application/json" }, body })]);
+  for (const [via, call] of routes) {
+    for (const m of AI_MODELS) {
+      const r = await call(m); const d = await r.json().catch(() => ({}));
+      if (r.ok) { const t = ((((d.candidates || [])[0] || {}).content || {}).parts || []).map((p) => p.text || "").join(""); return { text: t.trim(), model: m, via }; }
+      errs.push(via + " " + r.status + " " + ((d.error && d.error.message) || "").slice(0, 90));
+      if (r.status === 401 || r.status === 403) { if (via === "vertex") aiNoVertex = Date.now() + 600000; break; }   // no permission: the other models won't work either
+    }
   }
-  throw new Error("AI " + last);
+  throw new Error("AI " + errs.join(" | "));
 }
 const aiHits = new Map();   // a few calls a minute per member (per Cloudflare copy; enough to stop runaway loops)
 async function aiRoute(env, req) {
@@ -1186,7 +1193,7 @@ export default {
         case "/api/end-trials": return json(await endTrials(env), 200, req);
         case "/api/promos": { const c = plain(await fs(env, "GET", "billingConfig/promos")) || {}; return json(JSON.parse(c.list || "[]").map((p) => ({ until: p.until, then: p.then, done: p.done || null })), 200, req); }   // no names (the deploy log is public)   // only counts, no names (the deploy log is public)   // only counts, no names (the deploy log is public)   // refreshes the club playlist list now (public videos only, no personal data)
         case "/api/ai": return req.method === "POST" ? await aiRoute(env, req) : json({ error: "POST only" }, 405, req);
-        case "/api/ai-check": { try { const r = await aiGenerate(env, "Reply with the single word OK."); return json({ ok: /ok/i.test(r.text), model: r.model }, 200, req); } catch (e) { return json({ ok: false, error: String(e.message).slice(0, 160) }, 200, req); } }   // deploy log: is the AI route working? (fixed prompt, no data)
+        case "/api/ai-check": { try { const r = await aiGenerate(env, "Reply with the single word OK."); return json({ ok: /ok/i.test(r.text), model: r.model, via: r.via }, 200, req); } catch (e) { return json({ ok: false, error: String(e.message).replace(/projects\/[^\s/'"]+/g, "projects/…").slice(0, 400) }, 200, req); } }   // deploy log: is the AI route working? (fixed prompt, no data)
         case "/api/subscribe": return await subscribe(env, req, url);
         case "/api/card-return": return await cardReturn(env, req, url);
         case "/api/cancel": return await cancel(env, req);
