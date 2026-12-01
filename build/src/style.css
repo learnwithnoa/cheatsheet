@@ -2366,6 +2366,7 @@ html:not(.rd) .wl-card.rd-only{display:none!important}html.rd .wl-card.rd-no{dis
 
 /* What's new: club-only entries (aud:"club") are hidden for people who aren't in the club */
 html:not(.cs-inclub) #clList [data-aud="club"]{display:none!important}
+html:not(.cs-inclub) .hm-clubonly{display:none}
 
 /* Nov 30 2026: own sentence for another use of a word (pills) */
 .wcard .wown-btn{display:block;width:100%;border-top:0;border-right:0;border-bottom:0;box-shadow:none;text-align:left;font:inherit;font-size:14.5px;color:inherit;cursor:pointer}

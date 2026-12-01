@@ -1,0 +1,106 @@
+/* ===== Tech Grunge redesign for Noa's own pages (Private students, Hibi members), Dec 1 2026.
+   Only when the redesign is on for this device (cs-rd=1 → html.rd, set in each page's <head>); otherwise nothing here applies.
+   Same look as Home's redesign: paper + grain, Saira + Space Mono, square corners, ink borders, hard shadows, the pop color. */
+html.rd:not(#_rd){
+  --pop:#F2D21B; --pop-ink:#1A1A1A;
+  --bg:#E8E6DF; --surface:#F3F1EA; --surface-2:#ECEAE3; --line:#B9B5AA; --rule:#1A1A1A;
+  --ink:#1A1A1A; --muted:#55524A; --royal:#1A1A1A; --green:#2E8A4A; --green-soft:#D7EBD9; --red:#C2413A; --sky:#DCD9CF;
+  --gloss:linear-gradient(#1A1A1A,#1A1A1A);
+  --display:"Saira","Lexend",system-ui,sans-serif; --body:"Saira","Lexend",system-ui,sans-serif; --mono:"Space Mono",ui-monospace,Menlo,monospace;
+  --hard:3px 3px 0 var(--rule);
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .6 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");
+  color-scheme:light;
+}
+html.rd:not(#_rd)[data-rdt="night"]{
+  --bg:#0F0F10; --surface:#18181A; --surface-2:#141416; --line:#3A3A38; --rule:#ECECE4;
+  --ink:#ECECE4; --muted:#ABA9A0; --royal:#ECECE4; --green:#6FD08C; --green-soft:#1D3324; --red:#FF7A6E; --sky:#2A2A28;
+  --gloss:linear-gradient(#ECECE4,#ECECE4); --hard:3px 3px 0 rgba(0,0,0,.6);
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .35 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");
+  color-scheme:dark;
+}
+html.rd:not(#_rd)[data-rdt="sepia"]{--bg:#EADCBF;--surface:#F5EAD2;--surface-2:#EFE2C6;--line:#C4AE87;--rule:#3A2916;--ink:#3A2916;--muted:#6B5639;--royal:#3A2916}
+html.rd:not(#_rd)[data-rdt="unicorn"]{--bg:#F2E4EE;--surface:#FBF2F8;--surface-2:#F6EAF2;--line:#D4B6CB;--rule:#2A1A33;--ink:#2A1A33;--muted:#6A5470;--royal:#2A1A33}
+
+/* paper + grain (the grain starts under the top bar, like Home) */
+html.rd,html.rd body{background:var(--bg)!important;color:var(--ink);overscroll-behavior-y:none}
+html.rd body{font-family:var(--body)}
+html.rd body::after{content:"";position:fixed;left:0;right:0;bottom:0;top:var(--rdt-hdr,64px);pointer-events:none;z-index:2147483000;background-image:var(--grain);opacity:.25}
+html.rd[data-rdt="night"] body::after{opacity:.2}
+@media print{html.rd body::after{display:none}}
+
+/* square corners everywhere (photos, avatars and little dots stay round) */
+html.rd body *:not(img):not(svg):not(svg *):not(video):not(iframe):not([class*="avatar"]):not([class*="av-"]):not(.av):not([class*="dot"]):not([class*="buddy"]):not([class*="bd-"]):not([role="switch"]):not([class*="tgl"]):not([class*="toggle"]):not(.adm-sw):not(.adm-sw *){border-radius:0!important}
+
+/* top bar: plain paper, logo on a pop block */
+html.rd header{background:var(--bg)!important;border-bottom:1.5px solid var(--rule)!important;box-shadow:none!important;backdrop-filter:none!important}
+html.rd .brand span{font:300 24px/1 var(--display)!important;letter-spacing:.06em;text-transform:uppercase;background:var(--pop)!important;color:var(--pop-ink)!important;-webkit-text-fill-color:currentColor!important;padding:3px 8px 2px;display:inline-block}
+html.rd .brand small{font:400 10px/1.4 var(--mono)!important;letter-spacing:.08em;color:var(--muted)!important;margin-top:4px}
+html.rd .tag{border-radius:0!important;background:var(--ink)!important;color:var(--bg)!important;font:700 10px var(--mono)!important}
+
+/* headings + text */
+html.rd h1{font:300 clamp(30px,5vw,48px)/1.05 var(--display)!important;text-transform:uppercase;letter-spacing:.01em}
+html.rd h2{font:500 20px var(--display)!important;text-transform:uppercase;letter-spacing:.02em;border-bottom:1.5px solid var(--rule);padding-bottom:4px}
+html.rd h3{font-family:var(--display)!important;font-weight:600}
+html.rd h4{font:700 11px var(--mono)!important;letter-spacing:.08em;text-transform:uppercase}
+html.rd .lede{font:400 12px/1.55 var(--mono)!important;text-transform:uppercase;color:var(--muted)!important}
+html.rd th{font:700 10.5px var(--mono)!important;letter-spacing:.07em;background:var(--surface-2)!important;color:var(--ink)!important;border-bottom:1.5px solid var(--rule)!important}
+html.rd td{border-bottom:1px dotted var(--line)!important}
+html.rd .tbl,html.rd .wtbl{border:1.5px solid var(--rule)!important;box-shadow:var(--hard)}
+
+/* buttons: square, mono caps, ink border; hover = pop color */
+html.rd :is(button,.btn):not(.stu):not(.adm-sw):not([role="switch"]):not([role="tab"]):not(.seg):not(.sortb):not(.tbx *){font:700 12px var(--mono)!important;text-transform:uppercase;letter-spacing:.03em;border:1.5px solid var(--rule)!important;background:var(--surface)!important;color:var(--ink)!important;box-shadow:2px 2px 0 var(--rule);transition:transform .12s,box-shadow .12s,background-color .12s}
+html.rd :is(button,.btn):not(.stu):not(.adm-sw):not([role="switch"]):not([role="tab"]):not(.seg):not(.sortb):hover{background:var(--pop)!important;color:var(--pop-ink)!important;transform:translate(-1px,-1px);box-shadow:3px 3px 0 var(--rule)}
+html.rd :is(button,.btn):active{transform:none!important;box-shadow:none!important}
+html.rd :is(.primary,button.primary,.btn.primary){background:var(--ink)!important;color:var(--bg)!important;box-shadow:3px 3px 0 var(--pop)!important}
+html.rd :is(.primary,button.primary,.btn.primary):hover{background:var(--pop)!important;color:var(--pop-ink)!important;box-shadow:3px 3px 0 var(--rule)!important}
+html.rd :is(button,.btn):disabled{opacity:.45;box-shadow:none;transform:none!important}
+
+/* tabs and segmented choices: ink when chosen */
+html.rd :is([role="tab"],.seg,.sortb){font:700 11.5px var(--mono)!important;text-transform:uppercase;letter-spacing:.03em;border:1.5px solid var(--rule)!important;background:var(--surface-2)!important;color:var(--ink)!important;box-shadow:none!important}
+html.rd :is([role="tab"][aria-selected="true"],.seg[aria-pressed="true"],.sortb[aria-pressed="true"],.sortb.on){background:var(--ink)!important;color:var(--bg)!important}
+html.rd :is([role="tab"],.seg,.sortb):not([aria-selected="true"]):not([aria-pressed="true"]):hover{background:var(--pop)!important;color:var(--pop-ink)!important}
+
+/* inputs */
+html.rd :is(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]),select,textarea){border:1.5px solid var(--rule)!important;background:var(--surface)!important;color:var(--ink)!important;font-family:var(--body);box-shadow:none!important}
+html.rd input[type=search]{font:400 13px var(--mono)!important}
+html.rd :is(input,select,textarea):focus{outline:3px solid var(--pop)!important;outline-offset:1px}
+html.rd :is(input[type=checkbox],input[type=radio]){accent-color:var(--ink)}
+html.rd ::selection{background:var(--pop);color:var(--pop-ink)}
+html.rd :focus-visible{outline:3px solid var(--pop)!important;outline-offset:2px}
+
+/* cards, panels, notes, details */
+html.rd :is(.card,.panel,.note,.recf,.recl,.wtools,.wfix,.stat,.kpi,.alerts,.news-i,.rm-box,.pend,.modal,.dsec){border:1.5px solid var(--rule)!important;background:var(--surface)!important;box-shadow:var(--hard)}
+html.rd :is(.stat,.kpi) b{font:300 30px/1.05 var(--display)!important}
+html.rd :is(.stat,.kpi) span{font:400 10.5px var(--mono)!important;text-transform:uppercase;letter-spacing:.03em;color:var(--muted)!important}
+html.rd details>summary{font-family:var(--display);font-weight:600}
+html.rd details.mcol,html.rd details.logc{border:1.5px dashed var(--rule)!important;background:var(--surface-2)!important}
+html.rd .note .when{font:700 12px var(--mono)!important;text-transform:uppercase;color:var(--ink)!important;background:var(--pop);display:inline-block;padding:1px 6px}
+
+/* the list of students / members */
+html.rd .stu{border:1.5px solid var(--rule)!important;background:var(--surface)!important;box-shadow:2px 2px 0 color-mix(in srgb,var(--rule) 30%,transparent)}
+html.rd .stu:hover{background:var(--surface-2)!important;transform:translate(-1px,-1px);box-shadow:3px 3px 0 var(--rule)}
+html.rd .stu[aria-current="true"]{background:var(--ink)!important;color:var(--bg)!important;box-shadow:3px 3px 0 var(--pop)}
+html.rd .stu[aria-current="true"] :is(.em,.meta,small,span){color:color-mix(in srgb,var(--bg) 78%,transparent)!important}
+html.rd .stu b{font:600 16px var(--display)!important}
+html.rd .stu .meta{font:400 11px var(--mono)!important;text-transform:uppercase}
+
+/* chips, pills, little tags */
+html.rd :is(.chip,.pst,.recl-st,.pk,.cl-nm,.club-t,.inv){border:1px solid var(--rule)!important;font-family:var(--mono)!important;font-size:11px!important;text-transform:uppercase;letter-spacing:.02em}
+
+/* toasts + undo bar */
+html.rd :is(.toast,#undoBar){background:var(--ink)!important;color:var(--bg)!important;border:1.5px solid var(--rule)!important;box-shadow:4px 4px 0 var(--pop)!important;font:700 12px var(--mono)!important;text-transform:uppercase}
+
+/* links */
+html.rd a:not(.btn):not(.brand){color:var(--ink);text-decoration-thickness:1px;text-underline-offset:3px}
+
+/* the coloured tab families (k-green, k-pink…) keep their colour as a thick top line only */
+html.rd :is(.k-green,.k-amber,.k-sky,.k-pink,.k-violet,.k-coral,.k-teal,.k-red)[role="tab"]{border-top-width:4px!important}
+html.rd .k-green[role="tab"]{border-top-color:var(--c-green)!important}html.rd .k-amber[role="tab"]{border-top-color:var(--c-amber)!important}html.rd .k-sky[role="tab"]{border-top-color:var(--c-sky)!important}html.rd .k-pink[role="tab"]{border-top-color:var(--c-pink)!important}html.rd .k-violet[role="tab"]{border-top-color:var(--c-violet)!important}html.rd .k-coral[role="tab"]{border-top-color:var(--c-coral)!important}html.rd .k-teal[role="tab"]{border-top-color:var(--c-teal)!important}
+
+@media (prefers-reduced-motion:reduce){html.rd *{transition:none!important}html.rd :is(button,.btn,.stu):hover{transform:none!important}}
+
+/* the Private students ⇄ Hibi members switch in the top bar */
+html.rd .adm-sw{border:1.5px solid var(--rule)!important;background:var(--surface)!important;padding:2px!important;gap:2px}
+html.rd .adm-sw a{font:700 11.5px var(--mono)!important;text-transform:uppercase;letter-spacing:.03em;color:var(--ink)!important;text-decoration:none!important}
+html.rd .adm-sw a[aria-current="page"]{background:var(--ink)!important;color:var(--bg)!important}
+html.rd .adm-sw a:not([aria-current]):hover{background:var(--pop)!important;color:var(--pop-ink)!important}

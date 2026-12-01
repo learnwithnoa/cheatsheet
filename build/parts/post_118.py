@@ -550,3 +550,13 @@ if '2026-1201-seas' not in s:
   ]},
 ''',1)
     open(p,"w",encoding="utf-8").write(s)
+s=open(p,encoding="utf-8").read()
+if '2026-1201-fix' not in s:
+    s=s.replace(a,a+'''  {id:"2026-1201-fix", date:"December 1, 2026", title:"A more reliable translator", items:[
+    ["🌐","The translator is more reliable","when the smart translator was busy, Hibi only gave a quick translation and word families said \\"Couldn't look that up\\". Now Hibi has a second way to ask, so it works much more often.","translate"]
+  ]},
+  {id:"2026-1201-rec", aud:"club", date:"December 1, 2026", title:"Recordings play with one tap", items:[
+    ["▶️","One tap to watch","in the club Library, tap a class recording and it starts right away.","club"]
+  ]},
+''',1)
+    open(p,"w",encoding="utf-8").write(s)

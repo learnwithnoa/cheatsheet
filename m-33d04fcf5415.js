@@ -487,6 +487,8 @@ function ptShow(t, focus) {
   if (window.__csSettingsOpen) window.__csSettingsOpen(t === "s"); else sp.hidden = t !== "s";
   document.querySelectorAll(".pt-tabs [data-pt]").forEach(b => b.setAttribute("aria-selected", String(b.dataset.pt === t)));
   btn.setAttribute("aria-expanded", "true");
+  /* switching tabs always starts at the top of the window (Noa, Dec 1 2026) */
+  [panel, sp].forEach(el => { try { el.scrollTop = 0; } catch (e) {} });
   if (focus) { const b = (t === "p" ? panel : sp).querySelector('.pt-tabs [data-pt="' + t + '"]'); if (b) b.focus(); }
 }
 function ptOpen() { const sp = $("csPanel"); return !panel.hidden || !!(sp && sp.dataset.pt && !sp.hidden); }
@@ -674,8 +676,21 @@ try { aiPaid = getAI(app, { backend: new AgentPlatformBackend("global"), useLimi
 const aiCount = k => { try { window.csUse && window.csUse(k); } catch (e) {} };
 async function geminiSample(prompt, opts = {}) {
   let lastErr, limited = false; aiCount("ai");
-  const tries = []; if (aiPaid && !window.__csNoPaidAI) MODELS.forEach(m => tries.push([aiPaid, m, true])); MODELS.forEach(m => tries.push([ai, m, false]));
+  const tries = []; if (aiPaid && !window.__csNoPaidAI) MODELS.forEach(m => tries.push([aiPaid, m, true]));
+  tries.push(["helper"]);   /* the pay helper asks Gemini for us without App Check (Dec 1 2026: App Check 403s blocked the paid AI on phones for a day) */
+  MODELS.forEach(m => tries.push([ai, m, false]));
   for (const [inst, name, paid] of tries) {
+    if (inst === "helper") {
+      if (window.__csNoHelperAI || !auth.currentUser || typeof prompt !== "string") continue;
+      try {
+        if (opts.signal && opts.signal.aborted) { const err = new Error("aborted"); err.name = "AbortError"; throw err; }
+        const r = await fetch("https://hibi-pay.learnwithnoa.workers.dev/api/ai", { method: "POST", signal: opts.signal, headers: { "content-type": "application/json", authorization: "Bearer " + await auth.currentUser.getIdToken() }, body: JSON.stringify({ prompt }) });
+        const d = await r.json().catch(() => ({}));
+        if (r.ok && typeof d.text === "string") { aiCount("ai-helper"); if (opts.onText) opts.onText({ text: d.text }); return { text: d.text.trim() }; }
+        aiCount("aih" + r.status); if (r.status === 502 && /40[13]/.test(d.error || "")) window.__csNoHelperAI = true;
+      } catch (e) { if (e && e.name === "AbortError") throw e; aiCount("aih-x"); }
+      continue;
+    }
     try {
       const model = getGenerativeModel(inst, { model: name, generationConfig: { temperature: 0.2 } });
       const res = await model.generateContentStream(prompt);

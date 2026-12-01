@@ -36,7 +36,7 @@ html.rd:not(#_rd)[data-rdt="unicorn"]{
 
 /* paper + grain */
 html.rd body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px}
-html.rd body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:2147483000;background-image:var(--grain);opacity:.34}
+html.rd body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:2147483000;background-image:var(--grain);opacity:.25}
 html.rd[data-rdt="night"] body::after{opacity:.22}
 html.rd ::selection{background:var(--pop);color:var(--pop-ink)}
 html.rd a{color:var(--ink);text-decoration-thickness:1px;text-underline-offset:3px}
@@ -45,6 +45,7 @@ html.rd :focus-visible{outline:3px solid var(--pop);outline-offset:2px;border-ra
 /* top bar */
 html.rd .top{background:var(--bg);border-bottom:1px solid var(--rule)}
 html.rd body::before{background:var(--bg)}
+html.rd,html.rd body{overscroll-behavior-y:none;background-color:var(--bg)}
 /* iPhone Safari blurs the strip under the clock when the topmost fixed layer is see-through (the grain).
    So the grain starts under the top bar, and the top bar + the strip above it are plain paper: Safari tints instead of blurring (Noa, Nov 28 2026) */
 html.rd body::after{top:calc(env(safe-area-inset-top,0px) + var(--hdr-h,61px) + var(--va-h,0px))}
@@ -124,9 +125,9 @@ html.rd[data-rdt="night"] .rdh-hl{color:#0F0F10}
 .rdh-side{flex:2 1 240px;display:flex;flex-direction:column;gap:14px}
 .rdh-tr{display:flex;align-items:center;gap:8px;background:var(--ink);color:var(--bg);min-height:50px;padding:0 12px;font:400 13px var(--mono)}
 .rdh-tr input[type=text]{flex:1;min-width:0;background:transparent!important;border:0!important;box-shadow:none!important;color:inherit!important;font:400 14px var(--mono)!important;padding:12px 0!important}
-.rdh-tr input::placeholder{color:inherit;opacity:.6}
+.rdh-tr input::placeholder{color:inherit;opacity:.88}
 .rdh-tr .p{color:var(--pop)}
-.rdh-tr button{all:unset;cursor:pointer;font:400 10px var(--mono);border:1px solid currentColor;padding:3px 6px}
+.rdh-tr button{all:unset;cursor:pointer;font:700 11px var(--mono);text-transform:uppercase;letter-spacing:.04em;background:var(--pop);color:var(--pop-ink);padding:8px 10px;white-space:nowrap;flex:none}
 html.rd .rdh-note,html.rd .rdh-note *{color:#1A1A1A}
 .rdh-note{position:relative;flex:1;background:#C9DAF5;color:#1A1A1A;padding:16px 14px 12px;transform:rotate(1.4deg);box-shadow:3px 4px 0 rgba(26,26,26,.18);text-decoration:none;display:flex;flex-direction:column;gap:4px;min-height:96px}
 .rdh-note .rdh-tape{background:rgba(217,68,43,.55);left:50%;margin-left:-32px}
@@ -438,12 +439,12 @@ html.rd .pr-back{border-radius:0!important;font:700 12px var(--mono);text-transf
 html.rd.rd #musicBtn,html.rd.rd #clBell{border-radius:0!important;border:1px solid var(--rule)!important;background:transparent!important;box-shadow:none!important}
 html.rd .top [aria-pressed="true"].cs-btn,html.rd .tmr-chip.on,html.rd [data-tmmin].on{border-radius:0}
 /* top bar: one style for every icon button — squares (the avatar too), hover = pop color + a little hard shadow lift */
-html.rd.rd .top :is(#hdrWord,#musicBtn,#themeBtn,#clBell,#tmBtn,#csBtn,#dmTopBtn,#authBtn,#rdBtn,#vaHdr,#tNotif .tn-bell){border-radius:0!important;border:1px solid var(--rule)!important;box-shadow:none!important;transition:transform .12s,box-shadow .12s,background-color .12s}
-html.rd.rd .top :is(#musicBtn,#themeBtn,#clBell,#tmBtn,#csBtn,#dmTopBtn,#authBtn,#rdBtn,#vaHdr,#tNotif .tn-bell){background:var(--surface)!important}
+html.rd.rd .top :is(#searchToggle,#hdrWord,#musicBtn,#themeBtn,#clBell,#tmBtn,#csBtn,#dmTopBtn,#authBtn,#rdBtn,#vaHdr,#tNotif .tn-bell){border-radius:0!important;border:1px solid var(--rule)!important;box-shadow:none!important;transition:transform .12s,box-shadow .12s,background-color .12s}
+html.rd.rd .top :is(#searchToggle,#hdrWord,#musicBtn,#themeBtn,#clBell,#tmBtn,#csBtn,#dmTopBtn,#authBtn,#rdBtn,#vaHdr,#tNotif .tn-bell){background:var(--surface)!important}
 html.rd.rd .top .auth-btn,html.rd.rd .top .auth-btn img,html.rd.rd .top .auth-btn canvas,html.rd.rd .top .auth-btn>*:not(.st-dot):not([class*="dot"]){border-radius:0!important}
-html.rd.rd .top :is(#hdrWord,#musicBtn,#themeBtn,#clBell,#tmBtn,#csBtn,#dmTopBtn,#authBtn,#rdBtn,#vaHdr,#tNotif .tn-bell):not(#_a):hover,html.rd.rd .top :is(#hdrWord,#musicBtn,#themeBtn,#clBell,#tmBtn,#csBtn,#dmTopBtn,#authBtn,#rdBtn,#vaHdr,#tNotif .tn-bell):not(#_a):focus-visible{background:var(--pop)!important;color:var(--pop-ink)!important;transform:translate(-2px,-2px);box-shadow:2px 2px 0 var(--ink)!important}
-html.rd.rd .top :is(#hdrWord,#musicBtn,#themeBtn,#clBell,#tmBtn,#csBtn,#dmTopBtn,#authBtn,#rdBtn,#vaHdr,#tNotif .tn-bell):not(#_a):active{transform:none;box-shadow:none!important}
-@media (prefers-reduced-motion:reduce){html.rd.rd .top :is(#hdrWord,#musicBtn,#themeBtn,#clBell,#tmBtn,#csBtn,#dmTopBtn,#authBtn,#rdBtn,#vaHdr,#tNotif .tn-bell):hover{transform:none}}
+html.rd.rd .top :is(#searchToggle,#hdrWord,#musicBtn,#themeBtn,#clBell,#tmBtn,#csBtn,#dmTopBtn,#authBtn,#rdBtn,#vaHdr,#tNotif .tn-bell):not(#_a):hover,html.rd.rd .top :is(#hdrWord,#musicBtn,#themeBtn,#clBell,#tmBtn,#csBtn,#dmTopBtn,#authBtn,#rdBtn,#vaHdr,#tNotif .tn-bell):not(#_a):focus-visible{background:var(--pop)!important;color:var(--pop-ink)!important;transform:translate(-2px,-2px);box-shadow:2px 2px 0 var(--ink)!important}
+html.rd.rd .top :is(#searchToggle,#hdrWord,#musicBtn,#themeBtn,#clBell,#tmBtn,#csBtn,#dmTopBtn,#authBtn,#rdBtn,#vaHdr,#tNotif .tn-bell):not(#_a):active{transform:none;box-shadow:none!important}
+@media (prefers-reduced-motion:reduce){html.rd.rd .top :is(#searchToggle,#hdrWord,#musicBtn,#themeBtn,#clBell,#tmBtn,#csBtn,#dmTopBtn,#authBtn,#rdBtn,#vaHdr,#tNotif .tn-bell):hover{transform:none}}
 /* buddy home: the settings gear and the close button, clearly visible */
 html.rd .bd-modal .bd-x{border-radius:0!important;color:var(--ink)!important;border:1px solid var(--rule);background:var(--surface);opacity:1}
 html.rd .bd-modal .bd-set-ico{font-size:0!important;width:34px;height:34px;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;padding:0!important}
@@ -862,10 +863,10 @@ html.rd #homeClub .hc-h{position:absolute;top:6px;right:54px;margin:0!important;
 html.rd .bd-zoom button{width:34px!important;height:34px!important;border-radius:0!important;background:var(--surface)!important;border:1px solid var(--rule)!important;color:var(--ink)!important;font:700 17px var(--mono)!important}html.rd .bd-zoom button:hover:not(:disabled){background:var(--pop)!important;color:var(--pop-ink)!important;transform:translate(-1px,-1px);box-shadow:2px 2px 0 var(--rule)}
 html.rd #todayBox > .card,html.rd #todayBox .td-card{padding-top:2px!important;margin-top:0!important}html.rd #todayBox .td-top{margin:0 0 2px!important;padding:0!important;min-height:0!important}html.rd #todayBox > .rd-cbar + *{margin-top:0!important}
 /* Nov 27 2026 (Noa): every pop-up from the top bar looks the same (the Profile look): ink border, hard shadow, square, same size, scrolls inside */
-html.rd :is(#authPanel,#csPanel,#musicPanel,#tmPanel,#clBellPanel,#clDm,#tNotif .tn-box){border:1.5px solid var(--rule)!important;border-radius:0!important;box-shadow:4px 5px 0 color-mix(in srgb,var(--rule) 22%,transparent)!important;background:var(--surface)!important;background-image:none!important;
+html.rd :is(#authPanel,#csPanel,#musicPanel,#tmPanel,#clBellPanel,#clDm .cl-dm,#tNotif .tn-box){border:1.5px solid var(--rule)!important;border-radius:0!important;box-shadow:4px 5px 0 color-mix(in srgb,var(--rule) 22%,transparent)!important;background:var(--surface)!important;background-image:none!important;
  width:min(400px,calc(100vw - 16px))!important;max-width:calc(100vw - 16px)!important;height:min(640px,calc(100dvh - 84px))!important;max-height:calc(100dvh - 84px)!important;overflow-y:auto!important;overscroll-behavior:contain;box-sizing:border-box}
-html.rd[data-rdt="night"] :is(#authPanel,#csPanel,#musicPanel,#tmPanel,#clBellPanel,#clDm,#tNotif .tn-box){box-shadow:4px 5px 0 rgba(0,0,0,.55)!important}
-html.rd :is(#authPanel,#csPanel,#musicPanel,#tmPanel,#clBellPanel,#clDm,#tNotif .tn-box) :is(.qa-x,.nm-x,.tn-x,#authClose,[aria-label="Close"]){border-radius:0!important}
+html.rd[data-rdt="night"] :is(#authPanel,#csPanel,#musicPanel,#tmPanel,#clBellPanel,#clDm .cl-dm,#tNotif .tn-box){box-shadow:4px 5px 0 rgba(0,0,0,.55)!important}
+html.rd :is(#authPanel,#csPanel,#musicPanel,#tmPanel,#clBellPanel,#clDm .cl-dm,#tNotif .tn-box) :is(.qa-x,.nm-x,.tn-x,#authClose,[aria-label="Close"]){border-radius:0!important}
 /* Settings in the redesign (Nov 27 2026): the font choice does nothing here (the redesign has its own fonts), so it's hidden (code kept);
    pop color lives in Settings and the theme menu, not on Home */
 html.rd #csFonts,html.rd #csFontDesc{display:none!important}
@@ -890,8 +891,9 @@ html.rd .wl-step[data-step="0"] .wl-cards{grid-template-columns:repeat(2,1fr)!im
 
 /* word cards: other uses + word family, Tech Grunge (Nov 29 2026) */
 html.rd .wcard.has-uses{margin-top:20px}
-html.rd .wuse{border-radius:0;border:2px solid var(--ink);background:var(--pop);color:var(--pop-ink);font:700 11px/1 var(--mono);letter-spacing:.12em;box-shadow:3px 3px 0 var(--ink)}
-html.rd .wuse.on{background:var(--ink);color:var(--bg);box-shadow:none}
+html.rd .wuse{border-radius:0;border:2px solid var(--ink);background:var(--ink);color:var(--bg);font:700 11px/1 var(--mono);letter-spacing:.12em;box-shadow:none;opacity:.78}
+html.rd .wuse.on{background:var(--pop);color:var(--pop-ink);box-shadow:3px 3px 0 var(--ink);opacity:1;transform:translateY(-2px)}
+html.rd .wuse.on::before{content:"● "}
 html.rd .wuse:hover{border-color:var(--ink);transform:translate(-1px,-1px)}
 html.rd .wuse-foot{border-top:1.5px dashed var(--rule);font:400 11px var(--mono);text-transform:uppercase;letter-spacing:.08em}
 html.rd .wuse-foot .pill-btn,html.rd .wtry .pill-btn{border-radius:0!important;font:700 11px var(--mono)!important;text-transform:uppercase;letter-spacing:.1em}
@@ -909,3 +911,63 @@ html.rd .wtry-v{border-radius:0;border:1.5px solid var(--ink);background:var(--p
 html.rd .wtry-v.ok{background:var(--hl1);color:#111}
 html.rd .wtry-best small,html.rd .wtry-kept{font-family:var(--mono)}
 html.rd.cs-simple .wfam-btn{display:none!important}
+/* Messages = the same window as Notifications (Noa, Dec 1 2026): the overlay itself has no frame, and on phones both sit right under the top bar, 16px from each side */
+html.rd #clDm.cl-dm-ov{background:transparent!important;border:0!important;box-shadow:none!important}
+@media (max-width:700px){
+  html.rd.nm-on #clDm.cl-dm-ov{padding:calc(env(safe-area-inset-top,0px) + var(--hdr-h,61px) + var(--va-h,0px) + 6px) 16px 8px!important}
+  html.rd.nm-on #tNotif .tn-box,html.rd.nm-on #clBellPanel{top:calc(env(safe-area-inset-top,0px) + var(--hdr-h,61px) + var(--va-h,0px) + 6px)!important;left:16px!important;right:16px!important;width:auto!important}
+  html.rd #clDm .cl-dm{width:100%!important;max-width:none!important;height:calc(100dvh - env(safe-area-inset-top,0px) - var(--hdr-h,61px) - var(--va-h,0px) - 20px)!important}
+  html.rd.nm-on #tNotif .tn-box,html.rd.nm-on #clBellPanel{height:calc(100dvh - env(safe-area-inset-top,0px) - var(--hdr-h,61px) - var(--va-h,0px) - 20px)!important;max-height:none!important}
+}
+/* small dialogs (monthly recap, install…) in the redesign (Noa, Dec 1 2026): they open under the top bar like the other windows,
+   so the grain covers all of them, and the × is big and stays visible while the window scrolls */
+html.rd .cs-dlg{top:calc(env(safe-area-inset-top,0px) + var(--hdr-h,61px) + var(--va-h,0px) + 8px)!important;transform:translateX(-50%)!important;max-height:calc(100dvh - env(safe-area-inset-top,0px) - var(--hdr-h,61px) - var(--va-h,0px) - 20px)!important;overscroll-behavior:contain}
+html.rd .cs-dlg-x{position:sticky!important;top:0;float:right;margin:-8px -8px 4px 8px;width:42px!important;height:42px!important;display:grid!important;place-items:center;font:400 28px/1 var(--mono)!important;background:var(--surface)!important;border:1.5px solid var(--rule)!important;color:var(--ink)!important;z-index:3}
+html.rd .cs-dlg-x:hover{background:var(--pop)!important;color:var(--pop-ink)!important}
+html.rd .rc-dlg #rcImg{border-radius:0!important;border:1.5px solid var(--rule);background:var(--bg)!important;box-shadow:6px 7px 0 color-mix(in srgb,var(--rule) 25%,transparent)}
+html.rd .rc-dlg h3{clear:none}
+html.rd .rc-bgs{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+html.rd .rc-bg{border-radius:0!important;border:1px solid var(--rule)!important;background:var(--surface)!important;color:var(--ink)!important;font:700 12px var(--mono)!important;text-transform:uppercase;padding:7px 12px!important;box-shadow:none!important}
+html.rd .rc-bg[aria-pressed="true"]{background:var(--ink)!important;color:var(--bg)!important}
+/* Profile window in the redesign (Noa, Dec 1 2026): one button style, stats as a mono ledger, section labels like the rest of the redesign */
+html.rd #authPanel .auth-who{font:700 15px var(--display)!important;text-transform:uppercase;letter-spacing:.01em;word-break:break-word}
+html.rd #authPanel :is(.auth-npill,#authLinks button,#authStats .note-actions .swap,#authOut){border-radius:0!important;border:1.5px solid var(--rule)!important;background:var(--surface)!important;color:var(--ink)!important;font:700 12px var(--mono)!important;text-transform:uppercase;letter-spacing:.03em;padding:9px 12px!important;box-shadow:2px 2px 0 var(--rule)!important;transition:transform .12s,box-shadow .12s,background-color .12s}
+html.rd #authPanel :is(.auth-npill,#authLinks button,#authStats .note-actions .swap,#authOut):hover{background:var(--pop)!important;color:var(--pop-ink)!important;transform:translate(-1px,-1px);box-shadow:3px 3px 0 var(--rule)!important}
+html.rd #authPanel #authStats .note-actions .swap{background:var(--ink)!important;color:var(--bg)!important;box-shadow:3px 3px 0 var(--pop)!important}
+html.rd #authPanel #authLinks{display:flex;flex-wrap:wrap;gap:8px}
+html.rd #authPanel .auth-photo{border:1px dashed var(--rule)!important;border-radius:0!important;background:var(--surface-2)!important}
+html.rd #authPanel .auth-photo .ap-opts > b{font:700 11px var(--mono)!important;text-transform:uppercase;letter-spacing:.08em}
+html.rd #authPanel .auth-photo .ap-opts > b::before,html.rd #authPanel #authStats h4::before{content:"/ ";opacity:.6}
+html.rd #authPanel .auth-photo label{font-family:var(--body)}
+html.rd #authPanel .auth-status{font:400 11px var(--mono)!important;text-transform:uppercase;color:var(--muted)!important}
+html.rd #authPanel #authStats h4{font:700 11px var(--mono)!important;letter-spacing:.08em;text-transform:uppercase;color:var(--ink)!important;border-bottom:2px solid var(--rule);padding-bottom:5px;margin-bottom:4px}
+html.rd #authPanel #authStats .as-row{display:flex;align-items:baseline;gap:8px;border-bottom:1px dotted var(--line);padding:7px 0;margin:0}
+html.rd #authPanel #authStats .as-row > span{font:400 12px var(--mono)!important;text-transform:uppercase;letter-spacing:.02em;color:var(--muted)!important;flex:1}
+html.rd #authPanel #authStats .as-row > b{font:700 18px var(--display)!important;color:var(--ink)!important;text-align:right}
+html.rd #authPanel #authStats .as-row > b small{display:block;font:400 10px var(--mono);color:var(--muted);text-transform:uppercase}
+/* page tools (💡 Recommend · 🔊 Listen · ☆ Star) in the redesign (Noa, Dec 1 2026): one size, one style, labels always shown, side by side */
+html.rd :is(.rec-bar,.cs-read,.star-btn):not(#_a){display:inline-flex!important;align-items:center;gap:6px;height:36px;box-sizing:border-box;padding:0 12px!important;margin:8px 6px 0 0!important;border-radius:0!important;border:1.5px solid var(--rule)!important;background:var(--surface)!important;color:var(--ink)!important;font:700 11px var(--mono)!important;text-transform:uppercase;letter-spacing:.04em;box-shadow:2px 2px 0 var(--rule)!important;vertical-align:middle;cursor:pointer;float:none!important}
+html.rd :is(.rec-bar,.cs-read,.star-btn):not(#_a) > span:first-child{font-size:15px!important;line-height:1;color:inherit}
+html.rd :is(.rec-bar,.cs-read,.star-btn):not(#_a) .star-txt{display:inline!important}
+html.rd :is(.rec-bar,.cs-read,.star-btn):not(#_a):hover{background:var(--pop)!important;color:var(--pop-ink)!important}
+html.rd .star-btn[aria-pressed="true"]:not(#_a){background:var(--ink)!important;color:var(--bg)!important}
+html.rd .cs-read-row{display:flex;flex-wrap:wrap;align-items:center;gap:0}
+/* phones: menu folders open as a drop-down under the menu row (Noa, Dec 1 2026) */
+@media (max-width:900px){
+  html.rd nav.side .navgroup.nfg > .navbtn{display:none!important}
+  html.rd nav.side .navgroup.nfg > h4{cursor:pointer}
+  html.rd nav.side .navgroup.nfg > h4[aria-expanded="true"]{background:var(--ink)!important;color:var(--bg)!important}
+  html.rd nav.side .navgroup.nfg:has(> .navbtn[aria-current="true"]) > h4{box-shadow:inset 0 -3px 0 var(--pop)}
+}
+.rd-navdrop{position:fixed;left:16px;right:16px;z-index:60;max-height:min(62vh,520px);overflow:auto;overscroll-behavior:contain;background:var(--surface);border:1.5px solid var(--rule);box-shadow:4px 5px 0 color-mix(in srgb,var(--rule) 22%,transparent);padding:6px 0}
+.rd-navdrop .rd-nd-h{font:700 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:6px 14px 8px;border-bottom:2px solid var(--rule);margin-bottom:2px}
+.rd-navdrop button{all:unset;box-sizing:border-box;width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 14px;font:500 16px var(--body);color:var(--ink);border-bottom:1px dotted var(--line);cursor:pointer}
+.rd-navdrop button small{font:700 10px var(--mono);border:1px solid var(--rule);padding:2px 5px}
+.rd-navdrop button:hover,.rd-navdrop button:focus-visible{background:var(--pop);color:var(--pop-ink)}
+.rd-navdrop button[aria-current="true"]{background:var(--ink);color:var(--bg)}
+/* My coaching stats: all three in one row on phones too (no lonely third box) */
+html.rd #v-coaching .ch-stats{grid-template-columns:none!important;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px}
+@media (max-width:480px){html.rd #v-coaching .ch-stat{padding:10px 9px!important;min-width:0}html.rd #v-coaching .ch-stat b{font-size:32px!important}html.rd #v-coaching .ch-stat span{font-size:9.5px!important;letter-spacing:0;overflow-wrap:anywhere}}
+/* teacher pages show Home's top-right buttons through index.html?tb=1: in the redesign that little frame gets the new buttons, but no paper or grain */
+html.rd.tb-mode body::after,html.rd.tb-mode body::before{display:none!important}
+html.rd.tb-mode,html.rd.tb-mode body{background:transparent!important}

@@ -178,7 +178,7 @@
       <div class="rdh-top"><p class="rdh-blurb">Hibi — not just an app, but a daily habit. English you actually use: words you saved, classes you took, mistakes you made on purpose.</p></div>
       <div><div class="rdh-meta"><b>${role}</b><span>--EN--</span><span>--ES--</span><span>${dd(now)}</span></div>
       <div class="rdh-title"><span class="rdh-hl">HIBI</span><small>日々</small></div>${nm?`<div class="rdh-name" aria-label="${esc(nm)}">${[...nm.toUpperCase()].slice(0,10).map(c=>`<span aria-hidden="true">${esc(c)}</span>`).join("")}</div>`:""}</div>
-      <div class="rdh-row"><div class="rdh-tkw">${ticket}${dots}</div><div class="rdh-side"><form class="rdh-tr" data-rdtr="1" role="search"><span class="p" aria-hidden="true">&gt;</span><label class="sr" for="rdTrIn">Translator</label><input type="text" id="rdTrIn" placeholder="translate a word or phrase_" autocomplete="off"><button type="submit">EN⇄ES</button></form>
+      <div class="rdh-row"><div class="rdh-tkw">${ticket}${dots}</div><div class="rdh-side"><form class="rdh-tr" data-rdtr="1" role="search"><span class="p" aria-hidden="true">&gt;</span><label class="sr" for="rdTrIn">Translator</label><input type="text" id="rdTrIn" placeholder="translate a word or phrase_" autocomplete="off"><button type="submit" aria-label="Translate">Translate ↵</button></form>
       ${nt?`<div class="rdh-note"><span class="rdh-tape" aria-hidden="true"></span><b>${esc(nt.k)}</b><span>${esc(nt.x.length>160?nt.x.slice(0,158)+"…":nt.x)}</span>${nt.love?`<button type="button" class="rdh-love" data-rdlove="1" aria-pressed="${nt.love.on}"><span aria-hidden="true">💛</span> ${esc(nt.love.txt)}</button>`:nt.go?`<button type="button" class="rdh-love" data-rdgo="${nt.go}">OPEN →</button>`:""}</div>`:""}</div></div>
       <div class="rdh-stw"><div class="rdh-lab"><span>Stamps ··· where to?</span><span>002—00${st.length+1}</span></div>
       <div class="rdh-stamps">${st.map((x,i)=>`<button type="button" class="rdh-st${x[0]==="sheet"?" dark":""}" data-rd${x[0]==="sheet"?"sheet":"go"}="${x[0]}"${x[0]==="sheet"?' aria-haspopup="dialog"':""}><svg viewBox="0 0 24 24" shape-rendering="crispEdges" aria-hidden="true">${ICO[x[0]]}</svg><span><i>${String(i+2).padStart(3,"0")}</i><b>${x[1]}${x[0]==="sheet"?'<em class="rdh-st-more" aria-hidden="true"> ▾</em>':""}</b></span></button>`).join("")}</div></div>
@@ -235,6 +235,26 @@
     const q=(document.getElementById("rdTrIn")||{}).value||""; if(openTranslator(q)) return; go("translate");
     setTimeout(()=>{ const i=document.getElementById("trIn"), b=document.getElementById("trBtn"); if(i){ i.value=q; i.dispatchEvent(new Event("input",{bubbles:true})); if(q.trim()&&b) b.click(); i.focus(); } },120);
   });
+  /* phones: the menu row's folders (Essentials, Grammar notes…) open as a drop-down under the row, not sideways (Noa, Dec 1 2026) */
+  const PHONE=matchMedia("(max-width:900px)");
+  function navDropClose(){ const d=document.getElementById("rdNavDrop"); if(d) d.remove(); document.querySelectorAll("nav.side .navgroup.nfg > h4[aria-expanded]").forEach(h=>h.setAttribute("aria-expanded","false")); }
+  document.addEventListener("click",e=>{
+    if(!document.documentElement.classList.contains("rd")||!PHONE.matches) return;
+    const h=e.target.closest&&e.target.closest("nav.side .navgroup.nfg > h4");
+    if(!h){ if(!e.target.closest||!e.target.closest("#rdNavDrop")) navDropClose(); return; }
+    e.preventDefault(); e.stopImmediatePropagation();
+    const was=h.getAttribute("aria-expanded")==="true"; navDropClose(); if(was) return;
+    const g=h.parentElement, items=[...g.querySelectorAll(":scope > .navbtn[data-go]")]; if(!items.length) return;
+    const nav=document.querySelector("nav.side"), r=nav.getBoundingClientRect();
+    const d=document.createElement("div"); d.id="rdNavDrop"; d.className="rd-navdrop"; d.setAttribute("role","menu"); d.style.top=Math.round(r.bottom+4)+"px";
+    d.innerHTML='<div class="rd-nd-h">/ '+esc(h.textContent.replace(/[\d\s▾▸▼►›»]+$/,"").trim())+'</div>'+items.map((b,i)=>{ const lv=b.querySelector(".lvl,[class*='lvl']"), name=[...b.childNodes].filter(n=>n!==lv).map(n=>n.textContent).join("").trim();
+      return '<button type="button" role="menuitem" data-ndi="'+i+'"'+(b.getAttribute("aria-current")==="true"?' aria-current="true"':'')+'><span>'+esc(name)+'</span>'+(lv?'<small>'+esc(lv.textContent.trim())+'</small>':'')+'</button>'; }).join("");
+    d.addEventListener("click",ev=>{ const it=ev.target.closest("[data-ndi]"); if(!it) return; navDropClose(); items[+it.dataset.ndi].click(); });
+    document.body.appendChild(d); h.setAttribute("aria-expanded","true");
+    const f=d.querySelector("[aria-current]")||d.querySelector("button"); if(f) f.focus({preventScroll:true});
+  },true);
+  document.addEventListener("keydown",e=>{ if(e.key==="Escape"&&document.getElementById("rdNavDrop")) navDropClose(); });
+  addEventListener("scroll",()=>{ if(document.getElementById("rdNavDrop")) navDropClose(); },{passive:true});
   /* "Grammar notes" stamp: a sheet with every topic from the side menu, grouped */
   function openTopics(from){
     let sh=document.getElementById("rdTopics"); if(sh) sh.remove();
@@ -270,8 +290,10 @@
     sh=document.createElement("div"); sh.id="rdTopics"; sh.className="rd-topics"; sh.setAttribute("role","dialog"); sh.setAttribute("aria-modal","true"); sh.setAttribute("aria-label","Translator");
     sh.innerHTML='<div class="rdt-in"></div>'; document.body.appendChild(sh); document.documentElement.classList.add("rd-lock");
     const lent=readIn(sh,"translate","Translator",false); if(!lent){ sh.remove(); document.documentElement.classList.remove("rd-lock"); return false; }
-    const close=()=>{ lent(); sh.remove(); document.documentElement.classList.remove("rd-lock"); const i=document.getElementById("rdTrIn"); if(i) i.focus(); };
-    sh.addEventListener("click",e=>{ if(e.target===sh||e.target.closest(".rdt-x")){ close(); return; } const full=e.target.closest("[data-rdtfull]"); if(full){ const tq=(document.getElementById("trIn")||{}).value||""; close(); go("translate"); setTimeout(()=>{ const i=document.getElementById("trIn"); if(i&&tq&&!i.value) i.value=tq; },150); } });
+    const close=nf=>{ lent(); sh.remove(); document.documentElement.classList.remove("rd-lock"); const i=document.getElementById("rdTrIn"); if(i&&!nf) i.focus(); };
+    sh.addEventListener("click",e=>{ if(e.target===sh||e.target.closest(".rdt-x")){ close(); return; }
+      /* + Save to My notebook: the Save a word form opens, so this window steps aside (it was hiding the form, Noa Dec 1 2026) */
+      if(e.target.closest("#trSave")){ close(true); return; } const full=e.target.closest("[data-rdtfull]"); if(full){ const tq=(document.getElementById("trIn")||{}).value||""; close(); go("translate"); setTimeout(()=>{ const i=document.getElementById("trIn"); if(i&&tq&&!i.value) i.value=tq; },150); } });
     sh.addEventListener("keydown",e=>{ if(e.key==="Escape") close(); });
     setTimeout(()=>{ const i=document.getElementById("trIn"), b=document.getElementById("trBtn"); if(i){ i.value=q; i.dispatchEvent(new Event("input",{bubbles:true})); if(q.trim()&&b) b.click(); i.focus(); } },60);
     return true;

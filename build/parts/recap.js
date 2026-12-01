@@ -40,7 +40,63 @@
   const BGS=[["room","🏠","My buddy's room"],["night","🌌","Night"],["sunset","🌅","Sunset"],["ocean","🌊","Ocean"],["forest","🌲","Forest"],["candy","🍬","Candy"]];
   function rr(c,x,y,w,h,r){ c.beginPath(); c.moveTo(x+r,y); c.arcTo(x+w,y,x+w,y+h,r); c.arcTo(x+w,y+h,x,y+h,r); c.arcTo(x,y+h,x,y,r); c.arcTo(x,y,x+w,y,r); c.closePath(); }
   const svgImg=async(svg,w,h)=>{ const img=new Image(); img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg.replace("<svg ",'<svg xmlns="http://www.w3.org/2000/svg" width="'+w+'" height="'+h+'" ')); await new Promise((ok,no)=>{ img.onload=ok; img.onerror=no; }); return img; };
+  /* Tech Grunge recap (redesign, Dec 1 2026): paper or ink, the member's pop color, Saira + Space Mono, grain, square cards with hard shadows */
+  const RD=()=>document.documentElement.classList.contains("rd");
+  const BGS_RD=[["room","🏠","My buddy's room"],["paper","▢","Paper"],["ink","■","Ink"]];
+  async function drawRd(st,bg){
+    const W=1080,H=1920, cv=document.createElement("canvas"); cv.width=W; cv.height=H; const c=cv.getContext("2d");
+    const cs=getComputedStyle(document.documentElement), pop=(cs.getPropertyValue("--pop")||"#F2D21B").trim()||"#F2D21B", popInk=(cs.getPropertyValue("--pop-ink")||"#1A1A1A").trim()||"#1A1A1A";
+    const dark=bg==="ink", PAPER=dark?"#141414":"#E8E6DF", CARD=dark?"#1E1E1E":"#F3F1EA", INK=dark?"#ECECE4":"#1A1A1A", MUT=dark?"#ABA9A0":"#55524A";
+    const D='"Saira","Lexend",system-ui,sans-serif', M='"Space Mono",ui-monospace,Menlo,monospace';
+    try{ await Promise.all(["300 150px Saira","700 64px Saira","400 28px \"Space Mono\"","700 28px \"Space Mono\""].map(f=>document.fonts.load(f))); }catch(e){}
+    c.fillStyle=PAPER; c.fillRect(0,0,W,H);
+    /* grain */
+    for(let i=0;i<46000;i++){ c.fillStyle=(Math.random()<.5?(dark?"rgba(255,255,255,":"rgba(0,0,0,"):(dark?"rgba(0,0,0,":"rgba(255,255,255,"))+(Math.random()*.12+.03)+")"; c.fillRect(Math.random()*W,Math.random()*H,2,2); }
+    const box=(x,y,w,h,fill,sh)=>{ if(sh){ c.fillStyle=dark?"rgba(0,0,0,.6)":"rgba(26,26,26,.85)"; c.fillRect(x+12,y+14,w,h); } c.fillStyle=fill; c.fillRect(x,y,w,h); c.lineWidth=4; c.strokeStyle=INK; c.strokeRect(x,y,w,h); };
+    const L=72; c.textAlign="left"; c.textBaseline="alphabetic";
+    /* header: logo block + meta line */
+    c.font="300 64px "+D; const lw=c.measureText("HIBI").width+40; c.fillStyle=pop; c.fillRect(L,70,lw,86); c.fillStyle=popInk; c.fillText("HIBI",L+20,138);
+    c.fillStyle=INK; c.font="700 44px "+D; c.fillText("日々",L+lw+18,134);
+    c.textAlign="right"; c.font="400 26px "+M; c.fillStyle=MUT; c.fillText("DAY BY DAY",W-L,104); c.fillText("/ MONTHLY RECAP",W-L,140); c.textAlign="left";
+    c.fillStyle=INK; c.fillRect(L,190,W-2*L,4);
+    c.font="400 28px "+M; c.fillStyle=MUT; c.fillText("MY",L,262);
+    c.font="300 150px "+D; c.fillStyle=INK; let mt=st.month.toUpperCase(); while(c.measureText(mt).width>W-2*L&&parseInt(c.font)>80) c.font=(parseInt(c.font)-8)+"px "+D; c.fillText(mt,L,396);
+    const yw=c.measureText(mt).width; c.fillStyle=pop; c.fillRect(L,410,Math.min(yw,W-2*L),22);
+    c.font="700 30px "+M; c.fillStyle=INK; c.fillText(String(st.y)+" · ON HIBI",L,480);
+    let by=530;
+    const useRoom=bg==="room"&&st.room&&window.csBuddy&&window.csBuddy.scene;
+    if(useRoom||(st.lvl&&window.csBuddy)){
+      const sh=useRoom?400:380, sw=useRoom?Math.round(sh*40/26):380, sx=L;
+      box(sx,by,sw,sh,CARD,true);
+      try{ c.imageSmoothingEnabled=false; if(useRoom) c.drawImage(await svgImg(window.csBuddy.scene(),sw,sh),sx,by,sw,sh); else c.drawImage(await svgImg(window.csBuddy.portrait(),300,330),sx+40,by+24,300,330); }catch(e){}
+      c.lineWidth=4; c.strokeStyle=INK; c.strokeRect(sx,by,sw,sh);
+      const tx=useRoom?L:sx+sw+40, ty=useRoom?by+sh+70:by+120;
+      c.fillStyle=INK; c.font="700 54px "+D; c.fillText(String(st.bname).toUpperCase().slice(0,14),tx,ty);
+      c.font="400 28px "+M; c.fillStyle=MUT; c.fillText("FRIENDSHIP",tx,ty+52);
+      c.font="700 30px "+M; const lt="LEVEL "+st.lvl, ltw=c.measureText(lt).width+28; c.fillStyle=pop; c.fillRect(tx,ty+72,ltw,50); c.fillStyle=popInk; c.fillText(lt,tx+14,ty+108);
+      by=useRoom?ty+150:by+sh+50;
+    }
+    let ms=modules(st); const gx=36, cw=(W-2*L-gx)/2, gy=36, MINH=170;
+    const fits=(n,extra)=>{ const rows=Math.ceil(n/2); return H-200-(by+extra)-gy*rows>=rows*MINH; };
+    let showNew=!!st.newest&&fits(ms.length,150);
+    while(ms.length>2&&!fits(ms.length,showNew?150:0)) ms=ms.slice(0,ms.length-(ms.length%2?1:2));
+    if(showNew){ c.font="400 26px "+M; c.fillStyle=MUT; c.fillText("NEWEST WORD",L,by+30); c.font="700 64px "+D; c.fillStyle=INK; const nw="“"+String(st.newest).slice(0,24)+"”"; const ww=Math.min(c.measureText(nw).width,W-2*L);
+      c.fillStyle=pop; c.fillRect(L,by+98,ww,14); c.fillStyle=INK; c.fillText(nw,L,by+92,W-2*L); by+=160; }
+    const avail=H-200-by, rows=Math.ceil(ms.length/2), chh=Math.max(MINH,Math.min(rows>2?230:300,Math.floor((avail-gy*rows)/Math.max(1,rows))));
+    ms.forEach((k,i)=>{ const last=i===ms.length-1&&ms.length%2===1, w=last?W-2*L:cw, x=last?L:L+(i%2)*(cw+gx), y=by+Math.floor(i/2)*(chh+gy);
+      box(x,y,w,chh,i===0?pop:CARD,true);
+      c.fillStyle=i===0?popInk:INK; c.font="400 26px "+M; c.fillText("0"+(i+1)+" /",x+26,y+48);
+      c.font="700 "+Math.round(chh*.42)+"px "+D; c.fillText(k.n,x+26,y+chh*.66);
+      c.font="700 26px "+M; c.fillText(String(k.t).toUpperCase(),x+26,y+chh-28,w-52); });
+    if(!ms.length){ c.fillStyle=INK; c.font="700 64px "+D; c.fillText("A FRESH START.",L,by+120); c.font="400 30px "+M; c.fillStyle=MUT; c.fillText("NEXT MONTH IS YOURS",L,by+176); }
+    /* footer: rule, barcode, credit */
+    c.fillStyle=INK; c.fillRect(L,H-170,W-2*L,4);
+    let bx=L; for(let i=0;i<34;i++){ const bw=[3,6,9][i%3*((i*7)%3)%3]||4; c.fillRect(bx,H-136,bw,70); bx+=bw+5+(i%4); }
+    c.textAlign="right"; c.font="700 32px "+M; c.fillText("HIBI 日々 BY NOA",W-L,H-104); c.font="400 28px "+M; c.fillStyle=MUT; c.fillText("@LEARNWITHNOA",W-L,H-66); c.textAlign="left";
+    return cv;
+  }
   async function draw(st,bg){
+    if(RD()&&bg!=="night"&&!BG[bg]) return drawRd(st,bg);
     const W=1080,H=1920, cv=document.createElement("canvas"); cv.width=W; cv.height=H; const c=cv.getContext("2d");
     const useRoom=bg==="room"&&st.room&&window.csBuddy&&window.csBuddy.scene;
     const cols=BG[useRoom?"night":bg]||BG.night;
@@ -74,17 +130,17 @@
     return cv;
   }
   async function open(off){
-    const st=stats(off); let bg=localStorage.getItem("ncs-recap-bg")||(st.room?"room":"night"); if(bg==="room"&&!st.room) bg="night";
+    const st=stats(off), rd=RD(), LIST=rd?BGS_RD:BGS; let bg=localStorage.getItem(rd?"ncs-recap-bg-rd":"ncs-recap-bg")||(st.room?"room":rd?"paper":"night"); if(bg==="room"&&!st.room) bg=rd?"paper":"night"; if(!LIST.some(b=>b[0]===bg)) bg=rd?"paper":"night";
     const fname="hibi-"+st.month.toLowerCase()+"-"+st.y+".png", canShare=!!(navigator.canShare&&window.File);
     const dl=csDialog('<h3 style="margin:0 0 10px">📸 Your '+esc(st.month)+' recap</h3><img id="rcImg" alt="Your '+esc(st.month)+' recap" style="width:100%;max-width:300px;aspect-ratio:9/16;display:block;margin:0 auto 12px;border-radius:14px;background:#16235A">'+
-      '<div class="rc-bgs" role="group" aria-label="Background">'+BGS.filter(b=>b[0]!=="room"||st.room).map(b=>'<button type="button" class="rc-bg" data-rcbg="'+b[0]+'" aria-pressed="'+(b[0]===bg)+'" title="'+b[2]+'"><span aria-hidden="true">'+b[1]+'</span> '+b[2]+'</button>').join("")+'</div>'+
+      '<div class="rc-bgs" role="group" aria-label="Background">'+LIST.filter(b=>b[0]!=="room"||st.room).map(b=>'<button type="button" class="rc-bg" data-rcbg="'+b[0]+'" aria-pressed="'+(b[0]===bg)+'" title="'+b[2]+'"><span aria-hidden="true">'+b[1]+'</span> '+b[2]+'</button>').join("")+'</div>'+
       '<p class="muted" style="margin:10px 0 12px;font-size:14px">Share it in your Instagram stories and tag <b>@learnwithnoa</b>! 💛</p>'+
       '<div class="note-actions" style="justify-content:center">'+(canShare?'<button class="pill-btn pill-green" type="button" data-rcshare>Share</button>':"")+'<a class="pill-btn'+(canShare?"":" pill-green")+'" id="rcDl" download="'+fname+'" style="text-decoration:none">Download</a>'+(off===0?'<button class="swap" type="button" data-rcprev>Last month</button>':'')+'</div>',{cls:"rc-dlg"});
     let url="";
     const paint=async()=>{ url=(await draw(st,bg)).toDataURL("image/png"); const im=dl.el.querySelector("#rcImg"); if(im) im.src=url; const a=dl.el.querySelector("#rcDl"); if(a) a.href=url; };
     await paint();
     dl.el.addEventListener("click",async e=>{
-      const b=e.target.closest("[data-rcbg]"); if(b){ bg=b.dataset.rcbg; try{ localStorage.setItem("ncs-recap-bg",bg); }catch(er){} dl.el.querySelectorAll("[data-rcbg]").forEach(x=>x.setAttribute("aria-pressed",x===b)); await paint(); return; }
+      const b=e.target.closest("[data-rcbg]"); if(b){ bg=b.dataset.rcbg; try{ localStorage.setItem(rd?"ncs-recap-bg-rd":"ncs-recap-bg",bg); }catch(er){} dl.el.querySelectorAll("[data-rcbg]").forEach(x=>x.setAttribute("aria-pressed",x===b)); await paint(); return; }
       if(e.target.closest("[data-rcprev]")){ dl.close(); open(-1); return; }
       if(!e.target.closest("[data-rcshare]")) return;
       try{ const blob=await (await fetch(url)).blob(); const f=new File([blob],fname,{type:"image/png"}); if(navigator.canShare({files:[f]})) await navigator.share({files:[f],title:"My "+st.month+" on Hibi"}); else { const a=document.createElement("a"); a.href=url; a.download=fname; a.click(); } }catch(er){}

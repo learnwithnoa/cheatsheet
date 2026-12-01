@@ -355,7 +355,9 @@
     if(e.target.closest("[data-calx]")){ CALPOP=false; render(); return; }
     if(CALPOP&&e.target.closest(".cl-cal")&&!e.target.closest(".cl-cpop")){ CALPOP=false; render(); return; }
     const wt=e.target.closest("[data-wtoggle]"); if(wt){ const id=wt.dataset.wtoggle, on=!watched().includes(id); setWatched(id,on); RFOCUS=id; render(); return; }
-    const yt=e.target.closest("[data-yt]"); if(yt){ const id=yt.dataset.yt; if(!watched().includes(yt.dataset.watched)) setWatched(yt.dataset.watched,true); yt.outerHTML=`<div class="cl-ytf"><iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&modestbranding=1&cc_load_policy=1" title="Class recording" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>`; return; }
+    const yt=e.target.closest("[data-yt]"); if(yt){ const id=yt.dataset.yt; if(!watched().includes(yt.dataset.watched)) setWatched(yt.dataset.watched,true); const box=document.createElement("div"); box.className="cl-ytf";
+      box.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&playsinline=1&enablejsapi=1&rel=0&modestbranding=1&cc_load_policy=1&origin=${encodeURIComponent(location.origin)}" title="Class recording" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+      yt.replaceWith(box); ytStart(box.querySelector("iframe")); return; }
     const wa=e.target.closest("[data-watched]"); if(wa){ if(!watched().includes(wa.dataset.watched)){ setWatched(wa.dataset.watched,true); const id=wa.dataset.watched; setTimeout(()=>{ RFOCUS=id; render(); },300); } return; }
     if(e.target.closest("[data-welcx]")){ try{ localStorage.setItem(WELC,"1"); }catch(er){} render(); return; }
     if(e.target.closest("[data-intro]")){ try{ localStorage.setItem(WELC,"1"); }catch(er){} window.__clubIntro=true; tab="wall"; render(); return; }
@@ -382,6 +384,13 @@
   document.addEventListener("loadedmetadata",e=>{ const au=e.target; if(!au||au.tagName!=="AUDIO"||!au.closest(".cl-pplay")||au.dataset.resumed) return; au.dataset.resumed="1"; const t=+ppGet()[ppId(au)]||0; if(t>5&&au.duration&&t<au.duration-15) au.currentTime=t; },true);
   /* keep "Live now" fresh, but never while someone is typing a comment */
   setInterval(()=>{ if(feed()&&!document.hidden){ const v=document.getElementById("v-club"), typing=[...box.querySelectorAll("textarea")].some(x=>x.value.trim())||box.contains(document.activeElement)&&document.activeElement.tagName==="TEXTAREA"; if(v&&!v.hidden&&tab==="week"&&!typing&&!podOn()) render(); else home(); } },60000);
+  /* a recording starts playing with the first tap (Noa, Dec 1 2026): ask the player to play; if the phone blocks sound-on autoplay, start it muted (YouTube shows its own "tap to unmute") */
+  function ytStart(f){ if(!f) return; let st=-1, tries=0;
+    const send=(func,args)=>{ try{ f.contentWindow.postMessage(JSON.stringify({event:"command",func,args:args||[]}),"*"); }catch(e){} };
+    const on=e=>{ if(e.source!==f.contentWindow) return; try{ const d=JSON.parse(e.data); if(d&&d.info&&typeof d.info.playerState==="number") st=d.info.playerState; }catch(er){} };
+    addEventListener("message",on);
+    f.addEventListener("load",()=>{ const t=setInterval(()=>{ tries++; try{ f.contentWindow.postMessage(JSON.stringify({event:"listening",id:1}),"*"); }catch(e){} if(st===1||st===3||!f.isConnected){ clearInterval(t); return; } send("playVideo"); if(tries===6){ send("mute"); send("playVideo"); } if(tries>14){ clearInterval(t); removeEventListener("message",on); } },300); });
+  }
   window.__clubTab=k=>{ tab=k; try{ sessionStorage.setItem("cs-club-tab",tab); }catch(er){} render(); };
   document.addEventListener("cs-club-plans",()=>{ const v=document.getElementById("v-club"); if(v&&!v.hidden&&(tab==="recordings"||tab==="week")&&!box.querySelector(".cl-ytf,.cl-plan,iframe,audio,textarea:focus,input:focus")) render(); });
   const fmtPT=t=>!isFinite(t)?"–:––":Math.floor(t/60)+":"+String(Math.floor(t%60)).padStart(2,"0");
