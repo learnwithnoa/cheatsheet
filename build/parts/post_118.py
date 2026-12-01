@@ -1,7 +1,7 @@
 # after ext patches: buddy.js cache version + What's new entry for the two new modules
 import sys, re
 p=sys.argv[1]; s=open(p,encoding="utf-8").read()
-s=re.sub(r'buddy\.js\?v=\d+','buddy.js?v=84',s)
+s=re.sub(r'buddy\.js\?v=\d+','buddy.js?v=85',s)
 a='const CHANGELOG=[\n'
 assert s.count(a)==1
 if '2026-1113-mods' not in s:
@@ -557,6 +557,14 @@ if '2026-1201-fix' not in s:
   ]},
   {id:"2026-1201-rec", aud:"club", date:"December 1, 2026", title:"Recordings play with one tap", items:[
     ["▶️","One tap to watch","in the club Library, tap a class recording and it starts right away.","club"]
+  ]},
+''',1)
+    open(p,"w",encoding="utf-8").write(s)
+s=open(p,encoding="utf-8").read()
+if '2026-1201-tidy' not in s:
+    s=s.replace(a,a+'''  {id:"2026-1201-tidy", date:"December 1, 2026", title:"Little things, tidier", items:[
+    ["📖","Word of the day → straight to it","already saved today's word? Tap <b>✓ Saved · see it in My notebook</b> and Hibi takes you right to it.","notes"],
+    ["🐾","A shorter Progress for your buddy","your buddy's 📈 Progress now shows just the main things. Tap <b>See every grammar toy</b> or <b>How friendship and treats work</b> for the details. The + and − zoom buttons moved to the left side of the room.","park"]
   ]},
 ''',1)
     open(p,"w",encoding="utf-8").write(s)

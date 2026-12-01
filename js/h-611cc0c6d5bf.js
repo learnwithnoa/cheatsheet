@@ -879,8 +879,12 @@ if(typeof canSpeak!=="undefined" && canSpeak){ sb.addEventListener("click",()=>{
 /* Nov 26 2026: the button says when today's word is already in My notebook */
 const svb=document.getElementById("twSave");
 function savedMark(){ let has=false; try{ const n=x=>String(x||"").toLowerCase().replace(/[^a-z0-9' ]/g,"").trim(); const ws=JSON.parse(localStorage.getItem("ncs-words")||"[]"); has=!!(cur&&Array.isArray(ws)&&ws.some(x=>x&&n(x.w)===n(cur[0]))); }catch(e){}
-  svb.classList.toggle("is-saved",has); svb.textContent=has?"✓ Saved to My notebook":"+ Save to My notebook"; svb.setAttribute("aria-pressed",has?"true":"false"); }
-svb.addEventListener("click",()=>{ if(cur&&!svb.classList.contains("is-saved")) addWord(cur[0],cur[1],cur[2]); setTimeout(savedMark,50); });
+  svb.classList.toggle("is-saved",has); svb.textContent=has?"✓ Saved · see it in My notebook →":"+ Save to My notebook"; svb.setAttribute("aria-pressed",has?"true":"false"); }
+svb.addEventListener("click",()=>{
+  /* already saved: take them straight to that word in My notebook (Noa, Dec 1 2026) */
+  if(cur&&svb.classList.contains("is-saved")){ try{ go("words",true); window.scrollTo({top:0}); wSearch.value=cur[0]; renderWords();
+    setTimeout(()=>{ const c=document.querySelector("#v-words .wcard"); if(c){ c.scrollIntoView({block:"center",behavior:"smooth"}); if(typeof flash==="function") flash(c); } },120); }catch(e){} return; }
+  if(cur) addWord(cur[0],cur[1],cur[2]); setTimeout(savedMark,50); });
 savedMark(); setTimeout(savedMark,1500); setTimeout(savedMark,5000); setInterval(savedMark,15000);
 window.addEventListener("storage",e=>{ if(e.key==="ncs-words") savedMark(); });
 })();
@@ -5568,6 +5572,10 @@ document.addEventListener("click",e=>{ if(e.target.closest("[data-welcome]")) op
 /* ---------------- what's new (changelog) ---------------- */
 // Add new entries at the TOP. The popup shows the newest entry once to returning students.
 const CHANGELOG=[
+  {id:"2026-1201-tidy", date:"December 1, 2026", title:"Little things, tidier", items:[
+    ["📖","Word of the day → straight to it","already saved today's word? Tap <b>✓ Saved · see it in My notebook</b> and Hibi takes you right to it.","notes"],
+    ["🐾","A shorter Progress for your buddy","your buddy's 📈 Progress now shows just the main things. Tap <b>See every grammar toy</b> or <b>How friendship and treats work</b> for the details. The + and − zoom buttons moved to the left side of the room.","park"]
+  ]},
   {id:"2026-1201-fix", date:"December 1, 2026", title:"A more reliable translator", items:[
     ["🌐","The translator is more reliable","when the smart translator was busy, Hibi only gave a quick translation and word families said \"Couldn't look that up\". Now Hibi has a second way to ask, so it works much more often.","translate"]
   ]},

@@ -104,3 +104,7 @@ html.rd .adm-sw{border:1.5px solid var(--rule)!important;background:var(--surfac
 html.rd .adm-sw a{font:700 11.5px var(--mono)!important;text-transform:uppercase;letter-spacing:.03em;color:var(--ink)!important;text-decoration:none!important}
 html.rd .adm-sw a[aria-current="page"]{background:var(--ink)!important;color:var(--bg)!important}
 html.rd .adm-sw a:not([aria-current]):hover{background:var(--pop)!important;color:var(--pop-ink)!important}
+
+/* inside Hibi (the 1:1 students / Hibi members tabs, ?embed=1): Hibi already draws the paper and grain around it */
+html.rd.emb,html.rd.emb body{background:transparent!important}
+html.rd.emb body::after{display:none!important}

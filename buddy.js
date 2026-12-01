@@ -690,7 +690,7 @@ html.cs-calm .ms-scene *{animation:none!important}html.cs-calm .ms-music .ms-dis
 .ms-tip{font-size:12.5px;color:var(--muted,#667);padding:0 12px 8px;line-height:1.35;font-weight:600}
 .bd-stage-svg{display:block;width:100%;height:auto;image-rendering:pixelated;cursor:default;touch-action:none}#bdStgPet{cursor:pointer}
 .bd-stage-wrap{position:relative;max-width:340px;margin:12px auto 10px}.bd-stage-wrap .bd-stage{margin:0}
-.bd-zoom{position:absolute;left:calc(100% + 8px);top:0;display:flex;flex-direction:column;gap:6px}@media (max-width:560px){.bd-zoom{position:static;flex-direction:row;justify-content:flex-end;margin-top:6px}}
+.bd-zoom{position:absolute;right:calc(100% + 8px);top:0;display:flex;flex-direction:column;gap:6px}@media (max-width:560px){.bd-zoom{position:static;flex-direction:row;justify-content:flex-start;margin-top:6px}}
 .bd-zoom button{all:unset;box-sizing:border-box;cursor:pointer;width:26px;height:26px;display:grid;place-items:center;border-radius:8px;background:color-mix(in srgb,var(--surface,#fff) 85%,transparent);border:1px solid var(--line,#ddd);font:800 15px var(--body,sans-serif);color:var(--ink,#222)}
 .bd-zoom button:disabled{opacity:.35;cursor:default}
 .bd-toy{cursor:grab}.bd-toy.dragging{cursor:grabbing;opacity:.85}
@@ -1210,7 +1210,6 @@ html.cs-calm .bd-z{animation:none;opacity:.8}
     } else if (sec === "room") {
       const n = (S.gd || []).length, toys = ITEMS.filter(i => i.slot === "toy");
       body = `${slotRow("room", "Background")}
-      /* Nov 24 2026: Toys as their own tidy card; the three bulk buttons as one small row of quiet pills; the how-it-works text folds away */
       ${(() => { const open = toys.filter(t => isOpen(t)), out = open.filter(t => !(S.toyOff || []).includes(t.id)).length;
         return `<div class="bd-toysec"><div class="bd-toyh"><span class="bd-toyt">Toys</span>${open.length ? `<span class="bd-small" style="margin:0">${out} of ${open.length} in the room</span>` : ""}</div>
       ${open.length ? `<div class="bd-acts"><button class="bd-act" type="button" data-m="toyreset" title="Put every toy in its own spot around the room">✨ Tidy up</button>${out ? `<button class="bd-act" type="button" data-m="toysaway">📦 Put all away</button>` : ""}${out < open.length ? `<button class="bd-act" type="button" data-m="toysout">🧸 Bring all out</button>` : ""}</div>` : ""}
@@ -1222,19 +1221,22 @@ html.cs-calm .bd-z{animation:none;opacity:.8}
     } else if (sec === "progress") {
       const fp = fpOf(), nxt = LV[l];
       body = `<h4 style="margin-top:4px">Friendship</h4><div class="bd-prog"><span class="bd-hearts" aria-label="Friendship level ${l} of 10">${"💛".repeat(l)}<span style="opacity:.25">${"🤍".repeat(10 - l)}</span></span> <b>Level ${l}</b>${l >= 10 ? " · best friends!" : ""}</div>${nxt ? `<div class="bd-bar" aria-hidden="true"><i style="width:${Math.max(4, Math.round((fp - LV[l - 1]) / (nxt - LV[l - 1]) * 100))}%"></i></div><div class="bd-small" style="margin:0">Next: <b>${esc(LV_WHAT[l])}</b></div>` : ""}
-      <p class="bd-small">Friendship grows when you feed your buddy (<b>+3</b>), pet it (<b>+1</b>, up to 5 a day), visit (<b>+2</b> a day) and get a perfect grammar round (<b>+3</b>).</p>
       <h4>Your words</h4>
       <div class="bd-prog"><b>${c.words}</b> ${c.words === 1 ? "word" : "words"} saved${nextW ? ` · next: ${nextW.ico} <b>${esc(nextW.name)}</b> at ${nextW.w}` : " · everything unlocked! 🎉"}</div>
       ${nextW ? `<div class="bd-bar" aria-hidden="true"><i style="width:${pct(c.words, prevW ? prevW.w : 0, nextW.w)}%"></i></div>` : ""}
       <div class="bd-prog"><b>${c.learned}</b> ${c.learned === 1 ? "word" : "words"} learned${nextL ? ` · next: ${nextL.ico} <b>${esc(nextL.name)}</b> at ${nextL.l}` : " · every toy unlocked! 🎉"}</div>
       ${nextL ? `<div class="bd-bar" aria-hidden="true"><i style="width:${pct(c.learned, prevL ? prevL.l : 0, nextL.l)}%"></i></div>` : ""}
-      <h4>Grammar toys</h4><p class="bd-small" style="margin-top:0">Finish a module in Practice for one toy, and pass its ⭐ Advanced stage for another.</p>
-      ${ITEMS.filter(i => i.m).map(it => { const ch = (x, on, adv) => `<span class="dg${on ? " on" : ""}" title="${esc(x.name)}${on ? " (unlocked)" : " · unlocks " + lockTxt(x)}">${on ? x.ico : "🔒"} ${adv ? "⭐ " : ""}${esc(x.name)}</span>`; const ad = ITEMS.find(i => i.ma === it.m); return `<div class="bd-gmod"><b>${esc(it.mt)}</b><div class="duel-gear">${ch(it, modDone(it.m))}${ad ? ch(ad, advDone(ad.ma), 1) : ""}</div></div>`; }).join("")}
+      ${(() => { const gm = ITEMS.filter(i => i.m), ga = ITEMS.filter(i => i.ma), have = gm.filter(i => modDone(i.m)).length + ga.filter(i => advDone(i.ma)).length;
+        return `<h4>Grammar toys</h4><div class="bd-prog"><b>${have}</b> of ${gm.length + ga.length} unlocked</div>`; })()}
+      <details class="bd-how"><summary>See every grammar toy</summary><p class="bd-small" style="margin-top:4px">Finish a module in Practice for one toy, and pass its ⭐ Advanced stage for another.</p>
+      ${ITEMS.filter(i => i.m).map(it => { const ch = (x, on, adv) => `<span class="dg${on ? " on" : ""}" title="${esc(x.name)}${on ? " (unlocked)" : " · unlocks " + lockTxt(x)}">${on ? x.ico : "🔒"} ${adv ? "⭐ " : ""}${esc(x.name)}</span>`; const ad = ITEMS.find(i => i.ma === it.m); return `<div class="bd-gmod"><b>${esc(it.mt)}</b><div class="duel-gear">${ch(it, modDone(it.m))}${ad ? ch(ad, advDone(ad.ma), 1) : ""}</div></div>`; }).join("")}</details>
       <h4>Weekly goal 🎯</h4><div class="bd-prog">${(() => { const it = byId.campfire; return `Best streak: <b>${wkBest()}</b> ${wkBest() === 1 ? "week" : "weeks"} in a row · <span class="dg${isOpen(it) ? " on" : ""}">${isOpen(it) ? "🔥" : "🔒"} Campfire</span>${isOpen(it) ? "" : ` <span class="bd-small">(4 weeks in a row)</span>`}`; })()}</div>
-      ${canDuel(duelMeRole) ? `<h4>Duels ⚔️</h4><div class="bd-prog"><b>${S.dw | 0}</b> ${(S.dw | 0) === 1 ? "win" : "wins"} · <b>${S.dl | 0}</b> ${(S.dl | 0) === 1 ? "loss" : "losses"}${(S.dbs | 0) >= 2 ? ` · best streak 🔥 ${S.dbs}` : ""}</div><div class="duel-gear">${gearLine()}</div>` : ""}
-      <h4>How to earn treats 🍪</h4>
+      ${canDuel(duelMeRole) ? `<h4>Duels ⚔️</h4><div class="bd-prog"><b>${S.dw | 0}</b> ${(S.dw | 0) === 1 ? "win" : "wins"} · <b>${S.dl | 0}</b> ${(S.dl | 0) === 1 ? "loss" : "losses"}${(S.dbs | 0) >= 2 ? ` · best streak 🔥 ${S.dbs}` : ""}</div><details class="bd-how"><summary>Duel prizes</summary><div class="duel-gear">${gearLine()}</div></details>` : ""}
+      <details class="bd-how"><summary>How friendship and treats work</summary>
+      <p class="bd-small">Friendship grows when you feed your buddy (<b>+3</b>), pet it (<b>+1</b>, up to 5 a day), visit (<b>+2</b> a day) and get a perfect grammar round (<b>+3</b>).</p>
+      <b class="bd-small" style="display:block;margin-top:6px">Treats 🍪</b>
       <ul class="bd-earn"><li>Save a new word: <b>+1</b> (up to 10 a day)</li><li>Finish a flashcard round of 5+ cards: <b>+3</b> (up to 5 a day)</li><li>Finish a grammar round: <b>+2</b> (up to 3 a day)</li><li>Write a good sentence: <b>+1</b> (up to 5 a day)</li><li>Say it out loud: <b>+1</b> (up to 3 a day)</li><li>Weekly goal: <b>+5 to +12</b> (bigger goal, bigger reward) · Rare park treat: <b>+2</b></li></ul>
-      <p class="bd-small">Your jar holds ${MAXT} treats, and your buddy eats up to ${FEED_PER_DAY} a day.</p>`;
+      <p class="bd-small">Your jar holds ${MAXT} treats, and your buddy eats up to ${FEED_PER_DAY} a day.</p></details>`;
     } else if (sec === "settings") {
       const se = season();
       body = `<label class="bd-row bd-set"><input type="checkbox" id="bdSnd" ${S.snd !== false ? "checked" : ""}> 🔊 Buddy sounds <span class="bd-small" style="margin:0">(sometimes, when you tap a buddy)</span></label>
