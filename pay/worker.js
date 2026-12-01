@@ -1123,7 +1123,8 @@ export default {
         case "/api/move-notify": return json(await skoolMoveNotify(env), 200, req);   // sends due Skool-move reminders now (each only once, 10:00–20:59 Chile; counts only)
         case "/api/pending-sweep": return json(await pendingSweep(env), 200, req);
         case "/api/manual-trials": return json(await manualTrials(env), 200, req);
-        case "/api/end-trials": return json(await endTrials(env), 200, req);   // only counts, no names (the deploy log is public)   // only counts, no names (the deploy log is public)   // refreshes the club playlist list now (public videos only, no personal data)
+        case "/api/end-trials": return json(await endTrials(env), 200, req);
+        case "/api/promos": { const c = plain(await fs(env, "GET", "billingConfig/promos")) || {}; return json(JSON.parse(c.list || "[]").map((p) => ({ until: p.until, then: p.then, done: p.done || null })), 200, req); }   // no names (the deploy log is public)   // only counts, no names (the deploy log is public)   // only counts, no names (the deploy log is public)   // refreshes the club playlist list now (public videos only, no personal data)
         case "/api/subscribe": return await subscribe(env, req, url);
         case "/api/card-return": return await cardReturn(env, req, url);
         case "/api/cancel": return await cancel(env, req);
