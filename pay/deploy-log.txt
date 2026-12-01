@@ -1,4 +1,4 @@
-Deploy 2026-12-01T17:02:22Z
+Deploy 2026-12-01T17:12:35Z
 CLOUDFLARE_API_TOKEN: set
 CLOUDFLARE_ACCOUNT_ID: set
 FLOW_API_KEY: set
@@ -14,7 +14,7 @@ CAL_ICS: set
 Firebase key: valid, project learnwithnoa-cheatsheet
 deploy exit: 0
 secrets exit: 0
-Uploaded hibi-pay (2.28 sec)
+Uploaded hibi-pay (2.03 sec)
 Deployed hibi-pay triggers (1.17 sec)
   https://hibi-pay.learnwithnoa.workers.dev
 Cloudflare collects anonymous telemetry about your usage of Wrangler. Learn more at https://github.com/cloudflare/workers-sdk/tree/main/packages/wrangler/telemetry.md
@@ -36,5 +36,6 @@ pending sign-ups: {"saved":2,"waiting":2,"states":{"pp/active":2,"mp:pending/non
 manual trials: {"applied":0,"skipped":3,"noAccount":0}
 ended trials: {"ended":0,"kept":0,"joined":0,"waiting":0,"errors":0}
 promo prices: [{"until":"2027-01-27","then":35000,"done":null}]
+payment check today: {"day":"2026-12-01","checked":3,"skoolMove":false,"at":"2026-12-01T17:13:10.506Z"}
 skool move reminders: {"sent":0,"errors":0,"skipped":{"already sent":3,"leaving the club":8,"switched: active":2,"not on Hibi":1},"pausedSent":0}
-calendar (Coming up): {"ok":true,"classes":21,"added":0,"dropped":0,"changed":true}
+calendar (Coming up): {"ok":true,"classes":21,"added":0,"dropped":0,"changed":false}
