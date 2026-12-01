@@ -96,15 +96,34 @@ async function gTokenAI(env) {
   return d.access_token;
 }
 const AI_MODELS = ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "gemini-3.5-flash"];
+// App Check token for Hibi's web app, made with the service account (what the Admin SDK's appCheck().createToken does)
+const HIBI_WEB_APP = "1:619847241160:web:d66edc58b7b143b9ab04fd";
+let acCache = null;
+async function appCheckToken(env) {
+  if (acCache && acCache.exp > Date.now() + 120000) return acCache.tok;
+  const sa = JSON.parse(env.FIREBASE_SERVICE_ACCOUNT), now = Math.floor(Date.now() / 1000);
+  const head = b64url(JSON.stringify({ alg: "RS256", typ: "JWT" }));
+  const claim = b64url(JSON.stringify({ iss: sa.client_email, sub: sa.client_email, aud: "https://firebaseappcheck.googleapis.com/google.firebase.appcheck.v1.TokenExchangeService", iat: now, exp: now + 300, app_id: HIBI_WEB_APP, ttl: "3600s" }));
+  const der = Uint8Array.from(atob(sa.private_key.replace(/-----[^-]+-----/g, "").replace(/\s+/g, "")), (c) => c.charCodeAt(0));
+  const key = await crypto.subtle.importKey("pkcs8", der, { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" }, false, ["sign"]);
+  const sig = await crypto.subtle.sign("RSASSA-PKCS1-v1_5", key, new TextEncoder().encode(head + "." + claim));
+  const r = await fetch(`https://firebaseappcheck.googleapis.com/v1/projects/${sa.project_id}/apps/${HIBI_WEB_APP}:exchangeCustomToken`, { method: "POST", headers: { authorization: "Bearer " + (await gTokenAI(env)), "content-type": "application/json" }, body: JSON.stringify({ customToken: head + "." + claim + "." + b64url(sig) }) });
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok || !d.token) throw new Error(r.status + " " + ((d.error && d.error.message) || "no token"));
+  acCache = { tok: d.token, exp: Date.now() + (parseInt(d.ttl) || 3600) * 1000 };
+  return d.token;
+}
 let aiNoVertex = 0;   // the service account has no Vertex AI permission: skip that route for 10 minutes
 async function aiGenerate(env, prompt) {
   const body = JSON.stringify({ contents: [{ role: "user", parts: [{ text: String(prompt).slice(0, 24000) }] }], generationConfig: { temperature: 0.2 } });
   const proj = JSON.parse(env.FIREBASE_SERVICE_ACCOUNT).project_id, errs = [];
   const routes = [];
   if (Date.now() > aiNoVertex) routes.push(["vertex", async (m) => fetch(`https://aiplatform.googleapis.com/v1/projects/${proj}/locations/global/publishers/google/models/${m}:generateContent`, { method: "POST", headers: { authorization: "Bearer " + (await gTokenAI(env)), "content-type": "application/json" }, body })]);
-  // the same Firebase AI service Hibi uses in the browser (paid, then free), called with the web key
-  routes.push(["fb-paid", async (m) => fetch(`https://firebasevertexai.googleapis.com/v1beta/projects/${proj}/locations/global/publishers/google/models/${m}:generateContent`, { method: "POST", headers: { "x-goog-api-key": env.FIREBASE_API_KEY, "content-type": "application/json" }, body })]);
-  routes.push(["fb-free", async (m) => fetch(`https://firebasevertexai.googleapis.com/v1beta/projects/${proj}/models/${m}:generateContent`, { method: "POST", headers: { "x-goog-api-key": env.FIREBASE_API_KEY, "content-type": "application/json" }, body })]);
+  // the same Firebase AI service Hibi uses in the browser (paid, then free), with the web key and an App Check token made here
+  const ac = await appCheckToken(env).catch((e) => { errs.push("appcheck " + String(e.message).slice(0, 120)); return ""; });
+  const fbh = { "x-goog-api-key": env.FIREBASE_API_KEY, "content-type": "application/json" }; if (ac) fbh["X-Firebase-AppCheck"] = ac;
+  routes.push(["fb-paid", async (m) => fetch(`https://firebasevertexai.googleapis.com/v1beta/projects/${proj}/locations/global/publishers/google/models/${m}:generateContent`, { method: "POST", headers: fbh, body })]);
+  routes.push(["fb-free", async (m) => fetch(`https://firebasevertexai.googleapis.com/v1beta/projects/${proj}/models/${m}:generateContent`, { method: "POST", headers: fbh, body })]);
   for (const [via, call] of routes) {
     for (const m of AI_MODELS) {
       const r = await call(m); const d = await r.json().catch(() => ({}));
