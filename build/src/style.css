@@ -538,7 +538,8 @@ span.bw{display:inline!important}
 .top-in>#clBellWrap,.top-in>#dmTopBtn{order:5}.top-in>.auth-wrap{order:6}.top-in>#csWrap{order:10}
 @media (max-width:480px){#authTxt{display:none!important}.top-in .auth-btn{padding-inline:9px}}
 
-@media (max-width:900px){nav.side{top:calc(var(--hdr-h,61px) + var(--va-h,0px) - 1px)!important}}
+@media (max-width:900px){nav.side{top:calc(var(--hdr-h,61px) + var(--va-h,0px) - 1px)!important;margin-top:-1px!important}}
+/* the menu row starts exactly where it sticks, so it never jumps a pixel when you start scrolling (Noa, Dec 1 2026) */
 @media (min-width:901px){nav.side{top:calc(env(safe-area-inset-top,0px) + 78px + var(--va-h,0px))!important}}
 /* "Viewing as" banner: stays on top, the header and menu stack right under it */
 .top{top:calc(env(safe-area-inset-top,0px) + var(--va-h,0px))!important}
