@@ -91,7 +91,8 @@ New grammar module: any number of core stages (about 4–8) plus an `adv:true` s
 - Background grain: 34% (Noa chose the stronger grain, Nov 30 2026). Simple mode drops tilts/grain/stickers; print drops grain and dark blocks. Test: `node build/test/rd_t.js` and `node build/test/rdlp_t.js` (landing).
 - Done in the redesign (Nov 26 2026): logo option A (HIBI on a pop block + 日々 + DAY BY DAY), buddies in "style A" (`styleA()` in buddy.js: dithered shading, softer for max/miki/capybara/axolotl; Max, Miki and Don Capi get legs, rd only), pocket pet shell colors (`ncs-tama`), own pixel glyph per main page, Simple mode trims Home to name + next class + I'm stuck.
 - New default app icon for 3.0 (ink tile, yellow 日々, ■ HIBI) is ready in `img/icon3/` but NOT wired yet: at launch point `manifest.webmanifest` icons, `apple-touch-icon` (comfort_early.html) and the favicon at those files (buddy.js still swaps in the member's buddy when they have one).
-- New buddy for the launch: Waddles the penguin (draft sprite + skins in `build/parts/penguin-draft.txt`), add it only when the redesign goes live.
+- Waddles the penguin is in buddy.js (Dec 1 2026), adoptable only when html.rd is on (so just Noa for now); everyone gets him at launch.
+- The 3.0 What's new entry is drafted in `build/parts/whatsnew-3.0.txt` (paste at launch, with the launch steps listed there).
 - Still to do before launching to members (Nov 27 2026): a last look at pages that need real data (Noa's students/members pages, a busy club, My coaching), the "How this page works" tour, the 3.0 What's new post, landing page (preview ?rd=1, Noa approves), Waddles, app icon (img/icon3), emails (new look ready in pay/worker.js `mailFrame()`: set `MAIL_V3 = true`), then turn it on for everyone and remove the 🧪 switch.
 
 ## Practice questions (build/parts/*bank.js)

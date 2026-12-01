@@ -192,6 +192,25 @@ frog:{name:"Kero",species:"Frog",sub:"ribbit-ready",
     ".oddoooo",
     "oooo...."],
  colors:[["Green",{}],["Lime",{b:"#9BE04A",d:"#6FB52A",l:"#EEF9C8",o:"#3E6A12"}],["Blue",{b:"#4FA3E8",d:"#2F7CC4",l:"#CFE8FB",o:"#1E3F66"}],["Pink",{b:"#F59AC0",d:"#D9709C",l:"#FDE0EC",o:"#7A2F52"}],["Purple",{b:"#A98BE8",d:"#7E5CC9",l:"#E8DDFB",o:"#3E2A6E"}]]}
+,penguin:{name:"Waddles",species:"Penguin",sub:"formal dress, every day",
+ p:{o:"#14161C",b:"#353B4C",d:"#262A36",w:"#F4F2EC",l:"#D9D4C6",k:"#111111",h:"#FFFFFF",y:"#F59A2E",f:"#F08A2A",p:"#F2A0B0"},
+ r:["........",
+    ".....ooo",
+    "....obbb",
+    "...obbbb",
+    "..obbbww",
+    "..obbwkw",
+    "..obbwkh",
+    "..obpwww",
+    "..obbwyy",
+    "..obbbwy",
+    ".obbbbww",
+    "obdobwww",
+    "obdobwww",
+    ".oo.obww",
+    "....oobl",
+    "...ffooo"],
+ colors:[["Classic",{}],["Humboldt (from Chile!)",{b:"#2E3240",p:"#F28C8C",l:"#C9C3B5"}],["Fairy blue",{b:"#4F7FC9",d:"#3A62A3",o:"#1C2840"}],["Emperor",{b:"#4A5164",y:"#F6B93B",p:"#F8D46A",l:"#F3E6B5"}],["Chocolate",{b:"#6B4430",d:"#4E3020",o:"#2A1A10"}],["Lavender dream",{b:"#B9A2E8",d:"#9479CF",o:"#3B2D5C"}]]}
 };
 
 /* ---------- study buddy: pixel pet that keeps you company ---------- */
@@ -215,9 +234,12 @@ frog:{name:"Kero",species:"Frog",sub:"ribbit-ready",
     pudu:     { hat: [7.5, 2], eyes: [6, [4.5, 10.5]], neck: [7.5, 11] },
     capybara: { hat: [7.5, 3], eyes: [6, [4, 11]], neck: [7.5, 12] },
     axolotl:  { hat: [7.5, 2], eyes: [6, [4.5, 10.5]], neck: [7.5, 11] },
-    frog:     { hat: [7.5, 1], eyes: [4, [4.5, 10.5]], neck: [7.5, 10] }
+    frog:     { hat: [7.5, 1], eyes: [4, [4.5, 10.5]], neck: [7.5, 10] },
+    penguin:  { hat: [7.5, 1], eyes: [5.5, [6, 9]], neck: [7.5, 10] }
   };
   const ORDER = ["max", "miki", "cat", "chicken", "llama", "capybara", "pudu", "frog", "axolotl", "unicorn"];
+  /* Waddles the penguin (Noa, Nov 27 2026): part of Hibi 3.0, so only in the redesign for now (Noa's 🧪 switch); everyone gets him at launch */
+  if (document.documentElement.classList.contains("rd")) ORDER.splice(ORDER.indexOf("axolotl") + 1, 0, "penguin");
 
   /* accessories: slot, unlocked at N saved words (w) or N learned words (l) */
   const AP = { s: "#C3CCD6", S: "#7D8894", r: "#E5533D", R: "#A8321F", y: "#F5C842", Y: "#D9A520", w: "#FFFFFF", k: "#1E1712", K: "#4A4A55", g: "#3BA776", G: "#2A7D54", b: "#3B6FD9", p: "#F37BA5", P: "#D9527F", v: "#8E5CD9", V: "#6B3FB5", u: "#6FB6F2", o: "#F5A623", c: "#F6E7CF", h: "#E8C987", H: "#B8924A", n: "#F28C28", N: "#C96A12" };
@@ -1000,6 +1022,7 @@ html.cs-calm .bd-z{animation:none;opacity:.8}
       else if (a === "unicorn") [1047, 1319, 1568, 2093].forEach((f, i) => tone("sine", f, f, t + i * .09, .35, V * .7, { lp: 6000 }));
       else if (a === "pudu") tone("sawtooth", 620, 540, t, .38, V * .7, { vib: 9, vd: 40, lp: 2000 });
       else if (a === "capybara") { tone("sine", 1100, 1500, t, .1, V, { lp: 5000 }); tone("sine", 1200, 1650, t + .16, .12, V, { lp: 5000 }); }
+      else if (a === "penguin") { tone("square", 520, 380, t, .14, V * .8, { lp: 1600 }); tone("square", 560, 400, t + .18, .16, V * .8, { lp: 1600 }); }
       else if (a === "axolotl") { tone("sine", 280, 900, t, .08, V * 1.2, { lp: 4000 }); tone("sine", 340, 1100, t + .14, .07, V, { lp: 4000 }); }
     } catch (e) {}
   }

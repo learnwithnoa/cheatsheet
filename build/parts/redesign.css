@@ -311,7 +311,7 @@ html.rd .lp-prog{border-radius:0!important}
 html.rd .lp-prog::before{height:8px;background:var(--pop)!important}
 html.rd .lp-tag{border-radius:0!important;background:transparent;border:1px solid var(--lp-line);color:var(--lp-ink)!important;font:700 10.5px var(--mono);text-transform:uppercase}
 html.rd .lp-prog li::before{content:"■";color:var(--lp-ink);font-size:10px;top:10px}
-html.rd .lp-wk{border-radius:0!important;border:1px dotted var(--lp-line);background:transparent;font-family:var(--mono);font-size:12.5px}
+html.rd .lp-wk{grid-template-columns:auto minmax(0,1fr) auto;border-radius:0!important;border:1px dotted var(--lp-line);background:transparent;font-family:var(--mono);font-size:12.5px}
 html.rd .lp-steps .d{border-radius:0!important;background:var(--lp-ink);color:var(--lp-bg)}
 html.rd .lp-shot{border-radius:0!important;transform:rotate(-.6deg)}
 html.rd .lp-shot:nth-child(even){transform:rotate(.7deg)}
