@@ -104,7 +104,7 @@ try{var q=location.search||"";if(!localStorage.getItem("ncs-sync-uid")&&!/[?&](g
 
 /* Nov 26 2026: the Tech Grunge redesign, Noa only for now (065-redesign.js, parts/redesign.css). cs-rd is set on this device by Noa's 🧪 switch. */
 /* ?rd=1 previews the redesign for this one visit without saving anything (e.g. the signed-out landing page in a private window) */
-try{if((localStorage.getItem("cs-rd")==="1"||/[?&]rd=1(&|$)/.test(location.search||""))){var R=document.documentElement;R.classList.add("rd");var rt=localStorage.getItem("cs-rd-theme")||(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"night":"light");R.setAttribute("data-rdt",rt);var pp=localStorage.getItem("ncs-pop")||"";try{pp=JSON.parse(pp);}catch(e){}var PC={yellow:"#F2D21B",fuchsia:"#FF3EA5",lime:"#C6FF00",blue:"#7D96FF",orange:"#FF7A2F",mint:"#5CE0B0"};R.style.setProperty("--pop",PC[pp]||PC.yellow);var l=document.createElement("link");l.rel="stylesheet";l.href="https://fonts.googleapis.com/css2?family=Saira:wght@300;400;500;600;700;800&display=swap";document.head.appendChild(l);}}catch(e){}
+try{if((localStorage.getItem("cs-rd")==="1"||/[?&]rd=1(&|$)/.test(location.search||""))){var R=document.documentElement;R.classList.add("rd");var rt=localStorage.getItem("cs-rd-theme")||(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"night":"light");if(R.classList.contains("cs-out-guess")){var lt2=(localStorage.getItem("ncs-theme")||"").replace(/"/g,"");rt=(lt2&&lt2!=="auto"&&["light","unicorn","sepia"].indexOf(lt2)<0)?"night":"light";}R.setAttribute("data-rdt",rt);var pp=localStorage.getItem("ncs-pop")||"";try{pp=JSON.parse(pp);}catch(e){}var PC={yellow:"#F2D21B",fuchsia:"#FF3EA5",lime:"#C6FF00",blue:"#7D96FF",orange:"#FF7A2F",mint:"#5CE0B0"};R.style.setProperty("--pop",PC[pp]||PC.yellow);var l=document.createElement("link");l.rel="stylesheet";l.href="https://fonts.googleapis.com/css2?family=Saira:wght@300;400;500;600;700;800&display=swap";document.head.appendChild(l);}}catch(e){}
 })();
 </script>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -4222,7 +4222,7 @@ html.rd .lp-end::after{content:"FREE";position:absolute;right:-26px;top:-30px;wi
 html.rd.cs-simple .lp-end::after,html.rd.cs-calm .lp-end::after{display:none}
 @media (max-width:600px){html.rd .lp-end::after{right:-6px;top:-38px;width:76px;height:76px;font-size:16px}}
 html.rd[data-rdt="night"] .lp-fix{background:#2A3550!important}
-html.rd[data-rdt="night"] .lp-fix *{color:#ECECE4!important}
+html.rd[data-rdt="night"] .lp-fix,html.rd[data-rdt="night"] .lp-fix *{color:#ECECE4!important}
 @media (max-width:600px){html.rd .lp-top .lp-logo small{display:none}html.rd .lp-top .lp-in{font-size:10px!important;padding:8px 8px!important;white-space:nowrap}html.rd .lp-top{gap:6px}html.rd .lp-logo .lp-lw{font-size:22px}}
 
 /* pocket pet peeking from the edge on narrower windows (065 peek()) */
@@ -4464,6 +4464,14 @@ html.rd #v-coaching .ch-stats{grid-template-columns:none!important;grid-auto-flo
 /* teacher pages show Home's top-right buttons through index.html?tb=1: in the redesign that little frame gets the new buttons, but no paper or grain */
 html.rd.tb-mode body::after,html.rd.tb-mode body::before{display:none!important}
 html.rd.tb-mode,html.rd.tb-mode body{background:transparent!important}
+
+/* landing contrast pass (Noa, Dec 1 2026) */
+html.rd .lp-wk4{grid-template-columns:auto minmax(0,1fr) auto auto!important}
+html.rd .lp-emo{filter:drop-shadow(0 0 6px rgba(255,255,255,.95)) drop-shadow(0 0 14px rgba(255,255,255,.75))}
+html.rd .lp-scr{position:relative}
+html.rd .lp-scr:not(.lp-scr-pet)::before,html.rd .lp-scr-pet::before{content:"";position:absolute;left:50%;top:50%;width:92px;height:92px;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(255,255,255,.95) 0%,rgba(255,255,255,.7) 38%,rgba(255,255,255,0) 70%);pointer-events:none}
+html.rd .lp-scr > *{position:relative}
+html.rd:not([data-rdt="night"]) .lp-wk .t{color:var(--ink)!important;box-shadow:inset 0 -.45em 0 color-mix(in srgb,var(--c) 55%,transparent);justify-self:end;padding:0 2px;height:fit-content}
 
 
 /* landing light/dark switch: line icons that roll (Nov 27 2026) */
@@ -4965,7 +4973,7 @@ document.addEventListener("click",e=>{ if(e.target.closest("#hdrWord")){ const f
 document.addEventListener("click",e=>{ const a=e.target.closest("a.brand"); if(!a||e.metaKey||e.ctrlKey||e.shiftKey) return; e.preventDefault(); e.stopPropagation(); try{ localStorage.setItem("eep-view","notes"); }catch(er){} history.replaceState(null,"",location.pathname); location.reload(); },true);
 </script>
 
-<script src="js/h-66b801542522.js"></script>
+<script src="js/h-ee987965af4f.js"></script>
 
 <script>document.addEventListener("click",e=>{ const b=e.target.closest("[data-vsetgo]"); if(!b) return; e.preventDefault(); if(typeof window.csVocSet==="function") window.csVocSet(b.dataset.vsetgo); });</script>
 
@@ -5882,7 +5890,7 @@ document.addEventListener("click",e=>{ const a=e.target.closest("a.brand"); if(!
 <script src="js/h-b918f387482d.js"></script>
 <script>
 /* ---- a newer Hibi is online: refresh quietly when it's safe, or offer a button ---- */
-(function(){ const BUILD="20261201151547"; let hiddenAt=0, shown=false;
+(function(){ const BUILD="20261201154044"; let hiddenAt=0, shown=false;
   const busy=()=>!!(window.__csBusy&&window.__csBusy());
   async function latest(){ try{ const r=await fetch("version.json?t="+Date.now(),{cache:"no-store"}); if(!r.ok) return null; const j=await r.json(); return j&&j.v||null; }catch(e){ return null; } }
   function offer(){ if(shown) return; shown=true; const b=document.createElement("div"); b.className="cs-upd"; b.setAttribute("role","status");
