@@ -491,7 +491,7 @@ def _board_vocab(tok, date):
         if not t or c.get("style") == "wrap" or not mean or t.endswith("?") or re.search(r"your task|catch at least", (c.get("example") or "") + mean, re.I):
             continue
         if c.get("english") and re.search(r"spanish|🇨🇱", sec, re.I):   # a Spanish/Chilean idiom: the English version is the word to learn
-            out.append({"w": _txt(c["english"], 120), "tr": _txt(t, 200), "ex": _txt(mean.split("\n")[0], 300)}); continue
+            out.append({"w": _txt(c["english"], 120), "pos": "expression", "tr": _txt(t, 200), "ex": _txt(mean.split("\n")[0], 300)}); continue
         posm = _POS.search(mean) or re.search(r"\((noun|verb|adjective|adverb|idiom|phrasal verb|expression|phrase)", t, re.I)
         es = re.search(r"Spanish:\s*([^\n]+)", mean) or re.search(r"🇨🇱\s*([^·\n]+)", mean)
         if not (posm or es or (re.search(r"word|expression|vocab|caught|phrasal|idiom|slang", sec, re.I) and len(t) <= 60)):
@@ -503,7 +503,20 @@ def _board_vocab(tok, date):
         tr = (es.group(1).strip() if es else "") or defn
         ex = re.split(r"\s+·\s+|\s+/\s+", (c.get("example") or "").strip())[0]
         w = re.sub(r"\s*\((?:noun|verb|adjective|adverb|idiom|phrasal verb|expression|phrase)[^)]*\)\s*$", "", t, flags=re.I) or t
-        out.append({"w": _txt(w, 120), "tr": _txt(tr, 200), "ex": _txt(ex, 300)})
+        pm = (posm.group(1) if posm else "").lower()
+        pos = {"phrase": "expression", "idiom": "idiom"}.get(pm, pm)
+        if not pos and re.search(r"idiom|expression", sec, re.I): pos = "expression"
+        if not pos and re.search(r"phrasal", sec, re.I): pos = "phrasal verb"
+        if not pos and re.search(r"slang", sec, re.I): pos = "slang"
+        out.append({k: v for k, v in {"w": _txt(w, 120), "pos": pos, "tr": _txt(tr, 200), "ex": _txt(ex, 300)}.items() if v})
+    return out[:40]
+def _merge_vocab(*lists):
+    # board words first, then extra words from the chat/transcript, no repeats (same word, case-insensitive)
+    out, seen = [], set()
+    for l in lists:
+        for v in l or []:
+            k = re.sub(r"\W+", " ", str(v.get("w", "")).lower()).strip()
+            if k and k not in seen: seen.add(k); out.append(v)
     return out[:40]
 def _url(x):
     x = str(x or "").strip()
@@ -962,8 +975,8 @@ def main():
             rec["name"] = _txt(d["name"], 80)
         if d.get("diff"):
             rec["diff"] = max(1, min(10, int(d["diff"]))); rec["diffWhy"] = _txt(d.get("diffWhy"), 160)
-        voc = [{k: _txt(v.get(k), n) for k, n in (("w", 120), ("tr", 200), ("ex", 300)) if v.get(k)} for v in (d.get("vocab") or []) if isinstance(v, dict) and _txt(v.get("w"), 120)][:40]
-        voc = voc or _board_vocab(tok, rec["date"])
+        voc = [{k: _txt(v.get(k), n) for k, n in (("w", 120), ("pos", 30), ("tr", 200), ("ex", 300)) if v.get(k)} for v in (d.get("vocab") or []) if isinstance(v, dict) and _txt(v.get("w"), 120)][:40]
+        voc = _merge_vocab(_board_vocab(tok, rec["date"]), voc)   # the live board's words + the extra ones from the chat/transcript
         if voc: rec["vocab"] = voc
         else: print("WARNING: no 'Words from this class' for this recording. Add them now: club-rec-set " + rec["date"] + " '{\"vocab\":[…]}' (from the chat, transcript or recording)", file=sys.stderr)
         lst.append(rec)
@@ -1065,7 +1078,7 @@ def main():
         rl = json.loads(rr.get("fields", {}).get("json", {}).get("stringValue") or "{}").get("list") or []
         bv = _board_vocab(tok, day.isoformat()); filled = 0
         for x in rl:
-            if x.get("date") == day.isoformat() and not x.get("vocab") and bv: x["vocab"] = bv; filled += 1
+            if x.get("date") == day.isoformat() and bv: x["vocab"] = _merge_vocab(bv, x.get("vocab")); filled += 1
         if filled:
             http("PATCH", f"{BASE}/clubStats/_recordings", {"fields": {"uid": {"stringValue": "_recordings"}, "json": {"stringValue": json.dumps({"list": rl}, ensure_ascii=False)}}}, token=tok)
         print(json.dumps({"ok": True, "week": wk, "wd": wd, "cards": len(cards), "recordingWords": filled, "link": SITE + "#club"})); return
@@ -1079,7 +1092,7 @@ def main():
         v = _board_vocab(tok, a[1])
         if not hit or not v:
             raise SystemExit("no recording on that date" if not hit else "no saved live board with words for that date")
-        for x in hit: x["vocab"] = v
+        for x in hit: x["vocab"] = _merge_vocab(v, x.get("vocab"))
         http("PATCH", f"{BASE}/clubStats/_recordings", {"fields": {"uid": {"stringValue": "_recordings"}, "json": {"stringValue": json.dumps({"list": lst}, ensure_ascii=False)}}}, token=tok)
         print(json.dumps({"ok": True, "words": [x["w"] for x in v]}, ensure_ascii=False)); return
     if cmd == "club-rec-set":
@@ -1095,7 +1108,7 @@ def main():
             if "topic" in d: x["topic"] = _txt(d["topic"], 120)
             if d.get("diff"): x["diff"] = max(1, min(10, int(d["diff"]))); x["diffWhy"] = _txt(d.get("diffWhy"), 160)
             if "vocab" in d:  # "Words from this class" from the chat/transcript/recording (no live board needed); [] removes them
-                x["vocab"] = [{k: _txt(v.get(k), n) for k, n in (("w", 120), ("tr", 200), ("ex", 300)) if v.get(k)} for v in (d.get("vocab") or []) if isinstance(v, dict) and _txt(v.get("w"), 120)][:40]
+                x["vocab"] = [{k: _txt(v.get(k), n) for k, n in (("w", 120), ("pos", 30), ("tr", 200), ("ex", 300)) if v.get(k)} for v in (d.get("vocab") or []) if isinstance(v, dict) and _txt(v.get("w"), 120)][:40]
                 if not x["vocab"]: x.pop("vocab")
         http("PATCH", f"{BASE}/clubStats/_recordings", {"fields": {"uid": {"stringValue": "_recordings"}, "json": {"stringValue": json.dumps({"list": lst}, ensure_ascii=False)}}}, token=tok)
         print(json.dumps({"ok": True, "updated": len(hit)})); return
