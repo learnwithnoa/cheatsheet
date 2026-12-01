@@ -78,6 +78,45 @@ async function gToken(env) {
   tokenCache = { tok: d.access_token, exp: Date.now() + d.expires_in * 1000 };
   return d.access_token;
 }
+// ---------- Hibi's AI (translator, word family, checks) without App Check (Dec 1 2026) ----------
+// On phones the browser's App Check sometimes gets a 403 and then blocks the paid AI for a whole day, and the free AI runs out fast.
+// So Hibi can ask through here instead: signed-in members only, Gemini on Vertex AI with the service account. Nothing is stored.
+let aiTokCache = null;
+async function gTokenAI(env) {
+  if (aiTokCache && aiTokCache.exp > Date.now() + 60000) return aiTokCache.tok;
+  const sa = JSON.parse(env.FIREBASE_SERVICE_ACCOUNT), now = Math.floor(Date.now() / 1000);
+  const head = b64url(JSON.stringify({ alg: "RS256", typ: "JWT" }));
+  const claim = b64url(JSON.stringify({ iss: sa.client_email, scope: "https://www.googleapis.com/auth/cloud-platform", aud: "https://oauth2.googleapis.com/token", iat: now, exp: now + 3600 }));
+  const der = Uint8Array.from(atob(sa.private_key.replace(/-----[^-]+-----/g, "").replace(/\s+/g, "")), (c) => c.charCodeAt(0));
+  const key = await crypto.subtle.importKey("pkcs8", der, { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" }, false, ["sign"]);
+  const sig = await crypto.subtle.sign("RSASSA-PKCS1-v1_5", key, new TextEncoder().encode(head + "." + claim));
+  const r = await fetch("https://oauth2.googleapis.com/token", { method: "POST", headers: { "content-type": "application/x-www-form-urlencoded" }, body: new URLSearchParams({ grant_type: "urn:ietf:params:oauth:grant-type:jwt-bearer", assertion: head + "." + claim + "." + b64url(sig) }) });
+  const d = await r.json(); if (!d.access_token) throw new Error("Google sign-in failed: " + (d.error_description || d.error));
+  aiTokCache = { tok: d.access_token, exp: Date.now() + d.expires_in * 1000, project: sa.project_id };
+  return d.access_token;
+}
+const AI_MODELS = ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "gemini-3.5-flash"];
+async function aiGenerate(env, prompt) {
+  const tok = await gTokenAI(env), proj = aiTokCache.project; let last = "";
+  for (const m of AI_MODELS) {
+    const r = await fetch(`https://aiplatform.googleapis.com/v1/projects/${proj}/locations/global/publishers/google/models/${m}:generateContent`, { method: "POST", headers: { authorization: "Bearer " + tok, "content-type": "application/json" },
+      body: JSON.stringify({ contents: [{ role: "user", parts: [{ text: String(prompt).slice(0, 24000) }] }], generationConfig: { temperature: 0.2 } }) });
+    const d = await r.json().catch(() => ({}));
+    if (r.ok) { const t = ((((d.candidates || [])[0] || {}).content || {}).parts || []).map((p) => p.text || "").join(""); return { text: t.trim(), model: m }; }
+    last = r.status + " " + ((d.error && d.error.message) || "").slice(0, 120);
+    if (r.status === 401 || r.status === 403) break;   // no permission: the other models won't work either
+  }
+  throw new Error("AI " + last);
+}
+const aiHits = new Map();   // a few calls a minute per member (per Cloudflare copy; enough to stop runaway loops)
+async function aiRoute(env, req) {
+  const who = await whoIs(env, req); if (!who) return json({ error: "Sign in first" }, 401, req);
+  const now = Date.now(), h = (aiHits.get(who.uid) || []).filter((t) => now - t < 60000); if (h.length >= 20) return json({ error: "rate_limited" }, 429, req);
+  h.push(now); aiHits.set(who.uid, h);
+  const b = await req.json().catch(() => ({})); if (!b.prompt) return json({ error: "no prompt" }, 400, req);
+  try { const r = await aiGenerate(env, b.prompt); return json({ text: r.text }, 200, req); }
+  catch (e) { return json({ error: String(e.message).slice(0, 160) }, 502, req); }
+}
 async function fs(env, method, path, body) {
   const r = await fetch(path.startsWith("http") ? path : `${FS}/${path}`, { method, headers: { authorization: "Bearer " + (await gToken(env)), "content-type": "application/json" }, body: body ? JSON.stringify(body) : undefined });
   if (r.status === 404) return null;
@@ -1146,6 +1185,8 @@ export default {
         case "/api/pay-check": { const st = plain(await fs(env, "GET", "billingConfig/paycheck")) || {}; return json({ day: st.day || null, checked: JSON.parse(st.done || "[]").length, skoolMove: !!st.moveDone, at: st.at || null }, 200, req); }   // counts only
         case "/api/end-trials": return json(await endTrials(env), 200, req);
         case "/api/promos": { const c = plain(await fs(env, "GET", "billingConfig/promos")) || {}; return json(JSON.parse(c.list || "[]").map((p) => ({ until: p.until, then: p.then, done: p.done || null })), 200, req); }   // no names (the deploy log is public)   // only counts, no names (the deploy log is public)   // only counts, no names (the deploy log is public)   // refreshes the club playlist list now (public videos only, no personal data)
+        case "/api/ai": return req.method === "POST" ? await aiRoute(env, req) : json({ error: "POST only" }, 405, req);
+        case "/api/ai-check": { try { const r = await aiGenerate(env, "Reply with the single word OK."); return json({ ok: /ok/i.test(r.text), model: r.model }, 200, req); } catch (e) { return json({ ok: false, error: String(e.message).slice(0, 160) }, 200, req); } }   // deploy log: is the AI route working? (fixed prompt, no data)
         case "/api/subscribe": return await subscribe(env, req, url);
         case "/api/card-return": return await cardReturn(env, req, url);
         case "/api/cancel": return await cancel(env, req);
