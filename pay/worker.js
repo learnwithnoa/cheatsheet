@@ -874,10 +874,31 @@ async function cancel(env, req) {
 }
 
 // nightly: read every subscription from Flow, keep paid members in, give 5 days after a failed payment, then remove access
-async function nightly(env) {
+// Dec 1 2026: the daily payment check runs in small batches, once an hour from 6:00 Chile time (cron "37 * * * *", its own run), so it never
+// runs out of Cloudflare's per-run request budget (before, one big 6:00 run checked everyone and quietly stopped partway). Each member is
+// checked once a day (billingConfig/paycheck remembers who's done today); when everyone is done, the Skool-move check runs once that day.
+const PAY_BATCH = 3;
+const needsCheck = (b) => !!(b && (b.mpId || b.ppSubId || b.subscriptionId || b.mpPending || b.ppPending));
+async function payCheckBatch(env) {
+  const now = chileNow(); if (now.hour < 6) return { waiting: "before 6:00" };
+  const st = plain(await fs(env, "GET", "billingConfig/paycheck")) || {};
+  let done = st.day === now.day ? JSON.parse(st.done || "[]") : [], moveDone = st.day === now.day && !!st.moveDone;
   const list = await fs(env, "GET", "billing?pageSize=300");
+  const todo = ((list && list.documents) || []).filter((d) => needsCheck(plain(d)) && !done.includes(d.name.split("/").pop()));
+  const out = await nightly(env, todo.slice(0, PAY_BATCH));
+  done = done.concat(todo.slice(0, PAY_BATCH).map((d) => d.name.split("/").pop()));
+  if (todo.length <= PAY_BATCH && !moveDone) {   // everyone checked today: now the Skool move check, once a day
+    try { out.push(...(await skoolMoveCheck(env))); } catch (e) { out.push({ skoolMove: String(e.message).slice(0, 120) }); await logErr(env, "skool move check", e.message); }
+    moveDone = true;
+  }
+  await patch(env, "billingConfig/paycheck", { day: now.day, done: JSON.stringify(done), moveDone, at: new Date().toISOString() });
+  for (const o of out) if (o.error) await logErr(env, "payment check", o.error);
+  return { checked: Math.min(todo.length, PAY_BATCH), left: Math.max(0, todo.length - PAY_BATCH), skoolMove: moveDone, errors: out.filter((o) => o.error).length };
+}
+async function nightly(env, docs) {
+  if (!docs) { const list = await fs(env, "GET", "billing?pageSize=300"); docs = (list && list.documents) || []; }
   const out = [];
-  for (const d of (list && list.documents) || []) {
+  for (const d of docs) {
     const uid = d.name.split("/").pop(); let b = plain(d);
     try {
       { const done = await pendingSync(env, uid, b); if (done) { out.push({ uid, status: done }); b = await getBill(env, uid); } }
@@ -905,7 +926,6 @@ async function nightly(env) {
       out.push({ uid, status });
     } catch (e) { out.push({ uid, error: String(e.message).slice(0, 120) }); }
   }
-  try { out.push(...(await skoolMoveCheck(env))); } catch (e) { out.push({ skoolMove: String(e.message).slice(0, 120) }); }
   return out;
 }
 
@@ -1123,6 +1143,7 @@ export default {
         case "/api/move-notify": return json(await skoolMoveNotify(env), 200, req);   // sends due Skool-move reminders now (each only once, 10:00–20:59 Chile; counts only)
         case "/api/pending-sweep": return json(await pendingSweep(env), 200, req);
         case "/api/manual-trials": return json(await manualTrials(env), 200, req);
+        case "/api/pay-check": { const st = plain(await fs(env, "GET", "billingConfig/paycheck")) || {}; return json({ day: st.day || null, checked: JSON.parse(st.done || "[]").length, skoolMove: !!st.moveDone, at: st.at || null }, 200, req); }   // counts only
         case "/api/end-trials": return json(await endTrials(env), 200, req);
         case "/api/promos": { const c = plain(await fs(env, "GET", "billingConfig/promos")) || {}; return json(JSON.parse(c.list || "[]").map((p) => ({ until: p.until, then: p.then, done: p.done || null })), 200, req); }   // no names (the deploy log is public)   // only counts, no names (the deploy log is public)   // only counts, no names (the deploy log is public)   // refreshes the club playlist list now (public videos only, no personal data)
         case "/api/subscribe": return await subscribe(env, req, url);
@@ -1154,11 +1175,11 @@ export default {
         case "/api/flow-callback": {   // public (Flow calls it): runs the payment check at most once every 10 minutes
           const st = plain(await fs(env, "GET", "billingConfig/callback")) || {};
           if (Date.now() - (+st.at || 0) < 600e3) return new Response("ok");
-          await patch(env, "billingConfig/callback", { at: String(Date.now()) }); await nightly(env); return new Response("ok");
+          await patch(env, "billingConfig/callback", { at: String(Date.now()) }); await payCheckBatch(env); return new Response("ok");
         }
         case "/api/nightly": {
           const me = await whoIs(env, req); if (!me || me.uid !== TEACHER) return json({ error: "Only Noa can do this." }, 403, req);
-          return json(await nightly(env), 200, req);
+          return json(await payCheckBatch(env), 200, req);
         }
         default: return new Response("Hibi pay helper", { status: 404 });
       }
@@ -1173,6 +1194,7 @@ export default {
     }
   },
   async scheduled(event, env, ctx) {
+    if (event.cron === "37 * * * *") { ctx.waitUntil(payCheckBatch(env).catch((e) => logErr(env, "payment check", e.message))); return; }   // the daily payment check, a few members per hour
     if (event.cron === "7 * * * *") { ctx.waitUntil(endTrials(env).catch((e) => logErr(env, "end trials", e.message)).then(() => promoRun(env)).catch((e) => logErr(env, "promo price", e.message))); return; }   // its own run = its own request budget
-    ctx.waitUntil(Promise.all([manualTrials(env).catch((e) => console.log("manual trials", e.message)).then(() => event.cron === "0 9 * * *" ? nightly(env) : unreadMail(env).catch((e) => console.log("unread mail", e.message)).then(() => pendingSweep(env)).catch((e) => console.log("pending sweep", e.message)).then(() => skoolMoveNotify(env)).catch((e) => console.log("move notify", e.message)).then(() => calSync(env)).catch((e) => console.log("calendar", e.message))), ytFeed(env)])); },
+    ctx.waitUntil(Promise.all([manualTrials(env).catch((e) => console.log("manual trials", e.message)).then(() => event.cron === "0 9 * * *" ? null : unreadMail(env).catch((e) => console.log("unread mail", e.message)).then(() => pendingSweep(env)).catch((e) => console.log("pending sweep", e.message)).then(() => skoolMoveNotify(env)).catch((e) => console.log("move notify", e.message)).then(() => calSync(env)).catch((e) => console.log("calendar", e.message))), ytFeed(env)])); },
 };

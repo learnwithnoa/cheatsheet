@@ -55,6 +55,7 @@ jobs:
           echo "manual trials: $(curl -s https://hibi-pay.learnwithnoa.workers.dev/api/manual-trials)" >> /tmp/log.txt
           echo "ended trials: $(curl -s https://hibi-pay.learnwithnoa.workers.dev/api/end-trials)" >> /tmp/log.txt
           echo "promo prices: $(curl -s https://hibi-pay.learnwithnoa.workers.dev/api/promos)" >> /tmp/log.txt
+          echo "payment check today: $(curl -s https://hibi-pay.learnwithnoa.workers.dev/api/pay-check)" >> /tmp/log.txt
           echo "skool move reminders: $(curl -s https://hibi-pay.learnwithnoa.workers.dev/api/move-notify)" >> /tmp/log.txt
           echo "calendar (Coming up): $(curl -s https://hibi-pay.learnwithnoa.workers.dev/api/cal-sync)" >> /tmp/log.txt
           cp /tmp/log.txt deploy-log.txt
