@@ -75,7 +75,7 @@
      the club), then to students. EN / ES switch at the top right: everything shows in one language at a time (remembered on this device). */
   let LANG="es"; try{ LANG=localStorage.getItem("cs-gate-lang")||"es"; }catch(e){}
   const L=(en,es)=>LANG==="es"?es:en;
-  const langSw=()=>`<div class="ag-lang" role="group" aria-label="Language / Idioma"><button type="button" data-aglang="en" aria-pressed="${LANG==="en"}">EN</button><button type="button" data-aglang="es" aria-pressed="${LANG==="es"}">ES</button></div>`;
+  const langSw=()=>`<div class="ag-lang" role="group" aria-label="Language / Idioma"><button type="button" data-aglang="es" aria-pressed="${LANG==="es"}">ES</button><button type="button" data-aglang="en" aria-pressed="${LANG==="en"}">EN</button></div>`;
   const LOGO=`<div class="ag-logo" aria-hidden="true">Hibi <small lang="ja">日々</small></div>`;
   function card(m){ const F=window.__csFire, em=F&&F.email?F.email():"";
     if(m==="pending") return `${langSw()}${LOGO}
