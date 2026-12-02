@@ -369,4 +369,7 @@
   if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",tick); else tick();
   window.addEventListener("cs-auth",()=>setTimeout(tick,300)); setInterval(tick,8000); setTimeout(tick,1500); setTimeout(tick,4000);
   window.__csRdPaint=tick;
+  /* the translate box never cuts its hint: shorter hint when the box is narrow (Noa, Dec 2 2026) */
+  const fitTr=()=>{ const i=document.getElementById("rdTrIn"); if(!i) return; const w=i.getBoundingClientRect().width, t=w&&w<215?"translate a word_":"translate a word or phrase_"; if(i.placeholder!==t) i.placeholder=t; };
+  addEventListener("resize",fitTr); setInterval(fitTr,1500); setTimeout(fitTr,300);
 })();

@@ -4568,6 +4568,8 @@ html.rd #v-club h1{padding-right:190px}
 /* Buddy park: .park-scene is only the little "Auto / scene" picker, not a scene box: no frame or dots (that made a bar joining it to the zoom buttons) */
 html.rd .park-scene.park-scene{border:0!important;background:transparent!important}
 html.rd .park-scene.park-scene::after{display:none!important}
+/* desktop: the notebook page starts on the same line as the menu on the left (Noa, Dec 2 2026) */
+@media (min-width:901px){html.rd:not(.cs-simple):not(.tb-mode) main{margin-top:0!important}}
 
 
 /* landing light/dark switch: line icons that roll (Nov 27 2026) */
@@ -6013,7 +6015,7 @@ document.addEventListener("click",e=>{ const a=e.target.closest("a.brand"); if(!
 <script src="js/h-6f32fdc8aeff.js"></script>
 <script>
 /* ---- a newer Hibi is online: refresh quietly when it's safe, or offer a button ---- */
-(function(){ const BUILD="20261202114858"; let hiddenAt=0, shown=false;
+(function(){ const BUILD="20261202131139"; let hiddenAt=0, shown=false;
   const busy=()=>!!(window.__csBusy&&window.__csBusy());
   async function latest(){ try{ const r=await fetch("version.json?t="+Date.now(),{cache:"no-store"}); if(!r.ok) return null; const j=await r.json(); return j&&j.v||null; }catch(e){ return null; } }
   function offer(){ if(shown) return; shown=true; const b=document.createElement("div"); b.className="cs-upd"; b.setAttribute("role","status");
@@ -6508,7 +6510,7 @@ document.addEventListener("click",e=>{ const b=e.target.closest("[data-ppet]"); 
 (function(){ let t=0; const d=document.documentElement;
   addEventListener("scroll",()=>{ if(innerWidth>700) return; d.classList.add("cs-scrolling"); clearTimeout(t); t=setTimeout(()=>d.classList.remove("cs-scrolling"),900); },{passive:true});
 })();
-</script><script src="js/h-2cedd51f0644.js"></script>
+</script><script src="js/h-ba228719336a.js"></script>
 <script type="module" src="m-33d04fcf5415.js"></script>
 <script>
 /* live board: which cards get "+ My notebook" */

@@ -1071,3 +1071,5 @@ html.rd #v-club h1{padding-right:190px}
 /* Buddy park: .park-scene is only the little "Auto / scene" picker, not a scene box: no frame or dots (that made a bar joining it to the zoom buttons) */
 html.rd .park-scene.park-scene{border:0!important;background:transparent!important}
 html.rd .park-scene.park-scene::after{display:none!important}
+/* desktop: the notebook page starts on the same line as the menu on the left (Noa, Dec 2 2026) */
+@media (min-width:901px){html.rd:not(.cs-simple):not(.tb-mode) main{margin-top:0!important}}
