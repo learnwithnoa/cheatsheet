@@ -2406,3 +2406,7 @@ html.rd #wTidy .aif-n:not(:empty){border-radius:0}
 @media (min-width:560px){.td-dlg .ai-opts{grid-template-columns:1fr 1fr}.td-dlg .ai-opts .ai-all{grid-column:1/-1}}
 html.rd .cs-dlg h3:first-child,html.rd .cs-dlg .td-dlg h3:first-child{padding-right:48px}
 html.rd .cs-dlg .td-note{clear:both}
+.td-dlg .td-auto{margin-top:14px;border:1px dashed var(--line);border-radius:10px;padding:8px 10px}
+.td-dlg .td-auto summary{cursor:pointer;font-weight:700;font-size:14px}
+.td-dlg .td-auto .ai-opts{margin-top:8px}
+html.rd .td-dlg .td-auto{border-radius:0;border-color:var(--rule)}

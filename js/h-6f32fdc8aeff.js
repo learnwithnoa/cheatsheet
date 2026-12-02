@@ -4775,21 +4775,30 @@ document.addEventListener("click",e=>{
   const tb=e.target.closest("#wTidy"); if(!tb) return;
   const all=words.filter(x=>x&&x.w&&!x.sample); if(!all.length){ toast("You don't have any words yet"); return; }
   const picked=all.filter(x=>fcPick.includes(x.id)), fs0=fillF(), fx0=cleanF().filter(k=>k!=="miss");
+  /* "Fill in what's missing" shows only when some words really miss something (Noa, Dec 2 2026): new words fill in by themselves */
+  const missIn=l=>fs0.length?l.filter(x=>missF(x,fs0)):[];
+  const nm={m:"Spanish",def:"simple meaning",pos:"word type",pr:"pronunciation",e:"example"};
   const d=csDialog('<div class="td-dlg"><h3 style="margin-top:0">🧹 Tidy up my words</h3>'+
     '<p class="td-note">Tick what you want Hibi to do. Anything you wrote yourself stays the same, and you see every fix before it changes.</p>'+
-    '<h4>Which words?</h4><div class="td-scope">'+
-      (picked.length?'<label class="cs-chk"><input type="radio" name="tdS" value="p" checked> <span><b>The '+picked.length+' '+(picked.length===1?"word":"words")+' I picked</b><small>the ones with a ✓ in My notebook</small></span></label>':'')+
-      '<label class="cs-chk"><input type="radio" name="tdS" value="a"'+(picked.length?'':' checked')+'> <span><b>All my words ('+all.length+')</b></span></label></div>'+
-    '<h4>✨ Fill in what\'s missing</h4><div data-tdg="fill">'+optList("fill",AUTOF,fs0)+'</div>'+
+    (picked.length?'<h4>Which words?</h4><div class="td-scope"><label class="cs-chk"><input type="radio" name="tdS" value="p" checked> <span><b>The '+picked.length+' '+(picked.length===1?"word":"words")+' I picked</b><small>the ones with a ✓ in My notebook</small></span></label>'+
+      '<label class="cs-chk"><input type="radio" name="tdS" value="a"> <span><b>All my words ('+all.length+')</b></span></label></div>':'')+
+    '<div id="tdFill"></div>'+
     '<h4>🔍 Fix mistakes</h4><div data-tdg="fix">'+optList("fix",FIXF,fx0)+'</div>'+
-    '<label class="cs-chk" style="margin-top:12px"><input type="checkbox" id="tdAuto" checked> <span><b>Also fill these in by themselves for every new word I save</b><small>Hibi fills in the ticked things above when you save a word</small></span></label>'+
+    '<details class="td-auto"><summary>⚙️ What Hibi fills in by itself when you save a word</summary><div data-tdg="auto">'+optList("auto",AUTOF,fs0)+'</div></details>'+
     '<div class="note-actions" style="margin-top:14px"><button class="pill-btn pill-green" type="button" data-td="y">Tidy up</button><button class="swap" type="button" data-td="n">Cancel</button></div>'+
     '<p class="muted" style="font-size:13px">Changed your mind afterwards? Tap <b>↩ Undo tidy up</b>.</p></div>',{cls:"td-wrap"});
+  const scopeList=()=>((d.el.querySelector('[name="tdS"]:checked')||{}).value==="p")?picked:all;
+  const drawFill=()=>{ const box=d.el.querySelector("#tdFill"), m=missIn(scopeList());
+    if(!m.length){ box.innerHTML=""; return; }
+    const have=AUTOF.filter(f=>fs0.includes(f[0])&&m.some(x=>missF(x,[f[0]])));
+    box.innerHTML='<h4>✨ '+m.length+(m.length===1?" word is":" words are")+' missing details</h4><div data-tdg="fill">'+optList("fill",have.map(f=>[f[0],f[1],m.filter(x=>missF(x,[f[0]])).length+" missing"]),have.map(f=>f[0]))+'</div>'; };
+  drawFill(); d.el.addEventListener("change",ev=>{ if(ev.target.name==="tdS") drawFill(); });
   d.el.addEventListener("click",async ev=>{ const b=ev.target.closest("[data-td]"); if(!b) return; if(b.dataset.td!=="y"){ d.close(); return; }
-    const fs=[...d.el.querySelectorAll('[data-tdg="fill"] [data-opt]:checked')].map(o=>o.value), co=[...d.el.querySelectorAll('[data-tdg="fix"] [data-opt]:checked')].map(o=>o.value);
-    if(!fs.length&&!co.length){ toast("Tick at least one thing first"); return; }
-    const sc=(d.el.querySelector('[name="tdS"]:checked')||{}).value, only=sc==="p"?new Set(picked.map(x=>x.id)):null;
-    if(d.el.querySelector("#tdAuto").checked){ LS.set("ncs-fillf",fs); LS.set("ncs-fillf-v",2); LS.set("ncs-noex",!fs.includes("e")); }
+    const pick=g=>[...d.el.querySelectorAll('[data-tdg="'+g+'"] [data-opt]:checked')].map(o=>o.value);
+    const fs=pick("fill"), co=pick("fix"), au=pick("auto"), auChanged=au.join()!==fs0.join();
+    if(auChanged){ LS.set("ncs-fillf",au); LS.set("ncs-fillf-v",2); LS.set("ncs-noex",!au.includes("e")); }
+    if(!fs.length&&!co.length){ if(auChanged){ d.close(); updFill(); toast(au.length?"✓ Saved. New words get "+au.length+(au.length===1?" thing":" things")+" filled in":"✓ Saved. Nothing fills in by itself now"); } else toast("Tick at least one thing first"); return; }
+    const only=scopeList()===picked&&picked.length?new Set(picked.map(x=>x.id)):null;
     LS.set("ncs-cleanf",co.concat(fs.length?["miss"]:[]));
     d.close();
     if(fs.length) await completeAll(tb,fs,only);
