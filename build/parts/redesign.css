@@ -1023,7 +1023,7 @@ html.rd:not(#_rd)[data-rdt="sepia"]{--nb-paper:#F4E8CF;--nb-dot:rgba(58,41,22,.2
 html.rd:not(#_rd)[data-rdt="unicorn"]{--nb-paper:#FCF4F9;--nb-dot:rgba(42,26,51,.18)}
 html.rd:not(.cs-simple):not(.tb-mode) main{position:relative;background-color:var(--nb-paper)!important;
   background-image:linear-gradient(90deg,transparent var(--nb-ml,52px),var(--nb-margin) var(--nb-ml,52px),var(--nb-margin) calc(var(--nb-ml,52px) + 1.5px),transparent calc(var(--nb-ml,52px) + 1.5px)),radial-gradient(circle,var(--nb-dot) 1px,transparent 1.6px)!important;
-  background-size:100% 100%,20px 20px!important;background-position:0 0,10px 10px!important;
+  background-size:100% 100%,20px 20px!important;background-position:0 0,0 0!important;   /* dots 10px in from every edge, never on the outline (Noa, Dec 2 2026) */
   border:1px solid color-mix(in srgb,var(--rule) 35%,transparent);box-shadow:6px 8px 0 color-mix(in srgb,var(--rule) 14%,transparent);box-sizing:border-box}
 /* the spiral: wire rings crossing the left edge of the page */
 html.rd:not(.cs-simple):not(.tb-mode) main::before{content:"";position:absolute;left:-24px;top:18px;bottom:18px;width:46px;pointer-events:none;z-index:2;
