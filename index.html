@@ -3654,7 +3654,8 @@ html.rd .card:nth-of-type(3n+1){border-top:4px solid var(--hl2)}html.rd .card:nt
 /* Grammar notes sheet */
 html.rd-lock,html.rd-lock body{overflow:hidden}
 .rd-topics{position:fixed;inset:0;z-index:2147483050;background:rgba(15,15,16,.55);display:flex;justify-content:center;align-items:flex-start;overflow:auto;padding:4vh 14px}
-.rdt-in{width:min(860px,100%);background:var(--bg);color:var(--ink);border:1px solid var(--rule);box-shadow:6px 8px 0 rgba(0,0,0,.3);padding:20px 22px 26px;display:flex;flex-direction:column;gap:18px;background-image:var(--grain)}
+.rdt-in{width:min(860px,100%);background:var(--bg);color:var(--ink);border:1px solid var(--rule);box-shadow:6px 8px 0 rgba(0,0,0,.3);padding:20px 22px 26px;display:flex;flex-direction:column;gap:18px;position:relative;isolation:isolate}
+.rdt-in::before{content:"";position:absolute;inset:0;background-image:var(--grain);opacity:.14;pointer-events:none;z-index:-1}   /* lighter grain so black text reads easily (Noa, Dec 2 2026) */
 .rdt-head{display:flex;justify-content:space-between;gap:14px;align-items:flex-start}
 .rdt-title{font:300 clamp(36px,6vw,54px)/1 var(--display);text-transform:uppercase;margin-top:4px}
 .rdt-head p{margin:6px 0 0;font:400 12px var(--mono);text-transform:uppercase}
@@ -4472,13 +4473,18 @@ html.rd .lp-scr{position:relative}
 html.rd .lp-scr:not(.lp-scr-pet)::before,html.rd .lp-scr-pet::before{content:"";position:absolute;left:50%;top:50%;width:92px;height:92px;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(255,255,255,.95) 0%,rgba(255,255,255,.7) 38%,rgba(255,255,255,0) 70%);pointer-events:none}
 html.rd .lp-scr > *{position:relative}
 html.rd:not([data-rdt="night"]) .lp-wk .t{color:var(--ink)!important;box-shadow:inset 0 -.45em 0 color-mix(in srgb,var(--c) 55%,transparent);justify-self:end;padding:0 2px;height:fit-content}
-/* Top-bar windows (Noa, Dec 1 2026): every window — Notifications, Messages, Profile, Settings, music, timer — sits in exactly the same spot
-   with the same width, so switching tabs never moves or resizes it */
+/* Top-bar windows (Noa, Dec 1–2 2026): every window has the same width and top line and opens under its own icon;
+   Notifications ⇄ Messages and Profile ⇄ Settings share an icon, so switching tabs never moves or resizes them */
 @media (min-width:601px){
   html.rd.rd.rd body :is(#authPanel,#csPanel,#musicPanel,#tmPanel,#clBellPanel),html.rd.rd body #tNotif .tn-box,html.rd.rd.nm-on body #tNotif .tn-box,html.rd.rd.rd body .cl-dm-ov .cl-dm,html.rd.rd.nm-on body .cl-dm-ov .cl-dm{
-    position:fixed!important;top:calc(env(safe-area-inset-top,0px) + var(--hdr-h,61px) + var(--va-h,0px) + 6px)!important;right:calc(16px + env(safe-area-inset-right,0px))!important;left:auto!important;bottom:auto!important;
+    position:fixed!important;top:calc(env(safe-area-inset-top,0px) + var(--hdr-h,61px) + var(--va-h,0px) + 6px)!important;left:auto!important;bottom:auto!important;
     width:400px!important;max-width:calc(100vw - 32px)!important;margin:0!important;transform:none!important}
   html.rd body .cl-dm-ov{padding:0!important}
+  /* …but each one opens under its own icon (Noa, Dec 2 2026: same width, not the same spot) */
+  html.rd.rd.rd body #musicPanel{right:var(--ar-music,16px)!important}
+  html.rd.rd.rd body #tmPanel{right:var(--ar-tm,16px)!important}
+  html.rd.rd.rd body #clBellPanel,html.rd.rd.rd body .cl-dm-ov .cl-dm,html.rd.rd.rd body #tNotif .tn-box{right:var(--ar-bell,16px)!important}
+  html.rd.rd.rd body :is(#authPanel,#csPanel){right:var(--ar-auth,16px)!important}
 }
 @media (max-width:600px){
   html.rd.rd.rd body :is(#authPanel,#csPanel,#musicPanel,#tmPanel,#clBellPanel),html.rd.rd body #tNotif .tn-box,html.rd.rd.nm-on body #tNotif .tn-box{
@@ -4523,6 +4529,26 @@ html.rd #rdHome .rdh-st:nth-child(6n+4)::after{background:#FF7A2F}html.rd #rdHom
 html.rd #rdHome .rdh-st:hover{transform:translate(-2px,-2px)!important;box-shadow:6px 6px 0 var(--rule)!important}
 @media (prefers-reduced-motion:reduce){html.rd #rdHome .rdh-st:hover{transform:none!important}}
 html.rd #rdHome :is(.rdh-row,.rdh-side,.rdh-tkw,.rdh-tr,.rdh-note){min-width:0;max-width:100%;box-sizing:border-box}html.rd #rdHome .rdh-tr input{min-width:0}
+/* buddy home: the Toys box and other inner boxes match the window (no lighter rounded box), and scrolling never shows a gap */
+html.rd .bd-modal{overscroll-behavior:contain;background-attachment:local!important}
+html.rd .bd-modal :is(.bd-toysec,.bd-how,.bd-tamac){border-radius:0!important;background:transparent!important;border:1px dashed var(--rule)!important}
+/* word cards: the line under the noun / verb pills takes the colour of the open use (noun red, verb orange…); never a random highlight colour */
+html.rd .wcard:not([data-pk]){border-top:1px dashed var(--rule)!important}
+html.rd .wcard.has-uses[data-pk]{border-top:4px solid var(--pk)!important}
+html.rd .wuse.on[data-pk]{background:var(--pk)!important;color:#fff!important;border-color:var(--ink)}
+html.rd .wuse.on[data-pk="phrasal"],html.rd .wuse.on[data-pk="adj"],html.rd .wuse.on[data-pk="adv"]{color:#1A1A1A!important}
+/* notebook page: a bit more room at the top so titles don't start right at the edge (Noa, Dec 2 2026) */
+html.rd:not(.cs-simple):not(.tb-mode) main{padding-top:38px!important}
+@media (max-width:900px){html.rd:not(.cs-simple):not(.tb-mode) main{padding-top:26px!important}}
+/* club: the Instagram group button sits in the top-right corner of the page, using the empty space next to the title (Noa, Dec 2 2026) */
+html.rd #v-club{position:relative}
+html.rd #v-club .cl-igtop{position:absolute!important;top:6px;right:0;margin:0!important;border-radius:0!important;border:1.5px solid var(--rule)!important;box-shadow:3px 3px 0 var(--rule)!important;font:700 11.5px var(--mono)!important;text-transform:uppercase;letter-spacing:.03em;padding:8px 12px!important;z-index:2}
+html.rd #v-club h1{padding-right:190px}
+@media (max-width:600px){
+  html.rd #v-club h1{padding-right:52px}
+  html.rd #v-club .cl-igtop{width:40px;height:40px;padding:0!important;justify-content:center;font-size:0!important}
+  html.rd #v-club .cl-igtop svg,html.rd #v-club .cl-igtop img{width:20px;height:20px}
+}
 
 
 /* landing light/dark switch: line icons that roll (Nov 27 2026) */
@@ -4609,6 +4635,13 @@ html:not(.cs-inclub) .hm-clubonly{display:none}
 .fc-use .pos{display:inline-block;font:700 10.5px var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--royal);background:color-mix(in srgb,var(--royal) 12%,var(--surface));border-radius:6px;padding:1px 6px;vertical-align:1px;margin-right:4px}
 .fc-back .fc-use b{font-size:14.5px;color:var(--ink)}
 .fc-use small{display:block;margin-top:2px;font-size:13px;color:var(--muted)}
+/* notebook: the three word tools live in one "Tidy up my words" menu (Noa, Dec 2 2026) */
+.w-tools{position:relative;display:inline-block}
+.w-tools-menu{position:absolute;left:0;top:calc(100% + 6px);z-index:30;display:flex;flex-direction:column;align-items:stretch;gap:6px;min-width:250px;padding:8px;background:var(--surface,#fff);border:1px solid var(--line,#ddd);border-radius:12px;box-shadow:0 10px 26px rgba(0,0,0,.14)}
+.w-tools-menu[hidden]{display:none}
+.w-tools-menu .swap{width:100%;text-align:left;justify-content:flex-start}
+.w-tools:has(#aiFill:not([hidden])) #wToolsBtn::after{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--coral,#E5533D);margin-left:6px;vertical-align:middle}
+html.rd .w-tools-menu{border-radius:0;border:1.5px solid var(--rule);box-shadow:4px 4px 0 var(--rule);background:var(--surface)}
 </style>
 
 <header class="top">
@@ -4690,7 +4723,7 @@ html:not(.cs-inclub) .hm-clubonly{display:none}
       <button class="navbtn cn-nav" data-go="translate"><span class="w-ico tr-ico" aria-hidden="true">⇄</span><span>Translator</span></button>
       <button class="navbtn cn-nav" data-go="park"><svg class="home-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.5c-3.3 0-5.6 2.4-5.6 5.3 0 .6.1 1.2.3 1.7-1.4.8-2.2 2.1-2.2 3.6 0 2.4 2.1 4.2 4.6 4.2h5.8c2.5 0 4.6-1.8 4.6-4.2 0-1.5-.8-2.8-2.2-3.6.2-.5.3-1.1.3-1.7 0-2.9-2.3-5.3-5.6-5.3z"/><path d="M12 11v9.5"/></svg><span>Buddy park</span></button>
     </div>
-    <div class="navgroup starred" id="starGroup" hidden><h4>★ Starred</h4><div class="star-list" id="starList"></div></div>
+    <div class="navgroup starred nfg" id="starGroup" data-ng="star" hidden><h4><button type="button" class="nfg-h" aria-expanded="true"><span>★ Starred</span><span class="nfg-n" id="starN"></span><span class="nfg-c" aria-hidden="true">▾</span></button></h4><div class="star-list" id="starList"></div></div>
     <div class="navgroup ng-start"><h4>Essentials</h4>
       <button class="navbtn" data-go="basics">Sentence basics</button>
       <button class="navbtn" data-go="be">Verb to be</button>
@@ -4882,7 +4915,7 @@ html:not(.cs-inclub) .hm-clubonly{display:none}
   <p class="lede">Every word you save, newest first. Practice them with flashcards, or paste a list (or your notes from class) and ✨ Hibi finds the words.</p>
   <div id="slotAwPage" class="page-slot"></div>
   <p class="ai-status" id="aiStatus" hidden aria-live="polite"></p>
-  <div class="note-actions" style="margin:4px 0 14px"><button class="pill-btn pill-green" type="button" id="impOpen" aria-expanded="false" aria-controls="importCard">+ Add many words</button><button class="swap" type="button" id="aiClean" title="Fix spelling, punctuation and capital letters, and find repeated words">🧹 Clean up my words</button><button class="swap" type="button" id="aiFill" hidden title="Some of your words are missing details: fill them in">✨ Fill in missing details <span class="aif-n"></span></button><button class="swap" type="button" id="aiAuto" title="Choose what Hibi fills in by itself when you save a word">⚙️ Auto-fill</button><button class="swap w-goflash" type="button" id="wGoFlash">Practice with flashcards →</button></div>
+  <div class="note-actions" style="margin:4px 0 14px"><button class="pill-btn pill-green" type="button" id="impOpen" aria-expanded="false" aria-controls="importCard">+ Add many words</button><span class="w-tools"><button class="swap" type="button" id="wToolsBtn" aria-expanded="false" aria-controls="wToolsMenu" aria-haspopup="true">🧹 Tidy up my words <span aria-hidden="true">▾</span></button><span class="w-tools-menu" id="wToolsMenu" role="menu" hidden><button class="swap" type="button" role="menuitem" id="aiFill" hidden title="Some of your words are missing details: fill them in">✨ Fill in missing details <span class="aif-n"></span></button><button class="swap" type="button" role="menuitem" id="aiClean" title="Fix spelling, punctuation and capital letters, and find repeated words">🧹 Fix spelling and find repeats</button><button class="swap" type="button" role="menuitem" id="aiAuto" title="Choose what Hibi fills in by itself when you save a word">⚙️ What Hibi fills in when I save</button></span></span><button class="swap w-goflash" type="button" id="wGoFlash">Practice with flashcards →</button></div>
   <div class="card import-card" id="importCard" hidden>
     <div class="qa-top"><h3>Add many words at once</h3><button class="qa-x" type="button" id="impClose" aria-label="Close">×</button></div>
     <p class="imp-lede">Paste your words in <b>any format</b>: a list, a message, notes from class, a copy from a document… ✨ The AI finds the words, adds the Spanish and skips the ones you already have. You'll see the list before anything is added.</p>
@@ -5811,7 +5844,7 @@ document.addEventListener("click",e=>{ const a=e.target.closest("a.brand"); if(!
 </section>
 
 <footer><div class="foot-row"><button class="foot-link" type="button" data-welcome>How this page works</button><button class="foot-link" type="button" id="kdLink" hidden>💌 Messages from Noa</button><button class="foot-link" type="button" data-install>📲 Install the app</button><button class="foot-link" type="button" id="restoreTips">Show all hidden tips again</button><button class="foot-link" type="button" data-go="feedback">Something missing or broken? Tell Noa</button></div><div>Hibi <b class="kj" lang="ja">日々</b> · by Noa</div><div class="foot-v"><button type="button" class="foot-ver" data-go="changelog" title="What's new in this version" aria-label="What's new (version 2.0)">v2.0</button></div></footer>
-<script src="buddy.js?v=85" defer></script>
+<script src="buddy.js?v=86" defer></script>
   </main>
 </div>
 <button class="back-link" id="backLink" type="button" hidden><span aria-hidden="true">←</span> <span id="backTxt">Back</span></button>
@@ -5938,10 +5971,10 @@ document.addEventListener("click",e=>{ const a=e.target.closest("a.brand"); if(!
   <div class="note-actions"><button class="pill-btn pill-green" type="submit">Save word</button><span class="count kbd-hint">Enter saves · Esc closes</span></div>
 </form>
 
-<script src="js/h-611cc0c6d5bf.js"></script>
+<script src="js/h-483f1bfb5230.js"></script>
 <script>
 /* ---- a newer Hibi is online: refresh quietly when it's safe, or offer a button ---- */
-(function(){ const BUILD="20261201160355"; let hiddenAt=0, shown=false;
+(function(){ const BUILD="20261202110135"; let hiddenAt=0, shown=false;
   const busy=()=>!!(window.__csBusy&&window.__csBusy());
   async function latest(){ try{ const r=await fetch("version.json?t="+Date.now(),{cache:"no-store"}); if(!r.ok) return null; const j=await r.json(); return j&&j.v||null; }catch(e){ return null; } }
   function offer(){ if(shown) return; shown=true; const b=document.createElement("div"); b.className="cs-upd"; b.setAttribute("role","status");
@@ -6412,6 +6445,8 @@ document.addEventListener("click",e=>{ const b=e.target.closest("[data-ppet]"); 
   window.__posKey=key;
   function paint(root){
     (root||document).querySelectorAll(".pos:not([data-pk])").forEach(el=>{ const k=key(el.textContent); el.dataset.pk=k; const c=el.closest(".wcard"); if(c) c.dataset.pk=k; });
+    /* a word with other uses (noun / verb…): the card takes the colour of the use that's open right now (Noa, Dec 2 2026) */
+    (root||document).querySelectorAll(".wcard").forEach(c=>{ const on=c.querySelector(".wuse.on"); if(!on) return; const k=key(on.textContent); if(c.dataset.pk!==k) c.dataset.pk=k; on.dataset.pk=k; });
     /* word packs have no word type stored: work it out like the Library cards do */
     if(window.__clVocPos) (root||document).querySelectorAll(".vs-item:not([data-pk])").forEach(it=>{ const b=it.querySelector(".vs-item-top b"), d=it.querySelector("p"); if(!b) return;
       const k=window.__clVocPos({w:b.textContent,tr:d?d.textContent:""}), l=(window.__clPosLabels||{})[k]||"";
@@ -6434,7 +6469,7 @@ document.addEventListener("click",e=>{ const b=e.target.closest("[data-ppet]"); 
 (function(){ let t=0; const d=document.documentElement;
   addEventListener("scroll",()=>{ if(innerWidth>700) return; d.classList.add("cs-scrolling"); clearTimeout(t); t=setTimeout(()=>d.classList.remove("cs-scrolling"),900); },{passive:true});
 })();
-</script><script src="js/h-2bd7432e324e.js"></script>
+</script><script src="js/h-2cedd51f0644.js"></script>
 <script type="module" src="m-33d04fcf5415.js"></script>
 <script>
 /* live board: which cards get "+ My notebook" */

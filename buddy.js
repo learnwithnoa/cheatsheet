@@ -732,7 +732,7 @@ html.cs-calm .ms-scene *{animation:none!important}html.cs-calm .ms-music .ms-dis
 .bd-sw button[aria-pressed="true"]{outline:2.5px solid var(--ink,#222);outline-offset:2px}
 .bd-sw span{font-size:12.5px;color:var(--muted,#777);margin-left:4px}
 .bd-foot{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;margin-top:18px;padding-top:12px;border-top:1px dashed var(--line,#ddd)}
-.bd-foot .bd-link{all:unset;cursor:pointer;font-size:13px;color:var(--muted,#777);text-decoration:underline}
+.bd-fl{display:flex;align-items:center;gap:16px}.bd-foot .bd-link{all:unset;cursor:pointer;font-size:13px;color:var(--muted,#777);text-decoration:underline}
 .bd-pet.bd-yawn .bd-svg{animation:bdYawn 1.4s steps(4) 1;transform-origin:50% 100%}
 @keyframes bdYawn{0%,100%{transform:scale(1,1)}30%{transform:scale(1.06,.94)}60%{transform:scale(.95,1.07)}}
 .bd-pet.bd-look .bd-svg{animation:bdLook 2.2s steps(1) 1}
@@ -1185,9 +1185,10 @@ html.cs-calm .bd-z{animation:none;opacity:.8}
     const legend = isOpen(byId.legend), l = level();
     const newIn = slots => ITEMS.filter(i => slots.includes(i.slot) && isOpen(i) && !seen.has(i.id)).length;
     const nb = n => n ? ` <span class="bd-new">${n} NEW</span>` : "";
-    const top = `<div class="bd-top"><h3 id="bdTitle">${sec ? SECT[sec] : "🏠 " + esc(nameOf()) + "'s home"}</h3><span class="bd-topr">${sec !== "settings" ? `<button class="bd-x bd-set-ico" type="button" data-sec="settings" aria-label="Buddy settings" title="Settings: sounds, seasonal outfits, hide">⚙️</button>` : ""}<button class="bd-x" id="bdClose" type="button" aria-label="Close">×</button></span></div>`;
+    const top = `<div class="bd-top"><h3 id="bdTitle">${sec ? SECT[sec] : "🏠 " + esc(nameOf()) + "'s home"}</h3><span class="bd-topr"><button class="bd-x" id="bdClose" type="button" aria-label="Close">×</button></span></div>`;
     const stage = `<div class="bd-stage-wrap"><div class="bd-stage${S.shiny && isOpen(byId.shiny) ? " bd-shiny" : ""}${moving ? " bd-moving" : ""}" id="bdStage" title="${sec === "room" ? "Drag a toy to move it" : "Tap your buddy to pet it"}">${stageSVG(pvOpts())}${pvBanner()}</div><div class="bd-zoom" role="group" aria-label="Zoom"><button type="button" data-zoom="-1" aria-label="Zoom in" title="Zoom in" ${zoom === 0 ? "disabled" : ""}>＋</button><button type="button" data-zoom="1" aria-label="Zoom out" title="Zoom out: see more of the room" ${zoom === ZW.length - 1 ? "disabled" : ""}>－</button></div></div>${sec === "room" ? `<p class="bd-small bd-movehint">${moving ? `Now tap where the <b>${esc(byId[moving].name.toLowerCase())}</b> should go.` : "✋ Drag a toy in the picture to move it (or tap it, then tap its new spot)."}</p>` : ""}`;
-    const foot = `<div class="bd-foot">${sec ? `<button class="bd-link" type="button" data-m="back">← Back</button>` : `<span></span>`}<button class="bd-b go" type="button" data-m="save">${dirty() ? "Save changes" : "Save"}</button></div>`;
+    /* settings live bottom-left, next to Back, so the top keeps only × (Noa, Dec 2 2026) */
+    const foot = `<div class="bd-foot"><span class="bd-fl">${sec ? `<button class="bd-link" type="button" data-m="back">← Back</button>` : ""}${sec !== "settings" ? `<button class="bd-link bd-setl" type="button" data-sec="settings" title="Sounds, holiday outfits, hide your buddy">⚙️ Settings</button>` : ""}</span><button class="bd-b go" type="button" data-m="save">${dirty() ? "Save changes" : "Save"}</button></div>`;
     const confirmBox = confirmOpen ? `<div class="bd-confirm" role="alertdialog" aria-labelledby="bdCfT"><p id="bdCfT"><b>Save your changes?</b><br>Your changes won't be saved unless you tap <b>Save</b>.</p><div class="bd-row" style="justify-content:flex-end"><button class="bd-b" type="button" data-m="keep" style="background:transparent">Keep editing</button><button class="bd-b" type="button" data-m="discard">Don't save</button><button class="bd-b go" type="button" data-m="save">Save</button></div></div>` : "";
     let body = "";
     if (!sec) {
@@ -1306,13 +1307,13 @@ html.cs-calm .bd-z{animation:none;opacity:.8}
       if (a === "save") {
         if (pv) { const box = modal.querySelector(".bd-pv"); const what = pv.a ? `${SP[pv.a].name} is still locked` : pv.c != null ? `That color is still locked` : `That item is still locked`; let er = modal.querySelector(".bd-err"); if (!er) { er = document.createElement("p"); er.className = "bd-err"; er.setAttribute("role", "alert"); (box || modal.querySelector(".bd-foot")).insertAdjacentElement(box ? "afterend" : "beforebegin", er); } er.innerHTML = `🔒 <b>${what}</b>, so it can't be saved yet. Choose one you've unlocked.`; return; }
         const was = dirty(); commit();
-        if (sec) { sec = null; base = pickCos(S); renderModal(); modal.scrollTop = 0; const f = modal.querySelector(".bd-tile"); if (f) f.focus(); if (was) toastMsg("Saved ✓"); return; }
+        if (sec) { sec = null; base = pickCos(S); renderModal(); modal.scrollTop = 0; const f = modal.querySelector(".bd-tile"); if (f) f.focus({ preventScroll: true }); if (was) toastMsg("Saved ✓"); return; }
         reallyClose(); if (was) toastMsg("Saved ✓"); return; }
       if (a === "discard") { Object.assign(S, base); commit(); reallyClose(); return; }
       if (a === "keep") { confirmOpen = false; renderModal(); return; }
-      if (a === "back") { sec = null; pv = null; renderModal(); const f = modal.querySelector(".bd-tile"); if (f) f.focus(); return; }
+      if (a === "back") { sec = null; pv = null; renderModal(); modal.scrollTop = 0; const f = modal.querySelector(".bd-tile"); if (f) f.focus({ preventScroll: true }); return; }
     }
-    const st = e.target.closest("[data-sec]"); if (st) { moving = null; sec = st.dataset.sec; pv = null; renderModal(); modal.scrollTop = 0; const f = modal.querySelector('[data-m="back"]'); if (f) f.focus(); return; }
+    const st = e.target.closest("[data-sec]"); if (st) { moving = null; sec = st.dataset.sec; pv = null; renderModal(); modal.scrollTop = 0; const f = modal.querySelector('[data-m="back"]'); if (f) f.focus({ preventScroll: true }); requestAnimationFrame(() => { modal.scrollTop = 0; }); return; }
     if (e.target.closest("[data-unilock]")) { pv = { a: "unicorn" }; renderModal(); const f = modal.querySelector("[data-unilock]"); if (f) f.focus(); return; }
     if (pick) { pv = null; S.a = pick.dataset.pick; S.c = 0; save(); renderModal(); modal.querySelector(`[data-pick="${S.a}"]`).focus(); return; }
     if (m && m.dataset.m === "pvoff") { pv = null; renderModal(); return; }

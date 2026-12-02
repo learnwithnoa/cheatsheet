@@ -8,6 +8,8 @@
   window.__posKey=key;
   function paint(root){
     (root||document).querySelectorAll(".pos:not([data-pk])").forEach(el=>{ const k=key(el.textContent); el.dataset.pk=k; const c=el.closest(".wcard"); if(c) c.dataset.pk=k; });
+    /* a word with other uses (noun / verb…): the card takes the colour of the use that's open right now (Noa, Dec 2 2026) */
+    (root||document).querySelectorAll(".wcard").forEach(c=>{ const on=c.querySelector(".wuse.on"); if(!on) return; const k=key(on.textContent); if(c.dataset.pk!==k) c.dataset.pk=k; on.dataset.pk=k; });
     /* word packs have no word type stored: work it out like the Library cards do */
     if(window.__clVocPos) (root||document).querySelectorAll(".vs-item:not([data-pk])").forEach(it=>{ const b=it.querySelector(".vs-item-top b"), d=it.querySelector("p"); if(!b) return;
       const k=window.__clVocPos({w:b.textContent,tr:d?d.textContent:""}), l=(window.__clPosLabels||{})[k]||"";

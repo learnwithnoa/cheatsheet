@@ -161,7 +161,8 @@ html.rd .card:nth-of-type(3n+1){border-top:4px solid var(--hl2)}html.rd .card:nt
 /* Grammar notes sheet */
 html.rd-lock,html.rd-lock body{overflow:hidden}
 .rd-topics{position:fixed;inset:0;z-index:2147483050;background:rgba(15,15,16,.55);display:flex;justify-content:center;align-items:flex-start;overflow:auto;padding:4vh 14px}
-.rdt-in{width:min(860px,100%);background:var(--bg);color:var(--ink);border:1px solid var(--rule);box-shadow:6px 8px 0 rgba(0,0,0,.3);padding:20px 22px 26px;display:flex;flex-direction:column;gap:18px;background-image:var(--grain)}
+.rdt-in{width:min(860px,100%);background:var(--bg);color:var(--ink);border:1px solid var(--rule);box-shadow:6px 8px 0 rgba(0,0,0,.3);padding:20px 22px 26px;display:flex;flex-direction:column;gap:18px;position:relative;isolation:isolate}
+.rdt-in::before{content:"";position:absolute;inset:0;background-image:var(--grain);opacity:.14;pointer-events:none;z-index:-1}   /* lighter grain so black text reads easily (Noa, Dec 2 2026) */
 .rdt-head{display:flex;justify-content:space-between;gap:14px;align-items:flex-start}
 .rdt-title{font:300 clamp(36px,6vw,54px)/1 var(--display);text-transform:uppercase;margin-top:4px}
 .rdt-head p{margin:6px 0 0;font:400 12px var(--mono);text-transform:uppercase}
@@ -979,13 +980,18 @@ html.rd .lp-scr{position:relative}
 html.rd .lp-scr:not(.lp-scr-pet)::before,html.rd .lp-scr-pet::before{content:"";position:absolute;left:50%;top:50%;width:92px;height:92px;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(255,255,255,.95) 0%,rgba(255,255,255,.7) 38%,rgba(255,255,255,0) 70%);pointer-events:none}
 html.rd .lp-scr > *{position:relative}
 html.rd:not([data-rdt="night"]) .lp-wk .t{color:var(--ink)!important;box-shadow:inset 0 -.45em 0 color-mix(in srgb,var(--c) 55%,transparent);justify-self:end;padding:0 2px;height:fit-content}
-/* Top-bar windows (Noa, Dec 1 2026): every window — Notifications, Messages, Profile, Settings, music, timer — sits in exactly the same spot
-   with the same width, so switching tabs never moves or resizes it */
+/* Top-bar windows (Noa, Dec 1–2 2026): every window has the same width and top line and opens under its own icon;
+   Notifications ⇄ Messages and Profile ⇄ Settings share an icon, so switching tabs never moves or resizes them */
 @media (min-width:601px){
   html.rd.rd.rd body :is(#authPanel,#csPanel,#musicPanel,#tmPanel,#clBellPanel),html.rd.rd body #tNotif .tn-box,html.rd.rd.nm-on body #tNotif .tn-box,html.rd.rd.rd body .cl-dm-ov .cl-dm,html.rd.rd.nm-on body .cl-dm-ov .cl-dm{
-    position:fixed!important;top:calc(env(safe-area-inset-top,0px) + var(--hdr-h,61px) + var(--va-h,0px) + 6px)!important;right:calc(16px + env(safe-area-inset-right,0px))!important;left:auto!important;bottom:auto!important;
+    position:fixed!important;top:calc(env(safe-area-inset-top,0px) + var(--hdr-h,61px) + var(--va-h,0px) + 6px)!important;left:auto!important;bottom:auto!important;
     width:400px!important;max-width:calc(100vw - 32px)!important;margin:0!important;transform:none!important}
   html.rd body .cl-dm-ov{padding:0!important}
+  /* …but each one opens under its own icon (Noa, Dec 2 2026: same width, not the same spot) */
+  html.rd.rd.rd body #musicPanel{right:var(--ar-music,16px)!important}
+  html.rd.rd.rd body #tmPanel{right:var(--ar-tm,16px)!important}
+  html.rd.rd.rd body #clBellPanel,html.rd.rd.rd body .cl-dm-ov .cl-dm,html.rd.rd.rd body #tNotif .tn-box{right:var(--ar-bell,16px)!important}
+  html.rd.rd.rd body :is(#authPanel,#csPanel){right:var(--ar-auth,16px)!important}
 }
 @media (max-width:600px){
   html.rd.rd.rd body :is(#authPanel,#csPanel,#musicPanel,#tmPanel,#clBellPanel),html.rd.rd body #tNotif .tn-box,html.rd.rd.nm-on body #tNotif .tn-box{
@@ -1030,3 +1036,23 @@ html.rd #rdHome .rdh-st:nth-child(6n+4)::after{background:#FF7A2F}html.rd #rdHom
 html.rd #rdHome .rdh-st:hover{transform:translate(-2px,-2px)!important;box-shadow:6px 6px 0 var(--rule)!important}
 @media (prefers-reduced-motion:reduce){html.rd #rdHome .rdh-st:hover{transform:none!important}}
 html.rd #rdHome :is(.rdh-row,.rdh-side,.rdh-tkw,.rdh-tr,.rdh-note){min-width:0;max-width:100%;box-sizing:border-box}html.rd #rdHome .rdh-tr input{min-width:0}
+/* buddy home: the Toys box and other inner boxes match the window (no lighter rounded box), and scrolling never shows a gap */
+html.rd .bd-modal{overscroll-behavior:contain;background-attachment:local!important}
+html.rd .bd-modal :is(.bd-toysec,.bd-how,.bd-tamac){border-radius:0!important;background:transparent!important;border:1px dashed var(--rule)!important}
+/* word cards: the line under the noun / verb pills takes the colour of the open use (noun red, verb orange…); never a random highlight colour */
+html.rd .wcard:not([data-pk]){border-top:1px dashed var(--rule)!important}
+html.rd .wcard.has-uses[data-pk]{border-top:4px solid var(--pk)!important}
+html.rd .wuse.on[data-pk]{background:var(--pk)!important;color:#fff!important;border-color:var(--ink)}
+html.rd .wuse.on[data-pk="phrasal"],html.rd .wuse.on[data-pk="adj"],html.rd .wuse.on[data-pk="adv"]{color:#1A1A1A!important}
+/* notebook page: a bit more room at the top so titles don't start right at the edge (Noa, Dec 2 2026) */
+html.rd:not(.cs-simple):not(.tb-mode) main{padding-top:38px!important}
+@media (max-width:900px){html.rd:not(.cs-simple):not(.tb-mode) main{padding-top:26px!important}}
+/* club: the Instagram group button sits in the top-right corner of the page, using the empty space next to the title (Noa, Dec 2 2026) */
+html.rd #v-club{position:relative}
+html.rd #v-club .cl-igtop{position:absolute!important;top:6px;right:0;margin:0!important;border-radius:0!important;border:1.5px solid var(--rule)!important;box-shadow:3px 3px 0 var(--rule)!important;font:700 11.5px var(--mono)!important;text-transform:uppercase;letter-spacing:.03em;padding:8px 12px!important;z-index:2}
+html.rd #v-club h1{padding-right:190px}
+@media (max-width:600px){
+  html.rd #v-club h1{padding-right:52px}
+  html.rd #v-club .cl-igtop{width:40px;height:40px;padding:0!important;justify-content:center;font-size:0!important}
+  html.rd #v-club .cl-igtop svg,html.rd #v-club .cl-igtop img{width:20px;height:20px}
+}

@@ -244,7 +244,7 @@
     if(!h){ if(!e.target.closest||!e.target.closest("#rdNavDrop")) navDropClose(); return; }
     e.preventDefault(); e.stopImmediatePropagation();
     const was=h.getAttribute("aria-expanded")==="true"; navDropClose(); if(was) return;
-    const g=h.parentElement, items=[...g.querySelectorAll(":scope > .navbtn[data-go]")]; if(!items.length) return;
+    const g=h.parentElement, items=[...g.querySelectorAll(".navbtn[data-go]")]; if(!items.length) return;
     const nav=document.querySelector("nav.side"), r=nav.getBoundingClientRect();
     const d=document.createElement("div"); d.id="rdNavDrop"; d.className="rd-navdrop"; d.setAttribute("role","menu"); d.style.top=Math.round(r.bottom+4)+"px";
     d.innerHTML='<div class="rd-nd-h">/ '+esc(h.textContent.replace(/[\d\s▾▸▼►›»]+$/,"").trim())+'</div>'+items.map((b,i)=>{ const lv=b.querySelector(".lvl,[class*='lvl']"), name=[...b.childNodes].filter(n=>n!==lv).map(n=>n.textContent).join("").trim();

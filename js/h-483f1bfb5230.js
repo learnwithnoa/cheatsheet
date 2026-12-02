@@ -441,7 +441,7 @@ renderSheet();
 /* words */
 const wList=document.getElementById("wordList"), wSearch=document.getElementById("wSearch"), wCount=document.getElementById("wCount"), copyNewBtn=document.getElementById("copyNew");
 const fmtDate=t=>{ const d=new Date(t); return d.toLocaleDateString("en-US",{month:"short",day:"numeric"}); };
-let wSortMode="new"; try{ wSortMode=localStorage.getItem("cs-wsort")||"new"; }catch(e){}
+let wSortMode="new"; try{ localStorage.removeItem("cs-wsort"); }catch(e){}   /* always starts at Newest first (Noa, Dec 2 2026) */
 const wKey=x=>String(x.w||"").toLowerCase().replace(/^(to|a|an|the)\s+/,"").trim();
 function sortWords(l){
   if(wSortMode==="old") return l.sort((a,b)=>(a.t||0)-(b.t||0));
@@ -889,7 +889,19 @@ savedMark(); setTimeout(savedMark,1500); setTimeout(savedMark,5000); setInterval
 window.addEventListener("storage",e=>{ if(e.key==="ncs-words") savedMark(); });
 })();
 
-(function(){ const s=document.getElementById("wSort"); if(!s) return; s.value=wSortMode; s.addEventListener("change",()=>{ wSortMode=s.value; try{ localStorage.setItem("cs-wsort",wSortMode); }catch(e){} renderWords(); }); })();
+(function(){ const s=document.getElementById("wSort"); if(!s) return; s.value=wSortMode; s.addEventListener("change",()=>{ wSortMode=s.value; renderWords(); });
+  /* the order goes back to Newest first whenever they leave My notebook (Noa, Dec 2 2026) */
+  const reset=()=>{ if(wSortMode==="new") return; const v=document.getElementById("v-words"); if(v&&!v.hidden&&v.offsetParent) return; wSortMode="new"; s.value="new"; renderWords(); };
+  addEventListener("hashchange",reset); document.addEventListener("click",e=>{ if(e.target.closest&&e.target.closest("[data-go]")) setTimeout(reset,60); });
+})();
+/* 🧹 Tidy up my words: one button, three choices */
+(function(){ const b=document.getElementById("wToolsBtn"), m=document.getElementById("wToolsMenu"); if(!b||!m) return;
+  const set=o=>{ m.hidden=!o; b.setAttribute("aria-expanded",String(o)); };
+  b.addEventListener("click",e=>{ e.stopPropagation(); set(m.hidden); if(!m.hidden){ const f=[...m.querySelectorAll("button")].find(x=>!x.hidden); if(f) f.focus(); } });
+  m.addEventListener("click",e=>{ if(e.target.closest("button")) set(false); });
+  document.addEventListener("click",e=>{ if(!m.hidden&&!e.target.closest(".w-tools")) set(false); });
+  document.addEventListener("keydown",e=>{ if(e.key==="Escape"&&!m.hidden){ set(false); b.focus(); } });
+})();
 document.getElementById("wSelBtn").addEventListener("click",()=>{ wSel=!wSel; renderWords(); });
 document.getElementById("wSelDone").addEventListener("click",()=>{ wSel=false; renderWords(); });
 document.getElementById("wSelNone").addEventListener("click",()=>{ fcPick=[]; savePick(); });
@@ -5120,7 +5132,9 @@ function renderStars(){
     b.setAttribute("aria-label",(on?"Remove ":"Add ")+navLabel(b.dataset.star)+(on?" from":" to")+" your starred sections");
     b.title=on?"Starred: this page is in the ★ Starred list in the left menu. Click to remove it.":"Star this page to add it to the ★ Starred list in the left menu, so it's one click away.";
   });
-  document.getElementById("starGroup").hidden=!stars.length;
+  document.getElementById("starGroup").hidden=!stars.length; { const n=document.getElementById("starN"); if(n) n.textContent=stars.length; }
+  /* ★ Starred folds like the other menu groups (Noa, Dec 2 2026) */
+  { const g=document.getElementById("starGroup"); if(g&&!g.dataset.fi){ g.dataset.fi="1"; let f={}; try{ f=JSON.parse(localStorage.getItem("cs-nav-fold")||"{}"); }catch(e){} if(f.star){ g.classList.add("folded"); const h=g.querySelector(".nfg-h"); if(h) h.setAttribute("aria-expanded","false"); } } }
   document.getElementById("starList").innerHTML=stars.map(id=>'<button class="navbtn star-nav" data-go="'+id+'"><span aria-hidden="true">★</span> '+esc(navLabel(id))+'</button>').join("");
   const cur=views.find(v=>!v.hidden); const cid=cur?cur.id.slice(2):"";
   document.querySelectorAll(".navbtn").forEach(b=>b.setAttribute("aria-current", b.dataset.go===cid?"true":"false"));
@@ -5572,6 +5586,11 @@ document.addEventListener("click",e=>{ if(e.target.closest("[data-welcome]")) op
 /* ---------------- what's new (changelog) ---------------- */
 // Add new entries at the TOP. The popup shows the newest entry once to returning students.
 const CHANGELOG=[
+  {id:"2026-1202-nb", date:"December 2, 2026", title:"A calmer notebook", items:[
+    ["🧹","One button for tidying","in My notebook, <b>🧹 Tidy up my words</b> now holds the three word tools: fill in missing details, fix spelling and find repeats, and what Hibi fills in when you save.","words"],
+    ["🔢","Always newest first","if you sort your words another way, My notebook goes back to <b>Newest first</b> the next time you come back.","words"],
+    ["⭐","Fold your Starred list","the ★ Starred group in the menu now folds and opens like the others.","notes"]
+  ]},
   {id:"2026-1201-tidy", date:"December 1, 2026", title:"Little things, tidier", items:[
     ["📖","Word of the day → straight to it","already saved today's word? Tap <b>✓ Saved · see it in My notebook</b> and Hibi takes you right to it.","notes"],
     ["🐾","A shorter Progress for your buddy","your buddy's 📈 Progress now shows just the main things. Tap <b>See every grammar toy</b> or <b>How friendship and treats work</b> for the details. The + and − zoom buttons moved to the left side of the room.","park"]

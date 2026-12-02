@@ -2385,3 +2385,10 @@ html:not(.cs-inclub) .hm-clubonly{display:none}
 .fc-use .pos{display:inline-block;font:700 10.5px var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--royal);background:color-mix(in srgb,var(--royal) 12%,var(--surface));border-radius:6px;padding:1px 6px;vertical-align:1px;margin-right:4px}
 .fc-back .fc-use b{font-size:14.5px;color:var(--ink)}
 .fc-use small{display:block;margin-top:2px;font-size:13px;color:var(--muted)}
+/* notebook: the three word tools live in one "Tidy up my words" menu (Noa, Dec 2 2026) */
+.w-tools{position:relative;display:inline-block}
+.w-tools-menu{position:absolute;left:0;top:calc(100% + 6px);z-index:30;display:flex;flex-direction:column;align-items:stretch;gap:6px;min-width:250px;padding:8px;background:var(--surface,#fff);border:1px solid var(--line,#ddd);border-radius:12px;box-shadow:0 10px 26px rgba(0,0,0,.14)}
+.w-tools-menu[hidden]{display:none}
+.w-tools-menu .swap{width:100%;text-align:left;justify-content:flex-start}
+.w-tools:has(#aiFill:not([hidden])) #wToolsBtn::after{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--coral,#E5533D);margin-left:6px;vertical-align:middle}
+html.rd .w-tools-menu{border-radius:0;border:1.5px solid var(--rule);box-shadow:4px 4px 0 var(--rule);background:var(--surface)}
