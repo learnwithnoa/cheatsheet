@@ -372,4 +372,16 @@
   /* the translate box never cuts its hint: shorter hint when the box is narrow (Noa, Dec 2 2026) */
   const fitTr=()=>{ const i=document.getElementById("rdTrIn"); if(!i) return; const w=i.getBoundingClientRect().width, t=w&&w<215?"translate a word_":"translate a word or phrase_"; if(i.placeholder!==t) i.placeholder=t; };
   addEventListener("resize",fitTr); setInterval(fitTr,1500); setTimeout(fitTr,300);
+  /* desktop: the search box starts on the notebook page's left edge and the last top-bar icon ends on its right edge (Noa, Dec 2 2026) */
+  const alignTop=()=>{ const H=document.documentElement, ti=document.querySelector("header.top .top-in"), sw=document.getElementById("searchWrap"), m=document.querySelector("main");
+    if(!ti||!sw||!m) return;
+    const on=H.classList.contains("rd")&&!H.classList.contains("cs-simple")&&!H.classList.contains("tb-mode")&&innerWidth>900&&m.offsetWidth;
+    if(!on){ sw.style.removeProperty("margin-left"); ti.style.removeProperty("padding-right"); return; }
+    const mr=m.getBoundingClientRect(), cur=parseFloat(sw.style.marginLeft)||parseFloat(getComputedStyle(sw).marginLeft)||0;
+    const ml=Math.max(8,Math.round(cur+(mr.left-sw.getBoundingClientRect().left)));
+    if(Math.abs(ml-cur)>0.5) sw.style.setProperty("margin-left",ml+"px","important");
+    const pr0=parseFloat(ti.style.paddingRight)||0, last=[...ti.children].filter(e=>e.offsetWidth).pop(), lr=last?last.getBoundingClientRect().right:0;
+    const pr=Math.max(0,Math.round(pr0+(lr-mr.right)));
+    if(last&&Math.abs(pr-pr0)>0.5) ti.style.setProperty("padding-right",pr+"px","important"); };
+  addEventListener("resize",alignTop); setInterval(alignTop,1500); setTimeout(alignTop,200); setTimeout(alignTop,1200);
 })();
