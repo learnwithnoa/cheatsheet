@@ -2392,3 +2392,5 @@ html:not(.cs-inclub) .hm-clubonly{display:none}
 .w-tools-menu .swap{width:100%;text-align:left;justify-content:flex-start}
 .w-tools:has(#aiFill:not([hidden])) #wToolsBtn::after{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--coral,#E5533D);margin-left:6px;vertical-align:middle}
 html.rd .w-tools-menu{border-radius:0;border:1.5px solid var(--rule);box-shadow:4px 4px 0 var(--rule);background:var(--surface)}
+/* flashcards: how to say it on the back of the card (Dec 2 2026) */
+.fc-pr{display:block;font:600 14px var(--mono,ui-monospace,monospace);letter-spacing:.03em;opacity:.85;margin:4px 0 2px}

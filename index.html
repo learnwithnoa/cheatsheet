@@ -4538,8 +4538,8 @@ html.rd .wcard.has-uses[data-pk]{border-top:4px solid var(--pk)!important}
 html.rd .wuse.on[data-pk]{background:var(--pk)!important;color:#fff!important;border-color:var(--ink)}
 html.rd .wuse.on[data-pk="phrasal"],html.rd .wuse.on[data-pk="adj"],html.rd .wuse.on[data-pk="adv"]{color:#1A1A1A!important}
 /* notebook page: a bit more room at the top so titles don't start right at the edge (Noa, Dec 2 2026) */
-html.rd:not(.cs-simple):not(.tb-mode) main{padding-top:38px!important}
-@media (max-width:900px){html.rd:not(.cs-simple):not(.tb-mode) main{padding-top:26px!important}}
+html.rd:not(.cs-simple):not(.tb-mode) main{padding-top:26px!important}
+@media (max-width:900px){html.rd:not(.cs-simple):not(.tb-mode) main{padding-top:18px!important}}
 /* club: the Instagram group button sits in the top-right corner of the page, using the empty space next to the title (Noa, Dec 2 2026) */
 html.rd #v-club{position:relative}
 html.rd #v-club .cl-igtop{position:absolute!important;top:6px;right:0;margin:0!important;border-radius:0!important;border:1.5px solid var(--rule)!important;box-shadow:3px 3px 0 var(--rule)!important;font:700 11.5px var(--mono)!important;text-transform:uppercase;letter-spacing:.03em;padding:8px 12px!important;z-index:2}
@@ -4549,6 +4549,9 @@ html.rd #v-club h1{padding-right:190px}
   html.rd #v-club .cl-igtop{width:40px;height:40px;padding:0!important;justify-content:center;font-size:0!important}
   html.rd #v-club .cl-igtop svg,html.rd #v-club .cl-igtop img{width:20px;height:20px}
 }
+/* Buddy park: .park-scene is only the little "Auto / scene" picker, not a scene box: no frame or dots (that made a bar joining it to the zoom buttons) */
+html.rd .park-scene.park-scene{border:0!important;background:transparent!important}
+html.rd .park-scene.park-scene::after{display:none!important}
 
 
 /* landing light/dark switch: line icons that roll (Nov 27 2026) */
@@ -4642,6 +4645,8 @@ html:not(.cs-inclub) .hm-clubonly{display:none}
 .w-tools-menu .swap{width:100%;text-align:left;justify-content:flex-start}
 .w-tools:has(#aiFill:not([hidden])) #wToolsBtn::after{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--coral,#E5533D);margin-left:6px;vertical-align:middle}
 html.rd .w-tools-menu{border-radius:0;border:1.5px solid var(--rule);box-shadow:4px 4px 0 var(--rule);background:var(--surface)}
+/* flashcards: how to say it on the back of the card (Dec 2 2026) */
+.fc-pr{display:block;font:600 14px var(--mono,ui-monospace,monospace);letter-spacing:.03em;opacity:.85;margin:4px 0 2px}
 </style>
 
 <header class="top">
@@ -5971,10 +5976,10 @@ document.addEventListener("click",e=>{ const a=e.target.closest("a.brand"); if(!
   <div class="note-actions"><button class="pill-btn pill-green" type="submit">Save word</button><span class="count kbd-hint">Enter saves · Esc closes</span></div>
 </form>
 
-<script src="js/h-483f1bfb5230.js"></script>
+<script src="js/h-6e105c2b96fc.js"></script>
 <script>
 /* ---- a newer Hibi is online: refresh quietly when it's safe, or offer a button ---- */
-(function(){ const BUILD="20261202110135"; let hiddenAt=0, shown=false;
+(function(){ const BUILD="20261202111640"; let hiddenAt=0, shown=false;
   const busy=()=>!!(window.__csBusy&&window.__csBusy());
   async function latest(){ try{ const r=await fetch("version.json?t="+Date.now(),{cache:"no-store"}); if(!r.ok) return null; const j=await r.json(); return j&&j.v||null; }catch(e){ return null; } }
   function offer(){ if(shown) return; shown=true; const b=document.createElement("div"); b.className="cs-upd"; b.setAttribute("role","status");

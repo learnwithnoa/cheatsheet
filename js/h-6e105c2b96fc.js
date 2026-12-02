@@ -939,7 +939,7 @@ function fcList(){
 function fcUsesOf(x){ return (!(window.csBeginnerOn&&window.csBeginnerOn())&&Array.isArray(x.senses))?x.senses.filter(s=>s&&s.def):[]; }
 function fcPosOf(x,s,us){ if(!s) return String(x.pos||"").trim(); const p=String(s.pos||"").trim(); return (!p||p===String(x.pos||"").trim()||us.filter(o=>o.pos===p).length>1)?"other meaning":p; }
 function fcExpand(l){ const out=[]; l.forEach(x=>{ const us=fcUsesOf(x); out.push(us.length?Object.assign({},x,{_base:x,_ui:0,_pos:fcPosOf(x,null,us)}):x);
-  us.forEach((s,i)=>out.push({id:x.id+"~"+(i+1),w:s.w||x.w,m:s.es||"",def:s.def,e:s.ex||"",t:x.t,_base:x,_ui:i+1,_pos:fcPosOf(x,s,us)})); }); return out; }
+  us.forEach((s,i)=>out.push({id:x.id+"~"+(i+1),w:s.w||x.w,m:s.es||"",def:s.def,e:s.ex||"",pr:s.pr||((s.w||x.w)===x.w?x.pr:""),t:x.t,_base:x,_ui:i+1,_pos:fcPosOf(x,s,us)})); }); return out; }
 function fcCards(){ let c=fcExpand(fcSet==="hard"?allWords().filter(x=>x.w):fcList()); if(fcSet==="hard") c=c.filter(y=>y.id in fcStats&&fcStats[y.id]<=1); return c; }
 let fcUsesOpen=false;
 function fcUsesHTML(x){ const b=x._base; if(!b) return ""; const us=fcUsesOf(b); if(!us.length) return "";
@@ -997,7 +997,9 @@ function renderFlash(){
   const enB='<b>'+esc(x.w)+'</b>', esB='<b>'+esc(x.m||"(no translation yet)")+'</b>', en=enB+posTag, es=esB+posTag;
   const ex=(x.def?'<small class="fc-def">'+(x.pos&&!x._base?'<span class="pos">'+esc(x.pos)+'</span> ':'')+esc(x.def)+'</small>':'')+(x.e?'<i>'+esc(x.e)+'</i>':'')+(x.n?'<small class="fc-note">📝 '+esc(x.n)+'</small>':'');
   fcFront.innerHTML= fcSpanishFirst? es : en;
-  fcBack.innerHTML= (fcSpanishFirst? enB : esB) + ex.replace(/(<small class="fc-def">(?:<span class="pos">[^<]*<\/span> )?)([^<]*)(<\/small>)/,(m,a,b,c)=>a+fcToks(b)+c).replace(/<i>([^<]*)<\/i>/,(m,b)=>'<i>'+fcToks(b)+'</i>') + fcUsesHTML(x) + '<span class="fc-pickbar" id="fcPickBar" hidden></span>';
+  /* how to say it, like in My notebook (Noa, Dec 2 2026) */
+  const fpr=x.pr||"", prB=fpr?'<span class="fc-pr" title="How to say it (CAPITALS = the strong part)"><span aria-hidden="true">🗣️</span> '+esc(fpr)+'</span>':'';
+  fcBack.innerHTML= (fcSpanishFirst? enB : esB) + prB + ex.replace(/(<small class="fc-def">(?:<span class="pos">[^<]*<\/span> )?)([^<]*)(<\/small>)/,(m,a,b,c)=>a+fcToks(b)+c).replace(/<i>([^<]*)<\/i>/,(m,b)=>'<i>'+fcToks(b)+'</i>') + fcUsesHTML(x) + '<span class="fc-pickbar" id="fcPickBar" hidden></span>';
   fcSel=[];
   fcBack.hidden=!fcFlipped; fcHint.textContent= fcFlipped? "Did you know it? · Tap any word to save it" : "Tap to flip";
   document.getElementById("fcAnswer").hidden=!fcFlipped;
@@ -5589,7 +5591,8 @@ const CHANGELOG=[
   {id:"2026-1202-nb", date:"December 2, 2026", title:"A calmer notebook", items:[
     ["🧹","One button for tidying","in My notebook, <b>🧹 Tidy up my words</b> now holds the three word tools: fill in missing details, fix spelling and find repeats, and what Hibi fills in when you save.","words"],
     ["🔢","Always newest first","if you sort your words another way, My notebook goes back to <b>Newest first</b> the next time you come back.","words"],
-    ["⭐","Fold your Starred list","the ★ Starred group in the menu now folds and opens like the others.","notes"]
+    ["⭐","Fold your Starred list","the ★ Starred group in the menu now folds and opens like the others.","notes"],
+    ["🗣️","Say it right on your flashcards","when you flip a flashcard, you now see how to say the word too (CAPITALS = the strong part), just like in My notebook.","flash"]
   ]},
   {id:"2026-1201-tidy", date:"December 1, 2026", title:"Little things, tidier", items:[
     ["📖","Word of the day → straight to it","already saved today's word? Tap <b>✓ Saved · see it in My notebook</b> and Hibi takes you right to it.","notes"],
