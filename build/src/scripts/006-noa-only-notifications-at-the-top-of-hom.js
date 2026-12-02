@@ -59,6 +59,8 @@
     const unl=data.acc.filter(a=>a.kind==="new").length, unA=data.acc.filter(a=>a.kind==="hibi"), una=unA.length;
     let hid=false; try{ hid=localStorage.getItem(HIDE)===dkey(); }catch(e){}
     const rdK=getRead(), kCl=a=>"cl:"+(a.pid||"")+":"+a.at, kMi=n=>"mi:"+(n.pid||n.kind||"")+":"+n.at, kTr=t=>"tr:"+t.uid+":"+Math.max(t.start||0,t.ended||0,t.joined||0), kMl=m=>"ml:"+(m.uid||"")+":"+m.at;
+    /* the same person writing the same comment on the same post within 10 minutes (e.g. tapped Send twice) shows once (Noa, Dec 2 2026) */
+    if(Array.isArray(data.club)){ const seen=[]; data.club=data.club.filter(a=>{ const d=seen.some(b=>b.uid===a.uid&&b.pid===a.pid&&b.kind===a.kind&&(b.text||"")===(a.text||"")&&Math.abs(b.at-a.at)<600000); seen.push(a); return !d; }); }
     const clubNew=(data.club||[]).filter(a=>a.at>since&&a.uid!=="J8D2tjQmBaaA2QN730tSfSrjfm73"&&!rdK.includes(kCl(a))), clubAll=(data.club||[]).filter(a=>a.at>wk&&a.uid!=="J8D2tjQmBaaA2QN730tSfSrjfm73"&&((a.at>since&&!rdK.includes(kCl(a)))||a.at>RD2));
     const reps=data.reps||[], areq=data.areq||[];
     const mineNew=(data.mine||[]).filter(n=>n.at>since&&!rdK.includes(kMi(n))), mineAll=(data.mine||[]).filter(n=>n.at>wk&&((n.at>since&&!rdK.includes(kMi(n)))||n.at>RD2));
