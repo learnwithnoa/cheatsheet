@@ -757,14 +757,6 @@ document.getElementById("trSave").addEventListener("click",()=>{
   const reset=()=>{ if(wSortMode==="new") return; const v=document.getElementById("v-words"); if(v&&!v.hidden&&v.offsetParent) return; wSortMode="new"; s.value="new"; renderWords(); };
   addEventListener("hashchange",reset); document.addEventListener("click",e=>{ if(e.target.closest&&e.target.closest("[data-go]")) setTimeout(reset,60); });
 })();
-/* 🧹 Tidy up my words: one button, three choices */
-(function(){ const b=document.getElementById("wToolsBtn"), m=document.getElementById("wToolsMenu"); if(!b||!m) return;
-  const set=o=>{ m.hidden=!o; b.setAttribute("aria-expanded",String(o)); };
-  b.addEventListener("click",e=>{ e.stopPropagation(); set(m.hidden); if(!m.hidden){ const f=[...m.querySelectorAll("button")].find(x=>!x.hidden); if(f) f.focus(); } });
-  m.addEventListener("click",e=>{ if(e.target.closest("button")) set(false); });
-  document.addEventListener("click",e=>{ if(!m.hidden&&!e.target.closest(".w-tools")) set(false); });
-  document.addEventListener("keydown",e=>{ if(e.key==="Escape"&&!m.hidden){ set(false); b.focus(); } });
-})();
 document.getElementById("wSelBtn").addEventListener("click",()=>{ wSel=!wSel; renderWords(); });
 document.getElementById("wSelDone").addEventListener("click",()=>{ wSel=false; renderWords(); });
 document.getElementById("wSelNone").addEventListener("click",()=>{ fcPick=[]; savePick(); });
@@ -1842,7 +1834,7 @@ const PR_RULE="an easy pronunciation guide for a Spanish speaker: split the syll
 const cleanPos=p=>{ p=String(p||"").toLowerCase().trim(); return POS_LIST.includes(p)?p:(p.includes("phrasal")?"phrasal verb":p.slice(0,20)); };
 function saveWordsNow(){ LS.set("ncs-words",words); try{ renderWords(); fcShuffle(); renderFlash(); }catch(e){} updFill(); }
 /* "✨ Fill in missing details" shows only when some words (not the ones auto-fill is still working on) miss something */
-function updFill(){ const b=document.getElementById("aiFill"); if(!b) return; let n=0; try{ const fs=fillF(), now=Date.now(); n=fs.length?words.filter(x=>missF(x,fs)&&(x.ai||now-(+x.t||0)>90000)).length:0; }catch(e){} b.hidden=!n; const c=b.querySelector(".aif-n"); if(c) c.textContent=n?"("+n+")":""; }
+function updFill(){ const b=document.getElementById("wTidy"); if(!b) return; let n=0; try{ const fs=fillF(), now=Date.now(); n=fs.length?words.filter(x=>missF(x,fs)&&(x.ai||now-(+x.t||0)>90000)).length:0; }catch(e){} const c=b.querySelector(".aif-n"); if(c){ c.textContent=n?String(n):""; c.title=n?n+(n===1?" word is":" words are")+" missing details":""; } }
 setInterval(()=>{ const v=document.getElementById("v-words"); if(v&&!v.hidden) updFill(); },5000);
 
 /* ---------- fill in the details of each word (part of speech, meaning, translation, example) ---------- */
@@ -1933,10 +1925,10 @@ const UNDO_KEY="cs-words-undo";
 function wordsSnapshot(what){ try{ localStorage.setItem(UNDO_KEY,JSON.stringify({t:Date.now(),what,words})); }catch(e){} showUndo(); }
 function undoInfo(){ try{ const u=JSON.parse(localStorage.getItem(UNDO_KEY)||"null"); if(u&&Array.isArray(u.words)&&Date.now()-u.t<7*864e5) return u; }catch(e){} return null; }
 function showUndo(){
-  let b=document.getElementById("aiUndo"); const u=undoInfo(), anchor=document.getElementById("aiFill");
+  let b=document.getElementById("aiUndo"); const u=undoInfo(), anchor=document.getElementById("wTidy");
   if(!anchor) return;
   if(!b){ b=document.createElement("button"); b.className="swap"; b.type="button"; b.id="aiUndo"; anchor.insertAdjacentElement("afterend",b); }
-  b.hidden=!u; if(u) { b.textContent="↩ Undo "+(u.what==="clean"?"clean up":"complete"); b.title="Put your words back the way they were before "+(u.what==="clean"?"🧹 Clean up my words":"✨ Complete my words")+" ("+new Date(u.t).toLocaleString()+")"; }
+  b.hidden=!u; if(u) { b.textContent="↩ Undo tidy up"; b.title="Put your words back the way they were before 🧹 Tidy up my words ("+new Date(u.t).toLocaleString()+")"; }
 }
 function undoWords(){
   const u=undoInfo(); if(!u){ toast("Nothing to undo"); return; }
@@ -1967,9 +1959,9 @@ const cleanF=()=>{ const v=LS.get("ncs-cleanf",null); return Array.isArray(v)?v:
 setTimeout(showUndo,0); setTimeout(updFill,0);
 
 /* "Complete my words": fill in everything that's missing, in small batches */
-async function completeAll(btn,fs){
+async function completeAll(btn,fs,only){
   fs=fs||fillF();
-  const list=words.filter(x=>missF(x,fs));
+  const list=words.filter(x=>missF(x,fs)&&(!only||only.has(x.id)));
   const st=document.getElementById("aiStatus");
   if(!list.length){ st.hidden=false; st.textContent="✓ All your words already have their details."; return; }
   if(!aiOK()){ st.hidden=false; st.textContent="The AI is still loading. Try again in a few seconds."; return; }
@@ -2075,11 +2067,11 @@ document.addEventListener("click",e=>{
 
 /* ---------- clean up my words ---------- */
 const dupKey=w=>norm(String(w||"").toLowerCase().replace(/\(.*?\)/g,"").replace(/^to\s+/,"").replace(/[^\p{L}\p{N}' ]+/gu," ").replace(/\s+/g," ").trim());
-async function cleanUp(btn,co){
+async function cleanUp(btn,co,only){
   co=co||cleanF(); const has=k=>co.includes(k);
-  const list=words.filter(x=>x&&x.w&&!x.sample);
+  const list=words.filter(x=>x&&x.w&&!x.sample&&(!only||only.has(x.id)));
   if(!list.length){ toast("You don't have any words yet"); return; }
-  const dlg=csDialog('<h3 style="margin-top:0">🧹 Clean up my words</h3><div id="cuBody"><p>Checking your <b>'+list.length+'</b> words for spelling, punctuation, capital letters, missing translations and repeated words…</p><p class="muted" id="cuProg">Starting…</p></div>',{cls:"cu-dlg"});
+  const dlg=csDialog('<h3 style="margin-top:0">🧹 Tidy up my words</h3><div id="cuBody"><p>Checking your <b>'+list.length+'</b> words for spelling, punctuation, capital letters, missing translations and repeated words…</p><p class="muted" id="cuProg">Starting…</p></div>',{cls:"cu-dlg"});
   const body=dlg.el.querySelector("#cuBody"), prog=()=>dlg.el.querySelector("#cuProg");
   // 1) repeated words (done here, no AI needed)
   const groups={}; if(has("dups")) list.forEach(x=>{ const k=dupKey(x.w); if(k) (groups[k]=groups[k]||[]).push(x); });
@@ -2125,6 +2117,36 @@ async function cleanUp(btn,co){
     toast("Your words are cleaned up ✨");
   });
 }
+/* 🧹 Tidy up my words (Noa, Dec 2 2026): ONE button, ONE checklist.
+   Which words (the ones you picked, or all) → what to fill in where it's missing → what mistakes to fix → keep filling in new words by themselves.
+   It runs "fill in" first, then shows the fixes to approve (nothing changes until Apply), and one ↩ Undo covers it. */
+const FIXF=CLEANF.filter(c=>c[0]!=="miss");
+document.addEventListener("click",e=>{
+  const tb=e.target.closest("#wTidy"); if(!tb) return;
+  const all=words.filter(x=>x&&x.w&&!x.sample); if(!all.length){ toast("You don't have any words yet"); return; }
+  const picked=all.filter(x=>fcPick.includes(x.id)), fs0=fillF(), fx0=cleanF().filter(k=>k!=="miss");
+  const d=csDialog('<div class="td-dlg"><h3 style="margin-top:0">🧹 Tidy up my words</h3>'+
+    '<p class="td-note">Tick what you want Hibi to do. Anything you wrote yourself stays the same, and you see every fix before it changes.</p>'+
+    '<h4>Which words?</h4><div class="td-scope">'+
+      (picked.length?'<label class="cs-chk"><input type="radio" name="tdS" value="p" checked> <span><b>The '+picked.length+' '+(picked.length===1?"word":"words")+' I picked</b><small>the ones with a ✓ in My notebook</small></span></label>':'')+
+      '<label class="cs-chk"><input type="radio" name="tdS" value="a"'+(picked.length?'':' checked')+'> <span><b>All my words ('+all.length+')</b></span></label></div>'+
+    '<h4>✨ Fill in what\'s missing</h4><div data-tdg="fill">'+optList("fill",AUTOF,fs0)+'</div>'+
+    '<h4>🔍 Fix mistakes</h4><div data-tdg="fix">'+optList("fix",FIXF,fx0)+'</div>'+
+    '<label class="cs-chk" style="margin-top:12px"><input type="checkbox" id="tdAuto" checked> <span><b>Also fill these in by themselves for every new word I save</b><small>Hibi fills in the ticked things above when you save a word</small></span></label>'+
+    '<div class="note-actions" style="margin-top:14px"><button class="pill-btn pill-green" type="button" data-td="y">Tidy up</button><button class="swap" type="button" data-td="n">Cancel</button></div>'+
+    '<p class="muted" style="font-size:13px">Changed your mind afterwards? Tap <b>↩ Undo tidy up</b>.</p></div>',{cls:"td-wrap"});
+  d.el.addEventListener("click",async ev=>{ const b=ev.target.closest("[data-td]"); if(!b) return; if(b.dataset.td!=="y"){ d.close(); return; }
+    const fs=[...d.el.querySelectorAll('[data-tdg="fill"] [data-opt]:checked')].map(o=>o.value), co=[...d.el.querySelectorAll('[data-tdg="fix"] [data-opt]:checked')].map(o=>o.value);
+    if(!fs.length&&!co.length){ toast("Tick at least one thing first"); return; }
+    const sc=(d.el.querySelector('[name="tdS"]:checked')||{}).value, only=sc==="p"?new Set(picked.map(x=>x.id)):null;
+    if(d.el.querySelector("#tdAuto").checked){ LS.set("ncs-fillf",fs); LS.set("ncs-fillf-v",2); LS.set("ncs-noex",!fs.includes("e")); }
+    LS.set("ncs-cleanf",co.concat(fs.length?["miss"]:[]));
+    d.close();
+    if(fs.length) await completeAll(tb,fs,only);
+    if(co.length) cleanUp(tb,co,only);
+    updFill();
+  });
+});
 document.addEventListener("click",e=>{
   const f=e.target.closest("#aiFill"), c=e.target.closest("#aiClean");
   if(f){ const fs0=fillF(), n0=words.filter(x=>missF(x,fs0)).length, nm={m:"the Spanish",def:"a simple meaning",pos:"the word type",pr:"how to say it",e:"an example sentence"}, li=fs0.map(k=>nm[k]);
@@ -2159,9 +2181,7 @@ window.queueEnrich=queueEnrich; window.csBeginnerOn=csBeginner;
     ["#spMic","Toca y dilo","in"],
     ["#rvGo","Practicar estas 5","in"],
     ["#impOpen","Agregar muchas palabras","in"],
-    ["#aiFill","Completar lo que falta","in"],
-    ["#aiAuto","Qué se completa solo","in"],
-    ["#aiClean","Ordenar mis palabras","in"],
+    ["#wTidy","Ordenar mis palabras","in"],
     ["#ttLove","Mandar cariño","in"],
     [".today-word .td-tag","Palabra del día","in"],
     [".today-thought .td-tag2","Pensamiento del día","in"],

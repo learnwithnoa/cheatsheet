@@ -2393,12 +2393,16 @@ html:not(.cs-inclub) .hm-clubonly{display:none}
 .fc-use .pos{display:inline-block;font:700 10.5px var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--royal);background:color-mix(in srgb,var(--royal) 12%,var(--surface));border-radius:6px;padding:1px 6px;vertical-align:1px;margin-right:4px}
 .fc-back .fc-use b{font-size:14.5px;color:var(--ink)}
 .fc-use small{display:block;margin-top:2px;font-size:13px;color:var(--muted)}
-/* notebook: the three word tools live in one "Tidy up my words" menu (Noa, Dec 2 2026) */
-.w-tools{position:relative;display:inline-block}
-.w-tools-menu{position:absolute;left:0;top:calc(100% + 6px);z-index:30;display:flex;flex-direction:column;align-items:stretch;gap:6px;min-width:250px;padding:8px;background:var(--surface,#fff);border:1px solid var(--line,#ddd);border-radius:12px;box-shadow:0 10px 26px rgba(0,0,0,.14)}
-.w-tools-menu[hidden]{display:none}
-.w-tools-menu .swap{width:100%;text-align:left;justify-content:flex-start}
-.w-tools:has(#aiFill:not([hidden])) #wToolsBtn::after{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--coral,#E5533D);margin-left:6px;vertical-align:middle}
-html.rd .w-tools-menu{border-radius:0;border:1.5px solid var(--rule);box-shadow:4px 4px 0 var(--rule);background:var(--surface)}
+/* notebook: one "Tidy up my words" button with one checklist (Noa, Dec 2 2026) */
+#wTidy .aif-n:not(:empty){display:inline-block;min-width:18px;padding:0 5px;margin-left:4px;border-radius:999px;background:var(--coral,#E5533D);color:#fff;font-size:11.5px;line-height:18px;text-align:center}
+html.rd #wTidy .aif-n:not(:empty){border-radius:0}
+.td-dlg h4{margin:16px 0 4px}.td-dlg .td-scope{display:flex;flex-direction:column;gap:6px;margin:6px 0 4px}
+.td-dlg .td-note{font-size:13.5px;color:var(--muted)}
 /* flashcards: how to say it on the back of the card (Dec 2 2026) */
 .fc-pr{display:block;font:600 14px var(--mono,ui-monospace,monospace);letter-spacing:.03em;opacity:.85;margin:4px 0 2px}
+.td-dlg .ai-opts{display:grid;grid-template-columns:1fr;gap:6px}
+.td-dlg .ai-opts .cs-chk,.td-dlg .td-scope .cs-chk{padding:7px 10px;margin:0}
+.td-dlg .ai-opts small,.td-dlg .td-scope small{font-size:12.5px}
+@media (min-width:560px){.td-dlg .ai-opts{grid-template-columns:1fr 1fr}.td-dlg .ai-opts .ai-all{grid-column:1/-1}}
+html.rd .cs-dlg h3:first-child,html.rd .cs-dlg .td-dlg h3:first-child{padding-right:48px}
+html.rd .cs-dlg .td-note{clear:both}

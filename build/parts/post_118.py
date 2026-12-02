@@ -580,7 +580,7 @@ if '2026-1202-sweep' not in s:
 s=open(p,encoding="utf-8").read()
 if '2026-1202-nb' not in s:
     s=s.replace(a,a+'''  {id:"2026-1202-nb", date:"December 2, 2026", title:"A calmer notebook", items:[
-    ["🧹","One button for tidying","in My notebook, <b>🧹 Tidy up my words</b> now holds the three word tools: fill in missing details, fix spelling and find repeats, and what Hibi fills in when you save.","words"],
+    ["🧹","One button to tidy up your words","in My notebook, <b>🧹 Tidy up my words</b> opens one checklist: choose the words (the ones you picked with ✓, or all of them), what to fill in where it's missing, and which mistakes to fix. You see every fix before anything changes.","words"],
     ["🔢","Always newest first","if you sort your words another way, My notebook goes back to <b>Newest first</b> the next time you come back.","words"],
     ["⭐","Fold your Starred list","the ★ Starred group in the menu now folds and opens like the others.","notes"],
     ["🗣️","Say it right on your flashcards","when you flip a flashcard, you now see how to say the word too (CAPITALS = the strong part), just like in My notebook.","quiz"]
