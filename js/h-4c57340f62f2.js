@@ -73,7 +73,7 @@
   let gate=null, mode="";
   /* Nov 24 2026: hibi.cl is now the only link in Noa's bios, so the sign-in window speaks to newcomers first (what Hibi is, book a kickoff,
      the club), then to students. EN / ES switch at the top right: everything shows in one language at a time (remembered on this device). */
-  let LANG="en"; try{ LANG=localStorage.getItem("cs-gate-lang")||"en"; }catch(e){}
+  let LANG="es"; try{ LANG=localStorage.getItem("cs-gate-lang")||"es"; }catch(e){}
   const L=(en,es)=>LANG==="es"?es:en;
   const langSw=()=>`<div class="ag-lang" role="group" aria-label="Language / Idioma"><button type="button" data-aglang="en" aria-pressed="${LANG==="en"}">EN</button><button type="button" data-aglang="es" aria-pressed="${LANG==="es"}">ES</button></div>`;
   const LOGO=`<div class="ag-logo" aria-hidden="true">Hibi <small lang="ja">日々</small></div>`;
