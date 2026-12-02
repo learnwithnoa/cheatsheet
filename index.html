@@ -80,7 +80,7 @@ html.lb-lock .lk-box,html.lb-lock .lk-chip{z-index:10060!important}
 }catch(e){} })();
 </script>
 <script src="ios-sound.js?v=2"></script>
-<link rel="stylesheet" href="comfort.css?v=22">
+<link rel="stylesheet" href="comfort.css?v=23">
 <script>(function(){try{var s=JSON.parse(localStorage.getItem("ncs-comfort")||"{}"),r=document.documentElement;if(s.size)r.style.setProperty("--cs-zoom",s.size);if(s.calm)r.classList.add("cs-calm");if(s.space)r.classList.add("cs-space");if(s.focus)r.classList.add("cs-focus");if(s.inshort===false)r.classList.add("cs-no-inshort");if(s.read===false)r.classList.add("cs-no-read");if(s.font&&s.font!=="default")r.classList.add("cs-font-"+s.font);}catch(e){}})();</script>
 <script src="comfort.js?v=33" defer></script>
 <link rel="manifest" href="manifest.webmanifest">
@@ -396,6 +396,7 @@ footer{margin-top:40px;color:var(--muted);font-size:13px}
 .fc-back i{color:var(--muted);font-size:15px}
 .fc-hint{font:400 11.5px var(--mono);color:var(--muted)}
 footer{padding-bottom:60px}
+@media (max-width:700px){footer{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}}   /* Dec 2 2026 (sweep): the floating ← back button and the buddy never cover the last line */
 
 /* starred */
 .vhead{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
@@ -610,6 +611,8 @@ p.copy-help.dismissible{background:var(--surface-2);border:1px solid var(--line)
 #v-quiz .pb-pron{border-top:5px solid #E0699A}#v-quiz .pb-pron:hover{border-color:#E0699A}
 #v-quiz .pr-big{grid-template-columns:repeat(2,minmax(0,1fr));max-width:880px}
 @media (max-width:600px){#v-quiz .pr-big{grid-template-columns:1fr}}
+/* Dec 2 2026 (sweep): everything on the Practice hub lines up with the tiles (timer, goal and level were 3 different widths) */
+#prHub :is(#prTimer,#prGoal,.pr-goal,.pr-lvlbtn){max-width:880px;box-sizing:border-box}
 #v-quiz .pr-big .pr-bigbtn{min-height:150px}
 
 .w-lead{display:flex;flex-direction:column;align-items:center;gap:4px}.w-chkw{display:flex;align-items:flex-start;cursor:pointer;padding:2px}.wcard .w-chk{pointer-events:auto;cursor:pointer;margin:6px 4px 0 0}
@@ -662,7 +665,7 @@ span.bw{display:inline!important}
 @media (max-width:900px){.tn-wrap{position:relative!important;top:auto!important;right:auto!important;margin:0 0 10px auto;width:fit-content}.tn-wrap .tn-box{width:min(480px,calc(100vw - 32px))}}
 @media (max-width:600px){.va-banner{font-size:12.5px;padding:6px 10px;gap:6px;line-height:1.3}.va-banner button{padding:3px 10px}}
 @media (max-width:480px){
-  .top-in{gap:3px!important;padding-left:12px!important;padding-right:12px!important}
+  .top-in{gap:3px!important;padding-left:16px!important;padding-right:16px!important}
   .top-in>.spacer{flex:1 1 0;min-width:0}
   .brand .kj{display:none}.brand span{font-size:21px}
   #hdrWord{display:none!important}
@@ -743,7 +746,7 @@ html.cs-signed .top-in #authBtn #authTxt,html.cs-signed .top-in #authBtn .dot{di
 /* phones: the page only scrolls up and down */
 html,body{overflow-x:hidden;overflow-x:clip;max-width:100%}
 @media (max-width:520px){
-  .top-in{gap:4px!important;padding-inline:10px!important}
+  .top-in{gap:4px!important;padding-inline:16px!important}   /* Dec 2 2026 (sweep): same 16px edge as the page (was 10px) */
   .top-in .theme-btn,.top-in #dmTopBtn,.top-in>#tNotif .tn-bell{width:34px!important;min-width:34px!important;height:34px!important;padding:0!important;justify-content:center}
   .top-in .brand{font-size:24px}
   .top-in .brand-sub,.top-in .brand .jp{display:none}
@@ -830,7 +833,7 @@ html.np-mode dialog,html.np-mode .toast{display:none!important}
 
 /* step69 */
 .wcard .wown{margin-top:4px;font-size:14.5px;padding:4px 8px;border-left:3px solid var(--accent,#2b7de9);background:color-mix(in srgb,var(--accent,#2b7de9) 7%,transparent);border-radius:0 6px 6px 0}
-.wcard .wown-add{display:block;margin-top:4px;padding:0;border:0;background:none;color:var(--muted);font:inherit;font-size:13px;cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px}
+.wcard .wown-add{display:block;text-align:left;white-space:nowrap;margin-top:4px;padding:0;border:0;background:none;color:var(--muted);font:inherit;font-size:13px;cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px}
 .wcard .wown-add:hover{color:var(--ink,inherit)}
 .ai-opts{display:grid;gap:4px;margin:10px 0 4px}
 .ai-opts .cs-chk{padding:6px 10px;margin:0}
@@ -2087,7 +2090,7 @@ html.cs-calm .park-b svg{animation:none}
 @keyframes spPulse{50%{box-shadow:0 0 0 8px color-mix(in srgb,#E5533D 25%,transparent)}}
 .sp-mic:disabled{opacity:.5;cursor:not-allowed}
 .cs-dlg-bd{position:fixed;inset:0;background:rgba(10,14,30,.5);z-index:70}
-.cs-dlg{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:71;width:min(440px,calc(100vw - 28px));max-height:calc(100dvh - 40px);overflow:auto;padding:20px 20px 18px}
+.cs-dlg{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:71;width:min(440px,calc(100vw - 32px));max-height:calc(100dvh - 40px);overflow:auto;padding:20px 20px 18px}
 .cs-dlg-x{position:absolute;top:10px;right:10px}
 .cs-dlg ol{padding-left:22px}.cs-dlg li{margin:6px 0}
 .kd{text-align:center;overflow:hidden}
@@ -2910,6 +2913,7 @@ nav.side .club-nav .club-dot{margin-left:6px}
 .cs-gq:focus{outline:none;border-color:#F0A63A}
 .cs-giphy{font:800 10.5px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 .cs-gg{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:6px;max-height:260px;overflow-y:auto}
+.cs-gg>.cs-off,.cs-gg>.cs-load{grid-column:1/-1;align-self:center;margin:0;padding:8px 4px;line-height:1.4}   /* Dec 2 2026 (sweep): loading / error text uses the full width */
 .cs-gi{all:unset;cursor:pointer;border-radius:8px;overflow:hidden;aspect-ratio:1;background:var(--surface-2);line-height:0}
 .cs-gi img{width:100%;height:100%;object-fit:cover}
 .cs-gi:focus-visible{outline:2px solid #F0A63A;outline-offset:1px}
@@ -4490,6 +4494,18 @@ html.rd:not([data-rdt="night"]) .lp-wk .t{color:var(--ink)!important;box-shadow:
   html.rd.rd.rd body :is(#authPanel,#csPanel,#musicPanel,#tmPanel,#clBellPanel),html.rd.rd body #tNotif .tn-box,html.rd.rd.nm-on body #tNotif .tn-box{
     position:fixed!important;top:calc(env(safe-area-inset-top,0px) + var(--hdr-h,61px) + var(--va-h,0px) + 6px)!important;left:16px!important;right:16px!important;width:auto!important;max-width:none!important;margin:0!important;transform:none!important}
 }
+/* Dec 2 2026 (sweep): + Word follows the same rule as the other top windows (same spot, width, frame and heading; height fits its form) */
+@media (min-width:601px){
+  html.rd.rd.rd body form.qa.qa.qa{position:fixed!important;top:calc(env(safe-area-inset-top,0px) + var(--hdr-h,61px) + var(--va-h,0px) + 6px)!important;right:calc(16px + env(safe-area-inset-right,0px))!important;left:auto!important;bottom:auto!important;
+    width:400px!important;max-width:calc(100vw - 32px)!important;margin:0!important;transform:none!important}
+}
+@media (max-width:600px){
+  html.rd.rd.rd body form.qa.qa.qa{position:fixed!important;top:calc(env(safe-area-inset-top,0px) + var(--hdr-h,61px) + var(--va-h,0px) + 6px)!important;left:16px!important;right:16px!important;width:auto!important;max-width:none!important;margin:0!important;transform:none!important}
+}
+html.rd body form.qa.qa.qa{border:1.5px solid var(--rule)!important;border-radius:0!important;box-shadow:4px 5px 0 color-mix(in srgb,var(--rule) 22%,transparent)!important;background:var(--surface)!important;background-image:none!important;max-height:calc(100dvh - 84px)!important;overflow-y:auto!important;overscroll-behavior:contain;box-sizing:border-box}
+html.rd[data-rdt="night"] body form.qa.qa.qa{box-shadow:4px 5px 0 rgba(0,0,0,.55)!important}
+html.rd body form.qa .qa-top h3{font-family:var(--display)!important;font-weight:400!important;text-transform:uppercase;color:var(--ink)!important}
+html.rd body form.qa .qa-x{border-radius:0!important}
 /* the inside of every window uses its full width the same way (Messages' "new message" box lines up with the list) */
 html.rd #clDm .cl-dm :is(.cl-dmnew,.cl-dmnew input,.cl-dmb){box-sizing:border-box;max-width:100%}
 html.rd #clDm .cl-dmnew input{width:100%!important}
@@ -4585,6 +4601,11 @@ html:not(.rd) .wl-card.rd-only{display:none!important}html.rd .wl-card.rd-no{dis
 .wcard.has-uses{margin-top:18px;padding-top:22px}
 .wuses{position:absolute;top:-14px;left:50%;transform:translateX(-50%);display:flex;gap:6px;flex-wrap:nowrap;max-width:calc(100% - 16px);overflow-x:auto;scrollbar-width:none;z-index:1}
 .wuses::-webkit-scrollbar{display:none}
+/* Dec 2 2026 (sweep): room for the focus ring, and a fade on the side that has more pills to scroll to */
+.wuses{padding:3px 2px;margin-top:-3px}
+.wuses.more-r{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 34px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 34px),transparent)}
+.wuses.more-l{-webkit-mask-image:linear-gradient(90deg,transparent,#000 34px);mask-image:linear-gradient(90deg,transparent,#000 34px)}
+.wuses.more-l.more-r{-webkit-mask-image:linear-gradient(90deg,transparent,#000 34px,#000 calc(100% - 34px),transparent);mask-image:linear-gradient(90deg,transparent,#000 34px,#000 calc(100% - 34px),transparent)}
 .wuse{flex:0 0 auto;font-family:inherit;font-weight:700;font-size:12px;line-height:1;text-transform:uppercase;letter-spacing:.04em;padding:7px 11px;min-height:28px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink,inherit);cursor:pointer;white-space:nowrap;box-shadow:0 1px 2px rgba(0,0,0,.08)}
 .wuse:hover{border-color:var(--accent,#2b7de9)}
 .wuse.on{background:var(--accent,#2b7de9);border-color:var(--accent,#2b7de9);color:#fff}
@@ -4709,7 +4730,10 @@ html.rd .w-tools-menu{border-radius:0;border:1.5px solid var(--rule);box-shadow:
   var ro=null, cur=null; function va(){ var b=document.getElementById("vaBanner"); if(b===cur) return; cur=b; if(ro){ ro.disconnect(); ro=null; }
     if(!b){ document.documentElement.style.setProperty("--va-h","0px"); return; }
     var g=function(){ document.documentElement.style.setProperty("--va-h", Math.round(b.getBoundingClientRect().height)+"px"); }; g(); try{ ro=new ResizeObserver(g); ro.observe(b); }catch(e){} }
-  new MutationObserver(va).observe(document.body||document.documentElement,{childList:true}); va(); })();</script>
+  new MutationObserver(va).observe(document.body||document.documentElement,{childList:true}); va();
+  /* Dec 2 2026 (sweep): the guest preview strip (#guestBar) scrolls with the page; while it's showing, top-bar windows open below the header instead of over its buttons */
+  var gq=0; function gb(){ gq=0; if(document.getElementById("vaBanner")) return; var b=document.getElementById("guestBar"); if(!b) return; document.documentElement.style.setProperty("--va-h", Math.max(0,Math.round(b.getBoundingClientRect().bottom))+"px"); }
+  function gbq(){ if(!gq) gq=requestAnimationFrame(gb); } addEventListener("scroll",gbq,{passive:true}); addEventListener("resize",gbq); new MutationObserver(gbq).observe(document.body||document.documentElement,{childList:true}); setTimeout(gb,0); })();</script>
 
 
 <div class="shell">
@@ -5062,7 +5086,7 @@ document.addEventListener("click",e=>{ if(e.target.closest("#hdrWord")){ const f
 document.addEventListener("click",e=>{ const a=e.target.closest("a.brand"); if(!a||e.metaKey||e.ctrlKey||e.shiftKey) return; e.preventDefault(); e.stopPropagation(); try{ localStorage.setItem("eep-view","notes"); }catch(er){} history.replaceState(null,"",location.pathname); location.reload(); },true);
 </script>
 
-<script src="js/h-ee987965af4f.js"></script>
+<script src="js/h-2c68588c910c.js"></script>
 
 <script>document.addEventListener("click",e=>{ const b=e.target.closest("[data-vsetgo]"); if(!b) return; e.preventDefault(); if(typeof window.csVocSet==="function") window.csVocSet(b.dataset.vsetgo); });</script>
 
@@ -5071,8 +5095,8 @@ document.addEventListener("click",e=>{ const a=e.target.closest("a.brand"); if(!
   <p class="lede">This week's classes and Zoom links, the community wall, recordings, the calendar and everyone in the club.</p>
   <div class="cl-wrap" id="clubMain"><p class="muted">Loading…</p></div>
 </section>
-<script src="js/h-c9cceaf1a700.js"></script>
-<script src="js/h-fc76e74bce05.js"></script>
+<script src="js/h-fcc349d3ff79.js"></script>
+<script src="js/h-b8ad9a111f4a.js"></script>
 <section class="view" id="v-translate" hidden>
   <h1><em>Translator</em></h1>
   <p class="lede">Write a word or sentence in Spanish <i>or</i> English and tap <b>Translate here</b>. It figures out the language for you, and shows you how to say the English part. You can also open it in Google Translate or DeepL.</p>
@@ -5786,7 +5810,7 @@ document.addEventListener("click",e=>{ const a=e.target.closest("a.brand"); if(!
 <div class="pr-panel" data-pp="vset" hidden><button class="pr-back" type="button" data-prback><span aria-hidden="true">←</span> <span class="pr-back-t">All practice</span></button><h1 id="vsetTitle">Vocabulary</h1><div id="vsetArea"></div></div>
 <div class="pr-panel" data-pp="ps" hidden><button class="pr-back" type="button" data-prback><span aria-hidden="true">←</span> <span class="pr-back-t">All practice</span></button><h1 id="psTitle"><em>Past simple</em></h1><p class="lede">Short stages, from easy to harder. Each round has 10 questions: first you choose the answer, then you write it. Get 7/10 to open the next stage.<span class="esb">Etapas cortas, de fácil a más difícil. Saca 7/10 para abrir la siguiente.</span></p><div id="psArea"></div></div>
 <div class="pr-panel" data-pp="mis" hidden><button class="pr-back" type="button" data-prback><span aria-hidden="true">←</span> <span class="pr-back-t">All practice</span></button><h1><em>My mistakes</em></h1><p class="lede">The grammar questions you missed, saved so you can practice them again.</p><div id="misArea"></div></div>
-<div class="pr-panel" data-pp="flash" hidden><button class="pr-back" type="button" data-prback><span aria-hidden="true">←</span> <span class="pr-back-t">All practice</span></button><h1><em>Flashcards</em></h1><p class="lede">Flip each card and tell it if you knew the word: the ones you miss come back sooner, so you spend your time on the hard ones.</p><div class="card flash-wrap" style="max-width:560px">
+<div class="pr-panel" data-pp="flash" hidden><button class="pr-back" type="button" data-prback><span aria-hidden="true">←</span> <span class="pr-back-t">All practice</span></button><h1><em>Flashcards</em></h1><p class="lede">Flip each card and tell it if you knew the word: the ones you miss come back sooner, so you spend your time on the hard ones. A word with more than one use gets a card for each (the tag says which: noun, verb…).</p><div class="card flash-wrap" style="max-width:560px">
     <div id="fcEmpty" hidden><p style="margin:0 0 10px">You don't have any words yet. Save a few on your <b>Home</b> page and they'll show up here as flashcards.</p><button class="pill-btn pill-green" type="button" data-go="notes">Go to Home</button></div>
     <div class="fc-howslot" data-fchow="words"></div><div class="fc-set" role="group" aria-label="Which words to practice"><span class="fc-set-l">Which words?</span><button type="button" data-fcset="all">All</button><button type="button" data-fcset="today">Today&#39;s 5</button><button type="button" data-fcset="new20">Newest 20</button><button type="button" data-fcset="week">This week</button><button type="button" data-fcset="hard">Hard ones</button><button type="button" data-fcset="pick">My pick <span id="fcPickN"></span></button></div>
     <div id="fcSetEmpty" class="fc-set-empty" hidden></div>
@@ -5849,7 +5873,7 @@ document.addEventListener("click",e=>{ const a=e.target.closest("a.brand"); if(!
 </section>
 
 <footer><div class="foot-row"><button class="foot-link" type="button" data-welcome>How this page works</button><button class="foot-link" type="button" id="kdLink" hidden>💌 Messages from Noa</button><button class="foot-link" type="button" data-install>📲 Install the app</button><button class="foot-link" type="button" id="restoreTips">Show all hidden tips again</button><button class="foot-link" type="button" data-go="feedback">Something missing or broken? Tell Noa</button></div><div>Hibi <b class="kj" lang="ja">日々</b> · by Noa</div><div class="foot-v"><button type="button" class="foot-ver" data-go="changelog" title="What's new in this version" aria-label="What's new (version 2.0)">v2.0</button></div></footer>
-<script src="buddy.js?v=86" defer></script>
+<script src="buddy.js?v=87" defer></script>
   </main>
 </div>
 <button class="back-link" id="backLink" type="button" hidden><span aria-hidden="true">←</span> <span id="backTxt">Back</span></button>
@@ -5874,7 +5898,7 @@ document.addEventListener("click",e=>{ const a=e.target.closest("a.brand"); if(!
     <p class="wl-lede">Your English companion from <b>Learn with Noa</b>. Here's what it does:</p>
     <div class="wl-cards">
       <div class="wl-card"><span class="wl-ico" aria-hidden="true">📚</span><b>Look things up</b><span>Grammar, verbs and phrases, short and clear. Plus a <b>Translator</b> and <b>I'm stuck!</b> for when a word won't come. Keep it open in class.</span></div>
-      <div class="wl-card"><span class="wl-ico" aria-hidden="true">📝</span><b>Save your words</b><span>Your own notebook, with meanings and examples added for you. Words with other uses get little pills on top (each use is already part of your word), and <b>🌳 Word family</b> shows all their forms.</span></div>
+      <div class="wl-card"><span class="wl-ico" aria-hidden="true">📝</span><b>Save your words</b><span>Your own notebook, with meanings and examples added for you.</span></div>
       <div class="wl-card"><span class="wl-ico" aria-hidden="true">🎯</span><b>Practice</b><span>Short rounds, a few minutes a day.</span></div>
       <div class="wl-card rd-no"><span class="wl-ico" aria-hidden="true">🏠</span><b>Your Home</b><span>A word of the day, a thought for today and three little news stories from around the world. <b>✏️ Arrange</b> puts the cards in your order.</span></div>
       <div class="wl-card rd-only"><span class="wl-ico" aria-hidden="true">🏠</span><b>Your Home</b><span><b>Today.log</b> lists what's waiting for you today: tap a line to jump there. Fold any card with <b>▾</b>.</span></div>
@@ -5909,7 +5933,9 @@ document.addEventListener("click",e=>{ const a=e.target.closest("a.brand"); if(!
       <div class="wl-card"><span class="wl-ico" aria-hidden="true">+</span><b>Save a word</b><span>Tap <b>+ Word</b> on any page. Just the word is enough.</span></div>
       <div class="wl-card"><span class="wl-ico" aria-hidden="true">🔎</span><b>Double-click</b><span>Any word on Hibi (press and hold on a phone) to see it and save it.</span></div>
       <div class="wl-card"><span class="wl-ico" aria-hidden="true">✏️</span><b>Class notes</b><span>Write in class; Hibi finds the new words.</span></div>
-      <div class="wl-card"><span class="wl-ico" aria-hidden="true">🃏</span><b>Flashcards</b><span>The ones you miss come back sooner.</span></div>
+      <div class="wl-card"><span class="wl-ico" aria-hidden="true">🔀</span><b>Other uses</b><span>Words with more than one use get little pills on top of their card. Each use is already part of your word.</span></div>
+      <div class="wl-card"><span class="wl-ico" aria-hidden="true">🌳</span><b>Word family</b><span>See a word's other forms, then <b>Try them all</b> in one sentence.</span></div>
+      <div class="wl-card"><span class="wl-ico" aria-hidden="true">🃏</span><b>Flashcards</b><span>The ones you miss come back sooner. Every use of a word gets its own card.</span></div>
     </div>
   </div>
 
@@ -5976,10 +6002,10 @@ document.addEventListener("click",e=>{ const a=e.target.closest("a.brand"); if(!
   <div class="note-actions"><button class="pill-btn pill-green" type="submit">Save word</button><span class="count kbd-hint">Enter saves · Esc closes</span></div>
 </form>
 
-<script src="js/h-6e105c2b96fc.js"></script>
+<script src="js/h-1e010a303212.js"></script>
 <script>
 /* ---- a newer Hibi is online: refresh quietly when it's safe, or offer a button ---- */
-(function(){ const BUILD="20261202111640"; let hiddenAt=0, shown=false;
+(function(){ const BUILD="20261202112820"; let hiddenAt=0, shown=false;
   const busy=()=>!!(window.__csBusy&&window.__csBusy());
   async function latest(){ try{ const r=await fetch("version.json?t="+Date.now(),{cache:"no-store"}); if(!r.ok) return null; const j=await r.json(); return j&&j.v||null; }catch(e){ return null; } }
   function offer(){ if(shown) return; shown=true; const b=document.createElement("div"); b.className="cs-upd"; b.setAttribute("role","status");
@@ -6399,7 +6425,7 @@ document.addEventListener("click",e=>{ const b=e.target.closest("[data-ppet]"); 
 (function(){
   const K="ncs-fchow", shut=()=>{ try{ return localStorage.getItem(K)==="1"; }catch(e){ return false; } };
   const steps={
-    words:["<b>Before you flip</b>, try to remember the meaning. Say it out loud or in your head.","<b>Tap the card</b> to flip it and check.","<b>Be honest:</b> tap ✓ <b>I knew it</b> only if you got it without peeking. If you weren't sure, tap ✗ <b>Didn't know</b>.","Words you don't know come back a few cards later. After ✓ <b>3 times in a row</b>, a word counts as <b>learned</b>.","Tip: tap <b>Start in Spanish</b> to practice saying the word in English."],
+    words:["<b>Before you flip</b>, try to remember the meaning. Say it out loud or in your head.","<b>Tap the card</b> to flip it and check.","<b>Be honest:</b> tap ✓ <b>I knew it</b> only if you got it without peeking. If you weren't sure, tap ✗ <b>Didn't know</b>.","Words you don't know come back a few cards later. After ✓ <b>3 times in a row</b>, a word counts as <b>learned</b>.","A word with more than one use gets a card for each. On the back, tap <b>🔀 Other uses</b> to see the rest.","Tip: tap <b>Start in Spanish</b> to practice saying the word in English."],
     irr:["<b>Before you flip</b>, say the <b>past simple</b> and <b>past participle</b> out loud (go → went → gone).","<b>Tap the card</b> to flip it and check. Tap 🔊 Listen to hear it.","<b>Be honest:</b> tap ✓ <b>I knew it</b> only if you got both forms right. Otherwise tap ✗ <b>Didn't know</b>.","Verbs you miss go to 📌 <b>Review</b>. After ✓ <b>3 times in a row</b>, you know that verb."]
   };
   window.__fcHow=k=>`<details class="fc-how"${shut()?"":" open"}><summary>💡 How to use flashcards</summary><ol>${(steps[k]||steps.words).map(x=>`<li>${x}</li>`).join("")}</ol><p class="fc-how-tip">A few minutes every day works better than one long session.</p></details>`;

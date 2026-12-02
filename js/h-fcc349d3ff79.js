@@ -28,11 +28,12 @@
   window.__csClubNext=function(){ try{ const f=feed(); if(!f) return null; const ps=posts(f); if(!ps[0]) return null; const now=Date.now(); let c=classesOf(f,ps[0]).find(x=>now<=x.end.getTime());
     /* Nov 27 2026 (Noa): after the week's last class (Friday afternoon to Monday's new post) the Home ticket was empty: fall back to the club's weekly schedule */
     if(!c){ const sch=(f.info&&f.info.schedule)||[]; for(let i=0;i<8&&!c;i++){ const iso=new Date(now+i*864e5).toLocaleDateString("en-CA",{timeZone:TZ}), wd=new Date(iso+"T12:00:00").getDay();
-      sch.filter(s=>s.wd===wd).forEach(s=>{ if(c) return; const start=chileAt(iso,s.time||"20:00"), end=new Date(start.getTime()+(s.dur||90)*60000); if(now<=end.getTime()) c={start,end,name:s.name||"",title:"",zoom:s.zoom||""}; }); } }
-    return {next:c?{start:c.start,end:c.end,name:c.name||"",title:c.title||"",zoom:c.zoom||""}:null,post:{title:ps[0].title||"",week:ps[0].week}}; }catch(e){ return null; } };
+      sch.filter(s=>s.wd===wd).forEach(s=>{ if(c) return; const start=chileAt(iso,s.time||"20:00"), end=new Date(start.getTime()+(s.dur||90)*60000); if(now<=end.getTime()) c={start,end,name:s.name||"",title:"",zoom:s.zoom||"",ico:s.ico||""}; }); } }
+    return {next:c?{start:c.start,end:c.end,name:c.name||"",title:c.title||"",zoom:c.zoom||"",ico:c.ico&&c.ico!=="📅"?c.ico:""}:null,post:{title:ps[0].title||"",week:ps[0].week}}; }catch(e){ return null; } };
   function classesOf(f,p){
     const at=weekDates(p.week);
-    return (p.classes||[]).map((c,i)=>{ const wd=c.wd!=null?c.wd:Math.max(0,WD.indexOf(String(c.day||"").slice(0,3))); const s=sched(f,wd)||{}; const date=c.date||at((wd+6)%7); const start=chileAt(date,c.time||s.time||"20:00"); const end=new Date(start.getTime()+((c.dur||s.dur||90)*60000));
+    /* Dec 2 2026 (sweep): a class with its own date (e.g. the Focus Room) takes its weekday from that date, so RSVP, class material and recordings match it too */
+    return (p.classes||[]).map((c,i)=>{ const wd=c.date&&/^\d{4}-\d\d-\d\d$/.test(c.date)?new Date(c.date+"T12:00:00").getDay():c.wd!=null?c.wd:Math.max(0,WD.indexOf(String(c.day||"").slice(0,3))); const s=sched(f,wd)||{}; const date=c.date||at((wd+6)%7); const start=chileAt(date,c.time||s.time||"20:00"); const end=new Date(start.getTime()+((c.dur||s.dur||90)*60000));
       return Object.assign({},s,c,{wd,date,start,end,ico:c.ico||s.ico||"📅",name:c.name||s.name||"",zoom:c.zoom||s.zoom||"",k:"k"+(((wd===1?1:wd===3?2:wd===4?3:4)))}); });
   }
   const planBtn=(date,wd)=>{ const d=new Date(date+"T12:00:00"); d.setDate(d.getDate()-((d.getDay()+6)%7)); const wk=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");

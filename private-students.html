@@ -201,7 +201,7 @@ details.logc>form{margin:0 10px 10px!important}
 @media (max-width:640px){.recl-r{grid-template-columns:minmax(0,1fr) auto}.recl-r>span:nth-child(2){display:none}.pstats{grid-template-columns:1fr 1fr}.pst-main{grid-column:1/-1}#detail .tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}#detail .tabs .seg{flex:none;white-space:nowrap}details.logc>summary small{display:none}.lkb{font-size:12.5px;padding:6px 10px}}
 .own-s{margin-top:6px;padding:5px 8px;border-radius:8px;font-size:13.5px;line-height:1.4;color:var(--ink);background:color-mix(in srgb,#22C55E 13%,transparent);border-left:3px solid #22C55E}
 </style>
-<link rel="stylesheet" href="comfort.css?v=22">
+<link rel="stylesheet" href="comfort.css?v=23">
 <script src="rd.js?v=5"></script>
 <script>(function(){var t="dark";try{t=localStorage.getItem("ncs-theme")||"dark";if(t==="soft")t="sepia";}catch(e){}document.documentElement.setAttribute("data-theme",t);})();</script>
 
@@ -417,7 +417,7 @@ html.emb body{background:transparent}
 </main>
 <div id="modal" class="modal" hidden></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script>window.__bdRender = 1;</script><script src="buddy.js?v=56"></script>
+<script>window.__bdRender = 1;</script><script src="buddy.js?v=57"></script>
 <script>
 /* your study buddy as the tab icon here too (same as on Hibi) */
 (function(){ try{ const b=JSON.parse(localStorage.getItem("ncs-buddy")||"null"), A=window.csBuddyArt; if(!b||b.on!==true||!b.a||!A||!A.sprites[b.a]) return;
@@ -695,7 +695,7 @@ function alertsFor(s) {
     const dl = deadline(p, st.first); if (dl) { const d = days(today(), dl); if (d < 0 && st.left > 0) out.push({ lvl: "bad", i: "⏰", t: `${s.name}: pack expired ${fmtShort(dl)} with ${st.left} ${p.unit} unused` }); else if (d >= 0 && d <= 7 && st.left > 0) out.push({ lvl: "warn", i: "⏰", t: `${s.name}: pack ends ${fmtShort(dl)} (${d === 0 ? "today" : d === 1 ? "tomorrow" : "in " + d + " days"}), ${st.left} ${p.unit} left` }); }
   }
   tzReminders(s, today(), 21, 2).forEach(r => out.push({ kind: "tz", lvl: "warn", i: "🕐", t: r.text }));
-  if (s.map && Array.isArray(s.map.reviews)) { const due = s.map.reviews.filter(d => !(s.map.reviewed || []).includes(d)).find(d => days(today(), d) <= 3); if (due) out.push({ kind: "map", lvl: "info", i: "🗺️", t: `${s.name}: revisit the English Map together (${days(today(), due) < 0 ? "was due " : "due "}${fmtShort(due)}). Look back at the goals and the 3 focus areas.`, due }); }
+  if (s.map && Array.isArray(s.map.reviews)) { const due = s.map.reviews.filter(d => !(s.map.reviewed || []).includes(d)).find(d => days(today(), d) <= 3); if (due) out.push({ kind: "map", lvl: "info", i: "🗺️", t: `${s.name}: revisit the English Map together (${days(today(), due) < 0 ? "was due " : "due "}${fmtShort(due)}). Look back at the goals and the focus areas.`, due }); }
   const lc = lastClass(s); if (lc && days(lc, today()) >= 14) out.push({ lvl: "info", i: "💤", t: `${s.name}: no class since ${fmtShort(lc)}` });
   return out.map(a => ({ ...a, id: s.id }));
 }
@@ -1458,8 +1458,8 @@ $("expBtn").onclick = () => {
 $("impBtn").onclick = () => $("impFile").click();
 $("impFile").onchange = async e => {
   const file = e.target.files[0]; e.target.value = ""; if (!file) return;
-  let data; try { data = JSON.parse(await file.text()); } catch (err) { toast("That file isn't a hub file"); return; }
-  const list = Array.isArray(data) ? data : data.students; if (!Array.isArray(list)) { toast("That file isn't a hub file"); return; }
+  let data; try { data = JSON.parse(await file.text()); } catch (err) { toast("That isn't a Hibi students backup file"); return; }
+  const list = Array.isArray(data) ? data : data.students; if (!Array.isArray(list)) { toast("That isn't a Hibi students backup file"); return; }
   const clash = list.filter(x => S.some(s => s.id === x.id)).length;
   const m = $("modal"); m.hidden = false;
   m.innerHTML = `<div class="card"><h2 style="margin-top:0">Import ${list.length} students?</h2><p>${clash ? `${clash} of them are already in your list. Importing replaces them with the version in the file.` : "None of them are in your list yet."}</p><div class="row" style="justify-content:flex-end"><button type="button" id="mClose">Cancel</button><button type="button" class="primary" id="mGo">Import</button></div></div>`;

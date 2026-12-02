@@ -172,6 +172,7 @@ html.cs-contrast :is(.muted,.hint,.esb,.pr-sub,.ps-kind,.vs-ex,.tr-also,.lk-ex){
 .csc-a{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}
 .csc-a button{all:unset;cursor:pointer;padding:8px 16px;border-radius:999px;font-weight:800;font-size:14.5px;border:1.5px solid var(--line,#ddd)}
 .csc-a .csc-y{background:var(--green,#2E8B57);border-color:var(--green,#2E8B57);color:#fff}
+:root:is([data-theme="dark"],[data-theme="midnight"]) .csc-a .csc-y{color:#05210F}   /* Dec 2 2026 (sweep): the dark themes' green is light, so dark text reads better */
 .csc-a button:focus-visible{outline:3px solid var(--royal,#5AB8FF);outline-offset:2px}
 
 /* Clickable things are blue; green stays for "done" and "saved". Settings → "Menu & button colour: Green (classic)" brings the old look back. */

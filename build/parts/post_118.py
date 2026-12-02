@@ -1,7 +1,7 @@
 # after ext patches: buddy.js cache version + What's new entry for the two new modules
 import sys, re
 p=sys.argv[1]; s=open(p,encoding="utf-8").read()
-s=re.sub(r'buddy\.js\?v=\d+','buddy.js?v=86',s)
+s=re.sub(r'buddy\.js\?v=\d+','buddy.js?v=87',s)
 a='const CHANGELOG=[\n'
 assert s.count(a)==1
 if '2026-1113-mods' not in s:
@@ -26,7 +26,7 @@ s=open(p,encoding="utf-8").read()
 if '2026-1114-typing' not in s:
     s=s.replace(a,a+'''  {id:"2026-1114-typing", date:"November 14, 2026", title:"Your typing is safe", items:[
     ["✍️","No surprise refreshes","Hibi never refreshes by itself while you're typing or in the middle of a practice round. If you tap <b>Refresh</b> while writing a note, your text comes back.",""],
-    ["💪","Clearer practice feedback","When an answer is wrong, the explanation is easy to read again (it was crossed out by mistake). Three <b>will be able to</b> questions in <b>Could vs was able to</b> are clearer now.","practice"]
+    ["💪","Clearer practice feedback","When an answer is wrong, the explanation is easy to read again (it was crossed out by mistake). Three <b>will be able to</b> questions in <b>Could vs was able to</b> are clearer now.","quiz"]
   ]},
 ''',1)
     open(p,"w",encoding="utf-8").write(s)
@@ -34,8 +34,8 @@ if '2026-1114-typing' not in s:
 s=open(p,encoding="utf-8").read()
 if '2026-1115-answers' not in s:
     s=s.replace(a,a+'''  {id:"2026-1115-answers", date:"November 15, 2026", title:"Fairer grammar practice", items:[
-    ["✅","More right answers count","Noa checked every question in <b>Practice → Grammar</b>. If there's more than one correct answer (like <b>managed to</b> or <b>was able to</b>), they all count now, and some questions got a clearer time word (<b>yesterday</b>, <b>last night</b>…).","practice"],
-    ["👍","\\"That's also correct!\\"","Wrote something that's correct English but isn't the form the stage is practicing? It won't be marked wrong. Hibi tells you, and you can try the other form.","practice"]
+    ["✅","More right answers count","Noa checked every question in <b>Practice → Grammar</b>. If there's more than one correct answer (like <b>managed to</b> or <b>was able to</b>), they all count now, and some questions got a clearer time word (<b>yesterday</b>, <b>last night</b>…).","quiz"],
+    ["👍","\\"That's also correct!\\"","Wrote something that's correct English but isn't the form the stage is practicing? It won't be marked wrong. Hibi tells you, and you can try the other form.","quiz"]
   ]},
 ''',1)
     open(p,"w",encoding="utf-8").write(s)
@@ -482,7 +482,7 @@ if '2026-1127-park' not in s:
 s=open(p,encoding="utf-8").read()
 if '2026-1127-zoom' not in s:
     s=s.replace(a,a+'''  {id:"2026-1127-zoom", date:"November 27, 2026", title:"Easier zoom in your buddy's home", items:[
-    ["🔍","Zoom buttons moved","the <b>+</b> and <b>−</b> buttons now sit next to the room (under it on phones), so they're easy to see.","buddy"]
+    ["🔍","Zoom buttons moved","the <b>+</b> and <b>−</b> buttons now sit next to the room (under it on phones), so they're easy to see.","bdhome"]
   ]},
 ''',1)
     open(p,"w",encoding="utf-8").write(s)
@@ -496,7 +496,7 @@ if '2026-1127-wordedit' not in s:
 s=open(p,encoding="utf-8").read()
 if '2026-1127-senses' not in s:
     s=s.replace(a,a+'''  {id:"2026-1127-senses", date:"November 27, 2026", title:"Words with more than one meaning", items:[
-    ["🔀","Other meanings","editing a word in <b>My notebook</b>? Tap <b>🔀 Other meanings</b> to see its other common uses. Swap to the one you meant, or save it as a new word.","words"],
+    ["🔀","Other uses","editing a word in <b>My notebook</b>? Tap <b>🔀 Other uses</b> to see its other common uses. Swap to the one you meant.","words"],
     ["💡","Easy to mix up","new words now warn you about look-alikes Spanish speakers often confuse, like <i>catch on</i> and <i>catch up</i>.","words"]
   ]},
 ''',1)
@@ -546,7 +546,7 @@ if '2026-1130-uses' not in s:
 s=open(p,encoding="utf-8").read()
 if '2026-1201-seas' not in s:
     s=s.replace(a,a+'''  {id:"2026-1201-seas", date:"December 1, 2026", title:"Holiday outfits, your choice", items:[
-    ["🎅","Your buddy dresses up for the holidays","in December your study buddy wears a Santa hat. Don't want it? Open your buddy's home and tap <b>Take it off</b> (or turn off <b>🎄 Holiday outfits</b> in ⚙️ Settings). It works for every holiday outfit.","notes"]
+    ["🎅","Your buddy dresses up for the holidays","in December your study buddy wears a Santa hat. Don't want it? Open your buddy's home and tap <b>Take it off</b> (or turn off <b>🎄 Holiday outfits</b> in your buddy's ⚙️ settings). It works for every holiday outfit.","bdhome"]
   ]},
 ''',1)
     open(p,"w",encoding="utf-8").write(s)
@@ -564,7 +564,16 @@ s=open(p,encoding="utf-8").read()
 if '2026-1201-tidy' not in s:
     s=s.replace(a,a+'''  {id:"2026-1201-tidy", date:"December 1, 2026", title:"Little things, tidier", items:[
     ["📖","Word of the day → straight to it","already saved today's word? Tap <b>✓ Saved · see it in My notebook</b> and Hibi takes you right to it.","notes"],
-    ["🐾","A shorter Progress for your buddy","your buddy's 📈 Progress now shows just the main things. Tap <b>See every grammar toy</b> or <b>How friendship and treats work</b> for the details. The + and − zoom buttons moved to the left side of the room.","park"]
+    ["🐾","A shorter Progress for your buddy","your buddy's 📈 Progress now shows just the main things. Tap <b>See every grammar toy</b> or <b>How friendship and treats work</b> for the details. The + and − zoom buttons moved to the left side of the room.","bdhome-progress"]
+  ]},
+''',1)
+    open(p,"w",encoding="utf-8").write(s)
+s=open(p,encoding="utf-8").read()
+if '2026-1202-sweep' not in s:
+    s=s.replace(a,a+'''  {id:"2026-1202-sweep", date:"December 2, 2026", title:"A tidy-up across Hibi", items:[
+    ["🔀","Easier to tell uses apart","the pills on a word's card now say <b>verb</b>, <b>verb 2</b>, <b>noun</b>… instead of \\"other meaning\\" every time. Flashcards use the same names. On a phone, a fade shows when there are more pills to scroll to.","words"],
+    ["⭐","Learned words counted once","a word with several uses counts as one learned word for your buddy, not one for each card.","quiz"],
+    ["📱","Small fixes on phones","pop-up windows all have the same margins, the top bar lines up with the page, and the ← back button no longer covers the bottom of the page.",null]
   ]},
 ''',1)
     open(p,"w",encoding="utf-8").write(s)

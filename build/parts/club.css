@@ -128,6 +128,7 @@ nav.side .club-nav .club-dot{margin-left:6px}
 .cs-gq:focus{outline:none;border-color:#F0A63A}
 .cs-giphy{font:800 10.5px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 .cs-gg{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:6px;max-height:260px;overflow-y:auto}
+.cs-gg>.cs-off,.cs-gg>.cs-load{grid-column:1/-1;align-self:center;margin:0;padding:8px 4px;line-height:1.4}   /* Dec 2 2026 (sweep): loading / error text uses the full width */
 .cs-gi{all:unset;cursor:pointer;border-radius:8px;overflow:hidden;aspect-ratio:1;background:var(--surface-2);line-height:0}
 .cs-gi img{width:100%;height:100%;object-fit:cover}
 .cs-gi:focus-visible{outline:2px solid #F0A63A;outline-offset:1px}

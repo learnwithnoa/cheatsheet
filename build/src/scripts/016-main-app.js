@@ -485,7 +485,7 @@ function renderWords(){
       '<div class="field"><label for="ed-w">English word / expression</label><input id="ed-w" type="text" value="'+esc(x.w)+'" spellcheck="false"></div>'+
       '<div class="field"><label for="ed-m">Spanish translation</label><input id="ed-m" type="text" value="'+esc(x.m||"")+'"></div>'+
       '<div class="field wide"><label for="ed-def">English meaning</label><input id="ed-def" type="text" value="'+esc(x.def||"")+'" placeholder="Leave empty and Hibi writes it for you"></div>'+
-      (window.csBeginnerOn&&window.csBeginnerOn()?'':'<div class="field wide w-senses-f"><button class="swap" type="button" data-senses="'+x.id+'">🔀 Other meanings</button><div id="ed-senses" aria-live="polite">'+(window.__wSensesOpen===x.id&&Array.isArray(x.senses)?sensesHTML(x):'')+'</div></div>')+
+      (window.csBeginnerOn&&window.csBeginnerOn()?'':'<div class="field wide w-senses-f"><button class="swap" type="button" data-senses="'+x.id+'">🔀 Other uses</button><div id="ed-senses" aria-live="polite">'+(window.__wSensesOpen===x.id&&Array.isArray(x.senses)?sensesHTML(x):'')+'</div></div>')+
       '<div class="field wide"><label for="ed-e">Example sentence</label><input id="ed-e" type="text" value="'+esc(x.e||"")+'"></div>'+
       '<div class="field"><label for="ed-pr">🗣️ How to say it</label><input id="ed-pr" type="text" value="'+esc(x.pr||"")+'" placeholder="e.g. LEV-er-ij"></div>'+
       '<div class="field wide"><label for="ed-own">✍️ My own sentence</label><input id="ed-own" type="text" value="'+esc(x.own||"")+'" placeholder="Write a sentence of your own with this word"></div>'+
@@ -506,13 +506,18 @@ function renderWords(){
       (x.sample?'<span></span>':'<div class="wbtns"><button class="del edit" type="button" data-edit="'+x.id+'" aria-label="Edit '+esc(x.w)+'">Edit</button><button class="del" type="button" data-del="'+x.id+'" aria-label="Delete '+esc(x.w)+'">Delete</button></div>')+(!beg&&!x.sample&&window.__wFamOpen===x.id?famHTML(x):'')+'</article>';
   }).join("")+(wLeft>0?'<div class="w-more"><button class="pill-btn" type="button" id="wMore">Show more words <small>('+wLeft+' more)</small></button></div>':"");
   if(window.__wMoreWatch) window.__wMoreWatch();
+  /* Dec 2 2026 (sweep): pill bars that don't fit fade on the side with more pills; the picked pill scrolls into view */
+  const ro=window.__wuRO||(window.ResizeObserver?(window.__wuRO=new ResizeObserver(es=>es.forEach(e=>{ const u=e.target, on=u.querySelector(".wuse.on"); if(on&&!u.dataset.sc&&u.clientWidth){ u.dataset.sc=1; if(on.offsetLeft+on.offsetWidth>u.clientWidth) u.scrollLeft=on.offsetLeft-24; } wUsesFade(u); }))):null);
+  wList.querySelectorAll(".wuses").forEach(u=>{ if(ro) ro.observe(u); else wUsesFade(u); });
 }
+function wUsesFade(u){ const m=u.scrollWidth-u.clientWidth; u.classList.toggle("more-r",m>2&&u.scrollLeft<m-2); u.classList.toggle("more-l",m>2&&u.scrollLeft>2); }
+wList.addEventListener("scroll",e=>{ if(e.target.classList&&e.target.classList.contains("wuses")) wUsesFade(e.target); },true);
 window.__wRender=renderWords;
 function isPending(x){ return !x.imp && x.t>lastCopy; }
 function sensesHTML(x){
-  const L=x.senses||[]; if(!L.length) return '<p class="muted small">“'+esc(x.w)+'” has just one common meaning. 👍</p>';
+  const L=x.senses||[]; if(!L.length) return '<p class="muted small">“'+esc(x.w)+'” has just one common use. 👍</p>';
   return '<div class="w-senses">'+L.map((s,i)=>'<div class="w-sense"><div><b>'+esc(s.def)+'</b>'+(s.pos?' <span class="pos">'+esc(s.pos)+'</span>':'')+'</div>'+(s.es?'<div class="m">'+esc(s.es)+'</div>':'')+(s.ex?'<div class="ex">'+esc(s.ex)+'</div>':'')+
-    '<div class="note-actions"><button class="swap" type="button" data-sense-use="'+i+'">Use this meaning</button></div></div>').join("")+'</div>';
+    '<div class="note-actions"><button class="swap" type="button" data-sense-use="'+i+'">Use this one</button></div></div>').join("")+'</div>';
 }
 /* Nov 29 2026 (Noa): every word with other common uses gets pills on the top edge of its card: the saved use first, then the others;
    tapping one shows that use on the card (Nov 30 2026: as part of the same word, no "Save as a new word") */
@@ -522,10 +527,12 @@ function ownUseHTML(x,i,cu){ const k=x.id+'|'+i;
 function saveOwnUse(k){ const [id,i]=k.split("|"), x=words.find(y=>y.id===id), sn=x&&x.senses&&x.senses[+i], inp=wList.querySelector('[data-owninp="'+k+'"]'); if(!sn||!inp) return;
   const v=inp.value.trim().slice(0,300); if(v) sn.own=v; else delete sn.own; LS.set("ncs-words",words); window.__wOwnUse=null; renderWords(); if(v) toast("Saved your sentence"); }
 wList.addEventListener("keydown",e=>{ const inp=e.target.closest&&e.target.closest("[data-owninp]"); if(!inp) return; if(e.key==="Enter"){ e.preventDefault(); saveOwnUse(inp.dataset.owninp); } else if(e.key==="Escape"){ e.preventDefault(); window.__wOwnUse=null; renderWords(); } });
-function useLabel(s,us,mainPos){ const p=String(s.pos||"").trim(); const dup=!p||p===mainPos||us.filter(o=>o.pos===p).length>1; return dup?"other meaning":p; }
+/* Dec 2 2026 (sweep): labels that can be told apart: "verb", "verb 2", "noun"… (was "other meaning" for every repeat); [0] = the saved use */
+function useLabels(x,us){ const main=String(x.pos||"").trim(), n={}; if(main) n[main]=1;
+  return [main].concat(us.map((s,k)=>{ const p=String(s&&s.pos||"").trim(); if(!p) return "use "+(k+2); n[p]=(n[p]||0)+1; return n[p]>1?p+" "+n[p]:p; })); }
 function usesBar(x,us,ui){
-  const mainPos=String(x.pos||"").trim();
-  const pills=[{l:mainPos||"this word",i:0}].concat(us.map((s,k)=>({l:useLabel(s,us,mainPos),i:k+1})));
+  const lb=useLabels(x,us);
+  const pills=[{l:lb[0]||"this word",i:0}].concat(us.map((s,k)=>({l:lb[k+1],i:k+1})));
   return '<div class="wuses" role="group" aria-label="Other uses of '+esc(x.w)+'">'+pills.map(p=>'<button type="button" class="wuse'+(p.i===ui?' on':'')+'" data-use="'+x.id+'|'+p.i+'" aria-pressed="'+(p.i===ui)+'">'+esc(p.l)+'</button>').join("")+'</div>';
 }
 /* 🌳 Word family (from Noa's reel idea): the word's other forms + common chunks, then "Try them all": one sentence, Hibi checks only the English */
@@ -584,7 +591,7 @@ async function showSenses(id){
   const x=words.find(y=>y.id===id), box=document.getElementById("ed-senses"); if(!x||!box) return;
   window.__wSensesOpen=id;   /* keeps the panel open if the list re-renders (e.g. a sync) */
   if(Array.isArray(x.senses)){ box.innerHTML=sensesHTML(x); return; }
-  box.innerHTML='<p class="muted small">Looking up other meanings…</p>';
+  box.innerHTML='<p class="muted small">Looking up other uses…</p>';
   try{ x.senses=await window.__wSenses(Object.assign({},x,{w:(document.getElementById("ed-w")||{}).value||x.w,m:(document.getElementById("ed-m")||{}).value||x.m})); LS.set("ncs-words",words); const b=document.getElementById("ed-senses"); if(b) b.innerHTML=sensesHTML(x); }
   catch(e){ const b=document.getElementById("ed-senses"); if(b) b.innerHTML='<p class="muted small">Couldn’t look that up right now. Try again in a moment.</p>'; }
 }
@@ -631,22 +638,16 @@ wList.addEventListener("click",e=>{
   const pc=e.target.closest("[data-wpick]");
   if(pc){ const id=pc.dataset.wpick; fcPick=fcPick.includes(id)?fcPick.filter(i=>i!==id):fcPick.concat(id); savePick(); return; }
   const s=e.target.closest("[data-say]"); if(s){ say(s.dataset.say,s); return; }
-  /* 🔀 Other meanings (edit form): look up once, then "Use this meaning" fills the form or "Save as a new word" adds a second card */
+  /* 🔀 Other uses (edit form): look up once, then "Use this one" fills the form */
   const sb=e.target.closest("[data-senses]"); if(sb){ showSenses(sb.dataset.senses); return; }
   const su=e.target.closest("[data-sense-use]"); if(su){ const x=words.find(y=>y.id===editingId), sn=x&&x.senses&&x.senses[+su.dataset.senseUse]; if(!sn) return;
     const set=(id,v)=>{ const i=document.getElementById(id); if(i) i.value=v||""; }; set("ed-m",sn.es); set("ed-def",sn.def); set("ed-e",sn.ex);
-    const f=su.closest("[data-editform]"); if(f&&sn.pos) f.dataset.pos=sn.pos; toast("Meaning swapped: tap Save changes"); return; }
-  const sw=e.target.closest("[data-sense-new]"); if(sw){ const x=words.find(y=>y.id===editingId), sn=x&&x.senses&&x.senses[+sw.dataset.senseNew]; if(!sn) return;
-    words.push(Object.assign({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),w:x.w,m:sn.es,def:sn.def,e:sn.ex,t:Date.now(),ai:1},sn.pos?{pos:sn.pos}:{},x.pr?{pr:x.pr}:{}));
-    LS.set("ncs-words",words); sw.disabled=true; sw.textContent="✓ Saved as a new word"; toast("Saved as a new word"); return; }
+    const f=su.closest("[data-editform]"); if(f&&sn.pos) f.dataset.pos=sn.pos; toast("Swapped: tap Save changes"); return; }
   /* other uses (pills) and the word family */
   const ub=e.target.closest("[data-use]"); if(ub){ const [id,i]=ub.dataset.use.split("|"); window.__wUse=window.__wUse||{}; window.__wUse[id]=+i; renderWords(); const nb=wList.querySelector('[data-use="'+id+'|'+i+'"]'); if(nb) nb.focus({preventScroll:true}); return; }
   const ou=e.target.closest("[data-ownuse]"); if(ou){ window.__wOwnUse=ou.dataset.ownuse; renderWords(); const inp=wList.querySelector('[data-owninp="'+ou.dataset.ownuse+'"]'); if(inp){ inp.focus(); inp.setSelectionRange(inp.value.length,inp.value.length); } return; }
   const os=e.target.closest("[data-ownsave]"); if(os){ saveOwnUse(os.dataset.ownsave); return; }
   if(e.target.closest("[data-owncancel]")){ window.__wOwnUse=null; renderWords(); return; }
-  const usv=e.target.closest("[data-use-save]"); if(usv){ const [id,i]=usv.dataset.useSave.split("|"), x=words.find(y=>y.id===id), sn=x&&x.senses&&x.senses[+i]; if(!sn) return;
-    words.push(Object.assign({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),w:sn.w||x.w,m:sn.es,def:sn.def,e:sn.ex,t:Date.now(),ai:1,senses:[]},sn.pos?{pos:sn.pos}:{},(!sn.w||norm(sn.w)===norm(x.w))&&x.pr?{pr:x.pr}:{}));
-    LS.set("ncs-words",words); renderWords(); toast("Saved as a new word"); return; }
   const fb=e.target.closest("[data-fam]"); if(fb){ const id=fb.dataset.fam; window.__wFamOpen=window.__wFamOpen===id?null:id; renderWords(); if(window.__wFamOpen===id) loadFam(id); return; }
   const fr=e.target.closest("[data-fam-retry]"); if(fr){ const id=fr.dataset.famRetry; (window.__wFamSt||{})[id]=""; renderWords(); loadFam(id); return; }
   const fc=e.target.closest("[data-famchunk]"); if(fc){ const c=fc.dataset.famchunk; if(addWord(c,"","","")){ const keepOpen=window.__wFamOpen; window.__wFamOpen=keepOpen; renderWords(); } return; }
@@ -799,7 +800,7 @@ function fcList(){
 /* Nov 30 2026 (Noa): every other use of a word (its pills in My notebook) is its own flashcard too; the card says which part of speech
    it tests, and the back can show the word's other uses. Card ids: the word's id, or id~1, id~2… for its other uses. */
 function fcUsesOf(x){ return (!(window.csBeginnerOn&&window.csBeginnerOn())&&Array.isArray(x.senses))?x.senses.filter(s=>s&&s.def):[]; }
-function fcPosOf(x,s,us){ if(!s) return String(x.pos||"").trim(); const p=String(s.pos||"").trim(); return (!p||p===String(x.pos||"").trim()||us.filter(o=>o.pos===p).length>1)?"other meaning":p; }
+function fcPosOf(x,s,us){ if(!s) return String(x.pos||"").trim(); return useLabels(x,us)[us.indexOf(s)+1]||""; }
 function fcExpand(l){ const out=[]; l.forEach(x=>{ const us=fcUsesOf(x); out.push(us.length?Object.assign({},x,{_base:x,_ui:0,_pos:fcPosOf(x,null,us)}):x);
   us.forEach((s,i)=>out.push({id:x.id+"~"+(i+1),w:s.w||x.w,m:s.es||"",def:s.def,e:s.ex||"",pr:s.pr||((s.w||x.w)===x.w?x.pr:""),t:x.t,_base:x,_ui:i+1,_pos:fcPosOf(x,s,us)})); }); return out; }
 function fcCards(){ let c=fcExpand(fcSet==="hard"?allWords().filter(x=>x.w):fcList()); if(fcSet==="hard") c=c.filter(y=>y.id in fcStats&&fcStats[y.id]<=1); return c; }
@@ -1621,7 +1622,7 @@ function todays5(){
   function fill(){
     const box=document.getElementById("authStats"); if(!box) return;
     const ws=(LS.get("ncs-words",[])||[]).filter(w=>w&&w.w), ns=(LS.get("ncs-classnotes",[])||[]).filter(n=>n&&n.text);
-    const fc=LS.get("ncs-fc",{})||{}, learned=Object.values(fc).filter(v=>v>=3).length;
+    const fc=LS.get("ncs-fc",{})||{}, learned=Object.keys(fc).filter(k=>!k.includes("~")&&fc[k]>=3).length;   /* words, not cards: other uses (id~1…) are extra cards of the same word */
     const bd=LS.get("ncs-buddy",{})||{}, days=Array.isArray(bd.gd)?bd.gd.length:0;
     const mods=LS.get("ncs-mods",{})||{}, ps=mods.ps||{}, MI=window.__csModInfo?window.__csModInfo():[["ps",7],["pp",7]], MK=MI.map(x=>x[0]), STT=MI.reduce((t,x)=>t+x[1]*3,0), st=MK.reduce((t,k)=>t+Object.values((mods[k]||{}).s||{}).reduce((a,b)=>a+(b|0),0),0), outs=MK.filter(k=>mods[k]&&mods[k].to&&mods[k].to.sc>=15).length;
     const pt=LS.get("ncs-ptime",null)||{s:0,since:Date.now()};
@@ -3179,7 +3180,7 @@ let CL_POP=CHANGELOG.find(e=>!e.quiet&&!e.aud)||CL_POP0;
 const clInClub=()=>{ document.documentElement.classList.toggle("cs-inclub",!!window.__csClub); };
 clInClub(); document.addEventListener("cs-club",clInClub);
 function clItems(e){
-  return '<ul class="cl-items">'+e.items.filter(it=>it[3]!=="backup").map(([ic,b,t,go])=>'<li><span class="cl-ic" aria-hidden="true">'+ic+'</span><div><b>'+b+':</b> '+t+(go?' <button class="foot-link cl-go" type="button" '+(go==="music"?'data-openmusic':'data-go="'+go+'"')+'>'+(go==="music"?'Try it':'Open')+' →</button>':'')+'</div></li>').join("")+'</ul>';
+  return '<ul class="cl-items">'+e.items.filter(it=>it[3]!=="backup").map(([ic,b,t,go])=>'<li><span class="cl-ic" aria-hidden="true">'+ic+'</span><div><b>'+b+':</b> '+t+(go?' <button class="foot-link cl-go" type="button" '+(go==="music"?'data-openmusic':/^bdhome/.test(go)?'data-bdhome="'+go.slice(7)+'"':'data-go="'+go+'"')+'>'+(go==="music"?'Try it':'Open')+' →</button>':'')+'</div></li>').join("")+'</ul>';
 }
 const CL_T=e=>{ const t=Date.parse(e.date); return isNaN(t)?0:t; }, CL_CUT=CL_T(CHANGELOG[0])-14*864e5;
 document.getElementById("clList").innerHTML=CHANGELOG.map((e,i)=>{ const au=e.aud?' data-aud="'+e.aud+'"':''; return (i>0&&CL_T(e)&&CL_T(e)<CL_CUT?'<div class="cl-old"'+au+' hidden>':'<div'+au+'>')+'<article class="card cl-entry"><div class="cl-head"><span class="cl-date">'+e.date+'</span>'+(i===0?'<span class="badge new">latest</span>':'')+'</div><h2 class="cl-title">'+e.title+'</h2>'+clItems(e)+'</article></div>'; }).join("")+'<button type="button" class="swap cl-older" id="clOlder">Show older updates</button>';
@@ -3195,11 +3196,11 @@ function openWN(){ LS.set("ncs-wnlast",Date.now()); const l=document.getElementB
 function closeWN(){ wn.hidden=true; wnBd.hidden=true; LS.set("ncs-seen-version",CL_LATEST); }
 document.getElementById("wnOk").addEventListener("click",closeWN);
 document.getElementById("wnLess").addEventListener("click",e=>{ const to=e.currentTarget.dataset.to||"week"; LS.set("ncs-wnpref",to); LS.set("ncs-wnlast",Date.now()); closeWN();
-  const t=to==="week"?"OK! You'll get one summary a week instead. Change it anytime in Settings → Home & notifications.":"OK, no more pop-ups. New things show as a dot on “What's new”. Change it in Settings → Home & notifications.";
+  const t=to==="week"?"OK! You'll get one summary a week instead. Change it anytime in Settings → Home & notifications.":"OK, no more pop-ups. New things show as a dot on the version number at the bottom of the page. Change it in Settings → Home & notifications.";
   if(typeof window.toast==="function") window.toast(t); });
 wnBd.addEventListener("click",closeWN);
 wn.addEventListener("keydown",e=>{ if(e.key==="Escape"){ e.preventDefault(); closeWN(); } });
-wn.addEventListener("click",e=>{ if(e.target.closest("[data-go],[data-openmusic]")) closeWN(); });
+wn.addEventListener("click",e=>{ if(e.target.closest("[data-go],[data-openmusic],[data-bdhome]")) closeWN(); });
 document.addEventListener("click",e=>{ if(e.target.closest("[data-openmusic]")){ const b=document.getElementById("musicBtn"); if(document.getElementById("musicPanel").hidden) setTimeout(()=>b.click(),0); } });
 if(!LS.get("ncs-welcomed",0)) LS.set("ncs-seen-version",CL_LATEST);
 else if(LS.get("ncs-seen-version","")!==CL_LATEST){

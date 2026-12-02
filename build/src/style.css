@@ -283,6 +283,7 @@ footer{margin-top:40px;color:var(--muted);font-size:13px}
 .fc-back i{color:var(--muted);font-size:15px}
 .fc-hint{font:400 11.5px var(--mono);color:var(--muted)}
 footer{padding-bottom:60px}
+@media (max-width:700px){footer{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}}   /* Dec 2 2026 (sweep): the floating ← back button and the buddy never cover the last line */
 
 /* starred */
 .vhead{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
@@ -497,6 +498,8 @@ p.copy-help.dismissible{background:var(--surface-2);border:1px solid var(--line)
 #v-quiz .pb-pron{border-top:5px solid #E0699A}#v-quiz .pb-pron:hover{border-color:#E0699A}
 #v-quiz .pr-big{grid-template-columns:repeat(2,minmax(0,1fr));max-width:880px}
 @media (max-width:600px){#v-quiz .pr-big{grid-template-columns:1fr}}
+/* Dec 2 2026 (sweep): everything on the Practice hub lines up with the tiles (timer, goal and level were 3 different widths) */
+#prHub :is(#prTimer,#prGoal,.pr-goal,.pr-lvlbtn){max-width:880px;box-sizing:border-box}
 #v-quiz .pr-big .pr-bigbtn{min-height:150px}
 
 .w-lead{display:flex;flex-direction:column;align-items:center;gap:4px}.w-chkw{display:flex;align-items:flex-start;cursor:pointer;padding:2px}.wcard .w-chk{pointer-events:auto;cursor:pointer;margin:6px 4px 0 0}
@@ -549,7 +552,7 @@ span.bw{display:inline!important}
 @media (max-width:900px){.tn-wrap{position:relative!important;top:auto!important;right:auto!important;margin:0 0 10px auto;width:fit-content}.tn-wrap .tn-box{width:min(480px,calc(100vw - 32px))}}
 @media (max-width:600px){.va-banner{font-size:12.5px;padding:6px 10px;gap:6px;line-height:1.3}.va-banner button{padding:3px 10px}}
 @media (max-width:480px){
-  .top-in{gap:3px!important;padding-left:12px!important;padding-right:12px!important}
+  .top-in{gap:3px!important;padding-left:16px!important;padding-right:16px!important}
   .top-in>.spacer{flex:1 1 0;min-width:0}
   .brand .kj{display:none}.brand span{font-size:21px}
   #hdrWord{display:none!important}
@@ -630,7 +633,7 @@ html.cs-signed .top-in #authBtn #authTxt,html.cs-signed .top-in #authBtn .dot{di
 /* phones: the page only scrolls up and down */
 html,body{overflow-x:hidden;overflow-x:clip;max-width:100%}
 @media (max-width:520px){
-  .top-in{gap:4px!important;padding-inline:10px!important}
+  .top-in{gap:4px!important;padding-inline:16px!important}   /* Dec 2 2026 (sweep): same 16px edge as the page (was 10px) */
   .top-in .theme-btn,.top-in #dmTopBtn,.top-in>#tNotif .tn-bell{width:34px!important;min-width:34px!important;height:34px!important;padding:0!important;justify-content:center}
   .top-in .brand{font-size:24px}
   .top-in .brand-sub,.top-in .brand .jp{display:none}
@@ -717,7 +720,7 @@ html.np-mode dialog,html.np-mode .toast{display:none!important}
 
 /* step69 */
 .wcard .wown{margin-top:4px;font-size:14.5px;padding:4px 8px;border-left:3px solid var(--accent,#2b7de9);background:color-mix(in srgb,var(--accent,#2b7de9) 7%,transparent);border-radius:0 6px 6px 0}
-.wcard .wown-add{display:block;margin-top:4px;padding:0;border:0;background:none;color:var(--muted);font:inherit;font-size:13px;cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px}
+.wcard .wown-add{display:block;text-align:left;white-space:nowrap;margin-top:4px;padding:0;border:0;background:none;color:var(--muted);font:inherit;font-size:13px;cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px}
 .wcard .wown-add:hover{color:var(--ink,inherit)}
 .ai-opts{display:grid;gap:4px;margin:10px 0 4px}
 .ai-opts .cs-chk{padding:6px 10px;margin:0}
@@ -1922,7 +1925,7 @@ html.cs-calm .park-b svg{animation:none}
 @keyframes spPulse{50%{box-shadow:0 0 0 8px color-mix(in srgb,#E5533D 25%,transparent)}}
 .sp-mic:disabled{opacity:.5;cursor:not-allowed}
 .cs-dlg-bd{position:fixed;inset:0;background:rgba(10,14,30,.5);z-index:70}
-.cs-dlg{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:71;width:min(440px,calc(100vw - 28px));max-height:calc(100dvh - 40px);overflow:auto;padding:20px 20px 18px}
+.cs-dlg{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:71;width:min(440px,calc(100vw - 32px));max-height:calc(100dvh - 40px);overflow:auto;padding:20px 20px 18px}
 .cs-dlg-x{position:absolute;top:10px;right:10px}
 .cs-dlg ol{padding-left:22px}.cs-dlg li{margin:6px 0}
 .kd{text-align:center;overflow:hidden}
@@ -2332,6 +2335,11 @@ html:not(.rd) .wl-card.rd-only{display:none!important}html.rd .wl-card.rd-no{dis
 .wcard.has-uses{margin-top:18px;padding-top:22px}
 .wuses{position:absolute;top:-14px;left:50%;transform:translateX(-50%);display:flex;gap:6px;flex-wrap:nowrap;max-width:calc(100% - 16px);overflow-x:auto;scrollbar-width:none;z-index:1}
 .wuses::-webkit-scrollbar{display:none}
+/* Dec 2 2026 (sweep): room for the focus ring, and a fade on the side that has more pills to scroll to */
+.wuses{padding:3px 2px;margin-top:-3px}
+.wuses.more-r{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 34px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 34px),transparent)}
+.wuses.more-l{-webkit-mask-image:linear-gradient(90deg,transparent,#000 34px);mask-image:linear-gradient(90deg,transparent,#000 34px)}
+.wuses.more-l.more-r{-webkit-mask-image:linear-gradient(90deg,transparent,#000 34px,#000 calc(100% - 34px),transparent);mask-image:linear-gradient(90deg,transparent,#000 34px,#000 calc(100% - 34px),transparent)}
 .wuse{flex:0 0 auto;font-family:inherit;font-weight:700;font-size:12px;line-height:1;text-transform:uppercase;letter-spacing:.04em;padding:7px 11px;min-height:28px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink,inherit);cursor:pointer;white-space:nowrap;box-shadow:0 1px 2px rgba(0,0,0,.08)}
 .wuse:hover{border-color:var(--accent,#2b7de9)}
 .wuse.on{background:var(--accent,#2b7de9);border-color:var(--accent,#2b7de9);color:#fff}

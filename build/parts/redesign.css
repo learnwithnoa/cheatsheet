@@ -997,6 +997,18 @@ html.rd:not([data-rdt="night"]) .lp-wk .t{color:var(--ink)!important;box-shadow:
   html.rd.rd.rd body :is(#authPanel,#csPanel,#musicPanel,#tmPanel,#clBellPanel),html.rd.rd body #tNotif .tn-box,html.rd.rd.nm-on body #tNotif .tn-box{
     position:fixed!important;top:calc(env(safe-area-inset-top,0px) + var(--hdr-h,61px) + var(--va-h,0px) + 6px)!important;left:16px!important;right:16px!important;width:auto!important;max-width:none!important;margin:0!important;transform:none!important}
 }
+/* Dec 2 2026 (sweep): + Word follows the same rule as the other top windows (same spot, width, frame and heading; height fits its form) */
+@media (min-width:601px){
+  html.rd.rd.rd body form.qa.qa.qa{position:fixed!important;top:calc(env(safe-area-inset-top,0px) + var(--hdr-h,61px) + var(--va-h,0px) + 6px)!important;right:calc(16px + env(safe-area-inset-right,0px))!important;left:auto!important;bottom:auto!important;
+    width:400px!important;max-width:calc(100vw - 32px)!important;margin:0!important;transform:none!important}
+}
+@media (max-width:600px){
+  html.rd.rd.rd body form.qa.qa.qa{position:fixed!important;top:calc(env(safe-area-inset-top,0px) + var(--hdr-h,61px) + var(--va-h,0px) + 6px)!important;left:16px!important;right:16px!important;width:auto!important;max-width:none!important;margin:0!important;transform:none!important}
+}
+html.rd body form.qa.qa.qa{border:1.5px solid var(--rule)!important;border-radius:0!important;box-shadow:4px 5px 0 color-mix(in srgb,var(--rule) 22%,transparent)!important;background:var(--surface)!important;background-image:none!important;max-height:calc(100dvh - 84px)!important;overflow-y:auto!important;overscroll-behavior:contain;box-sizing:border-box}
+html.rd[data-rdt="night"] body form.qa.qa.qa{box-shadow:4px 5px 0 rgba(0,0,0,.55)!important}
+html.rd body form.qa .qa-top h3{font-family:var(--display)!important;font-weight:400!important;text-transform:uppercase;color:var(--ink)!important}
+html.rd body form.qa .qa-x{border-radius:0!important}
 /* the inside of every window uses its full width the same way (Messages' "new message" box lines up with the list) */
 html.rd #clDm .cl-dm :is(.cl-dmnew,.cl-dmnew input,.cl-dmb){box-sizing:border-box;max-width:100%}
 html.rd #clDm .cl-dmnew input{width:100%!important}

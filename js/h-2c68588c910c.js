@@ -194,7 +194,7 @@
           L("Came in at an A2 level needing a 4.5 on the IELTS to move abroad. Eight 1:1 classes and a lot of club practice later, she got a 6.0.","Llegó con nivel A2 y necesitaba un 4.5 en el IELTS para irse a vivir afuera. Ocho clases 1:1 y mucha práctica en el club después, sacó un 6.0."),
           L("Thank you for everything! I haven’t stopped crying, I’m so, so happy. All those classes and all that practice in the club really paid off.","Gracias por tanto, no he parado de llorar, estoy más feliz que la cresta. Todas esas clases y la práctica en el club valieron la pena."),"var(--lp-orange)")}
         ${quote("kiki","Kiki",L("1:1 classes","Clases 1:1"),
-          L("Takes 1:1 classes around a busy work schedule.","Toma clases 1:1 entre un trabajo con mucha pega."),
+          L("Takes 1:1 classes around a busy work schedule.","Toma clases 1:1 a pesar de tener mucha pega."),
           L("What I value most is Noa’s patience. When work gets in the way of homework, he always says: “No problem, today we can do something else.” He explains everything so clearly. I’ve had soooo many English teachers, but Noa is the best!","Lo que más valoro de Noa es su paciencia. Cuando por la pega no alcanzo a hacer las tareas, siempre me dice: “No hay problema, hoy podemos hacer otra cosa”. Tiene una forma muy clara de explicar. He tenido muuuchos profes de inglés, ¡pero Noa es el mejor!"),"var(--lp-pink)")}
         ${quote("gia","Giacomo","Noa’s English Club",
           L("Joined the club to speak more, and has even guest-hosted a Deep Dive Monday.","Se unió al club para hablar más, y hasta ha sido anfitrión invitado de un Deep Dive Monday."),

@@ -2,4 +2,7 @@
   var ro=null, cur=null; function va(){ var b=document.getElementById("vaBanner"); if(b===cur) return; cur=b; if(ro){ ro.disconnect(); ro=null; }
     if(!b){ document.documentElement.style.setProperty("--va-h","0px"); return; }
     var g=function(){ document.documentElement.style.setProperty("--va-h", Math.round(b.getBoundingClientRect().height)+"px"); }; g(); try{ ro=new ResizeObserver(g); ro.observe(b); }catch(e){} }
-  new MutationObserver(va).observe(document.body||document.documentElement,{childList:true}); va(); })();
+  new MutationObserver(va).observe(document.body||document.documentElement,{childList:true}); va();
+  /* Dec 2 2026 (sweep): the guest preview strip (#guestBar) scrolls with the page; while it's showing, top-bar windows open below the header instead of over its buttons */
+  var gq=0; function gb(){ gq=0; if(document.getElementById("vaBanner")) return; var b=document.getElementById("guestBar"); if(!b) return; document.documentElement.style.setProperty("--va-h", Math.max(0,Math.round(b.getBoundingClientRect().bottom))+"px"); }
+  function gbq(){ if(!gq) gq=requestAnimationFrame(gb); } addEventListener("scroll",gbq,{passive:true}); addEventListener("resize",gbq); new MutationObserver(gbq).observe(document.body||document.documentElement,{childList:true}); setTimeout(gb,0); })();

@@ -342,7 +342,7 @@ frog:{name:"Kero",species:"Frog",sub:"ribbit-ready",
   function counts() {
     let words = 0, learned = 0;
     try { const w = JSON.parse(localStorage.getItem("ncs-words") || "[]"); if (Array.isArray(w)) words = w.filter(x => x && x.w).length; } catch (e) {}
-    try { const f = JSON.parse(localStorage.getItem("ncs-fc") || "{}"); learned = Object.values(f).filter(v => v >= 3).length; } catch (e) {}
+    try { const f = JSON.parse(localStorage.getItem("ncs-fc") || "{}"); learned = Object.keys(f).filter(k => !k.includes("~") && f[k] >= 3).length;   /* words, not cards (id~1… = other uses of a word) */ } catch (e) {}
     return { words, learned };
   }
   /* Noa (the teacher account) has everything unlocked and a best-friends buddy */
@@ -629,7 +629,7 @@ html.cs-focus .bd,html.cs-focus .bd-mini{display:none!important}
 .bd-confirm p{margin:0 0 10px;font-size:14px}
 .bd-back{position:fixed;inset:0;background:rgba(10,14,30,.45);z-index:60}
 .bd-back[hidden],.bd-modal[hidden]{display:none}
-.bd-modal{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:61;width:min(460px,calc(100vw - 24px));max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow:auto;background:var(--surface,#fff);color:var(--ink,#222);border:1.5px solid var(--line,#ddd);border-radius:20px;box-shadow:0 20px 60px rgba(0,0,0,.3);padding:16px 16px 18px;font-family:var(--body,sans-serif)}
+.bd-modal{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:61;width:min(460px,calc(100vw - 32px));max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow:auto;background:var(--surface,#fff);color:var(--ink,#222);border:1.5px solid var(--line,#ddd);border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,.3);padding:16px 16px 18px;font-family:var(--body,sans-serif)}
 .bd-modal h3{margin:0;font:800 19px var(--display,var(--body,sans-serif))}
 .bd-modal h4{margin:16px 0 8px;font:700 11px var(--mono,monospace);letter-spacing:.08em;text-transform:uppercase;color:var(--muted,#777)}
 .bd-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
@@ -718,7 +718,7 @@ html.cs-calm .ms-scene *{animation:none!important}html.cs-calm .ms-music .ms-dis
 .bd-chip:focus-visible{outline:3px solid var(--bright,#5BD38E)}
 .bd-chip .bd-new{font:800 9.5px var(--mono,monospace);background:#E5533D;color:#fff;border-radius:6px;padding:1px 4px}
 .bd-small{font-size:12.5px;color:var(--muted,#777);margin:6px 0 0;line-height:1.45}
-.bd-seas{margin:8px 0 0}.bd-linkb{background:none;border:0;padding:0;font:inherit;font-weight:700;color:var(--royal,#2563eb);text-decoration:underline;cursor:pointer}
+.bd-seas{margin:8px 0 0}.bd-linkb{background:none;border:0;padding:8px 6px;margin:-8px -6px;min-height:34px;font:inherit;font-weight:700;color:var(--royal,#2563eb);text-decoration:underline;cursor:pointer}
 .bd-prog{margin:4px 0 2px;font-size:13.5px}.bd-gmod{margin:8px 0 2px;font-size:13.5px}.bd-gmod .duel-gear{margin-top:4px}
 .bd-bar{height:9px;border-radius:9px;background:var(--line,#ddd);overflow:hidden;margin:5px 0 8px}
 .bd-bar i{display:block;height:100%;background:var(--green,#2E8B57);border-radius:9px}
@@ -912,8 +912,12 @@ html.cs-calm .bd-z{animation:none;opacity:.8}
     else add("late", 8, pick([`Studying this late${N}? Don't forget to sleep 😴`, `Night owl mode 🦉`, `Shhh… everyone's sleeping. Just us and English 🌙`]));
     /* the club */
     if (window.__csClub) {
-      const cls = { 1: ["🧠 Deep Dive Monday", 20], 3: ["🎲 Wildcard Wednesday", 20], 4: ["💬 Word Up Thursday", 20], 5: ["😎 Free Talk Friday", 14.5] }[wd];
-      if (cls && h + now.getMinutes() / 60 < cls[1]) add("clubday", 28, pick([`Club today: <b>${cls[0]}</b>! See you there? 🙋`, `It's ${cls[0]} today! Are you going?`, `Don't forget: <b>${cls[0]}</b> today 🗓️`]), go("club", "See the class"));
+      /* Dec 2 2026 (sweep): today's class comes from the club's real schedule (summer schedule, extra classes), in the member's own time */
+      let nx = null; try { const cn = typeof window.__csClubNext === "function" ? window.__csClubNext() : null; nx = cn && cn.next; } catch (e) {}
+      if (nx && nx.name && nx.start && now < nx.start && new Date(nx.start).toDateString() === now.toDateString()) {
+        const cls = esc((nx.ico ? nx.ico + " " : "") + nx.name);
+        add("clubday", 28, pick([`Club today: <b>${cls}</b>! See you there? 🙋`, `It's ${cls} today! Are you going?`, `Don't forget: <b>${cls}</b> today 🗓️`]), go("club", "See the class"));
+      }
       add("club", 6, pick(["Have you been enjoying the club? 💬", "Did you check the community wall today? 👀", "Missed a class? The recording is in the club Library 🎬", "Tap 🙋 I'm going on a class so Noa knows you're coming!", "Post something on the club wall! Even a GIF counts 😄"]), go("club", "Open the club"));
     }
     /* Noa's recommendation */
@@ -1137,6 +1141,9 @@ html.cs-calm .bd-z{animation:none;opacity:.8}
     renderModal(); back.hidden = false; modal.hidden = false;
     setTimeout(() => { const f = modal.querySelector(mode === "adopt" ? ".bd-animal[aria-pressed=true]" : "#bdClose"); if (f) f.focus(); }, 30);
   }
+  /* Dec 2 2026 (sweep): What's new "Open →" can open the buddy's home (data-bdhome) or one of its sections (data-bdhome="progress") */
+  document.addEventListener("click", e => { const h = e.target.closest && e.target.closest("[data-bdhome]"); if (!h) return; e.preventDefault();
+    if (S.on === undefined || !S.a) { openModal("adopt"); return; } openModal(); const k = h.dataset.bdhome; if (k && SECT[k]) { sec = k; renderModal(); } });
   function reallyClose() { moving = null; toyDrag = null; pv = null; confirmOpen = false; sec = null; base = null; modal.hidden = true; back.hidden = true; if (returnFocus && returnFocus.focus) try { returnFocus.focus(); } catch (e) {} }
   function closeModal() {
     /* closing again while "Save your changes?" is showing = Don't save */
@@ -1494,7 +1501,8 @@ html.cs-calm .bd-z{animation:none;opacity:.8}
   rawWords = (() => { try { return localStorage.getItem("ncs-words"); } catch (e) { return null; } })();
   if (S.on === true) { const c = counts(); if (c.words > (S.mw | 0)) { rawWords = null; } }
   visible();
-  if (S.on === undefined) setTimeout(() => { if (S.on === undefined && !document.documentElement.classList.contains("cs-calm") && ![...document.querySelectorAll(".cs-dlg")].some(x => !x.hidden && x.getClientRects().length)) say("Something's inside this egg… 🥚", `<button class="bd-b go" type="button" data-bd="adopt">Take a look</button><button class="bd-b" type="button" data-bd="later">Later</button>`, 9000); }, 4000);
+  /* Dec 2 2026 (sweep): not on the Buddy park (it has its own "Adopt a buddy"), and shorter on phones, where it covers more of the page */
+  if (S.on === undefined) setTimeout(() => { if (S.on === undefined && !/^#park/.test(location.hash) && !document.documentElement.classList.contains("cs-calm") && ![...document.querySelectorAll(".cs-dlg")].some(x => !x.hidden && x.getClientRects().length)) say("Something's inside this egg… 🥚", `<button class="bd-b go" type="button" data-bd="adopt">Take a look</button><button class="bd-b" type="button" data-bd="later">Later</button>`, innerWidth <= 640 ? 6000 : 9000); }, 4000);
   else if (S.on === true) {
     if (S.hi !== today()) { S.hi = today(); addFP(2); }
     const gapDays = S.vAt ? (Date.now() - S.vAt) / 864e5 : 0; S.vAt = Date.now(); save();

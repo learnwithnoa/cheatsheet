@@ -1693,7 +1693,7 @@ def main():
         out = {"onHibi": True, "from": d0, "to": d1, "daysActive": len([d for d, v in usage.items() if v]),
                "pages": dict(sorted(pages.items(), key=lambda x: -x[1])), "aiHelps": sum(int((v or {}).get("ai") or 0) for v in usage.values()),
                "wordsTotal": len(words), "wordsSavedThisPeriod": len(mine), "wordsSavedExamples": [w.get("w") for w in mine[-8:]],
-               "recaps": les, "modules": mods, "flashcardsPracticed": len(fc),
+               "recaps": les, "modules": mods, "flashcardsPracticed": len({str(k).split("~")[0] for k in fc}),
                "minutesOnHibiTotal": round((pt.get("s") or 0) / 60), "note": "Use this for the 'hibi' lines only where it's meaningful for this student; never shame low use."}
         print(json.dumps(out, ensure_ascii=False, indent=1)); return
     if cmd == "add-report":
