@@ -5593,7 +5593,7 @@ const CHANGELOG=[
     ["🧹","One button for tidying","in My notebook, <b>🧹 Tidy up my words</b> now holds the three word tools: fill in missing details, fix spelling and find repeats, and what Hibi fills in when you save.","words"],
     ["🔢","Always newest first","if you sort your words another way, My notebook goes back to <b>Newest first</b> the next time you come back.","words"],
     ["⭐","Fold your Starred list","the ★ Starred group in the menu now folds and opens like the others.","notes"],
-    ["🗣️","Say it right on your flashcards","when you flip a flashcard, you now see how to say the word too (CAPITALS = the strong part), just like in My notebook.","flash"]
+    ["🗣️","Say it right on your flashcards","when you flip a flashcard, you now see how to say the word too (CAPITALS = the strong part), just like in My notebook.","quiz"]
   ]},
   {id:"2026-1202-sweep", date:"December 2, 2026", title:"A tidy-up across Hibi", items:[
     ["🔀","Easier to tell uses apart","the pills on a word's card now say <b>verb</b>, <b>verb 2</b>, <b>noun</b>… instead of \"other meaning\" every time. Flashcards use the same names. On a phone, a fade shows when there are more pills to scroll to.","words"],
