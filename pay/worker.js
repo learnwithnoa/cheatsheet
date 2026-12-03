@@ -412,7 +412,7 @@ async function noaMessage(env, uid, name, text) {   // a Hibi message from Noa (
 
 // ---------- Hibi 3.0 email look (Tech Grunge, Nov 27 2026). Off until the redesign launches: flip MAIL_V3 to true then. ----------
 // Light paper look by default; mail apps that follow dark mode (Apple Mail, iOS, some Outlook) get the Night look.
-const MAIL_V3 = false;
+const MAIL_V3 = true;
 function mailFrame(innerHtml, cta, foot) {
   const btn = cta ? `<table role="presentation" cellpadding="0" cellspacing="0" style="margin:22px 0 6px"><tr><td class="hb-btn" style="background:#1A1A1A;border:2px solid #1A1A1A;box-shadow:4px 4px 0 #F2D21B">
 <a href="${cta.href}" style="display:inline-block;padding:12px 20px;font:700 14px/1 'Space Mono',Menlo,Consolas,monospace;letter-spacing:.06em;text-transform:uppercase;color:#F3F1EA;text-decoration:none">${escH(cta.label)} &rarr;</a></td></tr></table>` : "";

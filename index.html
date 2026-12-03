@@ -4,8 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Hibi 日々, your daily English: verb tenses, irregular verbs, grammar, your words and class notes, by Learn with Noa.">
-<link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
-<link rel="icon" href="favicon-32.png?v=2" sizes="32x32" type="image/png">
+<link rel="icon" href="favicon-32.png?v=3" sizes="32x32" type="image/png">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,-apple-system,"Segoe UI",sans-serif}img{max-width:100%}[hidden]{display:none!important}.brand-row{font-style:normal;display:flex;align-items:baseline;gap:7px;min-width:0}.kj{font:700 15px "Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",sans-serif;color:var(--muted);letter-spacing:.06em;white-space:nowrap}footer .kj{font-size:inherit;font-weight:600}.brand .brand-row>span{font-size:26px}.brand .kj{font-size:17px}@media (max-width:480px){.brand .brand-row>span{font-size:21px}.brand .kj{font-size:14px}}
 
 html.lb-lock .lk-box,html.lb-lock .lk-chip{z-index:10060!important}
@@ -84,7 +83,7 @@ html.lb-lock .lk-box,html.lb-lock .lk-chip{z-index:10060!important}
 <script>(function(){try{var s=JSON.parse(localStorage.getItem("ncs-comfort")||"{}"),r=document.documentElement;if(s.size)r.style.setProperty("--cs-zoom",s.size);if(s.calm)r.classList.add("cs-calm");if(s.space)r.classList.add("cs-space");if(s.focus)r.classList.add("cs-focus");if(s.inshort===false)r.classList.add("cs-no-inshort");if(s.read===false)r.classList.add("cs-no-read");if(s.font&&s.font!=="default")r.classList.add("cs-font-"+s.font);}catch(e){}})();</script>
 <script src="comfort.js?v=33" defer></script>
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=3">
 <meta name="theme-color" content="#1D4ED8">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Hibi">
@@ -102,9 +101,9 @@ html.lb-lock .lk-box,html.lb-lock .lk-chip{z-index:10060!important}
    straight away instead of Hibi flashing first. 012 shows the landing page right away and removes the class if they turn out to be signed in. */
 try{var q=location.search||"";if(!localStorage.getItem("ncs-sync-uid")&&!/[?&](guest|preview|tb)=/.test(q)&&!sessionStorage.getItem("cs-guest")&&window.top===window){var d=document.documentElement;d.classList.add("cs-out-guess");var lt=localStorage.getItem("ncs-theme");d.style.background=(lt&&["light","unicorn","sepia"].indexOf(lt)<0)?"#0A1424":"#EEF5FC";}}catch(e){}
 
-/* Nov 26 2026: the Tech Grunge redesign, Noa only for now (065-redesign.js, parts/redesign.css). cs-rd is set on this device by Noa's 🧪 switch. */
-/* ?rd=1 previews the redesign for this one visit without saving anything (e.g. the signed-out landing page in a private window) */
-try{if((localStorage.getItem("cs-rd")==="1"||/[?&]rd=1(&|$)/.test(location.search||""))){var R=document.documentElement;R.classList.add("rd");var rt=localStorage.getItem("cs-rd-theme")||(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"night":"light");if(R.classList.contains("cs-out-guess")){var lt2=(localStorage.getItem("ncs-theme")||"").replace(/"/g,"");rt=(lt2&&lt2!=="auto"&&["light","unicorn","sepia"].indexOf(lt2)<0)?"night":"light";}R.setAttribute("data-rdt",rt);var pp=localStorage.getItem("ncs-pop")||"";try{pp=JSON.parse(pp);}catch(e){}var PC={yellow:"#F2D21B",fuchsia:"#FF3EA5",lime:"#C6FF00",blue:"#7D96FF",orange:"#FF7A2F",mint:"#5CE0B0"};R.style.setProperty("--pop",PC[pp]||PC.yellow);var l=document.createElement("link");l.rel="stylesheet";l.href="https://fonts.googleapis.com/css2?family=Saira:wght@300;400;500;600;700;800&display=swap";document.head.appendChild(l);}}catch(e){}
+/* Hibi 3.0 (Dec 3 2026): the Tech Grunge redesign is on for everyone (065-redesign.js, parts/redesign.css). ?rd=0 shows the old look for one visit (emergency only).
+   Theme: the member's redesign theme (cs-rd-theme); the first time, it follows the Hibi theme they already picked (dark → Night, light, sepia, unicorn), else the device. */
+try{if(!/[?&]rd=0(&|$)/.test(location.search||"")){try{if(!localStorage.getItem("cs-rd-theme")){var ot=(localStorage.getItem("ncs-theme")||"").replace(/"/g,""),OM={dark:"night",light:"light",sepia:"sepia",unicorn:"unicorn"};if(OM[ot]&&localStorage.getItem("ncs-sync-uid"))localStorage.setItem("cs-rd-theme",OM[ot]);}}catch(e){}var R=document.documentElement;R.classList.add("rd");var rt=localStorage.getItem("cs-rd-theme")||(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"night":"light");if(R.classList.contains("cs-out-guess")){var lt2=(localStorage.getItem("ncs-theme")||"").replace(/"/g,"");rt=(lt2&&lt2!=="auto"&&["light","unicorn","sepia"].indexOf(lt2)<0)?"night":"light";}R.setAttribute("data-rdt",rt);var pp=localStorage.getItem("ncs-pop")||"";try{pp=JSON.parse(pp);}catch(e){}var PC={yellow:"#F2D21B",fuchsia:"#FF3EA5",lime:"#C6FF00",blue:"#7D96FF",orange:"#FF7A2F",mint:"#5CE0B0"};R.style.setProperty("--pop",PC[pp]||PC.yellow);var l=document.createElement("link");l.rel="stylesheet";l.href="https://fonts.googleapis.com/css2?family=Saira:wght@300;400;500;600;700;800&display=swap";document.head.appendChild(l);}}catch(e){}
 })();
 </script>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -5990,6 +5989,7 @@ document.addEventListener("click",e=>{ const a=e.target.closest("a.brand"); if(!
     <div class="wl-cards">
       <div class="wl-card when-in"><span class="wl-ico" aria-hidden="true">☁</span><b>Saved for you</b><span>Your words and buddy follow you to every device.</span></div>
       <div class="wl-card rd-no"><span class="wl-ico" aria-hidden="true">⚙</span><b>Settings</b><span>Tap your photo (top right): themes, text size, Simple mode.</span></div><div class="wl-card rd-only"><span class="wl-ico" aria-hidden="true">⚙</span><b>Settings</b><span>Tap your photo (top right): theme, pop color, cursor, text size, Simple mode.</span></div>
+      <div class="wl-card rd-only"><span class="wl-ico" aria-hidden="true">🎨</span><b>Your look</b><span>The ☀ button in the top bar: <b>Light</b>, <b>Night</b>, <b>Sepia</b> or <b>Unicorn</b>, plus your pop color.</span></div>
       <div class="wl-card"><span class="wl-ico" aria-hidden="true">⏱</span><b>Timer & music</b><span>Focus for 25 minutes with lo-fi or rain.</span></div>
       <div class="wl-card"><span class="wl-ico" aria-hidden="true">💬</span><b>Tell Noa</b><span>Something missing? The link is at the bottom of every page.</span></div>
     </div>
@@ -6015,10 +6015,10 @@ document.addEventListener("click",e=>{ const a=e.target.closest("a.brand"); if(!
   <div class="note-actions"><button class="pill-btn pill-green" type="submit">Save word</button><span class="count kbd-hint">Enter saves · Esc closes</span></div>
 </form>
 
-<script src="js/h-6f32fdc8aeff.js"></script>
+<script src="js/h-da65e4aa75ed.js"></script>
 <script>
 /* ---- a newer Hibi is online: refresh quietly when it's safe, or offer a button ---- */
-(function(){ const BUILD="20261203095410"; let hiddenAt=0, shown=false;
+(function(){ const BUILD="20261203102951"; let hiddenAt=0, shown=false;
   const busy=()=>!!(window.__csBusy&&window.__csBusy());
   async function latest(){ try{ const r=await fetch("version.json?t="+Date.now(),{cache:"no-store"}); if(!r.ok) return null; const j=await r.json(); return j&&j.v||null; }catch(e){ return null; } }
   function offer(){ if(shown) return; shown=true; const b=document.createElement("div"); b.className="cs-upd"; b.setAttribute("role","status");
@@ -6513,7 +6513,7 @@ document.addEventListener("click",e=>{ const b=e.target.closest("[data-ppet]"); 
 (function(){ let t=0; const d=document.documentElement;
   addEventListener("scroll",()=>{ if(innerWidth>700) return; d.classList.add("cs-scrolling"); clearTimeout(t); t=setTimeout(()=>d.classList.remove("cs-scrolling"),900); },{passive:true});
 })();
-</script><script src="js/h-f468c9b62714.js"></script>
+</script><script src="js/h-5360836d82b2.js"></script>
 <script type="module" src="m-33d04fcf5415.js"></script>
 <script>
 /* live board: which cards get "+ My notebook" */

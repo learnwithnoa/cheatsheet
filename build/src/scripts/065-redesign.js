@@ -1,5 +1,4 @@
-/* Nov 26 2026: the Tech Grunge redesign — Noa only for now.
-   cs-rd = "1" on this device → html.rd (set early in 002-theme-early). Only Noa sees the 🧪 button in the top bar to switch.
+/* Nov 26 2026: the Tech Grunge redesign. Since Hibi 3.0 (Dec 3 2026) it's on for everyone (html.rd, set early in 002-theme-early; ?rd=0 = old look for one visit).
    Inside the redesign: themes Light / Night / Unicorn (cs-rd-theme, this device) and a pop color (ncs-pop, synced to the account).
    Styles: build/parts/redesign.css. Home gets the "combo" block (#rdHome) on top of the usual Home cards. */
 (function(){
@@ -49,8 +48,8 @@
   function openMenu(anchor){
     closeMenu(); menu=document.createElement("div"); menu.className="rd-menu"; menu.setAttribute("role","dialog"); menu.setAttribute("aria-label","Hibi's look");
     const cur=pop()[0], th=rdt();
-    menu.innerHTML=(noa()?`<h4>🧪 Redesign (only you see this)</h4><button type="button" class="rdm-big" data-rdsw="1">${RD?"← Back to the live Hibi":"Try the new Hibi →"}</button>`:"")
-      +(RD?`<h4>Theme</h4><div class="rdm-row" role="radiogroup" aria-label="Theme">${RDT.map(t=>`<button type="button" role="radio" data-rdt="${t[0]}" aria-checked="${t[0]===th}">${t[1]} ${t[2]}</button>`).join("")}</div>
+    /* Hibi 3.0 (Dec 3 2026): the redesign is on for everyone, so the 🧪 on/off switch is gone */
+    menu.innerHTML=(RD?`<h4>Theme</h4><div class="rdm-row" role="radiogroup" aria-label="Theme">${RDT.map(t=>`<button type="button" role="radio" data-rdt="${t[0]}" aria-checked="${t[0]===th}">${t[1]} ${t[2]}</button>`).join("")}</div>
       <h4>Pop color</h4><div class="rdm-row" role="radiogroup" aria-label="Pop color">${POPS.map(p=>`<button type="button" class="sw" role="radio" data-pop="${p[0]}" aria-checked="${p[0]===cur}" aria-label="${p[1]}" title="${p[1]}" style="background:${p[2]}"></button>`).join("")}</div>
       <p>Your pop color is saved to your account.</p>`:`<p>Members don't see this button. Switching only changes this device.</p>`);
     document.body.appendChild(menu);
@@ -73,7 +72,7 @@
 
   /* the 🧪 button: Noa only */
   const btn=document.getElementById("rdBtn");
-  function showBtn(){ if(btn) btn.hidden=!noa(); }
+  function showBtn(){ if(btn) btn.hidden=true; }   /* Hibi 3.0: no more 🧪 switch */
   if(btn){ btn.addEventListener("click",e=>{ e.stopPropagation(); if(menu){ closeMenu(); return; } openMenu(btn); }); }
   showBtn(); window.addEventListener("cs-auth",()=>setTimeout(showBtn,50)); setTimeout(showBtn,1500); setTimeout(showBtn,4000);
 
