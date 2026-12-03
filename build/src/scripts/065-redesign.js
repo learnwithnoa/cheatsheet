@@ -331,7 +331,7 @@
      Hover (or tap) slides it out; a click while it's out keeps it there until you click somewhere else. */
   function peek(){
     const root=document.getElementById("buddy"), w=document.getElementById("rdTama"); if(!root||!w) return;
-    const narrow=()=>innerWidth<1500;
+    const narrow=()=>innerWidth<1500&&innerWidth>900;   /* phones: always fully visible, like before (Noa, Dec 3 2026) */
     const left=()=>root.classList.contains("at-ml")||root.classList.contains("at-bl");
     const upd=()=>{ root.style.setProperty("--tw",(w.offsetWidth||140)+"px"); const on=narrow()&&!document.documentElement.classList.contains("cs-simple"); const cl=root.classList, set=(c,v)=>{ if(cl.contains(c)!==v) cl.toggle(c,v); }; /* only touch the class when it really changes (the observer below would loop forever otherwise) */
       set("rd-peek",on); set("rd-peek-l",on&&left()); if(!on){ set("rd-out",false); set("rd-pin",false); } };
