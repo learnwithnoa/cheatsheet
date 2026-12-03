@@ -158,7 +158,7 @@
     let box=document.getElementById("rdHome"); if(!box){ box=document.createElement("div"); box.id="rdHome"; const h=view.querySelector("h1"); view.insertBefore(box,h?h.nextSibling:view.firstChild);
       const arr=document.getElementById("hmArrange"); if(arr){ const w=document.createElement("div"); w.className="rd-arr"; box.after(w); w.appendChild(arr); } }
     const now=new Date(), nm=firstName(), N=nextClass(), lines=logLines(), nt=note();
-    const role=window.__csHubView?"PRIVATE 1:1":vis("navClub")?"CLUB":"STUDENT";
+    const role=window.__csHubView?"PRIVATE 1:1":(vis("navClub")&&!document.getElementById("navClub").classList.contains("locked"))?"CLUB":"STUDENT";   /* the 🔒 Club button shows for everyone: only real members / trials are CLUB (Dec 3 2026) */
     const st=[["coaching","My coaching",vis("navCoaching")],["club","Club",vis("navClub")],["words","My notebook",1],["quiz","Practice",1],["sheet","Grammar notes",1],["park","Buddy park",1]].filter(x=>x[2]);
     let ticket="";
     if(N.first){ const f=N.first, today=f.d.toDateString()===now.toDateString(), live=Date.now()>=f.d.getTime()-10*60000;
