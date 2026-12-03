@@ -37,7 +37,8 @@ Usage:
            "int" (Job interviews, English for Specific Purposes, B1 to C1, no buddy toy: 1 Tell me about yourself, 2 Your experience and results, 3 Telling a work story, 4 Strengths and weaknesses, 5 What would you do if…?, 6 Goals and the future, 7 Buying time and staying calm, 8 Your questions for them; plus the 🎤 Practice interview at #quiz/specific-purposes/practice-interview)
       or instead of mod/stage use "pack": a word pack (expr = Everyday expressions, phrasal = Everyday phrasal verbs, travel = Travel, work = English at work, pairs = Confusing word pairs, pets = Pets and animals)
       or instead of mod/stage use "page": a Cheat Sheet page id (basics, be, tenses, verbs, mistakes, pronouns, time, place, tofor, quantity, frequency,
-           compare, gerund, usedto, perfect, modals, conditionals, passive, reported, phrasal, domake, false, pronunciation, numbers, email, interview, linking, opinions)
+           compare, gerund, usedto, perfect, modals, conditionals, passive, reported, phrasal, domake, false, pronunciation, numbers, email, interview, linking, opinions,
+           articles, questions, edjing, wish, relative, causative, saytell)
   HUB_PASSWORD=... python3 hubsync.py club-post @/tmp/club-post.json   this week's club post, straight to club members' Hibi (Club page + Home card):
       {"week":"2026-11-09" (the Monday),"title":"...","intro":"short hello + announcements (plain text)",
        "classes":[{"day":"Mon","ico":"🐾","name":"Deep Dive Monday","title":"Pets, People & Why Animals Feel Safe","teaser":"1-2 lines"}, ...],

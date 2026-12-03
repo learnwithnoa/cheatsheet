@@ -135,11 +135,13 @@ const MERGERS = {
   "ncs-fc": deepMax, "ncs-mst": deepMax, "ncs-usage": deepMax, "ncs-ptime": deepMax, "ncs-kudos": deepMax, "ncs-kudos-hid": deepMax,
   "ncs-wk": (L, C) => isObj(L) && isObj(C) ? (L.w === C.w ? deepMax(L, C) : (String(L.w) > String(C.w) ? L : C)) : L,
   "cs-wall-seen": (L, C) => Math.max(+L || 0, +C || 0),
-  "cs-rep-read": deepMax, "ncs-tnotif-read": deepMax
+  "cs-rep-read": deepMax, "ncs-tnotif-read": deepMax,
+  /* flashcard spaced repetition: per card, the most recent review wins (Dec 3 2026) */
+  "ncs-fcsr": (L, C) => { if (!isObj(L) || !isObj(C)) return L; const o = Object.assign({}, C); for (const [id, a] of Object.entries(L)) { const b = C[id]; if (!isObj(b) || (+(a && a.t) || 0) >= (+b.t || 0)) o[id] = a; } return o; }
 };
 const MERGED = new Set(Object.keys(MERGERS));
 /* practice progress: before saving, also add what another device saved meanwhile (one extra read per save, so only these) */
-const PUSH_MERGE = new Set(["ncs-lesson-prog", "ncs-mods", "ncs-fc", "ncs-usage", "ncs-mst", "ncs-wk"]);
+const PUSH_MERGE = new Set(["ncs-lesson-prog", "ncs-mods", "ncs-fc", "ncs-fcsr", "ncs-usage", "ncs-mst", "ncs-wk"]);
 /* this device changed k since the last sync: keep its changes, and add what another device saved */
 function mergeDirty(k, l, c) {
   if (l == null || c == null || l === c) return l;
@@ -188,7 +190,7 @@ async function pushKey(k) {
 /* the page keeps lists in memory: after a merge brought in something from another device, reload it (not while typing) */
 let reloadWanted = false;
 /* counters, "seen" markers and progress the page re-reads anyway: never worth reloading the page for (usage minutes went back and forth between devices and reloaded the page every few seconds) */
-const QUIET = new Set(["ncs-wnlast", "ncs-lesson-prog", "ncs-usage", "ncs-ptime", "ncs-tnotif-read", "ncs-seen-version", "ncs-mst", "ncs-fc", "ncs-irr", "ncs-irrset", "ncs-wk", "ncs-buddy",
+const QUIET = new Set(["ncs-wnlast", "ncs-lesson-prog", "ncs-usage", "ncs-ptime", "ncs-tnotif-read", "ncs-seen-version", "ncs-mst", "ncs-fc", "ncs-fcsr", "ncs-irr", "ncs-irrset", "ncs-wk", "ncs-buddy",
   /* small settings and markers (music volume, last copied, dismissed tips, filters…): never worth a reload either */
   "ncs-music-vol", "ncs-music-mode", "ncs-music-bal", "ncs-lastcopy", "ncs-hidden-tips", "ncs-nudge-snooze", "ncs-tnotif-seen", "ncs-tnotif-dis",
   "ncs-ttlove", "ncs-ttlove-log", "ncs-recap-bg", "ncs-welcomed", "ncs-joined", "ncs-modrec", "ncs-fcpick", "ncs-photo", "ncs-kudos", "ncs-feedback",

@@ -602,3 +602,15 @@ if '2026-3.0' not in s:
   ]},
 ''',1)
     open(p,"w",encoding="utf-8").write(s)
+s=open(p,encoding="utf-8").read()
+if '2026-1203-grammar' not in s:
+    s=s.replace(a,a+'''  {id:"2026-1203-grammar", date:"December 3, 2026", title:"Smarter flashcards and 7 new grammar notes", items:[
+    ["📅","Flashcards with spaced repetition","words you know come back later and later (tomorrow, in 3 days, a week…), right before you'd forget them. Do the cards <b>to review today</b> and you're <b>all caught up</b>.","quiz"],
+    ["📘","7 new grammar notes","<b>A, an, the</b>, <b>Questions</b>, <b>Bored or boring?</b>, <b>Wish and if only</b>, <b>Who, which, that</b>, <b>Make, let, have</b> and <b>Say, tell, speak, talk</b>. Find them in the menu.","articles"],
+    ["⏳","Verb tenses: when to use which","a card for each tense with examples and time words, plus the classic mix-ups (past simple or present perfect? for or since?).","tenses"],
+    ["🔀","More in Conditionals","mixed conditionals, <i>unless</i>, <i>in case</i>, <i>as long as</i>, <i>even if</i> and <i>If I were you</i>.","conditionals"],
+    ["🗣️","More in Pronunciation","words that change their stress, the th sounds, and how people really talk (gonna, wanna, gotta…).","pronunciation"],
+    ["🔗","Bigger lists","more linking words (with examples and tips), false friends, phrasal verbs and common mistakes.","linking"]
+  ]},
+''',1)
+    open(p,"w",encoding="utf-8").write(s)

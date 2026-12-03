@@ -1130,3 +1130,15 @@ html.rd .lp-emo{filter:drop-shadow(0 0 8px #fff) drop-shadow(0 0 18px rgba(255,2
 html.rd .lp-scr:not(.lp-scr-pet)::before,html.rd .lp-scr-pet::before{width:140px;height:140px;background:radial-gradient(circle,#fff 0%,rgba(255,255,255,.92) 35%,rgba(255,255,255,.55) 55%,rgba(255,255,255,0) 72%)}
 html.rd .lp.lp-dark .lp-scr::before{opacity:.85}
 @media (prefers-reduced-motion:reduce){html.rd .lp-shot .lp-scr .lp-emo,html.rd .lp-shot .lp-scr .lp-miki{animation:none}}
+/* landing top bar (Noa, Dec 3 2026): the sign-in button keeps one width in ES and EN, and the 🌙 button is the same height as the others */
+html.rd .lp-top .lp-go{width:136px;min-width:0;padding-left:6px!important;padding-right:6px!important;justify-content:center;text-align:center;box-sizing:border-box}
+html.rd .lp-top .lp-mode{width:30px;height:30px}
+html.rd .lp-top .lp-mode .lp-mi,html.rd .lp-top .lp-mode .lp-mi svg{width:16px;height:16px}
+/* "Eso es lo que arreglamos": a little more room so the tape doesn't touch the cards above */
+html.rd .lp-fix{margin-top:30px!important}
+/* feature icons: a softer glow that stays inside the dotted box */
+html.rd .lp-scr{overflow:hidden}
+html.rd .lp-emo{filter:drop-shadow(0 0 6px #fff) drop-shadow(0 0 12px rgba(255,255,255,.8))}
+html.rd .lp-scr:not(.lp-scr-pet)::before,html.rd .lp-scr-pet::before{width:108px;height:108px;background:radial-gradient(circle,#fff 0%,rgba(255,255,255,.88) 38%,rgba(255,255,255,.4) 58%,rgba(255,255,255,0) 70%)}
+/* night landing: the highlight under "congelarte / freezing" sits under the letters, so light text never lands on yellow (Dec 3 2026) */
+html.rd .lp.lp-dark .lp-ul{box-shadow:inset 0 -.12em 0 var(--pop);padding-bottom:.06em}

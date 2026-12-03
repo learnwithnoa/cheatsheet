@@ -391,8 +391,8 @@
   /* ---------- menu: topic pages in folding groups (Settings → Menu layout → Classic list undoes it) ---------- */
   const NAV_GROUPS = [
     ["start", "Essentials", "ng-start", ["basics", "be", "tenses", "verbs", "mistakes"]],
-    ["grammar", "Grammar notes", "ng-grammar", ["pronouns", "time", "place", "tofor", "quantity", "frequency", "compare", "gerund", "usedto", "perfect", "modals", "conditionals", "passive", "reported"]],
-    ["words", "Words & sounds", "ng-words", ["phrasal", "domake", "false", "linking", "pronunciation", "numbers"]],
+    ["grammar", "Grammar notes", "ng-grammar", ["pronouns", "articles", "questions", "time", "place", "tofor", "quantity", "frequency", "compare", "edjing", "gerund", "usedto", "perfect", "modals", "conditionals", "wish", "relative", "causative", "passive", "reported"]],
+    ["words", "Words & sounds", "ng-words", ["phrasal", "domake", "saytell", "false", "linking", "pronunciation", "numbers"]],
     ["life", "Real life", "ng-work", ["conversation", "opinions", "email", "interview"]],
     ["tools", "Tools", "ng-speaking", ["translate", "summary", "stuck"]]
   ];

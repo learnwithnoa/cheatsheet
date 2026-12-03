@@ -2483,3 +2483,6 @@ html[data-rdt="night"] .lp-pk-sc.pkx{--k:#ECECE4;--pp:#1C1C1C;--pb:#121212;--mu:
   nav.side #starGroup.folded .nfg-h .nfg-c{transform:rotate(-90deg)}
   nav.side #starGroup.folded{padding-bottom:6px}
 }
+/* flashcards: spaced repetition line (Dec 3 2026) */
+.fc-stats .fs-due{display:inline-block;font-weight:800;color:var(--ink);margin-bottom:4px}
+.fc-stats .fs-done{color:var(--green)}

@@ -81,7 +81,7 @@ html.lb-lock .lk-box,html.lb-lock .lk-chip{z-index:10060!important}
 <script src="ios-sound.js?v=2"></script>
 <link rel="stylesheet" href="comfort.css?v=23">
 <script>(function(){try{var s=JSON.parse(localStorage.getItem("ncs-comfort")||"{}"),r=document.documentElement;if(s.size)r.style.setProperty("--cs-zoom",s.size);if(s.calm)r.classList.add("cs-calm");if(s.space)r.classList.add("cs-space");if(s.focus)r.classList.add("cs-focus");if(s.inshort===false)r.classList.add("cs-no-inshort");if(s.read===false)r.classList.add("cs-no-read");if(s.font&&s.font!=="default")r.classList.add("cs-font-"+s.font);}catch(e){}})();</script>
-<script src="comfort.js?v=33" defer></script>
+<script src="comfort.js?v=34" defer></script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=3">
 <meta name="theme-color" content="#1D4ED8">
@@ -4631,6 +4631,18 @@ html.rd .lp-emo{filter:drop-shadow(0 0 8px #fff) drop-shadow(0 0 18px rgba(255,2
 html.rd .lp-scr:not(.lp-scr-pet)::before,html.rd .lp-scr-pet::before{width:140px;height:140px;background:radial-gradient(circle,#fff 0%,rgba(255,255,255,.92) 35%,rgba(255,255,255,.55) 55%,rgba(255,255,255,0) 72%)}
 html.rd .lp.lp-dark .lp-scr::before{opacity:.85}
 @media (prefers-reduced-motion:reduce){html.rd .lp-shot .lp-scr .lp-emo,html.rd .lp-shot .lp-scr .lp-miki{animation:none}}
+/* landing top bar (Noa, Dec 3 2026): the sign-in button keeps one width in ES and EN, and the 🌙 button is the same height as the others */
+html.rd .lp-top .lp-go{width:136px;min-width:0;padding-left:6px!important;padding-right:6px!important;justify-content:center;text-align:center;box-sizing:border-box}
+html.rd .lp-top .lp-mode{width:30px;height:30px}
+html.rd .lp-top .lp-mode .lp-mi,html.rd .lp-top .lp-mode .lp-mi svg{width:16px;height:16px}
+/* "Eso es lo que arreglamos": a little more room so the tape doesn't touch the cards above */
+html.rd .lp-fix{margin-top:30px!important}
+/* feature icons: a softer glow that stays inside the dotted box */
+html.rd .lp-scr{overflow:hidden}
+html.rd .lp-emo{filter:drop-shadow(0 0 6px #fff) drop-shadow(0 0 12px rgba(255,255,255,.8))}
+html.rd .lp-scr:not(.lp-scr-pet)::before,html.rd .lp-scr-pet::before{width:108px;height:108px;background:radial-gradient(circle,#fff 0%,rgba(255,255,255,.88) 38%,rgba(255,255,255,.4) 58%,rgba(255,255,255,0) 70%)}
+/* night landing: the highlight under "congelarte / freezing" sits under the letters, so light text never lands on yellow (Dec 3 2026) */
+html.rd .lp.lp-dark .lp-ul{box-shadow:inset 0 -.12em 0 var(--pop);padding-bottom:.06em}
 
 
 /* landing light/dark switch: line icons that roll (Nov 27 2026) */
@@ -4812,6 +4824,9 @@ html[data-rdt="night"] .lp-pk-sc.pkx{--k:#ECECE4;--pp:#1C1C1C;--pb:#121212;--mu:
   nav.side #starGroup.folded .nfg-h .nfg-c{transform:rotate(-90deg)}
   nav.side #starGroup.folded{padding-bottom:6px}
 }
+/* flashcards: spaced repetition line (Dec 3 2026) */
+.fc-stats .fs-due{display:inline-block;font-weight:800;color:var(--ink);margin-bottom:4px}
+.fc-stats .fs-done{color:var(--green)}
 </style>
 
 <header class="top">
@@ -4913,23 +4928,30 @@ html[data-rdt="night"] .lp-pk-sc.pkx{--k:#ECECE4;--pp:#1C1C1C;--pb:#121212;--mu:
     </div>
     <div class="navgroup ng-grammar"><h4>Grammar</h4>
       <button class="navbtn" data-go="pronouns">Pronouns</button>
+      <button class="navbtn" data-go="articles">A, an, the</button>
+      <button class="navbtn" data-go="questions">Questions</button>
       <button class="navbtn" data-go="time">In / on / at (time)</button>
       <button class="navbtn" data-go="place">Prepositions of place</button>
       <button class="navbtn" data-go="tofor">To vs for</button>
       <button class="navbtn" data-go="quantity">Quantifiers</button>
       <button class="navbtn" data-go="frequency">Frequency</button>
       <button class="navbtn" data-go="compare">Comparatives</button>
+      <button class="navbtn" data-go="edjing">Bored or boring?</button>
       <button class="navbtn" data-go="gerund">-ing or to?</button>
       <button class="navbtn" data-go="usedto">Used to</button>
       <button class="navbtn" data-go="perfect">Perfect vs past</button>
       <button class="navbtn" data-go="modals">Modal verbs</button>
       <button class="navbtn" data-go="conditionals">Conditionals</button>
+      <button class="navbtn" data-go="wish">Wish and if only</button>
+      <button class="navbtn" data-go="relative">Who, which, that</button>
+      <button class="navbtn" data-go="causative">Make, let, have</button>
       <button class="navbtn" data-go="passive">Passive voice</button>
       <button class="navbtn" data-go="reported">Reported speech</button>
     </div>
     <div class="navgroup ng-words"><h4>Words &amp; sounds</h4>
       <button class="navbtn" data-go="phrasal">Phrasal verbs</button>
       <button class="navbtn" data-go="domake">Do vs make</button>
+      <button class="navbtn" data-go="saytell">Say, tell, speak, talk</button>
       <button class="navbtn" data-go="false">False friends</button>
       <button class="navbtn" data-go="pronunciation">Pronunciation</button>
       <button class="navbtn" data-go="numbers">Numbers &amp; dates</button>
@@ -4955,6 +4977,24 @@ html[data-rdt="night"] .lp-pk-sc.pkx{--k:#ECECE4;--pp:#1C1C1C;--pb:#121212;--mu:
   </div>
   <p id="verbHint" class="count" style="margin:-6px 0 14px"></p>
   <div id="tenseBoard"></div>
+  <h2>When do I use which?</h2>
+  <p class="muted" style="margin-top:-4px">The 8 you'll use the most. The other 4 (future perfect, perfect continuous…) are rare in conversation.</p>
+  <div class="grid two">
+    <div class="card"><span class="tag">Present simple</span><h3 style="margin-top:10px">Facts, habits, routines</h3><ul class="clean"><li>I <b>work</b> from home.</li><li>She <b>goes</b> to the gym on Mondays.</li><li>Water <b>boils</b> at 100°C.</li></ul><p class="muted" style="margin:6px 0 0">Words: always, usually, every day, on Mondays</p></div>
+    <div class="card"><span class="tag">Present continuous</span><h3 style="margin-top:10px">Now, temporary, future plans</h3><ul class="clean"><li>I'<b>m cooking</b>, can I call you back?</li><li>I'<b>m living</b> with my parents this year.</li><li>We'<b>re meeting</b> on Friday. (a plan)</li></ul><p class="muted" style="margin:6px 0 0">Words: now, right now, at the moment, this week</p></div>
+    <div class="card"><span class="tag">Past simple</span><h3 style="margin-top:10px">Finished, with a time</h3><ul class="clean"><li>I <b>saw</b> her yesterday.</li><li>We <b>moved</b> to Santiago in 2019.</li><li>Did you <b>go</b> out last night?</li></ul><p class="muted" style="margin:6px 0 0">Words: yesterday, last week, in 2019, ago, when I was a kid</p></div>
+    <div class="card"><span class="tag">Past continuous</span><h3 style="margin-top:10px">In progress in the past (the background)</h3><ul class="clean"><li>I <b>was cooking</b> when you called.</li><li>It <b>was raining</b>, so we stayed in.</li></ul><p class="muted" style="margin:6px 0 0">Often with <b>when</b> (short action) and <b>while</b> (long action)</p></div>
+    <div class="card"><span class="tag">Present perfect</span><h3 style="margin-top:10px">Experience, or past + now</h3><ul class="clean"><li>I'<b>ve been</b> to Peru. (some time in my life)</li><li>I'<b>ve lost</b> my keys! (I don't have them now)</li><li>We'<b>ve lived</b> here for 5 years. (and we still do)</li></ul><p class="muted" style="margin:6px 0 0">Words: ever, never, already, yet, just, for, since</p></div>
+    <div class="card"><span class="tag">Present perfect continuous</span><h3 style="margin-top:10px">How long, still going</h3><ul class="clean"><li>I'<b>ve been studying</b> English for two years.</li><li>You look tired. <b>Have</b> you <b>been running</b>?</li></ul><p class="muted" style="margin:6px 0 0">Focus on the activity and how long</p></div>
+    <div class="card"><span class="tag">Past perfect</span><h3 style="margin-top:10px">Before another past moment</h3><ul class="clean"><li>When I arrived, the class <b>had</b> already <b>started</b>.</li><li>I <b>had</b> never <b>seen</b> snow before that trip.</li></ul><p class="muted" style="margin:6px 0 0">The “past of the past”</p></div>
+    <div class="card"><span class="tag">Future</span><h3 style="margin-top:10px">will · going to · present continuous</h3><ul class="clean"><li><b>will</b>: decisions now, promises, predictions: <i>I'll help you!</i></li><li><b>going to</b>: plans you already decided: <i>I'm going to study tonight.</i></li><li><b>present continuous</b>: arranged plans: <i>I'm seeing the doctor at 5.</i></li></ul></div>
+  </div>
+  <h2>The classic mix-ups</h2>
+  <div class="grid">
+    <div class="card"><h3>Past simple or present perfect?</h3><p style="margin:0 0 6px">Is there a finished time (yesterday, in 2020, last week)? → <b>past simple</b>. No time, or the time isn't finished (today, this year, ever)? → <b>present perfect</b>.</p><ul class="clean"><li><span class="ok">I saw that movie last week.</span></li><li><span class="ok">I've seen that movie.</span> (no time)</li><li><span class="no">I have seen it yesterday.</span></li></ul></div>
+    <div class="card"><h3>Present simple or continuous?</h3><p style="margin:0 0 6px">Always true or a habit → <b>simple</b>. Right now or just for now → <b>continuous</b>.</p><ul class="clean"><li>I <b>work</b> in a bank. (my job)</li><li>I'<b>m working</b> from home this week. (temporary)</li><li>Some verbs don't use -ing: <span class="ok">I know</span> · <span class="no">I'm knowing</span> (also: like, love, want, need, understand, believe)</li></ul></div>
+    <div class="card"><h3>for or since?</h3><p style="margin:0 0 6px"><b>for</b> + an amount of time · <b>since</b> + the starting point.</p><ul class="clean"><li>I've lived here <b>for</b> 3 years.</li><li>I've lived here <b>since</b> 2022.</li><li><span class="no">I live here since 2022.</span> → <span class="ok">I've lived here since 2022.</span></li></ul></div>
+  </div>
   <div class="note dismissible"><b>Be going to + verb</b> is the other future you'll use all the time. Use it for plans you already decided: <i>I'm going to study tonight.</i> <span class="es">Will es más para decisiones en el momento: “I'll help you!”</span></div>
 </section>
 
@@ -5230,7 +5270,7 @@ document.addEventListener("click",e=>{ if(e.target.closest("#hdrWord")){ const f
 document.addEventListener("click",e=>{ const a=e.target.closest("a.brand"); if(!a||e.metaKey||e.ctrlKey||e.shiftKey) return; e.preventDefault(); e.stopPropagation(); try{ localStorage.setItem("eep-view","notes"); }catch(er){} history.replaceState(null,"",location.pathname); location.reload(); },true);
 </script>
 
-<script src="js/h-7966c0e6671a.js"></script>
+<script src="js/h-9a426fd3ed43.js"></script>
 
 <script>document.addEventListener("click",e=>{ const b=e.target.closest("[data-vsetgo]"); if(!b) return; e.preventDefault(); if(typeof window.csVocSet==="function") window.csVocSet(b.dataset.vsetgo); });</script>
 
@@ -5392,6 +5432,167 @@ document.addEventListener("click",e=>{ const a=e.target.closest("a.brand"); if(!
   </div>
   <div class="note dismissible">If it's still true, you don't have to change the tense: <i>She said she <b>lives</b> in Santiago</i> (she still does). In conversation, this is very common.</div>
 </section>
+<section class="view" id="v-articles" hidden>
+  <h1><em>A, an, the</em> or nothing</h1>
+  <p class="lede">Articles are tiny, but they're one of the most common mistakes for Spanish speakers. Most of the time, Spanish uses <i>el / la / los / las</i> where English uses <b>nothing</b>.</p>
+  <div class="in-short"><span class="is-tag">In short</span><div><b>a / an</b> = one, any, the first time you mention it · <b>the</b> = the one we both know · <b>nothing</b> = things in general: <i>I love dogs</i>, <i>Life is short</i>.</div></div>
+  <div class="grid">
+    <div class="card"><span class="tag">a / an</span><h3 style="margin-top:10px">One, any, new information</h3><ul class="clean"><li>I have <b>a</b> dog. <span class="es">(the first time you mention it)</span></li><li>She's <b>an</b> engineer. <span class="es">(jobs always need a / an)</span></li><li>Can you get me <b>a</b> coffee?</li></ul><p class="muted" style="margin:6px 0 0"><b>an</b> before a vowel <i>sound</i>: an apple, an hour · <b>a</b> university, a European city</p></div>
+    <div class="card"><span class="tag">the</span><h3 style="margin-top:10px">The one we both know</h3><ul class="clean"><li>I have a dog. <b>The</b> dog is called Max. <span class="es">(already mentioned)</span></li><li>Can you close <b>the</b> door? <span class="es">(the one here)</span></li><li><b>The</b> sun, <b>the</b> internet, <b>the</b> president <span class="es">(there's only one)</span></li></ul></div>
+    <div class="card"><span class="tag">nothing</span><h3 style="margin-top:10px">Things in general</h3><ul class="clean"><li>I love <b>dogs</b>. <span class="es">(me encantan los perros)</span></li><li><b>Life</b> is short. · <b>Money</b> isn't everything.</li><li>I'm learning <b>English</b>. <span class="es">(languages, sports, meals, subjects)</span></li></ul></div>
+  </div>
+  <h2>Nothing or the? The quick list</h2>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>No article</th><th>With <i>the</i></th></tr></thead>
+    <tbody>
+      <tr><td>go to <b>work</b>, to <b>bed</b>, to <b>school</b>, <b>home</b></td><td>go to <b>the</b> office, <b>the</b> bank, <b>the</b> doctor, <b>the</b> gym</td></tr>
+      <tr><td>have <b>breakfast</b>, <b>lunch</b>, <b>dinner</b></td><td><b>the</b> dinner was amazing <span class="es">(a specific one)</span></td></tr>
+      <tr><td>play <b>football</b>, <b>tennis</b></td><td>play <b>the</b> guitar, <b>the</b> piano</td></tr>
+      <tr><td><b>Chile</b>, <b>Santiago</b>, <b>Mount Everest</b>, <b>Lake Titicaca</b></td><td><b>the</b> United States, <b>the</b> UK, <b>the</b> Andes, <b>the</b> Pacific</td></tr>
+      <tr><td><b>next</b> week, <b>last</b> year, <b>on</b> Monday</td><td>in <b>the</b> morning, <b>the</b> weekend, <b>the</b> 90s</td></tr>
+      <tr><td>by <b>car</b>, by <b>bus</b></td><td>on <b>the</b> bus, in <b>the</b> car</td></tr>
+    </tbody></table></div>
+  <div class="note warn dismissible"><span class="no">The life is hard.</span> → <span class="ok">Life is hard.</span> · <span class="no">I like the music.</span> (in general) → <span class="ok">I like music.</span> · <span class="no">She is teacher.</span> → <span class="ok">She's a teacher.</span></div>
+  <div class="note dismissible">When you're not sure, ask yourself: <b>am I talking about this specific one, or about all of them in general?</b> In general → no article.</div>
+</section>
+
+<section class="view" id="v-questions" hidden>
+  <h1>Making <em>questions</em></h1>
+  <p class="lede">In Spanish you can ask a question just with your voice. In English you need a <b>helper verb</b> before the subject, almost every time.</p>
+  <div class="in-short"><span class="is-tag">In short</span><div><b>(Question word) + helper + subject + verb</b>: <i>Where <b>do</b> you live?</i> · With <b>be</b>, just flip it: <i>Are you ok?</i> · If the question word is the subject, no helper: <i>Who called?</i></div></div>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>Question word</th><th>Helper</th><th>Subject</th><th>Verb</th><th></th></tr></thead>
+    <tbody>
+      <tr><td>Where</td><td><b>do</b></td><td>you</td><td>work</td><td>?</td></tr>
+      <tr><td>What</td><td><b>does</b></td><td>she</td><td>do</td><td>?</td></tr>
+      <tr><td>When</td><td><b>did</b></td><td>they</td><td>arrive</td><td>?</td></tr>
+      <tr><td>How long</td><td><b>have</b></td><td>you</td><td>lived here</td><td>?</td></tr>
+      <tr><td>What</td><td><b>are</b></td><td>you</td><td>doing</td><td>?</td></tr>
+      <tr><td>—</td><td><b>Can</b></td><td>you</td><td>help me</td><td>?</td></tr>
+    </tbody></table></div>
+  <h2>Three tricks</h2>
+  <div class="grid">
+    <div class="card"><span class="tag">Subject questions</span><h3 style="margin-top:10px">Who / what did it? No helper</h3><p style="margin:0 0 6px">When <b>who</b> or <b>what</b> is the one doing the action, use the normal order.</p><ul class="clean"><li><span class="ok">Who called you?</span> · <span class="no">Who did call you?</span></li><li><span class="ok">What happened?</span> · <span class="no">What did happen?</span></li><li>Compare: <b>Who did you call?</b> (you called someone)</li></ul></div>
+    <div class="card"><span class="tag">Indirect questions</span><h3 style="margin-top:10px">More polite: normal order</h3><p style="margin:0 0 6px">After <i>Do you know…</i>, <i>Can you tell me…</i>, <i>I wonder…</i>, the question goes back to normal order. No <i>do / does / did</i>.</p><ul class="clean"><li>Where <b>is the bank</b>? → Do you know where <b>the bank is</b>?</li><li>What time <b>does it start</b>? → Can you tell me what time <b>it starts</b>?</li><li>Yes / no question → use <b>if</b>: <i>Do you know <b>if</b> she's coming?</i></li></ul></div>
+    <div class="card"><span class="tag">Question tags</span><h3 style="margin-top:10px">…, right? · …, isn't it?</h3><p style="margin:0 0 6px">To check something or keep the conversation going. Positive sentence → negative tag, and the other way round.</p><ul class="clean"><li>It's cold, <b>isn't it</b>?</li><li>You don't eat meat, <b>do you</b>?</li><li>Easy version for any sentence: <b>…, right?</b></li></ul></div>
+  </div>
+  <h2>Question words</h2>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>Word</th><th>Español</th><th>Example</th></tr></thead>
+    <tbody>
+      <tr><td><b>what / which</b></td><td>qué / cuál</td><td><b>What</b> do you do? · <b>Which</b> one do you want? <span class="es">(from a few options)</span></td></tr>
+      <tr><td><b>how much / how many</b></td><td>cuánto / cuántos</td><td><b>How much</b> is it? · <b>How many</b> people came?</td></tr>
+      <tr><td><b>how long</b></td><td>cuánto tiempo</td><td><b>How long</b> have you lived here?</td></tr>
+      <tr><td><b>how often</b></td><td>cada cuánto</td><td><b>How often</b> do you exercise?</td></tr>
+      <tr><td><b>whose</b></td><td>de quién</td><td><b>Whose</b> phone is this?</td></tr>
+      <tr><td><b>what … like?</b></td><td>¿cómo es…?</td><td><b>What</b>'s your boss <b>like</b>? <span class="es">(personality)</span> · <b>How</b> is your boss? <span class="es">(how is he doing)</span></td></tr>
+      <tr><td><b>what … for?</b></td><td>¿para qué?</td><td><b>What</b> is this button <b>for</b>?</td></tr>
+    </tbody></table></div>
+  <div class="note warn dismissible"><span class="no">Where you live?</span> → <span class="ok">Where do you live?</span> · <span class="no">How is it called?</span> → <span class="ok">What is it called?</span> · <span class="no">Do you know where is the bank?</span> → <span class="ok">Do you know where the bank is?</span></div>
+</section>
+
+<section class="view" id="v-edjing" hidden>
+  <h1><em>Bored or boring?</em> -ed vs -ing adjectives</h1>
+  <p class="lede">Same word, two endings, very different meanings. One of the classic mix-ups (and <i>I'm boring</i> is not what you want to say!).</p>
+  <div class="in-short"><span class="is-tag">In short</span><div><b>-ed</b> = how you <b>feel</b> (I'm bored = estoy aburrido) · <b>-ing</b> = what <b>causes</b> the feeling (the class is boring = es aburrida).</div></div>
+  <div class="grid two">
+    <div class="card"><span class="tag">-ed</span><h3 style="margin-top:10px">How a person feels</h3><ul class="clean"><li>I'm <b>bored</b>. <span class="es">(estoy aburrido)</span></li><li>She was <b>surprised</b>.</li><li>I'm <b>interested</b> in art.</li></ul></div>
+    <div class="card"><span class="tag">-ing</span><h3 style="margin-top:10px">The thing or person that causes it</h3><ul class="clean"><li>This movie is <b>boring</b>. <span class="es">(es aburrida)</span></li><li>The news was <b>surprising</b>.</li><li>Art is <b>interesting</b>.</li></ul></div>
+  </div>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>I feel… (-ed)</th><th>It is… (-ing)</th><th>Español</th></tr></thead>
+    <tbody>
+      <tr><td>bored</td><td>boring</td><td>aburrido / aburridor</td></tr>
+      <tr><td>interested</td><td>interesting</td><td>interesado / interesante</td></tr>
+      <tr><td>tired</td><td>tiring</td><td>cansado / agotador</td></tr>
+      <tr><td>excited</td><td>exciting</td><td>emocionado / emocionante</td></tr>
+      <tr><td>confused</td><td>confusing</td><td>confundido / confuso</td></tr>
+      <tr><td>embarrassed</td><td>embarrassing</td><td>avergonzado / vergonzoso</td></tr>
+      <tr><td>annoyed</td><td>annoying</td><td>molesto / molesto, que molesta</td></tr>
+      <tr><td>frustrated</td><td>frustrating</td><td>frustrado / frustrante</td></tr>
+      <tr><td>worried</td><td>worrying</td><td>preocupado / preocupante</td></tr>
+      <tr><td>amazed</td><td>amazing</td><td>asombrado / increíble</td></tr>
+      <tr><td>relaxed</td><td>relaxing</td><td>relajado / relajante</td></tr>
+      <tr><td>disappointed</td><td>disappointing</td><td>decepcionado / decepcionante</td></tr>
+      <tr><td>overwhelmed</td><td>overwhelming</td><td>abrumado / abrumador</td></tr>
+    </tbody></table></div>
+  <div class="note warn dismissible"><span class="no">I'm boring in class.</span> → <span class="ok">I'm bored in class.</span> · <span class="no">I'm very interesting in music.</span> → <span class="ok">I'm very interested in music.</span> A person can be <i>boring</i> or <i>interesting</i>, but then you're describing their personality!</div>
+</section>
+
+<section class="view" id="v-wish" hidden>
+  <h1><em>Wish</em> and if only</h1>
+  <p class="lede">Use <b>wish</b> to talk about things you'd like to be different, now or in the past. The trick: the verb goes <b>one step back</b> in time.</p>
+  <div class="in-short"><span class="is-tag">In short</span><div><b>wish + past</b> = now (I wish I <b>had</b> more time) · <b>wish + had done</b> = regrets about the past (I wish I <b>had studied</b>) · <b>wish + would</b> = you want someone to change (I wish you <b>would</b> listen).</div></div>
+  <div class="grid">
+    <div class="card"><span class="tag">wish + past simple</span><h3 style="margin-top:10px">About now</h3><p style="margin:0 0 6px"><span class="es">ojalá tuviera, me gustaría que…</span></p><ul class="clean"><li>I wish I <b>had</b> a car. (I don't)</li><li>I wish I <b>could</b> speak French. (I can't)</li><li>I wish it <b>were</b> Friday. (were for everyone)</li></ul></div>
+    <div class="card"><span class="tag">wish + past perfect</span><h3 style="margin-top:10px">Regrets about the past</h3><p style="margin:0 0 6px"><span class="es">ojalá hubiera…</span></p><ul class="clean"><li>I wish I <b>had studied</b> more.</li><li>I wish I <b>hadn't said</b> that.</li><li>She wishes she <b>had taken</b> the job.</li></ul></div>
+    <div class="card"><span class="tag">wish + would</span><h3 style="margin-top:10px">Someone else should change</h3><p style="margin:0 0 6px">A complaint, a little annoyed.</p><ul class="clean"><li>I wish you <b>would</b> stop talking.</li><li>I wish it <b>would</b> stop raining.</li><li class="es">Not about yourself: <i>I wish I would</i> ✗</li></ul></div>
+  </div>
+  <h2>Similar ways to say it</h2>
+  <div class="grid two">
+    <div class="card"><h3>If only…</h3><p style="margin:0 0 6px">Same grammar as <i>wish</i>, but stronger.</p><ul class="clean"><li><b>If only</b> I had more time!</li><li><b>If only</b> I had listened to you.</li></ul></div>
+    <div class="card"><h3>hope vs wish</h3><p style="margin:0 0 6px"><b>hope</b> = it's possible (normal tenses) · <b>wish</b> = it's not real.</p><ul class="clean"><li>I <b>hope</b> you pass the exam! <span class="es">(espero que)</span></li><li>I <b>wish</b> I had passed. <span class="es">(but I didn't)</span></li><li>Wishes for someone: <b>I wish you</b> a happy birthday.</li></ul></div>
+  </div>
+  <div class="note warn dismissible"><span class="no">I wish I can go.</span> → <span class="ok">I wish I could go.</span> · <span class="no">I wish you pass the exam.</span> → <span class="ok">I hope you pass the exam.</span></div>
+</section>
+
+<section class="view" id="v-relative" hidden>
+  <h1>Relative clauses: <em>who, which, that</em></h1>
+  <p class="lede">Use them to join two ideas and say <b>which person or thing</b> you mean. In Spanish it's almost always <i>que</i>; in English it depends.</p>
+  <div class="in-short"><span class="is-tag">In short</span><div><b>who</b> = people · <b>which</b> = things · <b>that</b> = people or things (most common in conversation) · <b>where</b> = places · <b>whose</b> = of who.</div></div>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>Word</th><th>For</th><th>Example</th></tr></thead>
+    <tbody>
+      <tr><td><b>who</b></td><td>people</td><td>The woman <b>who</b> lives next door is a doctor.</td></tr>
+      <tr><td><b>which</b></td><td>things, animals</td><td>The app <b>which</b> I use is free.</td></tr>
+      <tr><td><b>that</b></td><td>people or things</td><td>The movie <b>that</b> we saw was great.</td></tr>
+      <tr><td><b>where</b></td><td>places</td><td>That's the café <b>where</b> we met.</td></tr>
+      <tr><td><b>when</b></td><td>times</td><td>I remember the day <b>when</b> I started.</td></tr>
+      <tr><td><b>whose</b></td><td>possession <span class="es">(cuyo)</span></td><td>That's the guy <b>whose</b> car got stolen.</td></tr>
+    </tbody></table></div>
+  <h2>Good to know</h2>
+  <div class="grid">
+    <div class="card"><span class="tag">You can drop it</span><h3 style="margin-top:10px">When it's the object</h3><p style="margin:0 0 6px">If a new subject comes right after <i>who / which / that</i>, you can leave it out. Natives do this all the time.</p><ul class="clean"><li>The book (<b>that</b>) I'm reading is long.</li><li>The people (<b>who</b>) I met were nice.</li><li>But not here: The man <b>who</b> called you… (who is the subject)</li></ul></div>
+    <div class="card"><span class="tag">Prepositions</span><h3 style="margin-top:10px">They go at the end</h3><p style="margin:0 0 6px">In everyday English, the preposition stays with its verb, at the end.</p><ul class="clean"><li>The people I work <b>with</b> are great.</li><li>That's the song I was talking <b>about</b>.</li><li class="es">(more formal: the people with whom I work)</li></ul></div>
+    <div class="card"><span class="tag">Extra information</span><h3 style="margin-top:10px">With commas: no that</h3><p style="margin:0 0 6px">When the clause just adds extra info, use commas and <b>who / which</b>, never <i>that</i>.</p><ul class="clean"><li>My sister, <b>who</b> lives in Spain, is visiting.</li><li>He failed the exam, <b>which</b> surprised everyone.</li></ul></div>
+  </div>
+  <div class="note warn dismissible">Don't repeat the subject: <span class="no">The man who he called you</span> → <span class="ok">The man who called you</span> · <span class="no">The house that I live in it</span> → <span class="ok">The house I live in</span></div>
+</section>
+
+<section class="view" id="v-causative" hidden>
+  <h1><em>Make, let, have</em> and get someone to…</h1>
+  <p class="lede">Four ways to say that someone causes, allows or asks for an action. Watch out: some take <b>to</b>, some don't.</p>
+  <div class="in-short"><span class="is-tag">In short</span><div><b>make</b> someone do = force · <b>let</b> someone do = allow · <b>have</b> someone do = ask (a service) · <b>get</b> someone <b>to</b> do = convince. Only <b>get</b> takes <b>to</b>.</div></div>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>Verb</th><th>Means</th><th>Pattern</th><th>Example</th></tr></thead>
+    <tbody>
+      <tr><td><b>make</b></td><td>force, cause <span class="es">(hacer que, obligar)</span></td><td>make + person + verb</td><td>My boss <b>made me work</b> late. · That movie <b>made me cry</b>.</td></tr>
+      <tr><td><b>let</b></td><td>allow <span class="es">(dejar)</span></td><td>let + person + verb</td><td>My parents <b>let me stay</b> out late. · <b>Let me know</b>!</td></tr>
+      <tr><td><b>have</b></td><td>ask someone to do it for you <span class="es">(mandar a hacer)</span></td><td>have + person + verb</td><td>I'll <b>have my assistant send</b> it.</td></tr>
+      <tr><td><b>get</b></td><td>convince <span class="es">(conseguir que)</span></td><td>get + person + <b>to</b> + verb</td><td>I <b>got him to help</b> me.</td></tr>
+    </tbody></table></div>
+  <h2>Have something done</h2>
+  <div class="grid two">
+    <div class="card"><span class="tag">have / get + thing + participle</span><h3 style="margin-top:10px">Someone does it for you</h3><p style="margin:0 0 6px">The Spanish <i>me corté el pelo</i> (but you didn't cut it yourself).</p><ul class="clean"><li>I <b>had my hair cut</b>. · I <b>got my hair cut</b>.</li><li>We're <b>having the kitchen painted</b>.</li><li>I need to <b>get my car fixed</b>.</li></ul></div>
+    <div class="card"><span class="tag">Passive with make</span><h3 style="margin-top:10px">Here, to comes back</h3><ul class="clean"><li>They <b>made me wait</b>. → I <b>was made to wait</b>.</li><li>With <b>let</b>, use <b>be allowed to</b>: <i>I wasn't allowed to go.</i></li></ul></div>
+  </div>
+  <div class="note warn dismissible"><span class="no">He made me to laugh.</span> → <span class="ok">He made me laugh.</span> · <span class="no">Let me to explain.</span> → <span class="ok">Let me explain.</span> · <span class="no">I cut my hair.</span> (at the hairdresser) → <span class="ok">I got my hair cut.</span></div>
+</section>
+
+<section class="view" id="v-saytell" hidden>
+  <h1><em>Say, tell, speak</em> or talk</h1>
+  <p class="lede">Four verbs for <i>decir</i> and <i>hablar</i>. The difference is mostly about <b>what comes after</b> them.</p>
+  <div class="in-short"><span class="is-tag">In short</span><div><b>say</b> + words (say hi) · <b>tell</b> + a person (tell me) · <b>speak</b> = a language, formal · <b>talk</b> = have a conversation (talk to / about).</div></div>
+  <div class="grid two">
+    <div class="card"><span class="tag">say</span><h3 style="margin-top:10px">The words someone says</h3><ul class="clean"><li>She <b>said</b> “hello”.</li><li>He <b>said</b> (that) he was tired.</li><li><b>say</b> something <b>to</b> someone: <i>What did you say to her?</i></li><li>say hi, say sorry, say yes / no, say goodbye</li></ul></div>
+    <div class="card"><span class="tag">tell</span><h3 style="margin-top:10px">Always a person after it</h3><ul class="clean"><li><b>Tell me</b> about your day.</li><li>She <b>told him</b> the truth.</li><li>tell a story, tell a joke, tell a lie, tell the time, tell the truth</li><li>Orders: <i>He <b>told me to</b> wait.</i></li></ul></div>
+    <div class="card"><span class="tag">speak</span><h3 style="margin-top:10px">Languages, formal, one person talking</h3><ul class="clean"><li>I <b>speak</b> Spanish and English.</li><li>Can I <b>speak to</b> the manager?</li><li>She <b>spoke</b> at the conference.</li><li>Could you <b>speak up</b>? (louder)</li></ul></div>
+    <div class="card"><span class="tag">talk</span><h3 style="margin-top:10px">A conversation</h3><ul class="clean"><li>We <b>talked</b> for hours.</li><li>I need to <b>talk to</b> you.</li><li>What are you <b>talking about</b>?</li><li>talk things through, small talk</li></ul></div>
+  </div>
+  <div class="note warn dismissible"><span class="no">Say me the answer.</span> → <span class="ok">Tell me the answer.</span> · <span class="no">He told that he was busy.</span> → <span class="ok">He said that he was busy.</span> · <span class="no">I talk English.</span> → <span class="ok">I speak English.</span></div>
+  <div class="note dismissible">Reporting what someone said? See <button class="foot-link" type="button" data-go="reported">Reported speech</button>.</div>
+</section>
+
 
 <!-- ============ BACKUP ============ -->
 
@@ -5729,6 +5930,27 @@ document.addEventListener("click",e=>{ const a=e.target.closest("a.brand"); if(!
     <div class="field"><label for="c2r">Rest</label><input id="c2r" type="text" value="at home" style="width:130px" autocomplete="off"></div>
   </div>
   <div class="grid two" id="condOut"></div>
+  <h2>Mixed conditionals</h2>
+  <p class="muted" style="margin-top:-4px">When the if part and the result happen at different times.</p>
+  <div class="grid two">
+    <div class="card cond"><h3>Past action → present result</h3><div class="formula">If + had done, would + verb</div><ul class="clean"><li>If I <b>had studied</b> medicine, I<b>'d be</b> a doctor now.</li><li>If we <b>hadn't missed</b> the flight, we<b>'d be</b> in Lima right now.</li></ul></div>
+    <div class="card cond"><h3>Present situation → past result</h3><div class="formula">If + past, would have done</div><ul class="clean"><li>If I <b>spoke</b> French, I<b>'d have applied</b> for that job.</li><li>If she <b>weren't</b> so shy, she<b>'d have said</b> something.</li></ul></div>
+  </div>
+  <h2>Other ways to say “if”</h2>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>Word</th><th>Means</th><th>Example</th></tr></thead>
+    <tbody>
+      <tr><td><b>unless</b></td><td>if… not <span class="es">a menos que</span></td><td>I'll go <b>unless</b> it rains. (= if it doesn't rain)</td></tr>
+      <tr><td><b>as long as</b></td><td>only if <span class="es">siempre que, mientras</span></td><td>You can stay <b>as long as</b> you're quiet.</td></tr>
+      <tr><td><b>in case</b></td><td>because maybe <span class="es">por si acaso</span></td><td>Take an umbrella <b>in case</b> it rains.</td></tr>
+      <tr><td><b>even if</b></td><td>it doesn't matter if <span class="es">aunque</span></td><td>I'll go <b>even if</b> it rains.</td></tr>
+      <tr><td><b>otherwise</b></td><td>if not <span class="es">si no</span></td><td>Hurry up, <b>otherwise</b> we'll be late.</td></tr>
+      <tr><td><b>what if…?</b></td><td>imagine <span class="es">¿y si…?</span></td><td><b>What if</b> it doesn't work?</td></tr>
+    </tbody></table></div>
+  <div class="grid two">
+    <div class="card"><span class="tag">If I were you</span><h3 style="margin-top:10px">Giving advice</h3><p style="margin:0 0 6px">In imaginary conditionals, <b>were</b> works for everyone, and it's the go-to for advice.</p><ul class="clean"><li><b>If I were you</b>, I'd take the job.</li><li>If she <b>were</b> here, she'd know what to do.</li></ul></div>
+    <div class="card"><span class="tag">would → 'd</span><h3 style="margin-top:10px">Sound natural</h3><p style="margin:0 0 6px">In conversation, shorten it: <b>I'd</b>, <b>you'd</b>, <b>we'd</b>. In the third conditional people say <b>would've</b> (sounds like “wouldah”).</p><ul class="clean"><li>I<b>'d</b> love to.</li><li>I <b>would've</b> called you.</li></ul></div>
+  </div>
   <div class="note dismissible">The <b>if</b> part can go first or second. If it goes first, use a comma: <i>If I have time, I'll call you.</i> · <i>I'll call you if I have time.</i></div>
   <div class="note warn dismissible"><b>Never</b> put <i>will</i> or <i>would</i> in the if part: <span class="ok">If I have time</span> · <span class="no">If I will have time</span></div>
 </section>
@@ -5846,6 +6068,32 @@ document.addEventListener("click",e=>{ const a=e.target.closest("a.brand"); if(!
   <div class="grid" id="silentGrid"></div>
   <h2>Sounds that change the meaning</h2>
   <div class="grid" id="pairsGrid"></div>
+  <h2>Words that change their stress</h2>
+  <div class="grid">
+    <div class="card"><h3>Same family, different stress</h3><ul class="clean"><li><b>PHO</b>tograph · pho<b>TO</b>grapher · photo<b>GRAPH</b>ic <button class="say" type="button" data-say="photograph, photographer, photographic" aria-label="Hear it">🔊</button></li><li>e<b>CON</b>omy · eco<b>NOM</b>ic <button class="say" type="button" data-say="economy, economic" aria-label="Hear it">🔊</button></li></ul></div>
+    <div class="card"><h3>Noun or verb?</h3><p style="margin:0 0 6px">Many two-syllable words: <b>noun</b> stress at the start, <b>verb</b> stress at the end.</p><ul class="clean"><li>a <b>RE</b>cord · to re<b>CORD</b> <button class="say" type="button" data-say="a record. to record" aria-label="Hear it">🔊</button></li><li>a <b>PRE</b>sent · to pre<b>SENT</b> <button class="say" type="button" data-say="a present. to present" aria-label="Hear it">🔊</button></li><li>an <b>OB</b>ject · to ob<b>JECT</b></li></ul></div>
+    <div class="card"><h3>The lazy vowel (schwa)</h3><p style="margin:0 0 6px">Syllables without stress often sound like a short, relaxed <b>“uh”</b>. It's the most common sound in English.</p><ul class="clean"><li>b<b>a</b>nana = buh-<b>NA</b>-nuh</li><li>to = tuh · for = fer · and = n</li></ul></div>
+  </div>
+  <h2>The th sounds</h2>
+  <div class="grid two">
+    <div class="card"><h3>Tongue between your teeth</h3><p style="margin:0 0 6px">Put the tip of your tongue <b>between your teeth</b> and blow. Not t, not s, not f.</p><ul class="clean"><li>Soft (no voice): <b>th</b>ink, <b>th</b>ree, mon<b>th</b> <button class="say" type="button" data-say="think, three, month" aria-label="Hear it">🔊</button></li><li>With voice: <b>th</b>is, <b>th</b>ey, mo<b>th</b>er <button class="say" type="button" data-say="this, they, mother" aria-label="Hear it">🔊</button></li></ul></div>
+    <div class="card"><h3>Practice line</h3><p style="margin:0">“<b>Th</b>ree <b>th</b>ousand <b>th</b>ank-you notes on <b>Th</b>ursday.” <button class="say" type="button" data-say="Three thousand thank-you notes on Thursday." aria-label="Hear it">🔊</button></p><p class="muted" style="margin:8px 0 0">-ed endings (worked, played, wanted) are in <a href="#verbs" data-go="verbs">Irregular verbs</a>.</p></div>
+  </div>
+  <h2>How people really talk</h2>
+  <p class="muted" style="margin-top:-4px">In fast, everyday speech, words join together. You don't have to talk like this, but knowing it helps you understand.</p>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>You hear</th><th>It means</th><th>Example</th></tr></thead>
+    <tbody>
+      <tr><td><b>gonna</b></td><td>going to</td><td>I'm <b>gonna</b> call you later.</td></tr>
+      <tr><td><b>wanna</b></td><td>want to</td><td>Do you <b>wanna</b> come?</td></tr>
+      <tr><td><b>gotta</b></td><td>have got to (have to)</td><td>I <b>gotta</b> go.</td></tr>
+      <tr><td><b>kinda / sorta</b></td><td>kind of / sort of</td><td>It's <b>kinda</b> cold.</td></tr>
+      <tr><td><b>lemme / gimme</b></td><td>let me / give me</td><td><b>Lemme</b> see. · <b>Gimme</b> a sec.</td></tr>
+      <tr><td><b>didja / wouldja</b></td><td>did you / would you</td><td><b>Didja</b> see that?</td></tr>
+      <tr><td><b>whatcha</b></td><td>what are you / what have you</td><td><b>Whatcha</b> doing?</td></tr>
+      <tr><td><b>shoulda / coulda</b></td><td>should have / could have</td><td>I <b>shoulda</b> told you.</td></tr>
+    </tbody></table></div>
+  <div class="note dismissible">Words also link: when one word ends in a consonant and the next starts with a vowel, they sound like one word. <i>an apple</i> = “anapple” · <i>pick it up</i> = “pi-ki-tup” <button class="say" type="button" data-say="pick it up" aria-label="Hear it">🔊</button></div>
   <div class="note dismissible">The voice comes from your browser, so it can sound a little robotic. For real people saying a word, search it on <a href="https://youglish.com" target="_blank" rel="noopener">YouGlish ↗</a>.</div>
 </section>
 
@@ -5956,7 +6204,7 @@ document.addEventListener("click",e=>{ const a=e.target.closest("a.brand"); if(!
 <div class="pr-panel" data-pp="vset" hidden><button class="pr-back" type="button" data-prback><span aria-hidden="true">←</span> <span class="pr-back-t">All practice</span></button><h1 id="vsetTitle">Vocabulary</h1><div id="vsetArea"></div></div>
 <div class="pr-panel" data-pp="ps" hidden><button class="pr-back" type="button" data-prback><span aria-hidden="true">←</span> <span class="pr-back-t">All practice</span></button><h1 id="psTitle"><em>Past simple</em></h1><p class="lede">Short stages, from easy to harder. Each round has 10 questions: first you choose the answer, then you write it. Get 7/10 to open the next stage.<span class="esb">Etapas cortas, de fácil a más difícil. Saca 7/10 para abrir la siguiente.</span></p><div id="psArea"></div></div>
 <div class="pr-panel" data-pp="mis" hidden><button class="pr-back" type="button" data-prback><span aria-hidden="true">←</span> <span class="pr-back-t">All practice</span></button><h1><em>My mistakes</em></h1><p class="lede">The grammar questions you missed, saved so you can practice them again.</p><div id="misArea"></div></div>
-<div class="pr-panel" data-pp="flash" hidden><button class="pr-back" type="button" data-prback><span aria-hidden="true">←</span> <span class="pr-back-t">All practice</span></button><h1><em>Flashcards</em></h1><p class="lede">Flip each card and tell it if you knew the word: the ones you miss come back sooner, so you spend your time on the hard ones. A word with more than one use gets a card for each (the tag says which: noun, verb…).</p><div class="card flash-wrap" style="max-width:560px">
+<div class="pr-panel" data-pp="flash" hidden><button class="pr-back" type="button" data-prback><span aria-hidden="true">←</span> <span class="pr-back-t">All practice</span></button><h1><em>Flashcards</em></h1><p class="lede">Flip each card and tell it if you knew the word. The ones you miss come back right away; the ones you know come back days later, right before you’d forget them (spaced repetition). Do the cards due today and you’re done. A word with more than one use gets a card for each (the tag says which: noun, verb…).</p><div class="card flash-wrap" style="max-width:560px">
     <div id="fcEmpty" hidden><p style="margin:0 0 10px">You don't have any words yet. Save a few on your <b>Home</b> page and they'll show up here as flashcards.</p><button class="pill-btn pill-green" type="button" data-go="notes">Go to Home</button></div>
     <div class="fc-howslot" data-fchow="words"></div><div class="fc-set" role="group" aria-label="Which words to practice"><span class="fc-set-l">Which words?</span><button type="button" data-fcset="all">All</button><button type="button" data-fcset="today">Today&#39;s 5</button><button type="button" data-fcset="new20">Newest 20</button><button type="button" data-fcset="week">This week</button><button type="button" data-fcset="hard">Hard ones</button><button type="button" data-fcset="pick">My pick <span id="fcPickN"></span></button></div>
     <div id="fcSetEmpty" class="fc-set-empty" hidden></div>
@@ -6081,7 +6329,7 @@ document.addEventListener("click",e=>{ const a=e.target.closest("a.brand"); if(!
       <div class="wl-card"><span class="wl-ico" aria-hidden="true">✏️</span><b>Class notes</b><span>Write in class; Hibi finds the new words.</span></div>
       <div class="wl-card"><span class="wl-ico" aria-hidden="true">🔀</span><b>Other uses</b><span>Words with more than one use get little pills on top of their card. Each use is already part of your word.</span></div>
       <div class="wl-card"><span class="wl-ico" aria-hidden="true">🌳</span><b>Word family</b><span>See a word's other forms, then <b>Try them all</b> in one sentence.</span></div>
-      <div class="wl-card"><span class="wl-ico" aria-hidden="true">🃏</span><b>Flashcards</b><span>The ones you miss come back sooner. Every use of a word gets its own card.</span></div>
+      <div class="wl-card"><span class="wl-ico" aria-hidden="true">🃏</span><b>Flashcards</b><span>Spaced repetition: the ones you miss come back soon, the ones you know come back days later. Every use of a word gets its own card.</span></div>
     </div>
   </div>
 
@@ -6149,10 +6397,10 @@ document.addEventListener("click",e=>{ const a=e.target.closest("a.brand"); if(!
   <div class="note-actions"><button class="pill-btn pill-green" type="submit">Save word</button><span class="count kbd-hint">Enter saves · Esc closes</span></div>
 </form>
 
-<script src="js/h-dbdf82cbf26c.js"></script>
+<script src="js/h-92c94280e3d3.js"></script>
 <script>
 /* ---- a newer Hibi is online: refresh quietly when it's safe, or offer a button ---- */
-(function(){ const BUILD="20261203110424"; let hiddenAt=0, shown=false;
+(function(){ const BUILD="20261203111945"; let hiddenAt=0, shown=false;
   const busy=()=>!!(window.__csBusy&&window.__csBusy());
   async function latest(){ try{ const r=await fetch("version.json?t="+Date.now(),{cache:"no-store"}); if(!r.ok) return null; const j=await r.json(); return j&&j.v||null; }catch(e){ return null; } }
   function offer(){ if(shown) return; shown=true; const b=document.createElement("div"); b.className="cs-upd"; b.setAttribute("role","status");
@@ -6572,7 +6820,7 @@ document.addEventListener("click",e=>{ const b=e.target.closest("[data-ppet]"); 
 (function(){
   const K="ncs-fchow", shut=()=>{ try{ return localStorage.getItem(K)==="1"; }catch(e){ return false; } };
   const steps={
-    words:["<b>Before you flip</b>, try to remember the meaning. Say it out loud or in your head.","<b>Tap the card</b> to flip it and check.","<b>Be honest:</b> tap ✓ <b>I knew it</b> only if you got it without peeking. If you weren't sure, tap ✗ <b>Didn't know</b>.","Words you don't know come back a few cards later. After ✓ <b>3 times in a row</b>, a word counts as <b>learned</b>.","A word with more than one use gets a card for each. On the back, tap <b>🔀 Other uses</b> to see the rest.","Tip: tap <b>Start in Spanish</b> to practice saying the word in English."],
+    words:["<b>Before you flip</b>, try to remember the meaning. Say it out loud or in your head.","<b>Tap the card</b> to flip it and check.","<b>Be honest:</b> tap ✓ <b>I knew it</b> only if you got it without peeking. If you weren't sure, tap ✗ <b>Didn't know</b>.","Words you don't know come back a few cards later. Words you know come back <b>later and later</b> (tomorrow, in 3 days, a week, two weeks, a month), right before you'd forget them. That's called <b>spaced repetition</b>.","<b>📅 To review today</b> shows how many cards are waiting. When it says <b>✅ All caught up</b>, you're done for the day (you can keep practicing if you want). After ✓ <b>3 times</b>, a word counts as <b>learned</b>.","A word with more than one use gets a card for each. On the back, tap <b>🔀 Other uses</b> to see the rest.","Tip: tap <b>Start in Spanish</b> to practice saying the word in English."],
     irr:["<b>Before you flip</b>, say the <b>past simple</b> and <b>past participle</b> out loud (go → went → gone).","<b>Tap the card</b> to flip it and check. Tap 🔊 Listen to hear it.","<b>Be honest:</b> tap ✓ <b>I knew it</b> only if you got both forms right. Otherwise tap ✗ <b>Didn't know</b>.","Verbs you miss go to 📌 <b>Review</b>. After ✓ <b>3 times in a row</b>, you know that verb."]
   };
   window.__fcHow=k=>`<details class="fc-how"${shut()?"":" open"}><summary>💡 How to use flashcards</summary><ol>${(steps[k]||steps.words).map(x=>`<li>${x}</li>`).join("")}</ol><p class="fc-how-tip">A few minutes every day works better than one long session.</p></details>`;
@@ -6648,7 +6896,7 @@ document.addEventListener("click",e=>{ const b=e.target.closest("[data-ppet]"); 
   addEventListener("scroll",()=>{ if(innerWidth>700) return; d.classList.add("cs-scrolling"); clearTimeout(t); t=setTimeout(()=>d.classList.remove("cs-scrolling"),900); },{passive:true});
 })();
 </script><script src="js/h-8a200ea00d7d.js"></script>
-<script type="module" src="m-4fbdbc45751f.js"></script>
+<script type="module" src="m-495d3b32a99b.js"></script>
 <script>
 /* live board: which cards get "+ My notebook" */
 (function(){
