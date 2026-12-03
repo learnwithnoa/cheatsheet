@@ -200,4 +200,7 @@ if 'lb-addpop' not in s:
 })();
 </script>
 '''+s[_j:]
+# Dec 3 2026 (Noa): no "0 stories" badge when a board has nothing to count (input-only boards)
+_b='<div class="lb-badge"><b>${n}</b><span>${esc(b.countLabel||L("ideas","ideas"))}</span></div>'
+if s.count(_b)==1: s=s.replace(_b,'${n?`'+_b+'`:""}')
 open(p,"w",encoding="utf-8").write(s)

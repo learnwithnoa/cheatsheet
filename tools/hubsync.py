@@ -323,7 +323,9 @@ def res_detect(s):
     t = _recent_text(s); out = []
     if "fabulang" in t: out.append("fabulang")
     if re.search(r"chatter ?box", t): out.append("chatterbox")
-    if "simplified" in t or ("culips" in t and not re.search(r"chatter ?box", t)): out.append("simplified")
+    adv = bool(re.match(r"(b2|c1|c2)", str(s.get("level") or "").strip(), re.I))   # Dec 3 2026: plain "Culips" = Chatterbox for B2 and up
+    if "simplified" in t: out.append("simplified")
+    elif "culips" in t and not re.search(r"chatter ?box", t): out.append("chatterbox" if adv else "simplified")
     if re.search(r"ideas\.?\s?ted|ted ideas", t): out.append("tedideas")
     if re.search(r"ted talk|\bted\.com/talks", t): out.append("tedtalks")
     if "slow english" in t or s.get("slowUrl"): out.append("slow")

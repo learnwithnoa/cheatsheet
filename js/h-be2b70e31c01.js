@@ -102,6 +102,8 @@
   function lesFinish(L,p){ const tot=lesTotal(L), sc=lesScore(L,p);
     if(tot&&sc===tot&&!p.done){ p.done=true; setTimeout(()=>{ try{ if(window.csBuddy&&window.csBuddy.treat) window.csBuddy.treat(5,"🎉 You finished every exercise!"); else if(window.toast) window.toast("🎉 You finished every exercise!"); }catch(e){} },300); }
     lsave(L.id,p); const y=window.scrollY; render(); window.scrollTo(0,y); }
+  /* Dec 3 2026 (Noa): tapping "My coaching" in the menu while a lesson or the English Map is open goes back to the main My coaching page */
+  document.addEventListener("click",e=>{ if(!e.target.closest('.navbtn[data-go="coaching"],#navCoaching,[data-go="coaching"]')||!(openLes||openMap)) return; openLes=null; openMap=false; setTimeout(()=>{ render(); window.scrollTo({top:0}); },0); });
   box.addEventListener("click",e=>{ const v=window.__csHubView; if(!v) return; const t=e.target;
     if(t.closest("[data-openmap]")){ e.preventDefault(); openMap=true; openLes=null; render(); window.scrollTo({top:0}); return; }
     if(t.closest("[data-mapback]")){ openMap=false; render(); window.scrollTo({top:0}); return; }
@@ -129,7 +131,7 @@
     const reps=repsOf(v); if(!reps.length) return;
     const r=reps.find(x=>x.id===p)||reps[0]; tab="reports"; openRep=r.id;
     if(location.hash!=="#coaching") location.hash="#coaching";
-    setTimeout(()=>{ const el=document.getElementById("rep-"+r.id); if(el) el.scrollIntoView({behavior:"smooth",block:"start"}); },120);
+    setTimeout(()=>{ const el=document.getElementById("rep-"+r.id); if(el) (window.csScrollTop?window.csScrollTop(el):el.scrollIntoView({behavior:"smooth",block:"start"})); },120);
   }
   setTimeout(()=>{ let p=null; try{ p=sessionStorage.getItem(REP_P); }catch(e){} if(p&&!window.__csHubView&&typeof window.toast==="function") window.toast("Sign in with Google to see your progress report 📈"); },5000);
   const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -194,9 +196,9 @@
     const packLine=cur&&cur.size?`<div class="ch-pkmini"><span>💳 <b>${left}</b> ${esc(cur.unit)} left</span><span>≈ <b>${Math.floor(left/per)}</b> ${Math.floor(left/per)===1?"class":"classes"} left</span>${cur.deadline?`<span>pack ends <b>${fs(cur.deadline)}</b></span>`:""}</div>`:"";
     /* Nov 23 2026: a past student keeps their history; instead of "Next class" they get a friendly way back */
     const pastCard=v.past?`<div class="ch-tint ch-a ch-card ch-past"><div class="ch-k">💛 Want to come back?</div><b>Your classes with Noa have ended, but everything you worked on stays here.</b><div style="margin-top:4px">Your recaps, study guides, progress reports and words are yours to keep. Whenever you want to start again, write to Noa.</div><div class="ch-nacts"><a class="ch-go" href="mailto:learnwithnoa@gmail.com?subject=${encodeURIComponent("I want to come back to classes 💛")}" data-joindm="back">💬 Write to Noa</a></div></div>`:"";
-    const top=v.past?`<div class="ch-top">${pastCard}${newRep?`<div class="ch-tint ch-v ch-card"><div class="ch-k">📈 New progress report</div><div>Your report for <b>${fs(newRep.from)} – ${fs(newRep.to)}</b> is ready.</div><button type="button" class="ch-go" data-rep="${esc(newRep.id)}" style="margin-top:6px">Read it →</button></div>`:""}</div>`:`<div class="ch-top">
+    const top=v.past?`<div class="ch-top">${pastCard}${newRep?`<div class="ch-tint ch-v ch-card ch-newrep"><div class="ch-k">📈 New progress report</div><div>Your report for <b>${fs(newRep.from)} – ${fs(newRep.to)}</b> is ready${newRep.sessions?` · ${+newRep.sessions} classes`:""}.</div>${newRep.snapshot?`<p class="ch-repsnap">“${esc(newRep.snapshot)}”</p>`:""}${(newRep.focus||[]).length?`<div class="ch-repfoc"><b>Your focus next:</b> ${(newRep.focus||[]).slice(0,3).map(f=>`<span>${esc(f.area||"")}</span>`).join("")}</div>`:""}<button type="button" class="ch-go" data-rep="${esc(newRep.id)}" style="margin-top:auto">Read it →</button></div>`:""}</div>`:`<div class="ch-top">
       <div class="ch-tint ch-s ch-card"><div class="ch-k">🗓 Next class</div><b>${nextTxt?esc(nextTxt):v.book?"Book your next class whenever it suits you":"Ask Noa or check your calendar invite"}</b>${v.nextZoom||v.book?`<div class="ch-nacts">${v.nextZoom&&nextTxt?`<a class="ch-go ch-zoom" href="${esc(v.nextZoom)}" target="_blank" rel="noopener">🎥 Join on Zoom ↗</a>`:""}${v.book?`<a class="ch-go" href="${esc(v.book)}" target="_blank" rel="noopener">📅 ${nextTxt?"Book another class":"Book a class"} ↗</a>`:""}</div>`:""}${v.recap&&v.recap.homework?`<div class="ch-hw"><span>📝 Homework for it</span>${esc(v.recap.homework)}</div>`:lastHw?`<div class="ch-hw"><span>📝 Homework for it</span>${esc(lastHw)}</div>`:""}${packLine}</div>
-      ${newRep?`<div class="ch-tint ch-v ch-card"><div class="ch-k">📈 New progress report</div><div>Your report for <b>${fs(newRep.from)} – ${fs(newRep.to)}</b> is ready.</div><button type="button" class="ch-go" data-rep="${esc(newRep.id)}" style="margin-top:6px">Read it →</button></div>`:""}
+      ${newRep?`<div class="ch-tint ch-v ch-card ch-newrep"><div class="ch-k">📈 New progress report</div><div>Your report for <b>${fs(newRep.from)} – ${fs(newRep.to)}</b> is ready${newRep.sessions?` · ${+newRep.sessions} classes`:""}.</div>${newRep.snapshot?`<p class="ch-repsnap">“${esc(newRep.snapshot)}”</p>`:""}${(newRep.focus||[]).length?`<div class="ch-repfoc"><b>Your focus next:</b> ${(newRep.focus||[]).slice(0,3).map(f=>`<span>${esc(f.area||"")}</span>`).join("")}</div>`:""}<button type="button" class="ch-go" data-rep="${esc(newRep.id)}" style="margin-top:auto">Read it →</button></div>`:""}
       ${dueTxt?`<div class="ch-tint ch-p ch-card"><div class="ch-k">💳 Coming up</div><div>${dueTxt}</div></div>`:""}
       ${tzr.length?`<div class="ch-tint ch-v ch-card"><div class="ch-k">🕐 Clocks are changing</div>${tzr.map(r=>`<div>Clocks change in <b>${esc(r.where)}</b> on <b>${fs(r.date)}</b>. Your class time with Noa might change, so he’ll check it with you.</div>`).join("")}</div>`:""}
     </div>`;
@@ -214,7 +216,7 @@
 
         ${(rc.heads||[]).length?`<div class="ch-rc-heads"><h4>📌 Don’t forget</h4><ul>${rc.heads.map(t=>`<li>${esc(t)}</li>`).join("")}</ul></div>`:""}
         </div>
-        ${voc.length?`<div class="ch-rc-wbox"><h4>✨ New words <span class="muted">(${voc.length})</span>${unsaved?`<button type="button" class="ch-go ch-rc-all" data-rcall="1">＋ Save all ${unsaved} to My notebook</button>`:""}${voc.length>2?'<span class="ch-rc-hint">scroll →</span>':""}</h4><div class="ch-rc-words" role="list">${voc.map((x,i)=>{ const ok=have.has(x.w.toLowerCase().trim()); return `<div class="ch-rc-w" role="listitem"><div><b>${esc(x.w)}</b>${x.tr?`<span class="muted">${esc(x.tr)}</span>`:""}${x.ex?`<small>“${esc(x.ex)}”</small>`:""}</div><button type="button" class="ch-rc-save" data-rcw="${i}" ${ok?"disabled":""}>${ok?"✓ Saved":"＋ Save"}</button></div>`; }).join("")}</div></div>`:""}
+        ${voc.length?`<div class="ch-rc-wbox"><h4>✨ New words <span class="muted">(${voc.length})</span>${unsaved?`<button type="button" class="ch-go ch-rc-all" data-rcall="1">＋ Save all ${unsaved} to My notebook</button>`:""}${voc.length>2?'<span class="ch-rc-hint">scroll →</span>':""}</h4><div class="ch-rc-words" role="list">${voc.map((x,i)=>{ const ok=have.has(x.w.toLowerCase().trim()); const pk=x.pos&&window.__posKey?window.__posKey(x.pos):(window.__clVocPos?window.__clVocPos(x):""), pl=pk?((window.__clPosLabels||{})[pk]||""):""; return `<div class="ch-rc-w" role="listitem"${pk?` data-pk="${esc(pk)}"`:""}><div><b>${esc(x.w)}</b>${pl?` <span class="pos" data-pk="${esc(pk)}">${esc(pl)}</span>`:""}${x.tr?`<span class="muted">${esc(x.tr)}</span>`:""}${x.ex?`<small>“${esc(x.ex)}”</small>`:""}</div><button type="button" class="ch-rc-save" data-rcw="${i}" ${ok?"disabled":""}>${ok?"✓ Saved":"＋ Save"}</button></div>`; }).join("")}</div></div>`:""}
         </div>`;
     }
     const lpAll=lprog(), lBadge=g=>{ const L=lesOf(v).find(x=>x.id===g.lesson); if(!L) return ""; const tot=lesTotal(L), p=lpAll[L.id]||{}, sc=lesScore(L,p); return tot?(p.done?' <span class="ch-lbadge done">✅ done</span>':sc?` <span class="ch-lbadge">${sc}/${tot}</span>`:` <span class="ch-lbadge new">✏️ ${tot} exercises</span>`):""; };
@@ -273,11 +275,11 @@
   box.addEventListener("click",e=>{ const v=window.__csHubView; const pr=e.target.closest("[data-repprint]"); if(pr&&v){ const r=repsOf(v).find(x=>x.id===pr.dataset.repprint); if(r) printRep(r); return; }
     const b=e.target.closest("[data-rep]"); if(!b||!v) return; const id=b.dataset.rep;
     if(tab==="reports"&&openRep===id&&b.classList.contains("ch-rep-h")) openRep="__none"; else { openRep=id; tab="reports"; }
-    render(); const el=document.getElementById("rep-"+id); if(el&&!b.classList.contains("ch-rep-h")) el.scrollIntoView({behavior:"smooth",block:"start"}); });
+    render(); const el=document.getElementById("rep-"+id); if(el&&!b.classList.contains("ch-rep-h")) setTimeout(()=>window.csScrollTop?window.csScrollTop(el):el.scrollIntoView({behavior:"smooth",block:"start"}),60); });
   /* for the 🔔 in the top bar: what's new in your coaching, mark it seen, open a tab */
   window.__csCoachNews={ list:()=>window.__csPreview?[]:newsFor(window.__csHubView), seen:()=>{ if(window.__csPreview) return; markSeen(window.__csHubView); render(); },
-    go:t=>{ if(window.csGo) window.csGo("coaching"); else location.hash="#coaching"; setTimeout(()=>{ if(t&&t!=="top"){ tab=t; render(); setTimeout(()=>box.querySelector(".ch-tabs")?.scrollIntoView({behavior:"smooth",block:"start"}),60); } else window.scrollTo({top:0,behavior:"smooth"}); },80); } };
-  box.addEventListener("click",e=>{ const g=e.target.closest("[data-ctgo]"); if(!g) return; tab=g.dataset.ctgo; render(); setTimeout(()=>box.querySelector(".ch-tabs")?.scrollIntoView({behavior:"smooth",block:"start"}),30); });
+    go:t=>{ if(window.csGo) window.csGo("coaching"); else location.hash="#coaching"; setTimeout(()=>{ if(t&&t!=="top"){ tab=t; render(); setTimeout(()=>{ const x=box.querySelector(".ch-tabs"); if(x) window.csScrollTop?window.csScrollTop(x):x.scrollIntoView({behavior:"smooth",block:"start"}); },60); } else window.scrollTo({top:0,behavior:"smooth"}); },80); } };
+  box.addEventListener("click",e=>{ const g=e.target.closest("[data-ctgo]"); if(!g) return; tab=g.dataset.ctgo; render(); setTimeout(()=>{ const x=box.querySelector(".ch-tabs"); if(x) window.csScrollTop?window.csScrollTop(x):x.scrollIntoView({behavior:"smooth",block:"start"}); },30); });
   box.addEventListener("click",e=>{ const t=e.target.closest("[data-ct],[data-cs],[data-ws]"); if(!t) return; if(t.dataset.ct) tab=t.dataset.ct; if(t.dataset.cs) cSort=+t.dataset.cs; if(t.dataset.ws) wSort=t.dataset.ws; render(); if(window.__csSyncUrl) window.__csSyncUrl("coaching"); });
   document.addEventListener("cs-hubview",render); document.addEventListener("cs-teacher",nav);
   /* teacher: shortcuts in the phone menu */
@@ -302,8 +304,8 @@
     btn.hidden=false;
     if(!pop){ pop=document.createElement("div"); pop.id="vaPop"; pop.className="va-pop card"; pop.hidden=true;
       pop.innerHTML=`<div class="cs-sec va-sec" id="vaSec"><h4>👁 View the site as…</h4>
-        <div class="va-guest"><div class="va-h">Guest links</div>
-          ${[["New member","https://hibi.cl/?guest=hb7k2q"],["Club member (sample week)","https://hibi.cl/?guest=hb7k2q&as=club#club"],["Private student (sample)","https://hibi.cl/?guest=hb7k2q&as=private#coaching"]].map(([l,u])=>`<div class="va-gl"><span>${l}</span><button type="button" class="va-copy" data-vacopy="${u}">Copy link</button></div>`).join("")}</div>
+        <details class="va-guest"><summary class="va-h">🔗 Links to send (no sign-in needed)</summary>
+          ${[["New member","https://hibi.cl/?guest=hb7k2q"],["Club member (sample week)","https://hibi.cl/?guest=hb7k2q&as=club#club"],["Private student (sample)","https://hibi.cl/?guest=hb7k2q&as=private#coaching"]].map(([l,u])=>`<div class="va-gl"><span>${l}</span><button type="button" class="va-copy" data-vacopy="${u}">Copy link</button></div>`).join("")}</details>
         <div class="va-list" id="vaList"><div class="va-res"><p class="muted">Loading everyone…</p></div></div></div>`;
       document.body.appendChild(pop); }
   }

@@ -31,7 +31,10 @@
     const ab=row.querySelector(".cl-ask-btn"); if(ab) ab.textContent="💬 Questions first? Message Noa";
     const note=row.nextElementSibling; if(note&&note.classList.contains("cl-join-note")) note.hidden=true;
   }
-  const PRIVT=()=>{ const v=window.__csHubView; return !!(v&&!v.clubOnly); };
+  /* a free MONTH for NEW private students (first class in the last 45 days, or none yet); 2 weeks for everyone else (Noa, Dec 3 2026; same rule in pay/worker.js) */
+  const PRIVT=()=>{ const v=window.__csHubView; if(!v||v.clubOnly||v.past) return false;
+    const first=((v.classes||[]).map(c=>c&&c.date).filter(Boolean).sort()[0])||""; if(!first) return true;
+    const lim=new Date(Date.now()-45*864e5).toISOString().slice(0,10); return first>=lim; };
   const trialTxt=()=>PRIVT()?{btn:"🎁 Try it free for a month",tz:"🎁 Try the club free for a month →",note:"A thank-you for being one of Noa’s private students: one free month in the club. No card needed."}
     :{btn:"🎁 Try it free for 2 weeks",tz:"🎁 Try the club free for 2 weeks →",note:"No card needed. Come to the classes, then decide if you want to stay."};
   document.addEventListener("cs-hubview",()=>{ const T=trialTxt(); const b=document.querySelector("#v-club .hb-trial-btn"); if(b&&!b.disabled) b.textContent=T.btn;
@@ -84,7 +87,9 @@
   /* ---- "Your membership" card for members who pay on Hibi ---- */
   let MEM=null, loaded=false, memReady=false;
   async function loadMem(){
-    loaded=true; const uid=F().uid&&F().uid(); const tok=F().token&&await F().token(); if(!uid||!tok||!F().base) return;
+    /* Dec 3 2026 (Noa): in View as, show THEIR membership (and so their free-trial button), not Noa's own */
+    const VA=window.__csViewAsMode;
+    loaded=true; const uid=VA?(VA.uid||""):(F().uid&&F().uid()); if(VA&&!VA.uid){ memReady=true; decorateTrial(); window.__hbMemInfo={}; document.dispatchEvent(new Event("hb-mem")); return; } const tok=F().token&&await F().token(); if(!uid||!tok||!F().base) return;
     try{ const r=await fetch(`${F().base}/users/${uid}/data/membership`,{headers:{authorization:"Bearer "+tok}});
       if(!r.ok){ memReady=r.status===404; if(memReady){ decorateTrial(); window.__hbMemInfo={}; document.dispatchEvent(new Event("hb-mem")); } return; } const d=await r.json(); const f=d.fields||{};
       MEM=f.deleted&&f.deleted.booleanValue?null:JSON.parse((f.json&&f.json.stringValue)||"null"); }catch(e){}

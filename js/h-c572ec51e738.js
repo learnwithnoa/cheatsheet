@@ -654,7 +654,7 @@
       return `<div class="lb-card${qs?" wide":""}${c.style==="wrap"?" wrap":""}${c.style==="chip"?" chip":""}">${main}${qs?`<div class="lb-qs"><div class="lb-ql">${L("Let's use it!","¡Usémoslo!")}</div><ol>${c.questions.map(q=>`<li>${esc(q)}</li>`).join("")}</ol></div>`:""}</div>`; };
     return `<div class="lb-head"><div><div class="lb-lbl">Noa's English Club${b.date?` · ${esc(new Date(b.date+"T12:00:00").toLocaleDateString(L("en-US","es-CL"),{weekday:"long",month:"long",day:"numeric"}))}`:""}</div>
         <h2 class="lb-h">${esc(t.join(" "))} <span class="lb-ul">${esc(last)}</span></h2>${b.subtitle?`<div class="lb-sub">${esc(b.subtitle)}</div>`:""}</div>
-        <div class="lb-badge"><b>${n}</b><span>${esc(b.countLabel||L("ideas","ideas"))}</span></div></div>
+        ${n?`<div class="lb-badge"><b>${n}</b><span>${esc(b.countLabel||L("ideas","ideas"))}</span></div>`:""}</div>
       ${b.prompt?`<div class="lb-pill"><span aria-hidden="true">💬</span><b>${esc(b.prompt)}</b></div>`:""}
       ${order.map((k,i)=>`<section class="lb-sec${i%2?" alt":""}${groups[k].some(c=>c.style==="wrap")?" wrapsec":""}">${k?`<div class="lb-lbl">${esc(k)}</div>`:""}${(g=>{ const ch=g.filter(c=>c.style==="chip"), rest=g.filter(c=>c.style!=="chip");
         return ch.length?`<div class="lb-grid flow">${rest.map(card).join("")}<div class="lb-chipbox"><div class="lb-chiphd">✨ ${L("Your words","Sus palabras")} · ${ch.length}</div><div class="lb-chips">${ch.map(card).join("")}</div></div></div>`:`<div class="lb-grid">${g.map(card).join("")}</div>`; })(groups[k])}</section>`).join("")}`; }

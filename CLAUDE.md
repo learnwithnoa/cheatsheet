@@ -34,7 +34,7 @@ Noa (he/him, spelled "Noa") is an English coach in Chile. He isn't a developer: 
   Hibi's AI (Dec 1 2026): cloud.js tries the paid Firebase AI first, then the pay helper's `/api/ai` (signed-in members; it makes its own App Check token with the service account, so a phone's App Check 403 no longer blocks AI for a day), then the free AI. `/api/ai-check` result is in the deploy log.
   Unread-message emails: hourly, through Resend (secret RESEND_API_KEY, sender hola@hibi.cl): one short email if a Hibi message waits 12 h (never again while that one is still unread),
   max one a day, never to Noa; members turn it off in Settings (ncs-mailnotif); every email sent is listed in Noa's 🔔 (t-mailsent).
-  It also runs the free 2-week club trial (no card; 14 days counting the first, 30 for Noa's private students; `/api/trial` also sends Noa's welcome message as a Hibi message,
+  It also runs the free 2-week club trial (no card; 14 days counting the first, 30 for NEW private students (first class in the last 45 days; Dec 3 2026), else 14; `/api/trial` also sends Noa's welcome message as a Hibi message,
   text in pay/worker.js TRIAL_WELCOME or t-hubmeta.trialWelcome with {name}/{end date}; ended by its nightly check; Noa's list in `users/{Noa}/data/t-trials`, `hubsync.py trials`).
   Trials Noa gives by hand: add them to t-hubmeta.manualTrials (`hubsync.py set-meta '{"manualTrials":[{"email","until":"YYYY-MM-DD" last day,"start","len":"2wk"|"month"}]}'`, keep the old entries); the pay helper turns them into real trials within the hour.
 - `world.json` — Home's 🌍 "Around the world today" (3 pieces a day, newest first, last 14 days; fields k celebrate|space|good, emoji, title, text, word, mean, tr, es, q, link, src, kind read|watch).

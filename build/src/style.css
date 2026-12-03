@@ -2410,3 +2410,11 @@ html.rd .cs-dlg .td-note{clear:both}
 .td-dlg .td-auto summary{cursor:pointer;font-weight:700;font-size:14px}
 .td-dlg .td-auto .ai-opts{margin-top:8px}
 html.rd .td-dlg .td-auto{border-radius:0;border-color:var(--rule)}
+/* Dec 3 2026 (Noa): Translate here on its own row, the three other translators together on the row below */
+.tr .links-ext{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
+.tr .links-ext .linkbtn{justify-content:center;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;padding-left:6px;padding-right:6px}
+.tr .links-ext{container-type:inline-size}.tr .links-ext .linkbtn{display:block!important}
+@container (max-width:470px){.tr .links-ext .lx-long{display:none}.tr .links-ext .lx-arr{display:none}.tr .links-ext .linkbtn{font-size:13px!important;padding-left:4px!important;padding-right:4px!important}}
+
+
+.aw-rx-wait{opacity:.45;pointer-events:none}

@@ -618,9 +618,22 @@ html.rd #v-club :is(.cs-wcat,.cs-catf,.cs-chf,.cs-pickf)[aria-pressed="true"],ht
 html.rd #v-club .cs-popt{border-radius:0!important;border:1px solid var(--rule)!important}
 html.rd #v-club .cs-popt:hover{background:var(--pop)!important;color:var(--pop-ink)!important}
 html.rd #v-club .cs-pbar{background:var(--pop)!important;opacity:.55;border-radius:0!important}
-html.rd #v-club .cl-cd{border-radius:0!important;background:var(--pop)!important;outline:2px solid var(--ink)}
-html.rd #v-club .cl-cd .n,html.rd #v-club .n[style],html.rd #v-club .cl-cd b{background:var(--ink)!important;color:var(--bg)!important;border-radius:0!important}
-html.rd #v-club .cl-cal{border-radius:0!important}
+/* Dec 3 2026 (Noa: "the calendar looks kind of ugly"): a paper planner page. Ruled cells, the date small in the corner,
+   class days marked with a pop-color strip, today = the date on a pop block, the picked day outlined in ink */
+html.rd #v-club .cl-cal{border-radius:0!important;background:var(--surface)!important;border:1.5px solid var(--rule)!important;padding:14px!important;box-shadow:4px 5px 0 color-mix(in srgb,var(--rule) 18%,transparent)}
+html.rd #v-club .cl-calh b{font-family:"Saira",var(--body);font-weight:800;font-size:20px;letter-spacing:.02em;text-transform:uppercase}
+html.rd #v-club .cl-cgrid{gap:0!important;border-top:1.5px solid var(--rule);border-left:1.5px solid var(--rule)}
+html.rd #v-club .cl-cw{font-family:"Space Mono",monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);padding:6px 0;border-right:1.5px solid var(--rule);border-bottom:1.5px solid var(--rule);background:color-mix(in srgb,var(--ink) 6%,var(--surface))}
+html.rd #v-club .cl-cd{border-radius:0!important;border:0!important;border-right:1.5px solid var(--rule)!important;border-bottom:1.5px solid var(--rule)!important;background:var(--surface)!important;outline:0;min-height:64px;align-items:flex-start;padding:5px 6px;position:relative}
+html.rd #v-club .cl-cd.empty{background:repeating-linear-gradient(135deg,transparent 0 6px,color-mix(in srgb,var(--line) 35%,transparent) 6px 7px)!important}
+html.rd #v-club .cl-cd .n{font-family:"Space Mono",monospace;font-size:12px;font-weight:700;background:none!important;color:var(--ink)!important;padding:0 3px;border-radius:0!important}
+html.rd #v-club .cl-cd.past{opacity:.5}
+html.rd #v-club .cl-cd .e{justify-content:flex-start;margin-top:auto;font-size:16px}
+html.rd #v-club .cl-cd:has(.e i)::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;background:var(--pop)}
+html.rd #v-club .cl-cd.today .n{background:var(--pop)!important;color:var(--pop-ink,#1A1A1A)!important;box-shadow:0 0 0 1.5px var(--rule)}
+html.rd #v-club .cl-cd.sel{box-shadow:inset 0 0 0 3px var(--ink)!important}
+html.rd #v-club .cl-cd:not(.empty):hover{background:color-mix(in srgb,var(--pop) 22%,var(--surface))!important}
+@media (max-width:480px){html.rd #v-club .cl-cd{min-height:50px;padding:3px}html.rd #v-club .cl-cd .e{font-size:12px}}
 html.rd #v-club .cl-mcard{border-radius:0!important;box-shadow:3px 3px 0 var(--rule)!important}
 html.rd #v-club .cl-mcard:hover{box-shadow:5px 5px 0 var(--pop)!important;transform:translate(-1px,-1px)}
 html.rd #v-club .cl-board b:last-child,html.rd #v-club .cl-board [class*="pts"]{font-family:var(--mono)}
@@ -1076,3 +1089,30 @@ html.rd .park-scene.park-scene{border:0!important;background:transparent!importa
 html.rd .park-scene.park-scene::after{display:none!important}
 /* desktop: the notebook page starts on the same line as the menu on the left (Noa, Dec 2 2026) */
 @media (min-width:901px){html.rd:not(.cs-simple):not(.tb-mode) main{margin-top:0!important}}
+
+/* ===== Dec 3 2026 (Noa's launch walkthrough) ===== */
+/* buttons, tabs and boxes on the dotted notebook page get a solid paper background (no dots showing through) */
+html.rd main :is(.ch-tab:not([aria-pressed="true"]),.ch-go,.ch-card,.ch-tint,.ch-stats>*,.ch-res,.ch-resb,.ch-rp-win,.ch-sort,.cl-tabs button:not(.on):not([aria-selected="true"]),.ch-news){background-color:var(--surface)}
+/* the "new progress report" card: a short preview so it isn't an empty box */
+html.rd .ch-newrep,.ch-newrep{display:flex;flex-direction:column;gap:8px}
+.ch-repsnap{margin:0;font-style:italic;line-height:1.45;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+.ch-repfoc{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:.92em}
+.ch-repfoc span{padding:2px 8px;border:1px solid var(--line);border-radius:999px}
+html.rd .ch-repfoc span{border-radius:0;border:1.5px solid var(--rule);background:color-mix(in srgb,var(--pop) 55%,var(--surface))}
+html.rd .ch-newrep .ch-go{align-self:flex-start}
+/* more colour in progress reports: each section gets its own marker colour */
+html.rd .ch-rp-sec h4{display:inline-block;padding:1px 8px;margin-bottom:8px;color:#1A1A1A;background:color-mix(in srgb,var(--pop) 80%,#fff)}
+html.rd .ch-rp-sec:nth-of-type(4n+2) h4{background:color-mix(in srgb,var(--hl1) 70%,#fff)}
+html.rd .ch-rp-sec:nth-of-type(4n+3) h4{background:color-mix(in srgb,var(--hl2) 45%,#fff)}
+html.rd .ch-rp-sec:nth-of-type(4n) h4{background:color-mix(in srgb,var(--hl3) 45%,#fff)}
+html.rd .ch-rp-win{border-left:4px solid var(--pop)!important}
+html.rd .ch-rp-sec:nth-of-type(4n+2) .ch-rp-win{border-left-color:var(--hl1)!important}
+html.rd .ch-rp-chips span{background:color-mix(in srgb,var(--hl3) 18%,var(--surface))!important}
+html.rd .ch-rp-snap{border-left:4px solid var(--pop);padding-left:12px}
+/* new words from your last class: part of speech + its colour, like My notebook */
+.ch-rc-w[data-pk]{border-top:4px solid var(--pk)!important}
+.ch-rc-w .pos{font-size:.72em;margin-left:4px}
+/* Simple mode Home: "I'm stuck" lines up with the next-class ticket (which sits 8px in for its punched edges), text on one line */
+html.rd.cs-simple .rdh-stuck{margin:0 8px!important}
+html.rd.cs-simple .rdh-stuck span{white-space:nowrap;align-items:baseline;justify-content:center}
+html.rd.cs-simple .rdh-stuck span br{display:none}

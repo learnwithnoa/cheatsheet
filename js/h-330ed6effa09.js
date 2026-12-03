@@ -139,11 +139,13 @@
   /* Dec 3 2026 (Noa): two classes on one weekday (the morning Focus Room test + Wildcard Wednesday at night) gave the evening recording the Focus Room's name.
      Recordings go to the regular class of that weekday (same name as the weekly schedule), then a class without its own time, then the first one. */
   function pickCls(cl,wd,s){ const c=cl.filter(y=>y.wd===wd); return c.find(y=>s&&s.name&&y.name===s.name)||c.find(y=>!y.time)||c[0]||null; }
-  function recList(f){ const out=[]; posts(f).forEach(p=>{ const r=p.recap||{}, cl=classesOf(f,p); (r.recordings||[]).forEach((x,i)=>{ const c=pickCls(cl,x.wd,sched(f,x.wd)||{})||(x.wd!=null?(()=>{ const s=sched(f,x.wd)||{}; return {name:s.name,ico:s.ico,date:weekDates(p.week)((x.wd+6)%7)}; })():{});
+  /* Dec 3 2026 (Noa): older recordings of a class that's off the schedule now (Word Up Thursday in summer) showed up as just "Class" */
+  const OLDCLS={1:{name:"Deep Dive Monday",ico:"🧠"},3:{name:"Wildcard Wednesday",ico:"🃏"},4:{name:"Word Up Thursday",ico:"💬"},5:{name:"Free Talk Friday",ico:"😎"}};
+  function recList(f){ const out=[]; posts(f).forEach(p=>{ const r=p.recap||{}, cl=classesOf(f,p); (r.recordings||[]).forEach((x,i)=>{ const c=pickCls(cl,x.wd,sched(f,x.wd)||{})||(x.wd!=null?(()=>{ const s=sched(f,x.wd)||{}; return {name:s.name||(OLDCLS[x.wd]||{}).name,ico:s.ico||(OLDCLS[x.wd]||{}).ico,date:weekDates(p.week)((x.wd+6)%7)}; })():{});
       out.push({id:p.week+"_"+(x.wd!=null?x.wd:"r"+i),week:p.week,p,x,c:Object.assign({},c,{ico:(sched(f,x.wd)||{}).ico||c.ico}),date:c.date||p.week}); }); });
     /* recordings Noa added by hand (YouTube links), with or without a weekly post */
     (window.__clubRecs||[]).forEach(r=>{ if(!r||!r.url||!r.date) return; const d=new Date(r.date+"T12:00:00"), wd=d.getDay(), mon=new Date(d); mon.setDate(d.getDate()-((wd+6)%7)); const wk=mon.getFullYear()+"-"+String(mon.getMonth()+1).padStart(2,"0")+"-"+String(mon.getDate()).padStart(2,"0");
-      const p=posts(f).find(x=>x.week===wk), s=sched(f,r.wd!=null?r.wd:wd)||{}, pc=p?pickCls(classesOf(f,p),r.wd!=null?r.wd:wd,s):null;
+      const p=posts(f).find(x=>x.week===wk), s=sched(f,r.wd!=null?r.wd:wd)||OLDCLS[r.wd!=null?r.wd:wd]||{}, pc=p?pickCls(classesOf(f,p),r.wd!=null?r.wd:wd,s):null;
       const id="yt_"+r.id; if(out.some(o=>o.x.url===r.url)) return;
       const rwd=r.wd!=null?+r.wd:wd; let psum="";
       for(let k=out.length-1;k>=0;k--){ const o=out[k]; if(!String(o.id).startsWith("yt_")&&o.week===wk&&+o.x.wd===rwd&&!/youtu\.?be/.test(String(o.x.url||""))){ psum=psum||o.x.summary||""; out.splice(k,1); } }
@@ -349,7 +351,7 @@
     if(window.__csSyncUrl) window.__csSyncUrl("club");
   }
   document.addEventListener("click",e=>{ const g=e.target.closest("[data-recgo]"); if(!g) return; const id=g.dataset.recgo, away=location.hash!=="#club";
-    const apply=()=>{ RFOCUS=id; tab="recordings"; render(); setTimeout(()=>{ const c=document.querySelector(`.cl-rcard[open]`); if(c){ c.scrollIntoView({block:"center",behavior:"smooth"}); c.classList.add("cs-flash"); } },120); };
+    const apply=()=>{ RFOCUS=id; tab="recordings"; render(); setTimeout(()=>{ const c=document.querySelector(`.cl-rcard[open]`); if(c){ window.csScrollTop?window.csScrollTop(c):c.scrollIntoView({block:"start",behavior:"smooth"}); c.classList.add("cs-flash"); } },120); };
     if(away){ const n=document.querySelector('.navbtn[data-go="club"]'); if(n) n.click(); else location.hash="#club"; setTimeout(apply,300); } else setTimeout(apply,0); });
   document.addEventListener("keydown",e=>{ if(e.key==="Escape"&&CALPOP){ CALPOP=false; render(); } });
   document.addEventListener("cs-club-bdays",()=>{ const v=document.getElementById("v-club"); if(tab==="calendar"&&v&&!v.hidden&&!CALPOP) render(); });

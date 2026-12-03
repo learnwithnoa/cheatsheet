@@ -6,7 +6,7 @@
 import { initializeApp, getAuth, GoogleAuthProvider, onAuthStateChanged, signInWithPopup, signInWithRedirect, getRedirectResult, signOut,
   getFirestore, collection, getDocs, getDoc, doc, setDoc as _setDoc, deleteDoc as _deleteDoc, serverTimestamp,
   initializeAppCheck, ReCaptchaEnterpriseProvider, getAI, GoogleAIBackend, AgentPlatformBackend, getGenerativeModel } from "./fb.js?v=12.19.0d";
-import { makeView, tzReminders } from "./hubview.js?v=20";
+import { makeView, tzReminders } from "./hubview.js?v=21";
 window.__csTzRem = tzReminders;
 /* Noa's "View as": nothing is ever written anywhere (not to the student's account, not to Noa's) */
 let vaToastAt = 0;
@@ -581,17 +581,23 @@ window.__csViewAs = {
   async _students() {
     const roles = {}, hubUid = {};
     try { (await getDocs(collection(db, "roles"))).forEach(d => { const r = d.data() || {}; roles[d.id] = r; if (r.hub) hubUid[r.hub] = d.id; }); } catch (e) {}
-    let meta = {}; const priv = [];
+    let meta = {}; const priv = [], ds0 = [];
     try {
       const ds = await getDocs(collection(db, "users", user.uid, "data"));
       ds.forEach(d => { const v = d.data() || {}; if (v.deleted || typeof v.json !== "string") return; if (d.id === "t-hubmeta") { try { meta = JSON.parse(v.json) || {}; } catch (e) {} } });
       ds.forEach(d => { const v = d.data() || {}; if (!d.id.startsWith("t-hub-") || v.deleted || typeof v.json !== "string") return;
-        try { const s = JSON.parse(v.json); if (!s || !s.name) return; const uid = hubUid[s.id] || s.uid || ""; const r = roles[uid] || {};
+        try { const s = JSON.parse(v.json); if (!s || !s.name) return; ds0.push(s); const uid = hubUid[s.id] || s.uid || ""; const r = roles[uid] || {};
           priv.push({ key: "hub:" + s.id, uid, both: !!(uid && r.club === true), status: s.status || "active", view: makeView(s, meta) }); } catch (e) {} });
     } catch (e) { console.warn("view as: students", e); }
     const club = [];
+    /* Dec 3 2026 (Noa): nobody twice. Someone with a private-student page is listed once, there (🌳🌼 if they're also in the club),
+       even when they signed in to Hibi with a second account (e.g. a work email): same name or email = same person. */
+    const nn = x => String(x || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/\s+/g, " ").trim();
+    const pUid = new Set(priv.map(x => x.uid).filter(Boolean)), pName = new Set(priv.map(x => nn(x.view && x.view.name))), pMail = new Set();
+    ds0.forEach(s => { if (s.email) pMail.add(nn(s.email)); });
     try { (await getDocs(collection(db, "users"))).forEach(d => { const p = d.data() || {}, r = roles[d.id] || {};
-      if (d.id === user.uid || r.private || r.hub || r.hidden) return; club.push({ key: "uid:" + d.id, uid: d.id, name: p.name || p.email || "(no name)", inClub: r.club === true || (meta.clubUids || []).includes(d.id) }); }); } catch (e) {}
+      if (d.id === user.uid || r.private || r.hub || r.hidden) return;
+      if (pUid.has(d.id) || (p.name && pName.has(nn(p.name))) || (p.email && pMail.has(nn(p.email)))) { const pv = priv.find(x => x.uid === d.id || nn(x.view && x.view.name) === nn(p.name)); if (pv && !pv.both && (r.club === true || (meta.clubUids || []).includes(d.id))) pv.both = true; return; } club.push({ key: "uid:" + d.id, uid: d.id, name: p.name || p.email || "(no name)", inClub: r.club === true || (meta.clubUids || []).includes(d.id) }); }); } catch (e) {}
     const by = (a, b) => a.localeCompare(b);
     return { priv: priv.sort((a, b) => by(a.view.name, b.view.name)), club: club.sort((a, b) => by(a.name, b.name)) };
   },

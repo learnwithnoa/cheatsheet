@@ -27,7 +27,8 @@ document.addEventListener("click",async e=>{
       const c=Math.floor(r()*((SP[a].colors||[1]).length)); const f=window.csBuddyFace({a,c,head:HEAD[Math.floor(r()*HEAD.length)],face:FACE[Math.floor(r()*FACE.length)]}); return f||esc(emoji); }catch(e){ return esc(emoji); } }
   function withWord(it){ const t=esc(it.text||""), w=String(it.word||""); if(!w) return t; const re=new RegExp("\\b("+w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+")\\b","i");
     return re.test(t)?t.replace(re,'<button type="button" class="aw-w" data-aww="$1">$1</button>'):t; }
-  function rxRow(day,i){ const d=RXD[day]; if(!d) return ""; const list=(d.rx&&d.rx[i])||[]; const c={}; let mine="";
+  /* Dec 3 2026 (Noa): while the reactions load, the same row is already there (greyed out), so the card doesn't grow and push the buttons under your mouse */
+  function rxRow(day,i){ const d=RXD[day]; if(!d) return `<div class="aw-rx aw-rx-wait" aria-hidden="true">${RX.map(e=>`<button type="button" tabindex="-1" disabled>${e}</button>`).join("")}</div>`; const list=(d.rx&&d.rx[i])||[]; const c={}; let mine="";
     list.forEach(v=>{ c[v.e]=(c[v.e]||0)+1; if(v.me) mine=v.e; });
     const names=list.map(v=>v.me?"You":v.n), who=names.length?(names.length<=2?names.join(" and "):names.slice(0,2).join(", ")+" and "+(names.length-2)+" more"):"";
     return `<div class="aw-rx" role="group" aria-label="Reactions">${RX.map(e=>`<button type="button" data-awrx="${e}" data-i="${i}" aria-pressed="${mine===e}" aria-label="${e} ${c[e]||0}">${e}${c[e]?" "+c[e]:""}</button>`).join("")}${who?`<button type="button" class="aw-who" data-awwho="${i}">${esc(who)}</button>`:""}</div>`; }

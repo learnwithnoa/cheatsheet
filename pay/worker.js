@@ -916,8 +916,13 @@ async function startTrial(env, req) {
   const role = plain(await fs(env, "GET", `roles/${me.uid}`)) || {};
   const meta = (await getJ(env, TEACHER, "t-hubmeta")) || {};
   if (role.club === true || (meta.clubUids || []).includes(me.uid)) return json({ error: "You’re already in the club! Refresh the page." }, 400, req);
-  // Noa's private students (linked to their 1:1 page) get a free month: a thank-you for being a private student
-  const priv = !!(role.hub || role.private), len = priv ? "month" : "2wk";
+  // Noa's private students (linked to their 1:1 page): a free month if they're NEW (first class in the last 45 days, or none yet),
+  // otherwise 2 weeks like everyone (Noa, Dec 3 2026)
+  let priv = false;
+  if (role.hub || role.private) { priv = true; try { const s = role.hub ? await getJ(env, TEACHER, "t-hub-" + role.hub) : null;
+    const first = ((s && s.classes) || []).filter((c) => c && c.kind !== "note" && c.date).map((c) => c.date).sort()[0];
+    if (first && first < addDays(today(), -45)) priv = false; } catch (e) {} }
+  const len = priv ? "month" : "2wk";
   const until = addDays(today(), (priv ? TRIAL_DAYS_PRIVATE : TRIAL_DAYS) - 1);
   await saveBill(env, me.uid, { status: "trial", trialUsed: true, trialStart: new Date().toISOString(), trialUntil: until, trialLen: len, email: me.email, name: me.name });
   await grantClub(env, me.uid, me.name);

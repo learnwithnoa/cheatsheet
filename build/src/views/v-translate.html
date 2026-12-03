@@ -1,6 +1,6 @@
 <section class="view" id="v-translate" hidden>
   <h1><em>Translator</em></h1>
-  <p class="lede">Write a word or sentence in Spanish <i>or</i> English and tap <b>Translate here</b>. It figures out the language for you, and shows you how to say the English part. You can also open it in Google Translate or DeepL.</p>
+  <p class="lede">Write a word or sentence in Spanish <i>or</i> English and tap <b>Translate here</b>. It figures out the language for you, and shows you how to say the English part. You can also open it in Google Translate, DeepL or WordReference.</p>
   <div class="tr">
     <div class="card">
       <div class="dir"><strong id="fromLbl">Español</strong><span aria-hidden="true">→</span><strong id="toLbl">English</strong><button class="swap" id="swapBtn" type="button">Swap ⇄</button></div>
@@ -8,9 +8,11 @@
       <textarea id="trIn" placeholder="Ej: Me cuesta entender cuando hablan rápido"></textarea>
       <div class="links">
         <button class="pill-btn" id="trBtn" type="button" hidden>Translate here</button>
-        <a class="linkbtn" id="lnkGoogle" href="https://translate.google.com/" target="_blank" rel="noopener">Google Translate ↗</a>
-        <a class="linkbtn" id="lnkDeepl" href="https://www.deepl.com/translator" target="_blank" rel="noopener">DeepL ↗</a>
-        <a class="linkbtn" id="lnkWR" href="https://www.wordreference.com/" target="_blank" rel="noopener" hidden>WordReference ↗</a>
+      </div>
+      <div class="links links-ext" aria-label="Open it in another translator">
+        <a class="linkbtn" id="lnkGoogle" href="https://translate.google.com/" target="_blank" rel="noopener">Google<span class="lx-arr"> ↗</span></a>
+        <a class="linkbtn" id="lnkDeepl" href="https://www.deepl.com/translator" target="_blank" rel="noopener">DeepL<span class="lx-arr"> ↗</span></a>
+        <a class="linkbtn" id="lnkWR" href="https://www.wordreference.com/" target="_blank" rel="noopener" aria-label="WordReference">WordRef<span class="lx-long">erence</span><span class="lx-arr"> ↗</span></a>
       </div>
     </div>
     <div class="card" id="outCard" hidden>

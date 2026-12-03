@@ -49,7 +49,10 @@ export function resDetect(s) {
   const t = recentText(s), out = [];
   if (/fabulang/.test(t)) out.push("fabulang");
   if (/chatter ?box/.test(t)) out.push("chatterbox");
-  if (/simplified/.test(t) || (/culips/.test(t) && !/chatter ?box/.test(t))) out.push("simplified");
+  /* Dec 3 2026 (Noa): just "Culips" in the notes = Chatterbox for B2 and up (Anne, C1, was getting Simplified Speech) */
+  const adv = /^(b2|c1|c2)/i.test(String((s && s.level) || "").trim());
+  if (/simplified/.test(t)) out.push("simplified");
+  else if (/culips/.test(t) && !/chatter ?box/.test(t)) out.push(adv ? "chatterbox" : "simplified");
   if (/ideas\.?\s?ted|ted ideas|ideas\.ted/.test(t)) out.push("tedideas");
   if (/ted talk|\bted\.com\/talks/.test(t)) out.push("tedtalks");
   if (/slow english/.test(t) || (s && s.slowUrl)) out.push("slow");

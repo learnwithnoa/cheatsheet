@@ -190,8 +190,8 @@ function updateLinks(){
   lnkG.href="https://translate.google.com/?sl="+sl+"&tl="+tl+(t?"&text="+encodeURIComponent(t):"")+"&op=translate";
   lnkD.href="https://www.deepl.com/translator#"+sl+"/"+tl+"/"+(t?encodeURIComponent(t).replace(/%2F/g,"%5C%2F"):"");
   const single=/^[\p{L}'-]+$/u.test(t);
-  lnkW.hidden=!single;
-  if(single) lnkW.href = sl==="es" ? "https://www.wordreference.com/es/en/translation.asp?spen="+encodeURIComponent(t) : "https://www.wordreference.com/es/translation.asp?tranword="+encodeURIComponent(t);
+  lnkW.hidden=false;   /* Dec 3 2026: always next to Google and DeepL (best for single words, it still opens for a phrase) */
+  lnkW.href = !t ? "https://www.wordreference.com/" : sl==="es" ? "https://www.wordreference.com/es/en/translation.asp?spen="+encodeURIComponent(t) : "https://www.wordreference.com/es/translation.asp?tranword="+encodeURIComponent(t);
 }
 trIn.addEventListener("input",updateLinks);
 document.getElementById("swapBtn").addEventListener("click",()=>{dir= dir==="es-en"?"en-es":"es-en"; updateLinks();});
@@ -282,7 +282,7 @@ function searchable(inputId,bodyId,countId,emptyId,data,rowFn,label){
 
 /* ---------------- gerund / infinitive ---------------- */
 document.addEventListener("click",e=>{ const b=e.target.closest("[data-gomod]"); if(!b) return; const id=b.dataset.gomod;
-  try{ sessionStorage.setItem("cs-mod",id); }catch(er){} if(typeof go==="function") go("quiz",true); else location.hash="#quiz";
+  try{ sessionStorage.setItem("cs-mod",id); }catch(er){} window.__csNoPushUntil=Date.now()+1500; if(typeof go==="function") go("quiz",true); else location.hash="#quiz";
   setTimeout(()=>{ const g=document.querySelector('#v-quiz [data-pr="gram"]'); if(g) g.click(); setTimeout(()=>{ const t=document.querySelector('#v-quiz [data-modtile="'+id+'"]'); if(t) t.click(); },60); },180); });
 const GER=[
 ["enjoy","-ing","I enjoy cooking.","disfrutar"],["avoid","-ing","Try to avoid eating late.","evitar"],["finish","-ing","I finished working at 7.","terminar"],
@@ -1379,7 +1379,9 @@ function todays5(){
     syncUrl(); };
   function show(p,fromPop){
     cur=p||null;
-    if(!fromPop&&!view.hidden){ try{ const st=history.state||{}; if(st.cs&&st.v==="quiz"&&(st.pp||null)!==cur) history.pushState({cs:1,v:"quiz",pp:cur,m:M,n:(st.n|0)+1},"",hashFor(cur)); }catch(e){} }
+    /* Dec 3 2026 (Noa): a "go straight to this module" link (Noa recommends…) opens Practice → Grammar → the module in one go:
+       those in-between steps replace each other, so the browser's Back returns to where you were (e.g. My coaching), not to the Grammar list */
+    if(!fromPop&&!view.hidden){ try{ const st=history.state||{}; if(st.cs&&st.v==="quiz"&&(st.pp||null)!==cur){ if((window.__csNoPushUntil||0)>Date.now()) history.replaceState({cs:1,v:"quiz",pp:cur,m:M,n:st.n|0},"",hashFor(cur)); else history.pushState({cs:1,v:"quiz",pp:cur,m:M,n:(st.n|0)+1},"",hashFor(cur)); } }catch(e){} }
     view.querySelectorAll(".pr-back-t").forEach(t=>t.textContent=PNAME[par(cur)]||"All practice");
     hub.hidden=!!cur; panels.forEach(x=>x.hidden=x.dataset.pp!==cur);
     if(cur==="ps"&&!round) renderStages();

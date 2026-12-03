@@ -105,6 +105,11 @@ try{var q=location.search||"";if(!localStorage.getItem("ncs-sync-uid")&&!/[?&](g
    Theme: the member's redesign theme (cs-rd-theme); the first time, it follows the Hibi theme they already picked (dark → Night, light, sepia, unicorn), else the device. */
 try{if(!/[?&]rd=0(&|$)/.test(location.search||"")){try{if(!localStorage.getItem("cs-rd-theme")){var ot=(localStorage.getItem("ncs-theme")||"").replace(/"/g,""),OM={dark:"night",light:"light",sepia:"sepia",unicorn:"unicorn"};if(OM[ot]&&localStorage.getItem("ncs-sync-uid"))localStorage.setItem("cs-rd-theme",OM[ot]);}}catch(e){}var R=document.documentElement;R.classList.add("rd");var rt=localStorage.getItem("cs-rd-theme")||(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"night":"light");if(R.classList.contains("cs-out-guess")){var lt2=(localStorage.getItem("ncs-theme")||"").replace(/"/g,"");rt=(lt2&&lt2!=="auto"&&["light","unicorn","sepia"].indexOf(lt2)<0)?"night":"light";}R.setAttribute("data-rdt",rt);var pp=localStorage.getItem("ncs-pop")||"";try{pp=JSON.parse(pp);}catch(e){}var PC={yellow:"#F2D21B",fuchsia:"#FF3EA5",lime:"#C6FF00",blue:"#7D96FF",orange:"#FF7A2F",mint:"#5CE0B0"};R.style.setProperty("--pop",PC[pp]||PC.yellow);var l=document.createElement("link");l.rel="stylesheet";l.href="https://fonts.googleapis.com/css2?family=Saira:wght@300;400;500;600;700;800&display=swap";document.head.appendChild(l);}}catch(e){}
 })();
+/* Dec 3 2026 (Noa): "take me there" jumps land with the title just under the top bar (not cut off, not too far down),
+   and a second little correction if the page moved while scrolling (cards closing, pictures loading). */
+window.csScrollTop=function(el){ if(!el) return; var cs=getComputedStyle(document.documentElement), off=(parseFloat(cs.getPropertyValue("--hdr-h"))||61)+(parseFloat(cs.getPropertyValue("--va-h"))||0)+14;
+  var go=function(sm){ var y=el.getBoundingClientRect().top+window.scrollY-off; window.scrollTo({top:Math.max(0,y),behavior:sm?"smooth":"auto"}); };
+  go(true); setTimeout(function(){ var t=el.getBoundingClientRect().top; if(Math.abs(t-off)>24) go(true); },700); };
 </script>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -4114,9 +4119,22 @@ html.rd #v-club :is(.cs-wcat,.cs-catf,.cs-chf,.cs-pickf)[aria-pressed="true"],ht
 html.rd #v-club .cs-popt{border-radius:0!important;border:1px solid var(--rule)!important}
 html.rd #v-club .cs-popt:hover{background:var(--pop)!important;color:var(--pop-ink)!important}
 html.rd #v-club .cs-pbar{background:var(--pop)!important;opacity:.55;border-radius:0!important}
-html.rd #v-club .cl-cd{border-radius:0!important;background:var(--pop)!important;outline:2px solid var(--ink)}
-html.rd #v-club .cl-cd .n,html.rd #v-club .n[style],html.rd #v-club .cl-cd b{background:var(--ink)!important;color:var(--bg)!important;border-radius:0!important}
-html.rd #v-club .cl-cal{border-radius:0!important}
+/* Dec 3 2026 (Noa: "the calendar looks kind of ugly"): a paper planner page. Ruled cells, the date small in the corner,
+   class days marked with a pop-color strip, today = the date on a pop block, the picked day outlined in ink */
+html.rd #v-club .cl-cal{border-radius:0!important;background:var(--surface)!important;border:1.5px solid var(--rule)!important;padding:14px!important;box-shadow:4px 5px 0 color-mix(in srgb,var(--rule) 18%,transparent)}
+html.rd #v-club .cl-calh b{font-family:"Saira",var(--body);font-weight:800;font-size:20px;letter-spacing:.02em;text-transform:uppercase}
+html.rd #v-club .cl-cgrid{gap:0!important;border-top:1.5px solid var(--rule);border-left:1.5px solid var(--rule)}
+html.rd #v-club .cl-cw{font-family:"Space Mono",monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);padding:6px 0;border-right:1.5px solid var(--rule);border-bottom:1.5px solid var(--rule);background:color-mix(in srgb,var(--ink) 6%,var(--surface))}
+html.rd #v-club .cl-cd{border-radius:0!important;border:0!important;border-right:1.5px solid var(--rule)!important;border-bottom:1.5px solid var(--rule)!important;background:var(--surface)!important;outline:0;min-height:64px;align-items:flex-start;padding:5px 6px;position:relative}
+html.rd #v-club .cl-cd.empty{background:repeating-linear-gradient(135deg,transparent 0 6px,color-mix(in srgb,var(--line) 35%,transparent) 6px 7px)!important}
+html.rd #v-club .cl-cd .n{font-family:"Space Mono",monospace;font-size:12px;font-weight:700;background:none!important;color:var(--ink)!important;padding:0 3px;border-radius:0!important}
+html.rd #v-club .cl-cd.past{opacity:.5}
+html.rd #v-club .cl-cd .e{justify-content:flex-start;margin-top:auto;font-size:16px}
+html.rd #v-club .cl-cd:has(.e i)::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;background:var(--pop)}
+html.rd #v-club .cl-cd.today .n{background:var(--pop)!important;color:var(--pop-ink,#1A1A1A)!important;box-shadow:0 0 0 1.5px var(--rule)}
+html.rd #v-club .cl-cd.sel{box-shadow:inset 0 0 0 3px var(--ink)!important}
+html.rd #v-club .cl-cd:not(.empty):hover{background:color-mix(in srgb,var(--pop) 22%,var(--surface))!important}
+@media (max-width:480px){html.rd #v-club .cl-cd{min-height:50px;padding:3px}html.rd #v-club .cl-cd .e{font-size:12px}}
 html.rd #v-club .cl-mcard{border-radius:0!important;box-shadow:3px 3px 0 var(--rule)!important}
 html.rd #v-club .cl-mcard:hover{box-shadow:5px 5px 0 var(--pop)!important;transform:translate(-1px,-1px)}
 html.rd #v-club .cl-board b:last-child,html.rd #v-club .cl-board [class*="pts"]{font-family:var(--mono)}
@@ -4573,6 +4591,33 @@ html.rd .park-scene.park-scene::after{display:none!important}
 /* desktop: the notebook page starts on the same line as the menu on the left (Noa, Dec 2 2026) */
 @media (min-width:901px){html.rd:not(.cs-simple):not(.tb-mode) main{margin-top:0!important}}
 
+/* ===== Dec 3 2026 (Noa's launch walkthrough) ===== */
+/* buttons, tabs and boxes on the dotted notebook page get a solid paper background (no dots showing through) */
+html.rd main :is(.ch-tab:not([aria-pressed="true"]),.ch-go,.ch-card,.ch-tint,.ch-stats>*,.ch-res,.ch-resb,.ch-rp-win,.ch-sort,.cl-tabs button:not(.on):not([aria-selected="true"]),.ch-news){background-color:var(--surface)}
+/* the "new progress report" card: a short preview so it isn't an empty box */
+html.rd .ch-newrep,.ch-newrep{display:flex;flex-direction:column;gap:8px}
+.ch-repsnap{margin:0;font-style:italic;line-height:1.45;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+.ch-repfoc{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:.92em}
+.ch-repfoc span{padding:2px 8px;border:1px solid var(--line);border-radius:999px}
+html.rd .ch-repfoc span{border-radius:0;border:1.5px solid var(--rule);background:color-mix(in srgb,var(--pop) 55%,var(--surface))}
+html.rd .ch-newrep .ch-go{align-self:flex-start}
+/* more colour in progress reports: each section gets its own marker colour */
+html.rd .ch-rp-sec h4{display:inline-block;padding:1px 8px;margin-bottom:8px;color:#1A1A1A;background:color-mix(in srgb,var(--pop) 80%,#fff)}
+html.rd .ch-rp-sec:nth-of-type(4n+2) h4{background:color-mix(in srgb,var(--hl1) 70%,#fff)}
+html.rd .ch-rp-sec:nth-of-type(4n+3) h4{background:color-mix(in srgb,var(--hl2) 45%,#fff)}
+html.rd .ch-rp-sec:nth-of-type(4n) h4{background:color-mix(in srgb,var(--hl3) 45%,#fff)}
+html.rd .ch-rp-win{border-left:4px solid var(--pop)!important}
+html.rd .ch-rp-sec:nth-of-type(4n+2) .ch-rp-win{border-left-color:var(--hl1)!important}
+html.rd .ch-rp-chips span{background:color-mix(in srgb,var(--hl3) 18%,var(--surface))!important}
+html.rd .ch-rp-snap{border-left:4px solid var(--pop);padding-left:12px}
+/* new words from your last class: part of speech + its colour, like My notebook */
+.ch-rc-w[data-pk]{border-top:4px solid var(--pk)!important}
+.ch-rc-w .pos{font-size:.72em;margin-left:4px}
+/* Simple mode Home: "I'm stuck" lines up with the next-class ticket (which sits 8px in for its punched edges), text on one line */
+html.rd.cs-simple .rdh-stuck{margin:0 8px!important}
+html.rd.cs-simple .rdh-stuck span{white-space:nowrap;align-items:baseline;justify-content:center}
+html.rd.cs-simple .rdh-stuck span br{display:none}
+
 
 /* landing light/dark switch: line icons that roll (Nov 27 2026) */
 .lp-mode{position:relative;overflow:hidden;color:var(--lp-ink,currentColor)}
@@ -4680,6 +4725,14 @@ html.rd .cs-dlg .td-note{clear:both}
 .td-dlg .td-auto summary{cursor:pointer;font-weight:700;font-size:14px}
 .td-dlg .td-auto .ai-opts{margin-top:8px}
 html.rd .td-dlg .td-auto{border-radius:0;border-color:var(--rule)}
+/* Dec 3 2026 (Noa): Translate here on its own row, the three other translators together on the row below */
+.tr .links-ext{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
+.tr .links-ext .linkbtn{justify-content:center;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;padding-left:6px;padding-right:6px}
+.tr .links-ext{container-type:inline-size}.tr .links-ext .linkbtn{display:block!important}
+@container (max-width:470px){.tr .links-ext .lx-long{display:none}.tr .links-ext .lx-arr{display:none}.tr .links-ext .linkbtn{font-size:13px!important;padding-left:4px!important;padding-right:4px!important}}
+
+
+.aw-rx-wait{opacity:.45;pointer-events:none}
 </style>
 
 <header class="top">
@@ -5064,9 +5117,9 @@ html.rd .td-dlg .td-auto{border-radius:0;border-color:var(--rule)}
   <p class="lede">Your private classes with Noa: your next class, homework, guides, class recaps, goals and your pack. Noa keeps it up to date after your classes.</p>
   <div class="ch-wrap" id="coachBox"><p class="muted">Loading…</p></div>
 </section>
-<script src="js/h-42c375e31d9c.js"></script>
+<script src="js/h-be2b70e31c01.js"></script>
 
-<script src="js/h-f78c032295a7.js"></script>
+<script src="js/h-f6d6991bc439.js"></script>
 
 <script>
 /* the student's English level, for level-adapted feedback: Noa's private-student level, or the club level Noa set from class recordings */
@@ -5098,7 +5151,7 @@ document.addEventListener("click",e=>{ if(e.target.closest("#hdrWord")){ const f
 document.addEventListener("click",e=>{ const a=e.target.closest("a.brand"); if(!a||e.metaKey||e.ctrlKey||e.shiftKey) return; e.preventDefault(); e.stopPropagation(); try{ localStorage.setItem("eep-view","notes"); }catch(er){} history.replaceState(null,"",location.pathname); location.reload(); },true);
 </script>
 
-<script src="js/h-0ac230b5318c.js"></script>
+<script src="js/h-6a8670738164.js"></script>
 
 <script>document.addEventListener("click",e=>{ const b=e.target.closest("[data-vsetgo]"); if(!b) return; e.preventDefault(); if(typeof window.csVocSet==="function") window.csVocSet(b.dataset.vsetgo); });</script>
 
@@ -5107,11 +5160,11 @@ document.addEventListener("click",e=>{ const a=e.target.closest("a.brand"); if(!
   <p class="lede">This week's classes and Zoom links, the community wall, recordings, the calendar and everyone in the club.</p>
   <div class="cl-wrap" id="clubMain"><p class="muted">Loading…</p></div>
 </section>
-<script src="js/h-79efa41cd5b9.js"></script>
-<script src="js/h-b8ad9a111f4a.js"></script>
+<script src="js/h-330ed6effa09.js"></script>
+<script src="js/h-c572ec51e738.js"></script>
 <section class="view" id="v-translate" hidden>
   <h1><em>Translator</em></h1>
-  <p class="lede">Write a word or sentence in Spanish <i>or</i> English and tap <b>Translate here</b>. It figures out the language for you, and shows you how to say the English part. You can also open it in Google Translate or DeepL.</p>
+  <p class="lede">Write a word or sentence in Spanish <i>or</i> English and tap <b>Translate here</b>. It figures out the language for you, and shows you how to say the English part. You can also open it in Google Translate, DeepL or WordReference.</p>
   <div class="tr">
     <div class="card">
       <div class="dir"><strong id="fromLbl">Español</strong><span aria-hidden="true">→</span><strong id="toLbl">English</strong><button class="swap" id="swapBtn" type="button">Swap ⇄</button></div>
@@ -5119,9 +5172,11 @@ document.addEventListener("click",e=>{ const a=e.target.closest("a.brand"); if(!
       <textarea id="trIn" placeholder="Ej: Me cuesta entender cuando hablan rápido"></textarea>
       <div class="links">
         <button class="pill-btn" id="trBtn" type="button" hidden>Translate here</button>
-        <a class="linkbtn" id="lnkGoogle" href="https://translate.google.com/" target="_blank" rel="noopener">Google Translate ↗</a>
-        <a class="linkbtn" id="lnkDeepl" href="https://www.deepl.com/translator" target="_blank" rel="noopener">DeepL ↗</a>
-        <a class="linkbtn" id="lnkWR" href="https://www.wordreference.com/" target="_blank" rel="noopener" hidden>WordReference ↗</a>
+      </div>
+      <div class="links links-ext" aria-label="Open it in another translator">
+        <a class="linkbtn" id="lnkGoogle" href="https://translate.google.com/" target="_blank" rel="noopener">Google<span class="lx-arr"> ↗</span></a>
+        <a class="linkbtn" id="lnkDeepl" href="https://www.deepl.com/translator" target="_blank" rel="noopener">DeepL<span class="lx-arr"> ↗</span></a>
+        <a class="linkbtn" id="lnkWR" href="https://www.wordreference.com/" target="_blank" rel="noopener" aria-label="WordReference">WordRef<span class="lx-long">erence</span><span class="lx-arr"> ↗</span></a>
       </div>
     </div>
     <div class="card" id="outCard" hidden>
@@ -6015,10 +6070,10 @@ document.addEventListener("click",e=>{ const a=e.target.closest("a.brand"); if(!
   <div class="note-actions"><button class="pill-btn pill-green" type="submit">Save word</button><span class="count kbd-hint">Enter saves · Esc closes</span></div>
 </form>
 
-<script src="js/h-da65e4aa75ed.js"></script>
+<script src="js/h-4db2e8479b13.js"></script>
 <script>
 /* ---- a newer Hibi is online: refresh quietly when it's safe, or offer a button ---- */
-(function(){ const BUILD="20261203102951"; let hiddenAt=0, shown=false;
+(function(){ const BUILD="20261203104427"; let hiddenAt=0, shown=false;
   const busy=()=>!!(window.__csBusy&&window.__csBusy());
   async function latest(){ try{ const r=await fetch("version.json?t="+Date.now(),{cache:"no-store"}); if(!r.ok) return null; const j=await r.json(); return j&&j.v||null; }catch(e){ return null; } }
   function offer(){ if(shown) return; shown=true; const b=document.createElement("div"); b.className="cs-upd"; b.setAttribute("role","status");
@@ -6242,7 +6297,7 @@ window.__csBusy = function(){
   setTimeout(place,1500); setTimeout(place,4000);
 })();
 </script>
-<script src="js/h-4de0f03b5906.js"></script>
+<script src="js/h-d5fba45b6278.js"></script>
 <script>
 /* step137: a real window.toast (before, window.toast was just the #toast element, so these messages never showed) */
 (function(){
@@ -6391,7 +6446,7 @@ document.addEventListener("click",e=>{ const b=e.target.closest("[data-wkgoal]")
   if(window.__csAuth) start();
 })();
 </script>
-<script src="js/h-1b6df4ce2313.js"></script>
+<script src="js/h-6bc521a1252d.js"></script>
 <script src="js/h-25cbd896a225.js"></script>
 <script src="js/h-8300eb07f65c.js"></script><script src="js/h-f0441e14133d.js"></script>
 <script src="js/h-dc3aff14fd45.js"></script>
@@ -6513,8 +6568,8 @@ document.addEventListener("click",e=>{ const b=e.target.closest("[data-ppet]"); 
 (function(){ let t=0; const d=document.documentElement;
   addEventListener("scroll",()=>{ if(innerWidth>700) return; d.classList.add("cs-scrolling"); clearTimeout(t); t=setTimeout(()=>d.classList.remove("cs-scrolling"),900); },{passive:true});
 })();
-</script><script src="js/h-5360836d82b2.js"></script>
-<script type="module" src="m-33d04fcf5415.js"></script>
+</script><script src="js/h-75e94b9abf71.js"></script>
+<script type="module" src="m-4fbdbc45751f.js"></script>
 <script>
 /* live board: which cards get "+ My notebook" */
 (function(){
