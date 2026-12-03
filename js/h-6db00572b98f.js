@@ -4604,6 +4604,8 @@ setTimeout(()=>{ if(aiOK()) prBackfill(); },6000);
 const _addWordPlain=addWord;
 addWord=function(){ const before=words.length, r=_addWordPlain.apply(this,arguments); if(words.length>before) queueEnrich([words[words.length-1].id]); return r; };
 window.csAddWord=function(){ return addWord.apply(this,arguments); };
+/* is this word already in My notebook? (club/podcast word lists show "✓ In your notebook"; Laura, Dec 3 2026) */
+window.csHasWord=w=>{ const k=norm(String(w||"").trim()); return !!k&&words.some(x=>norm(x.w)===k); };
 /* for "Save all" + Undo on live boards: which words exist, and take back the ones just added */
 window.csWordIds=()=>words.map(x=>x.id);
 window.csWordById=id=>words.find(x=>x.id===id)||null;
@@ -5675,6 +5677,9 @@ document.addEventListener("click",e=>{ if(e.target.closest("[data-welcome]")) op
 /* ---------------- what's new (changelog) ---------------- */
 // Add new entries at the TOP. The popup shows the newest entry once to returning students.
 const CHANGELOG=[
+  {id:"2026-1203-saved", date:"December 3, 2026", title:"See which words you already saved", items:[
+    ["✓","Saved words show as saved","in class recordings, live boards and the podcast, words that are already in My notebook now say <b>✓ In your notebook</b>. Saving a word twice never adds it twice, and <b>Save all</b> only counts the new ones.","words"]
+  ]},
   {id:"2026-1203-grammar", date:"December 3, 2026", title:"Smarter flashcards and 7 new grammar notes", items:[
     ["📅","Flashcards with spaced repetition","words you know come back later and later (tomorrow, in 3 days, a week…), right before you'd forget them. Do the cards <b>to review today</b> and you're <b>all caught up</b>.","quiz"],
     ["📘","7 new grammar notes","<b>A, an, the</b>, <b>Questions</b>, <b>Bored or boring?</b>, <b>Wish and if only</b>, <b>Who, which, that</b>, <b>Make, let, have</b> and <b>Say, tell, speak, talk</b>. Find them in the menu.","articles"],

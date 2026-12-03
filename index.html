@@ -3559,7 +3559,10 @@ html.rd .theme-menu,html.rd .music-panel,html.rd .g-results{border-radius:0!impo
 
 /* side menu: plain ink list, the current page in black */
 html.rd .side .navbtn{border-radius:0;font-family:var(--body);font-weight:500;color:var(--ink)!important;background:transparent!important;box-shadow:none!important;border-bottom:1px dotted var(--line)}
-html.rd .side .navbtn:hover{background:var(--surface-2)!important}
+html.rd .side .navbtn{transition:background .12s,color .12s,box-shadow .12s,transform .12s}
+html.rd .side .navbtn:not([aria-current="true"]):hover,html.rd .side .navbtn:not([aria-current="true"]):focus-visible{background:var(--pop)!important;color:var(--pop-ink)!important;box-shadow:inset 4px 0 0 var(--ink)!important;transform:translateX(3px)}
+html.rd .side .navbtn:not([aria-current="true"]):hover *{color:inherit}
+@media (prefers-reduced-motion:reduce){html.rd .side .navbtn:hover{transform:none}}
 html.rd .side .navbtn[aria-current="true"]{background:var(--ink)!important;color:var(--bg)!important}
 html.rd .side .navgroup.mine .navbtn .home-ico,html.rd .side .navgroup.mine .navbtn .nb-ico,html.rd .side .navgroup.mine .navbtn .w-ico{color:inherit}
 html.rd .navgroup h4{font:700 10px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink);border-bottom:1px solid var(--rule);padding-bottom:4px;border-radius:0}
@@ -5284,8 +5287,8 @@ document.addEventListener("click",e=>{ const a=e.target.closest("a.brand"); if(!
   <p class="lede">This week's classes and Zoom links, the community wall, recordings, the calendar and everyone in the club.</p>
   <div class="cl-wrap" id="clubMain"><p class="muted">Loading…</p></div>
 </section>
-<script src="js/h-330ed6effa09.js"></script>
-<script src="js/h-c572ec51e738.js"></script>
+<script src="js/h-554fe56c37db.js"></script>
+<script src="js/h-6137225f853a.js"></script>
 <section class="view" id="v-translate" hidden>
   <h1><em>Translator</em></h1>
   <p class="lede">Write a word or sentence in Spanish <i>or</i> English and tap <b>Translate here</b>. It figures out the language for you, and shows you how to say the English part. You can also open it in Google Translate, DeepL or WordReference.</p>
@@ -6402,10 +6405,10 @@ document.addEventListener("click",e=>{ const a=e.target.closest("a.brand"); if(!
   <div class="note-actions"><button class="pill-btn pill-green" type="submit">Save word</button><span class="count kbd-hint">Enter saves · Esc closes</span></div>
 </form>
 
-<script src="js/h-92c94280e3d3.js"></script>
+<script src="js/h-6db00572b98f.js"></script>
 <script>
 /* ---- a newer Hibi is online: refresh quietly when it's safe, or offer a button ---- */
-(function(){ const BUILD="20261203182903"; let hiddenAt=0, shown=false;
+(function(){ const BUILD="20261203203731"; let hiddenAt=0, shown=false;
   const busy=()=>!!(window.__csBusy&&window.__csBusy());
   async function latest(){ try{ const r=await fetch("version.json?t="+Date.now(),{cache:"no-store"}); if(!r.ok) return null; const j=await r.json(); return j&&j.v||null; }catch(e){ return null; } }
   function offer(){ if(shown) return; shown=true; const b=document.createElement("div"); b.className="cs-upd"; b.setAttribute("role","status");

@@ -1954,6 +1954,8 @@ setTimeout(()=>{ if(aiOK()) prBackfill(); },6000);
 const _addWordPlain=addWord;
 addWord=function(){ const before=words.length, r=_addWordPlain.apply(this,arguments); if(words.length>before) queueEnrich([words[words.length-1].id]); return r; };
 window.csAddWord=function(){ return addWord.apply(this,arguments); };
+/* is this word already in My notebook? (club/podcast word lists show "✓ In your notebook"; Laura, Dec 3 2026) */
+window.csHasWord=w=>{ const k=norm(String(w||"").trim()); return !!k&&words.some(x=>norm(x.w)===k); };
 /* for "Save all" + Undo on live boards: which words exist, and take back the ones just added */
 window.csWordIds=()=>words.map(x=>x.id);
 window.csWordById=id=>words.find(x=>x.id===id)||null;

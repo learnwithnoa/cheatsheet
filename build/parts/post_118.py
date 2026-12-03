@@ -614,3 +614,10 @@ if '2026-1203-grammar' not in s:
   ]},
 ''',1)
     open(p,"w",encoding="utf-8").write(s)
+s=open(p,encoding="utf-8").read()
+if '2026-1203-saved' not in s:
+    s=s.replace(a,a+'''  {id:"2026-1203-saved", date:"December 3, 2026", title:"See which words you already saved", items:[
+    ["✓","Saved words show as saved","in class recordings, live boards and the podcast, words that are already in My notebook now say <b>✓ In your notebook</b>. Saving a word twice never adds it twice, and <b>Save all</b> only counts the new ones.","words"]
+  ]},
+''',1)
+    open(p,"w",encoding="utf-8").write(s)

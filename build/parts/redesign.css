@@ -58,7 +58,10 @@ html.rd .theme-menu,html.rd .music-panel,html.rd .g-results{border-radius:0!impo
 
 /* side menu: plain ink list, the current page in black */
 html.rd .side .navbtn{border-radius:0;font-family:var(--body);font-weight:500;color:var(--ink)!important;background:transparent!important;box-shadow:none!important;border-bottom:1px dotted var(--line)}
-html.rd .side .navbtn:hover{background:var(--surface-2)!important}
+html.rd .side .navbtn{transition:background .12s,color .12s,box-shadow .12s,transform .12s}
+html.rd .side .navbtn:not([aria-current="true"]):hover,html.rd .side .navbtn:not([aria-current="true"]):focus-visible{background:var(--pop)!important;color:var(--pop-ink)!important;box-shadow:inset 4px 0 0 var(--ink)!important;transform:translateX(3px)}
+html.rd .side .navbtn:not([aria-current="true"]):hover *{color:inherit}
+@media (prefers-reduced-motion:reduce){html.rd .side .navbtn:hover{transform:none}}
 html.rd .side .navbtn[aria-current="true"]{background:var(--ink)!important;color:var(--bg)!important}
 html.rd .side .navgroup.mine .navbtn .home-ico,html.rd .side .navgroup.mine .navbtn .nb-ico,html.rd .side .navgroup.mine .navbtn .w-ico{color:inherit}
 html.rd .navgroup h4{font:700 10px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink);border-bottom:1px solid var(--rule);padding-bottom:4px;border-radius:0}
