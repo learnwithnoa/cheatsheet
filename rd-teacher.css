@@ -23,6 +23,8 @@ html.rd:not(#_rd)[data-rdt="unicorn"]{--bg:#F2E4EE;--surface:#FBF2F8;--surface-2
 
 /* paper + grain (the grain starts under the top bar, like Home) */
 html.rd,html.rd body{background:var(--bg)!important;color:var(--ink);overscroll-behavior-y:none}
+/* Dec 3 2026 (Noa): inside Home the page is a frame that doesn't scroll itself: the wheel must pass through to Home (overscroll none blocked it) */
+html.rd.emb,html.rd.emb body{overscroll-behavior:auto!important}
 html.rd body{font-family:var(--body)}
 html.rd body::after{content:"";position:fixed;left:0;right:0;bottom:0;top:var(--rdt-hdr,64px);pointer-events:none;z-index:2147483000;background-image:var(--grain);opacity:.25}
 html.rd[data-rdt="night"] body::after{opacity:.2}
