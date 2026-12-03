@@ -4,7 +4,7 @@ name: Firestore rules
 on:
   push:
     branches: [main]
-    paths: ["firestore.rules", "tools/rules_sync.py", ".github/workflows/firestore-rules.yml"]
+    paths: ["firestore.rules", "storage.rules", "tools/rules_sync.py", ".github/workflows/firestore-rules.yml"]
   workflow_dispatch:
 permissions:
   contents: write
@@ -24,6 +24,6 @@ jobs:
       - name: Save the result
         run: |
           git config user.name "hibi-bot"; git config user.email "actions@users.noreply.github.com"
-          for f in tools/rules-log.txt firestore.rules firestore.rules.previous; do [ -f "$f" ] && git add "$f"; done
+          for f in tools/rules-log.txt firestore.rules firestore.rules.previous storage.rules.previous; do [ -f "$f" ] && git add "$f"; done
           git commit -m "Firestore rules log [skip ci]" || exit 0
           for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done

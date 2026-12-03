@@ -1,0 +1,10 @@
+rules_version = '2';
+// Hibi doesn't keep any files in Cloud Storage (club photos are stored in the database, with their own size limit),
+// so nobody can upload or read files here. If Hibi ever needs uploads, open only a members/{uid}/ path with size + type limits.
+service firebase.storage {
+  match /b/{bucket}/o {
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

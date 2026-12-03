@@ -46,5 +46,34 @@ try:
                 log.append(("published " + name.rsplit('/', 1)[-1]) if r2.status_code < 300 else ("release failed: " + r2.text[:800]))
 except Exception as e:
     log.append("ERROR: " + str(e)[:1500])
+
+# Dec 3 2026: Cloud Storage rules too (storage.rules). Hibi stores no files in Storage (club photos live in Firestore),
+# so the rules close it completely. The rules that were live before go to storage.rules.previous.
+BUCKET = proj + ".firebasestorage.app"
+SREL = f"projects/{proj}/releases/firebase.storage/{BUCKET}"
+try:
+    if os.path.exists("storage.rules") and sys.argv[1] == "deploy":
+        new = open("storage.rules").read()
+        r = sess.get(f"{API}/{SREL}")
+        if r.status_code == 404:
+            cur = None; log.append("storage: no rules released yet for " + BUCKET)
+        else:
+            r.raise_for_status(); rs = r.json()["rulesetName"]
+            r2 = sess.get(f"{API}/{rs}"); r2.raise_for_status(); cur = r2.json()["source"]["files"][0]["content"]
+            log.append(f"storage live ruleset: {rs.rsplit('/', 1)[-1]} ({len(cur)} chars)")
+        if cur == new:
+            log.append("storage: no change")
+        else:
+            if cur is not None and not os.path.exists("storage.rules.previous"):
+                open("storage.rules.previous", "w").write(cur)
+            r = sess.post(f"{API}/projects/{proj}/rulesets", json={"source": {"files": [{"name": "storage.rules", "content": new}]}})
+            if r.status_code >= 300:
+                log.append("storage REJECTED: " + r.text[:1500])
+            else:
+                name = r.json()["name"]; body = {"release": {"name": SREL, "rulesetName": name}}
+                r3 = sess.patch(f"{API}/{SREL}", json=body) if cur is not None else sess.post(f"{API}/projects/{proj}/releases", json={"name": SREL, "rulesetName": name})
+                log.append(("storage published " + name.rsplit('/', 1)[-1]) if r3.status_code < 300 else ("storage release failed: " + r3.text[:800]))
+except Exception as e:
+    log.append("storage ERROR: " + str(e)[:800])
 open("tools/rules-log.txt", "w").write("\n".join(log) + "\n")
 print("\n".join(log))

@@ -27,6 +27,14 @@ const today = () => new Date().toISOString().slice(0, 10);
 const addDays = (d, n) => { const x = new Date(d + "T12:00:00Z"); x.setUTCDate(x.getUTCDate() + n); return x.toISOString().slice(0, 10); };
 const normEmail = (e) => String(e || "").trim().toLowerCase();
 
+// Dec 3 2026 (security check): the public "run it now" addresses (used by the deploy) run at most once a minute each,
+// so nobody can hammer them and run up database or payment-service calls. Returns {skipped} when it ran less than `secs` ago.
+async function once(env, key, secs) {
+  const st = plain(await fs(env, "GET", "billingConfig/throttle")) || {};
+  if (Date.now() - (+st[key] || 0) < secs * 1000) return { ok: true, skipped: "ran less than a minute ago" };
+  await patch(env, "billingConfig/throttle", { [key]: String(Date.now()) }); return null;
+}
+
 // ---------- Flow ----------
 const curEnv = (env) => (env.FLOW_ENV === "live" ? "live" : "sandbox");   // ids from sandbox Flow mean nothing to live Flow
 const sameEnv = (env, b) => (b.flowEnv || "sandbox") === curEnv(env);
@@ -1204,12 +1212,12 @@ export default {
       switch (url.pathname) {
         case "/robots.txt": return new Response("User-agent: *\nAllow: /api/health\nAllow: /api/flow-callback\nDisallow: /\n");
         case "/api/health": return json(await health(env), 200, req);
-        case "/api/ytfeed": return json(await ytFeed(env), 200, req);
-        case "/api/move-notify": return json(await skoolMoveNotify(env), 200, req);   // sends due Skool-move reminders now (each only once, 10:00–20:59 Chile; counts only)
-        case "/api/pending-sweep": return json(await pendingSweep(env), 200, req);
-        case "/api/manual-trials": return json(await manualTrials(env), 200, req);
+        case "/api/ytfeed": return json(await once(env, "ytfeed", 60) || await ytFeed(env), 200, req);
+        case "/api/move-notify": return json(await once(env, "movenotify", 60) || await skoolMoveNotify(env), 200, req);   // sends due Skool-move reminders now (each only once, 10:00–20:59 Chile; counts only)
+        case "/api/pending-sweep": return json(await once(env, "sweep", 60) || await pendingSweep(env), 200, req);
+        case "/api/manual-trials": return json(await once(env, "mtrials", 60) || await manualTrials(env), 200, req);
         case "/api/pay-check": { const st = plain(await fs(env, "GET", "billingConfig/paycheck")) || {}; return json({ day: st.day || null, checked: JSON.parse(st.done || "[]").length, skoolMove: !!st.moveDone, at: st.at || null }, 200, req); }   // counts only
-        case "/api/end-trials": return json(await endTrials(env), 200, req);
+        case "/api/end-trials": return json(await once(env, "endtrials", 60) || await endTrials(env), 200, req);
         case "/api/promos": { const c = plain(await fs(env, "GET", "billingConfig/promos")) || {}; return json(JSON.parse(c.list || "[]").map((p) => ({ until: p.until, then: p.then, done: p.done || null })), 200, req); }   // no names (the deploy log is public)   // only counts, no names (the deploy log is public)   // only counts, no names (the deploy log is public)   // refreshes the club playlist list now (public videos only, no personal data)
         case "/api/ai": return req.method === "POST" ? await aiRoute(env, req) : json({ error: "POST only" }, 405, req);
         case "/api/ai-check": { try { const r = await aiGenerate(env, "Reply with the single word OK."); return json({ ok: /ok/i.test(r.text), model: r.model, via: r.via }, 200, req); } catch (e) { return json({ ok: false, error: String(e.message).replace(/projects\/[^\s/'"]+/g, "projects/…").slice(0, 400) }, 200, req); } }   // deploy log: is the AI route working? (fixed prompt, no data)
