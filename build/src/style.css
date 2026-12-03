@@ -2478,8 +2478,6 @@ html[data-rdt="night"] .lp-pk-sc.pkx{--k:#ECECE4;--pp:#1C1C1C;--pb:#121212;--mu:
 /* ★ Starred folds on desktop too (Noa, Dec 3 2026) */
 @media (min-width:901px){
   nav.side #starGroup.folded .star-list{display:none}
-  nav.side #starGroup .nfg-h{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:6px;width:100%}
-  nav.side #starGroup .nfg-h .nfg-c{margin-left:auto;display:inline-block;transition:transform .15s}
   nav.side #starGroup.folded .nfg-h .nfg-c{transform:rotate(-90deg)}
   nav.side #starGroup.folded{padding-bottom:6px}
 }
