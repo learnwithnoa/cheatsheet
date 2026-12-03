@@ -4643,6 +4643,8 @@ html.rd .lp-emo{filter:drop-shadow(0 0 6px #fff) drop-shadow(0 0 12px rgba(255,2
 html.rd .lp-scr:not(.lp-scr-pet)::before,html.rd .lp-scr-pet::before{width:108px;height:108px;background:radial-gradient(circle,#fff 0%,rgba(255,255,255,.88) 38%,rgba(255,255,255,.4) 58%,rgba(255,255,255,0) 70%)}
 /* night landing: the highlight under "congelarte / freezing" sits under the letters, so light text never lands on yellow (Dec 3 2026) */
 html.rd .lp.lp-dark .lp-ul{box-shadow:inset 0 -.12em 0 var(--pop);padding-bottom:.06em}
+/* landing (Dec 3 2026, Noa): the landing scrolls inside #authGate, so the page itself must not reserve a scrollbar strip; its scrollbar sits at the very right edge */
+html.rd:has(#authGate.ag-lp:not([hidden])),html.rd.cs-out-guess{scrollbar-gutter:auto;overflow:hidden}
 
 
 /* landing light/dark switch: line icons that roll (Nov 27 2026) */
@@ -6400,7 +6402,7 @@ document.addEventListener("click",e=>{ const a=e.target.closest("a.brand"); if(!
 <script src="js/h-92c94280e3d3.js"></script>
 <script>
 /* ---- a newer Hibi is online: refresh quietly when it's safe, or offer a button ---- */
-(function(){ const BUILD="20261203111945"; let hiddenAt=0, shown=false;
+(function(){ const BUILD="20261203114134"; let hiddenAt=0, shown=false;
   const busy=()=>!!(window.__csBusy&&window.__csBusy());
   async function latest(){ try{ const r=await fetch("version.json?t="+Date.now(),{cache:"no-store"}); if(!r.ok) return null; const j=await r.json(); return j&&j.v||null; }catch(e){ return null; } }
   function offer(){ if(shown) return; shown=true; const b=document.createElement("div"); b.className="cs-upd"; b.setAttribute("role","status");
