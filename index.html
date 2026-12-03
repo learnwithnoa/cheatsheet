@@ -4650,8 +4650,6 @@ html.rd.rd .top :is(#searchToggle,#hdrWord,#musicBtn,#themeBtn,#clBell,#tmBtn,#c
 html.rd.rd .top #hdrWord:not(.rd-ico){width:auto!important;padding:0 12px!important}
 @media (max-width:900px){html.rd.rd .top{--tbs:34px}html.rd.rd .top #hdrWord:not(.rd-ico){width:var(--tbs)!important;padding:0!important}}
 html.rd.rd .top #authBtn :is(img,.av,svg){max-width:100%;max-height:100%}
-/* phones (Noa, Dec 3 2026): the Home sticker (star, planet…) stays inside the notebook page instead of hanging off its edge */
-@media (max-width:900px){html.rd #rdHome .rdh-blob,html.rd[data-rdt="night"] #rdHome .rdh-blob{right:-2px;top:-10px;width:min(76px,20vw)}}
 
 
 /* landing light/dark switch: line icons that roll (Nov 27 2026) */
@@ -6409,7 +6407,7 @@ document.addEventListener("click",e=>{ const a=e.target.closest("a.brand"); if(!
 <script src="js/h-92c94280e3d3.js"></script>
 <script>
 /* ---- a newer Hibi is online: refresh quietly when it's safe, or offer a button ---- */
-(function(){ const BUILD="20261203122634"; let hiddenAt=0, shown=false;
+(function(){ const BUILD="20261203123642"; let hiddenAt=0, shown=false;
   const busy=()=>!!(window.__csBusy&&window.__csBusy());
   async function latest(){ try{ const r=await fetch("version.json?t="+Date.now(),{cache:"no-store"}); if(!r.ok) return null; const j=await r.json(); return j&&j.v||null; }catch(e){ return null; } }
   function offer(){ if(shown) return; shown=true; const b=document.createElement("div"); b.className="cs-upd"; b.setAttribute("role","status");
