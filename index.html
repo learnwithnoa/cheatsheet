@@ -4538,20 +4538,20 @@ html.rd:not(#_rd){--nb-paper:#F3F1EA;--nb-dot:rgba(26,26,26,.2);--nb-margin:rgba
 html.rd:not(#_rd)[data-rdt="night"]{--nb-paper:#19191B;--nb-dot:rgba(236,236,228,.16);--nb-margin:rgba(255,122,110,.35)}
 html.rd:not(#_rd)[data-rdt="sepia"]{--nb-paper:#F4E8CF;--nb-dot:rgba(58,41,22,.2)}
 html.rd:not(#_rd)[data-rdt="unicorn"]{--nb-paper:#FCF4F9;--nb-dot:rgba(42,26,51,.18)}
-html.rd:not(.cs-simple):not(.tb-mode) main{position:relative;background-color:var(--nb-paper)!important;
+html.rd:not(.cs-simple):not(.tb-mode) main:not(.lp-main){position:relative;background-color:var(--nb-paper)!important;
   background-image:linear-gradient(90deg,transparent var(--nb-ml,52px),var(--nb-margin) var(--nb-ml,52px),var(--nb-margin) calc(var(--nb-ml,52px) + 1.5px),transparent calc(var(--nb-ml,52px) + 1.5px)),radial-gradient(circle,var(--nb-dot) 1px,transparent 1.6px)!important;
   background-size:100% 100%,20px 20px!important;background-position:0 0,0 0!important;   /* dots 10px in from every edge, never on the outline (Noa, Dec 2 2026) */
   border:1px solid color-mix(in srgb,var(--rule) 35%,transparent);box-shadow:6px 8px 0 color-mix(in srgb,var(--rule) 14%,transparent);box-sizing:border-box}
 /* the spiral: wire rings crossing the left edge of the page */
-html.rd:not(.cs-simple):not(.tb-mode) main::before{content:"";position:absolute;left:-24px;top:18px;bottom:18px;width:46px;pointer-events:none;z-index:2;
+html.rd:not(.cs-simple):not(.tb-mode) main:not(.lp-main)::before{content:"";position:absolute;left:-24px;top:18px;bottom:18px;width:46px;pointer-events:none;z-index:2;
   background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='46' height='54'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%238c8c8c'/%3E%3Cstop offset='.42' stop-color='%23f4f4f4'/%3E%3Cstop offset='1' stop-color='%23616161'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='37' cy='27' r='4.2' fill='%232a2a2a' opacity='.55'/%3E%3Crect x='2' y='21' width='37' height='12' rx='6' fill='url(%23g)' stroke='%232a2a2a' stroke-width='1.6'/%3E%3C/svg%3E") repeat-y 0 0/46px 54px}
 @media (min-width:901px){
-  html.rd:not(.cs-simple):not(.tb-mode) main{margin-left:34px!important;margin-right:18px!important;margin-top:14px!important;margin-bottom:24px!important;padding-left:calc(var(--nb-ml,52px) + 22px)!important;padding-right:28px!important}
+  html.rd:not(.cs-simple):not(.tb-mode) main:not(.lp-main){margin-left:34px!important;margin-right:18px!important;margin-top:14px!important;margin-bottom:24px!important;padding-left:calc(var(--nb-ml,52px) + 22px)!important;padding-right:28px!important}
 }
 @media (max-width:900px){
   html.rd:not(#_rd){--nb-ml:30px}
-  html.rd:not(.cs-simple):not(.tb-mode) main{margin:10px 8px 18px 22px!important;padding-left:calc(var(--nb-ml) + 12px)!important;padding-right:14px!important;width:auto!important}
-  html.rd:not(.cs-simple):not(.tb-mode) main::before{left:-17px;width:34px;background-size:34px 40px}
+  html.rd:not(.cs-simple):not(.tb-mode) main:not(.lp-main){margin:10px 8px 18px 22px!important;padding-left:calc(var(--nb-ml) + 12px)!important;padding-right:14px!important;width:auto!important}
+  html.rd:not(.cs-simple):not(.tb-mode) main:not(.lp-main)::before{left:-17px;width:34px;background-size:34px 40px}
 }
 @media print{html.rd main{background:none!important;border:0!important;box-shadow:none!important;margin:0!important;padding:0!important}html.rd main::before{display:none}}
 
@@ -4574,8 +4574,8 @@ html.rd .wcard.has-uses[data-pk]{border-top:4px solid var(--pk)!important}
 html.rd .wuse.on[data-pk]{background:var(--pk)!important;color:#fff!important;border-color:var(--ink)}
 html.rd .wuse.on[data-pk="phrasal"],html.rd .wuse.on[data-pk="adj"],html.rd .wuse.on[data-pk="adv"]{color:#1A1A1A!important}
 /* notebook page: a bit more room at the top so titles don't start right at the edge (Noa, Dec 2 2026) */
-html.rd:not(.cs-simple):not(.tb-mode) main{padding-top:26px!important}
-@media (max-width:900px){html.rd:not(.cs-simple):not(.tb-mode) main{padding-top:18px!important}}
+html.rd:not(.cs-simple):not(.tb-mode) main:not(.lp-main){padding-top:26px!important}
+@media (max-width:900px){html.rd:not(.cs-simple):not(.tb-mode) main:not(.lp-main){padding-top:18px!important}}
 /* club: the Instagram group button sits in the top-right corner of the page, using the empty space next to the title (Noa, Dec 2 2026) */
 html.rd #v-club{position:relative}
 html.rd #v-club .cl-igtop{position:absolute!important;top:6px;right:0;margin:0!important;border-radius:0!important;border:1.5px solid var(--rule)!important;box-shadow:3px 3px 0 var(--rule)!important;font:700 11.5px var(--mono)!important;text-transform:uppercase;letter-spacing:.03em;padding:8px 12px!important;z-index:2}
@@ -4589,7 +4589,7 @@ html.rd #v-club h1{padding-right:190px}
 html.rd .park-scene.park-scene{border:0!important;background:transparent!important}
 html.rd .park-scene.park-scene::after{display:none!important}
 /* desktop: the notebook page starts on the same line as the menu on the left (Noa, Dec 2 2026) */
-@media (min-width:901px){html.rd:not(.cs-simple):not(.tb-mode) main{margin-top:0!important}}
+@media (min-width:901px){html.rd:not(.cs-simple):not(.tb-mode) main:not(.lp-main){margin-top:0!important}}
 
 /* ===== Dec 3 2026 (Noa's launch walkthrough) ===== */
 /* buttons, tabs and boxes on the dotted notebook page get a solid paper background (no dots showing through) */
@@ -4617,6 +4617,20 @@ html.rd .ch-rp-snap{border-left:4px solid var(--pop);padding-left:12px}
 html.rd.cs-simple .rdh-stuck{margin:0 8px!important}
 html.rd.cs-simple .rdh-stuck span{white-space:nowrap;align-items:baseline;justify-content:center}
 html.rd.cs-simple .rdh-stuck span br{display:none}
+/* landing fixes (Noa, Dec 3 2026): the two program cards line up row by row (buttons on the same line), feature icons float like the buddy with a wider, stronger glow */
+@media (min-width:900px){
+  html.rd .lp-progs{grid-template-rows:repeat(7,auto);align-items:stretch}
+  html.rd .lp-prog{display:grid!important;grid-row:span 7;grid-template-rows:subgrid;row-gap:0;align-content:start}
+  html.rd .lp-prog>.lp-btn{margin-top:0;align-self:end}
+  html.rd .lp-prog .lp-price{min-height:0}
+}
+html.rd .lp-shot .lp-scr .lp-emo,html.rd .lp-shot .lp-scr .lp-miki{animation:lpFloat 2.8s ease-in-out infinite}
+html.rd .lp-shot:nth-child(2) .lp-emo{animation-delay:-.7s}html.rd .lp-shot:nth-child(3) .lp-emo{animation-delay:-1.4s}
+@keyframes lpFloat{0%,100%{translate:0 0}50%{translate:0 -6px}}
+html.rd .lp-emo{filter:drop-shadow(0 0 8px #fff) drop-shadow(0 0 18px rgba(255,255,255,.9)) drop-shadow(0 0 30px rgba(255,255,255,.7))}
+html.rd .lp-scr:not(.lp-scr-pet)::before,html.rd .lp-scr-pet::before{width:140px;height:140px;background:radial-gradient(circle,#fff 0%,rgba(255,255,255,.92) 35%,rgba(255,255,255,.55) 55%,rgba(255,255,255,0) 72%)}
+html.rd .lp.lp-dark .lp-scr::before{opacity:.85}
+@media (prefers-reduced-motion:reduce){html.rd .lp-shot .lp-scr .lp-emo,html.rd .lp-shot .lp-scr .lp-miki{animation:none}}
 
 
 /* landing light/dark switch: line icons that roll (Nov 27 2026) */
@@ -4733,6 +4747,71 @@ html.rd .td-dlg .td-auto{border-radius:0;border-color:var(--rule)}
 
 
 .aw-rx-wait{opacity:.45;pointer-events:none}
+/* Packs y precios pop-up in Hibi's new look (Dec 3 2026, Noa): paper, ink lines, square cards, pop colour; real text instead of the old dark image */
+.lp-pk-sc.pkx{--k:#1A1A1A;--pp:#F3F1EA;--pb:#E8E6DF;--mu:#55524A;--hi:var(--pop,#F2D21B);background:var(--pb);border-radius:0;color:var(--k);font:400 15px/1.5 var(--body,system-ui)}
+html[data-rdt="night"] .lp-pk-sc.pkx{--k:#ECECE4;--pp:#1C1C1C;--pb:#121212;--mu:#ABA9A0}
+.lp-pk-bar:has(+ .pkx){border-radius:0;background:var(--pop,#F2D21B);color:#1A1A1A;border:1.5px solid #1A1A1A;border-bottom:0;font:700 13px var(--mono,monospace);text-transform:uppercase;letter-spacing:.04em}
+.lp-pk-bar:has(+ .pkx) button{border-radius:0;background:#1A1A1A;color:#fff}
+.lp-pk-bar:has(+ .pkx) button:hover{background:#333}
+.lp-pk-sc.pkx{border:1.5px solid #1A1A1A;background-image:radial-gradient(circle,color-mix(in srgb,var(--k) 18%,transparent) 1px,transparent 1.6px);background-size:20px 20px}
+.pkx-in{padding:22px 20px 28px;display:grid;gap:26px}
+.pkx b{font-weight:700}.pkx p{margin:0}
+.pkx-head{text-align:center;display:grid;justify-items:center;gap:8px}
+.pkx-kick{display:inline-block;background:var(--k);color:var(--pb);font:700 12px var(--mono,monospace);text-transform:uppercase;letter-spacing:.08em;padding:5px 10px;transform:rotate(-1.5deg)}
+.pkx-head h2{margin:0;font:300 clamp(40px,9vw,64px)/.92 var(--display,system-ui);text-transform:uppercase;letter-spacing:0;background:linear-gradient(transparent 62%,var(--hi) 62%,var(--hi) 92%,transparent 92%);padding:0 6px}
+.pkx-head p{font:400 12px/1.5 var(--mono,monospace);text-transform:uppercase;color:var(--mu);max-width:44ch}
+.pkx section{display:grid;gap:12px}
+.pkx h3{margin:0;display:flex;align-items:baseline;gap:10px;font:400 clamp(24px,5vw,32px)/1.05 var(--display,system-ui);text-transform:uppercase;border-bottom:1px solid var(--k);padding-bottom:6px}
+.pkx h3 span{font:700 13px var(--mono,monospace);color:var(--mu)}
+.pkx-chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pkx-chips span{font:700 12px var(--mono,monospace);text-transform:uppercase}
+.pkx-chips em{font-style:normal;font-weight:700;font-size:14px;border:1.5px solid var(--k);background:var(--pp);padding:4px 10px}
+.pkx-two{display:grid;gap:12px}
+@media (min-width:560px){.pkx-two{grid-template-columns:1fr 1fr}}
+.pkx-box{background:var(--pp);border:1.5px solid var(--k);box-shadow:4px 4px 0 var(--k);padding:14px 15px;display:grid;gap:6px;align-content:start}
+.pkx-box small{font:700 11px var(--mono,monospace);text-transform:uppercase;letter-spacing:.06em;color:var(--mu)}
+.pkx-box>b{font-size:17px}
+.pkx-big{font:400 40px/1 var(--display,system-ui)!important}.pkx-big span{font:600 15px var(--body,system-ui)}
+.pkx-hot{box-shadow:4px 4px 0 var(--hi),5px 5px 0 var(--k)}
+.pkx-box ul{list-style:none;margin:4px 0 0;padding:0}
+.pkx-box li{display:flex;gap:8px;padding:6px 0;border-bottom:1px dashed color-mix(in srgb,var(--k) 35%,transparent);font-size:14.5px}.pkx-box li:last-child{border:0}
+.pkx-gift{background:var(--hi);color:#1A1A1A}.pkx-gift small{color:#1A1A1A}
+.pkx-gift li{border-color:rgba(26,26,26,.3)}
+.pkx-packs{display:grid;gap:18px 12px;padding-top:10px}
+@media (min-width:560px){.pkx-packs{grid-template-columns:repeat(3,1fr)}}
+.pkx-pack{position:relative;background:var(--pp);border:1.5px solid var(--k);box-shadow:4px 4px 0 var(--k);padding:22px 10px 14px;display:grid;justify-items:center;text-align:center;gap:2px}
+.pkx-top{transform:rotate(-1deg);box-shadow:4px 4px 0 var(--hi),6px 6px 0 var(--k)}
+.pkx-flag{position:absolute;top:-11px;left:50%;transform:translateX(-50%) rotate(-2deg);white-space:nowrap;background:var(--hi);color:#1A1A1A;border:1.5px solid #1A1A1A;font:700 10.5px var(--mono,monospace);text-transform:uppercase;padding:2px 7px}
+.pkx-name{font:700 12px var(--mono,monospace);text-transform:uppercase;letter-spacing:.1em;color:var(--mu)}
+.pkx-cr{font:400 44px/1 var(--display,system-ui)!important;margin-top:4px}
+.pkx-crl{font-size:13px;color:var(--mu)}
+.pkx-price{font:400 30px/1.05 var(--display,system-ui)!important;margin-top:8px;background:linear-gradient(transparent 55%,var(--hi) 55%);padding:0 4px}
+.pkx-cur{font:700 11.5px var(--mono,monospace);color:var(--mu)}
+.pkx-cls{margin-top:10px;padding-top:10px;border-top:1px dashed var(--k);width:100%;font-size:14px;line-height:1.5}
+.pkx-wk{margin-top:6px;border:1.5px solid var(--k);padding:2px 8px;font:700 12px var(--mono,monospace)}
+.pkx-pack small{font-size:12px;color:var(--mu)}
+.pkx-off{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center;background:var(--k);color:var(--pb);padding:14px 16px;transform:rotate(-.5deg)}
+.pkx-off>b{font:400 34px/1 var(--display,system-ui);color:var(--hi);display:grid;text-align:center}
+.pkx-off>b small{font:700 11px var(--mono,monospace);text-transform:uppercase;color:var(--pb)}
+@media (max-width:440px){.pkx-off{grid-template-columns:1fr;text-align:center}}
+.pkx-wide{grid-column:1/-1}
+.pkx-tb{width:100%;border-collapse:collapse;font-size:14px;margin-top:4px}
+.pkx-tb th,.pkx-tb td{padding:7px 6px;border-bottom:1px dashed color-mix(in srgb,var(--k) 35%,transparent);text-align:center}
+.pkx-tb thead th{font:700 11px var(--mono,monospace);text-transform:uppercase;color:var(--mu)}
+.pkx-tb tbody th{text-align:left}
+.pkx-rule{display:grid;grid-template-columns:30px 1fr;gap:10px;background:var(--pp);border:1.5px solid var(--k);padding:12px 14px}
+.pkx-rule i{font-style:normal;font-size:20px;line-height:1.3}
+.pkx-rule p{font-size:14.5px;color:var(--mu)}.pkx-rule p b{color:var(--k)}
+.pkx-cta{justify-self:center;text-align:center}
+.pkx-ctas{text-align:center;font:400 12px var(--mono,monospace);text-transform:uppercase;color:var(--mu);margin-top:-14px!important}
+/* ★ Starred folds on desktop too (Noa, Dec 3 2026) */
+@media (min-width:901px){
+  nav.side #starGroup.folded .star-list{display:none}
+  nav.side #starGroup .nfg-h{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:6px;width:100%}
+  nav.side #starGroup .nfg-h .nfg-c{margin-left:auto;display:inline-block;transition:transform .15s}
+  nav.side #starGroup.folded .nfg-h .nfg-c{transform:rotate(-90deg)}
+  nav.side #starGroup.folded{padding-bottom:6px}
+}
 </style>
 
 <header class="top">
@@ -5151,7 +5230,7 @@ document.addEventListener("click",e=>{ if(e.target.closest("#hdrWord")){ const f
 document.addEventListener("click",e=>{ const a=e.target.closest("a.brand"); if(!a||e.metaKey||e.ctrlKey||e.shiftKey) return; e.preventDefault(); e.stopPropagation(); try{ localStorage.setItem("eep-view","notes"); }catch(er){} history.replaceState(null,"",location.pathname); location.reload(); },true);
 </script>
 
-<script src="js/h-6a8670738164.js"></script>
+<script src="js/h-7966c0e6671a.js"></script>
 
 <script>document.addEventListener("click",e=>{ const b=e.target.closest("[data-vsetgo]"); if(!b) return; e.preventDefault(); if(typeof window.csVocSet==="function") window.csVocSet(b.dataset.vsetgo); });</script>
 
@@ -6070,10 +6149,10 @@ document.addEventListener("click",e=>{ const a=e.target.closest("a.brand"); if(!
   <div class="note-actions"><button class="pill-btn pill-green" type="submit">Save word</button><span class="count kbd-hint">Enter saves · Esc closes</span></div>
 </form>
 
-<script src="js/h-4db2e8479b13.js"></script>
+<script src="js/h-dbdf82cbf26c.js"></script>
 <script>
 /* ---- a newer Hibi is online: refresh quietly when it's safe, or offer a button ---- */
-(function(){ const BUILD="20261203104427"; let hiddenAt=0, shown=false;
+(function(){ const BUILD="20261203110424"; let hiddenAt=0, shown=false;
   const busy=()=>!!(window.__csBusy&&window.__csBusy());
   async function latest(){ try{ const r=await fetch("version.json?t="+Date.now(),{cache:"no-store"}); if(!r.ok) return null; const j=await r.json(); return j&&j.v||null; }catch(e){ return null; } }
   function offer(){ if(shown) return; shown=true; const b=document.createElement("div"); b.className="cs-upd"; b.setAttribute("role","status");
@@ -6568,7 +6647,7 @@ document.addEventListener("click",e=>{ const b=e.target.closest("[data-ppet]"); 
 (function(){ let t=0; const d=document.documentElement;
   addEventListener("scroll",()=>{ if(innerWidth>700) return; d.classList.add("cs-scrolling"); clearTimeout(t); t=setTimeout(()=>d.classList.remove("cs-scrolling"),900); },{passive:true});
 })();
-</script><script src="js/h-75e94b9abf71.js"></script>
+</script><script src="js/h-8a200ea00d7d.js"></script>
 <script type="module" src="m-4fbdbc45751f.js"></script>
 <script>
 /* live board: which cards get "+ My notebook" */

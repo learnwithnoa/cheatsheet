@@ -596,7 +596,9 @@ if '2026-3.0' not in s:
     ["🐧","Meet Waddles","a new study buddy: a penguin in formal dress, every day. Try the Humboldt look, he's from Chile!","notes"],
     ["🧸","Pixel buddies, refreshed","every buddy got new shading, and Max, Miki and Don Capi got little legs.","notes"],
     ["📱","A new app icon","if you added Hibi to your phone, the icon is new too. You may need to remove it and add it again to see it.","notes"],
-    ["🧘","Simple mode stays simple","Simple mode keeps Home calm: your name, your next class and I'm stuck.","notes"]
+    ["🧘","Simple mode stays simple","Simple mode keeps Home calm: your name, your next class and I'm stuck.","notes"],
+    ["👀","Try looks before you choose","in Settings → Look &amp; feel, tap a theme or a pop color and Settings stays open, so you can try them all.","notes"],
+    ["★","Fold your starred pages","tap the little arrow next to <b>★ Starred</b> in the menu to fold the list away.","notes"]
   ]},
 ''',1)
     open(p,"w",encoding="utf-8").write(s)

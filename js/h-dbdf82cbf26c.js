@@ -5620,15 +5620,6 @@ document.addEventListener("click",e=>{ if(e.target.closest("[data-welcome]")) op
 /* ---------------- what's new (changelog) ---------------- */
 // Add new entries at the TOP. The popup shows the newest entry once to returning students.
 const CHANGELOG=[
-  {id:"2026-3.0", date:"December 3, 2026", title:"Hibi 3.0: a whole new look", items:[
-    ["🖤","A brand-new look","Hibi has a new style: paper, bold type and a pop of color. Everything is where it was, it just looks (and feels) fresher.","notes"],
-    ["🎨","Pick your vibe","tap the <b>☀</b> button in the top bar to choose <b>Light</b>, <b>Night</b>, <b>Sepia</b> or <b>Unicorn</b>, and your pop color (yellow, fuchsia, lime, blue, orange or mint).","notes"],
-    ["🏠","A new Home","your next class, what to practice today and your words, all in one place.","notes"],
-    ["🐧","Meet Waddles","a new study buddy: a penguin in formal dress, every day. Try the Humboldt look, he's from Chile!","notes"],
-    ["🧸","Pixel buddies, refreshed","every buddy got new shading, and Max, Miki and Don Capi got little legs.","notes"],
-    ["📱","A new app icon","if you added Hibi to your phone, the icon is new too. You may need to remove it and add it again to see it.","notes"],
-    ["🧘","Simple mode stays simple","Simple mode keeps Home calm: your name, your next class and I'm stuck.","notes"]
-  ]},
   {id:"2026-1202-nb", date:"December 2, 2026", title:"A calmer notebook", items:[
     ["🧹","One button to tidy up your words","in My notebook, <b>🧹 Tidy up my words</b> opens one checklist: choose the words (the ones you picked with ✓, or all of them), what to fill in where it's missing, and which mistakes to fix. You see every fix before anything changes.","words"],
     ["🔢","Always newest first","if you sort your words another way, My notebook goes back to <b>Newest first</b> the next time you come back.","words"],
@@ -6178,6 +6169,8 @@ else if(LS.get("ncs-seen-version","")!==CL_LATEST){
   /* wait until we know if they're in the club (usually instant, from this device's copy), then decide */
   const wnGo=()=>{ wnFill();
     if(!wnUnseen()){ LS.set("ncs-seen-version",CL_LATEST); return; }
+    /* Hibi 3.0 (Dec 3 2026, Noa): everyone sees the launch news once, even with "See fewer" / "Never" / calm mode */
+    if(!LS.get("ncs-wn30",0)&&typeof CHANGELOG!=="undefined"&&CHANGELOG.some(c=>c.id==="2026-3.0")){ LS.set("ncs-wn30",1); openWN(); return; }
     if(document.documentElement.classList.contains("cs-calm")||wnPref==="none"||(wnPref==="week"&&Date.now()-wnLast<7*864e5)){ const f=document.querySelector('footer [data-go="changelog"]'); if(f) f.classList.add("cs-new"); }
     else { if(wnPref==="week") wnWeekly(); openWN(); } };
   setTimeout(()=>{ if(window.__csClubKnown) wnGo(); else { let done=false; const go=()=>{ if(done) return; done=true; wnGo(); }; document.addEventListener("cs-club",()=>setTimeout(go,0),{once:true}); setTimeout(go,4000); } },500);

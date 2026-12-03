@@ -3239,6 +3239,8 @@ else if(LS.get("ncs-seen-version","")!==CL_LATEST){
   /* wait until we know if they're in the club (usually instant, from this device's copy), then decide */
   const wnGo=()=>{ wnFill();
     if(!wnUnseen()){ LS.set("ncs-seen-version",CL_LATEST); return; }
+    /* Hibi 3.0 (Dec 3 2026, Noa): everyone sees the launch news once, even with "See fewer" / "Never" / calm mode */
+    if(!LS.get("ncs-wn30",0)&&typeof CHANGELOG!=="undefined"&&CHANGELOG.some(c=>c.id==="2026-3.0")){ LS.set("ncs-wn30",1); openWN(); return; }
     if(document.documentElement.classList.contains("cs-calm")||wnPref==="none"||(wnPref==="week"&&Date.now()-wnLast<7*864e5)){ const f=document.querySelector('footer [data-go="changelog"]'); if(f) f.classList.add("cs-new"); }
     else { if(wnPref==="week") wnWeekly(); openWN(); } };
   setTimeout(()=>{ if(window.__csClubKnown) wnGo(); else { let done=false; const go=()=>{ if(done) return; done=true; wnGo(); }; document.addEventListener("cs-club",()=>setTimeout(go,0),{once:true}); setTimeout(go,4000); } },500);

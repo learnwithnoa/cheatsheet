@@ -360,7 +360,9 @@
     let b=document.getElementById("rdLook");
     const html=`<b>Theme</b><div class="rdl-row" role="radiogroup" aria-label="Theme">${RDT.map(t=>`<button type="button" role="radio" data-rdt="${t[0]}" aria-checked="${t[0]===rdt()}">${t[1]} ${t[2]}</button>`).join("")}</div><b>Pop color</b><small>Your highlight color. Saved to your account.</small><div class="rdl-row" role="radiogroup" aria-label="Pop color">${POPS.map(p=>`<button type="button" class="rdh-dot big" role="radio" data-pop="${p[0]}" aria-checked="${p[0]===pop()[0]}" aria-label="${p[1]}" title="${p[1]}" style="background:${p[2]}"></button>`).join("")}</div>`;
     if(!b){ b=document.createElement("div"); b.id="rdLook"; b.className="rd-look"; const h=sec.querySelector(":scope > h4"); (h||sec.firstChild)&&(h?h.after(b):sec.prepend(b));
-      b.addEventListener("click",e=>{ const x=e.target.closest("[data-rdt],[data-pop]"); if(!x) return; if(x.dataset.rdt) setRdt(x.dataset.rdt); else { set("ncs-pop",JSON.stringify(x.dataset.pop)); applyPop(); } lastHTML=""; tick(); b.innerHTML=""; lookBox(); }); }
+      b.addEventListener("click",e=>{ const x=e.target.closest("[data-rdt],[data-pop]"); if(!x) return; if(x.dataset.rdt) setRdt(x.dataset.rdt); else { set("ncs-pop",JSON.stringify(x.dataset.pop)); applyPop(); } lastHTML=""; tick();
+        /* Dec 3 2026 (Noa): mark the choice in place instead of redrawing the buttons: a redraw removed the clicked button, so the outside-click check closed Settings */
+        b.querySelectorAll("[data-rdt]").forEach(y=>y.setAttribute("aria-checked",String(y.dataset.rdt===rdt()))); b.querySelectorAll("[data-pop]").forEach(y=>y.setAttribute("aria-checked",String(y.dataset.pop===pop()[0]))); }); }
     if(b.innerHTML!==html) b.innerHTML=html;
     /* hide the old 5-theme picker inside Settings while the redesign is on */
     const old=[...P.querySelectorAll("button")].find(x=>!b.contains(x)&&/Sepia/.test(x.textContent));

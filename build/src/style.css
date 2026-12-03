@@ -2418,3 +2418,68 @@ html.rd .td-dlg .td-auto{border-radius:0;border-color:var(--rule)}
 
 
 .aw-rx-wait{opacity:.45;pointer-events:none}
+/* Packs y precios pop-up in Hibi's new look (Dec 3 2026, Noa): paper, ink lines, square cards, pop colour; real text instead of the old dark image */
+.lp-pk-sc.pkx{--k:#1A1A1A;--pp:#F3F1EA;--pb:#E8E6DF;--mu:#55524A;--hi:var(--pop,#F2D21B);background:var(--pb);border-radius:0;color:var(--k);font:400 15px/1.5 var(--body,system-ui)}
+html[data-rdt="night"] .lp-pk-sc.pkx{--k:#ECECE4;--pp:#1C1C1C;--pb:#121212;--mu:#ABA9A0}
+.lp-pk-bar:has(+ .pkx){border-radius:0;background:var(--pop,#F2D21B);color:#1A1A1A;border:1.5px solid #1A1A1A;border-bottom:0;font:700 13px var(--mono,monospace);text-transform:uppercase;letter-spacing:.04em}
+.lp-pk-bar:has(+ .pkx) button{border-radius:0;background:#1A1A1A;color:#fff}
+.lp-pk-bar:has(+ .pkx) button:hover{background:#333}
+.lp-pk-sc.pkx{border:1.5px solid #1A1A1A;background-image:radial-gradient(circle,color-mix(in srgb,var(--k) 18%,transparent) 1px,transparent 1.6px);background-size:20px 20px}
+.pkx-in{padding:22px 20px 28px;display:grid;gap:26px}
+.pkx b{font-weight:700}.pkx p{margin:0}
+.pkx-head{text-align:center;display:grid;justify-items:center;gap:8px}
+.pkx-kick{display:inline-block;background:var(--k);color:var(--pb);font:700 12px var(--mono,monospace);text-transform:uppercase;letter-spacing:.08em;padding:5px 10px;transform:rotate(-1.5deg)}
+.pkx-head h2{margin:0;font:300 clamp(40px,9vw,64px)/.92 var(--display,system-ui);text-transform:uppercase;letter-spacing:0;background:linear-gradient(transparent 62%,var(--hi) 62%,var(--hi) 92%,transparent 92%);padding:0 6px}
+.pkx-head p{font:400 12px/1.5 var(--mono,monospace);text-transform:uppercase;color:var(--mu);max-width:44ch}
+.pkx section{display:grid;gap:12px}
+.pkx h3{margin:0;display:flex;align-items:baseline;gap:10px;font:400 clamp(24px,5vw,32px)/1.05 var(--display,system-ui);text-transform:uppercase;border-bottom:1px solid var(--k);padding-bottom:6px}
+.pkx h3 span{font:700 13px var(--mono,monospace);color:var(--mu)}
+.pkx-chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pkx-chips span{font:700 12px var(--mono,monospace);text-transform:uppercase}
+.pkx-chips em{font-style:normal;font-weight:700;font-size:14px;border:1.5px solid var(--k);background:var(--pp);padding:4px 10px}
+.pkx-two{display:grid;gap:12px}
+@media (min-width:560px){.pkx-two{grid-template-columns:1fr 1fr}}
+.pkx-box{background:var(--pp);border:1.5px solid var(--k);box-shadow:4px 4px 0 var(--k);padding:14px 15px;display:grid;gap:6px;align-content:start}
+.pkx-box small{font:700 11px var(--mono,monospace);text-transform:uppercase;letter-spacing:.06em;color:var(--mu)}
+.pkx-box>b{font-size:17px}
+.pkx-big{font:400 40px/1 var(--display,system-ui)!important}.pkx-big span{font:600 15px var(--body,system-ui)}
+.pkx-hot{box-shadow:4px 4px 0 var(--hi),5px 5px 0 var(--k)}
+.pkx-box ul{list-style:none;margin:4px 0 0;padding:0}
+.pkx-box li{display:flex;gap:8px;padding:6px 0;border-bottom:1px dashed color-mix(in srgb,var(--k) 35%,transparent);font-size:14.5px}.pkx-box li:last-child{border:0}
+.pkx-gift{background:var(--hi);color:#1A1A1A}.pkx-gift small{color:#1A1A1A}
+.pkx-gift li{border-color:rgba(26,26,26,.3)}
+.pkx-packs{display:grid;gap:18px 12px;padding-top:10px}
+@media (min-width:560px){.pkx-packs{grid-template-columns:repeat(3,1fr)}}
+.pkx-pack{position:relative;background:var(--pp);border:1.5px solid var(--k);box-shadow:4px 4px 0 var(--k);padding:22px 10px 14px;display:grid;justify-items:center;text-align:center;gap:2px}
+.pkx-top{transform:rotate(-1deg);box-shadow:4px 4px 0 var(--hi),6px 6px 0 var(--k)}
+.pkx-flag{position:absolute;top:-11px;left:50%;transform:translateX(-50%) rotate(-2deg);white-space:nowrap;background:var(--hi);color:#1A1A1A;border:1.5px solid #1A1A1A;font:700 10.5px var(--mono,monospace);text-transform:uppercase;padding:2px 7px}
+.pkx-name{font:700 12px var(--mono,monospace);text-transform:uppercase;letter-spacing:.1em;color:var(--mu)}
+.pkx-cr{font:400 44px/1 var(--display,system-ui)!important;margin-top:4px}
+.pkx-crl{font-size:13px;color:var(--mu)}
+.pkx-price{font:400 30px/1.05 var(--display,system-ui)!important;margin-top:8px;background:linear-gradient(transparent 55%,var(--hi) 55%);padding:0 4px}
+.pkx-cur{font:700 11.5px var(--mono,monospace);color:var(--mu)}
+.pkx-cls{margin-top:10px;padding-top:10px;border-top:1px dashed var(--k);width:100%;font-size:14px;line-height:1.5}
+.pkx-wk{margin-top:6px;border:1.5px solid var(--k);padding:2px 8px;font:700 12px var(--mono,monospace)}
+.pkx-pack small{font-size:12px;color:var(--mu)}
+.pkx-off{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center;background:var(--k);color:var(--pb);padding:14px 16px;transform:rotate(-.5deg)}
+.pkx-off>b{font:400 34px/1 var(--display,system-ui);color:var(--hi);display:grid;text-align:center}
+.pkx-off>b small{font:700 11px var(--mono,monospace);text-transform:uppercase;color:var(--pb)}
+@media (max-width:440px){.pkx-off{grid-template-columns:1fr;text-align:center}}
+.pkx-wide{grid-column:1/-1}
+.pkx-tb{width:100%;border-collapse:collapse;font-size:14px;margin-top:4px}
+.pkx-tb th,.pkx-tb td{padding:7px 6px;border-bottom:1px dashed color-mix(in srgb,var(--k) 35%,transparent);text-align:center}
+.pkx-tb thead th{font:700 11px var(--mono,monospace);text-transform:uppercase;color:var(--mu)}
+.pkx-tb tbody th{text-align:left}
+.pkx-rule{display:grid;grid-template-columns:30px 1fr;gap:10px;background:var(--pp);border:1.5px solid var(--k);padding:12px 14px}
+.pkx-rule i{font-style:normal;font-size:20px;line-height:1.3}
+.pkx-rule p{font-size:14.5px;color:var(--mu)}.pkx-rule p b{color:var(--k)}
+.pkx-cta{justify-self:center;text-align:center}
+.pkx-ctas{text-align:center;font:400 12px var(--mono,monospace);text-transform:uppercase;color:var(--mu);margin-top:-14px!important}
+/* ★ Starred folds on desktop too (Noa, Dec 3 2026) */
+@media (min-width:901px){
+  nav.side #starGroup.folded .star-list{display:none}
+  nav.side #starGroup .nfg-h{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:6px;width:100%}
+  nav.side #starGroup .nfg-h .nfg-c{margin-left:auto;display:inline-block;transition:transform .15s}
+  nav.side #starGroup.folded .nfg-h .nfg-c{transform:rotate(-90deg)}
+  nav.side #starGroup.folded{padding-bottom:6px}
+}
