@@ -56,12 +56,14 @@ try:
         new = open("storage.rules").read()
         r = sess.get(f"{API}/{SREL}")
         if r.status_code == 404:
-            cur = None; log.append("storage: no rules released yet for " + BUCKET)
+            cur = None; log.append("storage: not in use (no rules ever published, so every request is refused): nothing to lock")
         else:
             r.raise_for_status(); rs = r.json()["rulesetName"]
             r2 = sess.get(f"{API}/{rs}"); r2.raise_for_status(); cur = r2.json()["source"]["files"][0]["content"]
             log.append(f"storage live ruleset: {rs.rsplit('/', 1)[-1]} ({len(cur)} chars)")
-        if cur == new:
+        if cur is None:
+            pass
+        elif cur == new:
             log.append("storage: no change")
         else:
             if cur is not None and not os.path.exists("storage.rules.previous"):
