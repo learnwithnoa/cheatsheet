@@ -1,3 +1,25 @@
-2026-11-20T12:03:01.658566Z deploy
-live ruleset: 02162019-532a-4b20-b980-26ad0f01adb3 (9026 chars)
-published 831cc905-316e-49dc-a681-db372d8060cf
+2026-12-03T11:58:22.544749Z deploy
+live ruleset: 831cc905-316e-49dc-a681-db372d8060cf (9449 chars)
+no change
+storage: no rules released yet for learnwithnoa-cheatsheet.firebasestorage.app
+storage release failed: {
+  "error": {
+    "code": 403,
+    "message": "The caller does not have permission",
+    "status": "PERMISSION_DENIED",
+    "details": [
+      {
+        "@type": "type.googleapis.com/google.rpc.ErrorInfo",
+        "reason": "IAM_PERMISSION_DENIED",
+        "domain": "iam.googleapis.com",
+        "metadata": {
+          "resource": "projects/learnwithnoa-cheatsheet",
+          "error_info_id": "CiQwMWEyM2JjNS0xYjc1LTdkZTgtOWQxMi02MjYzOTg1M2I4ODkSIHByb2plY3RzL2xlYXJud2l0aG5vYS1jaGVhdHNoZWV0",
+          "troubleshooter_url": "https://console.cloud.google.com/iam-admin/troubleshooter/summary;errorId=CiQwMWEyM2JjNS0xYjc1LTdkZTgtOWQxMi02MjYzOTg1M2I4ODkSIHByb2plY3RzL2xlYXJud2l0aG5vYS1jaGVhdHNoZWV0",
+          "permission": "firebaserules.releases.create"
+        }
+      }
+    ]
+  }
+}
+
