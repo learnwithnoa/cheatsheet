@@ -4237,6 +4237,9 @@ html.rd .bd.rd-peek.rd-peek-l:not(.rd-out){transform:translateX(calc(-1 * var(--
 html.rd .bd.rd-peek:not(.rd-out) .rd-tama{transform:rotate(-10deg)}
 html.rd .bd.rd-peek.rd-peek-l:not(.rd-out) .rd-tama{transform:rotate(10deg)}
 html.rd .bd.rd-peek:not(.rd-out) .rd-tama:hover{transform:rotate(-4deg)}
+/* Dec 3 2026: once out, an invisible strip from the pet to the screen edge keeps the hover, so it doesn't slide back in under the mouse */
+html.rd .bd.rd-peek.rd-out::after{content:"";position:absolute;top:-10px;bottom:-10px;left:100%;width:120px;pointer-events:auto}
+html.rd .bd.rd-peek.rd-peek-l.rd-out::after{left:auto;right:100%}
 @media (prefers-reduced-motion:reduce){html.rd .bd.rd-peek{transition:none}}
 /* Home: the neon star turns with the mouse (065); it twinkles while the mouse is on it */
 @media (hover:hover){
@@ -6015,7 +6018,7 @@ document.addEventListener("click",e=>{ const a=e.target.closest("a.brand"); if(!
 <script src="js/h-6f32fdc8aeff.js"></script>
 <script>
 /* ---- a newer Hibi is online: refresh quietly when it's safe, or offer a button ---- */
-(function(){ const BUILD="20261203081243"; let hiddenAt=0, shown=false;
+(function(){ const BUILD="20261203083055"; let hiddenAt=0, shown=false;
   const busy=()=>!!(window.__csBusy&&window.__csBusy());
   async function latest(){ try{ const r=await fetch("version.json?t="+Date.now(),{cache:"no-store"}); if(!r.ok) return null; const j=await r.json(); return j&&j.v||null; }catch(e){ return null; } }
   function offer(){ if(shown) return; shown=true; const b=document.createElement("div"); b.className="cs-upd"; b.setAttribute("role","status");
@@ -6510,7 +6513,7 @@ document.addEventListener("click",e=>{ const b=e.target.closest("[data-ppet]"); 
 (function(){ let t=0; const d=document.documentElement;
   addEventListener("scroll",()=>{ if(innerWidth>700) return; d.classList.add("cs-scrolling"); clearTimeout(t); t=setTimeout(()=>d.classList.remove("cs-scrolling"),900); },{passive:true});
 })();
-</script><script src="js/h-dd6bc6dc57b4.js"></script>
+</script><script src="js/h-f468c9b62714.js"></script>
 <script type="module" src="m-33d04fcf5415.js"></script>
 <script>
 /* live board: which cards get "+ My notebook" */

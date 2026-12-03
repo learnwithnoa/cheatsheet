@@ -338,8 +338,12 @@
       set("rd-peek",on); set("rd-peek-l",on&&left()); if(!on){ set("rd-out",false); set("rd-pin",false); } };
     upd(); addEventListener("resize",upd); new MutationObserver(upd).observe(root,{attributes:true,attributeFilter:["class"]});
     const out=v=>{ if(root.classList.contains("rd-out")!==v) root.classList.toggle("rd-out",v); };
-    w.addEventListener("mouseenter",()=>{ if(root.classList.contains("rd-peek")) out(true); });
-    root.addEventListener("mouseleave",()=>{ if(!root.classList.contains("rd-pin")) out(false); });
+    /* Dec 3 2026 (Noa): hovering the very edge made it stutter: sliding out moved it away from the mouse, it slid back, came out again…
+       Now it waits a moment before hiding and only hides if the mouse really left (the CSS bridge in redesign.css covers the gap to the edge). */
+    let hideT=0;
+    w.addEventListener("mouseenter",()=>{ clearTimeout(hideT); if(root.classList.contains("rd-peek")) out(true); });
+    root.addEventListener("mouseenter",()=>clearTimeout(hideT));
+    root.addEventListener("mouseleave",()=>{ if(root.classList.contains("rd-pin")) return; clearTimeout(hideT); hideT=setTimeout(()=>{ if(!root.matches(":hover")&&!root.classList.contains("rd-pin")) out(false); },350); });
     w.addEventListener("click",e=>{ if(!root.classList.contains("rd-peek")) return;
       if(!root.classList.contains("rd-out")){ e.preventDefault(); e.stopPropagation(); out(true); root.classList.add("rd-pin"); return; }
       root.classList.add("rd-pin"); },true);

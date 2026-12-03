@@ -740,6 +740,9 @@ html.rd .bd.rd-peek.rd-peek-l:not(.rd-out){transform:translateX(calc(-1 * var(--
 html.rd .bd.rd-peek:not(.rd-out) .rd-tama{transform:rotate(-10deg)}
 html.rd .bd.rd-peek.rd-peek-l:not(.rd-out) .rd-tama{transform:rotate(10deg)}
 html.rd .bd.rd-peek:not(.rd-out) .rd-tama:hover{transform:rotate(-4deg)}
+/* Dec 3 2026: once out, an invisible strip from the pet to the screen edge keeps the hover, so it doesn't slide back in under the mouse */
+html.rd .bd.rd-peek.rd-out::after{content:"";position:absolute;top:-10px;bottom:-10px;left:100%;width:120px;pointer-events:auto}
+html.rd .bd.rd-peek.rd-peek-l.rd-out::after{left:auto;right:100%}
 @media (prefers-reduced-motion:reduce){html.rd .bd.rd-peek{transition:none}}
 /* Home: the neon star turns with the mouse (065); it twinkles while the mouse is on it */
 @media (hover:hover){
