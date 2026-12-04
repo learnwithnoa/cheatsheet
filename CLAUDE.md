@@ -104,6 +104,7 @@ New grammar module: any number of core stages (about 4–8) plus an `adv:true` s
 
 - Left menu modes (Dec 4 2026, computers only): the dashed "Menu · « Shrink" strip at the top of the left menu (#navModeBar) cycles full → icons only → hidden; when hidden a » tab on the left edge (#navModeTab) brings it back (`cs-nav-mode`, device only; `src/scripts/066-nav-mode.js`, CSS `html.nav-icons` / `html.nav-hidden` in redesign.css). Icons mode: folders become 2-letter squares, hovering opens their pages to the right.
 - Buddy park zoom (Dec 4 2026): zoom out (< 1) = a bigger park (PE = 1/zoom in buddy.js): positions live in park units (data-u/v, 0–100 = normal park), drawn with mapX/mapY; extra outer decorations (.pd-out) show, buddies wander out, and walk back when you zoom in.
+- Private students → Word bank (Dec 4 2026, Noa): same cards as the student's My notebook (word-type colour, 🗣️ pronunciation, 🔊 listen, search, sort, Copy all, 🌳 Word family via aiAsk) plus Noa's select / complete / clean up / edit / delete; `tWords()` in private-students.html.
 - Flashcards use spaced repetition (Dec 3 2026): `ncs-fcsr` {cardId:{l level 0–5, d due ms, t last review}}, intervals 0/1/3/7/14/30 days (a day starts 4 am), merged per card by newest `t` in cloud.js; `ncs-fc` still holds the level for older code. Due cards first, then extra practice.
 - Grammar note pages: a new one needs page.html (nav button + ⟦view⟧), comfort.js NAV_GROUPS (bump comfort.js ?v= in comfort_early.html), LV / LEDE_ES / IS_ES in 016, members.html page names, hubsync docs.
 
