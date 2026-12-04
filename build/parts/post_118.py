@@ -628,6 +628,13 @@ if '2026-1204-navmode' not in s:
   ]},
 ''',1)
     open(p,"w",encoding="utf-8").write(s)
+s=open(p,encoding="utf-8").read()
+if '2026-1204-parkhats' not in s:
+    s=s.replace(a,a+'''  {id:"2026-1204-parkhats", date:"December 4, 2026", title:"Holiday hats in Buddy park", items:[
+    ["🎅","Santa hats in the park too","study buddies now wear their holiday hat in <b>Buddy park</b>, not just at home. (You can turn it off in your buddy's window.)","park"]
+  ]},
+''',1)
+    open(p,"w",encoding="utf-8").write(s)
 # Dec 4: past continuous vs present perfect continuous module + meetings word pack (from Noa's Ideas to build)
 s=open(p,encoding="utf-8").read()
 if '2026-1204-pcc' not in s:

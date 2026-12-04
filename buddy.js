@@ -339,7 +339,7 @@ frog:{name:"Kero",species:"Frog",sub:"ribbit-ready",
   function publishPark() {
     const P = window.__csPark; if (!P || !P.signedIn()) return;
     if (S.on !== true || !S.a) { P.publish({ on: false }); return; }
-    P.publish({ on: true, a: S.a, c: S.c | 0, n: String(S.n || "").slice(0, 16), head: S.head || null, face: S.face || null, neck: S.neck || null, lvl: typeof level === "function" ? level() : 1, cefr: (window.csLevel && window.csLevel().lv) || "", words: counts().words, shiny: !!(S.shiny && S.mw >= 400), ...(typeof duelPub === "function" ? duelPub() : {}) });
+    P.publish({ on: true, a: S.a, c: S.c | 0, n: String(S.n || "").slice(0, 16), head: S.head || null, face: S.face || null, neck: S.neck || null, seas: S.seas !== false, lvl: typeof level === "function" ? level() : 1, cefr: (window.csLevel && window.csLevel().lv) || "", words: counts().words, shiny: !!(S.shiny && S.mw >= 400), ...(typeof duelPub === "function" ? duelPub() : {}) });
   }
   function counts() {
     let words = 0, learned = 0;
@@ -397,7 +397,7 @@ frog:{name:"Kero",species:"Frog",sub:"ribbit-ready",
     g.forEach((row, y) => row.forEach((ch, x) => { if (ch !== "." && ch !== " " && pal[ch]) px.push([x + OX, y + OY, pal[ch]]); }));
     const wear = opts.wear || { head: S.head, face: S.face, neck: S.neck };
     const neck = byId[wear.neck], face = byId[wear.face]; let head = byId[wear.head];
-    if (!opts.plain && S.seas !== false) { const se = season(); if (se) head = se; }
+    if (opts.seas !== undefined ? opts.seas : (!opts.plain && S.seas !== false)) { const se = season(); if (se) head = se; }   /* Dec 4 2026: the park passes seas too, so holiday hats show there (Noa) */
     if (neck && neck.px) stamp(px, neck.px, anc.neck[0], anc.neck[1], AP);
     if (face && face.lens) {
       const [ey, cs] = anc.eyes, lw = face.lens[0].length;
@@ -1589,7 +1589,7 @@ html.cs-calm .bd-z{animation:none;opacity:.8}
        rest at home (they're back as soon as they rejoin). Noa's own switch per person in Hibi members: role.park "show" (always) / "hide" (never). */
     const inPark = r => { r = r || {}; if (r.park === "show") return true; if (r.park === "hide" || r.hidden) return false; return r.club === true || (!r.hibiOnly && (r.private === true || !!r.hub)); };
     list = list.filter(x => !x.me && x.on && SP[x.a] && (guest || inPark(x.role)) && (guest || !atMs(x) || Date.now() - atMs(x) < AWAY));
-    if (S.on === true && S.a) list.push({ me: true, words: counts().words, a: S.a, c: S.c | 0, n: S.n, head: S.head, face: S.face, neck: S.neck, lvl: level(), role: mine ? mine.role : {}, first: "" });
+    if (S.on === true && S.a) list.push({ me: true, words: counts().words, a: S.a, c: S.c | 0, n: S.n, head: S.head, face: S.face, neck: S.neck, seas: S.seas !== false, lvl: level(), role: mine ? mine.role : {}, first: "" });
     if (!list.length) { msg(`The park is empty right now. <b>Adopt a buddy</b> to be the first one here! 🥚<br><button class="bd-b go" type="button" data-park="adopt" style="margin-top:10px">Adopt a buddy</button>`); return; }
     /* everyone roams the whole park: start spread out, each one where there's the most room */
     const pos = [];
@@ -1602,7 +1602,7 @@ html.cs-calm .bd-z{animation:none;opacity:.8}
       const bn = (x.n && String(x.n).trim() && String(x.n).trim() !== SP[x.a].old ? String(x.n).trim() : SP[x.a].name), owner = x.me ? "You" : (x.first ? x.first + "'s buddy" : "");
       const info = `<span class="pi-1"><b>${esc(bn)}</b>${owner ? ` <small>· ${esc(owner)}</small>` : ""}</span><span class="pi-2">📚 ${wc(x)} ${wc(x) === 1 ? "word" : "words"}${x.lvl > 1 ? ` · 💛 ${x.lvl | 0}` : ""}${(() => { const c = x.me ? (window.csLevel ? window.csLevel().lv : "") : (x.cefr || (x.role && x.role.lv) || ""); return c ? ` · 📊 ${esc(String(c).slice(0, 7))}` : ""; })()}</span>`;
       const lv = x.lvl | 0 || 1, tier = lv >= 10 ? 3 : lv >= 7 ? 2 : lv >= 4 ? 1 : 0;
-      return `<button class="park-b${x.me ? " me" : ""}${tier ? " tier-" + tier : ""}" type="button" data-uid="${x.me ? "" : esc(x.uid || "")}" data-a="${esc(x.a)}" data-bn="${esc(bn)}" data-lvl="${x.lvl | 0 || 1}" data-zone="${x.role && x.role.club === false ? "p" : "c"}" style="left:${l}%;top:${t}%" aria-label="${esc(bn)}${owner ? ", " + esc(x.me ? "your buddy" : x.first + "'s buddy") : ""}, ${wc(x)} words, friendship level ${x.lvl | 0 || 1}"><span class="pinfo">${info}<span class="pi-3">${!x.me && x.uid ? `<span class="pb-feed" role="button" tabindex="0" data-feed="1" aria-label="Feed ${esc(bn)} a treat">🍪 Feed</span>` : ""}${!x.me && x.uid && canDuel(mine && mine.role) && canDuel(x.role) ? `<span class="pb-feed pb-duel" role="button" tabindex="0" data-duel="${esc(x.uid)}" data-first="${esc(x.first || "")}" aria-label="Challenge ${esc(x.first || bn)} to a duel">⚔️ Duel</span>` : ""}${!x.me && x.uid && canDM(mine && mine.role) && canDM(x.role) && window.__clubDM ? `<span class="pb-feed pb-dm" role="button" tabindex="0" data-pdm="${esc(x.uid)}" data-first="${esc(x.first || "")}" aria-label="Message ${esc(x.first || bn)}">💬 Message</span>` : ""}</span></span>${tier ? `<span class="pb-aura" aria-hidden="true">${tier === 3 ? "<i>✦</i><i>✦</i><i>✦</i>" : tier === 2 ? "<i>✦</i>" : ""}</span>` : ""}<span class="pb-flip">${petSVG({ a: x.a, pal: palFor(x), wear: { head: x.head, face: x.face, neck: x.neck }, plain: true })}</span><span class="pn">${esc(bn)}</span></button>`;
+      return `<button class="park-b${x.me ? " me" : ""}${tier ? " tier-" + tier : ""}" type="button" data-uid="${x.me ? "" : esc(x.uid || "")}" data-a="${esc(x.a)}" data-bn="${esc(bn)}" data-lvl="${x.lvl | 0 || 1}" data-zone="${x.role && x.role.club === false ? "p" : "c"}" style="left:${l}%;top:${t}%" aria-label="${esc(bn)}${owner ? ", " + esc(x.me ? "your buddy" : x.first + "'s buddy") : ""}, ${wc(x)} words, friendship level ${x.lvl | 0 || 1}"><span class="pinfo">${info}<span class="pi-3">${!x.me && x.uid ? `<span class="pb-feed" role="button" tabindex="0" data-feed="1" aria-label="Feed ${esc(bn)} a treat">🍪 Feed</span>` : ""}${!x.me && x.uid && canDuel(mine && mine.role) && canDuel(x.role) ? `<span class="pb-feed pb-duel" role="button" tabindex="0" data-duel="${esc(x.uid)}" data-first="${esc(x.first || "")}" aria-label="Challenge ${esc(x.first || bn)} to a duel">⚔️ Duel</span>` : ""}${!x.me && x.uid && canDM(mine && mine.role) && canDM(x.role) && window.__clubDM ? `<span class="pb-feed pb-dm" role="button" tabindex="0" data-pdm="${esc(x.uid)}" data-first="${esc(x.first || "")}" aria-label="Message ${esc(x.first || bn)}">💬 Message</span>` : ""}</span></span>${tier ? `<span class="pb-aura" aria-hidden="true">${tier === 3 ? "<i>✦</i><i>✦</i><i>✦</i>" : tier === 2 ? "<i>✦</i>" : ""}</span>` : ""}<span class="pb-flip">${petSVG({ a: x.a, pal: palFor(x), wear: { head: x.head, face: x.face, neck: x.neck }, plain: true, seas: x.seas !== false })}</span><span class="pn">${esc(bn)}</span></button>`;
     }).join("")}</div></div>`;
     applyZoom(false); startPark(); dropTreat();
     if (!guest) try { duelSync(listAll); } catch (e) { console.warn("duels", e); }

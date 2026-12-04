@@ -5842,6 +5842,9 @@ const CHANGELOG=[
     ["📋","Meetings and workshops","A new word pack in <b>Practice → Word packs</b>: <i>Sorry to interrupt</i>, <i>jump in</i>, <i>let's move on</i>, <i>you're on mute</i>, <i>wrap up</i> and more, for meetings in English, in the room or online.","quiz"],
     ["☂️","Two new toys","Finish the new module for an ☂️ <b>umbrella</b> for your study buddy, and pass its Advanced stage for a ⏱️ <b>stopwatch</b>.",""]
   ]},
+  {id:"2026-1204-parkhats", date:"December 4, 2026", title:"Holiday hats in Buddy park", items:[
+    ["🎅","Santa hats in the park too","study buddies now wear their holiday hat in <b>Buddy park</b>, not just at home. (You can turn it off in your buddy's window.)","park"]
+  ]},
   {id:"2026-1204-navmode", date:"December 4, 2026", title:"More room on a computer", items:[
     ["◧","Shrink or hide the menu","on a computer, <b>« Shrink</b> at the top of the left menu shrinks it to icons (point at a folder to see its pages), then hides it. The <b>»</b> tab on the left edge brings it back. Hibi remembers your choice on that computer.","notes"]
   ]},
