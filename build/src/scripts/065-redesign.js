@@ -34,12 +34,13 @@
     root.style.setProperty("--hl1",p[0]==="lime"?"#F2D21B":"#C6FF00"); root.style.setProperty("--hl2",p[0]==="fuchsia"?"#7D96FF":"#FF3EA5"); root.style.setProperty("--hl3",p[0]==="blue"?"#5CE0B0":"#4F73FF"); }
   /* no theme picked yet: follow the device (dark mode on the phone/computer → Night), Nov 27 2026 */
   const sysT=()=>window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"night":"light";
-  const rdt=()=>{ const t=get("cs-rd-theme",""); return RDT.some(x=>x[0]===t)?t:sysT(); };
+  const isGuest=()=>{ if(/[?&]guest=/.test(location.search||"")||window.__csGuest) return true; try{ return !!sessionStorage.getItem("cs-guest"); }catch(e){ return false; } };
+  const rdt=()=>{ if(isGuest()){ let g=""; try{ g=sessionStorage.getItem("cs-guest-rdt")||""; }catch(e){} return RDT.some(x=>x[0]===g)?g:"light"; } const t=get("cs-rd-theme",""); return RDT.some(x=>x[0]===t)?t:sysT(); };
   if(RD&&window.matchMedia) try{ matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>{ if(get("cs-rd-theme","")) return; root.setAttribute("data-rdt",rdt()); try{ paintBtn(); }catch(e){} }); }catch(e){}
   /* the browser's own top strip (phones) takes the page's paper colour */
   function paintMeta(){ try{ const m=document.querySelector('meta[name="theme-color"]'); if(!m||!RD) return; requestAnimationFrame(()=>{ const c=getComputedStyle(document.body).backgroundColor; if(c&&c!=="rgba(0, 0, 0, 0)") m.setAttribute("content",c); }); }catch(e){} }
   paintMeta(); setTimeout(paintMeta,600);
-  function setRdt(t){ set("cs-rd-theme",t); root.setAttribute("data-rdt",t); paintMeta(); if(typeof window.csSetTheme==="function") window.csSetTheme(t==="night"?"dark":"light"); paintBtn(); }
+  function setRdt(t){ if(isGuest()){ try{ sessionStorage.setItem("cs-guest-rdt",t); }catch(e){} } else set("cs-rd-theme",t); root.setAttribute("data-rdt",t); paintMeta(); if(typeof window.csSetTheme==="function") window.csSetTheme(t==="night"?"dark":"light"); paintBtn(); }
   function paintBtn(){ if(!RD) return; const t=RDT.find(x=>x[0]===rdt()); const i=document.getElementById("themeIcon"), x=document.getElementById("themeTxt"); if(i) i.textContent=t[1]; if(x) x.textContent=t[2]; }
 
   /* ---- the menu: redesign on/off (Noa), theme, pop color ---- */

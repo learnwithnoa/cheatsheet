@@ -5823,7 +5823,10 @@ wl.addEventListener("keydown",e=>{ const n=wl.querySelectorAll(".wl-step").lengt
 wl.addEventListener("click",e=>{
   const lv=e.target.closest("[data-wllevel]");
   if(lv){ wl.querySelectorAll("[data-wllevel]").forEach(b=>b.setAttribute("aria-pressed",String(b===lv))); try{ if(typeof csSetLevel==="function") csSetLevel(lv.dataset.wllevel==="beginner"); }catch(er){} setTimeout(()=>wlShow(wlAt+1),350); return; }
-  if(e.target.closest("[data-wladopt]")){ closeWelcome(); setTimeout(()=>{ if(window.csBuddy) window.csBuddy.open("adopt"); },200); }
+  /* Dec 4 2026 (Noa): after choosing a buddy, the tour comes back on its last step ("You're ready") instead of ending there */
+  if(e.target.closest("[data-wladopt]")){ const last=wl.querySelectorAll(".wl-step").length-1; closeWelcome(); setTimeout(()=>{ if(window.csBuddy) window.csBuddy.open("adopt");
+    let seen=false, n=0; const t=setInterval(()=>{ const open=[...document.querySelectorAll(".bd-modal")].some(x=>!x.hidden&&x.getClientRects().length); if(open) seen=true;
+      if(seen&&!open){ clearInterval(t); setTimeout(()=>{ openWelcome(); wlShow(last); },500); } else if(++n>1500) clearInterval(t); },400); },200); }
 });
 function closeWelcome(){ wl.hidden=true; wlBd.hidden=true; LS.set("ncs-welcomed",1); if(wlReturn&&wlReturn.focus&&wlReturn!==document.body) wlReturn.focus(); }
 document.getElementById("wlOk").addEventListener("click",closeWelcome);
