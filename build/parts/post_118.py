@@ -1,7 +1,7 @@
 # after ext patches: buddy.js cache version + What's new entry for the two new modules
 import sys, re
 p=sys.argv[1]; s=open(p,encoding="utf-8").read()
-s=re.sub(r'buddy\.js\?v=\d+','buddy.js?v=88',s)
+s=re.sub(r'buddy\.js\?v=\d+','buddy.js?v=89',s)
 a='const CHANGELOG=[\n'
 assert s.count(a)==1
 if '2026-1113-mods' not in s:
@@ -659,6 +659,16 @@ if '2026-1204-pcc' not in s:
     ["🌧️","Past continuous vs present perfect continuous","A new module in <b>Practice → Grammar → Verb tenses</b> (B1): <i>I was waiting</i> (at that moment, it's over) or <i>I've been waiting</i> (up to now). Plus <i>when</i> and <i>while</i>, and <i>Have you been running?</i> when you can see the result. A short lesson, 6 stages, an ⭐ Advanced bonus and a test, all with Spanish help.","quiz"],
     ["📋","Meetings and workshops","A new word pack in <b>Practice → Word packs</b>: <i>Sorry to interrupt</i>, <i>jump in</i>, <i>let's move on</i>, <i>you're on mute</i>, <i>wrap up</i> and more, for meetings in English, in the room or online.","quiz"],
     ["☂️","Two new toys","Finish the new module for an ☂️ <b>umbrella</b> for your study buddy, and pass its Advanced stage for a ⏱️ <b>stopwatch</b>.",""]
+  ]},
+''',1)
+    open(p,"w",encoding="utf-8").write(s)
+# Dec 4: the verb get module (Noa promised it to a student), and the progress report bell opens the report
+s=open(p,encoding="utf-8").read()
+if '2026-1204-get' not in s:
+    s=s.replace(a,a+'''  {id:"2026-1204-get", date:"December 4, 2026", title:"New: the verb get", items:[
+    ["🎁","The verb get","A new module in <b>Practice → Grammar</b> (B1): <i>get an email</i>, <i>get tired</i>, <i>get home</i>, <i>get along</i>, <i>I don't get it</i>… all the ways English uses <i>get</i>. A short lesson, 6 stages, an ⭐ Advanced bonus (<i>I got my car fixed</i>, <i>get used to</i>) and a test, all with Spanish help.","quiz"],
+    ["🎈","Two new toys","Finish the new module for a 🎈 <b>balloon</b> for your study buddy, and pass its Advanced stage for a 🎁 <b>gift box</b>.",""],
+    ["📈","Progress reports, one tap away","When Noa writes your progress report, the 🔔 tells you, and tapping it opens the report right away.","coaching"]
   ]},
 ''',1)
     open(p,"w",encoding="utf-8").write(s)

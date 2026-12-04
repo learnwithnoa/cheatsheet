@@ -564,6 +564,62 @@ pcc: {
   ]
 }
 ,
+get: {
+  name: { en: "The verb get", es: "El verbo get" },
+  basics: [
+    { h: { en: "What it is", es: "Qué es" },
+      p: { en: "<b>get</b> is one of the most used verbs in English, and it changes meaning with the words around it: <i>get an email</i> (receive), <i>get tired</i> (become), <i>get home</i> (arrive), <i>get along</i> (a phrasal verb). Past: <b>got</b>. After have: <b>got</b> (UK) or <b>gotten</b> (US).",
+           es: "<b>get</b> es uno de los verbos más usados en inglés y cambia de significado según las palabras que lo acompañan: <i>get an email</i> (recibir), <i>get tired</i> (ponerse), <i>get home</i> (llegar), <i>get along</i> (un phrasal verb). Pasado: <b>got</b>. Después de have: <b>got</b> (Reino Unido) o <b>gotten</b> (EE.UU.)." } },
+    { h: { en: "1. get = receive, buy, bring", es: "1. get = recibir, comprar, traer" }, stage: 1, key: true,
+      p: { en: "With a thing after it, <b>get</b> usually means <b>receive</b>, <b>buy</b>, <b>obtain</b> or <b>bring</b>.", es: "Con una cosa después, <b>get</b> suele significar <b>recibir</b>, <b>comprar</b>, <b>conseguir</b> o <b>traer</b>." },
+      ex: [["I got your message.", "Recibí tu mensaje."], ["Can you get some bread?", "¿Puedes comprar pan?"], ["She got a new job.", "Consiguió un trabajo nuevo."]] },
+    { h: { en: "2. get = become", es: "2. get = ponerse, volverse" }, stage: 2, key: true,
+      p: { en: "<b>get + an adjective</b> = a change. Spanish often uses a verb with <i>-se</i> here: <i>cansarse</i> = get tired, <i>casarse</i> = get married, <i>perderse</i> = get lost.", es: "<b>get + adjetivo</b> = un cambio. En español muchas veces es un verbo con <i>-se</i>: cansarse = get tired, casarse = get married, perderse = get lost." },
+      ex: [["It’s getting dark.", "Está oscureciendo."], ["I always get nervous.", "Siempre me pongo nervioso."], ["They got married in 2019.", "Se casaron en 2019."]] },
+    { h: { en: "3. get = arrive or move", es: "3. get = llegar o moverse" }, stage: 3, key: true,
+      table: [
+        [{ en: "arrive", es: "llegar" }, "get to work · get home · get there", "No <b>to</b> before home / there."],
+        [{ en: "car, taxi", es: "auto, taxi" }, "get in · get out of", "Get in the car!"],
+        [{ en: "bus, train, plane", es: "micro, tren, avión" }, "get on · get off", "Get off at the next stop."],
+        [{ en: "bed", es: "cama" }, "get up · get out of bed", "I get up at 7."]
+      ] },
+    { h: { en: "4. Phrasal verbs with get", es: "4. Phrasal verbs con get" }, stage: 4,
+      table: [
+        [{ en: "get along (with)", es: "get along (with)" }, "be friendly with · llevarse bien", "I get along with my sister."],
+        [{ en: "get over", es: "get over" }, "recover from · superar", "It took me months to get over it."],
+        [{ en: "get back", es: "get back" }, "return · volver", "When did you get back?"],
+        [{ en: "get by", es: "get by" }, "manage · arreglárselas", "I don’t earn much, but I get by."],
+        [{ en: "get rid of", es: "get rid of" }, "throw away · deshacerse de", "Let’s get rid of these boxes."]
+      ] },
+    { h: { en: "5. Everyday expressions", es: "5. Expresiones de todos los días" }, stage: 5, key: true,
+      ex: [["I don’t get it.", "No entiendo."], ["I’m getting ready.", "Me estoy preparando."], ["Let’s get started!", "¡Empecemos!"], ["I’ll get it! (the phone, the door)", "¡Yo contesto! / ¡Yo abro!"]] },
+    { h: { en: "Common mistakes", es: "Errores comunes" },
+      mis: [
+        ["I getted a new phone.", "I got a new phone.", { en: "Past of get → got.", es: "Pasado de get → got." }],
+        ["I got to home at 11.", "I got home at 11.", { en: "No to before home or there.", es: "Sin to antes de home o there." }],
+        ["What time do you arrive to work?", "What time do you get to work?", { en: "get to work, or arrive AT work.", es: "get to work, o arrive AT work." }],
+        ["Get on the car.", "Get in the car.", { en: "Car or taxi → get in. Bus, train, plane → get on.", es: "Auto o taxi → get in. Micro, tren, avión → get on." }],
+        ["I am getting nervous always.", "I always get nervous.", { en: "A habit → present simple: get.", es: "Un hábito → presente simple: get." }]
+      ] },
+    { h: { en: "Quick check", es: "Prueba rápida" }, quiz: [
+        ["I ___ your email yesterday. (get)", "got", { en: "Past → got.", es: "Pasado → got." }],
+        ["It’s ___ cold. Close the window. (get)", "getting", { en: "A change happening now → getting.", es: "Un cambio que pasa ahora → getting." }],
+        ["What time did you get ___ ? (casa)", "home", { en: "get home, no to.", es: "get home, sin to." }]
+      ] }
+  ],
+  adv: [
+    { h: { en: "get something done", es: "get + cosa + participio" },
+      p: { en: "Someone does it <b>for you</b>: <b>get + thing + past participle</b>.", es: "Otra persona lo hace <b>por ti</b>: <b>get + cosa + participio</b>." },
+      ex: [["I got my car fixed.", "Me arreglaron el auto. (lo llevé a arreglar)"], ["You should get your eyes checked.", "Deberías hacerte revisar la vista."]] },
+    { h: { en: "get used to + -ing", es: "get used to + -ing" },
+      p: { en: "<b>get used to</b> = acostumbrarse. After it: a noun or <b>-ing</b>, never the base form.", es: "<b>get used to</b> = acostumbrarse. Después: un sustantivo o <b>-ing</b>, nunca la forma base." },
+      ex: [["I’m getting used to working from home.", "Me estoy acostumbrando a trabajar desde la casa."]] },
+    { h: { en: "get + past participle, and have got", es: "get + participio, y have got" },
+      p: { en: "<b>got fired</b>, <b>got promoted</b>, <b>got cancelled</b> = something happened to you. <b>I’ve got</b> = <b>I have</b> (very common in the UK).", es: "<b>got fired</b>, <b>got promoted</b>, <b>got cancelled</b> = algo te pasó. <b>I’ve got</b> = <b>I have</b> (muy común en el Reino Unido)." },
+      ex: [["He got fired.", "Lo despidieron."], ["I’ve got a headache.", "Tengo dolor de cabeza."]] }
+  ]
+}
+,
 wo: {
   name: { en: "Word order and object pronouns", es: "Orden de las palabras y pronombres de objeto" },
   basics: [

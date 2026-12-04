@@ -32,6 +32,7 @@ Usage:
            "iq" (Indirect questions, B1+ to B2: 1 Back to normal order, 2 do/does/did disappear, 3 Yes/no: if or whether, 4 Polite openers, 5 The who/what trap, 6 Real life mix; 7 = ⭐ Advanced)
            "fut" (Talking about the future, B1 to B2: 1 will: decide now/offer/promise, 2 going to: plans, 3 Predictions: going to or will, 4 Present continuous: arrangements, 5 Present simple: timetables, 6 Real life mix; 7 = ⭐ Advanced)
            "pcc" (Past continuous vs present perfect continuous, B1: 1 Past continuous: was/were + -ing, 2 Interrupted: when and while, 3 Present perfect continuous: how long, 4 You can see the result, 5 Then or up to now?, 6 Real life mix; 7 = ⭐ Advanced)
+           "get" (The verb get, B1: 1 get = receive/buy/bring, 2 get = become: get tired/better, 3 get = arrive or move: get home/up/on, 4 Phrasal verbs: get along/over/back, 5 Everyday expressions: get it/ready, 6 Real life mix; 7 = ⭐ Advanced)
            "wo" (Word order and object pronouns, A2 to B1: 1 Subject + verb + object, 2 Never drop the subject: it and there, 3 Object pronouns: me/him/her/us/them, 4 Where the pronoun goes: after the verb, 5 Two objects: give her the book/give it to her, 6 Real life mix; 7 = ⭐ Advanced)
            "ing" (Verb + -ing, B1: 1 Before/after/without + -ing, 2 Verbs that take -ing, 3 suggest/recommend/propose, 4 good at/interested in/look forward to, 5 -ing or to?, 6 Mix it up, 7 Tell the story)
            "ed" (-ed endings, pronunciation: 1 Extra syllable or not?, 2 The /t/ sound, 3 The /d/ sound, 4 Mix it up, 5 Spelling tricks, 6 Odd one out, 7 Feelings: -ed adjectives)
@@ -1554,7 +1555,7 @@ def main():
         roles = {}
         for d in (http("GET", f"{BASE}/roles?pageSize=300", token=tok) or {}).get("documents", []):
             f = d.get("fields", {}); roles[d["name"].split("/")[-1]] = (f.get("lv") or {}).get("stringValue", "")
-        MODN = {"ps": "past simple", "pp": "present perfect", "prs": "present simple", "th": "there is / there are", "ing": "verb + -ing", "cou": "could vs was able to", "iq": "indirect questions", "fut": "talking about the future", "pcc": "past continuous vs present perfect continuous", "wo": "word order and object pronouns", "ed": "-ed endings", "int": "job interviews"}
+        MODN = {"ps": "past simple", "pp": "present perfect", "prs": "present simple", "th": "there is / there are", "ing": "verb + -ing", "cou": "could vs was able to", "iq": "indirect questions", "fut": "talking about the future", "pcc": "past continuous vs present perfect continuous", "get": "the verb get", "wo": "word order and object pronouns", "ed": "-ed endings", "int": "job interviews"}
         out = []
         for d in users.get("documents", []):
             uid = d["name"].split("/")[-1]; f = d.get("fields", {}); g = lambda k: (f.get(k) or {}).get("stringValue", "")
