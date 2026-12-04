@@ -1245,3 +1245,5 @@ html.rd #wlDots i.done{background:var(--ink)}
 html.rd .wlm-pops{padding:5px 0 5px 5px;overflow:visible}
 html.rd .wlm-pops .wlm-dot[aria-pressed="true"]{background:var(--c)!important;color:inherit!important;outline:3px solid var(--ink)!important;outline-offset:2px;box-shadow:none!important}
 html.rd .wlm-pops .wlm-dot{border-radius:0!important}
+/* Dec 4 2026 (Noa): Home and Club looked different in the left menu (old colored outlines from before the redesign); every item now has the same dotted line */
+@media (min-width:901px){html.rd nav.side .notes-nav,html.rd nav.side .club-nav,html.rd nav.side .club-nav.locked{border:0!important;border-bottom:1px dotted var(--line)!important;border-radius:0!important;padding:6px 10px 6px 6px!important;margin:4px 0 0!important}}

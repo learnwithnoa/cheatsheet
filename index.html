@@ -4746,6 +4746,8 @@ html.rd #wlDots i.done{background:var(--ink)}
 html.rd .wlm-pops{padding:5px 0 5px 5px;overflow:visible}
 html.rd .wlm-pops .wlm-dot[aria-pressed="true"]{background:var(--c)!important;color:inherit!important;outline:3px solid var(--ink)!important;outline-offset:2px;box-shadow:none!important}
 html.rd .wlm-pops .wlm-dot{border-radius:0!important}
+/* Dec 4 2026 (Noa): Home and Club looked different in the left menu (old colored outlines from before the redesign); every item now has the same dotted line */
+@media (min-width:901px){html.rd nav.side .notes-nav,html.rd nav.side .club-nav,html.rd nav.side .club-nav.locked{border:0!important;border-bottom:1px dotted var(--line)!important;border-radius:0!important;padding:6px 10px 6px 6px!important;margin:4px 0 0!important}}
 
 
 /* landing light/dark switch: line icons that roll (Nov 27 2026) */
@@ -5341,7 +5343,7 @@ html[data-rdt="night"] .lp-pk-sc.pkx{--k:#ECECE4;--pp:#1C1C1C;--pb:#121212;--mu:
   <p class="lede">Your private classes with Noa: your next class, homework, guides, class recaps, goals and your pack. Noa keeps it up to date after your classes.</p>
   <div class="ch-wrap" id="coachBox"><p class="muted">Loading…</p></div>
 </section>
-<script src="js/h-4e0732483ec5.js"></script>
+<script src="js/h-32711a00553f.js"></script>
 
 <script src="js/h-f6d6991bc439.js"></script>
 
@@ -6505,7 +6507,7 @@ document.addEventListener("click",e=>{ const a=e.target.closest("a.brand"); if(!
 <script src="js/h-de9287973c1c.js"></script>
 <script>
 /* ---- a newer Hibi is online: refresh quietly when it's safe, or offer a button ---- */
-(function(){ const BUILD="20261204184542"; let hiddenAt=0, shown=false;
+(function(){ const BUILD="20261204191921"; let hiddenAt=0, shown=false;
   const busy=()=>!!(window.__csBusy&&window.__csBusy());
   async function latest(){ try{ const r=await fetch("version.json?t="+Date.now(),{cache:"no-store"}); if(!r.ok) return null; const j=await r.json(); return j&&j.v||null; }catch(e){ return null; } }
   function offer(){ if(shown) return; shown=true; const b=document.createElement("div"); b.className="cs-upd"; b.setAttribute("role","status");
