@@ -176,7 +176,7 @@
     const dots=`<div class="rdh-dots" role="radiogroup" aria-label="Pop color"><span>POP COLOR</span>${POPS.map(p=>`<button type="button" class="rdh-dot" role="radio" data-rdpop="${p[0]}" aria-checked="${p[0]===pop()[0]}" aria-label="${p[1]}" title="${p[1]}" style="background:${p[2]}"></button>`).join("")}</div>`;
     const html=`${DEFS}${starSVG()}
       <div class="rdh-top"><p class="rdh-blurb">Hibi — not just an app, but a daily habit. English you actually use: words you saved, classes you took, mistakes you made on purpose.</p></div>
-      <div><div class="rdh-meta"><b>${role}</b><span>--EN--</span><span>--ES--</span><span>${dd(now)}</span></div>
+      <div><div class="rdh-meta"><b>${role}</b><span class="rdh-city">--${esc(rdCity())}--</span><span class="rdh-wx" hidden></span><span>${dd(now)}</span></div>
       <div class="rdh-title"><span class="rdh-hl">HIBI</span><small>日々</small></div>${nm?`<div class="rdh-name" aria-label="${esc(nm)}">${[...nm.toUpperCase()].slice(0,10).map(c=>`<span aria-hidden="true">${esc(c)}</span>`).join("")}</div>`:""}</div>
       <div class="rdh-row"><div class="rdh-tkw">${ticket}${dots}</div><div class="rdh-side"><form class="rdh-tr" data-rdtr="1" role="search"><span class="p" aria-hidden="true">&gt;</span><label class="sr" for="rdTrIn">Translator</label><input type="text" id="rdTrIn" placeholder="translate a word or phrase_" autocomplete="off"><button type="submit" aria-label="Translate">Translate ↵</button></form>
       ${nt?`<div class="rdh-note"><span class="rdh-tape" aria-hidden="true"></span><b>${esc(nt.k)}</b><span>${esc(nt.x.length>160?nt.x.slice(0,158)+"…":nt.x)}</span>${nt.love?`<button type="button" class="rdh-love" data-rdlove="1" aria-pressed="${nt.love.on}"><span aria-hidden="true">💛</span> ${esc(nt.love.txt)}</button>`:nt.go?`<button type="button" class="rdh-love" data-rdgo="${nt.go}">OPEN →</button>`:""}</div>`:""}</div></div>
@@ -390,4 +390,31 @@
     const pr=Math.max(0,Math.round(pr0+(lr-mr.right)));
     if(last&&Math.abs(pr-pr0)>0.5) ti.style.setProperty("padding-right",pr+"px","important"); };
   addEventListener("resize",alignTop); setInterval(alignTop,1500); setTimeout(alignTop,200); setTimeout(alignTop,1200);
+})();
+/* Home's top line (Noa, Dec 4 2026): the student's city (from their device's time zone) + a tiny pixel weather icon and the temperature
+   (Open-Meteo, free, no account; checked at most once an hour, cached on the device). Was "--EN-- --ES--". */
+function rdCity(){ try{ const tz=Intl.DateTimeFormat().resolvedOptions().timeZone||""; const c=tz.split("/").pop().replace(/_/g," "); return /^(UTC|GMT|Etc)/i.test(tz)||!c?"Hibi":c.toUpperCase(); }catch(e){ return "Hibi"; } }
+(function(){
+  const K="cs-wx", tz=(()=>{ try{ return Intl.DateTimeFormat().resolvedOptions().timeZone||""; }catch(e){ return ""; } })();
+  const PX={sun:'<rect x="6" y="1" width="4" height="2"/><rect x="6" y="13" width="4" height="2"/><rect x="1" y="6" width="2" height="4"/><rect x="13" y="6" width="2" height="4"/><rect x="3" y="3" width="2" height="2"/><rect x="11" y="3" width="2" height="2"/><rect x="3" y="11" width="2" height="2"/><rect x="11" y="11" width="2" height="2"/><rect x="5" y="5" width="6" height="6"/>',
+    cloud:'<rect x="4" y="6" width="5" height="2"/><rect x="3" y="8" width="11" height="2"/><rect x="2" y="10" width="13" height="3"/><rect x="9" y="5" width="4" height="3"/>',
+    rain:'<rect x="4" y="3" width="5" height="2"/><rect x="3" y="5" width="11" height="2"/><rect x="2" y="7" width="13" height="3"/><rect x="4" y="12" width="1" height="2"/><rect x="8" y="12" width="1" height="2"/><rect x="12" y="12" width="1" height="2"/>',
+    snow:'<rect x="7" y="2" width="2" height="12"/><rect x="2" y="7" width="12" height="2"/><rect x="4" y="4" width="2" height="2"/><rect x="10" y="4" width="2" height="2"/><rect x="4" y="10" width="2" height="2"/><rect x="10" y="10" width="2" height="2"/>',
+    storm:'<rect x="4" y="2" width="5" height="2"/><rect x="2" y="4" width="13" height="4"/><rect x="8" y="9" width="2" height="2"/><rect x="6" y="11" width="2" height="2"/><rect x="8" y="13" width="2" height="2"/>',
+    moon:'<rect x="6" y="2" width="5" height="2"/><rect x="4" y="4" width="4" height="2"/><rect x="3" y="6" width="3" height="4"/><rect x="4" y="10" width="4" height="2"/><rect x="6" y="12" width="6" height="2"/><rect x="10" y="10" width="3" height="2"/>'};
+  const COL={sun:"#F2A900",moon:"#C9B458",cloud:"#8A96A8",rain:"#4F73FF",snow:"#7FB9D8",storm:"#7A5BC2"};
+  const kind=(c,day)=>c<=1?(day?"sun":"moon"):c<=3||c===45||c===48?"cloud":c>=95?"storm":(c>=71&&c<=77)||c===85||c===86?"snow":"rain";
+  const NAME={sun:"sunny",moon:"clear night",cloud:"cloudy",rain:"rain",snow:"snow",storm:"storm"};
+  function paint(w){ document.querySelectorAll(".rdh-wx").forEach(el=>{ if(!w){ el.hidden=true; return; } const k=kind(w.c,w.d);
+    el.innerHTML=`<svg viewBox="0 0 16 16" width="12" height="12" shape-rendering="crispEdges" aria-hidden="true" style="vertical-align:-1px"><g fill="${COL[k]}">${PX[k]}</g></svg> ${Math.round(w.t)}°`; el.title=`${NAME[k]}, ${Math.round(w.t)}°C right now`; el.hidden=false; }); }
+  async function load(){ if(!tz||/^(UTC|GMT|Etc)/i.test(tz)) return;
+    let c=null; try{ c=JSON.parse(localStorage.getItem(K)||"null"); }catch(e){}
+    if(c&&c.tz===tz&&Date.now()-c.at<3600e3){ paint(c.w); return; } if(c&&c.tz===tz) paint(c.w);
+    try{ let lat=c&&c.tz===tz?c.lat:null, lon=c&&c.tz===tz?c.lon:null;
+      if(lat==null){ const name=tz.split("/").pop().replace(/_/g," "); const g=await (await fetch("https://geocoding-api.open-meteo.com/v1/search?count=1&language=en&name="+encodeURIComponent(name))).json(); const r=g&&g.results&&g.results[0]; if(!r) return; lat=r.latitude; lon=r.longitude; }
+      const f=await (await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,weather_code,is_day&timezone=auto`)).json(); const cu=f&&f.current; if(!cu) return;
+      const w={t:cu.temperature_2m,c:cu.weather_code,d:cu.is_day===1}; try{ localStorage.setItem(K,JSON.stringify({tz,lat,lon,at:Date.now(),w})); }catch(e){} paint(w); }catch(e){} }
+  /* Home may be drawn again later (new day, role change): paint the new line too */
+  let q=false; try{ new MutationObserver(()=>{ if(q) return; q=true; requestAnimationFrame(()=>{ q=false; const el=document.querySelector(".rdh-wx[hidden]"); if(el){ try{ const c=JSON.parse(localStorage.getItem(K)||"null"); if(c&&c.w) paint(c.w); }catch(e){} } }); }).observe(document.documentElement,{childList:true,subtree:true}); }catch(e){}
+  setTimeout(load,800); setInterval(load,3600e3);
 })();

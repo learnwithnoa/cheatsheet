@@ -5849,6 +5849,7 @@ const CHANGELOG=[
   ]},
   {id:"2026-1204-tour", date:"December 4, 2026", title:"A new tour of Hibi", items:[
     ["🧭","See where everything is","<b>How this page works</b> (at the bottom of every page) now walks you around the real page: it lights up + Word, your notebook, Practice, the Club, your buddy and more, one at a time.",null],
+    ["☀️","Your city and weather","the top line of Home now shows your city and the temperature right now, with a tiny weather icon.","notes"],
     ["💻","Focus Room in the calendar","the Wednesday morning <b>Focus Room</b> now shows up every week in the club calendar.","club"]
   ]},
   {id:"2026-1204-parkzoom", date:"December 4, 2026", title:"A bigger Buddy park and small fixes", items:[
