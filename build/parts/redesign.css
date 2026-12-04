@@ -1193,3 +1193,11 @@ html.rd.rd .top #authBtn :is(img,.av,svg){max-width:100%;max-height:100%}
   html.nav-icons nav.side .nfg:is(:hover,:focus-within)>:not(h4):not([hidden]):last-child{border-bottom:2px solid var(--rule)!important;box-shadow:6px 6px 0 var(--rule)}
   html.nav-icons nav.side .nfg:is(:hover,:focus-within)>.star-list{flex-direction:column}
 }
+/* Dec 4 2026 (sweep): on phones the star no longer covers the date line at the top of Home */
+@media (max-width:640px){ html.rd #rdHome .rdh-blob{width:128px;right:-34px;top:96px} }
+/* Dec 4 2026 (sweep): phones, the folder of the page you're on looks like the current page in the menu row */
+@media (max-width:900px){ html.rd nav.side .nfg-h.has-cur{background:var(--ink)!important;color:var(--bg)!important;border-color:var(--ink)!important} html.rd nav.side .nfg-h.has-cur *{color:inherit!important} }
+/* Dec 4 2026 (sweep): on phones all three notebook tabs fit (Summaries was cut off) */
+@media (max-width:600px){ html.rd .cn-tabs.nb-tabs{display:flex!important} html.rd .cn-tabs.nb-tabs [role="tab"]{flex:1 1 0;min-width:0;justify-content:center;text-align:center;padding:7px 4px!important;font-size:11px!important;letter-spacing:.02em!important;white-space:normal!important;line-height:1.2!important} }
+/* Dec 4 2026 (sweep): the three timer buttons stay on one line on phones */
+@media (max-width:480px){ html.rd .tm-modes{flex-wrap:nowrap!important;gap:4px!important} html.rd .tm-modes button{padding:6px 7px!important;font-size:11px!important;letter-spacing:0!important;white-space:nowrap} }

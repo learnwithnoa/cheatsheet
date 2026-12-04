@@ -635,6 +635,14 @@ if '2026-1204-parkhats' not in s:
   ]},
 ''',1)
     open(p,"w",encoding="utf-8").write(s)
+s=open(p,encoding="utf-8").read()
+if '2026-1204-parkzoom' not in s:
+    s=s.replace(a,a+'''  {id:"2026-1204-parkzoom", date:"December 4, 2026", title:"A bigger Buddy park and small fixes", items:[
+    ["🔭","Zoom out in Buddy park","<b>−</b> now shows a bigger park, and the buddies wander out to explore it. Zoom back in and they walk back.","park"],
+    ["📱","Easier on phones","the menu row lights up the folder of the page you're on, all three notebook tabs fit, and the timer buttons stay on one line.",null]
+  ]},
+''',1)
+    open(p,"w",encoding="utf-8").write(s)
 # Dec 4: past continuous vs present perfect continuous module + meetings word pack (from Noa's Ideas to build)
 s=open(p,encoding="utf-8").read()
 if '2026-1204-pcc' not in s:

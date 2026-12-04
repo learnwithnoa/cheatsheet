@@ -4694,6 +4694,14 @@ html.rd.rd .top #authBtn :is(img,.av,svg){max-width:100%;max-height:100%}
   html.nav-icons nav.side .nfg:is(:hover,:focus-within)>:not(h4):not([hidden]):last-child{border-bottom:2px solid var(--rule)!important;box-shadow:6px 6px 0 var(--rule)}
   html.nav-icons nav.side .nfg:is(:hover,:focus-within)>.star-list{flex-direction:column}
 }
+/* Dec 4 2026 (sweep): on phones the star no longer covers the date line at the top of Home */
+@media (max-width:640px){ html.rd #rdHome .rdh-blob{width:128px;right:-34px;top:96px} }
+/* Dec 4 2026 (sweep): phones, the folder of the page you're on looks like the current page in the menu row */
+@media (max-width:900px){ html.rd nav.side .nfg-h.has-cur{background:var(--ink)!important;color:var(--bg)!important;border-color:var(--ink)!important} html.rd nav.side .nfg-h.has-cur *{color:inherit!important} }
+/* Dec 4 2026 (sweep): on phones all three notebook tabs fit (Summaries was cut off) */
+@media (max-width:600px){ html.rd .cn-tabs.nb-tabs{display:flex!important} html.rd .cn-tabs.nb-tabs [role="tab"]{flex:1 1 0;min-width:0;justify-content:center;text-align:center;padding:7px 4px!important;font-size:11px!important;letter-spacing:.02em!important;white-space:normal!important;line-height:1.2!important} }
+/* Dec 4 2026 (sweep): the three timer buttons stay on one line on phones */
+@media (max-width:480px){ html.rd .tm-modes{flex-wrap:nowrap!important;gap:4px!important} html.rd .tm-modes button{padding:6px 7px!important;font-size:11px!important;letter-spacing:0!important;white-space:nowrap} }
 
 
 /* landing light/dark switch: line icons that roll (Nov 27 2026) */
@@ -6370,7 +6378,6 @@ document.addEventListener("click",e=>{ const a=e.target.closest("a.brand"); if(!
     <div class="wlm-row" id="wlmPopRow" hidden><b class="wlm-l">Pop color</b><div class="wlm-seg wlm-pops" id="wlmPop" role="group" aria-label="Pop color"></div></div>
     <div class="wlm-row"><b class="wlm-l">Text size</b><div class="wlm-seg" id="wlmSize" role="group" aria-label="Text size"><button type="button" data-wlsz="1">Aa Normal</button><button type="button" data-wlsz="1.2" style="font-size:1.1em">Aa Bigger</button><button type="button" data-wlsz="1.35" style="font-size:1.2em">Aa Biggest</button></div></div>
     <label class="wlm-tog"><input type="checkbox" id="wlmSimple"><span><b>🧩 Simple mode</b><small>Just the main pages, with big buttons. Good if Hibi feels like a lot.</small></span></label>
-    <p class="wl-calm rd-only nav-mode-tip">💻 <b>On a computer:</b> <b>« Shrink</b> at the top of the left menu shrinks it to icons, then hides it. The <b>»</b> tab on the left edge brings it back.</p>
     <label class="wlm-tog"><input type="checkbox" id="wlmCalm"><span><b>🌙 Calm mode</b><small>No animations, softer colors, fewer pop-ups.</small></span></label>
   </div>
 
@@ -6425,7 +6432,7 @@ document.addEventListener("click",e=>{ const a=e.target.closest("a.brand"); if(!
     <div class="wl-cards">
       <div class="wl-card when-in"><span class="wl-ico" aria-hidden="true">☁</span><b>Saved for you</b><span>Your words and buddy follow you to every device.</span></div>
       <div class="wl-card rd-no"><span class="wl-ico" aria-hidden="true">⚙</span><b>Settings</b><span>Tap your photo (top right): themes, text size, Simple mode.</span></div><div class="wl-card rd-only"><span class="wl-ico" aria-hidden="true">⚙</span><b>Settings</b><span>Tap your photo (top right): theme, pop color, cursor, text size, Simple mode.</span></div>
-      <div class="wl-card rd-only"><span class="wl-ico" aria-hidden="true">🎨</span><b>Your look</b><span>The ☀ button in the top bar: <b>Light</b>, <b>Night</b>, <b>Sepia</b> or <b>Unicorn</b>, plus your pop color.</span></div>
+      <div class="wl-card rd-only nav-mode-tip"><span class="wl-ico" aria-hidden="true">◧</span><b>More room</b><span>On a computer, <b>« Shrink</b> at the top of the left menu shrinks it to icons, then hides it. The <b>»</b> tab on the left edge brings it back.</span></div>
       <div class="wl-card"><span class="wl-ico" aria-hidden="true">⏱</span><b>Timer & music</b><span>Focus for 25 minutes with lo-fi or rain.</span></div>
       <div class="wl-card"><span class="wl-ico" aria-hidden="true">💬</span><b>Tell Noa</b><span>Something missing? The link is at the bottom of every page.</span></div>
     </div>
@@ -6451,10 +6458,10 @@ document.addEventListener("click",e=>{ const a=e.target.closest("a.brand"); if(!
   <div class="note-actions"><button class="pill-btn pill-green" type="submit">Save word</button><span class="count kbd-hint">Enter saves · Esc closes</span></div>
 </form>
 
-<script src="js/h-e284383cd2cf.js"></script>
+<script src="js/h-783528ab053a.js"></script>
 <script>
 /* ---- a newer Hibi is online: refresh quietly when it's safe, or offer a button ---- */
-(function(){ const BUILD="20261204081814"; let hiddenAt=0, shown=false;
+(function(){ const BUILD="20261204084639"; let hiddenAt=0, shown=false;
   const busy=()=>!!(window.__csBusy&&window.__csBusy());
   async function latest(){ try{ const r=await fetch("version.json?t="+Date.now(),{cache:"no-store"}); if(!r.ok) return null; const j=await r.json(); return j&&j.v||null; }catch(e){ return null; } }
   function offer(){ if(shown) return; shown=true; const b=document.createElement("div"); b.className="cs-upd"; b.setAttribute("role","status");
@@ -6975,6 +6982,19 @@ document.addEventListener("click",e=>{ const b=e.target.closest("[data-ppet]"); 
   apply(get());
   if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",mount); else mount();
   setTimeout(()=>{ if(get()==="icons") prep(); },1500);
+})();
+/* Phones (Dec 4 2026, sweep): the menu row shows folders, not the pages inside them, so the folder of the page you're on
+   lights up (like the current page) and the row scrolls to it. */
+(function(){
+  function mark(){ const n=document.querySelector("nav.side"); if(!n) return;
+    n.querySelectorAll(".nfg-h.has-cur").forEach(h=>h.classList.remove("has-cur"));
+    const cur=n.querySelector('.navbtn[aria-current="true"]'); if(!cur) return;
+    const g=cur.closest(".nfg"), h=g&&g.querySelector(".nfg-h");
+    if(h&&!cur.getClientRects().length||h&&cur.getBoundingClientRect().width===0) h.classList.add("has-cur");
+    if(innerWidth<=900){ const t=(h&&h.classList.contains("has-cur"))?h:cur; if(t.getClientRects().length){ const r=t.getBoundingClientRect(), nr=n.getBoundingClientRect(); if(r.left<nr.left+8||r.right>nr.right-8) n.scrollLeft=n.scrollLeft+(r.left-nr.left)-16; } } }
+  addEventListener("hashchange",()=>{ setTimeout(mark,80); setTimeout(mark,700); }); addEventListener("resize",()=>setTimeout(mark,120));
+  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",()=>setTimeout(mark,300)); else setTimeout(mark,300);
+  setTimeout(mark,2000);
 })();
 </script>
 <script type="module" src="m-495d3b32a99b.js"></script>

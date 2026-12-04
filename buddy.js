@@ -585,6 +585,9 @@ html.cs-focus .bd,html.cs-focus .bd-mini{display:none!important}
 .park-world.sc-forest{background:radial-gradient(ellipse 34% 30% at 50% 52%,#5E8F4E 0 98%,transparent 100%),linear-gradient(180deg,#2F5D3A 0 14%,#3F6E3C 14% 100%)!important}
 .park-world.sc-snow{background:radial-gradient(ellipse 34% 30% at 50% 52%,#BFE3F2 0 98%,transparent 100%),linear-gradient(180deg,#C9D8E8 0 14%,#F4F8FC 14% 100%)!important}
 .park-world.sc-sunset{background:radial-gradient(ellipse 34% 30% at 50% 52%,color-mix(in srgb,#F5A142 30%,#8CC07A) 0 98%,transparent 100%),linear-gradient(180deg,#F59E7A 0 7%,#C47AA8 14%,#86B86F 14% 100%)!important}
+#parkWorld.park-world.zo{overflow:hidden;background-size:calc(100% / var(--pe,1)) calc(100% / var(--pe,1)),100% 100%!important;background-position:50% 14%,0 0!important;background-repeat:no-repeat!important}
+.park-world .pd-out{display:none}.park-world.zo .pd-out{display:block}
+.park-world.pz-snap .park-b,.park-world.pz-snap .park-treat,.park-world.pz-snap .park-deco{transition:none!important}
 .duel-board{margin:18px 0 0;padding:16px 18px;border-radius:18px;border:1.5px solid color-mix(in srgb,#C2306F 40%,var(--line,#ddd));background:linear-gradient(135deg,color-mix(in srgb,#C2306F 9%,var(--surface,#fff)),color-mix(in srgb,#F5C842 8%,var(--surface,#fff)))}
 .duel-board[hidden]{display:none}
 .duel-h{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:10px 12px}.duel-h h2{margin:0 4px 0 0;font-size:22px}.duel-h .duel-stats{margin:0}#duelBoard .duel-h h2{margin:0 4px 0 0}#parkLegend.park-legend{margin:8px 2px 0}.duel-sub{margin:10px 0 6px;font-size:13.5px;font-weight:700;color:var(--muted,#666)}.duel-rec{font-size:14px;color:var(--muted,#666);flex:1}
@@ -1552,6 +1555,13 @@ html.cs-calm .bd-z{animation:none;opacity:.8}
   }
   /* ---------- buddy park ---------- */
   /* park scenes: each person picks theirs (Auto follows the light/dark theme) */
+  /* park zoom out (Noa, Dec 4 2026): zooming out shows a bigger park (more grass to the sides and below) and buddies wander into it;
+     zooming back in, the ones outside walk back. Positions are kept in "park units" (data-u / data-v, 0–100 = the normal park) and drawn with PE. */
+  let PE = 1;
+  const mapX = u => 50 + (u - 50) / PE, mapY = v => 14 + (v - 14) / PE;
+  function place(el, u, v) { el.dataset.u = (+u).toFixed(2); el.dataset.v = (+v).toFixed(2); el.style.left = mapX(u) + "%"; el.style.top = mapY(v) + "%"; }
+  const posOf = el => [el.dataset.u != null ? +el.dataset.u : (parseFloat(el.style.left) || 50), el.dataset.v != null ? +el.dataset.v : (parseFloat(el.style.top) || 50)];
+  const OUT_SPOTS = [[-22, 30], [-28, 58], [-16, 84], [-26, 112], [-8, 136], [122, 28], [128, 56], [116, 86], [126, 114], [108, 138], [22, 108], [52, 120], [80, 106], [36, 146], [66, 150], [4, 124], [96, 126]];
   const SCENES = {
     auto: { n: "✨ Auto" }, day: { n: "🌳 Park" }, night: { n: "🌙 Night" }, beach: { n: "🏖️ Beach", d: [["🌴", 3, 18], ["🌴", 90, 20], ["⛱️", 6, 70], ["🐚", 90, 76], ["🦀", 26, 93], ["🐚", 72, 92], ["⛵", 48, 4], ["☁️", 20, 3], ["☀️", 84, 3], ["🌊", 12, 44], ["🌊", 86, 46]] },
     forest: { n: "🌲 Forest", d: [["🌲", 3, 16], ["🌲", 90, 18], ["🌲", 2, 70], ["🌲", 92, 74], ["🍄", 24, 92], ["🌿", 70, 93], ["🦊", 47, 95], ["🌲", 20, 3], ["🌲", 72, 5], ["🍄", 12, 44], ["🐿️", 86, 46]] },
@@ -1561,7 +1571,8 @@ html.cs-calm .bd-z{animation:none;opacity:.8}
   const BASE_DECO = [["🌳", 3, 16], ["🌲", 90, 18], ["🌳", 2, 70], ["🌲", 92, 74], ["🌷", 24, 92], ["🌼", 70, 93], ["🌻", 47, 95], ["☁️", 20, 3], ["☁️", 72, 5], ["🌼", 12, 44], ["🌷", 86, 46]];
   const sceneNow = () => { let v = "auto"; try { v = JSON.parse(localStorage.getItem("ncs-park-scene") || '"auto"'); } catch (e) {} return SCENES[v] ? v : "auto"; };
   const decoFor = sc => ((SCENES[sc] && SCENES[sc].d) || (sc === "night" ? BASE_DECO.map(d => d[0] === "☁️" ? (d[1] < 50 ? ["🌙", d[1], d[2]] : ["✨", d[1], d[2]]) : d) : BASE_DECO))
-    .map(([e, x, y]) => `<span class="park-deco" style="left:${x}%;top:${y}%" aria-hidden="true">${e}</span>`).join("");
+    .map(([e, x, y]) => `<span class="park-deco" data-u="${x}" data-v="${y}" style="left:${mapX(x)}%;top:${mapY(y)}%" aria-hidden="true">${e}</span>`).join("")
+    + (() => { const d = ((SCENES[sc] && SCENES[sc].d) || BASE_DECO).filter(x => x[2] > 12).map(x => x[0]); return OUT_SPOTS.map(([x, y], i) => `<span class="park-deco pd-out" data-u="${x}" data-v="${y}" style="left:${mapX(x)}%;top:${mapY(y)}%" aria-hidden="true">${d[i % d.length]}</span>`).join(""); })();
   let parkBusy = false;
   document.addEventListener("change", e => { const t = e.target.closest("[data-pscene]"); if (!t) return; const v = t.value; try { localStorage.setItem("ncs-park-scene", JSON.stringify(v)); window.__csOnSet && window.__csOnSet("ncs-park-scene"); } catch (er) {}
     const w = $("parkWorld"); if (w) { w.className = "park-world sc-" + v; w.querySelectorAll(".park-deco").forEach(x => x.remove()); w.insertAdjacentHTML("afterbegin", decoFor(v)); } });
@@ -1602,7 +1613,7 @@ html.cs-calm .bd-z{animation:none;opacity:.8}
       const bn = (x.n && String(x.n).trim() && String(x.n).trim() !== SP[x.a].old ? String(x.n).trim() : SP[x.a].name), owner = x.me ? "You" : (x.first ? x.first + "'s buddy" : "");
       const info = `<span class="pi-1"><b>${esc(bn)}</b>${owner ? ` <small>· ${esc(owner)}</small>` : ""}</span><span class="pi-2">📚 ${wc(x)} ${wc(x) === 1 ? "word" : "words"}${x.lvl > 1 ? ` · 💛 ${x.lvl | 0}` : ""}${(() => { const c = x.me ? (window.csLevel ? window.csLevel().lv : "") : (x.cefr || (x.role && x.role.lv) || ""); return c ? ` · 📊 ${esc(String(c).slice(0, 7))}` : ""; })()}</span>`;
       const lv = x.lvl | 0 || 1, tier = lv >= 10 ? 3 : lv >= 7 ? 2 : lv >= 4 ? 1 : 0;
-      return `<button class="park-b${x.me ? " me" : ""}${tier ? " tier-" + tier : ""}" type="button" data-uid="${x.me ? "" : esc(x.uid || "")}" data-a="${esc(x.a)}" data-bn="${esc(bn)}" data-lvl="${x.lvl | 0 || 1}" data-zone="${x.role && x.role.club === false ? "p" : "c"}" style="left:${l}%;top:${t}%" aria-label="${esc(bn)}${owner ? ", " + esc(x.me ? "your buddy" : x.first + "'s buddy") : ""}, ${wc(x)} words, friendship level ${x.lvl | 0 || 1}"><span class="pinfo">${info}<span class="pi-3">${!x.me && x.uid ? `<span class="pb-feed" role="button" tabindex="0" data-feed="1" aria-label="Feed ${esc(bn)} a treat">🍪 Feed</span>` : ""}${!x.me && x.uid && canDuel(mine && mine.role) && canDuel(x.role) ? `<span class="pb-feed pb-duel" role="button" tabindex="0" data-duel="${esc(x.uid)}" data-first="${esc(x.first || "")}" aria-label="Challenge ${esc(x.first || bn)} to a duel">⚔️ Duel</span>` : ""}${!x.me && x.uid && canDM(mine && mine.role) && canDM(x.role) && window.__clubDM ? `<span class="pb-feed pb-dm" role="button" tabindex="0" data-pdm="${esc(x.uid)}" data-first="${esc(x.first || "")}" aria-label="Message ${esc(x.first || bn)}">💬 Message</span>` : ""}</span></span>${tier ? `<span class="pb-aura" aria-hidden="true">${tier === 3 ? "<i>✦</i><i>✦</i><i>✦</i>" : tier === 2 ? "<i>✦</i>" : ""}</span>` : ""}<span class="pb-flip">${petSVG({ a: x.a, pal: palFor(x), wear: { head: x.head, face: x.face, neck: x.neck }, plain: true, seas: x.seas !== false })}</span><span class="pn">${esc(bn)}</span></button>`;
+      return `<button class="park-b${x.me ? " me" : ""}${tier ? " tier-" + tier : ""}" type="button" data-uid="${x.me ? "" : esc(x.uid || "")}" data-a="${esc(x.a)}" data-bn="${esc(bn)}" data-lvl="${x.lvl | 0 || 1}" data-zone="${x.role && x.role.club === false ? "p" : "c"}" data-u="${l}" data-v="${t}" style="left:${mapX(l)}%;top:${mapY(t)}%" aria-label="${esc(bn)}${owner ? ", " + esc(x.me ? "your buddy" : x.first + "'s buddy") : ""}, ${wc(x)} words, friendship level ${x.lvl | 0 || 1}"><span class="pinfo">${info}<span class="pi-3">${!x.me && x.uid ? `<span class="pb-feed" role="button" tabindex="0" data-feed="1" aria-label="Feed ${esc(bn)} a treat">🍪 Feed</span>` : ""}${!x.me && x.uid && canDuel(mine && mine.role) && canDuel(x.role) ? `<span class="pb-feed pb-duel" role="button" tabindex="0" data-duel="${esc(x.uid)}" data-first="${esc(x.first || "")}" aria-label="Challenge ${esc(x.first || bn)} to a duel">⚔️ Duel</span>` : ""}${!x.me && x.uid && canDM(mine && mine.role) && canDM(x.role) && window.__clubDM ? `<span class="pb-feed pb-dm" role="button" tabindex="0" data-pdm="${esc(x.uid)}" data-first="${esc(x.first || "")}" aria-label="Message ${esc(x.first || bn)}">💬 Message</span>` : ""}</span></span>${tier ? `<span class="pb-aura" aria-hidden="true">${tier === 3 ? "<i>✦</i><i>✦</i><i>✦</i>" : tier === 2 ? "<i>✦</i>" : ""}</span>` : ""}<span class="pb-flip">${petSVG({ a: x.a, pal: palFor(x), wear: { head: x.head, face: x.face, neck: x.neck }, plain: true, seas: x.seas !== false })}</span><span class="pn">${esc(bn)}</span></button>`;
     }).join("")}</div></div>`;
     applyZoom(false); startPark(); dropTreat();
     if (!guest) try { duelSync(listAll); } catch (e) { console.warn("duels", e); }
@@ -1614,6 +1625,14 @@ html.cs-calm .bd-z{animation:none;opacity:.8}
     const vp = $("parkVp"), w = $("parkWorld"); if (!vp || !w) return;
     const cx = (vp.scrollLeft + vp.clientWidth / 2) / Math.max(1, vp.scrollWidth), cy = (vp.scrollTop + vp.clientHeight / 2) / Math.max(1, vp.scrollHeight);
     w.style.setProperty("--z", pz); w.style.setProperty("--zw", Math.max(1, pz));
+    /* zoom out = a bigger park: redraw everything for the new size at once, then buddies walk out (or walk back in) */
+    const nE = pz < 1 ? 1 / pz : 1, grew = nE > PE + .01, shrank = nE < PE - .01; PE = nE;
+    w.classList.toggle("zo", PE > 1); w.style.setProperty("--pe", PE);
+    w.classList.add("pz-snap"); w.querySelectorAll("[data-u]").forEach(el => { const [u, v] = posOf(el); el.style.left = mapX(u) + "%"; el.style.top = mapY(v) + "%"; }); void w.offsetWidth; w.classList.remove("pz-snap");
+    const bs = [...w.querySelectorAll(".park-b")], lo = 50 - 50 * PE, hi = 50 + 50 * PE, bot = 14 + 86 * PE;
+    if (shrank) bs.forEach(b => { const [u, v] = posOf(b); if (u < lo + 4 || u > hi - 4 || v > bot - 8) { const p = freeSpot(b); setTimeout(() => moveTo(b, p[0], p[1]), 60); } });
+    if (shrank) w.querySelectorAll(".park-treat").forEach(t => { const [u, v] = posOf(t); if (u < lo || u > hi || v > bot) { const p = spot("p"); place(t, p[0], p[1]); } });
+    if (grew && !calm()) bs.forEach(b => { if (Math.random() < .6) { const p = freeSpot(b); setTimeout(() => { if (document.body.contains(b)) moveTo(b, p[0], p[1]); }, 200 + Math.random() * 1600); } });
     const ar = $("parkArea"); ar.querySelectorAll("[data-pz]").forEach(b => { const d = +b.dataset.pz; b.disabled = d < 0 ? pz <= ZL[0] : d > 0 ? pz >= ZL[ZL.length - 1] : pz === (window.innerWidth < 640 ? .8 : 1); });
     requestAnimationFrame(() => { const nx = keepCenter ? cx : .5, ny = keepCenter ? cy : .5; vp.scrollLeft = nx * vp.scrollWidth - vp.clientWidth / 2; vp.scrollTop = ny * vp.scrollHeight - vp.clientHeight / 2; vp.classList.toggle("can-pan", vp.scrollWidth > vp.clientWidth + 2 || vp.scrollHeight > vp.clientHeight + 2); });
   }
@@ -1649,19 +1668,20 @@ html.cs-calm .bd-z{animation:none;opacity:.8}
   let parkTick = null;
   const calm = () => document.documentElement.classList.contains("cs-calm") || (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
   function spot(zone) {
+    if (PE > 1) return [50 - 50 * PE + 7 + Math.random() * (100 * PE - 14), 24 + Math.random() * (14 + 86 * PE - 12 - 24)];
     return [8 + Math.random() * 84, 24 + Math.random() * 62];
   }
   /* try a few spots and take the one with the most room around it */
   function freeSpot(b) {
-    const others = [...document.querySelectorAll("#parkWorld .park-b")].filter(x => x !== b).map(x => [parseFloat(x.style.left), parseFloat(x.style.top)]);
+    const others = [...document.querySelectorAll("#parkWorld .park-b")].filter(x => x !== b).map(posOf);
     let best = null, bestD = -1;
     for (let i = 0; i < 8; i++) { const p = spot(b.dataset.zone); const d = others.reduce((m, o) => Math.min(m, Math.hypot((p[0] - o[0]) * 1.2, p[1] - o[1])), 999); if (d > bestD) { bestD = d; best = p; } }
     return best;
   }
   function moveTo(b, l, t) {
-    const ol = parseFloat(b.style.left) || 50;
+    const ol = posOf(b)[0];
     b.querySelector(".pb-flip").classList.toggle("left", l < ol - .5);
-    b.classList.add("walking"); b.style.left = l + "%"; b.style.top = t + "%";
+    b.classList.add("walking"); place(b, l, t);
     clearTimeout(b._wt); b._wt = setTimeout(() => b.classList.remove("walking"), 3000);
   }
   function parkFx(b, ch, cls) { const w = $("parkWorld"); if (!w) return; const s = document.createElement("span"); s.className = "park-fx" + (cls ? " " + cls : ""); s.textContent = ch; s.style.left = b.style.left; s.style.top = "calc(" + b.style.top + " - 40px)"; w.appendChild(s); setTimeout(() => s.remove(), 2400); }
@@ -1674,8 +1694,8 @@ html.cs-calm .bd-z{animation:none;opacity:.8}
     if (k === "fly") parkFx(b, "🦋", "pf-fly"); else if (k === "ball") parkFx(b, "⚽", "pf-ball"); else if (k === "music") { parkFx(b, "🎵"); setTimeout(() => parkFx(b, "🎶"), 500); } else if (k === "book") parkFx(b, "📖", "pf-book"); else if (k === "yawn") parkFx(b, "💤", "pf-small");
   }
   function meet(a, b) {
-    const bl = parseFloat(b.style.left), bt = parseFloat(b.style.top), side = (parseFloat(a.style.left) < bl) ? -1 : 1;
-    moveTo(a, Math.max(5, Math.min(95, bl + side * 7)), bt);
+    const [bl, bt] = posOf(b), side = (posOf(a)[0] < bl) ? -1 : 1;
+    moveTo(a, Math.max(50 - 50 * PE + 5, Math.min(50 + 50 * PE - 5, bl + side * 7)), bt);
     setTimeout(() => {
       if (!document.body.contains(a)) return;
       a.querySelector(".pb-flip").classList.toggle("left", side > 0);
@@ -1693,7 +1713,7 @@ html.cs-calm .bd-z{animation:none;opacity:.8}
     const [l, t] = spot("p");
     const b = document.createElement("button"); b.type = "button"; b.className = "park-treat"; b.textContent = "🍪";
     b.setAttribute("aria-label", "A treat! Tap to pick it up"); b.title = "A treat! Tap to pick it up";
-    b.style.left = l + "%"; b.style.top = t + "%"; w.appendChild(b);
+    place(b, l, t); w.appendChild(b);
   }
   document.addEventListener("click", e => {
     const b = e.target.closest(".park-treat"); if (!b) return;

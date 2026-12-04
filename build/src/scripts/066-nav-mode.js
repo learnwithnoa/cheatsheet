@@ -25,3 +25,16 @@
   if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",mount); else mount();
   setTimeout(()=>{ if(get()==="icons") prep(); },1500);
 })();
+/* Phones (Dec 4 2026, sweep): the menu row shows folders, not the pages inside them, so the folder of the page you're on
+   lights up (like the current page) and the row scrolls to it. */
+(function(){
+  function mark(){ const n=document.querySelector("nav.side"); if(!n) return;
+    n.querySelectorAll(".nfg-h.has-cur").forEach(h=>h.classList.remove("has-cur"));
+    const cur=n.querySelector('.navbtn[aria-current="true"]'); if(!cur) return;
+    const g=cur.closest(".nfg"), h=g&&g.querySelector(".nfg-h");
+    if(h&&!cur.getClientRects().length||h&&cur.getBoundingClientRect().width===0) h.classList.add("has-cur");
+    if(innerWidth<=900){ const t=(h&&h.classList.contains("has-cur"))?h:cur; if(t.getClientRects().length){ const r=t.getBoundingClientRect(), nr=n.getBoundingClientRect(); if(r.left<nr.left+8||r.right>nr.right-8) n.scrollLeft=n.scrollLeft+(r.left-nr.left)-16; } } }
+  addEventListener("hashchange",()=>{ setTimeout(mark,80); setTimeout(mark,700); }); addEventListener("resize",()=>setTimeout(mark,120));
+  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",()=>setTimeout(mark,300)); else setTimeout(mark,300);
+  setTimeout(mark,2000);
+})();
