@@ -668,7 +668,8 @@ if '2026-1204-get' not in s:
     s=s.replace(a,a+'''  {id:"2026-1204-get", date:"December 4, 2026", title:"New: the verb get", items:[
     ["🎁","The verb get","A new module in <b>Practice → Grammar</b> (B1): <i>get an email</i>, <i>get tired</i>, <i>get home</i>, <i>get along</i>, <i>I don't get it</i>… all the ways English uses <i>get</i>. A short lesson, 6 stages, an ⭐ Advanced bonus (<i>I got my car fixed</i>, <i>get used to</i>) and a test, all with Spanish help.","quiz"],
     ["🎈","Two new toys","Finish the new module for a 🎈 <b>balloon</b> for your study buddy, and pass its Advanced stage for a 🎁 <b>gift box</b>.",""],
-    ["📈","Progress reports, one tap away","When Noa writes your progress report, the 🔔 tells you, and tapping it opens the report right away.","coaching"]
+    ["📈","Progress reports, one tap away","When Noa writes your progress report, the 🔔 tells you, and tapping it opens the report right away.","coaching"],
+    ["🎄","Christmas on Home","Little pixel lights along the top of Home and a countdown to Christmas, until December 25.",""]
   ]},
 ''',1)
     open(p,"w",encoding="utf-8").write(s)

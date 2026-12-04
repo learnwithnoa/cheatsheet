@@ -4748,6 +4748,17 @@ html.rd .wlm-pops .wlm-dot[aria-pressed="true"]{background:var(--c)!important;co
 html.rd .wlm-pops .wlm-dot{border-radius:0!important}
 /* Dec 4 2026 (Noa): Home and Club looked different in the left menu (old colored outlines from before the redesign); every item now has the same dotted line */
 @media (min-width:901px){html.rd nav.side .notes-nav,html.rd nav.side .club-nav,html.rd nav.side .club-nav.locked{border:0!important;border-bottom:1px dotted var(--line)!important;border-radius:0!important;padding:6px 10px 6px 6px!important;margin:4px 0 0!important}}
+/* Christmas lights on Home (Dec 1–25; 068-xmas.js) */
+html.rd #rdHome .xm-box{position:absolute;left:-33px;right:-27px;top:-46px;height:0;z-index:3;pointer-events:none}
+html.rd #rdHome .xm-lights{position:absolute;left:0;top:0}
+html.rd #rdHome .xm-lights svg{display:block;overflow:visible}
+html.rd #rdHome .xm-tag{position:absolute;right:30px;top:24px;font:700 13px/1.2 var(--mono,'Space Mono',monospace);letter-spacing:.08em;text-transform:uppercase;background:var(--pop);color:var(--pop-ink,#1a1a1a);padding:7px 11px;border:2px solid var(--ink);transform:rotate(4deg);box-shadow:4px 4px 0 var(--ink);white-space:nowrap}
+html.rd #rdHome .xm-tape{position:absolute;left:50%;top:-10px;width:56px;height:16px;margin-left:-28px;background:rgba(214,56,44,.55);transform:rotate(-4deg)}
+@media (prefers-reduced-motion:no-preference){ html.rd #rdHome .xm-b{animation:xmTw 2.6s steps(2,end) infinite;animation-delay:var(--d)} }
+@keyframes xmTw{50%{opacity:.55}}
+@media (max-width:640px){ html.rd #rdHome.xm-on{padding-top:30px} html.rd #rdHome .xm-box{left:-20px;right:-14px;top:-40px} html.rd #rdHome .xm-tag{right:4px;top:30px;font-size:11px;padding:5px 8px} }
+html.cs-simple #rdHome .xm-box{display:none}
+@media print{ #rdHome .xm-box{display:none!important} }
 
 
 /* landing light/dark switch: line icons that roll (Nov 27 2026) */
@@ -6504,10 +6515,10 @@ document.addEventListener("click",e=>{ const a=e.target.closest("a.brand"); if(!
   <div class="note-actions"><button class="pill-btn pill-green" type="submit">Save word</button><span class="count kbd-hint">Enter saves · Esc closes</span></div>
 </form>
 
-<script src="js/h-ce7561c462c1.js"></script>
+<script src="js/h-3c5bb027d64a.js"></script>
 <script>
 /* ---- a newer Hibi is online: refresh quietly when it's safe, or offer a button ---- */
-(function(){ const BUILD="20261204192737"; let hiddenAt=0, shown=false;
+(function(){ const BUILD="20261204200528"; let hiddenAt=0, shown=false;
   const busy=()=>!!(window.__csBusy&&window.__csBusy());
   async function latest(){ try{ const r=await fetch("version.json?t="+Date.now(),{cache:"no-store"}); if(!r.ok) return null; const j=await r.json(); return j&&j.v||null; }catch(e){ return null; } }
   function offer(){ if(shown) return; shown=true; const b=document.createElement("div"); b.className="cs-upd"; b.setAttribute("role","status");
@@ -7042,7 +7053,36 @@ document.addEventListener("click",e=>{ const b=e.target.closest("[data-ppet]"); 
   if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",()=>setTimeout(mark,300)); else setTimeout(mark,300);
   setTimeout(mark,2000);
 })();
-</script><script src="js/h-56d43861f81d.js"></script>
+</script><script src="js/h-56d43861f81d.js"></script><script>/* Christmas on Home (Noa chose prototype C, Dec 4 2026): pixel string lights along the top of the notebook page
+   and a taped "N days to Christmas" tag. Shows Dec 1–25 only (Dec 25: "Merry Christmas!"). Hidden in Simple mode and when printing. */
+(function(){
+  const H=document.documentElement;
+  function daysLeft(){ const n=new Date(); if(n.getMonth()!==11||n.getDate()>25) return null; return 25-n.getDate(); }
+  const COLS=["#d6382c","#2f8f4e","#f2c21b","var(--pop)","#3a7bd5","#e85d9c"];
+  function lights(w){ const step=40, n=Math.max(4,Math.floor(w/step)); let pts=[], s="";
+    for(let i=0;i<=n;i++){ const x=Math.round(i*w/n), y=6+Math.round(Math.sin(i*0.8)*3)+(i%2?6:0); pts.push([x,y]); }
+    s+=`<polyline points="${pts.map(p=>p.join(",")).join(" ")}" fill="none" stroke="var(--ink)" stroke-width="2"/>`;
+    pts.forEach(([x,y],i)=>{ if(i===0||i===n) return; const c=COLS[i%COLS.length];
+      s+=`<g class="xm-b" style="--d:${(i%5)*0.37}s"><rect x="${x-3}" y="${y}" width="6" height="5" fill="var(--ink)"/><rect x="${x-5}" y="${y+5}" width="10" height="10" fill="${c}"/><rect x="${x-3}" y="${y+15}" width="6" height="3" fill="${c}"/><rect x="${x-3}" y="${y+7}" width="3" height="3" fill="#fff" opacity=".75"/>`;
+      for(let k=0;k<6;k++) s+=`<rect class="xm-g" x="${x-9+((k*7)%18)}" y="${y+2+((k*5)%20)}" width="2" height="2" fill="${c}" opacity=".45"/>`;
+      s+=`</g>`; });
+    return `<svg width="${w}" height="40" viewBox="0 0 ${w} 40" shape-rendering="crispEdges" aria-hidden="true">${s}</svg>`; }
+  function paint(){ const home=document.getElementById("rdHome"); if(!home) return; let box=home.querySelector(".xm-box"); const d=daysLeft();
+    if(d==null||!H.classList.contains("rd")){ if(box) box.remove(); home.classList.remove("xm-on"); return; }
+    home.classList.add("xm-on");
+    const txt=d===0?"Merry Christmas!":d===1?"1 day to Christmas":d+" days to Christmas";
+    const w=Math.round(home.getBoundingClientRect().width)+60;
+    if(box&&box.dataset.w==String(w)&&box.dataset.t===txt) return;
+    if(!box){ box=document.createElement("div"); box.className="xm-box"; box.setAttribute("aria-hidden","true"); home.prepend(box); }
+    box.dataset.w=String(w); box.dataset.t=txt;
+    box.innerHTML=`<div class="xm-lights">${lights(w)}</div><div class="xm-tag"><span class="xm-tape"></span>${txt}</div>`; }
+  let t=0; const later=()=>{ clearTimeout(t); t=setTimeout(paint,80); };
+  addEventListener("resize",later); document.addEventListener("cs-hubview",later); window.addEventListener("cs-auth",later);
+  /* Home re-renders itself: put the lights back when it does */
+  function watch(){ const home=document.getElementById("rdHome"); if(!home) return setTimeout(watch,500); new MutationObserver(()=>{ if(!home.querySelector(".xm-box")) later(); }).observe(home,{childList:true}); paint(); }
+  watch(); setInterval(paint,60*60*1000);
+})();
+</script>
 <script type="module" src="m-495d3b32a99b.js"></script>
 <script>
 /* live board: which cards get "+ My notebook" */

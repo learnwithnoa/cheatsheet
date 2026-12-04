@@ -1247,3 +1247,14 @@ html.rd .wlm-pops .wlm-dot[aria-pressed="true"]{background:var(--c)!important;co
 html.rd .wlm-pops .wlm-dot{border-radius:0!important}
 /* Dec 4 2026 (Noa): Home and Club looked different in the left menu (old colored outlines from before the redesign); every item now has the same dotted line */
 @media (min-width:901px){html.rd nav.side .notes-nav,html.rd nav.side .club-nav,html.rd nav.side .club-nav.locked{border:0!important;border-bottom:1px dotted var(--line)!important;border-radius:0!important;padding:6px 10px 6px 6px!important;margin:4px 0 0!important}}
+/* Christmas lights on Home (Dec 1–25; 068-xmas.js) */
+html.rd #rdHome .xm-box{position:absolute;left:-33px;right:-27px;top:-46px;height:0;z-index:3;pointer-events:none}
+html.rd #rdHome .xm-lights{position:absolute;left:0;top:0}
+html.rd #rdHome .xm-lights svg{display:block;overflow:visible}
+html.rd #rdHome .xm-tag{position:absolute;right:30px;top:24px;font:700 13px/1.2 var(--mono,'Space Mono',monospace);letter-spacing:.08em;text-transform:uppercase;background:var(--pop);color:var(--pop-ink,#1a1a1a);padding:7px 11px;border:2px solid var(--ink);transform:rotate(4deg);box-shadow:4px 4px 0 var(--ink);white-space:nowrap}
+html.rd #rdHome .xm-tape{position:absolute;left:50%;top:-10px;width:56px;height:16px;margin-left:-28px;background:rgba(214,56,44,.55);transform:rotate(-4deg)}
+@media (prefers-reduced-motion:no-preference){ html.rd #rdHome .xm-b{animation:xmTw 2.6s steps(2,end) infinite;animation-delay:var(--d)} }
+@keyframes xmTw{50%{opacity:.55}}
+@media (max-width:640px){ html.rd #rdHome.xm-on{padding-top:30px} html.rd #rdHome .xm-box{left:-20px;right:-14px;top:-40px} html.rd #rdHome .xm-tag{right:4px;top:30px;font-size:11px;padding:5px 8px} }
+html.cs-simple #rdHome .xm-box{display:none}
+@media print{ #rdHome .xm-box{display:none!important} }
