@@ -5,4 +5,7 @@
   new MutationObserver(va).observe(document.body||document.documentElement,{childList:true}); va();
   /* Dec 2 2026 (sweep): the guest preview strip (#guestBar) scrolls with the page; while it's showing, top-bar windows open below the header instead of over its buttons */
   var gq=0; function gb(){ gq=0; if(document.getElementById("vaBanner")) return; var b=document.getElementById("guestBar"); if(!b) return; document.documentElement.style.setProperty("--va-h", Math.max(0,Math.round(b.getBoundingClientRect().bottom))+"px"); }
+  /* Dec 3 2026 (Noa): on phones the menu row sticks under the top bar; the grain starts below it too, so the row looks like the top bar (plain paper), not grey */
+  var nv=null, nro=false; function nh(){ if(!nv){ nv=document.querySelector("nav.side"); if(nv&&!nro){ nro=true; try{ new ResizeObserver(nh).observe(nv); }catch(e){} } } var h=nv&&innerWidth<=900&&getComputedStyle(nv).position==="sticky"?Math.round(nv.getBoundingClientRect().height):0; document.documentElement.style.setProperty("--nav-row-h",h+"px"); }
+  addEventListener("resize",nh); if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",nh); else setTimeout(nh,0); setTimeout(nh,1500);
   function gbq(){ if(!gq) gq=requestAnimationFrame(gb); } addEventListener("scroll",gbq,{passive:true}); addEventListener("resize",gbq); new MutationObserver(gbq).observe(document.body||document.documentElement,{childList:true}); setTimeout(gb,0); })();

@@ -3550,6 +3550,7 @@ html.rd,html.rd body{overscroll-behavior-y:none;background-color:var(--bg)}
 /* iPhone Safari blurs the strip under the clock when the topmost fixed layer is see-through (the grain).
    So the grain starts under the top bar, and the top bar + the strip above it are plain paper: Safari tints instead of blurring (Noa, Nov 28 2026) */
 html.rd body::after{top:calc(env(safe-area-inset-top,0px) + var(--hdr-h,61px) + var(--va-h,0px))}
+@media (max-width:900px){html.rd body::after{top:calc(env(safe-area-inset-top,0px) + var(--hdr-h,61px) + var(--va-h,0px) + var(--nav-row-h,0px))}}
 html.rd .brand small{display:inline-block;font:400 10px/1.2 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);-webkit-text-fill-color:currentColor;background:none;margin-left:6px}
 html.rd .brand span{font:300 26px/1 var(--display);letter-spacing:.06em;text-transform:uppercase;background:none;color:var(--ink);-webkit-text-fill-color:currentColor}
 html.rd .theme-btn{border-radius:0;border:1px solid var(--rule);background:transparent;font:700 13px var(--mono);box-shadow:none}
@@ -4900,6 +4901,9 @@ html[data-rdt="night"] .lp-pk-sc.pkx{--k:#ECECE4;--pp:#1C1C1C;--pb:#121212;--mu:
   new MutationObserver(va).observe(document.body||document.documentElement,{childList:true}); va();
   /* Dec 2 2026 (sweep): the guest preview strip (#guestBar) scrolls with the page; while it's showing, top-bar windows open below the header instead of over its buttons */
   var gq=0; function gb(){ gq=0; if(document.getElementById("vaBanner")) return; var b=document.getElementById("guestBar"); if(!b) return; document.documentElement.style.setProperty("--va-h", Math.max(0,Math.round(b.getBoundingClientRect().bottom))+"px"); }
+  /* Dec 3 2026 (Noa): on phones the menu row sticks under the top bar; the grain starts below it too, so the row looks like the top bar (plain paper), not grey */
+  var nv=null, nro=false; function nh(){ if(!nv){ nv=document.querySelector("nav.side"); if(nv&&!nro){ nro=true; try{ new ResizeObserver(nh).observe(nv); }catch(e){} } } var h=nv&&innerWidth<=900&&getComputedStyle(nv).position==="sticky"?Math.round(nv.getBoundingClientRect().height):0; document.documentElement.style.setProperty("--nav-row-h",h+"px"); }
+  addEventListener("resize",nh); if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",nh); else setTimeout(nh,0); setTimeout(nh,1500);
   function gbq(){ if(!gq) gq=requestAnimationFrame(gb); } addEventListener("scroll",gbq,{passive:true}); addEventListener("resize",gbq); new MutationObserver(gbq).observe(document.body||document.documentElement,{childList:true}); setTimeout(gb,0); })();</script>
 
 
@@ -6408,7 +6412,7 @@ document.addEventListener("click",e=>{ const a=e.target.closest("a.brand"); if(!
 <script src="js/h-6db00572b98f.js"></script>
 <script>
 /* ---- a newer Hibi is online: refresh quietly when it's safe, or offer a button ---- */
-(function(){ const BUILD="20261203203731"; let hiddenAt=0, shown=false;
+(function(){ const BUILD="20261203213612"; let hiddenAt=0, shown=false;
   const busy=()=>!!(window.__csBusy&&window.__csBusy());
   async function latest(){ try{ const r=await fetch("version.json?t="+Date.now(),{cache:"no-store"}); if(!r.ok) return null; const j=await r.json(); return j&&j.v||null; }catch(e){ return null; } }
   function offer(){ if(shown) return; shown=true; const b=document.createElement("div"); b.className="cs-upd"; b.setAttribute("role","status");
