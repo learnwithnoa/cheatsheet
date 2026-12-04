@@ -3008,10 +3008,12 @@ function openWelcome(){ wlReturn=document.activeElement; wl.hidden=false; wlBd.h
   try{ const im=document.getElementById("wlBdImg"); if(im&&window.csBuddy&&window.csBuddy.of&&!im.dataset.done){ const svg=window.csBuddy.of({a:"miki",c:0,head:"crown"}); if(svg){ im.firstElementChild.outerHTML=svg; im.dataset.done="1"; } } }catch(e){}
   const lvl=LS.get("ncs-level","normal"); wl.querySelectorAll("[data-wllevel]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.wllevel===(lvl==="beginner"?"beginner":"normal"))));
   const bd=LS.get("ncs-buddy",{})||{}; const ar=document.getElementById("wlAdoptRow"); if(ar) ar.hidden=bd.on===true; }
-document.getElementById("wlNext").addEventListener("click",()=>wlShow(wlAt+1));
-document.getElementById("wlBack").addEventListener("click",()=>wlShow(wlAt-1));
+document.getElementById("wlNext").addEventListener("click",()=>{ if(window.__csTourNext&&window.__csTourNext(wlAt)) return; wlShow(wlAt+1); });
+/* Dec 4 2026: the walkthrough on the real page (067-tour.js) uses these */
+window.__wl={open:i=>{ openWelcome(); if(i!=null) wlShow(i); },hide:()=>{ wl.hidden=true; wlBd.hidden=true; },done:()=>closeWelcome(),at:()=>wlAt,n:()=>wl.querySelectorAll(".wl-step").length};
+document.getElementById("wlBack").addEventListener("click",()=>{ if(window.__csTourBack&&window.__csTourBack(wlAt)) return; wlShow(wlAt-1); });
 document.getElementById("wlSkip").addEventListener("click",()=>closeWelcome());
-wl.addEventListener("keydown",e=>{ const n=wl.querySelectorAll(".wl-step").length; if(e.key==="ArrowRight"&&wlAt<n-1) wlShow(wlAt+1); if(e.key==="ArrowLeft"&&wlAt>0) wlShow(wlAt-1); });
+wl.addEventListener("keydown",e=>{ const n=wl.querySelectorAll(".wl-step").length; if(e.key==="ArrowRight"&&wlAt<n-1){ if(window.__csTourNext&&window.__csTourNext(wlAt)) return; wlShow(wlAt+1); } if(e.key==="ArrowLeft"&&wlAt>0) wlShow(wlAt-1); });
 wl.addEventListener("click",e=>{
   const lv=e.target.closest("[data-wllevel]");
   if(lv){ wl.querySelectorAll("[data-wllevel]").forEach(b=>b.setAttribute("aria-pressed",String(b===lv))); try{ if(typeof csSetLevel==="function") csSetLevel(lv.dataset.wllevel==="beginner"); }catch(er){} setTimeout(()=>wlShow(wlAt+1),350); return; }
