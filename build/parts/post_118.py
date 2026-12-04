@@ -624,7 +624,7 @@ if '2026-1203-saved' not in s:
 s=open(p,encoding="utf-8").read()
 if '2026-1204-navmode' not in s:
     s=s.replace(a,a+'''  {id:"2026-1204-navmode", date:"December 4, 2026", title:"More room on a computer", items:[
-    ["◧","Shrink or hide the menu","on a computer, the square button at the far left of the top bar shrinks the left menu to icons (point at a folder to see its pages), hides it, or brings it back. Hibi remembers your choice on that computer.","notes"]
+    ["◧","Shrink or hide the menu","on a computer, <b>« Shrink</b> at the top of the left menu shrinks it to icons (point at a folder to see its pages), then hides it. The <b>»</b> tab on the left edge brings it back. Hibi remembers your choice on that computer.","notes"]
   ]},
 ''',1)
     open(p,"w",encoding="utf-8").write(s)

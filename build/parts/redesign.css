@@ -1155,13 +1155,18 @@ html.rd.rd .top #hdrWord:not(.rd-ico){width:auto!important;padding:0 12px!import
 html.rd.rd .top #authBtn :is(img,.av,svg){max-width:100%;max-height:100%}
 
 /* ===== left menu: full / icons only / hidden (computers only; 066-nav-mode.js; Noa, Dec 4 2026) ===== */
-.nav-mode-btn{display:none}
+.nav-mode-bar,.nav-mode-tab{display:none}
 @media (max-width:900px){.nav-mode-tip{display:none!important}}
 @media (min-width:901px){
-  html .nav-mode-btn{display:grid;place-items:center;flex:none;width:36px;height:36px;padding:0;margin-right:4px;cursor:pointer;color:var(--ink);background:var(--surface,#F3F1EA);border:1.5px solid var(--rule,#1A1A1A);border-radius:0;box-shadow:2px 2px 0 var(--rule,#1A1A1A)}
-  html .nav-mode-btn:hover,html .nav-mode-btn:focus-visible{background:var(--pop);color:var(--pop-ink)}
-  html .nav-mode-btn.on{background:var(--pop);color:var(--pop-ink)}
-  html.tb-mode .nav-mode-btn{display:none}
+  html .nav-mode-bar{display:flex;align-items:center;justify-content:space-between;box-sizing:border-box;width:100%;margin:0 0 2px;padding:6px 10px;cursor:pointer;background:transparent;border:1.5px dashed var(--muted,#8a877e);border-radius:0;box-shadow:none;font:700 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  html .nav-mode-bar .nmb-r{display:flex;align-items:center;gap:6px}
+  html .nav-mode-bar:hover,html .nav-mode-bar:focus-visible{background:var(--pop);color:var(--pop-ink);border-style:solid;border-color:var(--rule)}
+  html.tb-mode .nav-mode-bar,html.tb-mode .nav-mode-tab{display:none!important}
+  html.nav-icons .nav-mode-bar{width:44px;height:36px;padding:0;justify-content:center}
+  html.nav-icons .nav-mode-bar .nmb-l,html.nav-icons .nav-mode-bar .nmb-r>span{display:none}
+  html.nav-icons .nav-mode-bar .nmb-r b{font-size:15px}
+  html .nav-mode-tab:not([hidden]){display:grid;place-items:center;position:fixed;left:0;top:calc(env(safe-area-inset-top,0px) + var(--hdr-h,61px) + var(--va-h,0px) + 24px);z-index:60;width:24px;height:64px;padding:0;cursor:pointer;background:var(--pop);color:var(--pop-ink);border:1.5px solid var(--rule);border-left:0;border-radius:0;box-shadow:2px 2px 0 var(--rule);font:700 15px var(--mono)}
+  html .nav-mode-tab:hover{width:30px}
   html.nav-hidden .shell{grid-template-columns:minmax(0,1fr)!important}
   html.nav-hidden nav.side{display:none!important}
   html.nav-icons .shell{grid-template-columns:48px minmax(0,1fr)!important}
