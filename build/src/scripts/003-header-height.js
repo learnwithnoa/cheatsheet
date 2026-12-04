@@ -4,7 +4,8 @@
     var g=function(){ document.documentElement.style.setProperty("--va-h", Math.round(b.getBoundingClientRect().height)+"px"); }; g(); try{ ro=new ResizeObserver(g); ro.observe(b); }catch(e){} }
   new MutationObserver(va).observe(document.body||document.documentElement,{childList:true}); va();
   /* Dec 2 2026 (sweep): the guest preview strip (#guestBar) scrolls with the page; while it's showing, top-bar windows open below the header instead of over its buttons */
-  var gq=0; function gb(){ gq=0; if(document.getElementById("vaBanner")) return; var b=document.getElementById("guestBar"); if(!b) return; document.documentElement.style.setProperty("--va-h", Math.max(0,Math.round(b.getBoundingClientRect().bottom))+"px"); }
+  var gq=0, gro=false; function gb(){ gq=0; if(document.getElementById("vaBanner")) return; var b=document.getElementById("guestBar"); if(!b){ document.documentElement.style.setProperty("--va-h","0px"); return; } if(!gro){ gro=true; try{ new ResizeObserver(gbq).observe(b); }catch(e){} }
+    var r=b.getBoundingClientRect(); document.documentElement.style.setProperty("--va-h", (r.height?Math.max(0,Math.round(r.bottom)):0)+"px"); }   /* Dec 3 2026: a hidden or closed bar counts as 0, so the grain never starts too low (grey band under the menu) */
   /* Dec 3 2026 (Noa): on phones the menu row sticks under the top bar; the grain starts below it too, so the row looks like the top bar (plain paper), not grey */
   var nv=null, nro=false; function nh(){ if(!nv){ nv=document.querySelector("nav.side"); if(nv&&!nro){ nro=true; try{ new ResizeObserver(nh).observe(nv); }catch(e){} } } var h=nv&&innerWidth<=900&&getComputedStyle(nv).position==="sticky"?Math.round(nv.getBoundingClientRect().height):0; document.documentElement.style.setProperty("--nav-row-h",h+"px"); }
   addEventListener("resize",nh); if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",nh); else setTimeout(nh,0); setTimeout(nh,1500);
