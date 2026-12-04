@@ -439,7 +439,7 @@ frog:{name:"Kero",species:"Frog",sub:"ribbit-ready",
     return `<svg class="${opts.cls || "bd-svg"}" viewBox="0 0 ${W} ${H}" shape-rendering="crispEdges" aria-hidden="true">${rects(drawPet(opts))}</svg>`;
   }
   function eggSVG() {
-    const E = ["...oooo...", "..occcco..", ".occcbcco.", ".occccccco".slice(0,10), "occbcccbco", "occccccccco".slice(0,10), "ocbcccbcco", "occccccbco", ".occcccco.", "..oooooo.."];
+    const E = ["...oooo...", "..occcco..", ".occcbcco.", "occcccccco", "occbcccbco", "occcccccco", "ocbcccbcco", "occccccbco", ".occcccco.", "..oooooo.."];
     const P = { o: "#7A5A3A", c: "#FFF6E6", b: "#9ED3F0" }; const px = [];
     E.forEach((r, y) => [...r].forEach((ch, x) => { if (P[ch]) px.push([x + 5, y + 10, P[ch]]); }));
     return `<svg class="bd-svg" viewBox="2 6 16 16" shape-rendering="crispEdges" aria-hidden="true">${rects(px)}</svg>`;

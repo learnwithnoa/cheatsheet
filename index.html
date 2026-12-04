@@ -4742,6 +4742,10 @@ html.rd #welcome .wl-calm{background:#C6FF00!important;color:#1A1A1A!important;b
 .tw-x{position:absolute;top:10px;right:10px;width:26px;height:26px;border:1.5px solid var(--rule);background:var(--surface);color:var(--ink);cursor:pointer;font-size:16px;line-height:1;border-radius:0}
 @media (prefers-reduced-motion:reduce){.tw-card{animation:none}.tw-hole{transition:none}}
 html.rd #wlDots i.done{background:var(--ink)}
+/* Dec 4 2026 (Noa): tour pop colors keep their own colour when picked (the picked one looked black) and the ring isn't cut off */
+html.rd .wlm-pops{padding:5px 0 5px 5px;overflow:visible}
+html.rd .wlm-pops .wlm-dot[aria-pressed="true"]{background:var(--c)!important;color:inherit!important;outline:3px solid var(--ink)!important;outline-offset:2px;box-shadow:none!important}
+html.rd .wlm-pops .wlm-dot{border-radius:0!important}
 
 
 /* landing light/dark switch: line icons that roll (Nov 27 2026) */
@@ -6501,7 +6505,7 @@ document.addEventListener("click",e=>{ const a=e.target.closest("a.brand"); if(!
 <script src="js/h-de9287973c1c.js"></script>
 <script>
 /* ---- a newer Hibi is online: refresh quietly when it's safe, or offer a button ---- */
-(function(){ const BUILD="20261204094726"; let hiddenAt=0, shown=false;
+(function(){ const BUILD="20261204094951"; let hiddenAt=0, shown=false;
   const busy=()=>!!(window.__csBusy&&window.__csBusy());
   async function latest(){ try{ const r=await fetch("version.json?t="+Date.now(),{cache:"no-store"}); if(!r.ok) return null; const j=await r.json(); return j&&j.v||null; }catch(e){ return null; } }
   function offer(){ if(shown) return; shown=true; const b=document.createElement("div"); b.className="cs-upd"; b.setAttribute("role","status");
@@ -6877,7 +6881,7 @@ document.addEventListener("click",e=>{ const b=e.target.closest("[data-wkgoal]")
 <script src="js/h-6bc521a1252d.js"></script>
 <script src="js/h-25cbd896a225.js"></script>
 <script src="js/h-8300eb07f65c.js"></script><script src="js/h-f0441e14133d.js"></script>
-<script src="js/h-dc3aff14fd45.js"></script>
+<script src="js/h-521a109e2598.js"></script>
 <script>
 /* step182: show more words (button + loads by itself when you scroll to it) */
 (function(){

@@ -11,7 +11,7 @@
   function build(){
     const box=$("wlmTheme"); if(!box) return; let h="";
     if(RD()){ document.querySelectorAll(".rd-look [data-rdt]").forEach(b=>{ h+=`<button type="button" data-wlrdt="${b.dataset.rdt}">${b.innerHTML}</button>`; });
-      const pr=$("wlmPopRow"), pb=$("wlmPop"); if(pr&&pb){ let p=""; document.querySelectorAll(".rd-look [data-pop]").forEach(b=>{ p+=`<button type="button" class="wlm-dot" data-wlpop="${b.dataset.pop}" aria-label="${b.getAttribute("aria-label")||b.dataset.pop}" title="${b.getAttribute("title")||""}" style="background:${b.style.background}"></button>`; }); if(pb.innerHTML!==p) pb.innerHTML=p; if(pr.hidden!==!p) pr.hidden=!p; } }
+      const pr=$("wlmPopRow"), pb=$("wlmPop"); if(pr&&pb){ let p=""; document.querySelectorAll(".rd-look [data-pop]").forEach(b=>{ p+=`<button type="button" class="wlm-dot" data-wlpop="${b.dataset.pop}" aria-label="${b.getAttribute("aria-label")||b.dataset.pop}" title="${b.getAttribute("title")||""}" style="background:${b.style.background};--c:${b.style.background}"></button>`; }); if(pb.innerHTML!==p) pb.innerHTML=p; if(pr.hidden!==!p) pr.hidden=!p; } }
     else document.querySelectorAll("#csThemes [data-cstheme]").forEach(b=>{ h+=`<button type="button" data-wlth="${b.dataset.cstheme}">${b.innerHTML}</button>`; });
     if(box.innerHTML!==h) box.innerHTML=h;
   }
