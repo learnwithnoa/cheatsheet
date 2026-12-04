@@ -5361,8 +5361,8 @@ window.csLevel=function(){
 document.addEventListener("click",e=>{ if(e.target.closest("#hdrWord")){ const f=document.getElementById("fab"); if(f){ f.hidden=false; f.click(); } } });
 </script>
 <script>
-/* Noa doesn't need the quick "+ Word" button; students keep it */
-(function(){ function t(){ const b=document.getElementById("hdrWord"); if(b) b.hidden=!!window.__csTeacher&&!window.__csPreview; }
+/* "+ Word" in the top bar: everyone has it, Noa too (Dec 4 2026, Noa asked for it back; it used to be hidden on his account) */
+(function(){ function t(){ const b=document.getElementById("hdrWord"); if(b) b.hidden=false; }
   document.addEventListener("cs-teacher",t); document.addEventListener("cs-preview",t); setTimeout(t,1500); })();
 </script>
 
@@ -6501,7 +6501,7 @@ document.addEventListener("click",e=>{ const a=e.target.closest("a.brand"); if(!
 <script src="js/h-de9287973c1c.js"></script>
 <script>
 /* ---- a newer Hibi is online: refresh quietly when it's safe, or offer a button ---- */
-(function(){ const BUILD="20261204094519"; let hiddenAt=0, shown=false;
+(function(){ const BUILD="20261204094726"; let hiddenAt=0, shown=false;
   const busy=()=>!!(window.__csBusy&&window.__csBusy());
   async function latest(){ try{ const r=await fetch("version.json?t="+Date.now(),{cache:"no-store"}); if(!r.ok) return null; const j=await r.json(); return j&&j.v||null; }catch(e){ return null; } }
   function offer(){ if(shown) return; shown=true; const b=document.createElement("div"); b.className="cs-upd"; b.setAttribute("role","status");
