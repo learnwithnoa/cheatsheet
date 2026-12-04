@@ -80,6 +80,8 @@ html.rd .note .when{font:700 12px var(--mono)!important;text-transform:uppercase
 
 /* the list of students / members */
 html.rd .stu{border:1.5px solid var(--rule)!important;background:var(--surface)!important;box-shadow:2px 2px 0 color-mix(in srgb,var(--rule) 30%,transparent)}
+/* keep the colored left edge (Time with you 🌈 / their pack) in the redesign (Noa, Dec 3 2026) */
+html.rd .stu{border-left:8px solid var(--pc,var(--rule))!important}
 html.rd .stu:hover{background:var(--surface-2)!important;transform:translate(-1px,-1px);box-shadow:3px 3px 0 var(--rule)}
 html.rd .stu[aria-current="true"]{background:var(--ink)!important;color:var(--bg)!important;box-shadow:3px 3px 0 var(--pop)}
 html.rd .stu[aria-current="true"] :is(.em,.meta,small,span){color:color-mix(in srgb,var(--bg) 78%,transparent)!important}
