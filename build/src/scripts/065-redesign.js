@@ -386,7 +386,7 @@
     const mr=m.getBoundingClientRect(), cur=parseFloat(sw.style.marginLeft)||parseFloat(getComputedStyle(sw).marginLeft)||0;
     const ml=Math.max(8,Math.round(cur+(mr.left-sw.getBoundingClientRect().left)));
     if(Math.abs(ml-cur)>0.5) sw.style.setProperty("margin-left",ml+"px","important");
-    const pr0=parseFloat(ti.style.paddingRight)||0, last=[...ti.children].filter(e=>e.offsetWidth).pop(), lr=last?last.getBoundingClientRect().right:0;
+    const pr0=parseFloat(ti.style.paddingRight)||0, last=[...ti.children].filter(e=>e.offsetWidth).sort((a,b)=>b.getBoundingClientRect().right-a.getBoundingClientRect().right)[0], lr=last?last.getBoundingClientRect().right:0;   /* the right-most one on screen (the ⚙ comes last visually but not in the page order; Dec 4 2026) */
     const pr=Math.max(0,Math.round(pr0+(lr-mr.right)));
     if(last&&Math.abs(pr-pr0)>0.5) ti.style.setProperty("padding-right",pr+"px","important"); };
   addEventListener("resize",alignTop); setInterval(alignTop,1500); setTimeout(alignTop,200); setTimeout(alignTop,1200);

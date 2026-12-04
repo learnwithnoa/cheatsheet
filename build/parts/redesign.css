@@ -1208,3 +1208,7 @@ html.rd #v-club .cl-igtop svg{fill:currentColor;stroke:currentColor}
 /* Dec 4 2026 (Noa): on narrower windows the page buttons (💡 Recommend, 🔊 Listen, ☆ Star) move under the title instead of covering it */
 html.rd .vhead{flex-wrap:wrap}
 html.rd .vhead h1{flex:1 1 auto;min-width:min-content}
+/* Dec 4 2026 (Noa): Home folders on hover read clearly in every theme: pop color with its own ink (was dark text on a dark card) */
+html.rd #rdHome .rdh-st:hover,html.rd #rdHome .rdh-st:focus-visible{background:var(--pop)!important;color:var(--pop-ink,#1A1A1A)!important}
+html.rd #rdHome .rdh-st:hover *,html.rd #rdHome .rdh-st:focus-visible *{color:inherit!important}
+@media (min-width:901px){ html.rd #searchWrap{min-width:0!important;flex-shrink:1!important} }

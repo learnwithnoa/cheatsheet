@@ -4709,6 +4709,10 @@ html.rd #v-club .cl-igtop svg{fill:currentColor;stroke:currentColor}
 /* Dec 4 2026 (Noa): on narrower windows the page buttons (💡 Recommend, 🔊 Listen, ☆ Star) move under the title instead of covering it */
 html.rd .vhead{flex-wrap:wrap}
 html.rd .vhead h1{flex:1 1 auto;min-width:min-content}
+/* Dec 4 2026 (Noa): Home folders on hover read clearly in every theme: pop color with its own ink (was dark text on a dark card) */
+html.rd #rdHome .rdh-st:hover,html.rd #rdHome .rdh-st:focus-visible{background:var(--pop)!important;color:var(--pop-ink,#1A1A1A)!important}
+html.rd #rdHome .rdh-st:hover *,html.rd #rdHome .rdh-st:focus-visible *{color:inherit!important}
+@media (min-width:901px){ html.rd #searchWrap{min-width:0!important;flex-shrink:1!important} }
 
 
 /* landing light/dark switch: line icons that roll (Nov 27 2026) */
@@ -6468,7 +6472,7 @@ document.addEventListener("click",e=>{ const a=e.target.closest("a.brand"); if(!
 <script src="js/h-8be0bb5b4c46.js"></script>
 <script>
 /* ---- a newer Hibi is online: refresh quietly when it's safe, or offer a button ---- */
-(function(){ const BUILD="20261204090924"; let hiddenAt=0, shown=false;
+(function(){ const BUILD="20261204092103"; let hiddenAt=0, shown=false;
   const busy=()=>!!(window.__csBusy&&window.__csBusy());
   async function latest(){ try{ const r=await fetch("version.json?t="+Date.now(),{cache:"no-store"}); if(!r.ok) return null; const j=await r.json(); return j&&j.v||null; }catch(e){ return null; } }
   function offer(){ if(shown) return; shown=true; const b=document.createElement("div"); b.className="cs-upd"; b.setAttribute("role","status");
@@ -6963,7 +6967,7 @@ document.addEventListener("click",e=>{ const b=e.target.closest("[data-ppet]"); 
 (function(){ let t=0; const d=document.documentElement;
   addEventListener("scroll",()=>{ if(innerWidth>700) return; d.classList.add("cs-scrolling"); clearTimeout(t); t=setTimeout(()=>d.classList.remove("cs-scrolling"),900); },{passive:true});
 })();
-</script><script src="js/h-f06f35190fa9.js"></script><script>/* Left menu: full / icons only / hidden (computers only; Noa, Dec 4 2026).
+</script><script src="js/h-75e9f9b074d2.js"></script><script>/* Left menu: full / icons only / hidden (computers only; Noa, Dec 4 2026).
    The "Menu · « Shrink" strip at the top of the menu cycles the three (in icons mode it's a « square; when hidden, a » tab on the left edge brings it back).
    The choice stays on this device (cs-nav-mode). */
 (function(){
