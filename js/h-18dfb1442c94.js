@@ -224,7 +224,7 @@
     if(!list.length) return recAddHTML(f)+`<p class="cl-empty">${L("Class recordings will collect here: each one with its words and expressions. Free Talk Friday usually appears the day after class.","Aquí se juntan las grabaciones de las clases, cada una con sus palabras y expresiones. Free Talk Friday normalmente aparece el día después de la clase.")}</p>`;
     const open=RFOCUS; RFOCUS=null;
     const sorted=list.slice().sort((a,b)=>String(b.date).localeCompare(String(a.date)));
-    const names=[]; ((f.info||{}).schedule||[]).slice().sort((a,b)=>((a.wd+6)%7)-((b.wd+6)%7)).forEach(s=>{ if(s.name&&!names.some(x=>x.name===s.name)) names.push({name:s.name,ico:s.ico||""}); });
+    const names=[]; ((f.info||{}).schedule||[]).slice().sort((a,b)=>((a.wd+6)%7)-((b.wd+6)%7)).forEach(s=>{ if(s.name&&!/focus room/i.test(s.name)&&!names.some(x=>x.name===s.name)) names.push({name:s.name,ico:s.ico||""}); });
     sorted.forEach(it=>{ const nm=it.c.name; if(nm&&!names.some(x=>x.name===nm)) names.push({name:nm,ico:it.c.ico||""}); });
     if(RCLS&&!names.some(x=>x.name===RCLS)) RCLS="";
     const shown=RCLS?sorted.filter(it=>it.c.name===RCLS):sorted;
