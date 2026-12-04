@@ -5677,6 +5677,9 @@ document.addEventListener("click",e=>{ if(e.target.closest("[data-welcome]")) op
 /* ---------------- what's new (changelog) ---------------- */
 // Add new entries at the TOP. The popup shows the newest entry once to returning students.
 const CHANGELOG=[
+  {id:"2026-1204-navmode", date:"December 4, 2026", title:"More room on a computer", items:[
+    ["◧","Shrink or hide the menu","on a computer, the square button at the far left of the top bar shrinks the left menu to icons (point at a folder to see its pages), hides it, or brings it back. Hibi remembers your choice on that computer.","notes"]
+  ]},
   {id:"2026-1203-saved", date:"December 3, 2026", title:"See which words you already saved", items:[
     ["✓","Saved words show as saved","in class recordings, live boards and the podcast, words that are already in My notebook now say <b>✓ In your notebook</b>. Saving a word twice never adds it twice, and <b>Save all</b> only counts the new ones.","words"]
   ]},

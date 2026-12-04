@@ -1153,3 +1153,38 @@ html.rd.rd .top :is(#searchToggle,#hdrWord,#musicBtn,#themeBtn,#clBell,#tmBtn,#c
 html.rd.rd .top #hdrWord:not(.rd-ico){width:auto!important;padding:0 12px!important}
 @media (max-width:900px){html.rd.rd .top{--tbs:34px}html.rd.rd .top #hdrWord:not(.rd-ico){width:var(--tbs)!important;padding:0!important}}
 html.rd.rd .top #authBtn :is(img,.av,svg){max-width:100%;max-height:100%}
+
+/* ===== left menu: full / icons only / hidden (computers only; 066-nav-mode.js; Noa, Dec 4 2026) ===== */
+.nav-mode-btn{display:none}
+@media (max-width:900px){.nav-mode-tip{display:none!important}}
+@media (min-width:901px){
+  html .nav-mode-btn{display:grid;place-items:center;flex:none;width:36px;height:36px;padding:0;margin-right:4px;cursor:pointer;color:var(--ink);background:var(--surface,#F3F1EA);border:1.5px solid var(--rule,#1A1A1A);border-radius:0;box-shadow:2px 2px 0 var(--rule,#1A1A1A)}
+  html .nav-mode-btn:hover,html .nav-mode-btn:focus-visible{background:var(--pop);color:var(--pop-ink)}
+  html .nav-mode-btn.on{background:var(--pop);color:var(--pop-ink)}
+  html.tb-mode .nav-mode-btn{display:none}
+  html.nav-hidden .shell{grid-template-columns:minmax(0,1fr)!important}
+  html.nav-hidden nav.side{display:none!important}
+  html.nav-icons .shell{grid-template-columns:48px minmax(0,1fr)!important}
+  html.nav-icons nav.side{width:48px!important;min-width:0!important;overflow:visible!important;max-height:none!important;z-index:30;gap:6px!important;align-items:flex-start}
+  html.nav-icons nav.side .navgroup{width:44px;margin:0!important;padding:0!important;border:0!important;gap:6px}
+  html.nav-icons nav.side .navgroup.mine .navbtn{font-size:0!important;width:44px!important;height:44px!important;min-height:0!important;padding:0!important;display:grid!important;place-items:center;gap:0!important;border-bottom:0!important}
+  html.nav-icons nav.side .navgroup.mine .navbtn[hidden]{display:none!important}
+  html.nav-icons nav.side .navgroup.mine .navbtn::after{display:none!important}
+  html.nav-icons nav.side .navgroup.mine .navbtn>:not(:first-child),html.nav-icons nav.side .navgroup.mine .navbtn>:not(svg):not([class*="-ico"]){display:none!important}
+  html.nav-icons nav.side .navgroup.mine .navbtn :is(svg,[class*="-ico"]){width:22px!important;height:22px!important;font-size:18px!important;margin:0!important}
+  html.nav-icons nav.side .nfg{position:relative;height:44px;overflow:visible}
+  html.nav-icons nav.side .nfg::before,html.nav-icons nav.side .nfg>h4::before,html.nav-icons nav.side .nfg>h4::after{display:none!important}
+  html.nav-icons nav.side .nfg>h4{margin:0!important;padding:0!important;border:0!important;box-shadow:none!important;height:44px}
+  html.nav-icons nav.side .nfg-h{font-size:0!important;width:44px!important;height:44px!important;padding:0!important;display:grid!important;place-items:center;border:1.5px solid var(--rule)!important;background:var(--surface)!important;color:var(--ink)!important;box-shadow:none!important}
+  html.nav-icons nav.side .nfg-h>*{display:none!important}
+  html.nav-icons nav.side .nfg-h::after{content:attr(data-ab);font:700 13px var(--mono);letter-spacing:.04em;color:var(--ink)}
+  html.nav-icons nav.side .nfg>:not(h4){display:none!important}
+  /* hover (or keyboard focus): the group's pages open in a little window to the right of its square */
+  html.nav-icons nav.side .nfg:is(:hover,:focus-within){z-index:40}
+  html.nav-icons nav.side .nfg:is(:hover,:focus-within) .nfg-h{background:var(--pop)!important;box-shadow:inset 4px 0 0 var(--rule)!important}
+  html.nav-icons nav.side .nfg:is(:hover,:focus-within) .nfg-h::after{color:var(--pop-ink)}
+  html.nav-icons nav.side .nfg:is(:hover,:focus-within)>:not(h4):not([hidden]){display:flex!important;position:relative;left:44px;width:240px;box-sizing:border-box;margin:0!important;background:var(--surface)!important;border:2px solid var(--rule)!important;border-top-width:0!important;border-bottom:1px dotted var(--line)!important;z-index:41;white-space:normal}
+  html.nav-icons nav.side .nfg:is(:hover,:focus-within)>h4+:not([hidden]){margin-top:-44px!important;border-top-width:2px!important}
+  html.nav-icons nav.side .nfg:is(:hover,:focus-within)>:not(h4):not([hidden]):last-child{border-bottom:2px solid var(--rule)!important;box-shadow:6px 6px 0 var(--rule)}
+  html.nav-icons nav.side .nfg:is(:hover,:focus-within)>.star-list{flex-direction:column}
+}

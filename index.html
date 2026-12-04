@@ -4655,6 +4655,41 @@ html.rd.rd .top #hdrWord:not(.rd-ico){width:auto!important;padding:0 12px!import
 @media (max-width:900px){html.rd.rd .top{--tbs:34px}html.rd.rd .top #hdrWord:not(.rd-ico){width:var(--tbs)!important;padding:0!important}}
 html.rd.rd .top #authBtn :is(img,.av,svg){max-width:100%;max-height:100%}
 
+/* ===== left menu: full / icons only / hidden (computers only; 066-nav-mode.js; Noa, Dec 4 2026) ===== */
+.nav-mode-btn{display:none}
+@media (max-width:900px){.nav-mode-tip{display:none!important}}
+@media (min-width:901px){
+  html .nav-mode-btn{display:grid;place-items:center;flex:none;width:36px;height:36px;padding:0;margin-right:4px;cursor:pointer;color:var(--ink);background:var(--surface,#F3F1EA);border:1.5px solid var(--rule,#1A1A1A);border-radius:0;box-shadow:2px 2px 0 var(--rule,#1A1A1A)}
+  html .nav-mode-btn:hover,html .nav-mode-btn:focus-visible{background:var(--pop);color:var(--pop-ink)}
+  html .nav-mode-btn.on{background:var(--pop);color:var(--pop-ink)}
+  html.tb-mode .nav-mode-btn{display:none}
+  html.nav-hidden .shell{grid-template-columns:minmax(0,1fr)!important}
+  html.nav-hidden nav.side{display:none!important}
+  html.nav-icons .shell{grid-template-columns:48px minmax(0,1fr)!important}
+  html.nav-icons nav.side{width:48px!important;min-width:0!important;overflow:visible!important;max-height:none!important;z-index:30;gap:6px!important;align-items:flex-start}
+  html.nav-icons nav.side .navgroup{width:44px;margin:0!important;padding:0!important;border:0!important;gap:6px}
+  html.nav-icons nav.side .navgroup.mine .navbtn{font-size:0!important;width:44px!important;height:44px!important;min-height:0!important;padding:0!important;display:grid!important;place-items:center;gap:0!important;border-bottom:0!important}
+  html.nav-icons nav.side .navgroup.mine .navbtn[hidden]{display:none!important}
+  html.nav-icons nav.side .navgroup.mine .navbtn::after{display:none!important}
+  html.nav-icons nav.side .navgroup.mine .navbtn>:not(:first-child),html.nav-icons nav.side .navgroup.mine .navbtn>:not(svg):not([class*="-ico"]){display:none!important}
+  html.nav-icons nav.side .navgroup.mine .navbtn :is(svg,[class*="-ico"]){width:22px!important;height:22px!important;font-size:18px!important;margin:0!important}
+  html.nav-icons nav.side .nfg{position:relative;height:44px;overflow:visible}
+  html.nav-icons nav.side .nfg::before,html.nav-icons nav.side .nfg>h4::before,html.nav-icons nav.side .nfg>h4::after{display:none!important}
+  html.nav-icons nav.side .nfg>h4{margin:0!important;padding:0!important;border:0!important;box-shadow:none!important;height:44px}
+  html.nav-icons nav.side .nfg-h{font-size:0!important;width:44px!important;height:44px!important;padding:0!important;display:grid!important;place-items:center;border:1.5px solid var(--rule)!important;background:var(--surface)!important;color:var(--ink)!important;box-shadow:none!important}
+  html.nav-icons nav.side .nfg-h>*{display:none!important}
+  html.nav-icons nav.side .nfg-h::after{content:attr(data-ab);font:700 13px var(--mono);letter-spacing:.04em;color:var(--ink)}
+  html.nav-icons nav.side .nfg>:not(h4){display:none!important}
+  /* hover (or keyboard focus): the group's pages open in a little window to the right of its square */
+  html.nav-icons nav.side .nfg:is(:hover,:focus-within){z-index:40}
+  html.nav-icons nav.side .nfg:is(:hover,:focus-within) .nfg-h{background:var(--pop)!important;box-shadow:inset 4px 0 0 var(--rule)!important}
+  html.nav-icons nav.side .nfg:is(:hover,:focus-within) .nfg-h::after{color:var(--pop-ink)}
+  html.nav-icons nav.side .nfg:is(:hover,:focus-within)>:not(h4):not([hidden]){display:flex!important;position:relative;left:44px;width:240px;box-sizing:border-box;margin:0!important;background:var(--surface)!important;border:2px solid var(--rule)!important;border-top-width:0!important;border-bottom:1px dotted var(--line)!important;z-index:41;white-space:normal}
+  html.nav-icons nav.side .nfg:is(:hover,:focus-within)>h4+:not([hidden]){margin-top:-44px!important;border-top-width:2px!important}
+  html.nav-icons nav.side .nfg:is(:hover,:focus-within)>:not(h4):not([hidden]):last-child{border-bottom:2px solid var(--rule)!important;box-shadow:6px 6px 0 var(--rule)}
+  html.nav-icons nav.side .nfg:is(:hover,:focus-within)>.star-list{flex-direction:column}
+}
+
 
 /* landing light/dark switch: line icons that roll (Nov 27 2026) */
 .lp-mode{position:relative;overflow:hidden;color:var(--lp-ink,currentColor)}
@@ -5185,7 +5220,7 @@ html[data-rdt="night"] .lp-pk-sc.pkx{--k:#ECECE4;--pp:#1C1C1C;--pb:#121212;--mu:
   <div class="list-head">
     <h2 style="margin:0">Your words <span class="count" id="wCount"></span></h2>
     <div class="list-tools">
-      <input id="wSearch" type="search" placeholder="Search words or #12" aria-label="Search my words or a word number" autocomplete="off">
+      <input id="wSearch" type="search" placeholder="Search words" aria-label="Search my words or a word number" autocomplete="off">
       <select id="wSort" class="w-sort" aria-label="Sort my words"><option value="new">Newest first</option><option value="old">Oldest first</option><option value="az">A → Z</option><option value="za">Z → A</option><option value="pos">🌈 Type of word</option></select>
       <button class="swap" type="button" id="wSelBtn" aria-pressed="false" hidden>Choose words</button>
       <button class="pill-btn" type="button" id="copyNew">Copy new words</button>
@@ -6330,6 +6365,7 @@ document.addEventListener("click",e=>{ const a=e.target.closest("a.brand"); if(!
     <div class="wlm-row" id="wlmPopRow" hidden><b class="wlm-l">Pop color</b><div class="wlm-seg wlm-pops" id="wlmPop" role="group" aria-label="Pop color"></div></div>
     <div class="wlm-row"><b class="wlm-l">Text size</b><div class="wlm-seg" id="wlmSize" role="group" aria-label="Text size"><button type="button" data-wlsz="1">Aa Normal</button><button type="button" data-wlsz="1.2" style="font-size:1.1em">Aa Bigger</button><button type="button" data-wlsz="1.35" style="font-size:1.2em">Aa Biggest</button></div></div>
     <label class="wlm-tog"><input type="checkbox" id="wlmSimple"><span><b>🧩 Simple mode</b><small>Just the main pages, with big buttons. Good if Hibi feels like a lot.</small></span></label>
+    <p class="wl-calm rd-only nav-mode-tip">💻 <b>On a computer:</b> the square button at the far left of the top bar shrinks the menu to icons, hides it, or brings it back.</p>
     <label class="wlm-tog"><input type="checkbox" id="wlmCalm"><span><b>🌙 Calm mode</b><small>No animations, softer colors, fewer pop-ups.</small></span></label>
   </div>
 
@@ -6410,10 +6446,10 @@ document.addEventListener("click",e=>{ const a=e.target.closest("a.brand"); if(!
   <div class="note-actions"><button class="pill-btn pill-green" type="submit">Save word</button><span class="count kbd-hint">Enter saves · Esc closes</span></div>
 </form>
 
-<script src="js/h-6db00572b98f.js"></script>
+<script src="js/h-7373391b2f03.js"></script>
 <script>
 /* ---- a newer Hibi is online: refresh quietly when it's safe, or offer a button ---- */
-(function(){ const BUILD="20261203222009"; let hiddenAt=0, shown=false;
+(function(){ const BUILD="20261204002413"; let hiddenAt=0, shown=false;
   const busy=()=>!!(window.__csBusy&&window.__csBusy());
   async function latest(){ try{ const r=await fetch("version.json?t="+Date.now(),{cache:"no-store"}); if(!r.ok) return null; const j=await r.json(); return j&&j.v||null; }catch(e){ return null; } }
   function offer(){ if(shown) return; shown=true; const b=document.createElement("div"); b.className="cs-upd"; b.setAttribute("role","status");
@@ -6908,7 +6944,30 @@ document.addEventListener("click",e=>{ const b=e.target.closest("[data-ppet]"); 
 (function(){ let t=0; const d=document.documentElement;
   addEventListener("scroll",()=>{ if(innerWidth>700) return; d.classList.add("cs-scrolling"); clearTimeout(t); t=setTimeout(()=>d.classList.remove("cs-scrolling"),900); },{passive:true});
 })();
-</script><script src="js/h-a2457693e96c.js"></script>
+</script><script src="js/h-a2457693e96c.js"></script><script>/* Left menu: full / icons only / hidden (computers only; Noa, Dec 4 2026).
+   The square button at the far left of the top bar cycles the three; the choice stays on this device (cs-nav-mode). */
+(function(){
+  const KEY="cs-nav-mode", MODES=["full","icons","hidden"], root=document.documentElement;
+  const get=()=>{ try{ const m=localStorage.getItem(KEY); return MODES.includes(m)?m:"full"; }catch(e){ return "full"; } };
+  const LBL={full:"Menu: full. Click to shrink it to icons",icons:"Menu: icons only. Click to hide it",hidden:"Menu: hidden. Click to show it again"};
+  const ICO=m=>`<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" shape-rendering="crispEdges"><rect x="1.5" y="3.5" width="17" height="13" fill="none" stroke="currentColor" stroke-width="1.6"/>${m==="hidden"?"":`<rect x="2.3" y="4.3" width="${m==="full"?6.5:2.6}" height="11.4" fill="currentColor"/>`}</svg>`;
+  function abbr(t){ t=String(t||"").replace(/[0-9▾▸]/g,"").trim(); if(/^★/.test(t)) return "★"; const w=t.split(/[\s&,]+/).filter(Boolean); return (w.length>1?w[0][0]+w[1][0]:t.slice(0,2)).toUpperCase(); }
+  function prep(){ const n=document.querySelector("nav.side"); if(!n) return;
+    n.querySelectorAll(".navgroup.mine .navbtn").forEach(b=>{ if(!b.title) b.title=b.textContent.replace(/\s+/g," ").trim(); });
+    n.querySelectorAll(".nfg-h").forEach(h=>{ const t=(h.querySelector("span")||h).textContent; h.dataset.ab=abbr(t); if(!h.title) h.title=t.replace(/\s+/g," ").trim(); }); }
+  function apply(m){ root.classList.toggle("nav-icons",m==="icons"); root.classList.toggle("nav-hidden",m==="hidden");
+    const b=document.getElementById("navModeBtn"); if(b){ b.innerHTML=ICO(m); b.title=LBL[m]; b.setAttribute("aria-label",LBL[m]); b.classList.toggle("on",m!=="full"); }
+    if(m==="icons") prep(); }
+  function mount(){ const top=document.querySelector("header.top .top-in"); if(!top||document.getElementById("navModeBtn")) return;
+    const b=document.createElement("button"); b.type="button"; b.id="navModeBtn"; b.className="nav-mode-btn";
+    b.addEventListener("click",()=>{ const m=MODES[(MODES.indexOf(get())+1)%3]; try{ localStorage.setItem(KEY,m); }catch(e){} apply(m); });
+    top.insertBefore(b,top.firstChild); apply(get()); }
+  apply(get());
+  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",mount); else mount();
+  /* menu items added later (coaching, club, teacher pages) get their tooltips too */
+  setTimeout(()=>{ if(get()==="icons") prep(); },1500);
+})();
+</script>
 <script type="module" src="m-495d3b32a99b.js"></script>
 <script>
 /* live board: which cards get "+ My notebook" */
