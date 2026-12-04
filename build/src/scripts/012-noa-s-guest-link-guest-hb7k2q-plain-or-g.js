@@ -185,7 +185,6 @@
       <a class="lp-btn lp-amber" href="${BOOK_FORM}" target="_blank" rel="noopener">${L("Book a free 30-minute kickoff","Agenda tu kickoff gratis de 30 minutos")}</a>
       <p class="lp-small">${L("For 1:1 classes. On Zoom, no cost, no commitment.","Para clases 1:1. Por Zoom, sin costo y sin compromiso.")}</p>
       <p class="lp-proof"><span class="lp-faces" aria-hidden="true"><img src="${IMG("mel")}" alt=""><img src="${IMG("kiki")}" alt=""><img src="${IMG("gia")}" alt=""><img src="${IMG("lau")}" alt=""></span>${L("Students in Chile and abroad","Estudiantes en Chile y otros países")}</p>
-      <p class="lp-ig"><a href="${IG}" target="_blank" rel="noopener"><span class="lp-ig-ico" aria-hidden="true"></span>${L("More of me on Instagram:","Más de mí en Instagram:")} <b>@learnwithnoa</b></a></p>
       </div>
     </section>
     <div class="lp-stats lp-glass" aria-label="${L("About Noa","Sobre Noa")}"><div><b>12+ ${L("years","años")}</b><span>${L("coaching English, since 2014","como coach de inglés, desde 2014")}</span></div><div><b>TEFL</b><span>${L("certified coach","coach certificado")}</span></div><div><b>AuDHD</b><span>${L("neurodivergent-friendly classes","clases amigables con la neurodivergencia")}</span></div></div>

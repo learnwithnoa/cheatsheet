@@ -1258,3 +1258,12 @@ html.rd #rdHome .xm-tape{position:absolute;left:50%;top:-10px;width:56px;height:
 @media (max-width:640px){ html.rd #rdHome.xm-on{padding-top:30px} html.rd #rdHome .xm-box{left:-20px;right:-14px;top:-40px} html.rd #rdHome .xm-tag{right:4px;top:30px;font-size:11px;padding:5px 8px} }
 html.cs-simple #rdHome .xm-box{display:none}
 @media print{ #rdHome .xm-box{display:none!important} }
+/* Landing page fixes (Noa, Dec 4 2026, from Instagram's browser):
+   the grain covers the whole page (it started below the app's hidden header, so the top looked lighter),
+   the theme button is as tall as the other top buttons, it doesn't stay tilted after a tap,
+   and the "hi!" bubble covers less of the photo */
+html.rd.ag-lock body::after{top:0!important}
+html.rd .lp-top .lp-mode{width:auto!important;height:auto!important;align-self:stretch;aspect-ratio:1/1;min-width:30px}
+@media (hover:none){ .lp-mode:hover,.lp-btn:hover,.lp-go:hover,.lp-face:hover,.lp-face:hover .lp-bubble{transform:none!important} }
+html.rd .lp-bubble{right:-58px!important}
+@media (max-width:420px){ html.rd .lp-bubble{right:-46px!important} }
