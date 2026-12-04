@@ -98,6 +98,28 @@ adopt|to take an animal from a shelter and give it a home|We [adopted/~got/~resc
 shelter|a place that takes care of animals with no home|There are many dogs at the [shelter] waiting for a family.|shelf,cage,collar
 neuter|to do an operation so a male animal can't make babies|The vet [neutered/~castrated/~fixed] our male cat last week.|spayed,neutral,neutering
 spay|to do an operation so a female animal can't have babies|We had our female dog [spayed/~fixed/~neutered] so she can't have puppies.|sprayed,spay,spaying
+`},
+ {id:"meet", ico:"📋", t:"Meetings and workshops", sub:"Sorry to interrupt, move on, wrap up…", w:`
+agenda|the list of topics for a meeting|The first item on the [agenda] is the budget.|agent,agency,agended
+Sorry to interrupt|a polite way to start talking while someone else is speaking|[Sorry to interrupt/Sorry for interrupting/~Excuse me], but can I add something?|Sorry to interrupting,Sorry for interrupt,Sorry to interrupted
+jump in|to start speaking in a conversation|Can I just [jump in] here for a second?|jumping in,jump into,jumped in
+go ahead|you can speak or continue|Sure, [go ahead/~go on], Maria. We're listening.|goes ahead,go head,went ahead
+get back to|to return to a topic|OK, let's [get back to/~go back to/~return to] the main point.|get back,get back for,get backing to
+off topic|not about the subject you are talking about|I think we're going [off topic]. Let's talk about the budget.|out of topic,off topical,of topic
+move on|to go to the next topic|Great, let's [move on/~go on] to the next item.|move in,move off,moving on
+keep it short|to speak for only a little time|We only have five minutes, so please [keep it short/~keep it brief].|keep it shortly,keep short it,keeping it short
+running out of time|having almost no time left|We're [running out of time/~running short of time/~running short on time/~short on time], so let's be quick.|running out time,running of time,run out of time
+hand over to|to give the turn to the next speaker|Now I'll [hand over to/~hand it over to/~pass it over to/~pass over to] Pablo for the next part.|hand over for,hand to over,handing over to
+sum up|to say the main points again in a few words|To [sum up/~summarize/~summarise/~recap], we need more time and more money.|sums up,some up,summing up
+Q&A|a time when people ask questions and the speaker answers|We'll have a short [Q&A] after the presentation.|QA,Q&Q,A&Q
+take questions|to let people ask you questions and answer them|I'll [take questions/~answer questions/~take your questions] at the end of the talk.|take question,taking questions,make questions
+on mute|with your microphone turned off|Sorry, I was [on mute/~muted]! Can you hear me now?|in mute,on muted,at mute
+share your screen|to show what is on your computer to the others in an online meeting|Can you [share your screen] so we can see the slides?|share you screen,sharing your screen,shared your screen
+you're breaking up|your voice keeps cutting out (bad connection)|Sorry, [you're breaking up/you are breaking up]. Can you say that again?|you're break up,you breaking up,you're breaked up
+hybrid|some people are in the room and some are online|It's a [hybrid] meeting: half of us are in the office and half are at home.|hybride,hibrid,hybridly
+breakout room|a small group inside a bigger online meeting|Now we'll split into [breakout rooms] for ten minutes.|breakouts room,breaking rooms,broke out rooms
+action items|the tasks people must do after a meeting|Before we finish, let's go over the [action items/~next steps].|actions items,acting items,action itemes
+wrap up|to finish a meeting or a talk|Let's [wrap up/~finish/~stop/~end] here. Thanks, everyone!|wrap off,wrap down,wrapping up
 `}
 ];
 VOC_SETS.forEach(set=>{

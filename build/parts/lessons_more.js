@@ -513,6 +513,56 @@ fut: {
   ]
 }
 ,
+pcc: {
+  name: { en: "Past continuous vs present perfect continuous", es: "Pasado continuo vs presente perfecto continuo" },
+  basics: [
+    { h: { en: "What it is", es: "Qué es" },
+      p: { en: "Both forms use <b>-ing</b> for an action that goes on for a while. The question is <b>when</b>: <i>I was waiting</i> = at a moment in the past (it’s over). <i>I’ve been waiting</i> = from the past <b>up to now</b> (I’m still waiting, or I just stopped).",
+           es: "Las dos formas usan <b>-ing</b> para una acción que dura un rato. La pregunta es <b>cuándo</b>: <i>I was waiting</i> = en un momento del pasado (ya terminó). <i>I’ve been waiting</i> = desde el pasado <b>hasta ahora</b> (sigo esperando, o recién paré)." } },
+    { h: { en: "1. Past continuous: was / were + -ing", es: "1. Pasado continuo: was / were + -ing" }, stage: 1, key: true,
+      p: { en: "An action <b>in progress at a moment in the past</b>: <b>I / he / she / it was</b>, <b>you / we / they were</b> + -ing. Great for setting the scene in a story.", es: "Una acción <b>en progreso en un momento del pasado</b>: <b>I / he / she / it was</b>, <b>you / we / they were</b> + -ing. Ideal para describir la escena de una historia." },
+      ex: [["At 8 last night, I was cooking dinner.", "Anoche a las 8 estaba cocinando."], ["What were you doing at 9?", "¿Qué estabas haciendo a las 9?"], ["It was raining when I left.", "Estaba lloviendo cuando salí."]] },
+    { h: { en: "2. Interrupted: when and while", es: "2. Interrumpida: when y while" }, stage: 2, key: true,
+      p: { en: "The long action → <b>was / were + -ing</b>. The short action that interrupts it → <b>past simple</b>. <b>while</b> + the long one, <b>when</b> + the short one.", es: "La acción larga → <b>was / were + -ing</b>. La acción corta que la interrumpe → <b>pasado simple</b>. <b>while</b> + la larga, <b>when</b> + la corta." },
+      ex: [["I was taking a shower when the phone rang.", "Me estaba duchando cuando sonó el teléfono."], ["While I was walking home, I saw an old friend.", "Mientras caminaba a casa, vi a un viejo amigo."]] },
+    { h: { en: "3. Present perfect continuous: how long", es: "3. Presente perfecto continuo: cuánto tiempo" }, stage: 3, key: true,
+      p: { en: "Started in the past and <b>still going now</b>: <b>have / has been + -ing</b>, often with <b>for</b>, <b>since</b>, <b>all day</b>, <b>How long…?</b> In Spanish you say <i>llevo… / hace…</i>, but in English it’s never the present: <i>I’m waiting for an hour</i> ✗.", es: "Empezó en el pasado y <b>sigue ahora</b>: <b>have / has been + -ing</b>, muchas veces con <b>for</b>, <b>since</b>, <b>all day</b>, <b>How long…?</b> En español dices <i>llevo… / hace…</i>, pero en inglés nunca es presente: <i>I’m waiting for an hour</i> ✗." },
+      ex: [["I’ve been waiting for 30 minutes!", "¡Llevo 30 minutos esperando!"], ["How long have you been living here?", "¿Hace cuánto que vives aquí?"], ["She’s been studying English since 2022.", "Estudia inglés desde 2022."]] },
+    { h: { en: "4. A result you can see", es: "4. Un resultado que se ve" }, stage: 4,
+      p: { en: "An activity that <b>just stopped</b>, and you can see (or hear, or smell) the result now: <b>have / has been + -ing</b>.", es: "Una actividad que <b>recién terminó</b> y cuyo resultado se ve (o se escucha, o se huele) ahora: <b>have / has been + -ing</b>." },
+      ex: [["You’re all wet! Have you been swimming?", "¡Estás empapado! ¿Estuviste nadando?"], ["Her eyes are red. She’s been crying.", "Tiene los ojos rojos. Ha estado llorando."]] },
+    { h: { en: "5. Then or up to now?", es: "5. ¿Entonces o hasta ahora?" }, stage: 5, key: true,
+      table: [
+        [{ en: "then", es: "entonces" }, "at 6 yesterday · when you called", "I <b>was working</b>."],
+        [{ en: "up to now", es: "hasta ahora" }, "for · since · all day · lately", "I’<b>ve been working</b>."]
+      ] },
+    { h: { en: "Common mistakes", es: "Errores comunes" },
+      mis: [
+        ["I’m waiting for you for an hour.", "I’ve been waiting for you for an hour.", { en: "for / since up to now → have been + -ing, not the present.", es: "for / since hasta ahora → have been + -ing, no el presente." }],
+        ["I was living here since 2020.", "I’ve been living here since 2020.", { en: "Still living here → have been.", es: "Todavía vives aquí → have been." }],
+        ["At 8 last night I’ve been cooking.", "At 8 last night I was cooking.", { en: "A finished past moment → was + -ing.", es: "Un momento pasado terminado → was + -ing." }],
+        ["They was playing.", "They were playing.", { en: "you / we / they → were.", es: "you / we / they → were." }],
+        ["I’ve been study.", "I’ve been studying.", { en: "been + -ing.", es: "been + -ing." }]
+      ] },
+    { h: { en: "Quick check", es: "Prueba rápida" }, quiz: [
+        ["At 9 last night, I ___ TV. (watch)", "was watching", { en: "A past moment → was + -ing.", es: "Un momento pasado → was + -ing." }],
+        ["I’ve ___ for you for an hour! (wait)", "been waiting", { en: "Up to now → have been + -ing.", es: "Hasta ahora → have been + -ing." }],
+        ["I was cooking when the phone ___. (ring)", "rang", { en: "The short action → past simple.", es: "La acción corta → pasado simple." }]
+      ] }
+  ],
+  adv: [
+    { h: { en: "Past perfect continuous: had been + -ing", es: "Pasado perfecto continuo: had been + -ing" },
+      p: { en: "The same idea as <i>have been + -ing</i>, but <b>up to a moment in the past</b>.", es: "La misma idea que <i>have been + -ing</i>, pero <b>hasta un momento del pasado</b>." },
+      ex: [["I’d been waiting for an hour when the bus finally came.", "Llevaba una hora esperando cuando por fin llegó la micro."], ["She was tired because she’d been studying all night.", "Estaba cansada porque había estudiado toda la noche."]] },
+    { h: { en: "Verbs that don’t take -ing", es: "Verbos que no llevan -ing" },
+      p: { en: "<b>know</b>, <b>have</b> (= own), <b>believe</b>, <b>like</b>, <b>want</b>, <b>understand</b>… use the present perfect simple instead: <b>have known</b>, not <i>have been knowing</i>.", es: "<b>know</b>, <b>have</b> (= tener), <b>believe</b>, <b>like</b>, <b>want</b>, <b>understand</b>… usan el presente perfecto simple: <b>have known</b>, no <i>have been knowing</i>." },
+      ex: [["How long have you known each other?", "¿Hace cuánto que se conocen?"], ["I’ve had this car since 2019.", "Tengo este auto desde 2019."]] },
+    { h: { en: "How many or how long?", es: "¿Cuántos o cuánto tiempo?" },
+      p: { en: "A number, something finished → <b>have done</b>. How long, still going → <b>have been doing</b>.", es: "Un número, algo terminado → <b>have done</b>. Cuánto tiempo, sigue → <b>have been doing</b>." },
+      ex: [["I’ve read three books this month.", "Este mes he leído tres libros."], ["I’ve been reading this book all week.", "Llevo toda la semana leyendo este libro."]] }
+  ]
+}
+,
 wo: {
   name: { en: "Word order and object pronouns", es: "Orden de las palabras y pronombres de objeto" },
   basics: [

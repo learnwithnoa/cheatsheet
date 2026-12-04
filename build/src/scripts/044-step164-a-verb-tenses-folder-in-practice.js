@@ -1,7 +1,7 @@
 
 /* step164: a "Verb tenses" folder in Practice → Grammar */
 (function(){
-  const TENSES=["prs","ps","pp","fut"];   /* add new tense modules here */
+  const TENSES=["prs","ps","pp","pcc","fut"];   /* add new tense modules here */
   const KEY="cs-gram-folder";
   function go(){
     const pan=document.querySelector('.pr-panel[data-pp="gram"]'); if(!pan) return; const grid=pan.querySelector(".pr-tiles:not(.pr-tools):not(.pr-fgrid)"); if(!grid||!grid.dataset.grouped||pan.dataset.folder) return;
