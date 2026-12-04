@@ -1201,3 +1201,10 @@ html.rd.rd .top #authBtn :is(img,.av,svg){max-width:100%;max-height:100%}
 @media (max-width:600px){ html.rd .cn-tabs.nb-tabs{display:flex!important} html.rd .cn-tabs.nb-tabs [role="tab"]{flex:1 1 0;min-width:0;justify-content:center;text-align:center;padding:7px 4px!important;font-size:11px!important;letter-spacing:.02em!important;white-space:normal!important;line-height:1.2!important} }
 /* Dec 4 2026 (sweep): the three timer buttons stay on one line on phones */
 @media (max-width:480px){ html.rd .tm-modes{flex-wrap:nowrap!important;gap:4px!important} html.rd .tm-modes button{padding:6px 7px!important;font-size:11px!important;letter-spacing:0!important;white-space:nowrap} }
+/* Dec 4 2026 (Noa): the Instagram group button's text is white (easier to read on the orange→purple gradient) */
+html.rd #v-club .cl-igtop,html.rd #v-club .cl-igtop *{color:#fff!important;-webkit-text-fill-color:#fff!important}
+html.rd #v-club .cl-igtop{text-shadow:0 1px 1px rgba(0,0,0,.35)}
+html.rd #v-club .cl-igtop svg{fill:currentColor;stroke:currentColor}
+/* Dec 4 2026 (Noa): on narrower windows the page buttons (💡 Recommend, 🔊 Listen, ☆ Star) move under the title instead of covering it */
+html.rd .vhead{flex-wrap:wrap}
+html.rd .vhead h1{flex:1 1 auto;min-width:min-content}
