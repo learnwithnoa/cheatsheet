@@ -261,7 +261,7 @@
       }catch(e){ PARK=null; parkP=null; setTimeout(parkLate,20000); return []; }
       fill(PARK); parkP=null; return PARK; })(); return parkP; }
   function parkLate(){ if(PARK) return; loadPark().then(l=>{ if(l&&l.length) parkRepaint(); }); }
-  function parkRepaint(){ const v=document.getElementById("v-club"); if(!v||v.hidden||box.querySelector("textarea:focus,input:focus,.cl-ytf,.cl-pplay.on")) return; const ms=document.querySelectorAll(".cl-members[data-on='1']"); if(ms.length){ ms.forEach(x=>mountMembers(x)); return; } render(); }
+  function parkRepaint(){ const v=document.getElementById("v-club"); if(!v||v.hidden||v.querySelector("textarea:focus,input:focus,.cl-ytf,.cl-pplay.on")) return; const ms=document.querySelectorAll(".cl-members[data-on='1']"); if(ms.length){ ms.forEach(x=>mountMembers(x)); return; } render(); }
   /* ---------- profiles (clubProfiles/{uid}) and attendance (clubStats/{uid}, written by Noa's nightly helper) ---------- */
   const SMO=(()=>{ const d=new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0"); })();
   const SAMPLE_PROFS=[{id:NOA,uid:NOA,name:"Noa (sample)",about:"This is a sample profile.",country:"Chile",since:Date.now()-200*864e5,posts:12,comments:40,ch:0},{id:"x3",uid:"x3",name:"Sam (sample)",about:"This is a sample profile.",country:"Chile",since:Date.now()-180*864e5,posts:6,comments:22,ch:3,mo:{[SMO]:{posts:2,comments:9,ch:1}},watched:["a","b","c"]},{id:"x2",uid:"x2",name:"Alex (sample)",about:"This is a sample profile.",country:"Chile",since:Date.now()-60*864e5,posts:2,comments:11,ch:1,mo:{[SMO]:{posts:1,comments:4,ch:1}}},{id:"x1",uid:"x1",name:"Robin (sample)",about:"",country:"",since:Date.now()-9*864e5,posts:1,comments:2,ch:0}];
