@@ -1326,3 +1326,11 @@ html.rd .lb-ov .lb-save.cl-addw{border-radius:0}
 /* Dec 5 2026 (Noa): with a live board open, the grain covers the whole screen, so the board's top strip
    isn't lighter than the rest (the grain normally starts under the top bar) */
 html.rd.lb-lock body::after{top:0!important}
+
+/* Dec 5 2026 (Noa, sweep): Notifications and the study timer are only as tall as what's inside them (up to the usual max) */
+html.rd.rd.rd body :is(#clBellPanel,#tmPanel,#tNotif .tn-box){height:auto!important;max-height:min(640px,calc(100dvh - 84px))!important}
+@media (max-width:700px){html.rd.rd.rd.nm-on body :is(#clBellPanel,#tNotif .tn-box){height:auto!important;max-height:calc(100dvh - env(safe-area-inset-top,0px) - var(--hdr-h,61px) - var(--va-h,0px) - 20px)!important}}
+/* + Word opens under its own button on computers, like the other top windows, without darkening the page (a clear layer still closes it on an outside click) */
+@media (min-width:601px){html.rd.rd.rd body form.qa.qa.qa{right:var(--ar-word,16px)!important}html.rd.rd body #qaBackdrop{background:transparent!important}}
+/* + Word: a little air between the title band and the first label (Dec 5 2026 sweep) */
+html.rd body form.qa .qa-top + .field{margin-top:12px!important}

@@ -4828,6 +4828,14 @@ html.rd .lb-ov .lb-save.cl-addw{border-radius:0}
    isn't lighter than the rest (the grain normally starts under the top bar) */
 html.rd.lb-lock body::after{top:0!important}
 
+/* Dec 5 2026 (Noa, sweep): Notifications and the study timer are only as tall as what's inside them (up to the usual max) */
+html.rd.rd.rd body :is(#clBellPanel,#tmPanel,#tNotif .tn-box){height:auto!important;max-height:min(640px,calc(100dvh - 84px))!important}
+@media (max-width:700px){html.rd.rd.rd.nm-on body :is(#clBellPanel,#tNotif .tn-box){height:auto!important;max-height:calc(100dvh - env(safe-area-inset-top,0px) - var(--hdr-h,61px) - var(--va-h,0px) - 20px)!important}}
+/* + Word opens under its own button on computers, like the other top windows, without darkening the page (a clear layer still closes it on an outside click) */
+@media (min-width:601px){html.rd.rd.rd body form.qa.qa.qa{right:var(--ar-word,16px)!important}html.rd.rd body #qaBackdrop{background:transparent!important}}
+/* + Word: a little air between the title band and the first label (Dec 5 2026 sweep) */
+html.rd body form.qa .qa-top + .field{margin-top:12px!important}
+
 
 /* landing light/dark switch: line icons that roll (Nov 27 2026) */
 .lp-mode{position:relative;overflow:hidden;color:var(--lp-ink,currentColor)}
@@ -6453,7 +6461,7 @@ document.addEventListener("click",e=>{ const a=e.target.closest("a.brand"); if(!
 </section>
 
 <footer><div class="foot-row"><button class="foot-link" type="button" data-welcome>How this page works</button><button class="foot-link" type="button" id="kdLink" hidden>💌 Messages from Noa</button><button class="foot-link" type="button" data-install>📲 Install the app</button><button class="foot-link" type="button" id="restoreTips">Show all hidden tips again</button><button class="foot-link" type="button" data-go="feedback">Something missing or broken? Tell Noa</button></div><div>Hibi · by Learn with Noa</div><div class="foot-v"><button type="button" class="foot-ver" data-go="changelog" title="What's new in this version" aria-label="What's new (version 3.0)">v3.0</button></div></footer>
-<script src="buddy.js?v=89" defer></script>
+<script src="buddy.js?v=90" defer></script>
   </main>
 </div>
 <button class="back-link" id="backLink" type="button" hidden><span aria-hidden="true">←</span> <span id="backTxt">Back</span></button>
@@ -6586,7 +6594,7 @@ document.addEventListener("click",e=>{ const a=e.target.closest("a.brand"); if(!
 <script src="js/h-befcf9ec973d.js"></script>
 <script>
 /* ---- a newer Hibi is online: refresh quietly when it's safe, or offer a button ---- */
-(function(){ const BUILD="20261205130228"; let hiddenAt=0, shown=false;
+(function(){ const BUILD="20261205133026"; let hiddenAt=0, shown=false;
   const busy=()=>!!(window.__csBusy&&window.__csBusy());
   async function latest(){ try{ const r=await fetch("version.json?t="+Date.now(),{cache:"no-store"}); if(!r.ok) return null; const j=await r.json(); return j&&j.v||null; }catch(e){ return null; } }
   function offer(){ if(shown) return; shown=true; const b=document.createElement("div"); b.className="cs-upd"; b.setAttribute("role","status");
