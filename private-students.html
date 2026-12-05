@@ -879,7 +879,7 @@ let clubMem = null, clubMemBusy = false;
 async function clubMoney(priv) {
   if (!clubMem) { if (clubMemBusy) return; clubMemBusy = true;
     const uids = Object.keys(rolesByUid).filter(u => rolesByUid[u] && rolesByUid[u].club === true);
-    clubMem = (await Promise.all(uids.map(async u => { try { const d = await getDoc(doc(db, "users", u, "data", "membership")); if (!d.exists() || d.data().deleted) return null; const m = JSON.parse(d.data().json || "null"); return m && m.status && m.status !== "none" ? { uid: u, name: (accounts.find(x => x.uid === u) || {}).name || rolesByUid[u].name || "", ...m } : null; } catch (err) { return null; } }))).filter(Boolean);
+    clubMem = (await Promise.all(uids.map(async u => { try { const d = await getDoc(doc(db, "users", u, "data", "membership")); if (!d.exists() || d.data().deleted) return null; const m = JSON.parse(d.data().json || "null"); return m && m.status && m.status !== "none" ? { uid: u, ...m, name: (accounts.find(x => x.uid === u) || {}).name || rolesByUid[u].name || m.name || m.email || "" } : null;   /* Dec 5 2026: the name goes after ...m, so an empty m.name no longer wipes it ("Someone") */ } catch (err) { return null; } }))).filter(Boolean);
     clubMemBusy = false; }
   const box = $("moneyBox"); if (!box || box.querySelector(".club-m")) return;
   const paying = clubMem.filter(m => /active|grace|canceling/.test(m.status) && m.amount);
