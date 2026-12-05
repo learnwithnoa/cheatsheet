@@ -588,7 +588,7 @@ if '2026-1202-nb' not in s:
 ''',1)
     open(p,"w",encoding="utf-8").write(s)
 s=open(p,encoding="utf-8").read()
-if '2026-3.0' not in s:
+if 'id:"2026-3.0"' not in s:
     s=s.replace(a,a+'''  {id:"2026-3.0", date:"December 3, 2026", title:"Hibi 3.0: a whole new look", items:[
     ["🖤","A brand-new look","Hibi has a new style: paper, bold type and a pop of color. Everything is where it was, it just looks (and feels) fresher.","notes"],
     ["🎨","Pick your vibe","tap the <b>☀</b> button in the top bar to choose <b>Light</b>, <b>Night</b>, <b>Sepia</b> or <b>Unicorn</b>, and your pop color (yellow, fuchsia, lime, blue, orange or mint).","notes"],

@@ -3273,6 +3273,8 @@ const CHANGELOG=[
 /* Nov 30 2026 (Noa): entries with aud:"club" are only for club members (and trials): others never see them, in the list or the pop-up */
 const CL_VIS=e=>!e.aud||(e.aud==="club"&&!!window.__csClub);
 const CL_POP0=CHANGELOG.find(e=>!e.quiet), CL_LATEST=CL_POP0.id; window.__csClLatest=CL_LATEST;
+/* footer version (Dec 5 2026, Noa): taken from the newest What's new entry titled "Hibi N.N", so it updates by itself */
+(()=>{ const m=CHANGELOG.map(e=>String(e.title||"").match(/^Hibi (\d+(?:\.\d+)+)/)).find(Boolean); const b=document.querySelector(".foot-ver"); if(m&&b){ b.textContent="v"+m[1]; b.setAttribute("aria-label","What's new (version "+m[1]+")"); } })();
 let CL_POP=CHANGELOG.find(e=>!e.quiet&&!e.aud)||CL_POP0;
 const clInClub=()=>{ document.documentElement.classList.toggle("cs-inclub",!!window.__csClub); };
 clInClub(); document.addEventListener("cs-club",clInClub);

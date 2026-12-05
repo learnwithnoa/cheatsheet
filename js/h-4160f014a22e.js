@@ -6015,6 +6015,17 @@ const CHANGELOG=[
     ["🗣️","More in Pronunciation","words that change their stress, the th sounds, and how people really talk (gonna, wanna, gotta…).","pronunciation"],
     ["🔗","Bigger lists","more linking words (with examples and tips), false friends, phrasal verbs and common mistakes.","linking"]
   ]},
+  {id:"2026-3.0", date:"December 3, 2026", title:"Hibi 3.0: a whole new look", items:[
+    ["🖤","A brand-new look","Hibi has a new style: paper, bold type and a pop of color. Everything is where it was, it just looks (and feels) fresher.","notes"],
+    ["🎨","Pick your vibe","tap the <b>☀</b> button in the top bar to choose <b>Light</b>, <b>Night</b>, <b>Sepia</b> or <b>Unicorn</b>, and your pop color (yellow, fuchsia, lime, blue, orange or mint).","notes"],
+    ["🏠","A new Home","your next class, what to practice today and your words, all in one place.","notes"],
+    ["🐧","Meet Waddles","a new study buddy: a penguin in formal dress, every day. Try the Humboldt look, he's from Chile!","notes"],
+    ["🧸","Pixel buddies, refreshed","every buddy got new shading, and Max, Miki and Don Capi got little legs.","notes"],
+    ["📱","A new app icon","if you added Hibi to your phone, the icon is new too. You may need to remove it and add it again to see it.","notes"],
+    ["🧘","Simple mode stays simple","Simple mode keeps Home calm: your name, your next class and I'm stuck.","notes"],
+    ["👀","Try looks before you choose","in Settings → Look &amp; feel, tap a theme or a pop color and Settings stays open, so you can try them all.","notes"],
+    ["★","Fold your starred pages","tap the little arrow next to <b>★ Starred</b> in the menu to fold the list away.","notes"]
+  ]},
   {id:"2026-1202-nb", date:"December 2, 2026", title:"A calmer notebook", items:[
     ["🧹","One button to tidy up your words","in My notebook, <b>🧹 Tidy up my words</b> opens one checklist: choose the words (the ones you picked with ✓, or all of them), what to fill in where it's missing, and which mistakes to fix. You see every fix before anything changes.","words"],
     ["🔢","Always newest first","if you sort your words another way, My notebook goes back to <b>Newest first</b> the next time you come back.","words"],
@@ -6532,6 +6543,8 @@ const CHANGELOG=[
 /* Nov 30 2026 (Noa): entries with aud:"club" are only for club members (and trials): others never see them, in the list or the pop-up */
 const CL_VIS=e=>!e.aud||(e.aud==="club"&&!!window.__csClub);
 const CL_POP0=CHANGELOG.find(e=>!e.quiet), CL_LATEST=CL_POP0.id; window.__csClLatest=CL_LATEST;
+/* footer version (Dec 5 2026, Noa): taken from the newest What's new entry titled "Hibi N.N", so it updates by itself */
+(()=>{ const m=CHANGELOG.map(e=>String(e.title||"").match(/^Hibi (\d+(?:\.\d+)+)/)).find(Boolean); const b=document.querySelector(".foot-ver"); if(m&&b){ b.textContent="v"+m[1]; b.setAttribute("aria-label","What's new (version "+m[1]+")"); } })();
 let CL_POP=CHANGELOG.find(e=>!e.quiet&&!e.aud)||CL_POP0;
 const clInClub=()=>{ document.documentElement.classList.toggle("cs-inclub",!!window.__csClub); };
 clInClub(); document.addEventListener("cs-club",clInClub);
