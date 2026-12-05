@@ -167,6 +167,12 @@ Pages updates about a minute after the push. End commit messages with the attrib
   Its instructions (written before the Nov 20 cleanup) mention `build/parts/step184.py`, a step chained in `step19.py` and MODS in `index.html`:
   step184 is now in `build/old/steps/`, MODS is in `build/src/scripts/016-main-app.js`, and a step file listed in `parts/step19.py` still works.
 
+## Hibi roadmap (trial, Dec 5 2026)
+
+- Noa's open decisions, work in progress, to-dos, saved ideas and done items live on the artifact "Hibi roadmap" (https://claude.ai/artifact/BigMzYUqTitzL6YfEGdPhU), collection `items`
+  {title, status decide|doing|todo|park|done, area, detail, options[], suggest, pick, note, answeredAt, seenByClaude, who, order, doneAt}. Read it with ArtifactData at the start of Hibi work:
+  act on answered decisions (`answeredAt` set, `seenByClaude:false`) and Noa's notes (`who:"Noa's note"`), then set seenByClaude true / move items along. New questions for Noa go there as `decide` cards with 2–4 options and a ★ suggestion.
+
 ## Noa's standing rules
 
 - Student emails: Gmail **drafts only**, never sent. The only email ever sent is a summary to Noa himself.
