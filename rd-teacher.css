@@ -112,3 +112,9 @@ html.rd .adm-sw a:not([aria-current]):hover{background:var(--pop)!important;colo
 /* inside Hibi (the 1:1 students / Hibi members tabs, ?embed=1): Hibi already draws the paper and grain around it */
 html.rd.emb,html.rd.emb body{background:transparent!important}
 html.rd.emb body::after{display:none!important}
+/* Dec 5 2026 (Noa, sweep): the Club members table reads as normal text (only the headings and name buttons stay typewriter), names don't wrap, notes are easy to read */
+html.rd table.club-t{font-family:var(--body)!important;font-size:14px!important;text-transform:none!important;letter-spacing:0!important;border:0!important}
+html.rd table.club-t th{font-family:var(--mono)!important;font-size:11px!important;text-transform:uppercase!important;letter-spacing:.06em!important}
+html.rd table.club-t td:first-child{min-width:200px}
+html.rd table.club-t .cl-nm{white-space:nowrap}
+html.rd table.club-t td .muted.small{font-family:var(--body)!important;text-transform:none!important;letter-spacing:0!important;font-size:12.5px!important;line-height:1.35}

@@ -220,10 +220,10 @@ details.logc>form{margin:0 10px 10px!important}
 <script>(function(){try{var s=JSON.parse(localStorage.getItem("ncs-comfort")||"{}"),r=document.documentElement;if(s.size)r.style.setProperty("--cs-zoom",s.size);if(s.calm)r.classList.add("cs-calm");if(s.space)r.classList.add("cs-space");if(localStorage.getItem("cs-tfocus")==="1")r.classList.add("cs-focus");if(s.inshort===false)r.classList.add("cs-no-inshort");if(s.read===false)r.classList.add("cs-no-read");if(s.font&&s.font!=="default")r.classList.add("cs-font-"+s.font);}catch(e){}})();</script>
 <script src="emb.js?v=4"></script>
 <script src="comfort.js?v=32" defer></script>
-<script src="tbar.js?v=2" defer></script>
+<script src="tbar.js?v=3" defer></script>
 <script>/* Tech Grunge redesign on this device (Noa's 🧪 switch on Home, cs-rd=1): same look here (rd-teacher.css) */
 try{if(!/[?&]rd=0(&|$)/.test(location.search)){var R=document.documentElement;R.classList.add("rd");var rt=localStorage.getItem("cs-rd-theme")||(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"night":"light");R.setAttribute("data-rdt",rt);var pp=localStorage.getItem("ncs-pop")||"";try{pp=JSON.parse(pp)}catch(e){}var PC={yellow:"#F2D21B",fuchsia:"#FF3EA5",lime:"#C6FF00",blue:"#7D96FF",orange:"#FF7A2F",mint:"#5CE0B0"};R.style.setProperty("--pop",PC[pp]||PC.yellow);
-document.write('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira:wght@300;400;500;600;700;800&display=swap"><link rel="stylesheet" href="rd-teacher.css?v=4">');
+document.write('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira:wght@300;400;500;600;700;800&display=swap"><link rel="stylesheet" href="rd-teacher.css?v=5">');
 addEventListener("DOMContentLoaded",function(){var h=document.querySelector("header");if(!h)return;var f=function(){R.style.setProperty("--rdt-hdr",Math.round(h.getBoundingClientRect().height)+"px")};f();try{new ResizeObserver(f).observe(h)}catch(e){}});}}catch(e){}</script>
 </head>
 <body>
@@ -753,7 +753,10 @@ function expected() {
     if (s.status !== "active" || s.kind === "trueque") return;
     const p = curPack(s); if (!p || !p.size) return;
     const st = packStats(s, p), g = gap(s), nx = nextGuess(s), price = packPrice(p);
-    if (p.paid === "pending") out.push({ d: today(), s, t: "Pack payment", v: price });
+    /* Dec 5 2026 (Noa): an unpaid Intermedio/Intensivo pack is usually paid in 2 installments: the 1st half now, the 2nd at its installment class */
+    if (p.paid === "pending") { const at = p.size >= 36 ? instAt(p, st) : null;
+      if (at) { out.push({ d: today(), s, t: "Pack payment · 1st half", v: Math.round(price / 2) }); out.push({ d: addDays(nx, Math.max(0, at - 1 - st.done) * g), s, t: "2nd installment (class #" + at + ")", v: Math.round(price / 2), guess: true }); }
+      else out.push({ d: today(), s, t: "Pack payment", v: price }); }
     if (p.paid === "half") { const at = instAt(p, st); if (at) out.push({ d: addDays(nx, Math.max(0, at - 1 - st.done) * g), s, t: "2nd installment", v: Math.round(price / 2) }); }
     const left = Math.max(0, st.classesLeft || 0); out.push({ d: addDays(nx, Math.max(0, left) * g - 2), s, t: "Renewal" + (left ? ` (after ${pl(left, "class")})` : ""), v: STD_PRICE[p.size] || price, guess: true });
   });
@@ -902,8 +905,10 @@ function lineSvg(ms, series, h) {
   const x = i => P + i * (W - P - 8) / (ms.length - 1), y = v => H - 22 - v / mx * (H - 40);
   return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block" role="img" aria-label="${esc(series.map(s => s.n).join(", "))} per month">
     ${[0, .5, 1].map(f => `<line x1="${P}" x2="${W - 8}" y1="${y(mx * f)}" y2="${y(mx * f)}" stroke="var(--line)" stroke-dasharray="3 4"/><text x="${P - 6}" y="${y(mx * f) + 4}" text-anchor="end" font-size="10" fill="var(--muted)" font-family="var(--mono)">${Math.round(mx * f)}</text>`).join("")}
-    ${series.map(s => `<polyline fill="none" stroke="${s.c}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" points="${s.v.map((v, i) => x(i) + "," + y(v)).join(" ")}"/>${s.v.map((v, i) => `<circle cx="${x(i)}" cy="${y(v)}" r="3.5" fill="${s.c}"/>`).join("")}`).join("")}
-    ${ms.map((m, i) => `<rect class="hit" x="${x(i) - (W - P - 8) / (ms.length - 1) / 2}" y="0" width="${(W - P - 8) / (ms.length - 1)}" height="${H}" fill="transparent" data-tip="${esc(`<b>${new Date(m + "-15").toLocaleDateString("en-US", { month: "long", year: "numeric" })}</b><br>` + series.map(s => `<span style="color:${s.c}">●</span> ${s.n}: <b>${s.v[i]}</b>`).join("<br>"))}"/>`).join("")}
+    ${series.map(s => { const n = s.v.length, part = ms[n - 1] === today().slice(0, 7);   /* Dec 5 2026 (Noa): this month isn't over, so its point is "so far" (dashed, hollow) instead of a crash */
+      const solid = part ? s.v.slice(0, -1) : s.v;
+      return `<polyline fill="none" stroke="${s.c}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" points="${solid.map((v, i) => x(i) + "," + y(v)).join(" ")}"/>${part && n > 1 ? `<line x1="${x(n - 2)}" y1="${y(s.v[n - 2])}" x2="${x(n - 1)}" y2="${y(s.v[n - 1])}" stroke="${s.c}" stroke-width="2.5" stroke-dasharray="4 4" stroke-linecap="round"/>` : ""}${s.v.map((v, i) => part && i === n - 1 ? `<circle cx="${x(i)}" cy="${y(v)}" r="4" fill="var(--bg,#fff)" stroke="${s.c}" stroke-width="2"/>` : `<circle cx="${x(i)}" cy="${y(v)}" r="3.5" fill="${s.c}"/>`).join("")}`; }).join("")}
+    ${ms.map((m, i) => `<rect class="hit" x="${x(i) - (W - P - 8) / (ms.length - 1) / 2}" y="0" width="${(W - P - 8) / (ms.length - 1)}" height="${H}" fill="transparent" data-tip="${esc(`<b>${new Date(m + "-15").toLocaleDateString("en-US", { month: "long", year: "numeric" })}${m === today().slice(0, 7) ? " (so far)" : ""}</b><br>` + series.map(s => `<span style="color:${s.c}">●</span> ${s.n}: <b>${s.v[i]}</b>`).join("<br>"))}"/>`).join("")}
     ${ms.map((m, i) => `<text x="${x(i)}" y="${H - 6}" text-anchor="middle" font-size="10" fill="var(--muted)" font-family="var(--mono)">${new Date(m + "-15").toLocaleDateString("en-US", { month: "short" })}</text>`).join("")}</svg>`;
 }
 function renderTrends() {
@@ -924,7 +929,7 @@ function renderTrends() {
     </div>
     <div class="two"><div><div class="small" style="margin-bottom:4px">${L("var(--c-sky)", "Hours taught")}${L("var(--c-violet)", "Private students with classes")}</div>${lineSvg(ms, [{ n: "Hours", v: hours, c: "var(--c-sky)" }, { n: "Students", v: studs, c: "var(--c-violet)" }])}</div>
     <div><div class="small" style="margin-bottom:4px">${L("var(--c-teal)", "Standard-hour classes")}${L("var(--c-pink)", "Priority-hour classes")}</div>${lineSvg(ms, [{ n: "Standard", v: std, c: "var(--c-teal)" }, { n: "Priority", v: pri, c: "var(--c-pink)" }])}</div></div>
-    <p class="muted small" style="margin:8px 0 0">Club members count everyone with club access on Hibi.</p>`;
+    <p class="muted small" style="margin:8px 0 0">Club members count everyone with club access on Hibi. The dashed end of each line is this month so far.</p>`;
 }
 /* Archived = marked "Archived" by hand, or (not paused) no class in 4+ weeks and nothing booked. They come back on their own after a new class. */
 function hasUpcoming(s) { return !!(meta && Array.isArray(meta.upcoming) && meta.upcoming.some(u => u.student === s.id && Date.parse(u.start) > Date.now())); }

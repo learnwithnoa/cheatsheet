@@ -11,7 +11,9 @@
     /* the frame is always as wide as the page (so Home uses the same layout as here); this box only shows the part you need */
     ".tbx-c{position:absolute;top:0;right:0;overflow:hidden;width:100%;height:100%;z-index:90}",
     ".tbx.open .tbx-c{z-index:1000}",
-    ".tbx-f{position:absolute;top:0;right:0;border:0;background:transparent;display:block}",
+    ".tbx-f{position:absolute;top:0;right:0;border:0;background:transparent;display:block;opacity:0;transition:opacity .2s}",
+    /* Dec 5 2026 (Noa): the buttons fade in once they've settled, so you never see a different set for a second */
+    ".tbx.ready .tbx-f{opacity:1}",
     ".tbx.full .tbx-c{position:fixed;inset:0;width:100vw!important;height:100vh!important;z-index:100000}",
     ".tbx.full .tbx-f{top:var(--tbt,0px);right:auto;left:0}"
   ].join("\n");
@@ -35,9 +37,11 @@
     c.style.height = S.open ? Math.round(innerHeight - r.top) + "px" : "100%";
   }
   size();
+  let readyT = null; const ready = () => ph.classList.add("ready"); setTimeout(ready, 6000);
   addEventListener("message", e => {
     if (e.origin !== location.origin || e.source !== f.contentWindow || !e.data || !e.data.tbx) return;
     S = e.data; if (S.cs) f.style.colorScheme = S.cs; size();
+    if (!ph.classList.contains("ready")) { clearTimeout(readyT); readyT = setTimeout(ready, 900); }   /* shown once no new size has come for a moment */
   });
   addEventListener("resize", size);
   /* a click anywhere on the page closes an open window, like on Home */
