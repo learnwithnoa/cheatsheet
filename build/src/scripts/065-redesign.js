@@ -101,8 +101,17 @@
     const w=document.getElementById("authWho"); const t=w&&w.textContent.trim(); if(t){ const m=t.replace(/^(signed in as|hi,?)\s*/i,"").split(/[\s·,@\n]+/)[0]; if(m&&m.length<20) return m; }
     return "";
   }
+  /* Dec 5 2026 (Noa): on his own Home, the ticket shows his real next class: any private class from his calendar
+     (t-hubmeta.upcoming, written from Google Calendar by the nightly) or a club class, whichever comes first. */
+  let noaUp=null, noaUpAt=0;
+  function loadNoaUp(){ const F=window.__csFire; if(!F||!F.uid||!F.uid()||!F.token||Date.now()-noaUpAt<600000) return; noaUpAt=Date.now();
+    (async()=>{ try{ const r=await fetch(F.base+"/users/"+F.uid()+"/data/t-hubmeta",{headers:{Authorization:"Bearer "+await F.token()}}); if(!r.ok) return; const j=await r.json();
+      const m=JSON.parse((j&&j.fields&&j.fields.json&&j.fields.json.stringValue)||"{}")||{}; noaUp=Array.isArray(m.upcoming)?m.upcoming:[]; }catch(e){} })(); }
+  const isNoa=()=>!!window.__csTeacher&&!window.__csPreview&&!window.__csViewAsMode;
   function nextClass(){
     const out=[]; const v=window.__csHubView;
+    if(isNoa()){ loadNoaUp(); (noaUp||[]).forEach(u=>{ const d=new Date(u&&u.start); if(isNaN(d)||d.getTime()<Date.now()-45*60000) return; const nm=String(u.name||u.student||"student").trim().split(/\s+/)[0];
+      out.push({d,k:"PRIVATE 1:1",what:"CLASS WITH "+nm.toUpperCase(),zoom:/^https:\/\/[\w.-]*zoom\.us\//.test(u.zoom||"")?u.zoom:"",go:"students"}); }); }
     if(v&&v.next&&!v.past){ const d=new Date(v.next); if(!isNaN(d)&&d.getTime()>Date.now()-60*60000) out.push({d,k:"PRIVATE 1:1 W/ NOA",what:"YOUR CLASS W/ NOA",zoom:v.nextZoom||"",go:"coaching"}); }
     const c=typeof window.__csClubNext==="function"?window.__csClubNext():null;
     if(c&&c.next){ const d=new Date(c.next.start); out.push({d,k:"CLUB · "+(c.next.name||"CLASS"),what:(c.next.title||c.next.name||"Club class"),zoom:c.next.zoom||"",go:"club"}); }
@@ -224,6 +233,7 @@
     const t=e.target.closest&&e.target.closest("#rdHome [data-rdgo],#rdHome [data-rdscroll],#rdHome [data-rdsheet],#rdHome [data-rdlove],#rdHome [data-rdpop]"); if(!t) return; e.preventDefault();
     if(t.dataset.rdlove){ const lv=document.getElementById("ttLove"); if(lv){ lv.click(); setTimeout(tick,60); } return; }
     if(t.dataset.rdpop){ set("ncs-pop",JSON.stringify(t.dataset.rdpop)); applyPop(); lastHTML=""; tick(); return; }
+    if(t.dataset.rdgo==="students"){ location.href="private-students.html"; return; }
     if(t.dataset.rdgo==="buddy"){ if(window.csBuddy&&window.csBuddy.open) window.csBuddy.open(); else go("park"); return; }
     if(t.dataset.rdgo==="club:week"){ go("club"); setTimeout(()=>{ if(window.__clubTab) window.__clubTab("week"); setTimeout(()=>{ const v=document.getElementById("v-club"); const el=v&&([...v.querySelectorAll(".cl-next,.cl-sec,h2")].find(x=>x.offsetParent)); if(el){ el.scrollIntoView({behavior:"smooth",block:"start"}); glow(el); } },200); },150); return; }
     if(t.dataset.rdgo){ go(t.dataset.rdgo); return; }
