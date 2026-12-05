@@ -4652,7 +4652,7 @@ html.rd:has(#authGate.ag-lp:not([hidden])),html.rd.cs-out-guess{scrollbar-gutter
 /* top bar (Noa, Dec 3 2026): every square button is exactly the same size and sits on the same line */
 html.rd.rd .top :is(#searchToggle,#hdrWord,#musicBtn,#themeBtn,#clBell,#tmBtn,#csBtn,#dmTopBtn,#rdBtn,#vaHdr,#tNotif .tn-bell),html.rd.rd.cs-signed .top #authBtn{box-sizing:border-box!important;width:var(--tbs,38px)!important;height:var(--tbs,38px)!important;min-width:0!important;min-height:0!important;flex:none!important;margin-top:0!important;margin-bottom:0!important;align-self:center!important;vertical-align:middle}
 html.rd.rd .top #hdrWord:not(.rd-ico){width:auto!important;padding:0 12px!important}
-@media (max-width:900px){html.rd.rd .top{--tbs:34px}html.rd.rd .top #hdrWord:not(.rd-ico){width:var(--tbs)!important;padding:0!important}}
+@media (max-width:900px){html.rd.rd .top{--tbs:34px}html.rd.rd .top #hdrWord:not(.rd-ico){width:var(--tbs)!important;padding:0!important;display:inline-flex!important;justify-content:center!important;align-items:center!important}html.rd.rd .top #hdrWord .theme-txt{display:none!important}}
 html.rd.rd .top #authBtn :is(img,.av,svg){max-width:100%;max-height:100%}
 
 /* ===== left menu: full / icons only / hidden (computers only; 066-nav-mode.js; Noa, Dec 4 2026) ===== */
@@ -6586,7 +6586,7 @@ document.addEventListener("click",e=>{ const a=e.target.closest("a.brand"); if(!
 <script src="js/h-befcf9ec973d.js"></script>
 <script>
 /* ---- a newer Hibi is online: refresh quietly when it's safe, or offer a button ---- */
-(function(){ const BUILD="20261205122311"; let hiddenAt=0, shown=false;
+(function(){ const BUILD="20261205125918"; let hiddenAt=0, shown=false;
   const busy=()=>!!(window.__csBusy&&window.__csBusy());
   async function latest(){ try{ const r=await fetch("version.json?t="+Date.now(),{cache:"no-store"}); if(!r.ok) return null; const j=await r.json(); return j&&j.v||null; }catch(e){ return null; } }
   function offer(){ if(shown) return; shown=true; const b=document.createElement("div"); b.className="cs-upd"; b.setAttribute("role","status");
