@@ -620,6 +620,7 @@ async function autoLink() {
   try {
     const us = await getDocs(collection(db, "users")); accounts = [];
     us.forEach(d => { const p = d.data() || {}; accounts.push({ uid: d.id, name: p.name || "", email: p.email || "", firstSeen: p.firstSeen && p.firstSeen.toMillis ? p.firstSeen.toMillis() : 0 }); });
+    document.querySelectorAll("[data-cmuid]").forEach(el => { const a = accounts.find(x => x.uid === el.dataset.cmuid); if (a && a.name) el.textContent = a.name; });   /* club renewals drawn before the accounts arrived */
     const m = matchAccounts(S, accounts, rolesByUid);
     for (const x of m.sure) await doLink(x.uid, x.hub, true);
     renderLinks(m.maybe);
@@ -894,7 +895,7 @@ async function clubMoney(priv) {
   box.insertAdjacentHTML("beforeend", `<div class="club-m"><h3>🌼 Club on Hibi</h3>
     <div class="club-k"><div><b>≈ ${clp(monthly)}</b><span>a month from memberships (yearly ones ÷ 12; dollars at today's rate)</span></div><div><b>${paying.length}</b><span>paying · ${grp("trial").length} on a free trial</span></div><div><b>${paying.filter(m => m.provider === "paypal").length}</b><span>pay with PayPal (US$)</span></div></div>
     <p class="muted small" style="margin:6px 0">This month so far: private ${clp(priv)} + club ≈ ${clp(monthly)} = <b>≈ ${clp(priv + monthly)}</b>. Mercado Pago and PayPal take their own fees.</p>
-    ${soon.length ? `<div class="muted small" style="font-weight:700;margin-top:6px">Renewing in the next 2 weeks</div><ul class="exp">${soon.map(m => `<li><span class="when">${fmtShort(m.paidThrough)}</span><span>${nm(m)}${m.kind === "y" ? ' <span class="muted">(yearly)</span>' : ""}</span><span class="amt">${m.currency === "USD" ? "US$" + m.amount : clp(m.amount)}</span></li>`).join("")}</ul>` : ""}
+    ${soon.length ? `<div class="muted small" style="font-weight:700;margin-top:6px">Renewing in the next 2 weeks</div><ul class="exp">${soon.map(m => `<li><span class="when">${fmtShort(m.paidThrough)}</span><span><span data-cmuid="${esc(m.uid)}">${nm(m)}</span>${m.kind === "y" ? ' <span class="muted">(yearly)</span>' : ""}</span><span class="amt">${m.currency === "USD" ? "US$" + m.amount : clp(m.amount)}</span></li>`).join("")}</ul>` : ""}
     <div class="club-who">${[["grace", "⚠️ Payment failed"], ["canceling", "🚪 Cancelled (still in until their date)"], ["trial-ended", "🎁 Trial ended, didn't join"]].map(([k, l]) => { const g = grp(k); return g.length ? `<div><b>${l}</b> <span class="muted">${g.map(nm).join(", ")}</span></div>` : ""; }).join("")}</div>
     <p class="muted small" style="margin:6px 0 0">From the memberships on Hibi. Members who still pay on Skool until their month ends aren't counted. <a href="members.html">Full club list on Hibi members →</a></p></div>`);
 }
