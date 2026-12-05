@@ -5978,6 +5978,9 @@ document.addEventListener("click",e=>{ if(e.target.closest("[data-welcome]")) op
 /* ---------------- what's new (changelog) ---------------- */
 // Add new entries at the TOP. The popup shows the newest entry once to returning students.
 const CHANGELOG=[
+  {id:"2026-1205-boards", date:"December 5, 2026", aud:"club", title:"Live boards, new look", items:[
+    ["🧩","Live boards match Hibi now","The live board from each club class (🧩 next to the class and its recording) has Hibi's new notebook look, the same one you see in class.","club"]
+  ]},
   {id:"2026-1204-get", date:"December 4, 2026", title:"New: the verb get", items:[
     ["🎁","The verb get","A new module in <b>Practice → Grammar</b> (B1): <i>get an email</i>, <i>get tired</i>, <i>get home</i>, <i>get along</i>, <i>I don't get it</i>… all the ways English uses <i>get</i>. A short lesson, 6 stages, an ⭐ Advanced bonus (<i>I got my car fixed</i>, <i>get used to</i>) and a test, all with Spanish help.","quiz"],
     ["🎈","Two new toys","Finish the new module for a 🎈 <b>balloon</b> for your study buddy, and pass its Advanced stage for a 🎁 <b>gift box</b>.",""],

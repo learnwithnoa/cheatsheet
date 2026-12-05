@@ -4769,6 +4769,59 @@ html.rd .lp-top .lp-mode{width:auto!important;height:auto!important;align-self:s
 html.rd .lp-bubble{right:-58px!important}
 @media (max-width:420px){ html.rd .lp-bubble{right:-46px!important} }
 
+/* Dec 5 2026 (Noa): saved club live boards on Hibi get the same Hibi 3.0 look as the live board in class
+   (cream paper / charcoal, square corners, dashed index cards, hard shadows, yellow pop, the real club logo). */
+html.rd .lb-ov{background:rgba(0,0,0,.6)}
+html.rd .lb-ov .lb-box{--lbg:#EFEBE1;--ldot:rgba(23,23,26,.2);--lsf:#F8F5EE;--lin:#17171A;--lmu:#55524A;--lpop:#F2D21B;--lp1:#8FBF00;--lp2:#FF3EA5;--lp3:#4F73FF;--lsh:#17171A;--lex:#2238FF;--lline:rgba(23,23,26,.28);
+  border-radius:0!important;border:2px solid #17171A;box-shadow:6px 6px 0 #000;color:var(--lin);font-family:"Saira",system-ui,sans-serif;
+  background-color:var(--lbg)!important;background-image:radial-gradient(circle,var(--ldot) 1.3px,transparent 1.7px)!important;background-size:26px 26px!important}
+html.rd .lb-ov.dark .lb-box{--lbg:#2B2B2F;--ldot:rgba(239,235,225,.11);--lsf:#38383D;--lin:#EFEBE1;--lmu:#B9B4A8;--lp1:#C6FF00;--lp2:#FF4FB0;--lp3:#6F8CFF;--lsh:#141416;--lex:#8FA2FF;--lline:rgba(239,235,225,.3);color:var(--lin)}
+html.rd .lb-ov .lb-bar,html.rd .lb-ov.dark .lb-bar{background:linear-gradient(var(--lbg) 72%,transparent)}
+html.rd .lb-ov .lb-x,html.rd .lb-ov .lb-mat,html.rd .lb-ov .lb-all{border-radius:0!important;font-family:"Space Mono",monospace!important;font-weight:700;text-transform:uppercase;font-size:13px;letter-spacing:.04em;box-shadow:3px 3px 0 var(--lsh)!important}
+html.rd .lb-ov .lb-x,html.rd .lb-ov .lb-mat,html.rd .lb-ov.dark .lb-x,html.rd .lb-ov.dark .lb-mat{background:var(--lsf)!important;color:var(--lin)!important;border:2px solid var(--lin)!important}
+html.rd .lb-ov .lb-all{background:var(--lpop)!important;color:#17171A!important;border:2px solid #17171A!important}
+html.rd .lb-ov .lb-pop{border-radius:0;background:#17171A;color:#EFEBE1;font-family:"Space Mono",monospace}
+html.rd .lb-ov .lb-lbl{font-family:"Space Mono",monospace;color:var(--lin)!important;letter-spacing:.22em;display:flex;align-items:center;gap:10px}
+html.rd .lb-ov .lb-sec>.lb-lbl::before{content:"";width:11px;height:11px;flex:none;background:var(--lp3)}
+html.rd .lb-ov .lb-sec.alt>.lb-lbl::before{background:var(--lp2)}
+html.rd .lb-ov .lb-sec>.lb-lbl::after{content:"";flex:1;min-width:30px;border-top:1px solid var(--lline)}
+html.rd .lb-ov .lb-head>div:first-child::before{content:"";display:block;width:clamp(96px,11vw,140px);aspect-ratio:1;margin-bottom:6px;background:url(img/brand/nec-logo.png) center/contain no-repeat;mix-blend-mode:multiply}
+html.rd .lb-ov.dark .lb-head>div:first-child::before{mix-blend-mode:normal;background-color:#EFEBE1;border:2px solid var(--lin);box-shadow:4px 4px 0 var(--lpop);transform:rotate(-2deg)}
+html.rd .lb-ov .lb-h{font-family:"Saira",sans-serif;font-weight:800;text-transform:uppercase;color:var(--lin)!important}
+html.rd .lb-ov .lb-ul{background:linear-gradient(var(--lpop),var(--lpop)) 0 .8em/100% .26em no-repeat!important;padding-bottom:0}
+html.rd .lb-ov.dark .lb-ul{background:none!important;color:var(--lpop)}
+html.rd .lb-ov .lb-sub,html.rd .lb-ov .lb-mean{color:var(--lmu)!important;font-weight:500}
+html.rd .lb-ov .lb-badge,html.rd .lb-ov.dark .lb-badge{border-radius:0;background:var(--lin);color:var(--lbg);box-shadow:5px 5px 0 var(--lpop);transform:rotate(-3deg)}
+html.rd .lb-ov .lb-badge span,html.rd .lb-ov.dark .lb-badge span{font-family:"Space Mono",monospace;text-transform:uppercase;font-size:12px;letter-spacing:.06em;color:var(--lpop)}
+html.rd .lb-ov .lb-pill,html.rd .lb-ov.dark .lb-pill{border-radius:0;background:var(--lsf);border:2px solid var(--lin);box-shadow:4px 4px 0 var(--lsh)}
+html.rd .lb-ov .lb-pill span{border-radius:0;background:var(--lpop)}
+html.rd .lb-ov .lb-pill b{color:var(--lin)!important}
+html.rd .lb-ov .lb-card,html.rd .lb-ov .lb-sec.alt .lb-card,html.rd .lb-ov.dark .lb-card,html.rd .lb-ov.dark .lb-sec.alt .lb-card{position:relative;border-radius:0;background:var(--lsf)!important;border:2px dashed var(--lin);box-shadow:4px 4px 0 var(--lsh);padding-top:22px}
+html.rd .lb-ov .lb-grid>.lb-card::before{content:"";position:absolute;left:-2px;right:-2px;top:-2px;height:6px;background:var(--lpop)}
+html.rd .lb-ov .lb-grid>.lb-card:nth-child(4n+2)::before{background:var(--lp2)}
+html.rd .lb-ov .lb-grid>.lb-card:nth-child(4n+3)::before{background:var(--lp3)}
+html.rd .lb-ov .lb-grid>.lb-card:nth-child(4n+4)::before{background:var(--lp1)}
+html.rd .lb-ov .lb-id{font-family:"Saira",sans-serif;font-weight:800;color:var(--lin)!important}
+html.rd .lb-ov .lb-ex,html.rd .lb-ov.dark .lb-ex{font-family:"Caveat",cursive;font-style:normal;font-weight:700;font-size:22px;line-height:1.15;color:var(--lex);border-left:4px solid var(--lpop)}
+html.rd .lb-ov .lb-eq,html.rd .lb-ov.dark .lb-eq{border-radius:0;color:var(--lin);background:var(--lbg);border:2px solid var(--lin);box-shadow:3px 3px 0 var(--lp1)}
+html.rd .lb-ov .lb-eq.uk,html.rd .lb-ov.dark .lb-eq.uk{box-shadow:3px 3px 0 var(--lp3)}
+html.rd .lb-ov .lb-qs,html.rd .lb-ov .lb-sec.alt .lb-qs,html.rd .lb-ov.dark .lb-qs,html.rd .lb-ov.dark .lb-sec.alt .lb-qs{border-radius:0;background:var(--lbg);border:2px solid var(--lin);box-shadow:4px 4px 0 var(--lpop)}
+html.rd .lb-ov .lb-ql{font-family:"Space Mono",monospace;color:var(--lmu)!important}
+html.rd .lb-ov .lb-qs li{color:var(--lin)!important;font-weight:700}
+html.rd .lb-ov .lb-items{color:var(--lmu)}
+html.rd .lb-ov .lb-card.wrap,html.rd .lb-ov.dark .lb-card.wrap{background:var(--lpop)!important;color:#17171A;border:2px solid #17171A;box-shadow:6px 6px 0 var(--lsh)}
+html.rd .lb-ov .lb-card.wrap::before{display:none}
+html.rd .lb-ov .lb-card.wrap .lb-id,html.rd .lb-ov .lb-card.wrap .lb-mean,html.rd .lb-ov .lb-card.wrap .lb-ex{color:#17171A!important;text-transform:none}
+html.rd .lb-ov .lb-card.wrap .lb-id{text-transform:uppercase}
+html.rd .lb-ov .lb-chipbox,html.rd .lb-ov.dark .lb-chipbox{border-radius:0;background:var(--lsf);border:2px dashed var(--lin);box-shadow:4px 4px 0 var(--lsh)}
+html.rd .lb-ov .lb-chiphd{color:var(--lmu)!important}
+html.rd .lb-ov .lb-chips .lb-card.chip,html.rd .lb-ov.dark .lb-chips .lb-card.chip{border-radius:0;background:var(--lbg)!important;border:2px solid var(--lin);box-shadow:3px 3px 0 var(--lpop);padding-top:10px}
+html.rd .lb-ov .lb-chips .lb-card.chip::before{display:none}
+html.rd .lb-ov .lb-chips .lb-card.chip:nth-child(4n+2){box-shadow:3px 3px 0 var(--lp2)}
+html.rd .lb-ov .lb-chips .lb-card.chip:nth-child(4n+3){box-shadow:3px 3px 0 var(--lp3)}
+html.rd .lb-ov .lb-chips .lb-card.chip:nth-child(4n+4){box-shadow:3px 3px 0 var(--lp1)}
+html.rd .lb-ov .lb-save.cl-addw{border-radius:0}
+
 
 /* landing light/dark switch: line icons that roll (Nov 27 2026) */
 .lp-mode{position:relative;overflow:hidden;color:var(--lp-ink,currentColor)}
@@ -6524,10 +6577,10 @@ document.addEventListener("click",e=>{ const a=e.target.closest("a.brand"); if(!
   <div class="note-actions"><button class="pill-btn pill-green" type="submit">Save word</button><span class="count kbd-hint">Enter saves · Esc closes</span></div>
 </form>
 
-<script src="js/h-4160f014a22e.js"></script>
+<script src="js/h-befcf9ec973d.js"></script>
 <script>
 /* ---- a newer Hibi is online: refresh quietly when it's safe, or offer a button ---- */
-(function(){ const BUILD="20261205105054"; let hiddenAt=0, shown=false;
+(function(){ const BUILD="20261205113144"; let hiddenAt=0, shown=false;
   const busy=()=>!!(window.__csBusy&&window.__csBusy());
   async function latest(){ try{ const r=await fetch("version.json?t="+Date.now(),{cache:"no-store"}); if(!r.ok) return null; const j=await r.json(); return j&&j.v||null; }catch(e){ return null; } }
   function offer(){ if(shown) return; shown=true; const b=document.createElement("div"); b.className="cs-upd"; b.setAttribute("role","status");

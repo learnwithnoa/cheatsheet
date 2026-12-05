@@ -673,3 +673,11 @@ if '2026-1204-get' not in s:
   ]},
 ''',1)
     open(p,"w",encoding="utf-8").write(s)
+# Dec 5: saved club live boards on Hibi get the Hibi 3.0 look (club only)
+s=open(p,encoding="utf-8").read()
+if 'id:"2026-1205-boards"' not in s:
+    s=s.replace(a,a+'''  {id:"2026-1205-boards", date:"December 5, 2026", aud:"club", title:"Live boards, new look", items:[
+    ["🧩","Live boards match Hibi now","The live board from each club class (🧩 next to the class and its recording) has Hibi's new notebook look, the same one you see in class.","club"]
+  ]},
+''',1)
+    open(p,"w",encoding="utf-8").write(s)
