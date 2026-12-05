@@ -87,6 +87,8 @@ New grammar module: any number of core stages (about 4–8) plus an `adv:true` s
 
 ## Redesign in progress (Tech Grunge, Nov 26 2026)
 
+- **Style guide: `build/STYLE.md`.** Read it before building or restyling anything (tokens, type, components, pixel art, motion, phones, what Noa said no to).
+
 - Noa chose a "Tech Grunge" redesign (paper + grain, Saira + Space Mono, square corners, dithered pixel icons, a pop color). Mockups: Claude Design canvas "Hibi — design directions".
 - **Launched for everyone as Hibi 3.0 on Dec 3, 2026**: `html.rd` is always on (002-theme-early, rd.js, the teacher pages' head script); `?rd=0` shows the old look for one visit (emergency). The 🧪 switch is gone. A member's first redesign theme follows the Hibi theme they had (dark → Night, light, sepia, unicorn). New app icon (img/icon3 copied to the root icons, favicon.svg redrawn) and MAIL_V3 = true are live.
 - Code: `build/src/scripts/065-redesign.js` (switch, look menu, the combo Home `#rdHome`), `build/parts/redesign.css` (everything scoped to `html.rd`). Club next class for Home: `window.__csClubNext` (014).
