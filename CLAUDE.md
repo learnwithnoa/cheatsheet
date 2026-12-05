@@ -172,6 +172,7 @@ Pages updates about a minute after the push. End commit messages with the attrib
 - Noa's open decisions, work in progress, to-dos, saved ideas and done items live on the artifact "Hibi roadmap" (https://claude.ai/artifact/BigMzYUqTitzL6YfEGdPhU), collection `items`
   {title, status decide|doing|todo|park|done, area, detail, options[], suggest, pick, note, answeredAt, seenByClaude, who, order, doneAt}. Read it with ArtifactData at the start of Hibi work:
   act on answered decisions (`answeredAt` set, `seenByClaude:false`) and Noa's notes (`who:"Noa's note"`), then set seenByClaude true / move items along. New questions for Noa go there as `decide` cards with 2–4 options and a ★ suggestion.
+- The nightly task (renamed "Hibi: roadmap + build the ideas (daily)", 3:23 Chile) reads it first every night: does clear, small answers/notes, turns big or unclear ones into new `decide` cards, then builds the ideas.
 
 ## Noa's standing rules
 
