@@ -85,6 +85,12 @@ English for Specific Purposes (Practice → 🎯, `#quiz/specific-purposes`, pan
 (`src/scripts/061-practice-interview.js`, AI checks only the English, answers in `ncs-intv`). Noa doesn't want interview prep as a word pack.
 New grammar module: any number of core stages (about 4–8) plus an `adv:true` stage last; register it like Talking about the future (`fut`) — copy every place `fut` appears: grep `fut` / `FUT_` in `build/src` (bank include next to `⟦include:parts/futbank.js⟧`, MODS in `016-main-app.js`, the tile in `views/v-quiz.html` with its one-line example in `<span class="pr-desc">` (e.g. "I went, did you…?"), ORDER, the name lists), plus members.html/private-students.html MODT and hubsync docs; `build/old/steps/step184.py` shows how fut was added. Give it a buddy toy (`buddy.js` ITEMS with `m:`) and, if it has a ⭐ Advanced stage, a second one (`ma:`), each with pixel art in `T`; test with `node build/test/bd_t.js member`.
 
+## Brand assets (Noa, Dec 5 2026: ALWAYS use these, never retype or redraw them)
+
+- Noa's English Club logo (glossy black bubble letters on a blue-green glow): `img/brand/nec-logo.png` (white background; on paper use `mix-blend-mode:multiply`), `img/brand/nec-logo-rounded.png` (rounded square). Every club graphic, post or page that names the club uses this image, not the club name typed in a font.
+- Noa's own study buddy on Hibi: Miki (cocker spaniel, color 0) wearing the crown: `img/brand/noa-buddy-miki-crown.svg` (style A). Use it whenever a graphic shows "his" buddy; never an invented pixel animal.
+- Also uploaded to the "Hibi 3.0 — graphics" Design canvas as /_blob/73458515ecd9185559df1d047ab13014.
+
 ## Redesign in progress (Tech Grunge, Nov 26 2026)
 
 - **Style guide: `build/STYLE.md`.** Read it before building or restyling anything (tokens, type, components, pixel art, motion, phones, what Noa said no to).
