@@ -890,7 +890,7 @@ async function clubMoney(priv) {
   const monthly = Math.round(paying.reduce((n, m) => n + mo(m), 0));
   const soon = paying.filter(m => m.status !== "canceling" && m.paidThrough && m.paidThrough >= today() && m.paidThrough <= addDays(today(), 14)).sort((a, b) => a.paidThrough.localeCompare(b.paidThrough));
   const grp = k => clubMem.filter(m => m.status === k);
-  const nm = m => esc(m.name || "Someone");
+  const nm = m => esc((accounts.find(x => x.uid === m.uid) || {}).name || (rolesByUid[m.uid] || {}).name || m.name || m.email || "Someone");   /* looked up when drawn: the account list can arrive after the memberships */
   box.insertAdjacentHTML("beforeend", `<div class="club-m"><h3>🌼 Club on Hibi</h3>
     <div class="club-k"><div><b>≈ ${clp(monthly)}</b><span>a month from memberships (yearly ones ÷ 12; dollars at today's rate)</span></div><div><b>${paying.length}</b><span>paying · ${grp("trial").length} on a free trial</span></div><div><b>${paying.filter(m => m.provider === "paypal").length}</b><span>pay with PayPal (US$)</span></div></div>
     <p class="muted small" style="margin:6px 0">This month so far: private ${clp(priv)} + club ≈ ${clp(monthly)} = <b>≈ ${clp(priv + monthly)}</b>. Mercado Pago and PayPal take their own fees.</p>
