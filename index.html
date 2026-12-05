@@ -4821,6 +4821,9 @@ html.rd .lb-ov .lb-chips .lb-card.chip:nth-child(4n+2){box-shadow:3px 3px 0 var(
 html.rd .lb-ov .lb-chips .lb-card.chip:nth-child(4n+3){box-shadow:3px 3px 0 var(--lp3)}
 html.rd .lb-ov .lb-chips .lb-card.chip:nth-child(4n+4){box-shadow:3px 3px 0 var(--lp1)}
 html.rd .lb-ov .lb-save.cl-addw{border-radius:0}
+/* Dec 5 2026 (Noa): with a live board open, the grain covers the whole screen, so the board's top strip
+   isn't lighter than the rest (the grain normally starts under the top bar) */
+html.rd.lb-lock body::after{top:0!important}
 
 
 /* landing light/dark switch: line icons that roll (Nov 27 2026) */
@@ -6580,7 +6583,7 @@ document.addEventListener("click",e=>{ const a=e.target.closest("a.brand"); if(!
 <script src="js/h-befcf9ec973d.js"></script>
 <script>
 /* ---- a newer Hibi is online: refresh quietly when it's safe, or offer a button ---- */
-(function(){ const BUILD="20261205113144"; let hiddenAt=0, shown=false;
+(function(){ const BUILD="20261205115819"; let hiddenAt=0, shown=false;
   const busy=()=>!!(window.__csBusy&&window.__csBusy());
   async function latest(){ try{ const r=await fetch("version.json?t="+Date.now(),{cache:"no-store"}); if(!r.ok) return null; const j=await r.json(); return j&&j.v||null; }catch(e){ return null; } }
   function offer(){ if(shown) return; shown=true; const b=document.createElement("div"); b.className="cs-upd"; b.setAttribute("role","status");

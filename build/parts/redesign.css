@@ -1320,3 +1320,6 @@ html.rd .lb-ov .lb-chips .lb-card.chip:nth-child(4n+2){box-shadow:3px 3px 0 var(
 html.rd .lb-ov .lb-chips .lb-card.chip:nth-child(4n+3){box-shadow:3px 3px 0 var(--lp3)}
 html.rd .lb-ov .lb-chips .lb-card.chip:nth-child(4n+4){box-shadow:3px 3px 0 var(--lp1)}
 html.rd .lb-ov .lb-save.cl-addw{border-radius:0}
+/* Dec 5 2026 (Noa): with a live board open, the grain covers the whole screen, so the board's top strip
+   isn't lighter than the rest (the grain normally starts under the top bar) */
+html.rd.lb-lock body::after{top:0!important}
