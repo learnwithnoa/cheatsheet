@@ -1,6 +1,54 @@
 {
   "days": [
     {
+      "date": "2026-12-05",
+      "by": "claude",
+      "items": [
+        {
+          "k": "celebrate",
+          "emoji": "🎁",
+          "title": "Happy Pakjesavond, Netherlands!",
+          "text": "Tonight Dutch families celebrate Sinterklaas with a knock at the door and a bag of presents. Each gift comes with a funny poem, and some are hidden inside a handmade \"surprise\". Chocolate letters are a must!",
+          "word": "handmade",
+          "mean": "made by a person using their hands, not by a machine",
+          "tr": "hecho a mano",
+          "es": "¡Esta noche en los Países Bajos las familias abren regalos de Sinterklaas con poemas y sorpresas hechas a mano!",
+          "q": "What's the funniest or most creative gift you've ever given or received?",
+          "link": "https://www.iamexpat.nl/lifestyle/lifestyle-news/how-celebrate-sinterklaas-present-night",
+          "src": "IamExpat",
+          "kind": "read"
+        },
+        {
+          "k": "space",
+          "emoji": "🛰️",
+          "title": "A space probe said hello to Earth",
+          "text": "On December 3, NASA's Europa Clipper flew past Earth, only about 3,000 km above West Africa. The trick uses Earth's gravity to speed it up on the way to Jupiter. It arrives in 2030 to explore Europa, an icy moon with a hidden ocean.",
+          "word": "speed it up",
+          "mean": "make something go faster",
+          "tr": "acelerarlo",
+          "es": "¡La nave Europa Clipper pasó cerca de la Tierra para ganar velocidad rumbo a Júpiter!",
+          "q": "If you could send a message to a faraway place in space, what would you say?",
+          "link": "https://www.universetoday.com/articles/slingshot-earth-nasas-europa-clipper-will-gain-speed-and-tests-its-instruments-during-its-earth-flyb",
+          "src": "Universe Today",
+          "kind": "read"
+        },
+        {
+          "k": "good",
+          "emoji": "🐪",
+          "title": "Meet the 'vampire camel' with four fangs!",
+          "text": "Scientists studied old skulls that sat in museum drawers for decades and found a new camel. It lived 13 million years ago in Texas, and males had four hooked fangs! But don't worry: it only ate plants.",
+          "word": "drawers",
+          "mean": "boxes that slide in and out of a piece of furniture",
+          "tr": "cajones",
+          "es": "¡Científicos descubren un camello prehistórico con cuatro colmillos que solo comía plantas!",
+          "q": "What's something old or forgotten that you once found at home, and what was the story behind it?",
+          "link": "https://www.iflscience.com/ancient-vampire-camels-with-4-hooked-fangs-roamed-north-america-13-million-years-ago-85234",
+          "src": "IFLScience",
+          "kind": "read"
+        }
+      ]
+    },
+    {
       "date": "2026-12-04",
       "by": "claude",
       "items": [
@@ -620,54 +668,6 @@
           "q": "What wild birds or animals can you see near your home, and which one is your favorite?",
           "link": "https://www.goodgoodgood.co/articles/good-news-this-week-november-21-2026",
           "src": "Good Good Good",
-          "kind": "read"
-        }
-      ]
-    },
-    {
-      "date": "2026-11-21",
-      "by": "claude",
-      "items": [
-        {
-          "k": "celebrate",
-          "emoji": "📺",
-          "title": "Happy World Television Day!",
-          "text": "Every November 21, the UN celebrates TV. The day began in 1996, after the first World Television Forum. The idea: TV connects people all over the planet. So yes, today you have the perfect excuse to binge-watch!",
-          "word": "binge-watch",
-          "mean": "to watch many episodes of a show one after another",
-          "tr": "ver series de corrido, maratonear",
-          "es": "Hoy es el Día Mundial de la Televisión: ¡la tele conecta a personas de todo el mundo!",
-          "q": "What show would you binge-watch this weekend, and why?",
-          "link": "https://www.un.org/en/node/111044",
-          "src": "United Nations",
-          "kind": "read"
-        },
-        {
-          "k": "space",
-          "emoji": "🌅",
-          "title": "Four bright planets before breakfast",
-          "text": "Wake up early this week and look east: Venus, Jupiter, Mars and Mercury are all in the sky before sunrise. Venus is the brightest, and it shines its best on November 24. It's a free show for early birds!",
-          "word": "early birds",
-          "mean": "people who get up very early in the morning",
-          "tr": "madrugadores",
-          "es": "Esta semana se ven cuatro planetas brillantes antes del amanecer: ¡Venus, Júpiter, Marte y Mercurio!",
-          "q": "Are you an early bird or a night owl? What do you like to do at that time?",
-          "link": "https://whenthecurveslineup.com/2026/11/12/2026-november-21-four-bright-planets-before-sunrise-and-saturn-near-the-beaver-moon/",
-          "src": "When the Curves Line Up",
-          "kind": "read"
-        },
-        {
-          "k": "good",
-          "emoji": "🐼",
-          "title": "Futa, the world's oldest red panda",
-          "text": "Futa became famous in Japan in 2005 for standing up on two legs. Now he's 23, and Guinness World Records says he's the oldest red panda in captivity. Most live 12 to 17 years. He's even a great-great-grandfather!",
-          "word": "in captivity",
-          "mean": "living in a zoo or a place made by people, not in nature",
-          "tr": "en cautiverio",
-          "es": "Futa, un panda rojo de Japón, es el más longevo del mundo: ¡tiene 23 años!",
-          "q": "What's the oldest animal or pet you have ever known, and what was it like?",
-          "link": "https://goodnewsdose.com/oldest-red-panda-futa/",
-          "src": "Good News Dose",
           "kind": "read"
         }
       ]
