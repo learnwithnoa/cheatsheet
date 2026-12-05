@@ -640,7 +640,7 @@
     }catch(er){ b.setAttribute("aria-expanded","false"); toast(L("Couldn’t open it. Try again.","No se pudo abrir. Intenta de nuevo.")); } });
   document.addEventListener("click",e=>{ const x=e.target.closest("[data-planx]"); if(!x) return; const p=x.closest(".cl-plan"), b=p.previousElementSibling&&p.previousElementSibling.querySelector("[data-plan]"); if(b) b.setAttribute("aria-expanded","false"); p.remove(); });
   /* 🧩 live board: the board Noa shares on screen in class, saved after class (clubStats/_boards index + _boards_<week>) */
-  const BOARDDOC={};
+  const BOARDDOC={}; function hlEx(c){ const ex=esc(c.example); for(const part of String(c.text||"").split(/\s*[\/|·]\s*/)){ const w=esc(part.replace(/^(to|a|an) /i,"").replace(/[!?.…]+$/,"").trim()); if(w.length<2) continue; const i=ex.toLowerCase().indexOf(w.toLowerCase()); if(i>=0) return ex.slice(0,i)+"<mark>"+ex.slice(i,i+w.length)+"</mark>"+ex.slice(i+w.length); } return ex; }
   function boardHTML(b){ const t=String(b.title||L("Live board","Pizarra en vivo")).split(" "), last=t.pop();
     const cards=(b.cards||[]).filter(c=>!c.hidden).slice().sort((x,y)=>(x.n||0)-(y.n||0)), order=[], groups={};
     cards.forEach(c=>{ const k=c.section||""; if(!(k in groups)){ groups[k]=[]; order.push(k); } groups[k].push(c); });
@@ -648,7 +648,7 @@
     const n=cards.filter(c=>c.style!=="wrap"&&!c.nocount&&(!(Array.isArray(c.questions)&&c.questions.length)||c.example||c.english)&&(!inp||inp.has(c.section||""))).length;   /* Nov 20 2026: lesson expressions (example + "Let's use it!" questions) count too; prompt cards (questions only) don't */
     const card=c=>{ const qs=Array.isArray(c.questions)&&c.questions.length, save=window.__lbSav(c);
       const main=`<div><div class="lb-top">${c.emoji?`<span class="lb-emo" aria-hidden="true">${esc(c.emoji)}</span>`:""}<div class="lb-id">${esc(c.text||"")}</div></div>
-        ${c.meaning?`<div class="lb-mean">${esc(c.meaning)}</div>`:""}${Array.isArray(c.items)&&c.items.length?`<ul class="lb-items">${c.items.map(t=>`<li>${esc(t)}${window.__lbItemSav(c)?`<button type="button" class="lb-save lb-isave" title="${L("Save to My notebook","Guardar en Mi cuaderno")}" data-clw="${esc(JSON.stringify({w:t,tr:c.text||"",ex:""}))}">＋</button>`:""}</li>`).join("")}</ul>`:""}${c.example?`<div class="lb-ex">${c.style==="wrap"?esc(c.example):`“${esc(c.example)}”`}</div>`:""}
+        ${c.meaning?`<div class="lb-mean">${esc(c.meaning)}</div>`:""}${Array.isArray(c.items)&&c.items.length?`<ul class="lb-items">${c.items.map(t=>`<li>${esc(t)}${window.__lbItemSav(c)?`<button type="button" class="lb-save lb-isave" title="${L("Save to My notebook","Guardar en Mi cuaderno")}" data-clw="${esc(JSON.stringify({w:t,tr:c.text||"",ex:""}))}">＋</button>`:""}</li>`).join("")}</ul>`:""}${c.example?`<div class="lb-ex">${c.style==="wrap"?esc(c.example):`“${hlEx(c)}”`}</div>`:""}
         ${c.english?`<span class="lb-eq">🇺🇸 ${esc(c.english)}</span>`:""}${c.uk?`<span class="lb-eq uk">🇬🇧 ${esc(c.uk)}</span>`:""}
         ${save?`<div><button type="button" class="cl-addw lb-save" data-clw="${esc(JSON.stringify({w:c.text,tr:c.english||c.meaning||"",ex:c.example||""}))}">＋ ${L("My notebook","Mi cuaderno")}</button></div>`:""}</div>`;
       return `<div class="lb-card${qs?" wide":""}${c.style==="wrap"?" wrap":""}${c.style==="chip"?" chip":""}">${main}${qs?`<div class="lb-qs"><div class="lb-ql">${L("Let's use it!","¡Usémoslo!")}</div><ol>${c.questions.map(q=>`<li>${esc(q)}</li>`).join("")}</ol></div>`:""}</div>`; };

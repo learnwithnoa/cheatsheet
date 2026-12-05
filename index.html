@@ -4802,7 +4802,10 @@ html.rd .lb-ov .lb-grid>.lb-card:nth-child(4n+2)::before{background:var(--lp2)}
 html.rd .lb-ov .lb-grid>.lb-card:nth-child(4n+3)::before{background:var(--lp3)}
 html.rd .lb-ov .lb-grid>.lb-card:nth-child(4n+4)::before{background:var(--lp1)}
 html.rd .lb-ov .lb-id{font-family:"Saira",sans-serif;font-weight:800;color:var(--lin)!important}
-html.rd .lb-ov .lb-ex,html.rd .lb-ov.dark .lb-ex{font-family:"Caveat",cursive;font-style:normal;font-weight:700;font-size:22px;line-height:1.15;color:var(--lex);border-left:4px solid var(--lpop)}
+html.rd .lb-ov .lb-ex,html.rd .lb-ov.dark .lb-ex{font-family:"Saira",sans-serif;font-style:italic;font-weight:500;font-size:17px;line-height:1.4;color:var(--lin);border-left:4px solid var(--lpop);background:rgba(242,210,27,.14);padding:7px 12px}
+html.rd .lb-ov .lb-ex mark{background:none;color:inherit;font-weight:700;padding:0 2px;box-shadow:inset 0 -.55em 0 var(--lpop)}
+html.rd .lb-ov.dark .lb-ex mark{background:var(--lpop);color:#17171A;box-shadow:none}
+html.rd .lb-ov .lb-card.wrap .lb-ex{background:none;padding:0;border:0;font-style:normal;font-weight:700}
 html.rd .lb-ov .lb-eq,html.rd .lb-ov.dark .lb-eq{border-radius:0;color:var(--lin);background:var(--lbg);border:2px solid var(--lin);box-shadow:3px 3px 0 var(--lp1)}
 html.rd .lb-ov .lb-eq.uk,html.rd .lb-ov.dark .lb-eq.uk{box-shadow:3px 3px 0 var(--lp3)}
 html.rd .lb-ov .lb-qs,html.rd .lb-ov .lb-sec.alt .lb-qs,html.rd .lb-ov.dark .lb-qs,html.rd .lb-ov.dark .lb-sec.alt .lb-qs{border-radius:0;background:var(--lbg);border:2px solid var(--lin);box-shadow:4px 4px 0 var(--lpop)}
@@ -5463,7 +5466,7 @@ document.addEventListener("click",e=>{ const a=e.target.closest("a.brand"); if(!
   <div class="cl-wrap" id="clubMain"><p class="muted">Loading…</p></div>
 </section>
 <script src="js/h-b1038c64c89c.js"></script>
-<script src="js/h-a2c0135e5119.js"></script>
+<script src="js/h-bd984ff961fd.js"></script>
 <section class="view" id="v-translate" hidden>
   <h1><em>Translator</em></h1>
   <p class="lede">Write a word or sentence in Spanish <i>or</i> English and tap <b>Translate here</b>. It figures out the language for you, and shows you how to say the English part. You can also open it in Google Translate, DeepL or WordReference.</p>
@@ -6583,7 +6586,7 @@ document.addEventListener("click",e=>{ const a=e.target.closest("a.brand"); if(!
 <script src="js/h-befcf9ec973d.js"></script>
 <script>
 /* ---- a newer Hibi is online: refresh quietly when it's safe, or offer a button ---- */
-(function(){ const BUILD="20261205120627"; let hiddenAt=0, shown=false;
+(function(){ const BUILD="20261205122311"; let hiddenAt=0, shown=false;
   const busy=()=>!!(window.__csBusy&&window.__csBusy());
   async function latest(){ try{ const r=await fetch("version.json?t="+Date.now(),{cache:"no-store"}); if(!r.ok) return null; const j=await r.json(); return j&&j.v||null; }catch(e){ return null; } }
   function offer(){ if(shown) return; shown=true; const b=document.createElement("div"); b.className="cs-upd"; b.setAttribute("role","status");
