@@ -1,6 +1,54 @@
 {
   "days": [
     {
+      "date": "2026-12-06",
+      "by": "claude",
+      "items": [
+        {
+          "k": "celebrate",
+          "emoji": "🎉",
+          "title": "¡Viva Quito! Ecuador's capital parties",
+          "text": "Today Quito, Ecuador, celebrates its birthday with music, dancing and party buses called chivas. Kids build wooden go-karts and race them down the steep old streets, and people warm up with a hot drink called canelazo.",
+          "word": "steep",
+          "mean": "going up or down very sharply, not flat",
+          "tr": "empinado",
+          "es": "¡Hoy Quito celebra su fundación con chivas, música, carreras de coches de madera y canelazo!",
+          "q": "How does your city or town celebrate its birthday or its big local party?",
+          "link": "https://happygringo.com/blog/fiestas-de-quito/",
+          "src": "Happy Gringo",
+          "kind": "read"
+        },
+        {
+          "k": "space",
+          "emoji": "🌠",
+          "title": "Shooting stars for the south tonight!",
+          "text": "Tonight the Puppid-Velid meteor shower reaches its peak, with up to about 10 shooting stars an hour. Good news for Chile: it's best seen from the Southern Hemisphere, and the thin Moon won't spoil the show.",
+          "word": "spoil",
+          "mean": "to make something less good or less fun",
+          "tr": "arruinar, echar a perder",
+          "es": "¡Esta noche hay lluvia de estrellas Puppid-Velid, ideal para verla desde el hemisferio sur!",
+          "q": "Where would you go to watch the night sky, and who would you take with you?",
+          "link": "https://starwalk.space/en/news/night-sky-tonight",
+          "src": "Star Walk",
+          "kind": "read"
+        },
+        {
+          "k": "good",
+          "emoji": "🦥",
+          "title": "Rope bridges for sloths in Costa Rica",
+          "text": "Sloths live high in the trees, but small gaps can force them down to the ground. So a team in Costa Rica has hung about 410 rope bridges, and cameras have filmed more than 22,000 animal crossings. Slow and steady!",
+          "word": "crossings",
+          "mean": "times when someone goes from one side to the other",
+          "tr": "cruces",
+          "es": "En Costa Rica, unos 410 puentes de cuerda ayudan a los perezosos a cruzar de árbol en árbol.",
+          "q": "Which animal would you most like to see in the wild, and where?",
+          "link": "https://www.wcax.com/2026/11/24/costa-rica-simple-rope-bridges-offer-sloths-lifeline-forests-disappear/",
+          "src": "AP (via WCAX)",
+          "kind": "read"
+        }
+      ]
+    },
+    {
       "date": "2026-12-05",
       "by": "claude",
       "items": [
@@ -620,54 +668,6 @@
           "q": "If you could watch one wild animal up close for a day, which one would you choose and why?",
           "link": "https://www.goodnewsnetwork.org/breath-of-whale-captured-via-drone-to-complete-genome-sequence/",
           "src": "Good News Network",
-          "kind": "read"
-        }
-      ]
-    },
-    {
-      "date": "2026-11-22",
-      "by": "claude",
-      "items": [
-        {
-          "k": "celebrate",
-          "emoji": "💑",
-          "title": "Happy Good Couples Day, Japan!",
-          "text": "In Japan, November 22 is Good Couples Day. Why? The date 11/22 can be read as \"ii fufu\", which sounds like \"good husband and wife\". Many couples even choose today to register their marriage!",
-          "word": "sounds like",
-          "mean": "is similar in sound to",
-          "tr": "suena como",
-          "es": "En Japón, el 22 de noviembre es el Día de las Buenas Parejas: ¡11/22 suena como «buen marido y esposa»!",
-          "q": "Which couple do you know that makes a great team, and what makes them work so well?",
-          "link": "https://en.wikipedia.org/wiki/Good_Spouses_Day",
-          "src": "Wikipedia",
-          "kind": "read"
-        },
-        {
-          "k": "space",
-          "emoji": "🌕",
-          "title": "A super Beaver Moon is coming",
-          "text": "On Tuesday, November 24, the Moon is full, and it's a supermoon: a little bigger and brighter than usual. It's called the Beaver Moon because beavers get ready for winter now. Look up when it rises on the 23rd or 24th!",
-          "word": "supermoon",
-          "mean": "a full moon that looks a bit bigger and brighter because it is closer to Earth",
-          "tr": "superluna",
-          "es": "¡El martes 24 hay superluna llena, la «Luna del Castor»!",
-          "q": "Where is your favorite place to look at the Moon or the stars, and why?",
-          "link": "https://www.farmersalmanac.com/november-2026-night-sky-guide",
-          "src": "Farmers' Almanac",
-          "kind": "read"
-        },
-        {
-          "k": "good",
-          "emoji": "🐦",
-          "title": "China's mangroves are full of birds again",
-          "text": "China's coastal mangrove forests grew from about 26,000 acres in 1998 to about 70,000 in 2020. And the birds noticed! The number of bird species living there jumped from 148 to 397. Trees make a great home.",
-          "word": "jumped",
-          "mean": "went up quickly by a lot",
-          "tr": "subió de golpe",
-          "es": "Los manglares de China crecieron mucho y ahora viven allí ¡casi 400 especies de aves!",
-          "q": "What wild birds or animals can you see near your home, and which one is your favorite?",
-          "link": "https://www.goodgoodgood.co/articles/good-news-this-week-november-21-2026",
-          "src": "Good Good Good",
           "kind": "read"
         }
       ]
