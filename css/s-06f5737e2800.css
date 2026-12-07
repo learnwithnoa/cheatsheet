@@ -3611,6 +3611,8 @@ html.rd #v-coaching .ch-top>.ch-tint:first-child *{color:inherit}
 html.rd #v-coaching .ch-top>.ch-tint:first-child>b{font:400 clamp(24px,3.4vw,34px)/1 var(--display);text-transform:uppercase;display:block;margin:4px 0}
 html.rd #v-coaching .ch-go{border-radius:0;font:700 12px var(--mono);text-transform:uppercase;border:1px solid currentColor;background:transparent;color:inherit;padding:7px 10px;text-decoration:none}
 html.rd #v-coaching .ch-go:hover{background:var(--ink);color:var(--bg)}
+/* Dec 7 2026: on the pop-coloured Next class card the text is --pop-ink, so hover flips to pop-ink + pop (was dark on dark) */
+html.rd #v-coaching .ch-top>.ch-tint:first-child .ch-go:hover{background:var(--pop-ink);color:var(--pop)}
 html.rd #v-coaching .ch-stat b{font:300 44px/1 var(--display);color:var(--ink)}
 html.rd #v-coaching .ch-stat span{font:400 10.5px var(--mono);text-transform:uppercase}
 html.rd #v-coaching .ch-tab{font:400 12px var(--mono);text-transform:uppercase;border:1px solid var(--rule);background:transparent}
