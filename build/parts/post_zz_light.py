@@ -12,7 +12,7 @@ s = open(path, encoding="utf-8").read()
 # ---- CSS: keep only the rules the landing uses ----
 css = "\n".join(re.findall(r"<style[^>]*>(.*?)</style>", s, re.S))
 css = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
-KEEP_TOK = re.compile(r"\.lp\b|lp-|\bag-|authGate|agNew|agTitle|bd-shiny|cs-out-guess|ag-lock")
+KEEP_TOK = re.compile(r"\.lp\b|lp-|\bag-|authGate|agNew|agTitle|bd-shiny|cs-out-guess|ag-lock|pkx|\bpk-")
 BASE = {"", "body", "*", "*::before", "*::after", "*,*::before,*::after", "button", "a", "input", "select", "textarea", "img", "svg",
         "h1", "h2", "h3", "h4", "p", "ol", "ul", "li", "details", "summary", "::selection", "small", "b", "strong", "label", "form", "[hidden]", "body::before", "body::after", "body :not(img)", "blockquote", "figcaption"}
 PREFIX = re.compile(r"^(?:html|:root)?(?:\.rd|\.cs-out-guess|\[data-[\w-]+(?:[~|^$*]?=\"?[\w-]*\"?)?\]|:not\([^)]*\)|:root)*\s*")

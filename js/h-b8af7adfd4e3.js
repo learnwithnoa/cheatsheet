@@ -226,7 +226,7 @@
       <p class="lp-lede">${L("I’m Noa, a native English speaker and coach from Florida, living in Santiago. 1:1 classes, a conversation club, and Hibi, my own app to practice a little every day.","Soy Noa, coach de inglés nativo de Florida y vivo en Santiago. Clases 1:1, un club de conversación y Hibi, mi propia app para practicar un poco cada día.")}</p>
       <a class="lp-btn lp-amber" href="${BOOK_FORM}" target="_blank" rel="noopener" data-lpcal>${L("Book a free 30-minute kickoff","Agenda tu kickoff gratis de 30 minutos")}</a>
       <p class="lp-small">${L("For 1:1 classes. On Zoom, no cost, no commitment.","Para clases 1:1. Por Zoom, sin costo y sin compromiso.")}</p>
-      <p class="lp-dm"><a href="${IG_DM}" target="_blank" rel="noopener">${L("Rather write first? Message me on Instagram","¿Prefieres escribirme primero? Escríbeme por Instagram")} →</a></p>
+      <p class="lp-dm"><a href="${IG_DM}" target="_blank" rel="noopener">${L("Rather write first? Message me on Instagram","¿Prefieres hablar primero? Mándame un mensaje por Instagram")} →</a></p>
       <p class="lp-proof"><span class="lp-faces" aria-hidden="true"><img src="${IMG("mel")}" alt=""><img src="${IMG("kiki")}" alt=""><img src="${IMG("gia")}" alt=""><img src="${IMG("lau")}" alt=""></span>${L("Students in Chile and abroad","Estudiantes en Chile y otros países")}</p>
       </div>
     </section>
@@ -304,7 +304,7 @@
 
     <section class="lp-end lp-glass"><h2>${L("Your first step is free","Tu primer paso es gratis")}</h2><p>${L("30 minutes on Zoom. Bring your goal, I’ll bring the plan.","30 minutos por Zoom. Tú traes tu meta, yo traigo el plan.")}</p>
       <a class="lp-btn lp-amber" href="${BOOK_FORM}" target="_blank" rel="noopener" data-lpcal>${L("Book a free kickoff","Agenda tu kickoff gratis")}</a>
-      <p class="lp-dm"><a href="${IG_DM}" target="_blank" rel="noopener">${L("Rather write first? Message me on Instagram","¿Prefieres escribirme primero? Escríbeme por Instagram")} →</a></p></section>
+      <p class="lp-dm"><a href="${IG_DM}" target="_blank" rel="noopener">${L("Rather write first? Message me on Instagram","¿Prefieres hablar primero? Mándame un mensaje por Instagram")} →</a></p></section>
 
     <section class="lp-in lp-glass"><h2>${L("Already a student?","¿Ya eres estudiante?")}</h2><p>${L("Sign in with Google and pick up where you left off.","Entra con Google y sigue donde quedaste.")}</p>
       <button type="button" class="ag-btn lp-g" data-signin>${G}<span>${L("Continue with Google","Continuar con Google")}</span></button>
