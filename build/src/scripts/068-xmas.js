@@ -16,7 +16,8 @@
     if(d==null||!H.classList.contains("rd")){ if(box) box.remove(); home.classList.remove("xm-on"); return; }
     home.classList.add("xm-on");
     const txt=d===0?"Merry Christmas!":d===1?"1 day to Christmas":d+" days to Christmas";
-    const w=Math.round(home.getBoundingClientRect().width)+60;
+    const hw=Math.round(home.getBoundingClientRect().width); if(hw<200) return; /* Home is hidden (another page is open): wait until it shows (Dec 7 2026) */
+    const w=hw+60;
     if(box&&box.dataset.w==String(w)&&box.dataset.t===txt) return;
     if(!box){ box=document.createElement("div"); box.className="xm-box"; box.setAttribute("aria-hidden","true"); home.prepend(box); }
     box.dataset.w=String(w); box.dataset.t=txt;
@@ -24,6 +25,6 @@
   let t=0; const later=()=>{ clearTimeout(t); t=setTimeout(paint,80); };
   addEventListener("resize",later); document.addEventListener("cs-hubview",later); window.addEventListener("cs-auth",later);
   /* Home re-renders itself: put the lights back when it does */
-  function watch(){ const home=document.getElementById("rdHome"); if(!home) return setTimeout(watch,500); new MutationObserver(()=>{ if(!home.querySelector(".xm-box")) later(); }).observe(home,{childList:true}); paint(); }
+  function watch(){ const home=document.getElementById("rdHome"); if(!home) return setTimeout(watch,500); new MutationObserver(()=>{ if(!home.querySelector(".xm-box")) later(); }).observe(home,{childList:true}); if(window.ResizeObserver) new ResizeObserver(later).observe(home); paint(); }
   watch(); setInterval(paint,60*60*1000);
 })();

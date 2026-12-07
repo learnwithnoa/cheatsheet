@@ -95,7 +95,7 @@ window.csScrollTop=function(el){ if(!el) return; var cs=getComputedStyle(documen
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800;900&family=Space+Mono:wght@400;700&family=Nunito:wght@700;800;900&display=swap">
-<link rel="stylesheet" href="css/s-06f5737e2800.css">
+<link rel="stylesheet" href="css/s-d6af4b3e00a4.css">
 
 <header class="top">
   <div class="top-in">
@@ -1672,7 +1672,7 @@ document.addEventListener("click",e=>{ const a=e.target.closest("a.brand"); if(!
 <script src="js/h-befcf9ec973d.js"></script>
 <script>
 /* ---- a newer Hibi is online: refresh quietly when it's safe, or offer a button ---- */
-(function(){ const BUILD="20261207092654"; let hiddenAt=0, shown=false;
+(function(){ const BUILD="20261207093010"; let hiddenAt=0, shown=false;
   const busy=()=>!!(window.__csBusy&&window.__csBusy());
   async function latest(){ try{ const r=await fetch("version.json?t="+Date.now(),{cache:"no-store"}); if(!r.ok) return null; const j=await r.json(); return j&&j.v||null; }catch(e){ return null; } }
   function offer(){ if(shown) return; shown=true; const b=document.createElement("div"); b.className="cs-upd"; b.setAttribute("role","status");
@@ -2225,7 +2225,8 @@ document.addEventListener("click",e=>{ const b=e.target.closest("[data-ppet]"); 
     if(d==null||!H.classList.contains("rd")){ if(box) box.remove(); home.classList.remove("xm-on"); return; }
     home.classList.add("xm-on");
     const txt=d===0?"Merry Christmas!":d===1?"1 day to Christmas":d+" days to Christmas";
-    const w=Math.round(home.getBoundingClientRect().width)+60;
+    const hw=Math.round(home.getBoundingClientRect().width); if(hw<200) return; /* Home is hidden (another page is open): wait until it shows (Dec 7 2026) */
+    const w=hw+60;
     if(box&&box.dataset.w==String(w)&&box.dataset.t===txt) return;
     if(!box){ box=document.createElement("div"); box.className="xm-box"; box.setAttribute("aria-hidden","true"); home.prepend(box); }
     box.dataset.w=String(w); box.dataset.t=txt;
@@ -2233,7 +2234,7 @@ document.addEventListener("click",e=>{ const b=e.target.closest("[data-ppet]"); 
   let t=0; const later=()=>{ clearTimeout(t); t=setTimeout(paint,80); };
   addEventListener("resize",later); document.addEventListener("cs-hubview",later); window.addEventListener("cs-auth",later);
   /* Home re-renders itself: put the lights back when it does */
-  function watch(){ const home=document.getElementById("rdHome"); if(!home) return setTimeout(watch,500); new MutationObserver(()=>{ if(!home.querySelector(".xm-box")) later(); }).observe(home,{childList:true}); paint(); }
+  function watch(){ const home=document.getElementById("rdHome"); if(!home) return setTimeout(watch,500); new MutationObserver(()=>{ if(!home.querySelector(".xm-box")) later(); }).observe(home,{childList:true}); if(window.ResizeObserver) new ResizeObserver(later).observe(home); paint(); }
   watch(); setInterval(paint,60*60*1000);
 })();
 </script>

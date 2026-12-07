@@ -4531,7 +4531,9 @@ html.rd .lp-scr{overflow:hidden}
 html.rd .lp-emo{filter:drop-shadow(0 0 6px #fff) drop-shadow(0 0 12px rgba(255,255,255,.8))}
 html.rd .lp-scr:not(.lp-scr-pet)::before,html.rd .lp-scr-pet::before{width:108px;height:108px;background:radial-gradient(circle,#fff 0%,rgba(255,255,255,.88) 38%,rgba(255,255,255,.4) 58%,rgba(255,255,255,0) 70%)}
 /* night landing: the highlight under "congelarte / freezing" sits under the letters, so light text never lands on yellow (Dec 3 2026) */
-html.rd .lp.lp-dark .lp-ul{box-shadow:inset 0 -.12em 0 var(--pop);padding-bottom:.06em}
+/* Dec 7 2026 (Noa): night uses the same thick bar as light (it sits under the letters there too), and the intro paragraph keeps clear of it */
+html.rd .lp h1#agTitle{margin-bottom:26px}
+html.rd .lp.lp-dark .lp-lede{color:#D6D4CB}
 /* landing (Dec 3 2026, Noa): the landing scrolls inside #authGate, so the page itself must not reserve a scrollbar strip; its scrollbar sits at the very right edge */
 html.rd:has(#authGate.ag-lp:not([hidden])),html.rd.cs-out-guess{scrollbar-gutter:auto;overflow:hidden}
 /* top bar (Noa, Dec 3 2026): every square button is exactly the same size and sits on the same line */
