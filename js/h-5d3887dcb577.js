@@ -6359,6 +6359,11 @@ document.addEventListener("click",e=>{ if(e.target.closest("[data-welcome]")) op
 /* ---------------- what's new (changelog) ---------------- */
 // Add new entries at the TOP. The popup shows the newest entry once to returning students.
 const CHANGELOG=[
+  {id:"2026-1207-special", aud:"club", date:"December 7, 2026", title:"Special classes: sign up to make them happen", items:[
+    ["🎬","Movie night & game night","New fun extra classes in the evenings. The first one: <b>Movie Night</b> this Thursday at 8pm, with Wes Anderson's <i>The Wonderful Story of Henry Sugar</i>.","club"],
+    ["🙋","Tap “I'm going”","Special classes only happen if enough people sign up (at least 4). The class card shows how many are in and the deadline (6 hours before).","club"],
+    ["💬","You'll get a message","At the deadline, everyone who signed up gets a Hibi message: <b>it's on</b> 🎉 or, if not enough people joined, cancelled this time.",""]
+  ]},
   {id:"2026-1207-mods", date:"December 7, 2026", title:"Three new grammar modules", items:[
     ["🙋","Short answers","<i>Do you like it?</i> → <b>Yes, I do</b> (not “Yes, I like”). <i>Did</i>, <i>have</i>, <i>can</i>, <i>will</i>… and in the ⭐ Advanced stage, <b>So do I</b> / <b>Neither can I</b>. In <b>Practice → Grammar</b>.","quiz"],
     ["🅰️","Articles: a, an, the","<b>an hour</b>, <b>a university</b>, <b>the sun</b>, and the big one for Spanish speakers: <b>I love dogs</b> (not “the dogs”) when you talk in general.","quiz"],

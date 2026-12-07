@@ -46,6 +46,8 @@ Usage:
        "classes":[{"day":"Mon","ico":"🐾","name":"Deep Dive Monday","title":"Pets, People & Why Animals Feel Safe","teaser":"1-2 lines"}, ...],
        "closing":"light closing line",
        "challenge":{"title":"The best advice you ever got","prompt":"short writing prompt (3-5 sentences, a grammar point to try)"}   (optional weekly challenge; members answer on Hibi)}
+      a special class (Dec 7 2026) also takes "date","time","dur","zoom" and "min" (members needed) + "cut" (hours before, default 6): at the cutoff the pay helper decides once,
+      messages everyone who signed up ("It's on" / "Cancelled") and Hibi shows the result (clubStats/_specials)
       (times and Zoom links come from club-info; add "date"/"time"/"zoom" to a class only if it's different that week)
   HUB_PASSWORD=... python3 hubsync.py club-info '{"schedule":[{"wd":1,"ico":"🧠","name":"Deep Dive Monday","time":"20:00","dur":90,"desc":"...","zoom":"https://..."}],"links":[{"title":"...","url":"https://...","note":"..."}]}'
   HUB_PASSWORD=... python3 hubsync.py access-requests   people asking to join Hibi (Noa approves them on Hibi, Home → 🔔)
@@ -663,6 +665,10 @@ def clean_club_post(d):
             x["wd"] = int(c["wd"])
         if _url(c.get("zoom")):
             x["zoom"] = _url(c["zoom"])
+        if c.get("dur"):
+            x["dur"] = int(c["dur"])
+        if c.get("min"):   # special class: happens only if at least this many members tap "I'm going" before the cutoff (Dec 7 2026)
+            x["min"] = max(1, int(c["min"])); x["cut"] = float(c.get("cut") or 6)   # cutoff, in hours before the class (the pay helper decides then)
         cls.append(x)
     out = {"id": "w" + week.replace("-", ""), "week": week, "title": _txt(d.get("title"), 160), "intro": str(d.get("intro") or "").strip()[:2500],
            "classes": cls, "closing": str(d.get("closing") or "").strip()[:800], "at": datetime.date.today().isoformat()}

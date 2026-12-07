@@ -211,6 +211,13 @@ html.cs-calm .cs-rxpal button{transition:none}
 .cl-going{all:unset;box-sizing:border-box;cursor:pointer;font:800 13px var(--body);padding:6px 12px;border-radius:999px;border:1.5px dashed color-mix(in srgb,var(--k,#5AB8FF) 55%,var(--line));color:var(--ink)}
 .cl-going.on{border-style:solid;background:color-mix(in srgb,var(--k,#5AB8FF) 22%,var(--surface))}
 .cl-going:focus-visible{outline:2px solid var(--k);outline-offset:2px}
+/* special classes with a minimum number of sign-ups (Dec 7 2026) */
+.cl-rsvp:has(.cl-minst){flex-basis:100%}
+.cl-minst{display:block;flex-basis:100%;margin-top:6px;font:700 13px/1.4 var(--body);color:var(--ink)}
+.cl-minst.on{color:#2E8B57}
+.cl-minst.off{color:var(--muted,#777)}
+.cl-off .cl-join{display:none}
+.cl-off h3{text-decoration:line-through;opacity:.7}
 .cl-gwho{display:inline-flex;align-items:center}.cl-gwho .cs-av{width:24px;height:24px;font-size:10px;margin-left:-6px;border:2px solid var(--surface)}.cl-gwho .cs-av:first-child{margin-left:0}
 .cl-gwho small{margin-left:6px;font:700 12px var(--body);color:var(--muted)}
 /* after class */

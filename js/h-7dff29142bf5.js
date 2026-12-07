@@ -531,12 +531,25 @@
     if(opts.length<2) return {err:L("Add at least 2 options.","Agrega al menos 2 opciones.")}; return {opts:opts.slice(0,6)}; }
   const optIn=(i)=>`<input type="text" maxlength="80" placeholder="${L("Option","Opción")} ${i}" aria-label="${L("Option","Opción")} ${i}">`;
   /* RSVPs: "I'm going" on each class of this week */
-  function rsvpHTML(week,wd,list){ const mineU=G()?"me":me(), going=list.filter(v=>String(v.opt||"").split(",").includes(String(wd))), on=going.some(v=>v.uid===mineU);
+  /* Dec 7 2026 (Noa): special classes need a minimum number of sign-ups (data-min from 014's minA); after the cutoff they show "It's on" or "Cancelled".
+     The pay helper's decision (clubStats/_specials, made once at the cutoff) wins over the live count. Noa's own "I'm going" doesn't count. */
+  let SPECIALS=null; async function loadSpecials(){ if(G()) return SPECIALS=SPECIALS||{}; if(SPECIALS) return SPECIALS;
+    try{ const r=await api("GET","/clubStats/_specials"); SPECIALS=(r&&r.fields&&r.fields.json?JSON.parse(r.fields.json.stringValue):{})||{}; }catch(e){ SPECIALS={}; } window.__csSpecials=SPECIALS; return SPECIALS; }
+  function rsvpHTML(week,wd,list,el){ const base=rsvpBase(week,wd,list), d=el&&el.dataset; if(!d||!d.min) return base;
+    const min=+d.min, n=list.filter(v=>String(v.opt||"").split(",").includes(String(wd))&&v.uid!==NOA).length, dec=(SPECIALS||{})[d.key], card=el.closest(".cl-cls,.cl-next");
+    if(Date.now()>=+d.cut){ const on=dec?!!dec.on:n>=min; if(card) card.classList.toggle("cl-off",!on);
+      return on?`${base}<span class="cl-minst on">✅ ${L("It’s on!","¡Se hace!")} ${dec&&dec.n?dec.n:n} ${L("signed up","inscritos")}</span>`
+        :`<span class="cl-minst off">😕 ${L(`Cancelled: fewer than ${min} people signed up this time. We’ll try again soon!`,`Cancelada: se inscribieron menos de ${min} personas esta vez. ¡Lo intentaremos pronto!`)}</span>`; }
+    if(card) card.classList.remove("cl-off");
+    return `${base}<span class="cl-minst${n>=min?" on":""}">${n>=min?`✅ ${n}/${min} · ${L("it’s happening! You can still join.","¡se hace! Aún puedes sumarte.")}`
+      :`🎟️ ${n}/${min} ${L("signed up","inscritos")} · ${L(`needs ${min-n} more by ${d.cutl}`,`faltan ${min-n} antes del ${d.cutl}`)}`}</span>`; }
+  function rsvpBase(week,wd,list){ const mineU=G()?"me":me(), going=list.filter(v=>String(v.opt||"").split(",").includes(String(wd))), on=going.some(v=>v.uid===mineU);
     return `<button type="button" class="cl-going${on?" on":""}" data-rsvpgo="${esc(week)}" data-wd="${wd}" aria-pressed="${on}">${on?L("✓ I’m going","✓ Voy"):L("🙋 I’m going","🙋 Voy")}</button>${going.length?`<button type="button" class="cl-gwho" data-whot="${esc(L("🙋 Going","🙋 Van"))}" data-who="${esc(JSON.stringify(going.map(v=>({n:v.name}))))}" aria-label="${esc(L("See who's going","Ver quién va"))}">${going.slice(0,4).map(v=>av(v.uid,v.name)).join("")}<small>${going.length} ${L("going","van")}</small></button>`:""}`; }
   async function paintRsvp(root){ const els=[...root.querySelectorAll(".cl-rsvp[data-rsvp]")]; if(!els.length) return; await loadPark();
     const weeks=[...new Set(els.map(e=>e.dataset.rsvp))];
     for(const w of weeks){ let list=[]; try{ list=await votes("r_"+w); }catch(e){ els.filter(x=>x.dataset.rsvp===w).forEach(x=>x.hidden=true); continue; }
-      els.filter(x=>x.dataset.rsvp===w).forEach(x=>{ x.hidden=false; x.innerHTML=rsvpHTML(w,x.dataset.wd,list); }); } }
+      if(els.some(x=>x.dataset.min)) await loadSpecials();
+      els.filter(x=>x.dataset.rsvp===w).forEach(x=>{ x.hidden=false; x.innerHTML=rsvpHTML(w,x.dataset.wd,list,x); }); } }
   /* ---------- weekly challenge: answers are wall posts tagged with the week; Noa can pick a favourite ---------- */
   async function mountChal(el){ el.dataset.on="1"; const cid=el.dataset.chal;
     try{ await Promise.all([POSTS?null:listPosts().then(p=>{ POSTS=p; }),loadPins(),loadPark()]); }catch(e){ el.innerHTML=state==="off"?OFF:""; return; }
@@ -565,7 +578,7 @@
       let ds=cur?String(cur.opt||"").split(",").filter(Boolean):[]; ds=ds.includes(wd)?ds.filter(x=>x!==wd):ds.concat([wd]);
       rg.disabled=true; try{ await vote(poll,ds.join(",")); }catch(er){ rg.disabled=false; toast(L("Couldn’t save. Try again.","No se pudo guardar. Intenta de nuevo.")); return; }
       if(ds.includes(wd)) toast(L("See you there! 🙌","¡Nos vemos ahí! 🙌"));
-      document.querySelectorAll(`.cl-rsvp[data-rsvp="${CSS.escape(w)}"]`).forEach(x=>{ x.innerHTML=rsvpHTML(w,x.dataset.wd,VOTES[poll]); }); return; }
+      document.querySelectorAll(`.cl-rsvp[data-rsvp="${CSS.escape(w)}"]`).forEach(x=>{ x.innerHTML=rsvpHTML(w,x.dataset.wd,VOTES[poll],x); }); return; }
     const pk=t.closest("[data-pick]"); if(pk){ const id=pk.dataset.pick, ch=pk.dataset.ch; if(PICKS[ch]===id) delete PICKS[ch]; else PICKS[ch]=id;
       try{ await savePins(); }catch(er){ toast("Couldn’t save the pick."); return; }
       const w=pk.closest(".cl-wall"); if(w) paintWall(w); document.querySelectorAll(".cl-chal-list[data-on='1']").forEach(x=>mountChal(x)); return; }

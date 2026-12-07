@@ -2883,6 +2883,13 @@ html.cs-calm .cs-rxpal button{transition:none}
 .cl-going{all:unset;box-sizing:border-box;cursor:pointer;font:800 13px var(--body);padding:6px 12px;border-radius:999px;border:1.5px dashed color-mix(in srgb,var(--k,#5AB8FF) 55%,var(--line));color:var(--ink)}
 .cl-going.on{border-style:solid;background:color-mix(in srgb,var(--k,#5AB8FF) 22%,var(--surface))}
 .cl-going:focus-visible{outline:2px solid var(--k);outline-offset:2px}
+/* special classes with a minimum number of sign-ups (Dec 7 2026) */
+.cl-rsvp:has(.cl-minst){flex-basis:100%}
+.cl-minst{display:block;flex-basis:100%;margin-top:6px;font:700 13px/1.4 var(--body);color:var(--ink)}
+.cl-minst.on{color:#2E8B57}
+.cl-minst.off{color:var(--muted,#777)}
+.cl-off .cl-join{display:none}
+.cl-off h3{text-decoration:line-through;opacity:.7}
 .cl-gwho{display:inline-flex;align-items:center}.cl-gwho .cs-av{width:24px;height:24px;font-size:10px;margin-left:-6px;border:2px solid var(--surface)}.cl-gwho .cs-av:first-child{margin-left:0}
 .cl-gwho small{margin-left:6px;font:700 12px var(--body);color:var(--muted)}
 /* after class */
@@ -3973,6 +3980,9 @@ html.rd #v-club .cl-cls h3,html.rd #v-club .cl-cls h4{font-family:var(--display)
 html.rd #v-club .cl-today{border-radius:0!important;background:var(--ink)!important;color:var(--bg)!important;font:700 10px var(--mono)!important;text-transform:uppercase}
 html.rd #v-club :is(.cl-rsvp button,.cl-going,.cl-mego,.cs-act,.cl-addw,.cl-ask-btn,.cl-towall,.cl-rec,.cl-welc button){border-radius:0!important;font:700 12px var(--mono)!important;text-transform:uppercase;letter-spacing:.03em;border:1px solid var(--rule)!important;box-shadow:2px 2px 0 var(--rule)!important;background:var(--surface)!important;color:var(--ink)!important}
 html.rd #v-club :is(.cl-rsvp button,.cl-going,.cl-mego,.cs-act,.cl-addw,.cl-ask-btn,.cl-towall,.cl-rec,.cl-welc button):hover{background:var(--pop)!important;color:var(--pop-ink)!important}
+html.rd #v-club .cl-minst{font:700 12px/1.45 var(--mono);letter-spacing:.02em}
+html.rd #v-club .cl-minst.on{color:#1F7A4A}
+html[data-theme="dark"].rd #v-club .cl-minst.on{color:#6FD39B}
 html.rd #v-club .cl-next .cl-next-ic{display:none}
 html.rd #v-club .cl-recap h3,html.rd #v-club .cl-recap h4,html.rd #v-club .cl-sec>h2,html.rd #v-club .cl-sec>h3{font-family:var(--display);font-weight:400;text-transform:uppercase;letter-spacing:.01em}
 html.rd #v-club .cl-voc>*,html.rd #v-club .cl-rcard,html.rd #v-club .cl-ep,html.rd #v-club .cl-pod{border-radius:0!important}

@@ -693,3 +693,13 @@ if 'id:"2026-1207-mods"' not in s:
   ]},
 ''',1)
     open(p,"w",encoding="utf-8").write(s)
+# Dec 7: special club classes (movie night, game night) need a minimum number of sign-ups
+s=open(p,encoding="utf-8").read()
+if 'id:"2026-1207-special"' not in s:
+    s=s.replace(a,a+'''  {id:"2026-1207-special", aud:"club", date:"December 7, 2026", title:"Special classes: sign up to make them happen", items:[
+    ["🎬","Movie night & game night","New fun extra classes in the evenings. The first one: <b>Movie Night</b> this Thursday at 8pm, with Wes Anderson's <i>The Wonderful Story of Henry Sugar</i>.","club"],
+    ["🙋","Tap “I'm going”","Special classes only happen if enough people sign up (at least 4). The class card shows how many are in and the deadline (6 hours before).","club"],
+    ["💬","You'll get a message","At the deadline, everyone who signed up gets a Hibi message: <b>it's on</b> 🎉 or, if not enough people joined, cancelled this time.",""]
+  ]},
+''',1)
+    open(p,"w",encoding="utf-8").write(s)

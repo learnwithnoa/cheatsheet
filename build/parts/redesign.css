@@ -589,6 +589,9 @@ html.rd #v-club .cl-cls h3,html.rd #v-club .cl-cls h4{font-family:var(--display)
 html.rd #v-club .cl-today{border-radius:0!important;background:var(--ink)!important;color:var(--bg)!important;font:700 10px var(--mono)!important;text-transform:uppercase}
 html.rd #v-club :is(.cl-rsvp button,.cl-going,.cl-mego,.cs-act,.cl-addw,.cl-ask-btn,.cl-towall,.cl-rec,.cl-welc button){border-radius:0!important;font:700 12px var(--mono)!important;text-transform:uppercase;letter-spacing:.03em;border:1px solid var(--rule)!important;box-shadow:2px 2px 0 var(--rule)!important;background:var(--surface)!important;color:var(--ink)!important}
 html.rd #v-club :is(.cl-rsvp button,.cl-going,.cl-mego,.cs-act,.cl-addw,.cl-ask-btn,.cl-towall,.cl-rec,.cl-welc button):hover{background:var(--pop)!important;color:var(--pop-ink)!important}
+html.rd #v-club .cl-minst{font:700 12px/1.45 var(--mono);letter-spacing:.02em}
+html.rd #v-club .cl-minst.on{color:#1F7A4A}
+html[data-theme="dark"].rd #v-club .cl-minst.on{color:#6FD39B}
 html.rd #v-club .cl-next .cl-next-ic{display:none}
 html.rd #v-club .cl-recap h3,html.rd #v-club .cl-recap h4,html.rd #v-club .cl-sec>h2,html.rd #v-club .cl-sec>h3{font-family:var(--display);font-weight:400;text-transform:uppercase;letter-spacing:.01em}
 html.rd #v-club .cl-voc>*,html.rd #v-club .cl-rcard,html.rd #v-club .cl-ep,html.rd #v-club .cl-pod{border-radius:0!important}

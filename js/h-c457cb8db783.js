@@ -25,7 +25,7 @@
   function sched(f,wd){ return ((f&&f.info&&f.info.schedule)||[]).find(s=>s.wd===wd)||null; }
   function weekDates(week){ const [y,m,d]=week.split("-").map(Number); return i=>{ const x=new Date(y,m-1,d+i); return x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0"); }; }
   /* Nov 26 2026: the redesigned Home (065-redesign.js) reads the club's next class + this week's post from here */
-  window.__csClubNext=function(){ try{ const f=feed(); if(!f) return null; const ps=posts(f); if(!ps[0]) return null; const now=Date.now(); let c=classesOf(f,ps[0]).find(x=>now<=x.end.getTime());
+  window.__csClubNext=function(){ try{ const f=feed(); if(!f) return null; const ps=posts(f); if(!ps[0]) return null; const now=Date.now(); const sp=window.__csSpecials||{}; let c=classesOf(f,ps[0]).find(x=>now<=x.end.getTime()&&!(x.min&&sp[ps[0].week+"_"+x.wd]&&!sp[ps[0].week+"_"+x.wd].on));   /* skip a cancelled special class (Dec 7 2026) */
     /* Nov 27 2026 (Noa): after the week's last class (Friday afternoon to Monday's new post) the Home ticket was empty: fall back to the club's weekly schedule */
     if(!c){ const sch=(f.info&&f.info.schedule)||[]; for(let i=0;i<8&&!c;i++){ const iso=new Date(now+i*864e5).toLocaleDateString("en-CA",{timeZone:TZ}), wd=new Date(iso+"T12:00:00").getDay();
       sch.filter(s=>s.wd===wd).forEach(s=>{ if(c) return; const start=chileAt(iso,s.time||"20:00"), end=new Date(start.getTime()+(s.dur||90)*60000); if(now<=end.getTime()) c={start,end,name:s.name||"",title:"",zoom:s.zoom||"",ico:s.ico||""}; }); } }
@@ -43,8 +43,12 @@
     const live=now>=c.start.getTime()-10*60000&&now<=c.end.getTime(), past=now>c.end.getTime(), today=new Date(c.start).toDateString()===new Date(now).toDateString();
     return `<div class="cl-cls ${c.k}${past?" past":""}"><div class="cl-when"><b>${c.ico} ${esc(fd(c.date))}</b><span>${esc(timeTxt(c.start))}</span>${live?'<span class="cl-live">● Live now</span>':today&&!past?'<span class="cl-today">Today</span>':""}</div>
       <h3>${esc(c.name)}${c.title?`: ${esc(c.title)}`:""}</h3>${c.teaser?`<p>${esc(c.teaser)}</p>`:""}
-      <div class="cl-cact">${c.zoom&&!past?`<a class="cl-join" href="${esc(c.zoom)}" target="_blank" rel="noopener">${live?L("🎥 Join now","🎥 Entrar ahora"):"🎥 Zoom link"}</a>`:""}${rs&&!past?`<span class="cl-rsvp" data-rsvp="${esc(rs)}" data-wd="${c.wd}"></span>`:""}${past?planBtn(c.date,c.wd):""}</div></div>`;
+      <div class="cl-cact">${c.zoom&&!past?`<a class="cl-join" href="${esc(c.zoom)}" target="_blank" rel="noopener">${live?L("🎥 Join now","🎥 Entrar ahora"):"🎥 Zoom link"}</a>`:""}${rs&&!past?`<span class="cl-rsvp" data-rsvp="${esc(rs)}" data-wd="${c.wd}"${minA(c,rs)}></span>`:""}${past?planBtn(c.date,c.wd):""}</div></div>`;
   }
+  /* Dec 7 2026 (Noa): special classes ("min" in the weekly post) happen only if at least that many members tap "I'm going" before the cutoff ("cut" hours before, default 6).
+     015's RSVP painter shows the count and, after the cutoff, "It's on" or "Cancelled"; the pay helper decides once at the cutoff (clubStats/_specials) and messages everyone who signed up. */
+  const minA=(c,week)=>{ if(!(Number(c.min)>0)) return ""; const cut=new Date(c.start.getTime()-(Number(c.cut)||6)*3600000);
+    return ` data-min="${Number(c.min)}" data-cut="${cut.getTime()}" data-start="${c.start.getTime()}" data-key="${esc(week+"_"+c.wd)}" data-cutl="${esc(fd(c.date)+", "+timeTxt(cut))}"`; };
   function postHTML(f,p,now,head,cur){
     return `<article class="cl-post">${head?`<div class="cl-meta">${L("Week of","Semana del")} ${esc(fd(p.week))}</div>`:""}${p.title?`<h2>${esc(p.title)}</h2>`:""}${p.intro?`<p class="cl-intro">${esc(p.intro)}</p>`:""}
       ${(p.classes||[]).length?`<div class="cl-classes">${classesOf(f,p).map(c=>clsCard(c,now,cur?p.week:"")).join("")}</div>`:""}${p.closing?`<p class="cl-closing">${esc(p.closing)}</p>`:""}${recapHTML(p)}${chalHTML(p,cur)}</article>`;
@@ -286,7 +290,7 @@
     const live=now>=c.start.getTime()-10*60000, today=new Date(c.start).toDateString()===new Date(now).toDateString();
     return `<div class="cl-next ${c.k}"><div class="cl-next-k">${live?`<span class="cl-live">● ${L("Live now","En vivo")}</span>`:`⏭ ${L("Next class","Próxima clase")}${today?` · <b>${L("today","hoy")}</b>`:""}`}</div>
       <div class="cl-next-b"><span class="cl-next-ic" aria-hidden="true">${esc(c.ico)}</span><div><h3>${esc(c.name)}${c.title?`: ${esc(c.title)}`:""}</h3><span>${esc(fd(c.date))} · ${esc(timeTxt(c.start))}</span></div></div>
-      <div class="cl-cact">${c.zoom?`<a class="cl-join" href="${esc(c.zoom)}" target="_blank" rel="noopener">${live?L("🎥 Join now","🎥 Entrar ahora"):"🎥 Zoom link"}</a>`:""}<span class="cl-rsvp" data-rsvp="${esc(p.week)}" data-wd="${c.wd}"></span></div></div>`; }
+      <div class="cl-cact">${c.zoom?`<a class="cl-join" href="${esc(c.zoom)}" target="_blank" rel="noopener">${live?L("🎥 Join now","🎥 Entrar ahora"):"🎥 Zoom link"}</a>`:""}<span class="cl-rsvp" data-rsvp="${esc(p.week)}" data-wd="${c.wd}"${minA(c,p.week)}></span></div></div>`; }
   /* weekly schedule + useful links (shown under the calendar) */
   function linksHTML(f){ const info=f.info||{};
       const sc=(info.schedule||[]).slice().sort((a,b)=>((a.wd+6)%7)-((b.wd+6)%7));

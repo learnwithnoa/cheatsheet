@@ -495,6 +495,46 @@ async function skoolMoveNotify(env, force) {
   }
   return { sent, errors, skipped, pausedSent };   // counts only: the deploy log is public
 }
+// ---------- special club classes with a minimum number of sign-ups (Noa, Dec 7 2026) ----------
+// A class in the weekly post with "min" happens only if at least that many members tap "I'm going" before its cutoff ("cut" hours before, default 6).
+// Hourly (:07) after the cutoff this decides ONCE: saves it in clubStats/_specials (members' Hibi shows "It's on" / "Cancelled"),
+// sends a Hibi message from Noa to everyone who signed up, and lists those messages in Noa's 🔔 (t-mailsent). Noa's own "I'm going" doesn't count.
+function chileMs(iso, hm) {
+  const [y, m, d] = iso.split("-").map(Number), [h, mi] = String(hm || "20:00").split(":").map(Number), guess = Date.UTC(y, m - 1, d, h, mi);
+  const off = (t) => { const p = Object.fromEntries(new Intl.DateTimeFormat("en-US", { timeZone: "America/Santiago", hourCycle: "h23", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit" }).formatToParts(new Date(t)).map((x) => [x.type, x.value])); return Date.UTC(+p.year, +p.month - 1, +p.day, +p.hour % 24, +p.minute) - t; };
+  return guess - off(guess - off(guess));
+}
+async function specialsRun(env) {
+  const meta = (await getJ(env, TEACHER, "t-hubmeta")) || {}, posts = ((meta.clubFeed || {}).posts || []).slice(-2), now = Date.now();
+  const todo = [];
+  for (const p of posts) for (const c of p.classes || []) {
+    if (!(Number(c.min) > 0) || !/^\d{4}-\d\d-\d\d$/.test(c.date || "")) continue;
+    const start = chileMs(c.date, c.time || "20:00"), cut = start - (Number(c.cut) || 6) * 3600000;
+    if (now >= cut && now < start + 3 * 3600000) todo.push({ p, c, start, wd: new Date(c.date + "T12:00:00Z").getUTCDay() });
+  }
+  if (!todo.length) return { decided: 0 };
+  const doc = plain(await fs(env, "GET", "clubStats/_specials")) || {}; let st = {}; try { st = JSON.parse(doc.json || "{}") || {}; } catch (e) {}
+  const sentList = []; let decided = 0;
+  for (const { p, c, start, wd } of todo) {
+    const key = p.week + "_" + wd; if (st[key]) continue;
+    const r = await fs(env, "POST", FS + ":runQuery", { structuredQuery: { from: [{ collectionId: "clubVotes" }], where: { fieldFilter: { field: { fieldPath: "poll" }, op: "EQUAL", value: { stringValue: "r_" + p.week } } }, limit: 300 } });
+    const going = (r || []).filter((x) => x.document).map((x) => plain(x.document)).filter((v) => v.uid && v.uid !== TEACHER && String(v.opt || "").split(",").includes(String(wd)));
+    const on = going.length >= Number(c.min), title = [c.name, c.title].filter(Boolean).join(": ") || "the special class";
+    const hm = new Date(start).toLocaleTimeString("en-US", { timeZone: "America/Santiago", hour: "numeric", minute: "2-digit" });
+    st[key] = { on, n: going.length, min: Number(c.min), at: now }; decided++;
+    await patch(env, "clubStats/_specials", { json: JSON.stringify(st) });
+    for (const v of going) {
+      const first = String(v.name || "").split(/\s+/)[0] || "there";
+      const text = on
+        ? `Hi ${first}! 🎉 ${title} is ON: ${going.length} people signed up. See you ${longDate(c.date)} at ${hm} (Chile time). The Zoom link is on Hibi → Club → This week.`
+        : `Hi ${first}! Thanks for signing up for ${title}. 😕 This time fewer than ${c.min} people signed up, so it won't happen on ${longDate(c.date)}. We'll try again soon, and the regular classes are on as usual!`;
+      try { await noaMessage(env, v.uid, v.name, text); sentList.push({ uid: v.uid, name: v.name || "", from: "Noa", at: Date.now(), why: (on ? "Special class is on: " : "Special class cancelled: ") + title }); }
+      catch (e) { console.log("special message", e.message); }
+    }
+  }
+  if (sentList.length) { const cur = (await getJ(env, TEACHER, "t-mailsent")) || []; await setJ(env, TEACHER, "t-mailsent", sentList.concat(cur).slice(0, 100)); }
+  return { decided, messages: sentList.length };   // counts only: the deploy log is public
+}
 // what a club member who still pays on Skool will pay on Hibi (for the "Move your membership to Hibi" card)
 async function myPrice(env, req) {
   const me = await whoIs(env, req); if (!me) return json({ error: "Please sign in again." }, 401, req);
@@ -1275,6 +1315,6 @@ export default {
   },
   async scheduled(event, env, ctx) {
     if (event.cron === "37 * * * *") { ctx.waitUntil(payCheckBatch(env).catch((e) => logErr(env, "payment check", e.message))); return; }   // the daily payment check, a few members per hour
-    if (event.cron === "7 * * * *") { ctx.waitUntil(endTrials(env).catch((e) => logErr(env, "end trials", e.message)).then(() => promoRun(env)).catch((e) => logErr(env, "promo price", e.message))); return; }   // its own run = its own request budget
+    if (event.cron === "7 * * * *") { ctx.waitUntil(endTrials(env).catch((e) => logErr(env, "end trials", e.message)).then(() => promoRun(env)).catch((e) => logErr(env, "promo price", e.message)).then(() => specialsRun(env)).catch((e) => logErr(env, "special classes", e.message))); return; }   // its own run = its own request budget
     ctx.waitUntil(Promise.all([manualTrials(env).catch((e) => console.log("manual trials", e.message)).then(() => event.cron === "0 9 * * *" ? null : unreadMail(env).catch((e) => console.log("unread mail", e.message)).then(() => pendingSweep(env)).catch((e) => console.log("pending sweep", e.message)).then(() => skoolMoveNotify(env)).catch((e) => console.log("move notify", e.message)).then(() => calSync(env)).catch((e) => console.log("calendar", e.message))), ytFeed(env)])); },
 };
