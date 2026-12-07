@@ -2889,6 +2889,7 @@ html.cs-calm .cs-rxpal button{transition:none}
 .cl-minst.on{color:#2E8B57}
 .cl-minst.off{color:var(--muted,#777)}
 .cl-off .cl-join{display:none}
+.cl-wait{padding:40px 16px;text-align:center}.cl-wait-a{font-weight:700;margin-bottom:14px}
 .cl-sp{border:2px solid #E5533D!important}
 .cl-spbar{background:#1A1A1A;color:#F2D21B;font:800 12px/1.35 var(--body);letter-spacing:.04em;text-transform:uppercase;padding:7px 10px;margin:-2px 0 4px;border-radius:8px}
 .cl-sp .cl-going:not(.on){border-style:solid;border-width:2px;font-weight:900}

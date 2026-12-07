@@ -523,7 +523,7 @@ document.addEventListener("visibilitychange", () => {
 let hvTries = 0;
 async function loadHubView() {
   let v = null, failed = false;
-  if (user) { try { const d = await getDoc(doc(db, "users", user.uid, "data", "hub-view")); if (d.exists() && !d.data().deleted) v = JSON.parse(d.data().json || "null"); hvTries = 0; } catch (e) { failed = true; console.warn("hub view", e); } }
+  if (user) { try { const d = await Promise.race([getDoc(doc(db, "users", user.uid, "data", "hub-view")), new Promise((_, no) => setTimeout(() => no(new Error("hub view: no answer in 15 s")), 15000))]); if (d.exists() && !d.data().deleted) v = JSON.parse(d.data().json || "null"); hvTries = 0; } catch (e) { failed = true; console.warn("hub view", e); } }
   /* Dec 7 2026: a failed read (bad signal, a phone's App Check hiccup) used to lock the club for a member (Dakito saw "Members only").
      Now: keep this device's last copy, and try again a few times */
   if (failed) {

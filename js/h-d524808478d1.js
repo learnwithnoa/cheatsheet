@@ -338,9 +338,15 @@
   async function homeWall(){ const b=document.querySelector("#homeClub [data-hcwall]"); if(!b||!window.__clubSocial) return; const n=await window.__clubSocial.unread(); b.hidden=!n; b.textContent=`💬 ${n} new on the community wall →`;
     try{ const pid=window.__clubSocial.unreadPid&&window.__clubSocial.unreadPid(); if(pid) b.dataset.bgo=pid; else delete b.dataset.bgo; }catch(e){} }
   document.addEventListener("click",e=>{ if(e.target.closest("[data-hcwall]")){ tab="wall"; location.hash="#club"; setTimeout(render,0); } });
+  let waitT=0; function clubWait(){ if(box.querySelector(".cl-wait")) return; box.innerHTML=`<div class="cl-wait"><p class="cl-wait-a">⏳ ${L("Loading your club…","Cargando tu club…")}</p></div>`;
+    clearTimeout(waitT); waitT=setTimeout(()=>{ const w=box.querySelector(".cl-wait"); if(!w||window.__csClubKnown) return;
+      w.innerHTML=`<p class="cl-wait-a">📶 ${L("Hibi can’t reach your club right now. Your connection may be slow.","Hibi no logra cargar tu club ahora. Puede que tu conexión esté lenta.")}</p><button type="button" class="cl-going" data-clreload="1">↻ ${L("Try again","Intentar de nuevo")}</button>`; },12000); }
+  document.addEventListener("click",e=>{ if(e.target.closest("[data-clreload]")) location.reload(); });
   function render(){
     { const lede=document.querySelector("#v-club .lede"); if(lede) lede.hidden=!feed(); }
     nav(); const f=feed();
+    /* Dec 7 2026 (Belén, Dakito): signed in but the club hasn't loaded yet (slow or failing connection) = "loading", never the "Members only" page */
+    if(!f&&window.__csAuth===true&&!window.__csClubKnown&&!window.__csGuest&&!window.__csPreview){ clubWait(); return; }
     if(!f){ locked(); return; }
     const ps=posts(f), now=Date.now(), info=f.info||{};
     const nRec=recList(f).length, isNoa=window.__csFire&&window.__csFire.uid&&window.__csFire.uid()==="J8D2tjQmBaaA2QN730tSfSrjfm73"&&!window.__csPreview;
