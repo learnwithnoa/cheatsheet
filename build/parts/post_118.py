@@ -1,7 +1,7 @@
 # after ext patches: buddy.js cache version + What's new entry for the two new modules
 import sys, re
 p=sys.argv[1]; s=open(p,encoding="utf-8").read()
-s=re.sub(r'buddy\.js\?v=\d+','buddy.js?v=90',s)
+s=re.sub(r'buddy\.js\?v=\d+','buddy.js?v=91',s)
 a='const CHANGELOG=[\n'
 assert s.count(a)==1
 if '2026-1113-mods' not in s:
@@ -678,6 +678,18 @@ s=open(p,encoding="utf-8").read()
 if 'id:"2026-1205-boards"' not in s:
     s=s.replace(a,a+'''  {id:"2026-1205-boards", date:"December 5, 2026", aud:"club", title:"Live boards, new look", items:[
     ["🧩","Live boards match Hibi now","The live board from each club class (🧩 next to the class and its recording) has Hibi's new notebook look, the same one you see in class.","club"]
+  ]},
+''',1)
+    open(p,"w",encoding="utf-8").write(s)
+# Dec 7: three new grammar modules (short answers, articles, conditionals) + a "not get" stage in the verb get
+s=open(p,encoding="utf-8").read()
+if 'id:"2026-1207-mods"' not in s:
+    s=s.replace(a,a+'''  {id:"2026-1207-mods", date:"December 7, 2026", title:"Three new grammar modules", items:[
+    ["🙋","Short answers","<i>Do you like it?</i> → <b>Yes, I do</b> (not “Yes, I like”). <i>Did</i>, <i>have</i>, <i>can</i>, <i>will</i>… and in the ⭐ Advanced stage, <b>So do I</b> / <b>Neither can I</b>. In <b>Practice → Grammar</b>.","quiz"],
+    ["🅰️","Articles: a, an, the","<b>an hour</b>, <b>a university</b>, <b>the sun</b>, and the big one for Spanish speakers: <b>I love dogs</b> (not “the dogs”) when you talk in general.","quiz"],
+    ["🔀","Conditionals","All four: <i>If you heat ice, it melts</i> · <i>If it rains, I'll stay home</i> · <i>If I were you…</i> · <b>If I had studied, I would have passed</b>.","quiz"],
+    ["🎁","The verb get: when it's NOT get","A new stage: <b>reach</b> an agreement, <b>make</b> a decision, <b>take</b> advantage.","quiz"],
+    ["🪄","Six new toys","Finish each new module for a 🪀 yo-yo, a 🧸 teddy bear or a 🪄 magic wand for your study buddy, and pass its Advanced stage for a 🎲 dice, a 🪁 kite or a 🍀 four-leaf clover.",""]
   ]},
 ''',1)
     open(p,"w",encoding="utf-8").write(s)

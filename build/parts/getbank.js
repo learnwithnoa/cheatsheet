@@ -87,7 +87,21 @@ My boss ___ angry when we're late. (get)|gets|get,getting,to get|He / she → ge
 It's ___ late. Let's call it a day. (get)|getting|get,gets,to get|It's getting late = se está haciendo tarde.|It's getting late = se está haciendo tarde.
 I hope you ___ well soon! (get)|get/~feel|gets,getting,got|get well = mejorarse.|get well = mejorarse.
 `},
- {n:7, adv:true, t:"Advanced: get it done, get used to, have got", sub:"I got my car fixed · I'm getting used to it · I've got a headache", why:"B2: get + thing + past participle (someone does it for you), get used to + -ing, get + past participle (got fired), and have got = have.", es:"B2: get + cosa + participio (otra persona lo hace por ti), get used to + -ing, get + participio (got fired) y have got = have.", q:`
+ {n:7, t:"Not get: reach, make, take", sub:"reach an agreement · make a decision · take advantage", why:"Spanish speakers often use get where English uses another verb: reach an agreement / a goal (llegar a, lograr), make a decision / a mistake / progress / friends (tomar, cometer, hacer), take advantage / an exam / notes (aprovechar, dar, tomar). Added Dec 7 2026 from Francisco's classes.", es:"En español usamos “conseguir/tomar/hacer”, pero en inglés va otro verbo: reach an agreement (llegar a un acuerdo), make a decision (tomar una decisión), take advantage (aprovechar), take an exam (dar un examen).", q:`
+After two hours, we finally ___ an agreement. (llegar a)|reached/came to/~made|arrived,did,took|reach an agreement = llegar a un acuerdo. Not "arrive to an agreement".|reach an agreement = llegar a un acuerdo.
+I need to ___ a decision about the job offer. (decidir)|make/~take|get,do,have|make a decision = tomar una decisión.|make a decision = tomar una decisión (no "get a decision").
+You should ___ advantage of the sale this weekend. (aprovechar)|take|get,make,have|take advantage of = aprovechar.|take advantage of = aprovechar (no "get advantage").
+She finally ___ her goal of running 10 km. (lograr)|reached/achieved/met/hit|got,arrived,did|reach / achieve a goal = lograr una meta.|reach / achieve a goal = lograr una meta (no "get a goal").
+It's easy to ___ friends in the club. (hacer amigos)|make|get,do,win|make friends = hacer amigos.|make friends = hacer amigos (no "get friends").
+I'm ___ the IELTS exam in March. (dar un examen)|taking/~doing/~sitting|getting,giving,making|take an exam = dar un examen.|take an exam = dar un examen (no "give" ni "get").
+Everyone ___ mistakes when they speak a new language. (cometer)|makes|gets,does,has|make a mistake = cometer un error.|make a mistake = cometer un error.
+You've ___ a lot of progress this month! (avanzar)|made|got,done,taken|make progress = avanzar, progresar.|make progress = avanzar (no "get progress").
+It ___ me two hours to get here because of the traffic. (demorar)|took|got,made,had|It took me two hours = me demoré dos horas.|It took me two hours = me demoré dos horas.
+The temperature ___ 35 degrees yesterday. (llegar a)|reached/hit/~got to|got,arrived,made|reach / hit a number = llegar a esa cifra.|reach / hit = llegar a esa cifra (no "arrive").
+I need to ___ a quick call before the meeting. (hacer una llamada)|make|get,put,give|make a call = hacer una llamada.|make a call = hacer una llamada.
+Remember to ___ notes during the class. (tomar apuntes)|take/~make|get,do,have|take notes = tomar apuntes.|take notes = tomar apuntes.
+`},
+ {n:8, adv:true, t:"Advanced: get it done, get used to, have got", sub:"I got my car fixed · I'm getting used to it · I've got a headache", why:"B2: get + thing + past participle (someone does it for you), get used to + -ing, get + past participle (got fired), and have got = have.", es:"B2: get + cosa + participio (otra persona lo hace por ti), get used to + -ing, get + participio (got fired) y have got = have.", q:`
 I ___ my car fixed yesterday. (get, past)|got/~had|get,gets,getting|get + thing + fixed = a mechanic fixed it for me.|get + cosa + fixed = otra persona lo arregló.
 You should ___ your eyes checked. (get)|get/~have|make,do,take|get your eyes checked = que te revisen la vista.|get your eyes checked = que te revisen la vista.
 I'm slowly ___ used to driving on the left. (get)|getting|get,got,gets|getting used to = acostumbrándome.|getting used to = acostumbrándome.

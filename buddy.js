@@ -291,6 +291,9 @@ frog:{name:"Kero",species:"Frog",sub:"ribbit-ready",
     { id: "blocks", name: "Building blocks", ico: "🧱", slot: "toy", m: "wo", mt: "Word order and object pronouns" },
     { id: "umbrella", name: "Umbrella", ico: "☂️", slot: "toy", m: "pcc", mt: "Past continuous vs present perfect continuous" },
     { id: "balloon", name: "Balloon", ico: "🎈", slot: "toy", m: "get", mt: "The verb get" },
+    { id: "yoyo", name: "Yo-yo", ico: "🪀", slot: "toy", m: "sa", mt: "Short answers" },
+    { id: "teddy", name: "Teddy bear", ico: "🧸", slot: "toy", m: "art", mt: "Articles: a, an, the" },
+    { id: "wand", name: "Magic wand", ico: "🪄", slot: "toy", m: "cond", mt: "Conditionals" },
     /* weekly goal: done 4 weeks in a row */
     { id: "campfire", name: "Campfire", ico: "🔥", slot: "toy", wk: 4 },
     /* grammar modules: pass the ⭐ Advanced stage (every new module with an Advanced stage gets one: id, pixel art in T below) */
@@ -306,6 +309,9 @@ frog:{name:"Kero",species:"Frog",sub:"ribbit-ready",
     { id: "puzzle", name: "Puzzle piece", ico: "🧩", slot: "toy", ma: "wo", mt: "Word order and object pronouns" },
     { id: "stopwatch", name: "Stopwatch", ico: "⏱️", slot: "toy", ma: "pcc", mt: "Past continuous vs present perfect continuous" },
     { id: "giftbox", name: "Gift box", ico: "🎁", slot: "toy", ma: "get", mt: "The verb get" },
+    { id: "dice", name: "Dice", ico: "🎲", slot: "toy", ma: "sa", mt: "Short answers" },
+    { id: "kite", name: "Kite", ico: "🪁", slot: "toy", ma: "art", mt: "Articles: a, an, the" },
+    { id: "clover", name: "Four-leaf clover", ico: "🍀", slot: "toy", ma: "cond", mt: "Conditionals" },
     /* duels (any Hibi member): fighting gear */
     { id: "dbanner", name: "Duel banner", ico: "🚩", slot: "toy", dp: 1 },
     { id: "sword", name: "Wooden sword", ico: "🗡️", slot: "toy", dw: 1 },
@@ -501,6 +507,12 @@ frog:{name:"Kero",species:"Frog",sub:"ribbit-ready",
       stopwatch: [18, 22, [".kk.", "swws", "swks", ".ss."], { s: "#A7B0C0", w: "#FFFFFF", k: "#2E2E3A" }],
       balloon: [24, 2, [".rr.", "rwrr", "rrrr", ".rr.", "..k.", ".k..", "..k."], { r: "#E85D9C", w: "#FFD3E6", k: "#5A4632" }],
       giftbox: [22, 18, ["y..y", "rryr", "rryr", "rryr"], { r: "#3B6FD9", y: "#F5C842" }],
+      yoyo: [15, 9, ["..k.", "..k.", "..k.", ".rr.", "rwrr", ".rr."], { k: "#5A4632", r: "#E5533D", w: "#FFFFFF" }],
+      teddy: [12, 18, ["b..b", "bbbb", "bkkb", ".bb.", "bbbb", "b..b"], { b: "#A0703C", k: "#2E2E3A" }],
+      wand: [38, 8, ["y.w.", "wk..", "..k.", "...k"], { y: "#F5C842", w: "#FFF3A0", k: "#2E2E3A" }],
+      dice: [27, 23, ["wwww", "wkww", "wwkw", "wwww"], { w: "#FFFFFF", k: "#2E2E3A" }],
+      kite: [8, -6, ["..r..", ".ryr.", "ryyyr", ".ryr.", "..r..", "..k..", "...k."], { r: "#E5533D", y: "#F5C842", k: "#5A4632" }],
+      clover: [44, 22, ["g.g", "ggg", "g.g", ".k."], { g: "#3BA776", k: "#5A4632" }],
       rocket: [42, -6, [".w.", "www", "wbw", "www", "rwr", ".o."], { w: "#F4F1EA", b: "#6FB6F2", r: "#E5533D", o: "#F5C842" }],
       armour: [36, 15, [".sss.", "sSsSs", ".sss.", "sssss", ".s.s.", ".s.s.", "kkkkk"], { s: "#C3CCD6", S: "#7D8894", k: "#5A4632" }] };
     /* redesign: the room gets the same dithered shading as the buddies (checkered shadow on the floor and low on the walls) */
@@ -906,7 +918,7 @@ html.cs-calm .bd-z{animation:none;opacity:.8}
     return pick(opts)();
   }
   /* ---------- greetings: different every visit and a bit smart (welcome back, club days, Noa's recommendation, weekly goal…) ---------- */
-  const MODN = { ps: "Past simple", pp: "Present perfect", prs: "Present simple", ing: "Verb + -ing", th: "There is / there are", cou: "Could vs was able to", iq: "Indirect questions", fut: "Talking about the future", pcc: "Past continuous vs present perfect continuous", get: "The verb get", wo: "Word order and object pronouns", ed: "-ed endings", int: "Job interviews" };
+  const MODN = { ps: "Past simple", pp: "Present perfect", prs: "Present simple", ing: "Verb + -ing", th: "There is / there are", cou: "Could vs was able to", iq: "Indirect questions", fut: "Talking about the future", pcc: "Past continuous vs present perfect continuous", get: "The verb get", wo: "Word order and object pronouns", ed: "-ed endings", int: "Job interviews", sa: "Short answers", art: "Articles: a, an, the", cond: "Conditionals" };
   const lsj = k => { try { return JSON.parse(localStorage.getItem(k) || "null"); } catch (e) { return null; } };
   function greetLine(gapDays) {
     const fn = friendName(), N = fn ? " " + esc(fn) : "", pick = a => a[Math.floor(Math.random() * a.length)];

@@ -1286,6 +1286,9 @@ function todays5(){
 ⟦include:parts/futbank.js⟧
 ⟦include:parts/pccbank.js⟧
 ⟦include:parts/getbank.js⟧
+⟦include:parts/sabank.js⟧
+⟦include:parts/artbank.js⟧
+⟦include:parts/condbank.js⟧
 ⟦include:parts/wobank.js⟧
 ⟦include:parts/thbank.js⟧
 ⟦include:parts/intbank.js⟧
@@ -1308,6 +1311,9 @@ function todays5(){
     pcc:{id:"pcc",name:"Past continuous vs present perfect continuous",lname:"past continuous vs present perfect continuous",the:"",stages:PCC_STAGES,test:PCC_TEST,toy:"☂️ Umbrella",toyName:"Umbrella",ico:"🌧️"},
     get:{id:"get",name:"The verb get",lname:"the verb “get”",the:"",stages:GET_STAGES,test:GET_TEST,toy:"🎈 Balloon",toyName:"Balloon",ico:"🎁"},
     wo:{id:"wo",name:"Word order and object pronouns",lname:"word order and object pronouns",the:"",stages:WO_STAGES,test:WO_TEST,toy:"🧱 Building blocks",toyName:"Building blocks",ico:"🧱"},
+    sa:{id:"sa",name:"Short answers",lname:"short answers",the:"",stages:SA_STAGES,test:SA_TEST,toy:"🪀 Yo-yo",toyName:"Yo-yo",ico:"🙋"},
+    art:{id:"art",name:"Articles: a, an, the",lname:"articles",the:"",stages:ART_STAGES,test:ART_TEST,toy:"🧸 Teddy bear",toyName:"Teddy bear",ico:"🅰️"},
+    cond:{id:"cond",name:"Conditionals",lname:"conditionals",the:"",stages:COND_STAGES,test:COND_TEST,toy:"🪄 Magic wand",toyName:"Magic wand",ico:"🔀"},
     ed:{id:"ed",name:"-ed endings",lname:"-ed endings",stages:ED_STAGES,test:ED_TEST,toy:"🔔 Little bell",toyName:"Little bell",ico:"🔊"},
     /* English for Specific Purposes (Nov 21 2026): same stages engine, no buddy toy, lives in its own Practice section */
     int:{id:"int",name:"Job interviews",lname:"job interview English",the:"",stages:INT_STAGES,test:INT_TEST,esp:true,noToy:true,ico:"👔"}

@@ -1555,7 +1555,7 @@ def main():
         roles = {}
         for d in (http("GET", f"{BASE}/roles?pageSize=300", token=tok) or {}).get("documents", []):
             f = d.get("fields", {}); roles[d["name"].split("/")[-1]] = (f.get("lv") or {}).get("stringValue", "")
-        MODN = {"ps": "past simple", "pp": "present perfect", "prs": "present simple", "th": "there is / there are", "ing": "verb + -ing", "cou": "could vs was able to", "iq": "indirect questions", "fut": "talking about the future", "pcc": "past continuous vs present perfect continuous", "get": "the verb get", "wo": "word order and object pronouns", "ed": "-ed endings", "int": "job interviews"}
+        MODN = {"ps": "past simple", "pp": "present perfect", "prs": "present simple", "th": "there is / there are", "ing": "verb + -ing", "cou": "could vs was able to", "iq": "indirect questions", "fut": "talking about the future", "pcc": "past continuous vs present perfect continuous", "get": "the verb get", "wo": "word order and object pronouns", "ed": "-ed endings", "int": "job interviews", "sa": "short answers", "art": "articles: a, an, the", "cond": "conditionals"}
         out = []
         for d in users.get("documents", []):
             uid = d["name"].split("/")[-1]; f = d.get("fields", {}); g = lambda k: (f.get(k) or {}).get("stringValue", "")

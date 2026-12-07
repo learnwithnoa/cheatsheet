@@ -592,8 +592,16 @@ get: {
       ] },
     { h: { en: "5. Everyday expressions", es: "5. Expresiones de todos los días" }, stage: 5, key: true,
       ex: [["I don’t get it.", "No entiendo."], ["I’m getting ready.", "Me estoy preparando."], ["Let’s get started!", "¡Empecemos!"], ["I’ll get it! (the phone, the door)", "¡Yo contesto! / ¡Yo abro!"]] },
+    { h: { en: "7. When it’s NOT get: reach, make, take", es: "7. Cuando NO es get: reach, make, take" }, stage: 7, key: true,
+      table: [
+        [{ en: "reach", es: "llegar a, lograr" }, "reach an agreement · reach a goal", "We finally reached an agreement."],
+        [{ en: "make", es: "tomar, cometer, hacer" }, "make a decision · make a mistake · make progress · make friends", "I need to make a decision."],
+        [{ en: "take", es: "aprovechar, dar, tomar" }, "take advantage of · take an exam · take notes", "Take advantage of the sale!"]
+      ] },
     { h: { en: "Common mistakes", es: "Errores comunes" },
       mis: [
+        ["We got an agreement.", "We reached an agreement.", { en: "llegar a un acuerdo → reach an agreement.", es: "llegar a un acuerdo → reach an agreement." }],
+        ["I have to get a decision.", "I have to make a decision.", { en: "tomar una decisión → make a decision.", es: "tomar una decisión → make a decision." }],
         ["I getted a new phone.", "I got a new phone.", { en: "Past of get → got.", es: "Pasado de get → got." }],
         ["I got to home at 11.", "I got home at 11.", { en: "No to before home or there.", es: "Sin to antes de home o there." }],
         ["What time do you arrive to work?", "What time do you get to work?", { en: "get to work, or arrive AT work.", es: "get to work, o arrive AT work." }],
@@ -670,6 +678,137 @@ wo: {
     { h: { en: "Never, rarely, not only + question order", es: "Never, rarely, not only + orden de pregunta" },
       p: { en: "At the start of a sentence (formal or for emphasis), these words use question order.", es: "Al comienzo de una oración (formal o para dar énfasis), estas palabras usan el orden de pregunta." },
       ex: [["Never have I seen such a beautiful place.", "Nunca he visto un lugar tan lindo."], ["Rarely do I drink coffee after 6.", "Casi nunca tomo café después de las 6."]] }
+  ]
+}
+,
+sa: {
+  name: { en: "Short answers", es: "Respuestas cortas" },
+  basics: [
+    { h: { en: "What it is", es: "Qué es" },
+      p: { en: "In English we rarely answer with just <b>yes</b> or <b>no</b>: we add the subject and the <b>first verb of the question</b>. <i>Do you like it?</i> → <b>Yes, I do.</b> Spanish says “sí, me gusta”, so learners often say “Yes, I like”, which sounds wrong.",
+           es: "En inglés casi nunca respondemos solo <b>yes</b> o <b>no</b>: agregamos el sujeto y el <b>primer verbo de la pregunta</b>. <i>Do you like it?</i> → <b>Yes, I do.</b> En español decimos “sí, me gusta”, por eso muchos dicen “Yes, I like”, que suena mal." } },
+    { h: { en: "The rule", es: "La regla" }, stage: 1, key: true,
+      table: [
+        [{ en: "Are you…? / Is she…?", es: "Are you…? / Is she…?" }, "Yes, I am. · No, she isn’t.", "be → be"],
+        [{ en: "Do you…? / Does he…?", es: "Do you…? / Does he…?" }, "Yes, I do. · No, he doesn’t.", "do → do (not the verb)"],
+        [{ en: "Did you…?", es: "Did you…?" }, "Yes, I did. · No, I didn’t.", "did → did, for everybody"],
+        [{ en: "Have you…? / Can you…? / Will you…?", es: "Have you…? / Can you…? / Will you…?" }, "Yes, I have. · No, I can’t. · Yes, I will.", "repeat the first verb"]
+      ] },
+    { h: { en: "Don’t contract a YES", es: "No contraigas un SÍ" }, stage: 4, key: true,
+      p: { en: "In a yes short answer the verb is the last word, so it can’t be contracted: <b>Yes, I am</b> (not “Yes, I’m”), <b>Yes, I will</b> (not “Yes, I’ll”). In a no answer you can: <b>No, I’m not</b>, <b>No, it isn’t</b>.", es: "En un sí corto el verbo es la última palabra, así que no se contrae: <b>Yes, I am</b> (no “Yes, I’m”), <b>Yes, I will</b> (no “Yes, I’ll”). En un no sí se puede: <b>No, I’m not</b>, <b>No, it isn’t</b>." },
+      ex: [["Are you ready? Yes, I am.", "¿Estás listo? Sí."], ["Will you come? Yes, I will.", "¿Vas a venir? Sí."]] },
+    { h: { en: "Common mistakes", es: "Errores comunes" },
+      mis: [
+        ["Do you like coffee? Yes, I like.", "Yes, I do.", { en: "Answer with do, not with the verb.", es: "Se responde con do, no con el verbo." }],
+        ["Are you tired? Yes, I’m.", "Yes, I am.", { en: "Never contract a yes short answer.", es: "Un sí corto nunca se contrae." }],
+        ["Did you see it? Yes, I saw.", "Yes, I did.", { en: "Did → did.", es: "Did → did." }],
+        ["Does she know? No, she don’t.", "No, she doesn’t.", { en: "He / she / it → doesn’t.", es: "He / she / it → doesn’t." }]
+      ] },
+    { h: { en: "Quick check", es: "Prueba rápida" }, quiz: [
+        ["“Do you speak French?” “No, I ___.”", "don't", { en: "Do → No, I don’t.", es: "Do → No, I don’t." }],
+        ["“Did you call her?” “Yes, I ___.”", "did", { en: "Did → Yes, I did.", es: "Did → Yes, I did." }],
+        ["“Can you swim?” “Yes, I ___.”", "can", { en: "Can → Yes, I can.", es: "Can → Yes, I can." }]
+      ] }
+  ],
+  adv: [
+    { h: { en: "So do I / Neither do I", es: "So do I / Neither do I (yo también / yo tampoco)" },
+      p: { en: "Agree with <b>So + verb + I</b> after a positive sentence and <b>Neither + verb + I</b> after a negative one, using the same verb as the other person.", es: "Para estar de acuerdo usa <b>So + verbo + I</b> después de una oración positiva y <b>Neither + verbo + I</b> después de una negativa, con el mismo verbo de la otra persona." },
+      ex: [["I love coffee. So do I!", "Me encanta el café. ¡A mí también!"], ["I can’t swim. Neither can I.", "No sé nadar. Yo tampoco."], ["I went there. So did I.", "Fui. Yo también."]] },
+    { h: { en: "I think so / I hope not", es: "I think so / I hope not" },
+      p: { en: "<b>I think so</b> = creo que sí · <b>I don’t think so</b> = creo que no · <b>I hope so</b> / <b>I hope not</b> = espero que sí / que no.", es: "<b>I think so</b> = creo que sí · <b>I don’t think so</b> = creo que no · <b>I hope so</b> / <b>I hope not</b> = espero que sí / que no." } }
+  ]
+}
+,
+art: {
+  name: { en: "Articles: a, an, the", es: "Artículos: a, an, the" },
+  basics: [
+    { h: { en: "What it is", es: "Qué es" },
+      p: { en: "English has <b>a / an</b> (one of many, un / una) and <b>the</b> (the one we both know, el / la / los / las). The big difference with Spanish: for things <b>in general</b>, English uses <b>no article</b>: <i>I love dogs</i>, <i>Coffee is expensive</i>.",
+           es: "El inglés tiene <b>a / an</b> (uno cualquiera: un / una) y <b>the</b> (el que los dos conocemos: el / la / los / las). La gran diferencia con el español: para cosas <b>en general</b>, el inglés <b>no usa artículo</b>: <i>I love dogs</i>, <i>Coffee is expensive</i>." } },
+    { h: { en: "1. a or an: listen to the sound", es: "1. a o an: escucha el sonido" }, stage: 1, key: true,
+      p: { en: "<b>an</b> before a vowel <b>sound</b>, <b>a</b> before a consonant <b>sound</b>. It’s the sound, not the letter.", es: "<b>an</b> antes de un <b>sonido</b> de vocal, <b>a</b> antes de un <b>sonido</b> de consonante. Importa el sonido, no la letra." },
+      ex: [["an apple · an hour · an MBA", "la h de hour no suena"], ["a university · a European · a hotel", "university suena “you…”"]] },
+    { h: { en: "2. a / an or the", es: "2. a / an o the" }, stage: 2, key: true,
+      table: [
+        [{ en: "first time / one of many", es: "primera vez / uno cualquiera" }, "I have a dog.", "a / an"],
+        [{ en: "we know which one", es: "sabemos cuál" }, "The dog is called Max.", "the"],
+        [{ en: "the only one", es: "el único" }, "the sun · the president · the best", "the"]
+      ] },
+    { h: { en: "3. In general: no article", es: "3. En general: sin artículo" }, stage: 3, key: true,
+      p: { en: "Plurals and uncountable nouns <b>in general</b> take no article. Also languages, sports, meals and school subjects.", es: "Plurales e incontables <b>en general</b> van sin artículo. También idiomas, deportes, comidas del día y ramos." },
+      ex: [["I love dogs.", "Me encantan los perros."], ["Life is short.", "La vida es corta."], ["I have breakfast at 8.", "Tomo desayuno a las 8."]] },
+    { h: { en: "4. Places", es: "4. Lugares" }, stage: 4,
+      table: [
+        [{ en: "no the", es: "sin the" }, "Chile · Santiago · Lake Titicaca · Google", "most countries, cities, companies"],
+        [{ en: "the", es: "con the" }, "the US · the UK · the Netherlands", "States, Kingdom, plurals"],
+        [{ en: "the", es: "con the" }, "the Pacific · the Andes · the Amazon", "oceans, mountain ranges, rivers"],
+        [{ en: "no the", es: "sin the" }, "at home · at work · go to bed", "fixed expressions"]
+      ] },
+    { h: { en: "Common mistakes", es: "Errores comunes" },
+      mis: [
+        ["The life is beautiful.", "Life is beautiful.", { en: "In general → no the.", es: "En general → sin the." }],
+        ["I love the nature.", "I love nature.", { en: "In general → no the.", es: "En general → sin the." }],
+        ["She is teacher.", "She is a teacher.", { en: "Jobs need a / an.", es: "Las profesiones llevan a / an." }],
+        ["I waited a hour.", "I waited an hour.", { en: "The h is silent → an.", es: "La h no suena → an." }],
+        ["I'm going to the bed.", "I'm going to bed.", { en: "go to bed (no the).", es: "go to bed (sin the)." }]
+      ] },
+    { h: { en: "Quick check", es: "Prueba rápida" }, quiz: [
+        ["I waited for ___ hour.", "an", { en: "h silent → an.", es: "h muda → an." }],
+        ["___ sun is hot today.", "The", { en: "Only one → the.", es: "Uno solo → the." }],
+        ["She's ___ engineer.", "an", { en: "Job + vowel sound → an.", es: "Profesión + vocal → an." }]
+      ] }
+  ],
+  adv: [
+    { h: { en: "a = per, what a…!", es: "a = por, What a…!" },
+      ex: [["twice a week · $20 an hour · 2,000 pesos a kilo", "dos veces por semana · 20 dólares la hora"], ["What a beautiful day!", "¡Qué día más lindo!"]] },
+    { h: { en: "the + adjective, the only, the first", es: "the + adjetivo, the only, the first" },
+      ex: [["The rich should pay more.", "Los ricos deberían pagar más."], ["He's the only one who knows.", "Es el único que sabe."], ["the Smiths", "la familia Smith"]] },
+    { h: { en: "a few / a little vs few / little", es: "a few / a little vs few / little" },
+      p: { en: "<b>a few / a little</b> = some, enough (positive). <b>few / little</b> = not many, not much (negative).", es: "<b>a few / a little</b> = algunos, suficiente (positivo). <b>few / little</b> = pocos, poco (negativo)." } }
+  ]
+}
+,
+cond: {
+  name: { en: "Conditionals", es: "Condicionales" },
+  basics: [
+    { h: { en: "What it is", es: "Qué es" },
+      p: { en: "Conditionals are <b>if</b> sentences. The verb tenses tell how real the situation is: always true, possible in the future, imaginary now, or imaginary in the past.",
+           es: "Los condicionales son oraciones con <b>if</b>. Los tiempos verbales muestran qué tan real es la situación: siempre cierta, posible en el futuro, imaginaria ahora o imaginaria en el pasado." } },
+    { h: { en: "The four types", es: "Los cuatro tipos" }, stage: 1, key: true,
+      table: [
+        [{ en: "0 · always true", es: "0 · siempre cierto" }, "If you heat ice, it melts.", "if + present, present"],
+        [{ en: "1 · possible future", es: "1 · futuro posible" }, "If it rains, I’ll stay home.", "if + present, will"],
+        [{ en: "2 · imaginary now", es: "2 · imaginario ahora" }, "If I had money, I’d travel.", "if + past, would"],
+        [{ en: "3 · imaginary past", es: "3 · pasado imaginario" }, "If I had studied, I’d have passed.", "if + had done, would have done"]
+      ] },
+    { h: { en: "Never will after if", es: "Nunca will después de if" }, stage: 2, key: true,
+      p: { en: "After <b>if</b> use the present for the future: <b>If it rains</b> (not “if it will rain”). <b>will</b> goes in the other half.", es: "Después de <b>if</b> se usa presente para el futuro: <b>If it rains</b> (no “if it will rain”). <b>will</b> va en la otra parte." } },
+    { h: { en: "If I were you", es: "If I were you (si yo fuera tú)" }, stage: 3, key: true,
+      p: { en: "To give advice: <b>If I were you, I’d…</b> <b>were</b> is the classic form for everybody; <b>was</b> is OK in conversation.", es: "Para dar consejos: <b>If I were you, I’d…</b> <b>were</b> es lo clásico para todos; <b>was</b> se acepta al hablar." },
+      ex: [["If I were you, I’d take the job.", "Yo que tú, tomaría el trabajo."]] },
+    { h: { en: "3rd conditional: regrets and “what if”", es: "3er condicional: arrepentimientos y “qué hubiera pasado”" }, stage: 4, key: true,
+      p: { en: "The past can’t change, so we imagine it: <b>if + had + past participle</b>, <b>would have + past participle</b>. In speech: <i>If I’d known, I’d have come.</i>", es: "El pasado no se puede cambiar, así que lo imaginamos: <b>if + had + participio</b>, <b>would have + participio</b>. Hablando: <i>If I’d known, I’d have come.</i>" },
+      ex: [["If I had studied, I would have passed.", "Si hubiera estudiado, habría aprobado."], ["If you had told me, I would have helped you.", "Si me hubieras dicho, te habría ayudado."]] },
+    { h: { en: "Common mistakes", es: "Errores comunes" },
+      mis: [
+        ["If it will rain, I'll stay home.", "If it rains, I'll stay home.", { en: "No will after if.", es: "Sin will después de if." }],
+        ["If I would have money, I would travel.", "If I had money, I would travel.", { en: "No would after if.", es: "Sin would después de if." }],
+        ["If I would have known, I would have come.", "If I had known, I would have come.", { en: "After if → had + participle.", es: "Después de if → had + participio." }],
+        ["If I had studied, I would pass.", "If I had studied, I would have passed.", { en: "Imaginary past → would have passed.", es: "Pasado imaginario → would have passed." }]
+      ] },
+    { h: { en: "Quick check", es: "Prueba rápida" }, quiz: [
+        ["If it ___ tomorrow, I'll stay home. (rain)", "rains", { en: "After if → present.", es: "Después de if → presente." }],
+        ["If I ___ rich, I'd buy a boat. (be)", "were", { en: "Imaginary now → past.", es: "Imaginario ahora → pasado." }],
+        ["If I had known, I ___ you. (call)", "would have called", { en: "Imaginary past → would have + participle.", es: "Pasado imaginario → would have + participio." }]
+      ] }
+  ],
+  adv: [
+    { h: { en: "unless, as long as", es: "unless, as long as" },
+      ex: [["Unless you study, you won't pass.", "Si no estudias, no vas a aprobar."], ["You can go as long as you're back by 10.", "Puedes ir siempre que vuelvas antes de las 10."]] },
+    { h: { en: "I wish / If only", es: "I wish / If only (ojalá)" },
+      ex: [["I wish I had more time.", "Ojalá tuviera más tiempo."], ["I wish I hadn't said that.", "Ojalá no hubiera dicho eso."]] },
+    { h: { en: "Mixed conditionals", es: "Condicionales mixtos" },
+      p: { en: "Past cause, present result: <b>If I had taken that job, I would be in Madrid now.</b>", es: "Causa pasada, resultado ahora: <b>If I had taken that job, I would be in Madrid now.</b>" } }
   ]
 }
 });

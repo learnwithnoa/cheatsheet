@@ -3542,7 +3542,21 @@ My boss ___ angry when we're late. (get)|gets|get,getting,to get|He / she → ge
 It's ___ late. Let's call it a day. (get)|getting|get,gets,to get|It's getting late = se está haciendo tarde.|It's getting late = se está haciendo tarde.
 I hope you ___ well soon! (get)|get/~feel|gets,getting,got|get well = mejorarse.|get well = mejorarse.
 `},
- {n:7, adv:true, t:"Advanced: get it done, get used to, have got", sub:"I got my car fixed · I'm getting used to it · I've got a headache", why:"B2: get + thing + past participle (someone does it for you), get used to + -ing, get + past participle (got fired), and have got = have.", es:"B2: get + cosa + participio (otra persona lo hace por ti), get used to + -ing, get + participio (got fired) y have got = have.", q:`
+ {n:7, t:"Not get: reach, make, take", sub:"reach an agreement · make a decision · take advantage", why:"Spanish speakers often use get where English uses another verb: reach an agreement / a goal (llegar a, lograr), make a decision / a mistake / progress / friends (tomar, cometer, hacer), take advantage / an exam / notes (aprovechar, dar, tomar). Added Dec 7 2026 from Francisco's classes.", es:"En español usamos “conseguir/tomar/hacer”, pero en inglés va otro verbo: reach an agreement (llegar a un acuerdo), make a decision (tomar una decisión), take advantage (aprovechar), take an exam (dar un examen).", q:`
+After two hours, we finally ___ an agreement. (llegar a)|reached/came to/~made|arrived,did,took|reach an agreement = llegar a un acuerdo. Not "arrive to an agreement".|reach an agreement = llegar a un acuerdo.
+I need to ___ a decision about the job offer. (decidir)|make/~take|get,do,have|make a decision = tomar una decisión.|make a decision = tomar una decisión (no "get a decision").
+You should ___ advantage of the sale this weekend. (aprovechar)|take|get,make,have|take advantage of = aprovechar.|take advantage of = aprovechar (no "get advantage").
+She finally ___ her goal of running 10 km. (lograr)|reached/achieved/met/hit|got,arrived,did|reach / achieve a goal = lograr una meta.|reach / achieve a goal = lograr una meta (no "get a goal").
+It's easy to ___ friends in the club. (hacer amigos)|make|get,do,win|make friends = hacer amigos.|make friends = hacer amigos (no "get friends").
+I'm ___ the IELTS exam in March. (dar un examen)|taking/~doing/~sitting|getting,giving,making|take an exam = dar un examen.|take an exam = dar un examen (no "give" ni "get").
+Everyone ___ mistakes when they speak a new language. (cometer)|makes|gets,does,has|make a mistake = cometer un error.|make a mistake = cometer un error.
+You've ___ a lot of progress this month! (avanzar)|made|got,done,taken|make progress = avanzar, progresar.|make progress = avanzar (no "get progress").
+It ___ me two hours to get here because of the traffic. (demorar)|took|got,made,had|It took me two hours = me demoré dos horas.|It took me two hours = me demoré dos horas.
+The temperature ___ 35 degrees yesterday. (llegar a)|reached/hit/~got to|got,arrived,made|reach / hit a number = llegar a esa cifra.|reach / hit = llegar a esa cifra (no "arrive").
+I need to ___ a quick call before the meeting. (hacer una llamada)|make|get,put,give|make a call = hacer una llamada.|make a call = hacer una llamada.
+Remember to ___ notes during the class. (tomar apuntes)|take/~make|get,do,have|take notes = tomar apuntes.|take notes = tomar apuntes.
+`},
+ {n:8, adv:true, t:"Advanced: get it done, get used to, have got", sub:"I got my car fixed · I'm getting used to it · I've got a headache", why:"B2: get + thing + past participle (someone does it for you), get used to + -ing, get + past participle (got fired), and have got = have.", es:"B2: get + cosa + participio (otra persona lo hace por ti), get used to + -ing, get + participio (got fired) y have got = have.", q:`
 I ___ my car fixed yesterday. (get, past)|got/~had|get,gets,getting|get + thing + fixed = a mechanic fixed it for me.|get + cosa + fixed = otra persona lo arregló.
 You should ___ your eyes checked. (get)|get/~have|make,do,take|get your eyes checked = que te revisen la vista.|get your eyes checked = que te revisen la vista.
 I'm slowly ___ used to driving on the left. (get)|getting|get,got,gets|getting used to = acostumbrándome.|getting used to = acostumbrándome.
@@ -3587,6 +3601,370 @@ I ___ my hair cut yesterday. (get, past)|got/~had|get + thing + cut.
 I'm still ___ used to the new office. (get)|getting|getting used to = acostumbrándome.
 Has she ___ the job? (get)|got/gotten|has + got / gotten.
 `.trim().split("\n").map((l,i)=>{ const p=l.split("|").map(x=>x.trim()); return {id:"gett-"+i, st:0, q:p[0], a:p[1].split("/").map(x=>x.trim()), o:[], why:p[2], es:""}; });
+
+/* ---------- Short answers question bank (A2–B1, Spanish help on every question) ----------
+   same format as the other banks: sentence with ___ | right answer(s) / ... | 3 wrong options | why | Spanish hint
+   ~ = also correct English, but not the form this stage practices (never marked wrong)
+   5 core stages + the ⭐ Advanced one (idea from Bayron's classes; built Dec 7 2026) */
+const SA_STAGES=[
+ {n:1, t:"Be: Yes, I am / No, I'm not", sub:"Are you tired? Yes, I am · Is she here? No, she isn't", why:"Answer a be question with be: Yes, I am / No, I'm not. In a YES short answer, never contract: Yes, I am (not “Yes, I'm”).", es:"Respondes una pregunta con be usando be: Yes, I am / No, I'm not. En un SÍ corto nunca se contrae: Yes, I am (no “Yes, I'm”).", q:`
+"Are you from Chile?" "Yes, I ___."|am|'m,do,are|Short answer with be: Yes, I am. Never "Yes, I'm."|Respuesta corta con be: Yes, I am. Nunca "Yes, I'm."
+"Is she your sister?" "Yes, she ___."|is|does,are,'s|She → is. Never "Yes, she's."|She → is. Nunca "Yes, she's."
+"Is it cold outside?" "No, it ___."|isn't/is not/~'s not|doesn't,not,aren't|It → No, it isn't.|It → No, it isn't.
+"Are they at home?" "No, they ___."|aren't/are not/~'re not|don't,isn't,not|They → No, they aren't.|They → No, they aren't.
+"Are you tired?" "No, I'm ___."|not|no,isn't,don't|No, I'm not.|No, I'm not.
+"Is your boss nice?" "Yes, he ___."|is|does,are,has|He → is.|He → is.
+"Were you at the party?" "Yes, I ___."|was|were,did,am|Past of be: I → was.|Pasado de be: I → was.
+"Was the movie good?" "No, it ___."|wasn't/was not|didn't,weren't,isn't|Past → No, it wasn't.|Pasado → No, it wasn't.
+"Were they late?" "Yes, they ___."|were|was,did,are|They → were.|They → were.
+"Is this seat free?" "Yes, it ___."|is|does,has,are|It → is.|It → is.
+"Are we late?" "No, we ___."|aren't/are not/~'re not|don't,isn't,not|We → No, we aren't.|We → No, we aren't.
+"Am I right?" "Yes, you ___."|are|am,do,is|The answer uses you → you are.|La respuesta usa you → you are.
+`},
+ {n:2, t:"Present: Yes, I do / No, she doesn't", sub:"Do you like coffee? Yes, I do · Does he work here? No, he doesn't", why:"Answer a do / does question with do / does, not with the verb: Yes, I do (not “Yes, I like”). He / she / it → does / doesn't.", es:"Una pregunta con do / does se responde con do / does, no con el verbo: Yes, I do (no “Yes, I like”). He / she / it → does / doesn't.", q:`
+"Do you like coffee?" "Yes, I ___."|do|like,am,does|Repeat do, not the verb: Yes, I do.|Se repite do, no el verbo: Yes, I do.
+"Does she work here?" "Yes, she ___."|does|do,works,is|She → does.|She → does.
+"Do you speak French?" "No, I ___."|don't/do not|not,doesn't,am not|No, I don't.|No, I don't.
+"Does it rain a lot in Santiago?" "No, it ___."|doesn't/does not|don't,isn't,not|It → doesn't.|It → doesn't.
+"Do your parents live near you?" "Yes, they ___."|do|does,live,are|They → do.|They → do.
+"Does your brother play soccer?" "No, he ___."|doesn't/does not|don't,isn't,not plays|He → doesn't.|He → doesn't.
+"Do you have a car?" "Yes, I ___."|do|has,am,does|Do you have…? → Yes, I do.|Do you have…? → Yes, I do.
+"Do we need tickets?" "No, we ___."|don't/do not|doesn't,aren't,not|We → don't.|We → don't.
+"Does your phone work?" "Yes, it ___."|does|do,is,works|It → does.|It → does.
+"Do you understand?" "Yes, I ___."|do|understand,am,does|Yes, I do.|Yes, I do.
+"Does Ana know?" "No, she ___."|doesn't/does not|don't,isn't,knows not|She → doesn't.|She → doesn't.
+"Do they sell coffee here?" "Yes, they ___."|do|does,sell,are|They → do.|They → do.
+`},
+ {n:3, t:"Past: Yes, I did / No, we didn't", sub:"Did you see the game? Yes, I did · Did it work? No, it didn't", why:"Answer a did question with did / didn't, for everybody (I, you, he, she, they…). Not “Yes, I saw.”", es:"Una pregunta con did se responde con did / didn't, para todos (I, you, he, she, they…). No “Yes, I saw.”", q:`
+"Did you see the game?" "Yes, I ___."|did|saw,was,do|Past → Yes, I did.|Pasado → Yes, I did.
+"Did she call you?" "No, she ___."|didn't/did not|don't,wasn't,not|No, she didn't.|No, she didn't.
+"Did you have fun?" "Yes, we ___."|did|had,were,do|Yes, we did.|Yes, we did.
+"Did they win?" "No, they ___."|didn't/did not|weren't,don't,not|They → didn't.|They → didn't.
+"Did it hurt?" "Yes, it ___."|did|was,does,hurt|It → did.|It → did.
+"Did you finish the report?" "No, I ___. I'll do it tonight."|didn't/did not|don't,wasn't,not|No, I didn't.|No, I didn't.
+"Did he like the gift?" "Yes, he ___."|did|liked,was,does|Yes, he did.|Yes, he did.
+"Did you sleep well?" "No, I ___."|didn't/did not|don't,wasn't,not|No, I didn't.|No, I didn't.
+"Did your team lose?" "Yes, we ___. 3–0."|did|lost,were,do|Yes, we did.|Yes, we did.
+"Did you go out last night?" "No, I ___. I stayed home."|didn't/did not|don't,wasn't,not|No, I didn't.|No, I didn't.
+"Did they get married?" "Yes, they ___!"|did|got,were,do|Yes, they did.|Yes, they did.
+"Did it work?" "No, it ___."|didn't/did not|wasn't,doesn't,not|No, it didn't.|No, it didn't.
+`},
+ {n:4, t:"Have, can, will: Yes, I have / No, he can't", sub:"Have you been…? Yes, I have · Can you swim? Yes, I can · Will you come? Yes, I will", why:"Repeat the first verb of the question: have → have, can → can, will → will, should → should. Never contract in a YES answer: Yes, I will (not “Yes, I'll”).", es:"Repite el primer verbo de la pregunta: have → have, can → can, will → will, should → should. En un SÍ nunca se contrae: Yes, I will (no “Yes, I'll”).", q:`
+"Have you been to Peru?" "Yes, I ___."|have|did,am,been|Present perfect → Yes, I have.|Presente perfecto → Yes, I have.
+"Has she finished?" "No, she ___."|hasn't/has not|haven't,didn't,doesn't|She → hasn't.|She → hasn't.
+"Can you swim?" "Yes, I ___."|can|do,swim,am|Can → Yes, I can.|Can → Yes, I can.
+"Can he drive?" "No, he ___."|can't/cannot/~can not|doesn't,isn't,not|Can → No, he can't.|Can → No, he can't.
+"Will you be there?" "Yes, I ___."|will|'ll,am,do|Will → Yes, I will. Never "Yes, I'll."|Will → Yes, I will. Nunca "Yes, I'll."
+"Will it rain tomorrow?" "No, it ___."|won't/will not|doesn't,isn't,not|Will → No, it won't.|Will → No, it won't.
+"Have they arrived?" "Yes, they ___."|have|did,are,has|They → have.|They → have.
+"Can you help me?" "Yes, I ___."|can/~will/~could|do,am,does|Can → Yes, I can.|Can → Yes, I can.
+"Should I call her?" "Yes, you ___."|should|do,are,shall|Should → Yes, you should.|Should → Yes, you should.
+"Would you like some tea?" "Yes, I ___. Thanks!"|would/~'d love some|do,like,am|Would → Yes, I would.|Would → Yes, I would.
+"Has your sister got a car?" "No, she ___."|hasn't/has not|doesn't,haven't,isn't|Has… got → No, she hasn't.|Has… got → No, she hasn't.
+"Are you going to come?" "Yes, I ___."|am/~will|do,going,does|Are you going to…? → Yes, I am.|Are you going to…? → Yes, I am.
+`},
+ {n:5, t:"Real life mix", sub:"at work, with friends, in class", why:"Look at the first verb of the question and use it in the answer: Are…? → I am · Do…? → I do · Did…? → I did · Have…? → I have · Can…? → I can.", es:"Mira el primer verbo de la pregunta y úsalo en la respuesta: Are…? → I am · Do…? → I do · Did…? → I did · Have…? → I have · Can…? → I can.", q:`
+"Do you like pizza?" "Yes, I ___."|do|like,am,does|Not "Yes, I like." → Yes, I do.|No "Yes, I like." → Yes, I do.
+"Is your English getting better?" "Yes, it ___."|is|does,gets,has|Is…? → Yes, it is.|Is…? → Yes, it is.
+"Did you get my email?" "No, I ___."|didn't/did not|don't,wasn't,not|Did…? → No, I didn't.|Did…? → No, I didn't.
+"Have you ever been to Europe?" "No, I ___."|haven't/have not|didn't,don't,not|Have…? → No, I haven't.|Have…? → No, I haven't.
+"Can your kids speak English?" "Yes, they ___."|can|do,are,speak|Can…? → Yes, they can.|Can…? → Yes, they can.
+"Was it expensive?" "Yes, it ___."|was|did,were,is|Was…? → Yes, it was.|Was…? → Yes, it was.
+"Does your company use Zoom?" "Yes, it ___."|does/~do|is,uses,has|Does…? → Yes, it does.|Does…? → Yes, it does.
+"Will you call me later?" "Yes, I ___."|will|'ll,do,am|Will…? → Yes, I will.|Will…? → Yes, I will.
+"Are you coming to the club?" "Yes, I ___!"|am|do,'m,come|Are…? → Yes, I am.|Are…? → Yes, I am.
+"Do you know Laura?" "Yes, I ___."|do|know,am,does|Do…? → Yes, I do.|Do…? → Yes, I do.
+"Has the class started?" "No, it ___."|hasn't/has not|didn't,isn't,doesn't|Has…? → No, it hasn't.|Has…? → No, it hasn't.
+"Were you nervous?" "A little. Yes, I ___."|was|were,did,am|Were you…? → Yes, I was.|Were you…? → Yes, I was.
+`},
+ {n:6, adv:true, t:"Advanced: So do I, Neither can I, I think so", sub:"So do I · Neither have I · I hope not", why:"B1–B2: agree with So + verb + I (positive) or Neither + verb + I (negative), using the same verb as the other person. I think so / I hope not = creo que sí / espero que no.", es:"B1–B2: para decir “yo también” usa So + verbo + I (positivo) o Neither + verbo + I (negativo), con el mismo verbo que la otra persona. I think so / I hope not = creo que sí / espero que no.", q:`
+"I love coffee." "So ___ I!"|do|am,love,have|Present → So do I (yo también).|Presente → So do I (yo también).
+"I'm tired." "So ___ I."|am|do,'m,have|Be → So am I.|Be → So am I.
+"I don't like horror movies." "Neither ___ I."|do|don't,am,like|Neither + do (positive form!).|Neither + do (¡forma positiva!) = yo tampoco.
+"I can't swim." "Neither ___ I."|can|can't,do,am|Can → Neither can I.|Can → Neither can I.
+"I went to the concert." "So ___ I!"|did|went,was,do|Past → So did I.|Pasado → So did I.
+"I've never been to Japan." "Neither ___ I."|have|haven't,did,am|Have → Neither have I.|Have → Neither have I.
+"Is it going to rain?" "I think ___."|so|yes,it,that|I think so = creo que sí.|I think so = creo que sí.
+"Will the class be cancelled?" "I hope ___."|not|no,don't,isn't|I hope not = espero que no.|I hope not = espero que no.
+"I wasn't at the meeting." "Neither ___ I."|was|wasn't,did,were|Was → Neither was I.|Was → Neither was I.
+"She's from Chile." "So ___ her husband."|is|does,has,are|is → So is her husband.|is → So is her husband.
+"I'll be there at 8." "So ___ I."|will|am,do,'ll|Will → So will I.|Will → So will I.
+"Are they coming?" "I don't think ___."|so|yes,it,that|I don't think so = creo que no.|I don't think so = creo que no.
+`}
+];
+SA_STAGES.forEach(st=>{
+  st.items=st.q.trim().split("\n").map((l,i)=>{ const p=l.split("|").map(x=>x.trim()); return {id:"sa"+st.n+"-"+i, st:st.n, q:p[0], a:p[1].split("/").map(x=>x.trim()), o:(p[2]||"").split(",").map(x=>x.trim()).filter(Boolean), why:p[3]||st.why, es:p[4]||st.es}; });
+  delete st.q;
+});
+const SA_TEST=`
+"Are you hungry?" "Yes, I ___."|am|Be → Yes, I am (never "Yes, I'm").
+"Is he at work?" "No, he ___."|isn't/is not/~'s not|Be → No, he isn't.
+"Were you sick?" "Yes, I ___."|was|Past of be → Yes, I was.
+"Are they married?" "Yes, they ___."|are|They → are.
+"Do you live alone?" "No, I ___."|don't/do not|Do → No, I don't.
+"Does she like sushi?" "Yes, she ___."|does|She → does.
+"Do you like dogs?" "Yes, I ___."|do|Not "Yes, I like" → Yes, I do.
+"Does it work?" "No, it ___."|doesn't/does not|It → doesn't.
+"Did you call him?" "Yes, I ___."|did|Did → Yes, I did.
+"Did they come?" "No, they ___."|didn't/did not|Did → No, they didn't.
+"Did she pass?" "Yes, she ___!"|did|Did → Yes, she did.
+"Have you finished?" "Yes, I ___."|have|Have → Yes, I have.
+"Has he called?" "No, he ___."|hasn't/has not|Has → No, he hasn't.
+"Can you cook?" "Yes, I ___."|can|Can → Yes, I can.
+"Can she come?" "No, she ___."|can't/cannot/~can not|Can → No, she can't.
+"Will you be home?" "Yes, I ___."|will|Will → Yes, I will (never "Yes, I'll").
+"Will it be hard?" "No, it ___."|won't/will not|Will → No, it won't.
+"Should we wait?" "Yes, we ___."|should|Should → Yes, we should.
+"Was the class fun?" "Yes, it ___."|was|Was → Yes, it was.
+"Are you going to buy it?" "No, I'm ___."|not|Are you going to…? → No, I'm not.
+"I love this song." "So ___ I!"|do|So do I = yo también.
+"I can't cook." "Neither ___ I."|can|Neither can I = yo tampoco.
+"Is it true?" "I think ___."|so|I think so = creo que sí.
+"Will it rain?" "I hope ___."|not|I hope not = espero que no.
+`.trim().split("\n").map((l,i)=>{ const p=l.split("|").map(x=>x.trim()); return {id:"sat-"+i, st:0, q:p[0], a:p[1].split("/").map(x=>x.trim()), o:[], why:p[2], es:""}; });
+
+/* ---------- Articles question bank (A2–B2, Spanish help on every question) ----------
+   same format as the other banks: sentence with ___ | right answer(s) / ... | 3 wrong options | why | Spanish hint
+   Where "no article" is the answer, the blank takes the whole phrase (e.g. dogs vs the dogs), so there's always something to pick.
+   ~ = also correct English, but not the form this stage practices (never marked wrong)
+   5 core stages + the ⭐ Advanced one (idea from José Navarrete's classes; built Dec 7 2026) */
+const ART_STAGES=[
+ {n:1, t:"a or an: it's about the sound", sub:"an hour · a university · an MBA · a European", why:"an before a vowel SOUND (an apple, an hour: the h is silent), a before a consonant SOUND (a university, a European: they start with a “you” sound).", es:"an antes de un SONIDO de vocal (an apple, an hour: la h no suena), a antes de un SONIDO de consonante (a university, a European: empiezan con sonido “you”).", q:`
+I need ___, it's raining. (umbrella)|an umbrella|a umbrella,umbrella,an umbrellas|umbrella starts with a vowel sound → an.|umbrella empieza con sonido de vocal → an.
+She waited for ___. (hour)|an hour|a hour,hour,an hours|The h in hour is silent → an hour.|La h de hour no suena → an hour.
+He studies at ___ in Chile. (university)|a university|an university,university,a universities|university starts with a “you” sound → a.|university empieza con sonido “you” → a.
+It was ___! (amazing day)|an amazing day|a amazing day,amazing day,an amazing days|The word after an is amazing (vowel sound) → an.|La palabra después es amazing (vocal) → an.
+I'm ___. (engineer)|an engineer|a engineer,engineer,an engineers|Jobs take a / an: I'm an engineer.|Las profesiones llevan a / an: I'm an engineer.
+That's ___. (good idea)|a good idea|an good idea,good idea,a good ideas|The word after a is good (consonant) → a.|La palabra después es good (consonante) → a.
+She has ___. (MBA)|an MBA|a MBA,MBA,an MBAs|MBA sounds like “em-bee-ay” → an.|MBA suena “em-bi-ei” → an.
+We stayed in ___. (hotel)|a hotel|an hotel,hotel,a hotels|The h in hotel is pronounced → a.|La h de hotel suena → a.
+I'd like ___, please. (orange juice)|an orange juice/~orange juice/~some orange juice|a orange juice,a orange juices,an orange juices|orange starts with a vowel sound → an.|orange empieza con vocal → an.
+It's ___. (European problem)|a European problem|an European problem,European problem,a European problems|European starts with a “you” sound → a.|European empieza con sonido “you” → a.
+He's ___. (honest man)|an honest man|a honest man,honest man,an honest men|The h in honest is silent → an.|La h de honest no suena → an.
+Wait ___! (minute)|a minute|an minute,minute,a minutes|Wait a minute = espera un minuto.|Wait a minute = espera un minuto.
+`},
+ {n:2, t:"a / an or the", sub:"I have a dog. The dog is called Max.", why:"a / an = one of many, or the first time you mention it. the = we both know which one: the second time, the only one (the sun), or a specific one (the hotel you recommended).", es:"a / an = uno cualquiera, o la primera vez que lo mencionas. the = los dos sabemos cuál: la segunda vez, el único (the sun) o uno específico (the hotel you recommended).", q:`
+I have ___ dog and two cats.|a|the,an,these|First time you mention it → a.|Primera vez que lo mencionas → a.
+I have a dog and two cats. ___ dog is called Max.|The|A,An,These|Second time (we know which one) → the.|Segunda vez (ya sabemos cuál) → the.
+Can you close ___ door, please? It's cold.|the|a,an,these|We both know which door (this room) → the.|Los dos sabemos qué puerta → the.
+There's ___ new café near my house.|a|an,these,much|One new café (first mention) → a.|Un café nuevo (primera vez) → a.
+___ sun is very strong today.|The|A,An,These|There's only one sun → the.|Hay un solo sol → the.
+I watched ___ great movie last night.|a|an,these,much|One movie (first mention) → a.|Una película (primera vez) → a.
+What's ___ name of your hotel?|the|a,an,these|A specific name → the.|Un nombre específico → the.
+She's ___ best teacher in the school.|the|a,an,these|Superlative (the best) → the.|Superlativo (the best) → the.
+We went to ___ restaurant you recommended.|the|a,an,these|A specific one (the one you recommended) → the.|Uno específico (el que recomendaste) → the.
+Is there ___ bank near here?|a|an,these,much|Any bank (one of many) → a.|Cualquier banco → a.
+___ president of Chile lives in Santiago.|The|A,An,These|There's only one → the.|Hay uno solo → the.
+He works in ___ office in the city center.|an|a,these,much|office starts with a vowel sound → an.|office empieza con vocal → an.
+`},
+ {n:3, t:"Things in general: no article", sub:"I love dogs · Coffee is expensive · Music makes me happy", why:"To talk about things IN GENERAL, English uses no article: plural nouns (dogs, movies) and uncountable nouns (coffee, music, love). Spanish says “los perros”, “el café”: English doesn't.", es:"Para hablar de cosas EN GENERAL, el inglés no usa artículo: sustantivos en plural (dogs, movies) e incontables (coffee, music, love). El español dice “los perros”, “el café”: el inglés no.", q:`
+I love ___. (dogs, in general)|dogs|the dogs,a dogs,dog|In general → no the: I love dogs.|En general → sin the: I love dogs.
+___ is expensive in Santiago. (coffee, in general)|Coffee|The coffee,A coffee,Coffees|In general → no the.|En general → sin the.
+___ is good for your health. (exercise, in general)|Exercise|The exercise,An exercise,Exercises|In general → no the.|En general → sin the.
+I don't like ___. (horror movies, in general)|horror movies|the horror movies,a horror movies,horror movie|In general → no the.|En general → sin the.
+___ are smart animals. (cats, in general)|Cats|The cats,A cats,Cat|In general → no the.|En general → sin the.
+She speaks ___ very well. (English)|English|the English,an English,Englishes|Languages → no the.|Idiomas → sin the.
+I usually have ___ at 8. (breakfast)|breakfast|the breakfast,a breakfast,breakfasts|Meals → no the: have breakfast.|Comidas → sin the: have breakfast.
+___ makes people happy. (music, in general)|Music|The music,A music,Musics|In general → no the.|En general → sin the.
+We go to work by ___. (bus)|bus|the bus,a bus,buses|by + transport → no article: by bus.|by + transporte → sin artículo: by bus.
+I play ___ on Saturdays. (soccer)|soccer/football|the soccer,a soccer,soccers|Sports → no the.|Deportes → sin the.
+___ is my favorite subject. (history)|History|The history,A history,Histories|School subjects → no the.|Ramos del colegio → sin the.
+Kids need ___. (love)|love|the love,a love,loves|In general → no the.|En general → sin the.
+`},
+ {n:4, t:"Places: Chile, the US, at home, go to bed", sub:"in Chile · in the United States · at work · the Andes", why:"Most countries and cities: no the (Chile, Santiago). With the: countries with “States / Kingdom / Republic” or plurals (the US, the UK, the Netherlands), oceans, rivers and mountain ranges (the Pacific, the Andes). No the: at home, at work, go to bed.", es:"La mayoría de países y ciudades: sin the (Chile, Santiago). Con the: países con “States / Kingdom / Republic” o en plural (the US, the UK, the Netherlands), océanos, ríos y cordilleras (the Pacific, the Andes). Sin the: at home, at work, go to bed.", q:`
+I live in ___. (Chile)|Chile|the Chile,a Chile,Chiles|Most countries → no the.|La mayoría de los países → sin the.
+She moved to ___. (United States)|the United States/the US/the USA|United States,a United States,an United States|States → the United States.|States → the United States.
+What time do you go to ___? (bed)|bed|the bed,a bed,beds|go to bed = irse a dormir (no the).|go to bed = irse a dormir (sin the).
+I'm at ___ right now. (home)|home|the home,a home,homes|at home (no the).|at home (sin the).
+He's at ___ until 6. (work)|work|the work,a work,works|at work (no the).|at work (sin the).
+We climbed in ___ last year. (Andes)|the Andes|Andes,an Andes,a Andes|Mountain ranges → the.|Cordilleras → the.
+Have you been to ___? (Lake Titicaca)|Lake Titicaca|the Lake Titicaca,a Lake Titicaca,Lakes Titicaca|Lake + name → no the.|Lake + nombre → sin the.
+They swam in ___. (Pacific Ocean)|the Pacific Ocean/the Pacific|Pacific Ocean,a Pacific Ocean,an Pacific Ocean|Oceans → the.|Océanos → the.
+I'm going to ___ tomorrow. (Mendoza)|Mendoza|the Mendoza,a Mendoza,Mendozas|Cities → no the.|Ciudades → sin the.
+She studied at ___. (University of Chile)|the University of Chile|University of Chile,a University of Chile,an University of Chile|the University of + place → the.|the University of + lugar → the.
+I'd love to visit ___. (Netherlands)|the Netherlands|Netherlands,a Netherlands,an Netherlands|Plural country names → the.|Nombres de países en plural → the.
+He works at ___. (Google)|Google|the Google,a Google,Googles|Company names → no the.|Nombres de empresas → sin the.
+`},
+ {n:5, t:"Real life mix", sub:"at work, traveling, talking about people", why:"a / an = one of many or first mention · the = we know which one · no article = in general, names, most countries, at home / at work.", es:"a / an = uno cualquiera o primera vez · the = sabemos cuál · sin artículo = en general, nombres, la mayoría de países, at home / at work.", q:`
+My brother is ___. (doctor)|a doctor|doctor,an doctor,doctors|Jobs → a / an: He's a doctor.|Profesiones → a / an: He's a doctor.
+I play ___ in a band. (guitar)|the guitar/guitar|an guitar,a guitars,the guitars|Instruments → the guitar (US also: guitar).|Instrumentos → the guitar (en EE.UU. también guitar).
+Can you pass me ___? (salt, on the table)|the salt|salt,a salt,salts|We both know which salt → the.|Los dos sabemos cuál → the.
+I need ___ to fix this. (hour)|an hour|a hour,hour,the hours|The h is silent → an hour.|La h no suena → an hour.
+___ is getting more expensive. (food, in general)|Food|The food,A food,Foods|In general → no the.|En general → sin the.
+She lives in ___. (UK)|the UK|UK,a UK,an UK|the United Kingdom → the UK.|the United Kingdom → the UK.
+We had ___ great time!|a|the,an,these|have a great time = pasarlo increíble.|have a great time = pasarlo increíble.
+I'll see you at ___. (work)|work|the work,a work,works|at work (no the).|at work (sin the).
+Is there ___ ATM near here?|an|a,these,much|ATM sounds like “ay-tee-em” → an.|ATM suena “ei-ti-em” → an.
+This is ___ best pizza in town!|the|a,an,these|Superlative → the.|Superlativo → the.
+My daughter wants to be ___. (artist)|an artist|a artist,artist,artists|Jobs → a / an. artist (vowel) → an.|Profesiones → a / an. artist (vocal) → an.
+I love ___. (nature)|nature|the nature,a nature,natures|In general → no the (not “the nature”).|En general → sin the (no “the nature”).
+`},
+ {n:6, adv:true, t:"Advanced: what a…, the rich, a few vs few", sub:"What a day! · twice a week · the rich · a few friends", why:"B2: What a + noun! · a = per (twice a week, $20 an hour) · the + adjective = a group (the rich) · the only / the first · a few / a little = some (positive) · rivers → the · the + family name = the family.", es:"B2: What a + sustantivo! · a = por (twice a week, $20 an hour) · the + adjetivo = un grupo (the rich) · the only / the first · a few / a little = algunos (positivo) · ríos → the · the + apellido = la familia.", q:`
+What ___ beautiful day!|a|the,an,these|What a + noun! = ¡Qué día más lindo!|What a + sustantivo! = ¡Qué día más lindo!
+___ should pay more taxes. (rich people)|The rich|Rich,A rich,The riches|the + adjective = a group of people.|the + adjetivo = un grupo de personas.
+He's ___ only person who knows.|the|a,an,these|the only = el único.|the only = el único.
+I go to the gym twice ___ week.|a|the,an,these|twice a week = dos veces por semana.|twice a week = dos veces por semana.
+She earns $20 ___ hour.|an|a,these,much|an hour = por hora (h silent → an).|an hour = por hora (la h no suena → an).
+I have ___ few friends here, so I'm not lonely.|a|the,an,these|a few = some (positive). few = not many.|a few = algunos (positivo). few = pocos.
+There's ___ little milk left, enough for a coffee.|a|the,an,these|a little = some (positive).|a little = un poco (positivo).
+___ Amazon is the longest river in South America.|The|A,An,These|Rivers → the.|Ríos → the.
+He was ___ first to arrive.|the|a,an,these|the first = el primero.|the first = el primero.
+It's ___ honor to meet you.|an|a,these,much|The h in honor is silent → an.|La h de honor no suena → an.
+They're ___ Smiths, our new neighbors.|the|a,an,these|the + family name (plural) = the family.|the + apellido (plural) = la familia.
+How much is it ___ kilo?|a|an,these,much|a = per: 2,000 pesos a kilo.|a = por: 2.000 pesos el kilo.
+`}
+];
+ART_STAGES.forEach(st=>{
+  st.items=st.q.trim().split("\n").map((l,i)=>{ const p=l.split("|").map(x=>x.trim()); return {id:"art"+st.n+"-"+i, st:st.n, q:p[0], a:p[1].split("/").map(x=>x.trim()), o:(p[2]||"").split(",").map(x=>x.trim()).filter(Boolean), why:p[3]||st.why, es:p[4]||st.es}; });
+  delete st.q;
+});
+const ART_TEST=`
+I waited for ___. (hour)|an hour|The h is silent → an hour.
+She studies at ___. (university)|a university|“you” sound → a.
+I'd like ___. (apple)|an apple|Vowel sound → an.
+He's ___. (architect)|an architect|Jobs → a / an.
+I saw ___ dog in the park.|a|First mention → a.
+I saw a dog in the park. ___ dog was huge.|The|Second time → the.
+___ moon is beautiful tonight.|The|Only one → the.
+It's ___ best day of my life!|the|Superlative → the.
+I love ___. (cats, in general)|cats|In general → no the.
+___ is good for you. (fruit, in general)|Fruit|In general → no the.
+She speaks ___. (Portuguese)|Portuguese|Languages → no the.
+I go to work by ___. (car)|car|by car (no article).
+We had ___ at 1. (lunch)|lunch|Meals → no the.
+He lives in ___. (Peru)|Peru|Most countries → no the.
+They live in ___. (US)|the US|the United States → the US.
+I'm at ___. (home)|home|at home (no the).
+Let's go to ___. (bed)|bed|go to bed (no the).
+We swam in ___. (Atlantic)|the Atlantic|Oceans → the.
+Can you open ___? (window, in this room)|the window|We know which one → the.
+I play ___. (piano)|the piano/piano|Instruments → the piano.
+What ___ great idea!|a|What a + noun!
+I go swimming three times ___ week.|a|three times a week.
+He's ___ only one here.|the|the only.
+I love ___. (nature)|nature|In general → no the.
+`.trim().split("\n").map((l,i)=>{ const p=l.split("|").map(x=>x.trim()); return {id:"artt-"+i, st:0, q:p[0], a:p[1].split("/").map(x=>x.trim()), o:[], why:p[2], es:""}; });
+
+/* ---------- Conditionals question bank (B1–B2, Spanish help on every question) ----------
+   same format as the other banks: sentence with ___ | right answer(s) / ... | 3 wrong options | why | Spanish hint
+   ~ = also correct English, but not the form this stage practices (never marked wrong)
+   zero, first, second, third, a real-life mix + the ⭐ Advanced one (idea from Felipe Torres's classes: the 3rd conditional; Noa asked for all of them, Dec 7 2026) */
+const COND_STAGES=[
+ {n:1, t:"Zero: if you heat ice, it melts", sub:"facts and habits: if + present, present", why:"Zero conditional = things that are always true, or habits: if + present, present. (when works too).", es:"Condicional cero = cosas que siempre son ciertas o hábitos: if + presente, presente. (when también sirve).", q:`
+If you heat ice, it ___. (melt)|melts/~will melt|melt,melted,melting|Always true → if + present, present: it melts.|Siempre es cierto → if + presente, presente: it melts.
+If I drink coffee at night, I ___ sleep. (not / can)|can't/cannot/~can not|not can,don't can,no can|can → can't. Never "don't can".|can → can't. Nunca "don't can".
+Plants ___ if they don't get water. (die)|die/~will die|dies,died,dying|Plants → die (present).|Plants → die (presente).
+If my boss ___ angry, he shouts. (get)|gets|get,got,will get|He → gets (present).|He → gets (presente).
+If you ___ water to 100°C, it boils. (heat)|heat|heats,heated,will heat|If + present → heat.|If + presente → heat.
+When it ___, the streets get flooded. (rain)|rains|rain,rained,will rain|It → rains (present).|It → rains (presente).
+If you press this button, the machine ___. (start)|starts/~will start|start,started,starting|The machine → starts.|The machine → starts.
+If I ___ tired, I take a nap. (be)|am/'m/~get|is,are,was|I → am.|I → am.
+Babies cry if they ___ hungry. (be)|are/'re/~get|is,am,were|They → are.|They → are.
+If you mix red and blue, you ___ purple. (get)|get/~will get|gets,got,getting|You → get (present).|You → get (presente).
+My dog barks if someone ___ on the door. (knock)|knocks|knock,knocked,will knock|Someone → knocks.|Someone → knocks.
+If it ___ below zero, water freezes. (go)|goes/~drops/~gets|go,went,will go|It → goes (present).|It → goes (presente).
+`},
+ {n:2, t:"First: if it rains, I'll stay home", sub:"real future: if + present, will", why:"First conditional = a real possibility in the future: if + PRESENT, will + verb. Never “if it will rain”.", es:"Primer condicional = algo posible en el futuro: if + PRESENTE, will + verbo. Nunca “if it will rain”.", q:`
+If it rains tomorrow, I ___ at home. (stay)|'ll stay/will stay|stay,stayed,would stay|Result → will + verb.|Resultado → will + verbo.
+If you ___ now, you'll catch the bus. (leave)|leave|will leave,left,leaving|After if → present (not will).|Después de if → presente (no will).
+If she ___ the exam, she'll be so happy. (pass)|passes|pass,will pass,passed|After if → present: she passes.|Después de if → presente: she passes.
+I ___ you if I hear anything. (call)|'ll call/will call|call,called,would call|Result → will call.|Resultado → will call.
+If we don't hurry, we ___ late. (be)|'ll be/will be|are,were,would be|Result → will be.|Resultado → will be.
+If you ___ me, I'll help you. (help)|help|will help,helped,helps|After if → present.|Después de if → presente.
+What ___ you do if they say no?|will/~would|do,did,are|What will you do if…? (real possibility)|What will you do if…? (posibilidad real)
+If it ___ sunny, we'll go to the beach. (be)|is/'s|will be,was,be|After if → present: it is.|Después de if → presente: it is.
+He won't come if you ___ him. (not / invite)|don't invite/do not invite|won't invite,didn't invite,not invite|After if → present: don't invite.|Después de if → presente: don't invite.
+If I ___ time, I'll call you tonight. (have)|have|will have,had,has|After if → present.|Después de if → presente.
+You'll get better if you ___ every day. (practice)|practice/practise|will practice,practiced,practices|After if → present.|Después de if → presente.
+If they ___ the price, I'll buy it. (lower)|lower|will lower,lowered,lowers|After if → present.|Después de if → presente.
+`},
+ {n:3, t:"Second: if I had money, I would travel", sub:"imaginary now: if + past, would", why:"Second conditional = something imaginary or unlikely NOW: if + PAST, would + verb. If I were you = si yo fuera tú (were for everybody is the classic form; was is OK in conversation).", es:"Segundo condicional = algo imaginario o poco probable AHORA: if + PASADO, would + verbo. If I were you = si yo fuera tú (were para todos es lo clásico; was se acepta al hablar).", q:`
+If I ___ rich, I would travel the world. (be)|were/was|am,will be,would be|Imaginary → if + past: were.|Imaginario → if + pasado: were.
+If I had more time, I ___ more. (read)|would read/'d read|will read,read,had read|Result → would + verb.|Resultado → would + verbo.
+What would you do if you ___ the lottery? (win)|won|win,will win,would win|After if → past: won.|Después de if → pasado: won.
+If she ___ English, she could get that job. (speak)|spoke|speaks,will speak,would speak|After if → past: spoke.|Después de if → pasado: spoke.
+I ___ him if I were you. (call)|would call/'d call|will call,call,called|Advice → I would call him if I were you.|Consejo → I would call him if I were you.
+If we ___ a car, we wouldn't need the metro. (have)|had|have,will have,would have|After if → past: had.|Después de if → pasado: had.
+If I lived in London, I ___ to the theater every week. (go)|would go/'d go|will go,go,went|Result → would go.|Resultado → would go.
+She ___ happier if she changed jobs. (be)|would be/'d be|will be,is,was|Result → would be.|Resultado → would be.
+If it ___ so expensive, I'd buy it. (not / be)|weren't/wasn't/were not/was not|isn't,won't be,wouldn't be|After if → past: weren't.|Después de if → pasado: weren't.
+If you could live anywhere, where ___ you live?|would|will,do,did|Imaginary → would.|Imaginario → would.
+I wouldn't do that if I ___ you. (be)|were/~was|am,will be,would be|If I were you = si yo fuera tú.|If I were you = si yo fuera tú.
+If he ___ harder, he'd pass. (study)|studied|studies,will study,would study|After if → past: studied.|Después de if → pasado: studied.
+`},
+ {n:4, t:"Third: if I had studied, I would have passed", sub:"imaginary past: if + had done, would have done", why:"Third conditional = imagining a different PAST (it's too late to change it): if + HAD + past participle, WOULD HAVE + past participle.", es:"Tercer condicional = imaginar un PASADO distinto (ya no se puede cambiar): if + HAD + participio, WOULD HAVE + participio.", q:`
+If I had studied, I ___ the exam. (pass)|would have passed/'d have passed|would pass,will pass,had passed|Result → would have + participle.|Resultado → would have + participio.
+If she ___ earlier, she would have caught the bus. (leave)|had left/'d left|left,would leave,has left|After if → had + participle: had left.|Después de if → had + participio: had left.
+We ___ lost if we had taken a map. (not / get)|wouldn't have got/wouldn't have gotten/would not have got/would not have gotten|won't get,didn't get,wouldn't get|Result → wouldn't have + participle.|Resultado → wouldn't have + participio.
+If you ___ me, I would have helped you. (tell)|had told/'d told|told,would tell,have told|After if → had told.|Después de if → had told.
+What would you have done if you ___ the job? (lose)|had lost/'d lost|lost,would lose,have lost|After if → had lost.|Después de if → had lost.
+If it hadn't rained, we ___ to the beach. (go)|would have gone/'d have gone|would go,will go,had gone|Result → would have gone.|Resultado → would have gone.
+I ___ you if I had known you were in town. (call)|would have called/'d have called|would call,will call,had called|Result → would have called.|Resultado → would have called.
+If they ___ the ad, they wouldn't have come. (not / see)|hadn't seen/had not seen|didn't see,wouldn't see,haven't seen|After if → hadn't seen.|Después de if → hadn't seen.
+She would have been angry if she ___. (find out)|had found out/'d found out|found out,would find out,has found out|After if → had found out.|Después de if → had found out.
+If I hadn't missed the bus, I ___ late. (not / be)|wouldn't have been/would not have been|won't be,wasn't,hadn't been|Result → wouldn't have been.|Resultado → wouldn't have been.
+If he ___ harder, he would have passed. (study)|had studied/'d studied|studied,would study,has studied|After if → had studied.|Después de if → had studied.
+We ___ more if we had had more time. (see)|would have seen/'d have seen|would see,will see,had seen|Result → would have seen.|Resultado → would have seen.
+`},
+ {n:5, t:"Real life mix: which one?", sub:"always true · possible · imaginary now · imaginary past", why:"Always true → if + present, present. Possible future → if + present, will. Imaginary now → if + past, would. Imaginary past → if + had done, would have done.", es:"Siempre cierto → if + presente, presente. Futuro posible → if + presente, will. Imaginario ahora → if + pasado, would. Pasado imaginario → if + had + participio, would have + participio.", q:`
+If you ___ water, it boils at 100°C. (heat)|heat|heated,will heat,would heat|Always true → present.|Siempre cierto → presente.
+If it ___ tomorrow, we'll cancel the trip. (snow)|snows|snowed,will snow,would snow|Possible future → if + present.|Futuro posible → if + presente.
+If I ___ you, I'd take the job. (be)|were/~was|am,will be,had been|Advice → If I were you.|Consejo → If I were you.
+If I had known, I ___ you. (tell)|would have told/'d have told|would tell,will tell,told|Imaginary past → would have told.|Pasado imaginario → would have told.
+I ___ you a text when I arrive. (send)|'ll send/will send|send,would send,sent|Future → will send.|Futuro → will send.
+If she had more money, she ___ a house. (buy)|would buy/'d buy|will buy,buys,had bought|Imaginary now → would buy.|Imaginario ahora → would buy.
+If we ___ earlier, we wouldn't have missed the flight. (leave)|had left/'d left|left,leave,would leave|Imaginary past → had left.|Pasado imaginario → had left.
+Unless you hurry, you ___ the bus. (miss)|'ll miss/will miss|miss,would miss,missed|unless = if not → will.|unless = si no → will.
+If you ___ the red button, the alarm goes off. (press)|press|pressed,will press,would press|Always true → present.|Siempre cierto → presente.
+What ___ you do if you saw a ghost?|would|will,do,did|Imaginary → would.|Imaginario → would.
+If they ___ us, we would have come. (invite)|had invited/'d invited|invited,would invite,invite|Imaginary past → had invited.|Pasado imaginario → had invited.
+If I see her, I ___ her your message. (give)|'ll give/will give|give,would give,gave|Possible future → will give.|Futuro posible → will give.
+`},
+ {n:6, adv:true, t:"Advanced: unless, I wish, mixed conditionals", sub:"unless you study · I wish I had · If I had taken that job, I'd be…", why:"B2–C1: unless = if not · I wish + past (now) / had done (past) · mixed: if + had done, would + verb (past cause, present result) · Had I known = If I had known · as long as / provided = only if.", es:"B2–C1: unless = si no · I wish + pasado (ahora) / had + participio (pasado) · mixto: if + had + participio, would + verbo (causa pasada, resultado ahora) · Had I known = If I had known · as long as / provided = solo si.", q:`
+___ you study, you won't pass.|Unless|If,When,Without|unless = if not.|unless = si no.
+I wish I ___ more time. (have)|had|have,will have,would have|I wish + past = I'd like it now.|I wish + pasado = me gustaría ahora.
+I wish I ___ to the party last night. (go)|had gone/'d gone|went,would go,have gone|I wish + had done = a regret about the past.|I wish + had + participio = arrepentimiento del pasado.
+If I had taken that job, I ___ in Madrid now. (live)|would be living/'d be living/would live/'d live|will live,lived,would have lived|Mixed: past cause (had taken), present result (would live now).|Mixto: causa pasada, resultado ahora (would live now).
+If she weren't so shy, she ___ the presentation yesterday. (give)|would have given/'d have given|would give,will give,gave|Mixed: present cause, past result → would have given.|Mixto: causa presente, resultado pasado → would have given.
+___ I known, I would have come.|Had|If,Have,Would|Had I known = If I had known (formal).|Had I known = If I had known (formal).
+You can borrow my car ___ you drive carefully. (on condition that)|as long as/provided/providing/~if|unless,without,except|as long as = siempre que.|as long as = siempre que.
+If only I ___ his number! (know)|knew|know,will know,would know|If only + past = ojalá (now).|If only + pasado = ojalá (ahora).
+Should you need help, ___ me. (call)|call|calling,to call,called|Should you need… = If you need… (formal) → call me.|Should you need… = If you need… (formal).
+I'd rather you ___ here. (not / smoke)|didn't smoke/did not smoke|don't smoke,won't smoke,not smoke|I'd rather you + past.|I'd rather you + pasado.
+It's time we ___. (go)|went/~left|go,will go,going|It's time + past = ya es hora de.|It's time + pasado = ya es hora de.
+If it hadn't been for your help, I ___. (not / finish)|wouldn't have finished/would not have finished|won't finish,didn't finish,hadn't finished|Imaginary past → wouldn't have finished.|Pasado imaginario → wouldn't have finished.
+`}
+];
+COND_STAGES.forEach(st=>{
+  st.items=st.q.trim().split("\n").map((l,i)=>{ const p=l.split("|").map(x=>x.trim()); return {id:"cond"+st.n+"-"+i, st:st.n, q:p[0], a:p[1].split("/").map(x=>x.trim()), o:(p[2]||"").split(",").map(x=>x.trim()).filter(Boolean), why:p[3]||st.why, es:p[4]||st.es}; });
+  delete st.q;
+});
+const COND_TEST=`
+If you heat ice, it ___. (melt)|melts/~will melt|Always true → present.
+If I'm tired, I ___ a nap. (take)|take|Habit → present.
+If it rains, I ___ at home. (stay)|'ll stay/will stay|Possible future → will.
+If you ___ now, you'll be on time. (leave)|leave|After if → present.
+I'll call you if I ___ news. (get)|get|After if → present.
+If she ___ late, we'll start without her. (be)|is/'s|After if → present.
+If I ___ rich, I'd buy a boat. (be)|were/was|Imaginary now → past.
+If I had a car, I ___ to work. (drive)|would drive/'d drive|Imaginary now → would.
+What would you do if you ___ a million dollars? (have)|had|After if → past.
+If I were you, I ___ that. (not / do)|wouldn't do/would not do|Advice → wouldn't.
+If we ___ more time, we could visit more places. (have)|had|After if → past.
+If I had studied, I ___. (pass)|would have passed/'d have passed|Imaginary past → would have passed.
+If she ___ the bus, she would have arrived on time. (catch)|had caught/'d caught|After if → had + participle.
+We ___ if we had known. (come)|would have come/'d have come|Imaginary past → would have come.
+If you ___ me, I would have helped. (ask)|had asked/'d asked|After if → had asked.
+If they hadn't helped us, we ___. (not / finish)|wouldn't have finished/would not have finished|Imaginary past → wouldn't have finished.
+___ you hurry, you'll miss the train.|Unless|unless = if not.
+I wish I ___ taller. (be)|were/was|I wish + past.
+I wish I ___ that. (not / say)|hadn't said/had not said|Regret → I wish I hadn't said.
+If you mix yellow and blue, you ___ green. (get)|get/~will get|Always true → present.
+If it ___ tomorrow, we'll stay in. (rain)|rains|After if → present.
+She'd be happier if she ___ less. (work)|worked|After if → past.
+If I'd known about the party, I ___. (go)|would have gone/'d have gone|Imaginary past.
+If I hadn't met my wife, I ___ in Chile now. (not / live)|wouldn't live/wouldn't be living/would not live/would not be living|Mixed: past cause, present result.
+`.trim().split("\n").map((l,i)=>{ const p=l.split("|").map(x=>x.trim()); return {id:"condt-"+i, st:0, q:p[0], a:p[1].split("/").map(x=>x.trim()), o:[], why:p[2], es:""}; });
 
 /* ---------- Word order and object pronouns question bank (A2 to B1, Spanish help on every question) ----------
    same format as the other banks: sentence with ___ (hint) | right answer(s) / ... | 3 wrong options | why | Spanish hint
@@ -4070,6 +4448,9 @@ Since I joined the company, I ___ two promotions. (get)|have got/have gotten/'ve
     pcc:{id:"pcc",name:"Past continuous vs present perfect continuous",lname:"past continuous vs present perfect continuous",the:"",stages:PCC_STAGES,test:PCC_TEST,toy:"☂️ Umbrella",toyName:"Umbrella",ico:"🌧️"},
     get:{id:"get",name:"The verb get",lname:"the verb “get”",the:"",stages:GET_STAGES,test:GET_TEST,toy:"🎈 Balloon",toyName:"Balloon",ico:"🎁"},
     wo:{id:"wo",name:"Word order and object pronouns",lname:"word order and object pronouns",the:"",stages:WO_STAGES,test:WO_TEST,toy:"🧱 Building blocks",toyName:"Building blocks",ico:"🧱"},
+    sa:{id:"sa",name:"Short answers",lname:"short answers",the:"",stages:SA_STAGES,test:SA_TEST,toy:"🪀 Yo-yo",toyName:"Yo-yo",ico:"🙋"},
+    art:{id:"art",name:"Articles: a, an, the",lname:"articles",the:"",stages:ART_STAGES,test:ART_TEST,toy:"🧸 Teddy bear",toyName:"Teddy bear",ico:"🅰️"},
+    cond:{id:"cond",name:"Conditionals",lname:"conditionals",the:"",stages:COND_STAGES,test:COND_TEST,toy:"🪄 Magic wand",toyName:"Magic wand",ico:"🔀"},
     ed:{id:"ed",name:"-ed endings",lname:"-ed endings",stages:ED_STAGES,test:ED_TEST,toy:"🔔 Little bell",toyName:"Little bell",ico:"🔊"},
     /* English for Specific Purposes (Nov 21 2026): same stages engine, no buddy toy, lives in its own Practice section */
     int:{id:"int",name:"Job interviews",lname:"job interview English",the:"",stages:INT_STAGES,test:INT_TEST,esp:true,noToy:true,ico:"👔"}
@@ -5978,6 +6359,13 @@ document.addEventListener("click",e=>{ if(e.target.closest("[data-welcome]")) op
 /* ---------------- what's new (changelog) ---------------- */
 // Add new entries at the TOP. The popup shows the newest entry once to returning students.
 const CHANGELOG=[
+  {id:"2026-1207-mods", date:"December 7, 2026", title:"Three new grammar modules", items:[
+    ["🙋","Short answers","<i>Do you like it?</i> → <b>Yes, I do</b> (not “Yes, I like”). <i>Did</i>, <i>have</i>, <i>can</i>, <i>will</i>… and in the ⭐ Advanced stage, <b>So do I</b> / <b>Neither can I</b>. In <b>Practice → Grammar</b>.","quiz"],
+    ["🅰️","Articles: a, an, the","<b>an hour</b>, <b>a university</b>, <b>the sun</b>, and the big one for Spanish speakers: <b>I love dogs</b> (not “the dogs”) when you talk in general.","quiz"],
+    ["🔀","Conditionals","All four: <i>If you heat ice, it melts</i> · <i>If it rains, I'll stay home</i> · <i>If I were you…</i> · <b>If I had studied, I would have passed</b>.","quiz"],
+    ["🎁","The verb get: when it's NOT get","A new stage: <b>reach</b> an agreement, <b>make</b> a decision, <b>take</b> advantage.","quiz"],
+    ["🪄","Six new toys","Finish each new module for a 🪀 yo-yo, a 🧸 teddy bear or a 🪄 magic wand for your study buddy, and pass its Advanced stage for a 🎲 dice, a 🪁 kite or a 🍀 four-leaf clover.",""]
+  ]},
   {id:"2026-1205-boards", date:"December 5, 2026", aud:"club", title:"Live boards, new look", items:[
     ["🧩","Live boards match Hibi now","The live board from each club class (🧩 next to the class and its recording) has Hibi's new notebook look, the same one you see in class.","club"]
   ]},
