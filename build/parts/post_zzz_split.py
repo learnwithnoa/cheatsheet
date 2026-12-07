@@ -7,9 +7,31 @@ import sys, os, re, hashlib, glob
 path = sys.argv[1]
 root = os.path.dirname(os.path.abspath(path))
 s = open(path, encoding="utf-8").read()
-os.makedirs(os.path.join(root, "js"), exist_ok=True)
-out, i, keep = [], 0, set()
 MIN = 4000
+os.makedirs(os.path.join(root, "js"), exist_ok=True)
+os.makedirs(os.path.join(root, "css"), exist_ok=True)
+# Dec 7 2026: the big <style> blocks too (about 500 KB of CSS) -> css/s-<hash>.css, so phones keep them cached between updates.
+# Only plain top-level <style> tags; anything inside a <script> is skipped.
+keep_css, parts, i = set(), [], 0
+while True:
+    a_st = s.find("<style>", i); a_sc = s.find("<script", i)
+    if a_st < 0:
+        parts.append(s[i:]); break
+    if 0 <= a_sc < a_st:
+        e2 = s.lower().find("</script", a_sc); e2 = s.find(">", e2) + 1
+        parts.append(s[i:e2]); i = e2; continue
+    c2 = s.find("</style>", a_st); body = s[a_st + 7:c2]
+    parts.append(s[i:a_st])
+    if len(body) >= MIN:
+        body = re.sub(r'url\(\s*(["\']?)(img/|fonts/|icons?/)', r'url(\1../\2', body)   # relative to css/ now
+        h = hashlib.sha256(body.encode("utf-8")).hexdigest()[:12]; name = f"css/s-{h}.css"; fp = os.path.join(root, name)
+        if not os.path.exists(fp): open(fp, "w", encoding="utf-8").write(body)
+        keep_css.add(os.path.abspath(fp)); parts.append(f'<link rel="stylesheet" href="{name}">')
+    else:
+        parts.append(s[a_st:c2 + 8])
+    i = c2 + 8
+s = "".join(parts)
+out, i, keep = [], 0, set()
 while True:
     a = s.find("<script", i)
     if a < 0:
@@ -36,8 +58,8 @@ while True:
     i = end
 s2 = "".join(out)
 # the files from older builds are no longer used
-for f in glob.glob(os.path.join(root, "js", "h-*.js")) + glob.glob(os.path.join(root, "m-*.js")):
-    if os.path.abspath(f) not in keep:
+for f in glob.glob(os.path.join(root, "js", "h-*.js")) + glob.glob(os.path.join(root, "m-*.js")) + glob.glob(os.path.join(root, "css", "s-*.css")):
+    if os.path.abspath(f) not in keep and os.path.abspath(f) not in keep_css:
         os.remove(f)
 open(path, "w", encoding="utf-8").write(s2)
 print(f"split: index.html {len(s.encode())//1024} KB -> {len(s2.encode())//1024} KB, {len(keep)} cached pieces")
