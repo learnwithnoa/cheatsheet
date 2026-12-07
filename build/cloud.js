@@ -520,9 +520,19 @@ document.addEventListener("visibilitychange", () => {
 });
 
 /* ---------- private students: "My coaching" (read-only copy written by Noa's student hub) ---------- */
+let hvTries = 0;
 async function loadHubView() {
-  let v = null;
-  if (user) { try { const d = await getDoc(doc(db, "users", user.uid, "data", "hub-view")); if (d.exists() && !d.data().deleted) v = JSON.parse(d.data().json || "null"); } catch (e) { console.warn("hub view", e); } }
+  let v = null, failed = false;
+  if (user) { try { const d = await getDoc(doc(db, "users", user.uid, "data", "hub-view")); if (d.exists() && !d.data().deleted) v = JSON.parse(d.data().json || "null"); hvTries = 0; } catch (e) { failed = true; console.warn("hub view", e); } }
+  /* Dec 7 2026: a failed read (bad signal, a phone's App Check hiccup) used to lock the club for a member (Dakito saw "Members only").
+     Now: keep this device's last copy, and try again a few times */
+  if (failed) {
+    const again = hvTries < 4; if (again) { hvTries++; setTimeout(loadHubView, 4000 * hvTries); }
+    try { v = JSON.parse(localStorage.getItem("cs-hv-cache-" + user.uid) || "null"); } catch (e) {}
+    if (!v) { if (!again) setHubView(null); return; }   /* nothing saved here: wait for the next try (locked only after the last one fails) */
+    window.__csClub = v.club || null; window.__csHubView = !v.clubOnly ? v : null;
+    document.dispatchEvent(new CustomEvent("cs-club")); document.dispatchEvent(new CustomEvent("cs-hubview")); return;
+  }
   setHubView(v);
 }
 /* one private copy per person: private students get "My coaching" in it, club members get the club feed (club-only members get just that) */
