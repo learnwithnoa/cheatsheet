@@ -121,6 +121,23 @@
     const key=ev=>{ if(ev.key==="Escape") close(); };
     d.addEventListener("click",ev=>{ if(ev.target.closest("[data-pkx]")||ev.target===d) close(); });
     document.addEventListener("keydown",key); gate.appendChild(d); d.querySelector("[data-pkx]").focus(); });
+  /* Dec 7 2026 (Noa): the kickoff buttons open the cal.com booking as a pop-up on the page (cal.com "element click" embed) in Hibi's look;
+     if cal.com can't load, the button opens cal.com in a new tab like before. After booking: a short thank-you note on the page. */
+  let calReady=false, calAsked=false, calFailed=false;
+  function calLoad(){ if(calAsked) return; calAsked=true;
+    (function (C, A, L) { let p = function (a, ar) { a.q.push(ar); }; let d = C.document; C.Cal = C.Cal || function () { let cal = C.Cal; let ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; const sc=d.head.appendChild(d.createElement("script")); sc.src = A; sc.onload=()=>{ calReady=true; }; sc.onerror=()=>{ calFailed=true; }; cal.loaded = true; } if (ar[0] === L) { const api = function () { p(api, arguments); }; const namespace = ar[1]; api.q = api.q || []; if(typeof namespace === "string"){cal.ns[namespace] = cal.ns[namespace] || api;p(cal.ns[namespace], ar);p(cal, ["initNamespace", namespace]);} else p(cal, ar); return;} p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
+    Cal("init","kickoff",{origin:"https://app.cal.com"}); Cal.config=Cal.config||{}; Cal.config.forwardQueryParams=true;
+    Cal.ns.kickoff("on",{action:"bookingSuccessful",callback:()=>{ try{ const n=document.createElement("div"); n.className="lp-booked"; n.setAttribute("role","status");
+      n.textContent=L("Booked! Check your email for the details. See you at the kickoff ✨","Listo! Revisa tu correo con los detalles. Nos vemos en el kickoff ✨");
+      n.style.cssText="position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:2147483000;max-width:min(92vw,460px);background:#F2D21B;color:#17171A;border:2px solid #17171A;box-shadow:4px 4px 0 #17171A;padding:12px 18px;font:600 15px/1.35 Saira,system-ui,sans-serif;text-align:center";
+      document.body.appendChild(n); setTimeout(()=>n.remove(),9000); }catch(er){} }}); }
+  const calLook=()=>{ const dk=lpDark(); return { theme:dk?"dark":"light", hideEventTypeDetails:false, layout:"month_view",
+    cssVarsPerTheme:{ light:{"cal-brand":"#17171A","cal-brand-emphasis":"#F2D21B","cal-brand-text":"#F2D21B","cal-bg":"#F8F5EE","cal-bg-muted":"#EFEBE1","cal-border":"#17171A","cal-border-subtle":"#CFC9BC","cal-text":"#17171A","cal-text-emphasis":"#17171A","cal-radius":"0px","cal-radius-md":"0px","cal-radius-lg":"0px","cal-radius-full":"0px"},
+      dark:{"cal-brand":"#F2D21B","cal-brand-emphasis":"#F2D21B","cal-brand-text":"#17171A","cal-radius":"0px","cal-radius-md":"0px","cal-radius-lg":"0px","cal-radius-full":"0px"} } }; };
+  ["pointerover","touchstart","focusin"].forEach(ev=>document.addEventListener(ev,e=>{ if(e.target.closest&&e.target.closest("[data-lpcal]")) calLoad(); },{passive:true}));
+  document.addEventListener("click",e=>{ const b=e.target.closest("[data-lpcal]"); if(!b||e.metaKey||e.ctrlKey||e.shiftKey) return; if(calFailed) return; e.preventDefault(); calLoad();
+    try{ Cal.ns.kickoff("ui",calLook()); Cal.ns.kickoff("modal",{calLink:"learn-with-noa/kickoff",config:{layout:"month_view",useSlotsViewOnSmallScreen:"true",theme:lpDark()?"dark":"light"}}); }catch(er){ location.assign(BOOK_FORM); return; }
+    if(!calReady){ const t0=Date.now(), iv=setInterval(()=>{ if(calReady){ clearInterval(iv); return; } if(calFailed||Date.now()-t0>5000){ clearInterval(iv); location.assign(BOOK_FORM); } },250); } });
   document.addEventListener("click",e=>{ if(!e.target.closest("[data-lpmode]")||!gate) return; window.__lpSwap=lpDark()?"sun":"moon"; const t=lpDark()?"light":"dark";
     try{ localStorage.setItem("ncs-theme",t); }catch(er){} document.documentElement.setAttribute("data-theme",t); if(document.documentElement.classList.contains("rd")) document.documentElement.setAttribute("data-rdt",t==="dark"?"night":"light");
     const st=gate.scrollTop, det=gate.querySelector("#agNew"), op=det&&det.open; const cur=mode; mode=""; show(cur); gate.scrollTop=st; const d2=gate.querySelector("#agNew"); if(d2&&op) d2.open=true; });
@@ -160,7 +177,7 @@
         ${rule("⏳",L("Fixed deadlines","Plazos fijos"),L("Your time starts with your first booked class or, if you don’t book, automatically 7 days after paying. Packs aren’t extended (holidays, trips, work), so choose based on the time you really have.","Tu plazo empieza con tu primera clase agendada o, si no agendas, automáticamente 7 días después de pagar. Los packs no se extienden (vacaciones, viajes, trabajo), así que elige según tu tiempo real."))}
         ${rule("💳",L("Payments","Pagos"),L("In advance. When you renew, pay at least 48 h before your next class. CLP by bank transfer; USD by Global66, Payoneer or Remitly (international fees are on you). No refunds, and classes can’t be transferred.","Por adelantado. Al renovar, paga al menos 48 h antes de tu próxima clase. CLP por transferencia; USD por Global66, Payoneer o Remitly (las comisiones internacionales corren por tu cuenta). Sin reembolsos y las clases son intransferibles."))}
       </section>
-      <a class="lp-btn lp-amber pkx-cta" href="${BOOK_FORM}" target="_blank" rel="noopener">${L("Book your free 30-min kickoff","Agenda tu kickoff de 30 min gratis")}</a>
+      <a class="lp-btn lp-amber pkx-cta" href="${BOOK_FORM}" target="_blank" rel="noopener" data-lpcal>${L("Book your free 30-min kickoff","Agenda tu kickoff de 30 min gratis")}</a>
       <p class="pkx-ctas">${L("No commitment · we talk about your goals and your plan","Sin compromiso · conversamos sobre tus metas y tu plan")}</p>
     </div>`;
   }
@@ -182,7 +199,7 @@
       <div class="lp-hero-txt">
       <h1 id="agTitle">${L(`Speak English without <span class="lp-ul">freezing.</span>`,`Habla inglés sin <span class="lp-ul">congelarte.</span>`)}</h1>
       <p class="lp-lede">${L("I’m Noa, a native English speaker and coach from Florida, living in Santiago. 1:1 classes, a conversation club, and Hibi, my own app to practice a little every day.","Soy Noa, coach de inglés nativo de Florida y vivo en Santiago. Clases 1:1, un club de conversación y Hibi, mi propia app para practicar un poco cada día.")}</p>
-      <a class="lp-btn lp-amber" href="${BOOK_FORM}" target="_blank" rel="noopener">${L("Book a free 30-minute kickoff","Agenda tu kickoff gratis de 30 minutos")}</a>
+      <a class="lp-btn lp-amber" href="${BOOK_FORM}" target="_blank" rel="noopener" data-lpcal>${L("Book a free 30-minute kickoff","Agenda tu kickoff gratis de 30 minutos")}</a>
       <p class="lp-small">${L("For 1:1 classes. On Zoom, no cost, no commitment.","Para clases 1:1. Por Zoom, sin costo y sin compromiso.")}</p>
       <p class="lp-proof"><span class="lp-faces" aria-hidden="true"><img src="${IMG("mel")}" alt=""><img src="${IMG("kiki")}" alt=""><img src="${IMG("gia")}" alt=""><img src="${IMG("lau")}" alt=""></span>${L("Students in Chile and abroad","Estudiantes en Chile y otros países")}</p>
       </div>
@@ -204,7 +221,7 @@
         <p class="lp-for">${L("For a goal (a job interview, a move abroad, IELTS or TOEFL) or just to speak with more fluency and confidence. Beginners welcome.","Para una meta (una entrevista de trabajo, irte a vivir afuera, el IELTS o el TOEFL) o simplemente para hablar con más fluidez y seguridad. Desde nivel principiante.")}</p>
         <ul><li>${L("45-minute classes on Zoom, all recorded","Clases de 45 minutos por Zoom, todas grabadas")}</li><li>${L("Test prep for IELTS, TOEFL and other exams","Preparación para IELTS, TOEFL y otros exámenes")}</li><li>${L("A recap with exercises on Hibi after every class","Un resumen con ejercicios en Hibi después de cada clase")}</li><li>${L("A progress report every 3 weeks","Un reporte de progreso cada 3 semanas")}</li></ul>
         <div class="lp-wk lp-steps"><span class="d">1</span><span>📅 ${L("Free kickoff","Kickoff gratis")}</span><span class="t">30 min</span><span class="d">2</span><span>🎯 ${L("Your goal and your plan","Tu meta y tu plan")}</span><span class="t">${L("together","juntos")}</span><span class="d">3</span><span>🎓 ${L("Classes at your own times","Clases en tus horarios")}</span><span class="t">${L("Mon–Fri","lun–vie")}</span><span class="d">4</span><span>📱 ${L("Practice between classes","Práctica entre clases")}</span><span class="t">Hibi</span></div>
-        <a class="lp-btn lp-amber" href="${BOOK_FORM}" target="_blank" rel="noopener">${L("Book a free kickoff","Agenda tu kickoff gratis")}</a>
+        <a class="lp-btn lp-amber" href="${BOOK_FORM}" target="_blank" rel="noopener" data-lpcal>${L("Book a free kickoff","Agenda tu kickoff gratis")}</a>
         <p class="lp-price">${L("From $100.000 CLP / US$110 a month · 15% off your first pack if you join within 48 hours of your kickoff","Desde $100.000 CLP / US$110 al mes · 15% de descuento en tu primer pack si te inscribes dentro de 48 horas después del kickoff")} · <a href="${PRICES()}" target="_blank" rel="noopener" data-lppacks>${L("All packs","Ver packs")}</a></p></div>
       <div class="lp-prog lp-glass" style="--c:var(--lp-teal);--g:linear-gradient(90deg,#34D399,#0D9488)"><span class="lp-tag">NOA’S ENGLISH CLUB</span><h3>${L("Speak more, every week","Habla más, cada semana")}</h3>
         <p class="lp-for">${L("Live conversation classes on Zoom with people at your level (B1 to C1). Chile time.","Clases de conversación en vivo por Zoom con gente de tu nivel (B1 a C1). Hora de Chile.")}</p>
@@ -250,7 +267,7 @@
     </section>
 
     <section class="lp-end lp-glass"><h2>${L("Your first step is free","Tu primer paso es gratis")}</h2><p>${L("30 minutes on Zoom. Bring your goal, I’ll bring the plan.","30 minutos por Zoom. Tú traes tu meta, yo traigo el plan.")}</p>
-      <a class="lp-btn lp-amber" href="${BOOK_FORM}" target="_blank" rel="noopener">${L("Book a free kickoff","Agenda tu kickoff gratis")}</a></section>
+      <a class="lp-btn lp-amber" href="${BOOK_FORM}" target="_blank" rel="noopener" data-lpcal>${L("Book a free kickoff","Agenda tu kickoff gratis")}</a></section>
 
     <section class="lp-in lp-glass"><h2>${L("Already a student?","¿Ya eres estudiante?")}</h2><p>${L("Sign in with Google and pick up where you left off.","Entra con Google y sigue donde quedaste.")}</p>
       <button type="button" class="ag-btn lp-g" data-signin>${G}<span>${L("Continue with Google","Continuar con Google")}</span></button>
