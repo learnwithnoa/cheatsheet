@@ -24,6 +24,8 @@ head='''<!doctype html>
 <meta property="og:image" content="https://hibi.cl/img/lp/noa.jpg">
 <meta property="og:locale" content="es_CL">
 <meta name="twitter:card" content="summary_large_image">
+<!-- Cloudflare Web Analytics (Dec 7 2026; no cookies). Skipped in the teacher pages' top-bar frame (?tb=1) so it isn't counted twice. -->
+<script>if(!/[?&]tb=1/.test(location.search)){var s=document.createElement('script');s.type='module';s.src='https://static.cloudflareinsights.com/beacon.min.js';s.setAttribute('data-cf-beacon','{"token": "12c029f614dd42dd95ef2d431d6a284c"}');document.head.appendChild(s);}</script>
 <link rel="icon" href="favicon-32.png?v=3" sizes="32x32" type="image/png">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,-apple-system,"Segoe UI",sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
 </head>
