@@ -1,6 +1,54 @@
 {
   "days": [
     {
+      "date": "2026-12-07",
+      "by": "claude",
+      "items": [
+        {
+          "k": "celebrate",
+          "emoji": "🕯️",
+          "title": "Colombia glows on Little Candles Night",
+          "text": "Tonight Colombians light candles on sidewalks, balconies and windows for el Día de las Velitas. Families gather, make wishes and share treats like buñuelos and natilla. It's the cosy start of the whole Christmas season!",
+          "word": "make wishes",
+          "mean": "hope for something good and say it in your head or out loud",
+          "tr": "pedir deseos",
+          "es": "¡Esta noche Colombia enciende velitas en las veredas y ventanas, pide deseos y comparte buñuelos y natilla!",
+          "q": "What little tradition does your family have to start the end-of-year holidays?",
+          "link": "https://www.cartagenaexplorer.com/december-7-noche-de-las-velitas-colombia/",
+          "src": "Cartagena Explorer",
+          "kind": "read"
+        },
+        {
+          "k": "space",
+          "emoji": "🪐",
+          "title": "Spot shy Mercury before sunrise",
+          "text": "Calling all early birds: look east just before sunrise! Tiny Mercury is very low near the horizon, with a super-thin crescent Moon close by and bright Venus above. Tomorrow is New Moon, so enjoy the last sliver.",
+          "word": "early birds",
+          "mean": "people who get up very early in the morning",
+          "tr": "madrugadores",
+          "es": "¡Antes del amanecer, mira al este: Mercurio, una Luna finita y Venus brillan juntos!",
+          "q": "Are you an early bird or a night owl, and what do you like doing at that time?",
+          "link": "https://www.astronomy.com/the-sky-this-week/the-sky-this-week-from-december-4-to-11-2026/",
+          "src": "Astronomy",
+          "kind": "read"
+        },
+        {
+          "k": "good",
+          "emoji": "🏢",
+          "title": "A home with no heating and no AC",
+          "text": "In Lyon, France, a new apartment building stays between 22 and 26°C all year without heating or air conditioning. Thick brick walls, sunlight, people's body heat and windows that open by themselves do the job. Clever!",
+          "word": "by themselves",
+          "mean": "alone, without anyone helping or doing it",
+          "tr": "solas, por sí mismas",
+          "es": "¡En Lyon abrió un edificio que se mantiene entre 22 y 26 °C sin calefacción ni aire acondicionado!",
+          "q": "How do you keep your home cool in summer or warm in winter?",
+          "link": "https://www.euronews.com/2026/11/20/what-are-2226-buildings-and-why-dont-they-require-heating-or-ac",
+          "src": "Euronews",
+          "kind": "read"
+        }
+      ]
+    },
+    {
       "date": "2026-12-06",
       "by": "claude",
       "items": [
@@ -620,54 +668,6 @@
           "q": "If you had to cook a meal from random ingredients in your kitchen right now, what would you make?",
           "link": "https://www.goodgoodgood.co/articles/toronto-chef-food-bank-maddy-goldberg",
           "src": "Good Good Good",
-          "kind": "read"
-        }
-      ]
-    },
-    {
-      "date": "2026-11-23",
-      "by": "claude",
-      "items": [
-        {
-          "k": "celebrate",
-          "emoji": "🌀",
-          "title": "Today is Fibonacci Day!",
-          "text": "Why the 23rd? Because 11/23 gives 1, 1, 2, 3 — the start of a famous number pattern where each number is the sum of the two before it. You can find it in flowers, shells and even hurricanes.",
-          "word": "pattern",
-          "mean": "an order or design that repeats",
-          "tr": "patrón",
-          "es": "¡Hoy es el Día de Fibonacci! 11/23 son los primeros números de su famoso patrón: 1, 1, 2, 3…",
-          "q": "Where do you see patterns in your everyday life — in music, in nature, or in your routine?",
-          "link": "https://www.timeanddate.com/holidays/fun/fibonacci-day",
-          "src": "Time and Date",
-          "kind": "read"
-        },
-        {
-          "k": "space",
-          "emoji": "✨",
-          "title": "Mars meets a bright star this week",
-          "text": "Red Mars is passing very close to Regulus, the blue-white star in Leo. They are closest on Thursday, less than two degrees apart — about a finger's width at arm's length. Look late at night or before dawn: no telescope needed!",
-          "word": "at arm's length",
-          "mean": "as far from you as your arm can reach",
-          "tr": "a la distancia del brazo",
-          "es": "Esta semana Marte pasa muy cerca de la estrella Regulus; el jueves estarán casi juntos. ¡A simple vista!",
-          "q": "What is the last thing you remember seeing in the night sky, and who were you with?",
-          "link": "https://starwalk.space/en/news/night-sky-tonight",
-          "src": "Star Walk",
-          "kind": "read"
-        },
-        {
-          "k": "good",
-          "emoji": "🐋",
-          "title": "A drone caught a whale's breath",
-          "text": "A drone flew through the spray from a humpback whale's blowhole and caught its breath in a little dish. That was enough DNA to read the whale's whole genome! Scientists took 58 samples from 26 whales in Canada, without touching one.",
-          "word": "samples",
-          "mean": "small amounts of something collected to study",
-          "tr": "muestras",
-          "es": "Un dron atrapó el aliento de una ballena jorobada y así leyeron todo su ADN, ¡sin tocarla!",
-          "q": "If you could watch one wild animal up close for a day, which one would you choose and why?",
-          "link": "https://www.goodnewsnetwork.org/breath-of-whale-captured-via-drone-to-complete-genome-sequence/",
-          "src": "Good News Network",
           "kind": "read"
         }
       ]
