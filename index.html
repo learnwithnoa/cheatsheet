@@ -3,6 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Dec 7 2026 (LIGHT_REDIRECT): visitors who never signed in on this device get the light landing page (bienvenida.html, made by parts/post_zz_light.py),
+     so they don't download the whole app. Members, links with a #page or ?option, the installed app and Google's sign-in return all stay here. -->
+<script>(function(){try{if(window.top!==window)return;var p=location.pathname;if(!(p.slice(-1)==="/"||p.slice(-11)==="/index.html"))return;if(location.hash&&location.hash!=="#")return;
+var q=(location.search||"").slice(1).split("&").filter(function(x){return x&&!/^(utm_[a-z]+|fbclid|igshid|gclid|ref)=/.test(x);});if(q.length)return;
+if(localStorage.getItem("ncs-sync-uid")||localStorage.getItem("cs-full")==="1")return;if(sessionStorage.getItem("cs-guest")||sessionStorage.getItem("cs-viewas"))return;
+var ra=+sessionStorage.getItem("cs-redir-at")||0;if(Date.now()-ra<6e5)return;if((window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone)return;
+if(/^(localhost|127\.0\.0\.1)$/.test(location.hostname)&&localStorage.getItem("cs-test-light")!=="1")return;
+location.replace("bienvenida.html"+location.search);}catch(e){}})();</script>
 <meta name="description" content="Clases de inglés online 1:1 por Zoom y un club de conversación en grupos pequeños, con Noa, coach nativo de inglés en Santiago. Kickoff gratis de 30 minutos o 2 semanas gratis en el club.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://hibi.cl/">
@@ -5511,7 +5519,7 @@ document.addEventListener("click",e=>{ if(e.target.closest("#hdrWord")){ const f
 document.addEventListener("click",e=>{ const a=e.target.closest("a.brand"); if(!a||e.metaKey||e.ctrlKey||e.shiftKey) return; e.preventDefault(); e.stopPropagation(); try{ localStorage.setItem("eep-view","notes"); }catch(er){} history.replaceState(null,"",location.pathname); location.reload(); },true);
 </script>
 
-<script src="js/h-73b8b8fb951f.js"></script>
+<script src="js/h-cd8abbf7aa80.js"></script>
 
 <script>document.addEventListener("click",e=>{ const b=e.target.closest("[data-vsetgo]"); if(!b) return; e.preventDefault(); if(typeof window.csVocSet==="function") window.csVocSet(b.dataset.vsetgo); });</script>
 
@@ -6641,7 +6649,7 @@ document.addEventListener("click",e=>{ const a=e.target.closest("a.brand"); if(!
 <script src="js/h-befcf9ec973d.js"></script>
 <script>
 /* ---- a newer Hibi is online: refresh quietly when it's safe, or offer a button ---- */
-(function(){ const BUILD="20261207025050"; let hiddenAt=0, shown=false;
+(function(){ const BUILD="20261207030518"; let hiddenAt=0, shown=false;
   const busy=()=>!!(window.__csBusy&&window.__csBusy());
   async function latest(){ try{ const r=await fetch("version.json?t="+Date.now(),{cache:"no-store"}); if(!r.ok) return null; const j=await r.json(); return j&&j.v||null; }catch(e){ return null; } }
   function offer(){ if(shown) return; shown=true; const b=document.createElement("div"); b.className="cs-upd"; b.setAttribute("role","status");

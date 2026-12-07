@@ -61,7 +61,7 @@
     let es=true; try{ es=(localStorage.getItem("cs-gate-lang")||"es")!=="en"; }catch(e){}
     const T=(en,sp)=>g==="demo"&&es?sp:en;
     /* demo from the landing: no welcome tour / What's new pop-ups over the sample (Dec 7 2026) */
-    d.innerHTML=`<style>${g==="demo"?"#whatsnew,#wnBackdrop,#welcome,#wlBackdrop{display:none!important}":""}#guestBar{flex-wrap:nowrap!important}@media(max-width:560px){#guestBar .gb-ns{display:none}}#guestBar .gb-cta{all:unset;cursor:pointer;background:#F2D21B;color:#17171A;padding:4px 10px;font-weight:700;white-space:nowrap}</style><span>👀 ${g==="demo"?T("Sample student: 1:1 classes + the club","Estudiante de ejemplo: clases 1:1 + el club"):"Preview"+(g==="club"?": club member (sample week)":g==="private"?": private student (sample)":"")}<span class="gb-ns"> · ${T("nothing is saved","nada se guarda")}</span></span>${g==="demo"?`<a class="gb-cta" href="https://cal.com/learn-with-noa/kickoff" target="_blank" rel="noopener">${T("Book a kickoff","Agenda tu kickoff")}</a><a class="gb-cta gb-ns" href="./?prueba=1" data-gbtrial>${T("Try the club free","Prueba el club gratis")}</a>`:""}<button type="button" style="all:unset;cursor:pointer;background:rgba(255,255,255,.18);padding:4px 10px;border-radius:999px">${T("Exit","Salir")}</button>`;
+    d.innerHTML=`<style>${g==="demo"?"#whatsnew,#wnBackdrop,#welcome,#wlBackdrop{display:none!important}":""}#guestBar{flex-wrap:nowrap!important}@media(max-width:560px){#guestBar .gb-ns{display:none}}#guestBar .gb-cta{all:unset;cursor:pointer;background:#F2D21B;color:#17171A;padding:4px 10px;font-weight:700;white-space:nowrap}</style><span>👀 ${g==="demo"?T("Sample student: 1:1 classes + the club","Estudiante de ejemplo: clases 1:1 + el club"):"Preview"+(g==="club"?": club member (sample week)":g==="private"?": private student (sample)":"")}<span class="gb-ns"> · ${T("nothing is saved","nada se guarda")}</span></span>${g==="demo"?`<a class="gb-cta" href="https://cal.com/learn-with-noa/kickoff" target="_blank" rel="noopener">${T("Book a kickoff","Agenda tu kickoff")}</a><a class="gb-cta gb-ns" href="bienvenida.html?prueba=1" data-gbtrial>${T("Try the club free","Prueba el club gratis")}</a>`:""}<button type="button" style="all:unset;cursor:pointer;background:rgba(255,255,255,.18);padding:4px 10px;border-radius:999px">${T("Exit","Salir")}</button>`;
     const tr=d.querySelector("[data-gbtrial]"); if(tr) tr.onclick=()=>{ try{ sessionStorage.removeItem(K); }catch(e){} };
     d.querySelector("button").onclick=()=>{ try{ sessionStorage.removeItem(K); }catch(e){} location.reload(); }; document.body.prepend(d); };
   if(document.body) bar(); else document.addEventListener("DOMContentLoaded",bar);
@@ -135,6 +135,16 @@
     const past=hero&&hero.getBoundingClientRect().bottom<0, near=end&&end.getBoundingClientRect().top<innerHeight, form=document.querySelector("#agNew[open]");
     const on=!!(past&&!near&&!form); if(b.classList.contains("on")!==on){ b.classList.toggle("on",on); b.setAttribute("aria-hidden",on?"false":"true"); b.querySelectorAll("a,button").forEach(x=>x.tabIndex=on?0:-1); } },{capture:true,passive:true});
   try{ if(new URLSearchParams(location.search).get("prueba")==="1") setTimeout(()=>{ const b=document.querySelector("[data-agjoin]"); if(b) b.click(); },900); }catch(e){}
+  /* Dec 7 2026: "Entrar a Hibi" on the light landing page (bienvenida.html) comes here with ?entrar=1: start Google sign-in straight away
+     (full-page sign-in, no tap needed). Where Hibi uses the Google window instead (Mac Safari, or this browser needed it before), a tap is
+     needed, so it just shows the landing with its sign-in button. */
+  try{ if(new URLSearchParams(location.search).get("entrar")==="1"){ history.replaceState(null,"",location.pathname+location.hash);
+    let pop=false; try{ pop=localStorage.getItem("cs-auth-popup")==="1"; }catch(er){} const ua=navigator.userAgent||"";
+    pop=pop||(/Macintosh/.test(ua)&&/Safari/.test(ua)&&!/Chrome|Chromium|Edg|Firefox/.test(ua)&&!(navigator.maxTouchPoints>1));
+    let done=false; const go=e=>{ if(done||!e||!e.detail||e.detail.signedIn) { done=true; return; } done=true;
+      if(pop){ const b=gate&&gate.querySelector(".lp-g[data-signin]"); if(b) b.scrollIntoView({block:"center"}); return; }
+      const b=document.createElement("button"); b.hidden=true; b.setAttribute("data-signin",""); document.body.appendChild(b); b.click(); b.remove(); };
+    window.addEventListener("cs-auth",go); if(window.__csAuth===false) go({detail:{signedIn:false}}); } }catch(e){}
   window.addEventListener("cs-auth",e=>{ if(e.detail&&e.detail.signedIn) document.title="Hibi 日々"; });   /* the long title is for Google; students see "Hibi 日々" */
   /* Dec 7 2026 (Noa): the kickoff buttons open the cal.com booking as a pop-up on the page (cal.com "element click" embed) in Hibi's look;
      if cal.com can't load, the button opens cal.com in a new tab like before. After booking: a short thank-you note on the page. */

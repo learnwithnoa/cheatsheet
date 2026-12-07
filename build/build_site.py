@@ -16,6 +16,14 @@ head='''<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Dec 7 2026 (LIGHT_REDIRECT): visitors who never signed in on this device get the light landing page (bienvenida.html, made by parts/post_zz_light.py),
+     so they don't download the whole app. Members, links with a #page or ?option, the installed app and Google's sign-in return all stay here. -->
+<script>(function(){try{if(window.top!==window)return;var p=location.pathname;if(!(p.slice(-1)==="/"||p.slice(-11)==="/index.html"))return;if(location.hash&&location.hash!=="#")return;
+var q=(location.search||"").slice(1).split("&").filter(function(x){return x&&!/^(utm_[a-z]+|fbclid|igshid|gclid|ref)=/.test(x);});if(q.length)return;
+if(localStorage.getItem("ncs-sync-uid")||localStorage.getItem("cs-full")==="1")return;if(sessionStorage.getItem("cs-guest")||sessionStorage.getItem("cs-viewas"))return;
+var ra=+sessionStorage.getItem("cs-redir-at")||0;if(Date.now()-ra<6e5)return;if((window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone)return;
+if(/^(localhost|127\\.0\\.0\\.1)$/.test(location.hostname)&&localStorage.getItem("cs-test-light")!=="1")return;
+location.replace("bienvenida.html"+location.search);}catch(e){}})();</script>
 <meta name="description" content="Clases de inglés online 1:1 por Zoom y un club de conversación en grupos pequeños, con Noa, coach nativo de inglés en Santiago. Kickoff gratis de 30 minutos o 2 semanas gratis en el club.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://hibi.cl/">
