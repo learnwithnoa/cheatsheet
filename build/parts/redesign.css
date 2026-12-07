@@ -1350,3 +1350,25 @@ html.rd .lp.lp-dark .ag-form :is(input,textarea,select){background:transparent!i
 html.rd .lp .ag-new.ag-trial>summary{list-style:none}html.rd .lp .ag-new.ag-trial>summary::-webkit-details-marker{display:none}
 html.rd .lp.lp-dark .ag-form :is(input,textarea,select){border:1.5px solid rgba(239,235,225,.55)!important}
 html.rd .lp .ag-new.ag-trial>summary::before,html.rd .lp .ag-new.ag-trial>summary::marker{content:""!important;display:none!important}
+/* ---- Dec 7 2026 (Noa): landing v2: results ribbon, how it works, Instagram DM line, "See Hibi inside", phone sticky bar, intro video ---- */
+html.rd .lp .lp-dm{margin:10px 0 0;font-size:14px}html.rd .lp .lp-dm a{color:inherit;text-decoration:underline;text-underline-offset:3px;opacity:.85}
+html.rd .lp .lp-wins{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:14px auto 0;max-width:980px;padding:0 16px}
+html.rd .lp .lp-win{border:1.5px solid currentColor;padding:6px 10px;font-size:13.5px;line-height:1.25;background:var(--lp-glass2,transparent)}
+html.rd .lp .lp-win b{font-family:"Space Mono",monospace;font-weight:700;margin-right:6px;background:#F2D21B;color:#17171A;padding:0 4px}
+html.rd .lp .lp-how3{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;counter-reset:h}
+html.rd .lp .lp-how3 li{counter-increment:h;border:2px dashed currentColor;padding:16px 16px 14px;display:flex;flex-direction:column;gap:6px;position:relative}
+html.rd .lp .lp-how3 li::before{content:"0" counter(h);font:700 13px "Space Mono",monospace;background:#17171A;color:#F2D21B;align-self:flex-start;padding:2px 7px}
+html.rd .lp.lp-dark .lp-how3 li::before{background:#F2D21B;color:#17171A}
+html.rd .lp .lp-how3 b{font-size:19px}html.rd .lp .lp-how3 span{font-size:15px;line-height:1.4;opacity:.9}
+@media (max-width:700px){html.rd .lp .lp-how3{grid-template-columns:1fr}}
+html.rd .lp .lp-demo{display:flex;flex-direction:column;align-items:center;gap:8px;margin:18px 0 0;text-align:center}html.rd .lp .lp-demo small{opacity:.75;font-size:13px}
+html.rd .lp .lp-ghost{background:transparent!important;color:inherit!important;border:2px solid currentColor!important;box-shadow:4px 4px 0 #F2D21B!important}
+html.rd .lp .lp-sticky{display:none}
+@media (max-width:700px){html.rd .lp .lp-sticky{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:60;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));background:var(--lp-bg,#EFEBE1);border-top:2px solid #17171A;transform:translateY(110%);transition:transform .25s ease}
+  html.rd .lp.lp-dark .lp-sticky{background:#17171A;border-top-color:#F2D21B}
+  html.rd .lp .lp-sticky.on{transform:none}
+  html.rd .lp .lp-sticky>*{all:unset;box-sizing:border-box;flex:1;text-align:center;padding:11px 8px;font:700 13px/1.1 "Space Mono",monospace;text-transform:uppercase;cursor:pointer}
+  html.rd .lp .lp-st-a{background:#F2D21B;color:#17171A;border:2px solid #17171A}html.rd .lp .lp-st-b{border:2px solid currentColor}}
+@media (prefers-reduced-motion:reduce){html.rd .lp .lp-sticky{transition:none}}
+html.rd .lp .lp-play{all:unset;cursor:pointer;position:absolute;left:50%;bottom:-14px;transform:translateX(-50%);background:#17171A;color:#F2D21B;font:700 13px "Space Mono",monospace;text-transform:uppercase;padding:8px 12px;white-space:nowrap;box-shadow:3px 3px 0 #F2D21B;display:flex;gap:8px;align-items:center}
+.lp-vid{position:fixed;inset:0;z-index:2147483000;background:rgba(0,0,0,.8);display:grid;place-items:center;padding:16px}.lp-vid video{max-width:min(92vw,420px);max-height:86vh;border:2px solid #F2D21B}.lp-vid button{position:absolute;top:14px;right:14px;all:unset;cursor:pointer;color:#fff;font-size:26px;position:absolute}

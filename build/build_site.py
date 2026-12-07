@@ -16,7 +16,14 @@ head='''<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Your English Cheat Sheet: verb tenses, irregular verbs, grammar, your words and class notes, by Learn with Noa.">
+<meta name="description" content="Clases de inglés online 1:1 por Zoom y un club de conversación en grupos pequeños, con Noa, coach nativo de inglés en Santiago. Kickoff gratis de 30 minutos o 2 semanas gratis en el club.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://hibi.cl/">
+<meta property="og:title" content="Habla inglés sin congelarte · Clases 1:1 y club de conversación con Noa">
+<meta property="og:description" content="Clases 1:1 por Zoom, un club de conversación (B1–C1) y Hibi, una app para practicar un poco cada día. Kickoff gratis o 2 semanas gratis en el club.">
+<meta property="og:image" content="https://hibi.cl/img/lp/noa.jpg">
+<meta property="og:locale" content="es_CL">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon-32.png?v=3" sizes="32x32" type="image/png">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,-apple-system,"Segoe UI",sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
 </head>

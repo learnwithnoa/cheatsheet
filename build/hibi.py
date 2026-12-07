@@ -2,7 +2,7 @@
 import re
 KJ = '<b class="kj" lang="ja">日々</b>'
 PAIRS = [
-  ('<title>Cheat Sheet</title>', '<title>Hibi 日々</title>'),
+  ('<title>Cheat Sheet</title>', '<title>Clases de inglés online 1:1 y club de conversación · Noa · Hibi 日々</title>'),   # Dec 7 2026: for Google; signed in, the tab becomes "Hibi 日々" (012)
   ('<meta name="apple-mobile-web-app-title" content="Cheat Sheet">', '<meta name="apple-mobile-web-app-title" content="Hibi">'),
   ('aria-label="Cheat Sheet, go to Home"><small>Learn with Noa</small><span>Cheat Sheet</span>', 'aria-label="Hibi, go to Home"><i class="brand-row"><span>Hibi</span>' + KJ + '<small class="brand-tag">day by day</small></i>'),
   ('<div>Cheat Sheet · by Learn with Noa</div>', '<div>Hibi ' + KJ + ' · by Noa</div>'),
