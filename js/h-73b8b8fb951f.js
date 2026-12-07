@@ -104,7 +104,6 @@
   const IMG=n=>new URL("img/lp/"+n+".jpg",document.baseURI).href;
   const IG="https://instagram.com/learnwithnoa";
   const IG_DM="https://ig.me/m/learnwithnoa";   /* Dec 7 2026: "rather write first?" opens a DM with Noa on Instagram */
-  const INTRO_VIDEO="";   /* Dec 7 2026: Noa's 30–60 s intro video (an .mp4 in img/lp/); empty = the play button on his photo stays hidden */
   const DEMO="?guest=hb7k2q&as=demo#coaching";   /* the sample student with 1:1 classes + the club, read-only */
   /* light by default (Noa, Nov 24 2026); dark only if this device already chose a dark Hibi theme, or the visitor taps 🌙 */
   /* Noa's own study buddy, Miki, with her crown (drawn from buddy.js art, Nov 24 2026) */
@@ -135,8 +134,6 @@
   document.addEventListener("scroll",()=>{ const b=document.getElementById("lpSticky"); if(!b) return; const hero=document.querySelector(".lp-hero"), end=document.querySelector(".lp-end");
     const past=hero&&hero.getBoundingClientRect().bottom<0, near=end&&end.getBoundingClientRect().top<innerHeight, form=document.querySelector("#agNew[open]");
     const on=!!(past&&!near&&!form); if(b.classList.contains("on")!==on){ b.classList.toggle("on",on); b.setAttribute("aria-hidden",on?"false":"true"); b.querySelectorAll("a,button").forEach(x=>x.tabIndex=on?0:-1); } },{capture:true,passive:true});
-  document.addEventListener("click",e=>{ if(!e.target.closest("[data-lpvideo]")||!INTRO_VIDEO) return; const d=document.createElement("div"); d.className="lp-vid"; d.setAttribute("role","dialog"); d.setAttribute("aria-label",L("Noa's intro video","Video de Noa"));
-    d.innerHTML=`<video src="${INTRO_VIDEO}" controls autoplay playsinline></video><button type="button" aria-label="${L("Close","Cerrar")}">✕</button>`; d.addEventListener("click",ev=>{ if(ev.target===d||ev.target.closest("button")){ d.remove(); } }); document.body.appendChild(d); });
   try{ if(new URLSearchParams(location.search).get("prueba")==="1") setTimeout(()=>{ const b=document.querySelector("[data-agjoin]"); if(b) b.click(); },900); }catch(e){}
   window.addEventListener("cs-auth",e=>{ if(e.detail&&e.detail.signedIn) document.title="Hibi 日々"; });   /* the long title is for Google; students see "Hibi 日々" */
   /* Dec 7 2026 (Noa): the kickoff buttons open the cal.com booking as a pop-up on the page (cal.com "element click" embed) in Hibi's look;
@@ -213,7 +210,7 @@
       return (from&&from!==now?`<span class="lp-mi lp-mi-out" aria-hidden="true">${I[from]}</span>`:"")+`<span class="lp-mi${from&&from!==now?" lp-mi-in":""}" aria-hidden="true">${I[now]}</span>`; })()}</button><button type="button" class="lp-pill lp-go" data-signin>${L("Student sign in","Entrar a Hibi")}</button></header>
     <main class="lp-main">
     <section class="lp-hero">
-      <div class="lp-hero-pic"><div class="lp-face"><span class="lp-float" aria-hidden="true"><i class="s1">✦</i><i class="s2">✦</i><i class="s3">✧</i></span><img src="${IMG("noa")}" alt="${L("Noa at his desk","Noa en su escritorio")}" width="240" height="240"><span class="lp-bubble lp-glass" aria-hidden="true">hi! 👋</span>${INTRO_VIDEO?`<button type="button" class="lp-play" data-lpvideo aria-label="${L("Watch Noa's intro video","Ver el video de Noa")}"><span aria-hidden="true">▶</span>${L("Meet me in 45 s","Conóceme en 45 s")}</button>`:""}</div></div>
+      <div class="lp-hero-pic"><div class="lp-face"><span class="lp-float" aria-hidden="true"><i class="s1">✦</i><i class="s2">✦</i><i class="s3">✧</i></span><img src="${IMG("noa")}" alt="${L("Noa at his desk","Noa en su escritorio")}" width="240" height="240"><span class="lp-bubble lp-glass" aria-hidden="true">hi! 👋</span></div></div>
       <div class="lp-hero-txt">
       <h1 id="agTitle">${L(`Speak English without <span class="lp-ul">freezing.</span>`,`Habla inglés sin <span class="lp-ul">congelarte.</span>`)}</h1>
       <p class="lp-lede">${L("I’m Noa, a native English speaker and coach from Florida, living in Santiago. 1:1 classes, a conversation club, and Hibi, my own app to practice a little every day.","Soy Noa, coach de inglés nativo de Florida y vivo en Santiago. Clases 1:1, un club de conversación y Hibi, mi propia app para practicar un poco cada día.")}</p>
