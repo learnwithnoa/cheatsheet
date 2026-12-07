@@ -45,6 +45,9 @@
       <h3>${esc(c.name)}${c.title?`: ${esc(c.title)}`:""}</h3>${c.teaser?`<p>${esc(c.teaser)}</p>`:""}
       <div class="cl-cact">${c.zoom&&!past?`<a class="cl-join" href="${esc(c.zoom)}" target="_blank" rel="noopener">${live?L("🎥 Join now","🎥 Entrar ahora"):"🎥 Zoom link"}</a>`:""}${rs&&!past?`<span class="cl-rsvp" data-rsvp="${esc(rs)}" data-wd="${c.wd}"${minA(c,rs)}></span>`:""}${past?planBtn(c.date,c.wd):""}</div></div>`;
   }
+  /* Dec 7 2026 (Noa): special classes stand out: a "happens only if N+ people sign up" strip on top (wrapped here so the live-board patch's lines stay the same) */
+  const spBar=c=>`<div class="cl-spbar">🎟️ ${L("Special class","Clase especial")} · ${L(`happens only if ${Number(c.min)}+ people sign up`,`solo se hace si se inscriben ${Number(c.min)}+ personas`)}</div>`;
+  { const cc0=clsCard; clsCard=function(c,now,rs){ const h=cc0(c,now,rs); if(!(Number(c.min)>0)||now>c.end.getTime()) return h; return h.replace(/^<div class="cl-cls ([^"]*)">/,(m,k)=>`<div class="cl-cls ${k} cl-sp">`+spBar(c)); }; }
   /* Dec 7 2026 (Noa): special classes ("min" in the weekly post) happen only if at least that many members tap "I'm going" before the cutoff ("cut" hours before, default 6).
      015's RSVP painter shows the count and, after the cutoff, "It's on" or "Cancelled"; the pay helper decides once at the cutoff (clubStats/_specials) and messages everyone who signed up. */
   const minA=(c,week)=>{ if(!(Number(c.min)>0)) return ""; const cut=new Date(c.start.getTime()-(Number(c.cut)||6)*3600000);
@@ -288,7 +291,7 @@
   /* the next class, first thing on "This week" */
   function nextHTML(f,p,now){ const cl=classesOf(f,p), c=cl.find(x=>now<=x.end.getTime()); if(!c) return "";
     const live=now>=c.start.getTime()-10*60000, today=new Date(c.start).toDateString()===new Date(now).toDateString();
-    return `<div class="cl-next ${c.k}"><div class="cl-next-k">${live?`<span class="cl-live">● ${L("Live now","En vivo")}</span>`:`⏭ ${L("Next class","Próxima clase")}${today?` · <b>${L("today","hoy")}</b>`:""}`}</div>
+    return `<div class="cl-next ${c.k}${Number(c.min)>0?" cl-sp":""}">${Number(c.min)>0?spBar(c):""}<div class="cl-next-k">${live?`<span class="cl-live">● ${L("Live now","En vivo")}</span>`:`⏭ ${L("Next class","Próxima clase")}${today?` · <b>${L("today","hoy")}</b>`:""}`}</div>
       <div class="cl-next-b"><span class="cl-next-ic" aria-hidden="true">${esc(c.ico)}</span><div><h3>${esc(c.name)}${c.title?`: ${esc(c.title)}`:""}</h3><span>${esc(fd(c.date))} · ${esc(timeTxt(c.start))}</span></div></div>
       <div class="cl-cact">${c.zoom?`<a class="cl-join" href="${esc(c.zoom)}" target="_blank" rel="noopener">${live?L("🎥 Join now","🎥 Entrar ahora"):"🎥 Zoom link"}</a>`:""}<span class="cl-rsvp" data-rsvp="${esc(p.week)}" data-wd="${c.wd}"${minA(c,p.week)}></span></div></div>`; }
   /* weekly schedule + useful links (shown under the calendar) */

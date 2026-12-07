@@ -74,6 +74,7 @@ Usage:
       after-class material on that week's club post ("After class": recordings, words members can save). Merges with what's there. No phrases (Noa's rule).
   HUB_PASSWORD=... python3 hubsync.py club-attend <week-monday> '["Laura Porcile","Daniel Soto", ...]'   who came to club classes that week (Zoom names);
       builds streaks + badges on members' Hibi profiles. Prints names it couldn't match.
+  HUB_PASSWORD=... python3 hubsync.py club-message @/tmp/msg.txt [--dry]   a Hibi message from Noa to every club member ({name} = first name); listed in Noa's 🔔
   HUB_PASSWORD=... python3 hubsync.py club-sync   give/remove club page access (new sign-ups who match the Skool roster, role changes)
   HUB_PASSWORD=... python3 hubsync.py idea '{"kind":"grammar"|"words","title":"Future: will vs going to","why":"what keeps coming up","example":"I will go tomorrow (planned)","student":"Laura Porcile"}'
       an idea for a NEW grammar module / word pack Hibi doesn't have yet; the same title again adds +1 and the student
@@ -954,6 +955,34 @@ def main():
         m["clubFeed"] = feed
         uids = club_sync(tok, tu, m, quiet=True)
         print(json.dumps({"ok": True, "replaced": replaced, "id": post["id"], "members": len(uids), "link": SITE + "#club"})); return
+    if cmd == "club-message":
+        # a Hibi message from Noa to every club member (🔔 → 💬 Messages; the hourly unread-message email follows after 12 h). {name} = first name.
+        # club-message @/tmp/msg.txt [--dry]   (Dec 7 2026: first used for the Movie Night sign-ups)
+        raw = a[1]; text = open(raw[1:], encoding="utf-8").read().strip() if raw.startswith("@") else raw
+        dry = "--dry" in a
+        m = get_doc(tok, tu, "t-hubmeta") or {}
+        removed = set((m.get("removed") or {}).keys())
+        names = {x["uid"]: x.get("name", "") for x in get_accounts(tok)}
+        uids = [u for u in (m.get("clubUids") or []) if u != tu and u not in removed]
+        sent, log = 0, []
+        for uid in uids:
+            nm = names.get(uid, ""); first = (nm.split() or ["there"])[0]
+            body = text.replace("{name}", first)
+            if dry:
+                print(first, "|", body[:80]); continue
+            now = int(datetime.datetime.now().timestamp() * 1000); tid = "_".join(sorted([tu, uid]))
+            S = lambda v: {"stringValue": str(v)}; I = lambda v: {"integerValue": str(v)}
+            http("PATCH", f"{BASE}/dms/{tid}?updateMask.fieldPaths=members&updateMask.fieldPaths=json&updateMask.fieldPaths=at&updateMask.fieldPaths=r_{tu}",
+                 {"fields": {"members": {"arrayValue": {"values": [S(x) for x in sorted([tu, uid])]}},
+                             "json": S(json.dumps({"names": {tu: "Noa", uid: nm}, "last": {"text": body[:120], "from": tu, "at": now}}, ensure_ascii=False)),
+                             "at": I(now), "r_" + tu: I(now)}}, token=tok)
+            mid = format(now, "x") + "c" + "".join(random.choice(string.ascii_lowercase + string.digits) for _ in range(5))
+            http("POST", f"{BASE}/dms/{tid}/msgs?documentId={mid}", {"fields": {"from": S(tu), "at": I(now), "json": S(json.dumps({"text": body}, ensure_ascii=False))}}, token=tok)
+            sent += 1; log.append({"uid": uid, "name": nm, "from": "Noa", "at": now, "why": "Club message: " + body[:60]})
+        if log:
+            cur = get_doc(tok, tu, "t-mailsent") or []
+            set_doc(tok, tu, "t-mailsent", (log + cur)[:100])
+        print(json.dumps({"sent": sent, "members": len(uids), "dry": dry})); return
     if cmd == "club-sync":
         club_sync(tok, tu); return
     if cmd == "club-recs":

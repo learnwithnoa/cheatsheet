@@ -542,7 +542,7 @@
         :`<span class="cl-minst off">😕 ${L(`Cancelled: fewer than ${min} people signed up this time. We’ll try again soon!`,`Cancelada: se inscribieron menos de ${min} personas esta vez. ¡Lo intentaremos pronto!`)}</span>`; }
     if(card) card.classList.remove("cl-off");
     return `${base}<span class="cl-minst${n>=min?" on":""}">${n>=min?`✅ ${n}/${min} · ${L("it’s happening! You can still join.","¡se hace! Aún puedes sumarte.")}`
-      :`🎟️ ${n}/${min} ${L("signed up","inscritos")} · ${L(`needs ${min-n} more by ${d.cutl}`,`faltan ${min-n} antes del ${d.cutl}`)}`}</span>`; }
+      :`${n}/${min} ${L("signed up","inscritos")} · ${L(`needs ${min-n} more by ${d.cutl}. Tap “I’m going” to save your spot!`,`faltan ${min-n} antes del ${d.cutl}. ¡Toca “Voy” para guardar tu lugar!`)}`}</span>`; }
   function rsvpBase(week,wd,list){ const mineU=G()?"me":me(), going=list.filter(v=>String(v.opt||"").split(",").includes(String(wd))), on=going.some(v=>v.uid===mineU);
     return `<button type="button" class="cl-going${on?" on":""}" data-rsvpgo="${esc(week)}" data-wd="${wd}" aria-pressed="${on}">${on?L("✓ I’m going","✓ Voy"):L("🙋 I’m going","🙋 Voy")}</button>${going.length?`<button type="button" class="cl-gwho" data-whot="${esc(L("🙋 Going","🙋 Van"))}" data-who="${esc(JSON.stringify(going.map(v=>({n:v.name}))))}" aria-label="${esc(L("See who's going","Ver quién va"))}">${going.slice(0,4).map(v=>av(v.uid,v.name)).join("")}<small>${going.length} ${L("going","van")}</small></button>`:""}`; }
   async function paintRsvp(root){ const els=[...root.querySelectorAll(".cl-rsvp[data-rsvp]")]; if(!els.length) return; await loadPark();

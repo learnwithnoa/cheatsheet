@@ -592,6 +592,12 @@ html.rd #v-club :is(.cl-rsvp button,.cl-going,.cl-mego,.cs-act,.cl-addw,.cl-ask-
 html.rd #v-club .cl-minst{font:700 12px/1.45 var(--mono);letter-spacing:.02em}
 html.rd #v-club .cl-minst.on{color:#1F7A4A}
 html[data-theme="dark"].rd #v-club .cl-minst.on{color:#6FD39B}
+/* Dec 7 2026 (Noa): special classes (minimum sign-ups) stand out: a pop ticket with an ink strip on top */
+html.rd #v-club .cl-cls.cl-sp.cl-sp{background:var(--pop)!important;color:var(--pop-ink)!important;border:2px solid var(--ink)!important;border-top:2px solid var(--ink)!important;box-shadow:5px 5px 0 var(--ink)!important}
+html.rd #v-club .cl-cls.cl-sp :is(p,h3,.cl-when,.cl-when>span:not(.cl-today):not(.cl-live),.cl-minst){color:var(--pop-ink)!important}
+html.rd #v-club .cl-sp .cl-spbar{background:var(--ink);color:var(--pop);font:700 12px/1.4 var(--mono);letter-spacing:.05em;border-radius:0;margin:-12px -14px 6px;padding:8px 14px}
+html.rd #v-club .cl-next.cl-sp .cl-spbar{margin:0 0 8px}
+html.rd #v-club .cl-cls.cl-sp .cl-minst{font-size:13px}
 html.rd #v-club .cl-next .cl-next-ic{display:none}
 html.rd #v-club .cl-recap h3,html.rd #v-club .cl-recap h4,html.rd #v-club .cl-sec>h2,html.rd #v-club .cl-sec>h3{font-family:var(--display);font-weight:400;text-transform:uppercase;letter-spacing:.01em}
 html.rd #v-club .cl-voc>*,html.rd #v-club .cl-rcard,html.rd #v-club .cl-ep,html.rd #v-club .cl-pod{border-radius:0!important}
