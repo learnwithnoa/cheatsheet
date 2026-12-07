@@ -4839,6 +4839,18 @@ html.rd body form.qa .qa-top + .field{margin-top:12px!important}
 html.rd.rd .lp-top :is(.ag-lang,.lp-go,.lp-mode){height:32px!important;box-sizing:border-box!important;align-self:center!important}
 html.rd.rd .lp-top .lp-mode{width:32px!important;min-width:32px!important;aspect-ratio:auto!important}
 html.rd.rd .lp-top .lp-go{display:inline-flex!important;align-items:center!important}
+/* Dec 7 2026 (Noa): the access form is quiet by default (only for students/club members who can't get in); the club trial button opens it as "Try the club free for 2 weeks" */
+html .ag-new .ag-s-trial{display:none}html .ag-new.ag-trial .ag-s-trial{display:revert}html .ag-new.ag-trial .ag-s-help{display:none}
+html.rd .lp .ag-new.ag-quiet:not(.ag-trial){border:0!important;background:none!important;box-shadow:none!important;padding:0!important;margin-top:14px}
+html.rd .lp .ag-new.ag-quiet:not(.ag-trial)>summary{font-size:14px!important;font-weight:500!important;text-decoration:underline;text-underline-offset:3px;color:var(--lp-ink2,inherit)!important;opacity:.85;justify-content:center;padding:6px 0!important;background:none!important;border:0!important}
+html.rd .lp .ag-new.ag-quiet:not(.ag-trial)>summary::marker,html.rd .lp .ag-new.ag-quiet:not(.ag-trial)>summary::before{content:""!important}
+html.rd .lp .ag-new.ag-quiet[open]:not(.ag-trial){border:1px dashed currentColor!important;padding:12px 14px!important}
+html.rd .lp .ag-send{background:#17171A!important;color:#F2D21B!important;border:2px solid #17171A!important;border-radius:0!important;box-shadow:4px 4px 0 #F2D21B!important;font-family:var(--mono,"Space Mono"),monospace!important;text-transform:uppercase;letter-spacing:.04em}
+html.rd .lp.lp-dark .ag-send{background:#F2D21B!important;color:#17171A!important;border-color:#F2D21B!important;box-shadow:4px 4px 0 #000!important}
+html.rd .lp.lp-dark .ag-form :is(input,textarea,select){background:transparent!important;color:inherit!important}
+html.rd .lp .ag-new.ag-trial>summary{list-style:none}html.rd .lp .ag-new.ag-trial>summary::-webkit-details-marker{display:none}
+html.rd .lp.lp-dark .ag-form :is(input,textarea,select){border:1.5px solid rgba(239,235,225,.55)!important}
+html.rd .lp .ag-new.ag-trial>summary::before,html.rd .lp .ag-new.ag-trial>summary::marker{content:""!important;display:none!important}
 
 
 /* landing light/dark switch: line icons that roll (Nov 27 2026) */
@@ -5468,7 +5480,7 @@ document.addEventListener("click",e=>{ if(e.target.closest("#hdrWord")){ const f
 document.addEventListener("click",e=>{ const a=e.target.closest("a.brand"); if(!a||e.metaKey||e.ctrlKey||e.shiftKey) return; e.preventDefault(); e.stopPropagation(); try{ localStorage.setItem("eep-view","notes"); }catch(er){} history.replaceState(null,"",location.pathname); location.reload(); },true);
 </script>
 
-<script src="js/h-d703cbbe986e.js"></script>
+<script src="js/h-f34ab91c4e2a.js"></script>
 
 <script>document.addEventListener("click",e=>{ const b=e.target.closest("[data-vsetgo]"); if(!b) return; e.preventDefault(); if(typeof window.csVocSet==="function") window.csVocSet(b.dataset.vsetgo); });</script>
 
@@ -6598,7 +6610,7 @@ document.addEventListener("click",e=>{ const a=e.target.closest("a.brand"); if(!
 <script src="js/h-befcf9ec973d.js"></script>
 <script>
 /* ---- a newer Hibi is online: refresh quietly when it's safe, or offer a button ---- */
-(function(){ const BUILD="20261207011450"; let hiddenAt=0, shown=false;
+(function(){ const BUILD="20261207013901"; let hiddenAt=0, shown=false;
   const busy=()=>!!(window.__csBusy&&window.__csBusy());
   async function latest(){ try{ const r=await fetch("version.json?t="+Date.now(),{cache:"no-store"}); if(!r.ok) return null; const j=await r.json(); return j&&j.v||null; }catch(e){ return null; } }
   function offer(){ if(shown) return; shown=true; const b=document.createElement("div"); b.className="cs-upd"; b.setAttribute("role","status");
