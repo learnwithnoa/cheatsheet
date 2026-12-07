@@ -4835,6 +4835,10 @@ html.rd.rd.rd body :is(#clBellPanel,#tmPanel,#tNotif .tn-box){height:auto!import
 @media (min-width:601px){html.rd.rd.rd body form.qa.qa.qa{right:var(--ar-word,16px)!important}html.rd.rd body #qaBackdrop{background:transparent!important}}
 /* + Word: a little air between the title band and the first label (Dec 5 2026 sweep) */
 html.rd body form.qa .qa-top + .field{margin-top:12px!important}
+/* Dec 7 2026 (Noa): the landing's top-right controls (ES/EN, 🌙, Entrar a Hibi) are all exactly the same height; the moon used to stretch to the logo's height */
+html.rd.rd .lp-top :is(.ag-lang,.lp-go,.lp-mode){height:32px!important;box-sizing:border-box!important;align-self:center!important}
+html.rd.rd .lp-top .lp-mode{width:32px!important;min-width:32px!important;aspect-ratio:auto!important}
+html.rd.rd .lp-top .lp-go{display:inline-flex!important;align-items:center!important}
 
 
 /* landing light/dark switch: line icons that roll (Nov 27 2026) */
@@ -6594,7 +6598,7 @@ document.addEventListener("click",e=>{ const a=e.target.closest("a.brand"); if(!
 <script src="js/h-befcf9ec973d.js"></script>
 <script>
 /* ---- a newer Hibi is online: refresh quietly when it's safe, or offer a button ---- */
-(function(){ const BUILD="20261207005244"; let hiddenAt=0, shown=false;
+(function(){ const BUILD="20261207011450"; let hiddenAt=0, shown=false;
   const busy=()=>!!(window.__csBusy&&window.__csBusy());
   async function latest(){ try{ const r=await fetch("version.json?t="+Date.now(),{cache:"no-store"}); if(!r.ok) return null; const j=await r.json(); return j&&j.v||null; }catch(e){ return null; } }
   function offer(){ if(shown) return; shown=true; const b=document.createElement("div"); b.className="cs-upd"; b.setAttribute("role","status");
