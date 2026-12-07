@@ -272,8 +272,9 @@
     <section class="lp-in lp-glass"><h2>${L("Already a student?","¿Ya eres estudiante?")}</h2><p>${L("Sign in with Google and pick up where you left off.","Entra con Google y sigue donde quedaste.")}</p>
       <button type="button" class="ag-btn lp-g" data-signin>${G}<span>${L("Continue with Google","Continuar con Google")}</span></button>
       <p class="ag-msg" id="agMsg" role="alert" hidden></p>
-      <details class="ag-new" id="agNew"><summary>${L("New here? Ask Noa for access","¿Eres nuevo? Pide acceso a Noa")}</summary>
-      <p>${L("Noa will email you when you’re in, and then you sign in with Google.","Noa te escribirá cuando estés dentro, y luego entras con Google.")}</p>
+      <details class="ag-new ag-quiet" id="agNew"><summary><span class="ag-s-help">${L("Already a student or in the club but can’t get in? Let Noa know","¿Eres estudiante o del club y no puedes entrar? Avísale a Noa")}</span><span class="ag-s-trial">${L("Try the club free for 2 weeks","Prueba el club gratis 2 semanas")}</span></summary>
+      <p class="ag-s-help">${L("Tell Noa which Google account you use and he’ll let you in. Then sign in with Google.","Dile a Noa con qué cuenta de Google entras y te deja pasar. Luego entras con Google.")}</p>
+      <p class="ag-s-trial">${L("Leave your name and the Google account you’ll use. Noa turns on your 2 free weeks and emails you, then you sign in with Google.","Déjame tu nombre y la cuenta de Google que vas a usar. Activo tus 2 semanas gratis y te escribo, luego entras con Google.")}</p>
       ${reqForm("",false)}</details>
       <p class="ag-small">${L("Hibi only uses your name and email to save your progress. Noa never sees your password.","Hibi solo usa tu nombre y correo para guardar tu progreso. Noa nunca ve tu contraseña.")}</p></section>
     </main>
@@ -282,14 +283,14 @@
   function reqForm(em,signed){ return `<form class="ag-form" data-agreq>
       <label>${L("Your name","Tu nombre")}<input name="name" required maxlength="80" autocomplete="name"></label>
       <label>${L("Your email","Tu correo")} <small>${L("(the Google account you’ll sign in with)","(la cuenta de Google con la que entrarás)")}</small><input name="email" type="email" required maxlength="120" autocomplete="email" value="${esc(em)}" ${signed?"readonly":""}></label>
-      <label>${L("I’m…","Soy…")}<select name="who" required><option value="" disabled selected>${L("Choose one","Elige una opción")}</option><option value="club">${L("In Noa’s English Club","Del Noa’s English Club")}</option><option value="private">${L("Taking private classes with Noa","Alumno de clases privadas con Noa")}</option><option value="joining">${L("Interested in joining the club","Me interesa unirme al club")}</option><option value="other">${L("Other","Otro")}</option></select></label>
+      <label>${L("I’m…","Soy…")}<select name="who" required><option value="" disabled selected>${L("Choose one","Elige una opción")}</option><option value="club">${L("In Noa’s English Club","Del Noa’s English Club")}</option><option value="private">${L("Taking private classes with Noa","Estudiante de clases 1:1 con Noa")}</option><option value="joining">${L("Interested in joining the club","Me interesa unirme al club")}</option><option value="other">${L("Other","Otro")}</option></select></label>
       <label>${L("Anything to add?","¿Algo más?")} <small>${L("(optional)","(opcional)")}</small><textarea name="msg" rows="2" maxlength="500"></textarea></label>
-      <button type="submit" class="ag-btn ag-send">${L("Ask for access","Pedir acceso")}</button><p class="ag-fmsg" role="status"></p></form>`; }
+      <button type="submit" class="ag-btn ag-send"><span class="ag-s-help">${L("Ask for access","Pedir acceso")}</span><span class="ag-s-trial">${L("Start my free 2 weeks","Empezar mis 2 semanas gratis")}</span></button><p class="ag-fmsg" role="status"></p></form>`; }
   /* EN / ES */
   document.addEventListener("click",e=>{ const b=e.target.closest("[data-aglang]"); if(!b||!gate) return; LANG=b.dataset.aglang; try{ localStorage.setItem("cs-gate-lang",LANG); }catch(er){}
     const det=gate.querySelector("#agNew"), op=det&&det.open; const cur=mode; mode=""; show(cur); const d2=gate.querySelector("#agNew"); if(d2&&op) d2.open=true; });
   /* "Ask to join →": open the access form with "Interested in joining the club" already picked */
-  document.addEventListener("click",e=>{ if(!e.target.closest("[data-agjoin]")||!gate) return; const d=gate.querySelector("#agNew"); if(!d) return; d.open=true; const sel=d.querySelector('select[name="who"]'); if(sel) sel.value="joining"; d.scrollIntoView({behavior:"smooth",block:"start"}); const n=d.querySelector('input[name="name"]'); if(n) setTimeout(()=>n.focus({preventScroll:true}),350); });
+  document.addEventListener("click",e=>{ if(!e.target.closest("[data-agjoin]")||!gate) return; const d=gate.querySelector("#agNew"); if(!d) return; d.classList.add("ag-trial"); d.open=true; const sel=d.querySelector('select[name="who"]'); if(sel) sel.value="joining"; d.scrollIntoView({behavior:"smooth",block:"start"}); const n=d.querySelector('input[name="name"]'); if(n) setTimeout(()=>n.focus({preventScroll:true}),350); });
   function show(m){
     if(window.__csPreview) return;
     if(!gate){ gate=document.createElement("div"); gate.id="authGate"; gate.setAttribute("role","dialog"); gate.setAttribute("aria-modal","true"); gate.setAttribute("aria-labelledby","agTitle"); document.body.appendChild(gate); }
