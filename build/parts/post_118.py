@@ -703,3 +703,12 @@ if 'id:"2026-1207-special"' not in s:
   ]},
 ''',1)
     open(p,"w",encoding="utf-8").write(s)
+# Dec 8: vocabulary cards in the club Library
+s=open(p,encoding="utf-8").read()
+if 'id:"2026-1208-vocab"' not in s:
+    s=s.replace(a,a+'''  {id:"2026-1208-vocab", aud:"club", date:"December 8, 2026", title:"Better word cards in the Library", items:[
+    ["📚","Vocabulary from this class","Every recording's word cards now show the <b>English meaning first</b>, then the <b>Spanish</b>, then an example from class. Same for the podcast episodes.","club"],
+    ["🧩","On the board","A small 🧩 on a card means that word was also on the class live board. Hover over it (or tap it) to see.",""]
+  ]},
+''',1)
+    open(p,"w",encoding="utf-8").write(s)

@@ -772,7 +772,7 @@
         const bd=(BWDOC[wk].boards||{})[wd]; if(!bd) continue;
         const on=new Set((bd.cards||[]).filter(c=>!c.hidden&&c.text&&c.style!=="wrap").map(c=>bnorm(c.text)));
         el.querySelectorAll(".cl-pvc").forEach(c=>{ const b=c.querySelector(":scope>b"); if(!b||c.querySelector(".cl-onb")||!on.has(bnorm(b.textContent))) return;
-          c.insertAdjacentHTML("afterbegin",`<span class="cl-onb" title="${L("This word was also on the class live board","Esta palabra también estuvo en la pizarra de la clase")}">🧩 ${L("On the board","En la pizarra")}</span>`); });
+          c.insertAdjacentHTML("afterbegin",`<span class="cl-onb" tabindex="0" title="${L("This word was also on the class live board","Esta palabra también estuvo en la pizarra de la clase")}" aria-label="${L("Also on the live board","También en la pizarra")}">🧩<span class="cl-onbt">${L("BOARD","PIZARRA")}</span></span>`); });
       }catch(er){ el.removeAttribute("data-tp"); } } }
   async function paintIntro(root){ const els=[...(root||document).querySelectorAll(".cl-planintro[data-pintro]:not([data-ip])")]; for(const el of els){ el.dataset.ip="1"; try{ const t=await planIntro(el.dataset.pintro); if(t) el.textContent=t; else el.remove(); }catch(er){ el.remove(); } } }
   async function paintSoon(root){ const els=[...root.querySelectorAll(".cl-soonv[data-soon]")]; if(!els.length) return; const mineU=G()?"me":me();

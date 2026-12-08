@@ -96,7 +96,8 @@ Usage:
   HUB_PASSWORD=... python3 hubsync.py del-report <student-id> <report-id>
   HUB_PASSWORD=... python3 hubsync.py add-lesson <student-id> @/tmp/lesson.json   class recap / study guide hosted on Hibi with interactive
       exercises (see LESSON below). Prints the link for the email. Same id (or same kind+date+title) again = replaces it.
-  HUB_PASSWORD=... python3 hubsync.py club-rec-set <rec id or YYYY-MM-DD> '{"summary":"…","diff":6,"diffWhy":"…","vocab":[{"w":"word","tr":"Spanish","ex":"example from class"}]}'
+  HUB_PASSWORD=... python3 hubsync.py club-rec-set <rec id or YYYY-MM-DD> '{"summary":"…","diff":6,"diffWhy":"…","vocab":[{"w":"word","pos":"noun","tr":"🇨🇱 Spanish · short English meaning","ex":"example from class"}]}'
+      vocab "tr" is ALWAYS "🇨🇱 <Spanish> · <short English meaning>" (Noa, Dec 8 2026: cards show the English meaning first, then ES Spanish, then the example; max 200 chars; no " · " inside the Spanish)
       vocab = "📚 Words from this class" on that recording, from the transcript/chat (use it when there was no live board; a live board's words are used otherwise).
       Updates a Library recording. diff = difficulty 1-10 for club members (1 ≈ A2+, 4 ≈ B1, 6 ≈ B1+/B2, 8 ≈ B2, 10 ≈ C1),
       judged from the topic, vocabulary, speed and abstractness. club-add-rec and club-add-episode also take "diff" and "diffWhy".
