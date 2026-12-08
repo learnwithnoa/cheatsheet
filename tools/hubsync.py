@@ -518,6 +518,19 @@ def _board_vocab(tok, date):
         if not pos and re.search(r"slang", sec, re.I): pos = "slang"
         out.append({k: v for k, v in {"w": _txt(w, 120), "pos": pos, "tr": _txt(tr, 200), "ex": _txt(ex, 300)}.items() if v})
     return out[:40]
+def _summ(t, n=900):
+    """A class summary for the Library. Dec 8 2026: it used to be cut at 500 characters mid-word ("Christmas traditio").
+    Now up to 900, and if longer it ends at the last full sentence (never in the middle of a word)."""
+    t = re.sub(r"\s+", " ", str(t or "")).strip()
+    if len(t) <= n:
+        return t
+    cut = t[:n]
+    m = max(cut.rfind(". "), cut.rfind("! "), cut.rfind("? "))
+    if m > n // 2:
+        return cut[:m + 1]
+    return cut[:cut.rfind(" ")].rstrip(",;:") + "…"
+
+
 def _merge_vocab(*lists):
     # board words first, then extra words from the chat/transcript, no repeats (same word, case-insensitive)
     out, seen = [], set()
@@ -690,7 +703,7 @@ def clean_recap(d, old=None):
         recs = [r for r in recs if r.get("url") != u]
         r = {"title": _txt(x.get("title"), 80), "url": u}
         if x.get("summary"):
-            r["summary"] = str(x["summary"]).strip()[:500]  # 2-3 lines on what happened in that class (the class page in the Recordings tab)
+            r["summary"] = _summ(x["summary"])  # 2-3 lines on what happened in that class (the class page in the Recordings tab)
         if x.get("wd") is not None:
             r["wd"] = int(x["wd"])
         recs.append(r)
@@ -1009,7 +1022,7 @@ def main():
         if any(vid and vid.group(1) in (x.get("url") or "") for x in lst):
             print(json.dumps({"skip": "already in the Library"})); return
         rec = {"id": "".join(random.choice(string.ascii_lowercase + string.digits) for _ in range(10)), "url": url, "date": str(d["date"])[:10],
-               "wd": int(d["wd"]) if d.get("wd") is not None else None, "topic": _txt(d.get("topic"), 120), "summary": str(d.get("summary") or "")[:500],
+               "wd": int(d["wd"]) if d.get("wd") is not None else None, "topic": _txt(d.get("topic"), 120), "summary": _summ(d.get("summary")),
                "at": int(datetime.datetime.now().timestamp() * 1000)}
         if d.get("name"):
             rec["name"] = _txt(d["name"], 80)
@@ -1144,7 +1157,7 @@ def main():
         if not hit:
             raise SystemExit("no recording with that id/date")
         for x in hit:
-            if "summary" in d: x["summary"] = str(d["summary"] or "")[:500]
+            if "summary" in d: x["summary"] = _summ(d["summary"])
             if "topic" in d: x["topic"] = _txt(d["topic"], 120)
             if d.get("diff"): x["diff"] = max(1, min(10, int(d["diff"]))); x["diffWhy"] = _txt(d.get("diffWhy"), 160)
             if "vocab" in d:  # "Words from this class" from the chat/transcript/recording (no live board needed); [] removes them
