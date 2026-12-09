@@ -4837,6 +4837,21 @@ html.rd .sn-preveal{font-size:22px;margin:14px 0;text-align:center}html.rd .sn-p
 html.rd .sn-pnav{display:flex;gap:10px}html.rd .sn-pnav .sn-btn{flex:1}
 @media (max-width:480px){ html.rd .sn-card{padding:32px 14px 14px} html.rd .sn-t{font-size:19px} html.rd .sn-pbox{padding:36px 16px 16px} html.rd .sn-pfor{font-size:26px} html.rd .sn-poem.big{font-size:17px} }
 html.cs-simple .sn-lights,html.cs-simple .sn-holly{display:none}
+/* Dec 9 2026 (Noa chose option A): a live class (10 min before → end) gets a red "ON AIR" sign taped on the Home ticket
+   and on its Club page card (the old small "● Live now" chip becomes the sign), with a blinking dot; JOIN turns red. */
+html.rd .rdh-onair,html.rd #v-club :is(.cl-cls,.cl-next) .cl-live{position:absolute;z-index:3;background:#E0352B!important;color:#fff!important;font:700 13px/1 var(--mono,'Space Mono',monospace)!important;letter-spacing:.12em;text-transform:uppercase;padding:7px 10px 7px 9px!important;border:2px solid var(--ink)!important;border-radius:0!important;transform:rotate(4deg);box-shadow:3px 3px 0 var(--ink);white-space:nowrap;display:inline-flex;align-items:center;gap:7px}
+html.rd .rdh-onair{right:96px;top:-27px}
+html.rd #rdHome .rdh-onair i,html.rd .rdh-onair i{width:9px;height:9px;border-radius:50%!important;background:#fff;display:inline-block}
+html.rd #v-club :is(.cl-cls,.cl-next):has(.cl-live){position:relative;overflow:visible!important}
+html.rd #v-club :is(.cl-cls,.cl-next) .cl-live{right:12px;top:-22px;font-size:0!important}
+html.rd #v-club :is(.cl-cls,.cl-next) .cl-live::before{content:"";width:9px;height:9px;border-radius:50%!important;background:#fff;display:inline-block}
+html.rd #v-club :is(.cl-cls,.cl-next) .cl-live::after{content:"ON AIR";font-size:13px}
+html.rd .rdh-live .rdh-join span{background:#E0352B!important;color:#fff!important;border-color:var(--ink)!important}
+html.rd #v-club :is(.cl-cls,.cl-next):has(.cl-live) .cl-join{background:#E0352B!important;color:#fff!important;border-color:var(--ink)!important}
+@media (prefers-reduced-motion:no-preference){ html.rd:not(.cs-simple) :is(.rdh-onair i,#v-club .cl-live::before){animation:onAir 1.2s steps(2,end) infinite} }
+@keyframes onAir{50%{opacity:.15}}
+@media (max-width:640px){ html.rd .rdh-onair{right:70px;top:-24px;font-size:11px;padding:5px 8px 5px 7px} html.rd #v-club :is(.cl-cls,.cl-next) .cl-live::after{font-size:11px} }
+html.rd.cs-simple :is(.rdh-onair,#v-club .cl-live){transform:none}
 
 
 /* landing light/dark switch: line icons that roll (Nov 27 2026) */

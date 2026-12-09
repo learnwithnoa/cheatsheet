@@ -730,3 +730,11 @@ if 'id:"2026-1209-santa"' not in s:
   ]},
 ''',1)
     open(p,"w",encoding="utf-8").write(s)
+# Dec 9: ON AIR sign for live classes
+s=open(p,encoding="utf-8").read()
+if 'id:"2026-1209-onair"' not in s:
+    s=s.replace(a,a+'''  {id:"2026-1209-onair", date:"December 9, 2026", title:"🔴 On air", items:[
+    ["🔴","Live classes stand out","When your class is live (from 10 minutes before), a red <b>ON AIR</b> sign appears on your class ticket on Home and on the class card in the Club, and the Join button turns red. Tap it and you're in!",""]
+  ]},
+''',1)
+    open(p,"w",encoding="utf-8").write(s)
