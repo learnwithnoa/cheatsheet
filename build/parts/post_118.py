@@ -708,7 +708,15 @@ s=open(p,encoding="utf-8").read()
 if 'id:"2026-1208-vocab"' not in s:
     s=s.replace(a,a+'''  {id:"2026-1208-vocab", aud:"club", date:"December 8, 2026", title:"Better word cards in the Library", items:[
     ["📚","Vocabulary from this class","Every recording's word cards now show the <b>English meaning first</b>, then the <b>Spanish</b>, then an example from class. Same for the podcast episodes.","club"],
-    ["🧩","On the board","A small 🧩 on a card means that word was also on the class live board. Hover over it (or tap it) to see.",""]
+    ["🧩","On the board","A small 🧩 on a card means that word was also on the class live board. Hover over it to see.",""]
+  ]},
+''',1)
+    open(p,"w",encoding="utf-8").write(s)
+# Dec 9: Focus Room paused
+s=open(p,encoding="utf-8").read()
+if 'id:"2026-1209-focus"' not in s:
+    s=s.replace(a,a+'''  {id:"2026-1209-focus", aud:"club", date:"December 9, 2026", title:"Focus Room on pause", items:[
+    ["💻","Focus Room paused","The Wednesday morning <b>Focus Room</b> is taking a break, so it's no longer in the club calendar. Wildcard Wednesday at 8pm stays the same.","club"]
   ]},
 ''',1)
     open(p,"w",encoding="utf-8").write(s)

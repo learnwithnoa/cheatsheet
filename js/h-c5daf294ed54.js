@@ -6359,9 +6359,12 @@ document.addEventListener("click",e=>{ if(e.target.closest("[data-welcome]")) op
 /* ---------------- what's new (changelog) ---------------- */
 // Add new entries at the TOP. The popup shows the newest entry once to returning students.
 const CHANGELOG=[
+  {id:"2026-1209-focus", aud:"club", date:"December 9, 2026", title:"Focus Room on pause", items:[
+    ["💻","Focus Room paused","The Wednesday morning <b>Focus Room</b> is taking a break, so it's no longer in the club calendar. Wildcard Wednesday at 8pm stays the same.","club"]
+  ]},
   {id:"2026-1208-vocab", aud:"club", date:"December 8, 2026", title:"Better word cards in the Library", items:[
     ["📚","Vocabulary from this class","Every recording's word cards now show the <b>English meaning first</b>, then the <b>Spanish</b>, then an example from class. Same for the podcast episodes.","club"],
-    ["🧩","On the board","A small 🧩 on a card means that word was also on the class live board. Hover over it (or tap it) to see.",""]
+    ["🧩","On the board","A small 🧩 on a card means that word was also on the class live board. Hover over it to see.",""]
   ]},
   {id:"2026-1207-special", aud:"club", date:"December 7, 2026", title:"Special classes: sign up to make them happen", items:[
     ["🎬","Movie night & game night","New fun extra classes in the evenings. The first one: <b>Movie Night</b> this Thursday at 8pm, with Wes Anderson's <i>The Wonderful Story of Henry Sugar</i>.","club"],

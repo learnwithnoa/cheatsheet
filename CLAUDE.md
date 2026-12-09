@@ -54,6 +54,7 @@ Noa (he/him, spelled "Noa") is an English coach in Chile. He isn't a developer: 
   The address bar keeps showing hibi.cl/. "Entrar a Hibi" there → `./?entrar=1` → the full app starts Google sign-in by itself (Mac Safari / popup browsers: shows the landing's Google button). The access form posts to Firestore directly (same as before).
   After changing landing CSS, compare `/` (with cs-test-light unset) and `/bienvenida.html` screenshots; a missing style means post_zz_light.py's filter needs the selector.
   Later, when Hibi becomes a self-study product, Noa wants a "Hibi first" page instead (mockup v3: app preview, features, then programs).
+- Focus Room (Wed 10:00 co-working, Dec 2026) is PAUSED since Dec 9 2026 (nobody came): removed from the club schedule; its full schedule entry (Zoom link https://us06web.zoom.us/j/83198974722, desc) is kept in t-hubmeta.archivedClasses. To bring it back, put that entry back in clubFeed.info.schedule (`hubsync.py club-info`) and restore the Focus Room note in the Weekly club prep doc.
 - `pod/` — podcast MP3s; `.github/workflows/podcast-audio.yml` converts episodes queued in `pod/queue.txt`.
 
 ## Build
