@@ -4852,6 +4852,10 @@ html.rd #v-club :is(.cl-cls,.cl-next):has(.cl-live) .cl-join{background:#E0352B!
 @keyframes onAir{50%{opacity:.15}}
 @media (max-width:640px){ html.rd .rdh-onair{right:70px;top:-24px;font-size:11px;padding:5px 8px 5px 7px} html.rd #v-club :is(.cl-cls,.cl-next) .cl-live::after{font-size:11px} }
 html.rd.cs-simple :is(.rdh-onair,#v-club .cl-live){transform:none}
+/* Dec 9 2026 (Noa): when the club tabs wrap onto 2 rows (narrow window), first-row tabs with nothing under them had no bottom line.
+   Every tab now has its own bottom border; the -1px margins make neighbouring lines overlap so nothing looks doubled. */
+html.rd #v-club .cl-tab{border-bottom:1px solid var(--rule)!important;margin-top:-1px}
+html.rd #v-club .cl-tabs{padding-top:1px}
 
 
 /* landing light/dark switch: line icons that roll (Nov 27 2026) */
