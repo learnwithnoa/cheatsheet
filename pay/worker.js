@@ -948,6 +948,26 @@ async function manualTrials(env) {
   }
   return { applied, skipped, noAccount };
 }
+// Dec 9 2026 (Noa): the free trial is only for people who were never in the club. Anyone on the club list (the old Skool members, any status)
+// or who left the club on Hibi (roles.clubEnded) can't start it again. markFormer() (hourly) also marks them trialUsed, so Hibi hides the trial button.
+function formerMember(meta, role, email) {
+  if (role && role.clubEnded) return true;
+  const em = normEmail(email || "");
+  return !!em && ((meta.club && meta.club.members) || []).some((x) => x && x.email && normEmail(x.email) === em);
+}
+async function markFormer(env) {
+  const meta = (await getJ(env, TEACHER, "t-hubmeta")) || {}, inClub = new Set(meta.clubUids || []);
+  const users = await fs(env, "GET", "users?pageSize=300"), roles = await fs(env, "GET", "roles?pageSize=300"), roleOf = {};
+  for (const d of (roles && roles.documents) || []) roleOf[d.name.split("/").pop()] = plain(d) || {};
+  let marked = 0;
+  for (const d of (users && users.documents) || []) {
+    const uid = d.name.split("/").pop(), u = plain(d) || {};
+    if (uid === TEACHER || inClub.has(uid) || !formerMember(meta, roleOf[uid], u.email)) continue;
+    const b = await getBill(env, uid); if (b.trialUsed) continue;
+    await saveBill(env, uid, { trialUsed: true, formerMember: true }); marked++;
+  }
+  return { marked };
+}
 async function startTrial(env, req) {
   const me = await whoIs(env, req); if (!me) return json({ error: "Please sign in again." }, 401, req);
   if (!(await hibiMember(env, me))) return json({ error: "Noa hasn’t opened Hibi for this email yet." }, 403, req);   // Nov 20 2026: only people Noa let in
@@ -956,6 +976,7 @@ async function startTrial(env, req) {
   const role = plain(await fs(env, "GET", `roles/${me.uid}`)) || {};
   const meta = (await getJ(env, TEACHER, "t-hubmeta")) || {};
   if (role.club === true || (meta.clubUids || []).includes(me.uid)) return json({ error: "You’re already in the club! Refresh the page." }, 400, req);
+  if (formerMember(meta, role, me.email)) { await saveBill(env, me.uid, { trialUsed: true, formerMember: true }); return json({ error: "The free trial is for new members. Welcome back! You can rejoin anytime, or message Noa." }, 400, req); }
   // Noa's private students (linked to their 1:1 page): a free month if they're NEW (first class in the last 45 days, or none yet),
   // otherwise 2 weeks like everyone (Noa, Dec 3 2026)
   let priv = false;
@@ -1315,6 +1336,6 @@ export default {
   },
   async scheduled(event, env, ctx) {
     if (event.cron === "37 * * * *") { ctx.waitUntil(payCheckBatch(env).catch((e) => logErr(env, "payment check", e.message))); return; }   // the daily payment check, a few members per hour
-    if (event.cron === "7 * * * *") { ctx.waitUntil(endTrials(env).catch((e) => logErr(env, "end trials", e.message)).then(() => promoRun(env)).catch((e) => logErr(env, "promo price", e.message)).then(() => specialsRun(env)).catch((e) => logErr(env, "special classes", e.message))); return; }   // its own run = its own request budget
+    if (event.cron === "7 * * * *") { ctx.waitUntil(endTrials(env).catch((e) => logErr(env, "end trials", e.message)).then(() => promoRun(env)).catch((e) => logErr(env, "promo price", e.message)).then(() => specialsRun(env)).catch((e) => logErr(env, "special classes", e.message)).then(() => markFormer(env)).catch((e) => logErr(env, "former members", e.message))); return; }   // its own run = its own request budget
     ctx.waitUntil(Promise.all([manualTrials(env).catch((e) => console.log("manual trials", e.message)).then(() => event.cron === "0 9 * * *" ? null : unreadMail(env).catch((e) => console.log("unread mail", e.message)).then(() => pendingSweep(env)).catch((e) => console.log("pending sweep", e.message)).then(() => skoolMoveNotify(env)).catch((e) => console.log("move notify", e.message)).then(() => calSync(env)).catch((e) => console.log("calendar", e.message))), ytFeed(env)])); },
 };
