@@ -4044,12 +4044,12 @@ html.rd #v-club .cl-cd{border-radius:0!important;border:0!important;border-right
 html.rd #v-club .cl-cd.empty{background:repeating-linear-gradient(135deg,transparent 0 6px,color-mix(in srgb,var(--line) 35%,transparent) 6px 7px)!important}
 html.rd #v-club .cl-cd .n{font-family:"Space Mono",monospace;font-size:12px;font-weight:700;background:none!important;color:var(--ink)!important;padding:0 3px;border-radius:0!important}
 html.rd #v-club .cl-cd.past{opacity:.5}
-html.rd #v-club .cl-cd .e{justify-content:flex-start;margin-top:auto;font-size:16px}
+html.rd #v-club .cl-cd .e{align-self:stretch;flex:1;justify-content:center;align-items:center;margin:0 0 6px;font-size:20px;gap:3px}
 html.rd #v-club .cl-cd:has(.e i)::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;background:var(--pop)}
 html.rd #v-club .cl-cd.today .n{background:var(--pop)!important;color:var(--pop-ink,#1A1A1A)!important;box-shadow:0 0 0 1.5px var(--rule)}
 html.rd #v-club .cl-cd.sel{box-shadow:inset 0 0 0 3px var(--ink)!important}
 html.rd #v-club .cl-cd:not(.empty):hover{background:color-mix(in srgb,var(--pop) 22%,var(--surface))!important}
-@media (max-width:480px){html.rd #v-club .cl-cd{min-height:50px;padding:3px}html.rd #v-club .cl-cd .e{font-size:12px}}
+@media (max-width:480px){html.rd #v-club .cl-cd{min-height:50px;padding:3px}html.rd #v-club .cl-cd .e{font-size:14px;gap:1px;margin-bottom:5px}}
 html.rd #v-club .cl-mcard{border-radius:0!important;box-shadow:3px 3px 0 var(--rule)!important}
 html.rd #v-club .cl-mcard:hover{box-shadow:5px 5px 0 var(--pop)!important;transform:translate(-1px,-1px)}
 html.rd #v-club .cl-board b:last-child,html.rd #v-club .cl-board [class*="pts"]{font-family:var(--mono)}
