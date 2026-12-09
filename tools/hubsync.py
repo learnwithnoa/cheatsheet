@@ -240,6 +240,8 @@ def get_doc(tok, uid, key):
 
 
 def set_doc(tok, uid, key, obj):
+    if key == "t-hubmeta" and not (isinstance(obj, dict) and obj.get("ids")):
+        raise SystemExit("Refusing to save t-hubmeta without its student list (it would wipe Hibi's settings). Read it again and retry.")
     now = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.%fZ")
     http("PATCH", f"{BASE}/users/{uid}/data/{key}", {"fields": {
         "json": {"stringValue": json.dumps(obj, ensure_ascii=False)},

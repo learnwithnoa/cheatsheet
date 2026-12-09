@@ -438,12 +438,12 @@ function undoBar(msg, undo) {
   b._t = setTimeout(() => { b.className = "mini"; }, 7000);
   b._t2 = setTimeout(() => { b.className = ""; }, 127000);
 }
-const saveMetaNow = () => setDoc(doc(db, "users", tUid, "data", "t-hubmeta"), { json: JSON.stringify(hubMeta), deleted: false, at: serverTimestamp() }).catch(e => console.warn(e));
+const saveMetaNow = () => !(hubMeta && Array.isArray(hubMeta.ids) && hubMeta.ids.length) ? Promise.resolve(console.warn("t-hubmeta not loaded: not saved")) : setDoc(doc(db, "users", tUid, "data", "t-hubmeta"), { json: JSON.stringify(hubMeta), deleted: false, at: serverTimestamp() }).catch(e => console.warn(e));
 /* when each module/stage was recommended (for the 💡 Recommended tab): users/{Noa}/data/t-recs = { uid: { mod: { at, n } } } */
 let recAt = {};
 async function stampRec(uid, mod, n) { if (!tUid) return; try { const r = doc(db, "users", tUid, "data", "t-recs"); const d = await getDoc(r); const m = d.exists() ? JSON.parse(d.data().json || "{}") || {} : {};
   m[uid] = Object.assign({}, m[uid]); if (n == null) delete m[uid][mod]; else m[uid][mod] = { at: Date.now(), n }; recAt = m; await setDoc(r, { json: JSON.stringify(m), deleted: false, at: serverTimestamp() }); } catch (e) { console.warn("t-recs", e); } }
-function saveTPref(id, val) { if (!tUid) return; setDoc(doc(db, "users", tUid, "data", id), { json: JSON.stringify(val), deleted: false, at: serverTimestamp() }).catch(e => console.warn("save pref", e)); }
+function saveTPref(id, val) { if (!tUid) return; if (id === "t-hubmeta" && !(val && Array.isArray(val.ids) && val.ids.length)) { console.warn("t-hubmeta not loaded: not saved (Dec 9 2026 guard)"); toast("Hibi's data didn't load fully. Refresh the page and try again."); return; } setDoc(doc(db, "users", tUid, "data", id), { json: JSON.stringify(val), deleted: false, at: serverTimestamp() }).catch(e => console.warn("save pref", e)); }
 async function load() {
   $("summary").textContent = "Loading…"; $("loadErr").hidden = true;
   await loadTPrefs(); await loadHubList();
@@ -764,6 +764,7 @@ document.addEventListener("click", async e => { const b = e.target.closest("[dat
   try { const m = await getDoc(doc(db, "users", tUid, "data", "t-hubmeta")); if (m.exists()) hubMeta = JSON.parse(m.data().json || "{}") || {}; } catch (er) {}
   const C = hubMeta.club || {}, k = (C.members || []).findIndex(x => x.name === name); if (k < 0) { toast("Couldn't find them. Refresh and try again."); return; }
   const mm = C.members.splice(k, 1)[0]; C.archived = (C.archived || []).concat({ name: mm.name, email: mm.email || "", at: new Date().toISOString().slice(0, 10) });
+  if (!(hubMeta && Array.isArray(hubMeta.ids) && hubMeta.ids.length)) { toast("Hibi's data didn't load fully. Refresh the page and try again."); return; }
   try { await setDoc(doc(db, "users", tUid, "data", "t-hubmeta"), { json: JSON.stringify(hubMeta), deleted: false, at: serverTimestamp() }); } catch (er) { toast("Couldn't save. Try again."); return; }
   const em = String(mm.email || "").toLowerCase(), st = (em && students.find(x => (x.email || "").toLowerCase() === em)) || students.find(x => norm(x.name) === norm(mm.name));
   if (st && st.role.club !== false) { const priv = !!(st.role.private || st.role.hub); await saveRole(st, priv ? { club: false } : { club: false, private: false, hibiOnly: true }); await clubOff(st); }

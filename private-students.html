@@ -606,7 +606,7 @@ async function syncClub() {
       if (r.hub) { if (BOTH_DEFAULT.includes(r.hub)) should.add(a.uid); continue; }
       if ((a.email && rE.has(nEmail(a.email))) || (a.name && nName(a.name).split(" ").length >= 2 && rN.has(nName(a.name)))) should.add(a.uid); }
     const have = new Set(meta.clubUids || []), add = [...should].filter(u => !have.has(u)); if (!add.length) return;
-    meta.clubUids = [...have, ...add].sort(); await setDoc(doc(db, "users", tUid, "data", "t-hubmeta"), { json: JSON.stringify(meta), deleted: false, at: serverTimestamp() });
+    meta.clubUids = [...have, ...add].sort(); if (!Array.isArray(meta.ids) || !meta.ids.length) return; await setDoc(doc(db, "users", tUid, "data", "t-hubmeta"), { json: JSON.stringify(meta), deleted: false, at: serverTimestamp() });
     for (const u of add) { const a = accounts.find(x => x.uid === u) || {};
       try { await setDoc(doc(db, "clubAccess", u), { on: true, name: a.name || "" }, { merge: true }); } catch (e) { console.warn("clubAccess", u, e); }
       const st = S.find(x => x.uid === u);
@@ -647,7 +647,7 @@ function renderLinks(maybe) {
   box.innerHTML = `<h2>🔗 Hibi accounts to link</h2><div class="muted small">These accounts might be private students. Pick who they are, or hide them if they're club members only.</div><ul class="alerts">${loose.map(a => { const sug = maybe.filter(x => x.uid === a.uid).map(x => x.hub);
     return `<li style="--k:var(--c-teal)"><span><b>${esc(a.name || "(no name)")}</b> <span class="muted small">${esc(a.email)}</span></span><select data-linkfor="${a.uid}" style="margin-left:auto;width:auto"><option value="">Who is this?</option>${free.map(s => `<option value="${s.id}" ${sug[0] === s.id ? "selected" : ""}>${esc(s.name)}${sug.includes(s.id) ? " (suggested)" : ""}</option>`).join("")}</select><button type="button" class="ib" data-dolink="${a.uid}">Link</button><button type="button" class="ib" data-dismiss="${a.uid}">Not private</button></li>`; }).join("")}</ul>`;
 }
-function saveMeta() { setDoc(doc(db, "users", tUid, "data", "t-hubmeta"), { json: JSON.stringify(meta), deleted: false, at: serverTimestamp() }).catch(e => console.warn("meta", e)); }
+function saveMeta() { if (!meta || !Array.isArray(meta.ids) || !meta.ids.length) { console.warn("t-hubmeta not loaded: not saved (Dec 9 2026 guard)"); return; } setDoc(doc(db, "users", tUid, "data", "t-hubmeta"), { json: JSON.stringify(meta), deleted: false, at: serverTimestamp() }).catch(e => console.warn("meta", e)); }
 /* USD → CLP on the day each dollar payment was made (Chile's official dólar observado), saved on the payment */
 async function fixUsdRates() {
   for (const s of S) { let ch = false;
@@ -664,7 +664,7 @@ async function loadRate() {
   try { const r = await fetch("https://open.er-api.com/v6/latest/USD"); const j = await r.json(); if (j && j.rates && j.rates.CLP) { usdRate = j.rates.CLP; try { localStorage.setItem("cs-hub-usd", JSON.stringify({ r: usdRate, at: Date.now() })); } catch (e) {} renderKpis(); renderMoney(); } } catch (e) {}
 }
 /* the nightly helper finds students through this list */
-function saveIds() { const ids = S.map(s => s.id).sort(); if (meta && JSON.stringify(meta.ids || []) === JSON.stringify(ids)) return; meta = Object.assign({}, meta || {}, { ids }); saveMeta(); }
+function saveIds() { if (!meta || !S.length) return; const ids = S.map(s => s.id).sort(); if (meta && JSON.stringify(meta.ids || []) === JSON.stringify(ids)) return; meta = Object.assign({}, meta || {}, { ids }); saveMeta(); }
 window.addEventListener("beforeunload", e => { if (pending.size) { e.preventDefault(); e.returnValue = ""; } });
 
 /* ---------- maths ---------- */

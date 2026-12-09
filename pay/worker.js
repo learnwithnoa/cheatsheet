@@ -169,6 +169,8 @@ async function patch(env, path, obj) {
 // Hibi keeps most data as { json, deleted, at } documents under users/{uid}/data/{key}
 async function getJ(env, uid, key) { const d = plain(await fs(env, "GET", `users/${uid}/data/${key}`)); return !d || d.deleted ? null : JSON.parse(d.json || "null"); }
 async function setJ(env, uid, key, obj) {
+  // Dec 9 2026: never save Noa's t-hubmeta without its student list (a half-loaded copy once wiped every Hibi setting)
+  if (key === "t-hubmeta" && !(obj && Array.isArray(obj.ids) && obj.ids.length)) { console.log("t-hubmeta save refused: no ids"); return null; }
   return fs(env, "PATCH", `users/${uid}/data/${key}`, { fields: { json: { stringValue: obj === null ? "null" : JSON.stringify(obj) }, deleted: { booleanValue: obj === null }, at: { timestampValue: new Date().toISOString() } } });
 }
 
