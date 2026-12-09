@@ -1,6 +1,54 @@
 {
   "days": [
     {
+      "date": "2026-12-09",
+      "by": "claude",
+      "items": [
+        {
+          "k": "celebrate",
+          "emoji": "🦙",
+          "title": "Happy National Llama Day!",
+          "text": "Today, December 9, is all about the fluffy, curious llama from South America. Llamas carry heavy bags, give soft wool and even guard sheep by chasing away coyotes. Brave, useful and very photogenic!",
+          "word": "chasing away",
+          "mean": "running after something to make it leave",
+          "tr": "ahuyentando",
+          "es": "¡Hoy es el Día de la Llama, un animal sudamericano valiente y muy útil!",
+          "q": "Which animal from your country would you like to give its own special day, and why?",
+          "link": "https://nationaltoday.com/national-llama-day/",
+          "src": "National Today",
+          "kind": "read"
+        },
+        {
+          "k": "space",
+          "emoji": "🌑",
+          "title": "New Moon: the darkest sky of the month",
+          "text": "Tonight there's a new Moon, so the sky is extra dark. That makes it a great time to look for faint things like the Orion Nebula, a giant cloud where new stars are born. Find a place away from city lights!",
+          "word": "faint",
+          "mean": "difficult to see because it is not bright",
+          "tr": "tenue, débil",
+          "es": "Con la luna nueva, esta noche el cielo está muy oscuro: ideal para mirar estrellas.",
+          "q": "What's the best place you've ever been to look at the stars?",
+          "link": "https://www.nationalgeographic.com/science/article/december-2026-night-sky-events",
+          "src": "National Geographic",
+          "kind": "read"
+        },
+        {
+          "k": "good",
+          "emoji": "🥝",
+          "title": "Wild kiwi are back in Wellington!",
+          "text": "For the first time in over 150 years, wild kiwi birds live in the hills around New Zealand's capital. A community project brought back more than 250 kiwi since 2022, and now there are over 300, chicks included!",
+          "word": "brought back",
+          "mean": "returned something to a place where it was before",
+          "tr": "trajo de vuelta",
+          "es": "¡Los kiwis salvajes volvieron a los cerros de Wellington después de 150 años!",
+          "q": "What animal or plant would you love to see come back to the area where you live?",
+          "link": "https://news.mongabay.com/short-article/2026/11/kiwi-return-to-wellington-hills-after-150-years-in-maori-led-conservation-milestone/",
+          "src": "Mongabay",
+          "kind": "read"
+        }
+      ]
+    },
+    {
       "date": "2026-12-08",
       "by": "claude",
       "items": [
@@ -620,54 +668,6 @@
           "q": "Which movie would you love to watch dubbed in another language, and which language would you choose?",
           "link": "https://www.goodgoodgood.co/articles/avengers-doomsday-native-american-lakota-dub",
           "src": "Good Good Good",
-          "kind": "read"
-        }
-      ]
-    },
-    {
-      "date": "2026-11-25",
-      "by": "claude",
-      "items": [
-        {
-          "k": "celebrate",
-          "emoji": "🏮",
-          "title": "Thousands of wishes float over Chiang Mai",
-          "text": "Tonight is the last night of Yi Peng, a lantern festival in northern Thailand. People release thousands of glowing paper lanterns into the sky, carrying their wishes and letting go of bad luck. The sky looks like it's full of golden stars!",
-          "word": "letting go of",
-          "mean": "stopping holding on to something, so it can leave",
-          "tr": "soltar / dejar ir",
-          "es": "¡En Chiang Mai, Tailandia, miles de linternas suben al cielo con deseos durante el festival Yi Peng!",
-          "q": "If you could send one wish up into the sky on a lantern, what would you wish for?",
-          "link": "https://www.timeout.com/chiang-mai/yi-peng-lantern-festival",
-          "src": "Time Out",
-          "kind": "read"
-        },
-        {
-          "k": "space",
-          "emoji": "🌑",
-          "title": "An eclipse on an asteroid!",
-          "text": "Europe's Hera probe took a photo of the double asteroid Didymos and saw something cool: the shadow of its small moon, Dimorphos, on its surface. It's a tiny solar eclipse in space! Hera is arriving at the asteroids right about now.",
-          "word": "shadow",
-          "mean": "the dark shape made when something blocks the light",
-          "tr": "sombra",
-          "es": "La sonda Hera fotografió la sombra de una pequeña luna sobre un asteroide: ¡un eclipse en miniatura!",
-          "q": "If you could visit any place in space for one day, where would you go and what would you do there?",
-          "link": "https://www.space.com/astronomy/asteroids/double-asteroid-solar-eclipse-caught-on-camera-space-photo-of-the-day-for-nov-24-2026",
-          "src": "Space.com",
-          "kind": "read"
-        },
-        {
-          "k": "good",
-          "emoji": "🎸",
-          "title": "Old guitars become a café for birds",
-          "text": "Rob Burke, a retired math teacher in Canada, asked people for broken instruments. He got six guitars, a violin and parts of a drum set, and turned them into bird feeders. He calls his bird visitors the \"Peck and Play Orchestra\"!",
-          "word": "broken",
-          "mean": "damaged, not working anymore",
-          "tr": "roto / rota",
-          "es": "Un profesor jubilado en Canadá convirtió guitarras rotas en comederos para pájaros.",
-          "q": "What old or broken thing at home could you turn into something new and useful?",
-          "link": "https://www.goodnewsnetwork.org/retired-teacher-turns-retired-musical-instruments-into-bird-feeders-look/",
-          "src": "Good News Network",
           "kind": "read"
         }
       ]
