@@ -56,6 +56,11 @@ Noa (he/him, spelled "Noa") is an English coach in Chile. He isn't a developer: 
   After changing landing CSS, compare `/` (with cs-test-light unset) and `/bienvenida.html` screenshots; a missing style means post_zz_light.py's filter needs the selector.
   Later, when Hibi becomes a self-study product, Noa wants a "Hibi first" page instead (mockup v3: app preview, features, then programs).
 - Focus Room (Wed 10:00 co-working, Dec 2026) is PAUSED since Dec 9 2026 (nobody came): removed from the club schedule; its full schedule entry (Zoom link https://us06web.zoom.us/j/83198974722, desc) is kept in t-hubmeta.archivedClasses. To bring it back, put that entry back in clubFeed.info.schedule (`hubsync.py club-info`) and restore the Focus Room note in the Weekly club prep doc.
+- Club Secret Santa (Noa, Dec 9 2026): `src/scripts/069-santa.js` (card on Home before "More for today" + on the Club page, styles `.sn-*` at the end of redesign.css) + pay/worker.js `santaRun` (hourly :07 chain).
+  Sign-ups = clubVotes poll `santa26` (field likes) until Tue Dec 15 20:00 Chile; min 6 (fewer: Noa taps "Draw anyway" / "Cancel" on his card → t-santa.force / cancel);
+  the draw writes users/{uid}/data/santa {to,toName,toLikes} + a Hibi message; gifts (poem + series/book/podcast recommendation) in users/{uid}/data/santa-gift until Sat Dec 19 23:59;
+  reminders Thu 17 10:00 + Sat 19 12:00; Noa's overview users/{Noa}/data/t-santa (pairs, sent, backup gifts he writes); Party mode on his card for the reveal party (Deep Dive Monday Dec 21, 8pm);
+  after the party each person's santa doc gets `got` (the gift they received). Dates live in BOTH files (C in 069, SANTA in worker.js).
 - `pod/` — podcast MP3s; `.github/workflows/podcast-audio.yml` converts episodes queued in `pod/queue.txt`.
 
 ## Build

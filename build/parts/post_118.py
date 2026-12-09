@@ -720,3 +720,13 @@ if 'id:"2026-1209-focus"' not in s:
   ]},
 ''',1)
     open(p,"w",encoding="utf-8").write(s)
+# Dec 9: club Secret Santa
+s=open(p,encoding="utf-8").read()
+if 'id:"2026-1209-santa"' not in s:
+    s=s.replace(a,a+'''  {id:"2026-1209-santa", aud:"club", date:"December 9, 2026", title:"🎅 Club Secret Santa", items:[
+    ["🎁","Secret Santa, English edition","Join from the Christmas card on Home (or the Club page) by <b>Tuesday Dec 15, 8pm</b>. Hibi secretly picks a club member for you.","club"],
+    ["✍️","A gift that costs nothing","Write them a <b>short poem</b> and recommend a <b>series, book or podcast</b> picked just for them. Send it on Hibi by Saturday Dec 19.",""],
+    ["🎉","Reveal party","<b>Monday Dec 21, 8pm</b> (Deep Dive Monday): we read the gifts and guess who each Santa was. At least 6 people need to join.",""]
+  ]},
+''',1)
+    open(p,"w",encoding="utf-8").write(s)

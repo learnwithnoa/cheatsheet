@@ -4786,6 +4786,57 @@ html.rd .lp .lp-sticky{display:none}
 @media (prefers-reduced-motion:reduce){html.rd .lp .lp-sticky{transition:none}}
 html.rd .lp .lp-play{all:unset;cursor:pointer;position:absolute;left:50%;bottom:-14px;transform:translateX(-50%);background:#17171A;color:#F2D21B;font:700 13px "Space Mono",monospace;text-transform:uppercase;padding:8px 12px;white-space:nowrap;box-shadow:3px 3px 0 #F2D21B;display:flex;gap:8px;align-items:center}
 .lp-vid{position:fixed;inset:0;z-index:2147483000;background:rgba(0,0,0,.8);display:grid;place-items:center;padding:16px}.lp-vid video{max-width:min(92vw,420px);max-height:86vh;border:2px solid #F2D21B}.lp-vid button{position:absolute;top:14px;right:14px;all:unset;cursor:pointer;color:#fff;font-size:26px;position:absolute}
+/* Dec 9 2026 (Noa): club Secret Santa card (069-santa.js) on Home and the Club page: Christmas version of the taped card
+   (pixel lights like Home's, candy-cane stripe, green + red, pixel holly). Noa chose prototype v2. */
+html.rd .sn-card{--xr:#C8322B;--xg:#2F7D46;--xgd:#1F5A31;position:relative;background:var(--surface);border:2px solid var(--xgd);box-shadow:5px 6px 0 var(--xr);padding:34px 18px 16px;margin:34px 0 26px;max-width:560px;color:var(--ink)}
+html.rd #snClub.sn-card{margin-top:30px}
+html.rd .sn-card::before{content:"";position:absolute;left:0;right:0;top:0;height:10px;background:repeating-linear-gradient(135deg,var(--xr) 0 10px,#fff 10px 20px);border-bottom:2px solid var(--xgd)}
+html.rd .sn-lights{position:absolute;left:-14px;right:-14px;top:-24px;height:0;pointer-events:none}
+html.rd .sn-lights svg{display:block;overflow:visible}
+@media (prefers-reduced-motion:no-preference){ html.rd .sn-b{animation:xmTw 2.6s steps(2,end) infinite;animation-delay:var(--d)} }
+html.rd .sn-holly{position:absolute;right:14px;top:22px}
+html.rd .sn-tag{display:inline-block;font:700 10px var(--mono,'Space Mono',monospace);text-transform:uppercase;letter-spacing:.08em;padding:3px 7px;color:#fff;margin-bottom:8px}
+html.rd .sn-tag.red{background:var(--xr)}html.rd .sn-tag.green{background:var(--xg)}
+html.rd .sn-t{font:700 22px/1.08 var(--display,Saira,sans-serif);text-transform:uppercase;color:var(--xgd);margin:0 0 8px;padding-right:40px}
+html.rd[data-rdt="night"] .sn-t{color:#7ED69A}
+html.rd .sn-card p{margin:0 0 10px;font-size:15px;line-height:1.4}
+html.rd .sn-gifts{border:1px dashed var(--xg);background:color-mix(in srgb,var(--xg) 9%,var(--surface));padding:9px 10px;margin:0 0 12px}
+html.rd .sn-gifts div{display:flex;gap:8px;font-size:14px;line-height:1.3;margin:3px 0}html.rd .sn-gifts i{font-style:normal;width:20px;flex:none}
+html.rd .sn-lab,html.rd .sn-form>label{display:block;font:700 10px var(--mono,'Space Mono',monospace);text-transform:uppercase;letter-spacing:.06em;margin:8px 0 4px}
+html.rd .sn-card input:not([type=radio]),html.rd .sn-card textarea{width:100%;box-sizing:border-box;border:1px solid var(--ink);background:var(--surface-2);color:var(--ink);padding:9px 10px;font:15px var(--body,Saira,sans-serif);border-radius:0;margin:0 0 10px}
+html.rd .sn-btn{display:block;width:100%;box-sizing:border-box;text-align:center;background:var(--xr);color:#fff!important;font:700 13px var(--mono,'Space Mono',monospace);text-transform:uppercase;padding:11px;border:1.5px solid var(--xr);box-shadow:3px 4px 0 var(--xgd);cursor:pointer;margin:4px 0 6px;text-decoration:none;border-radius:0}
+html.rd .sn-btn.ghost{background:transparent;color:var(--ink)!important;border-color:var(--ink);box-shadow:none;font-size:11px;padding:8px}
+html.rd .sn-btn:disabled{opacity:.4;cursor:default}
+html.rd .sn-btn:focus-visible,html.rd .sn-mini:focus-visible{outline:3px solid var(--pop);outline-offset:2px}
+html.rd .sn-meter{display:flex;gap:3px;margin:12px 0 4px}html.rd .sn-meter span{flex:1;height:9px;border:1px solid var(--xgd)}html.rd .sn-meter span.on{background:var(--xg)}
+html.rd .sn-small{font:11px/1.5 var(--mono,'Space Mono',monospace);color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
+html.rd .sn-note{font-size:14px!important;color:var(--muted);margin-top:8px!important}
+html.rd .sn-ok{background:color-mix(in srgb,var(--xg) 14%,var(--surface));border:1px solid var(--xg);padding:8px 10px;font-weight:600;margin:0 0 10px}
+html.rd .sn-ok.sn-wait{background:color-mix(in srgb,var(--pop) 22%,var(--surface));border-color:var(--ink)}
+html.rd .sn-likes{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 10px}html.rd .sn-likes span{border:1px solid var(--ink);font:11px var(--mono,'Space Mono',monospace);padding:2px 6px;background:var(--surface-2)}
+html.rd .sn-match{border:1.5px solid var(--xgd);background:var(--xr);color:#fff;padding:12px;margin:4px 0 12px;text-align:center}
+html.rd .sn-who{font:700 28px/1 var(--display,Saira,sans-serif);text-transform:uppercase}html.rd .sn-lk{font-size:14px;margin-top:6px}
+html.rd .sn-kinds{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}html.rd .sn-kind{border:1px solid var(--ink);padding:5px 9px;font-size:14px;cursor:pointer;display:flex;gap:5px;align-items:center}
+html.rd .sn-kind:has(input:checked){background:var(--xg);color:#fff;border-color:var(--xg)}
+html.rd .sn-rows{margin:8px 0}html.rd .sn-row{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dashed var(--line);padding:6px 0;font-size:14px}
+html.rd .sn-muted{color:var(--muted);text-align:right}
+html.rd .sn-mini{font:700 10px var(--mono,'Space Mono',monospace);text-transform:uppercase;border:1px solid var(--ink);background:var(--surface-2);color:var(--ink);padding:2px 6px;cursor:pointer;margin-left:4px}
+html.rd .sn-poem{margin:8px 0 12px;padding:10px 14px;border-left:4px solid var(--xr);background:color-mix(in srgb,var(--xr) 7%,var(--surface));font-style:italic;font-size:16px;line-height:1.5}
+html.rd .sn-rec{border:1px dashed var(--xg);padding:9px 10px;margin:0 0 10px;display:flex;flex-direction:column;gap:3px}html.rd .sn-rec span{font-size:14px;color:var(--muted)}
+html.rd .sn-from{font:12px var(--mono,'Space Mono',monospace);text-transform:uppercase;margin-bottom:4px}
+html.rd .sn-ov{position:fixed;inset:0;z-index:300;background:rgba(0,0,0,.62);display:flex;align-items:center;justify-content:center;padding:28px 16px}
+html.rd .sn-pbox{--xr:#C8322B;--xg:#2F7D46;--xgd:#1F5A31;position:relative;background:var(--surface);color:var(--ink);border:2px solid var(--xgd);box-shadow:6px 7px 0 var(--xr);width:min(760px,100%);max-height:90vh;overflow:auto;padding:40px 28px 22px}
+html.rd .sn-pbox.small{width:min(520px,100%)}
+html.rd .sn-pbox::before{content:"";position:absolute;left:0;right:0;top:0;height:10px;background:repeating-linear-gradient(135deg,var(--xr) 0 10px,#fff 10px 20px)}
+html.rd .sn-pbox .sn-lights{top:-6px;left:0;right:0}
+html.rd .sn-x{position:absolute;right:10px;top:16px;border:1px solid var(--ink);background:var(--surface-2);color:var(--ink);font-size:16px;width:32px;height:32px;cursor:pointer}
+html.rd .sn-pn{font:700 12px var(--mono,'Space Mono',monospace);text-transform:uppercase;color:var(--muted);margin-top:14px}
+html.rd .sn-pfor{font:300 34px/1.1 var(--display,Saira,sans-serif);text-transform:uppercase;margin:6px 0 10px}html.rd .sn-pfor b{font-weight:700;color:var(--xr)}
+html.rd .sn-poem.big{font-size:21px}html.rd .sn-rec.big b{font-size:18px}
+html.rd .sn-preveal{font-size:22px;margin:14px 0;text-align:center}html.rd .sn-preveal b{color:var(--xg)}
+html.rd .sn-pnav{display:flex;gap:10px}html.rd .sn-pnav .sn-btn{flex:1}
+@media (max-width:480px){ html.rd .sn-card{padding:32px 14px 14px} html.rd .sn-t{font-size:19px} html.rd .sn-pbox{padding:36px 16px 16px} html.rd .sn-pfor{font-size:26px} html.rd .sn-poem.big{font-size:17px} }
+html.cs-simple .sn-lights,html.cs-simple .sn-holly{display:none}
 
 
 /* landing light/dark switch: line icons that roll (Nov 27 2026) */

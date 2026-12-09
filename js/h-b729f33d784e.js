@@ -6359,6 +6359,11 @@ document.addEventListener("click",e=>{ if(e.target.closest("[data-welcome]")) op
 /* ---------------- what's new (changelog) ---------------- */
 // Add new entries at the TOP. The popup shows the newest entry once to returning students.
 const CHANGELOG=[
+  {id:"2026-1209-santa", aud:"club", date:"December 9, 2026", title:"🎅 Club Secret Santa", items:[
+    ["🎁","Secret Santa, English edition","Join from the Christmas card on Home (or the Club page) by <b>Tuesday Dec 15, 8pm</b>. Hibi secretly picks a club member for you.","club"],
+    ["✍️","A gift that costs nothing","Write them a <b>short poem</b> and recommend a <b>series, book or podcast</b> picked just for them. Send it on Hibi by Saturday Dec 19.",""],
+    ["🎉","Reveal party","<b>Monday Dec 21, 8pm</b> (Deep Dive Monday): we read the gifts and guess who each Santa was. At least 6 people need to join.",""]
+  ]},
   {id:"2026-1209-focus", aud:"club", date:"December 9, 2026", title:"Focus Room on pause", items:[
     ["💻","Focus Room paused","The Wednesday morning <b>Focus Room</b> is taking a break, so it's no longer in the club calendar. Wildcard Wednesday at 8pm stays the same.","club"]
   ]},

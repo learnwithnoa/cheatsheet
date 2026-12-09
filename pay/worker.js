@@ -504,6 +504,60 @@ function chileMs(iso, hm) {
   const off = (t) => { const p = Object.fromEntries(new Intl.DateTimeFormat("en-US", { timeZone: "America/Santiago", hourCycle: "h23", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit" }).formatToParts(new Date(t)).map((x) => [x.type, x.value])); return Date.UTC(+p.year, +p.month - 1, +p.day, +p.hour % 24, +p.minute) - t; };
   return guess - off(guess - off(guess));
 }
+// Dec 9 2026 (Noa): club Secret Santa, English edition. Members sign up on Hibi (clubVotes, poll SANTA.id, field likes) until the sign-up deadline;
+// this hourly run then draws the names (one big circle, so nobody gets themselves), writes each person's match to users/{uid}/data/santa
+// (only they can read it) and sends them a Hibi message. Gifts (a short poem + a series/book/podcast recommendation) are written by each
+// member to their own users/{uid}/data/santa-gift; reminders go out on Thu (10:00) and Sat (12:00) to whoever hasn't sent one;
+// after the reveal party each person's santa doc gets the gift they received. Noa's overview: users/{Noa}/data/t-santa.
+// Fewer than SANTA.min sign-ups: nothing is drawn until Noa taps "Draw anyway" on Hibi (t-santa.force) or cancels (t-santa.cancel).
+const SANTA = { id: "santa26", signup: ["2026-12-15", "20:00"], gift: ["2026-12-19", "23:59"], party: ["2026-12-21", "20:00"], min: 6, zoom: "https://us06web.zoom.us/j/87831226919", rem: [["2026-12-17", "10:00"], ["2026-12-19", "12:00"]] };
+async function santaRun(env) {
+  const now = Date.now(), cut = chileMs(...SANTA.signup), party = chileMs(...SANTA.party);
+  if (now < cut || now > party + 10 * 86400000) return { santa: "not now" };
+  const st = (await getJ(env, TEACHER, "t-santa")) || {};
+  if (st.cancel) return { santa: "cancelled" };
+  const save = () => setJ(env, TEACHER, "t-santa", st);
+  if (!st.drawn) {
+    const r = await fs(env, "POST", FS + ":runQuery", { structuredQuery: { from: [{ collectionId: "clubVotes" }], where: { fieldFilter: { field: { fieldPath: "poll" }, op: "EQUAL", value: { stringValue: SANTA.id } } }, limit: 300 } });
+    const list = (r || []).filter((x) => x.document).map((x) => plain(x.document)).filter((v) => v.uid && v.uid !== TEACHER && v.opt);
+    st.n = list.length;
+    if (list.length < 2 || (list.length < SANTA.min && !st.force)) { if (!st.short) { st.short = true; await save(); } return { santa: "waiting for Noa", n: list.length }; }
+    for (let i = list.length - 1; i > 0; i--) { const j = crypto.getRandomValues(new Uint32Array(1))[0] % (i + 1); [list[i], list[j]] = [list[j], list[i]]; }
+    st.pairs = list.map((v, i) => { const to = list[(i + 1) % list.length]; return { uid: v.uid, name: v.name || "", to: to.uid, toName: to.name || "", toLikes: String(to.likes || "").slice(0, 160) }; });
+    st.drawn = now; st.short = false; await save();
+    const sent = [];
+    for (const p of st.pairs) {
+      await setJ(env, p.uid, "santa", { to: p.to, toName: p.toName, toLikes: p.toLikes, drawn: now });
+      const first = p.name.split(/\s+/)[0] || "there";
+      try { await noaMessage(env, p.uid, p.name, `Hi ${first}! 🎅 The Secret Santa names are drawn. Open Hibi to see who you got (it's on Home and on the Club page). Send your gift on Hibi by Saturday, December 19: a short poem + a series, book or podcast you recommend for them. Shh, it's a secret! 🤫`); sent.push({ uid: p.uid, name: p.name, from: "Noa", at: Date.now(), why: "Secret Santa: your match is ready" }); } catch (e) { console.log("santa message", e.message); }
+    }
+    if (sent.length) { const cur = (await getJ(env, TEACHER, "t-mailsent")) || []; await setJ(env, TEACHER, "t-mailsent", sent.concat(cur).slice(0, 100)); }
+    return { santa: "drawn", n: st.pairs.length };
+  }
+  // gifts: who sent one
+  const gifts = {};
+  for (const p of st.pairs || []) { try { const g = await getJ(env, p.uid, "santa-gift"); if (g && (g.poem || g.title)) gifts[p.uid] = g; } catch (e) {} }
+  st.sent = Object.keys(gifts);
+  for (let k = 0; k < SANTA.rem.length; k++) {
+    const key = "rem" + k; if (st[key] || now < chileMs(...SANTA.rem[k]) || now > chileMs(...SANTA.gift)) continue;
+    st[key] = now; const sent = [];
+    for (const p of st.pairs || []) {
+      if (gifts[p.uid]) continue; const first = p.name.split(/\s+/)[0] || "there";
+      const text = k === 0 ? `Hi ${first}! 🎁 2 days left to send your Secret Santa gift for ${p.toName.split(/\s+/)[0]}: a short poem + a recommendation. It's on Hibi (Home → Secret Santa). Deadline: Saturday, December 19.` : `Hi ${first}! ⏰ Last call: your Secret Santa gift is due tonight. Write your short poem and your recommendation on Hibi (Home → Secret Santa) so ${p.toName.split(/\s+/)[0]} gets a gift on Monday! 🎄`;
+      try { await noaMessage(env, p.uid, p.name, text); sent.push({ uid: p.uid, name: p.name, from: "Noa", at: Date.now(), why: "Secret Santa: gift reminder" }); } catch (e) { console.log("santa reminder", e.message); }
+    }
+    if (sent.length) { const cur = (await getJ(env, TEACHER, "t-mailsent")) || []; await setJ(env, TEACHER, "t-mailsent", sent.concat(cur).slice(0, 100)); }
+  }
+  // after the reveal party: everyone keeps the gift they received on Hibi
+  if (!st.delivered && now > party + 90 * 60000) {
+    for (const p of st.pairs || []) { const g = gifts[p.uid] || (st.backup && st.backup[p.to]); if (!g) continue;
+      const cur = (await getJ(env, p.to, "santa")) || {}; cur.got = { from: g.backup ? "Noa (backup Santa)" : p.name, poem: String(g.poem || "").slice(0, 2000), kind: g.kind || "", title: String(g.title || "").slice(0, 120), why: String(g.why || "").slice(0, 400) };
+      await setJ(env, p.to, "santa", cur); }
+    st.delivered = now;
+  }
+  await save();
+  return { santa: "running", sent: st.sent.length, of: (st.pairs || []).length };
+}
 async function specialsRun(env) {
   const meta = (await getJ(env, TEACHER, "t-hubmeta")) || {}, posts = ((meta.clubFeed || {}).posts || []).slice(-2), now = Date.now();
   const todo = [];
@@ -1336,6 +1390,6 @@ export default {
   },
   async scheduled(event, env, ctx) {
     if (event.cron === "37 * * * *") { ctx.waitUntil(payCheckBatch(env).catch((e) => logErr(env, "payment check", e.message))); return; }   // the daily payment check, a few members per hour
-    if (event.cron === "7 * * * *") { ctx.waitUntil(endTrials(env).catch((e) => logErr(env, "end trials", e.message)).then(() => promoRun(env)).catch((e) => logErr(env, "promo price", e.message)).then(() => specialsRun(env)).catch((e) => logErr(env, "special classes", e.message)).then(() => markFormer(env)).catch((e) => logErr(env, "former members", e.message))); return; }   // its own run = its own request budget
+    if (event.cron === "7 * * * *") { ctx.waitUntil(endTrials(env).catch((e) => logErr(env, "end trials", e.message)).then(() => promoRun(env)).catch((e) => logErr(env, "promo price", e.message)).then(() => specialsRun(env)).catch((e) => logErr(env, "special classes", e.message)).then(() => markFormer(env)).catch((e) => logErr(env, "former members", e.message)).then(() => santaRun(env)).catch((e) => logErr(env, "secret santa", e.message))); return; }   // its own run = its own request budget
     ctx.waitUntil(Promise.all([manualTrials(env).catch((e) => console.log("manual trials", e.message)).then(() => event.cron === "0 9 * * *" ? null : unreadMail(env).catch((e) => console.log("unread mail", e.message)).then(() => pendingSweep(env)).catch((e) => console.log("pending sweep", e.message)).then(() => skoolMoveNotify(env)).catch((e) => console.log("move notify", e.message)).then(() => calSync(env)).catch((e) => console.log("calendar", e.message))), ytFeed(env)])); },
 };
