@@ -61,6 +61,7 @@ Noa (he/him, spelled "Noa") is an English coach in Chile. He isn't a developer: 
   the draw writes users/{uid}/data/santa {to,toName,toLikes} + a Hibi message; gifts (poem + series/book/podcast recommendation) in users/{uid}/data/santa-gift until Sat Dec 19 23:59;
   reminders Thu 17 10:00 + Sat 19 12:00; Noa's overview users/{Noa}/data/t-santa (pairs, sent, backup gifts he writes); Party mode on his card for the reveal party (Deep Dive Monday Dec 21, 8pm);
   after the party each person's santa doc gets `got` (the gift they received). Dates live in BOTH files (C in 069, SANTA in worker.js).
+  Noa plays too (Dec 10 2026): his card has his own sign-up / "Your person is…" + gift form above the organizer tools, and once he has a match every Santa is shown as "🤫 Santa" to him until 3 h after the party (no Hibi messages to himself; reminders never name him as someone's person).
 - `pod/` — podcast MP3s; `.github/workflows/podcast-audio.yml` converts episodes queued in `pod/queue.txt`.
 
 ## Build
