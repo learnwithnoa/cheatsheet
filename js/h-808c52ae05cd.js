@@ -184,9 +184,9 @@
     const add=noa?`<details class="cl-podadd"><summary>＋ Add an episode <span class="muted">(only you see this)</span></summary><form class="cl-recform" data-podform="1"><label>Link to the episode<input name="url" type="url" required placeholder="Google Drive, YouTube or Spotify link"></label><div class="cl-rf2"><label>Week of (Monday)<input name="date" type="date" required value="${weekOf(Date.now())}"></label><label>Title<input name="title" maxlength="120" placeholder="e.g. Pets, interviews & animal verbs"></label></div><label>Show notes <span class="muted">(optional: what we cover, new words)</span><textarea name="notes" rows="3" maxlength="1500"></textarea></label><div class="cs-row"><span class="cs-msg" role="status"></span><button type="submit" class="cs-send">Add the episode</button></div><p class="cl-note">Google Drive: share the audio file as “Anyone with the link can view”, then paste its link.</p></form></details>`:"";
     if(!ps.length) return `<div class="cl-sec cl-pod"><div class="cl-podh"><span class="cl-podic" aria-hidden="true">🎧</span><div><h2>${L("The club podcast","El podcast del club")}</h2><p class="cl-note">${L("Coming soon: a short weekly recap of our classes, with the topics and new words, to listen to on the bus, at the gym or while you cook.","Muy pronto: un resumen semanal corto de nuestras clases, con los temas y las palabras nuevas, para escuchar en la micro, en el gym o mientras cocinas.")}</p></div><span class="cl-soonb">${L("Coming soon","Muy pronto")}</span></div>${add}</div>`;
     const [e,...older]=ps;
-    return `<div class="cl-sec cl-pod"><div class="cl-podh"><span class="cl-podic" aria-hidden="true">🎧</span><div><div class="cl-meta">${L("The club podcast","El podcast del club")} · ${L("Week of","Semana del")} ${esc(fd(e.date))}</div><h2>${esc(e.title||L("This week in the club","Esta semana en el club"))}</h2>${diffHTML(e)}</div>${noa?`<button type="button" class="cl-podx" data-poddel="${esc(e.id)}" title="Remove this episode (only you see this)" aria-label="Remove this episode">🗑</button>`:""}</div>
+    return `<div class="cl-sec cl-pod" data-podid="${esc(e.id)}"><div class="cl-podh"><span class="cl-podic" aria-hidden="true">🎧</span><div><div class="cl-meta">${L("The club podcast","El podcast del club")} · ${L("Week of","Semana del")} ${esc(fd(e.date))}</div><h2>${esc(e.title||L("This week in the club","Esta semana en el club"))}</h2>${diffHTML(e)}</div>${noa?`<button type="button" class="cl-podx" data-poddel="${esc(e.id)}" title="Remove this episode (only you see this)" aria-label="Remove this episode">🗑</button>`:""}</div>
       <div class="cl-podp">${podPlayer(e.url)}</div><div class="cl-stars" data-stars="pr_${esc(e.id)}"></div>${podNotes(e)}
-      ${older.length?`<details class="cl-podold"><summary>${L("Earlier episodes","Episodios anteriores")} (${older.length})</summary>${older.map(x=>`<details class="cl-rcard"><summary><span class="cl-rico" aria-hidden="true">🎧</span><span class="cl-rt"><b>${esc(x.title||L("Club podcast","Podcast del club"))}</b><small>${L("Week of","Semana del")} ${esc(fd(x.date))}${x.diff?` · ${L("Level","Nivel")} ${+x.diff}/10`:""}</small></span></summary><div class="cl-rbody">${diffHTML(x)}${podPlayer(x.url)}<div class="cl-stars" data-stars="pr_${esc(x.id)}"></div>${podNotes(x)}${noa?`<button type="button" class="cs-act" data-poddel="${esc(x.id)}">✕ Remove</button>`:""}</div></details>`).join("")}</details>`:""}${add}</div>`; }
+      ${older.length?`<details class="cl-podold"><summary>${L("Earlier episodes","Episodios anteriores")} (${older.length})</summary>${older.map(x=>`<details class="cl-rcard" data-podid="${esc(x.id)}"><summary><span class="cl-rico" aria-hidden="true">🎧</span><span class="cl-rt"><b>${esc(x.title||L("Club podcast","Podcast del club"))}</b><small>${L("Week of","Semana del")} ${esc(fd(x.date))}${x.diff?` · ${L("Level","Nivel")} ${+x.diff}/10`:""}</small></span></summary><div class="cl-rbody">${diffHTML(x)}${podPlayer(x.url)}<div class="cl-stars" data-stars="pr_${esc(x.id)}"></div>${podNotes(x)}${noa?`<button type="button" class="cs-act" data-poddel="${esc(x.id)}">✕ Remove</button>`:""}</div></details>`).join("")}</details>`:""}${add}</div>`; }
   function podNotes(e){ return e.notes||(e.vocab||[]).length?`<details class="cl-podn"><summary>📝 ${L("Show notes","Notas del episodio")}${(e.vocab||[]).length?` <span class="muted">· ${e.vocab.length} ${L("words","palabras")}</span>`:""}</summary>${e.notes?`<p>${esc(e.notes).replace(/\n/g,"<br>")}</p>`:""}${podVocab(e)}</details>`:""; }
   /* word cards you swipe (podcast + library): the color shows the part of speech, in rainbow order (Nov 23 2026).
      Board/podcast words don't store it, so it's worked out from the card: "(noun)" in the text, "To …", the meaning ("To …" / "A …"), or a longer saying. */
@@ -408,6 +408,38 @@
   document.addEventListener("pause",e=>{ const au=e.target; if(!au||au.tagName!=="AUDIO"||!au.closest(".cl-pplay")||!au.duration) return; const o=ppGet(), t=au.currentTime||0; if(t>5&&t<au.duration-15) o[ppId(au)]=Math.round(t); ppSet(o); },true);
   document.addEventListener("ended",e=>{ const au=e.target; if(!au||au.tagName!=="AUDIO"||!au.closest(".cl-pplay")) return; const o=ppGet(); delete o[ppId(au)]; ppSet(o); },true);
   document.addEventListener("loadedmetadata",e=>{ const au=e.target; if(!au||au.tagName!=="AUDIO"||!au.closest(".cl-pplay")||au.dataset.resumed) return; au.dataset.resumed="1"; const t=+ppGet()[ppId(au)]||0; if(t>5&&au.duration&&t<au.duration-15) au.currentTime=t; },true);
+  /* 🎧 podcast listening stats, only for Noa (Dec 10 2026): per episode, in the member's own ncs-podlog (synced; merged across devices in cloud.js),
+     shown in Hibi members → 📊 Usage → 🎧 Podcast. Members aren't told on the page (Noa's choice: it's only to see if the podcast is worth it).
+     Never counts Noa himself, View as, guest or preview. {id:{first,last,plays,sec,pct,dur,done,notes,words,skips,speed,opens,home,stars,fb}} */
+  const PLK="ncs-podlog";
+  const plOn=()=>{ try{ return !!(window.__csFire&&window.__csFire.uid&&window.__csFire.uid())&&!isNoaNow()&&!window.__csViewAsMode&&!window.__csGuest&&!window.__csPreview; }catch(e){ return false; } };
+  let plBuf=null, plT=0;
+  const plGet=()=>{ try{ return JSON.parse(localStorage.getItem(PLK)||"{}")||{}; }catch(e){ return {}; } };
+  function plFlush(){ clearTimeout(plT); if(!plBuf) return; const o=plBuf; plBuf=null; try{ localStorage.setItem(PLK,JSON.stringify(o)); }catch(e){} }
+  function plUp(id,f,now){ if(!id||!plOn()) return; const o=plBuf||plGet(), r=o[id]||(o[id]={}), t=Date.now(); f(r); r.last=t; if(!r.first) r.first=t; plBuf=o; if(now) plFlush(); else { clearTimeout(plT); plT=setTimeout(plFlush,10000); } }
+  const plId=el=>{ const h=el&&el.closest?el.closest("[data-podid]"):null; return h?h.dataset.podid:""; };
+  addEventListener("pagehide",plFlush); document.addEventListener("visibilitychange",()=>{ if(document.hidden) plFlush(); });
+  const plAu=au=>au&&au.tagName==="AUDIO"&&au.closest(".cl-pplay")?plId(au):"";
+  document.addEventListener("play",e=>{ const id=plAu(e.target); if(!id) return; const au=e.target; au._plt=au.currentTime||0;
+    plUp(id,r=>{ if(Date.now()-(+r.lp||0)>30*60e3) r.plays=(r.plays|0)+1; r.lp=Date.now(); if(au.duration) r.dur=Math.round(au.duration); },true); },true);
+  document.addEventListener("seeked",e=>{ if(plAu(e.target)) e.target._plt=e.target.currentTime||0; },true);
+  document.addEventListener("timeupdate",e=>{ const au=e.target, id=plAu(au); if(!id||au.paused) return; const c=au.currentTime||0, d=c-(au._plt==null?c:au._plt); au._plt=c;
+    if(!(d>0&&d<3)) return;   /* real listening only: a jump with the bar or ±15 isn't counted */
+    plUp(id,r=>{ r.sec=Math.round(((+r.sec||0)+d)*10)/10; if(au.duration){ r.dur=Math.round(au.duration); const pc=Math.min(100,Math.round(c/au.duration*100)); if(pc>(r.pct|0)) r.pct=pc; if(pc>=95) r.done=true; } r.speed=au.playbackRate||1; }); },true);
+  document.addEventListener("pause",e=>{ if(plAu(e.target)) plFlush(); },true);
+  document.addEventListener("ended",e=>{ const id=plAu(e.target); if(id) plUp(id,r=>{ r.done=true; r.pct=100; },true); },true);
+  document.addEventListener("click",e=>{ const t=e.target; if(!t||!t.closest) return;
+    if(t.closest('[data-hcgo="recordings"],.cl-podnew')){ const p=window.__clubLatestPod&&window.__clubLatestPod(); if(p&&p.id) plUp(p.id,r=>{ r.home=(r.home|0)+1; }); return; }
+    const id=plId(t); if(!id) return;
+    if(t.closest("[data-pskip]")) plUp(id,r=>{ r.skips=(r.skips|0)+1; });
+    else if(t.closest("[data-clwall]")) plUp(id,r=>{ r.words=(r.words|0)+1; r.wall=true; });
+    else if(t.closest("[data-clw]")) plUp(id,r=>{ r.words=(r.words|0)+1; });
+    else if(t.closest(".cl-stars [data-star]")) plUp(id,r=>{ r.stars=+t.closest("[data-star]").dataset.star||0; });
+    else if(t.closest(".cl-podn > summary")&&!t.closest(".cl-podn").open) plUp(id,r=>{ r.notes=(r.notes|0)+1; });
+    else if(t.closest(".cl-rcard > summary")&&t.closest(".cl-rcard").dataset.podid===id&&!t.closest(".cl-rcard").open) plUp(id,r=>{ r.opens=(r.opens|0)+1; });
+  },true);
+  /* Drive's own player took over (no stats possible inside it): at least note that they reached it */
+  window.__plFallback=pp=>{ const id=plId(pp); if(id) plUp(id,r=>{ r.fb=true; }); };
   /* keep "Live now" fresh, but never while someone is typing a comment */
   setInterval(()=>{ if(feed()&&!document.hidden){ const v=document.getElementById("v-club"), typing=[...box.querySelectorAll("textarea")].some(x=>x.value.trim())||box.contains(document.activeElement)&&document.activeElement.tagName==="TEXTAREA"; if(v&&!v.hidden&&tab==="week"&&!typing&&!podOn()) render(); else home(); } },60000);
   /* a recording starts playing with the first tap (Noa, Dec 1 2026): ask the player to play; if the phone blocks sound-on autoplay, start it muted (YouTube shows its own "tap to unmute") */
@@ -423,7 +455,7 @@
     /* Dec 5 2026 (Noa): a player is open, so no full redraw: just fill in each recording's 📄 material / 🧩 live board buttons (they came in after the list was drawn) */
     box.querySelectorAll(".cl-pbs[data-pb]").forEach(el=>{ const [d,w]=el.dataset.pb.split("|"); if(!w) return; const h=planBtn(d,w); if(el.innerHTML!==h&&!el.querySelector('[aria-expanded="true"]')) el.innerHTML=h; }); });
   const fmtPT=t=>!isFinite(t)?"–:––":Math.floor(t/60)+":"+String(Math.floor(t%60)).padStart(2,"0");
-  function podFallback(pp){ if(!pp||!pp.isConnected||pp.dataset.fb) return; pp.dataset.fb="1"; pp.outerHTML=`<iframe class="cl-poddr" src="https://drive.google.com/file/d/${pp.dataset.drive}/preview" title="Podcast episode" loading="lazy" allow="autoplay"></iframe>`; }
+  function podFallback(pp){ if(!pp||!pp.isConnected||pp.dataset.fb) return; pp.dataset.fb="1"; try{ window.__plFallback&&window.__plFallback(pp); }catch(e){} pp.outerHTML=`<iframe class="cl-poddr" src="https://drive.google.com/file/d/${pp.dataset.drive}/preview" title="Podcast episode" loading="lazy" allow="autoplay"></iframe>`; }
   ["play","pause","timeupdate","loadedmetadata","error","ended"].forEach(ev=>document.addEventListener(ev,e=>{ const au=e.target; if(!au||au.tagName!=="AUDIO") return; const pp=au.closest(".cl-pplay"); if(!pp) return;
     if(ev==="error"){ if(au.dataset.alt&&!au.dataset.tried){ au.dataset.tried="1"; au.src=au.dataset.alt; au.load(); return; } podFallback(pp); return; } const b=pp.querySelector("[data-pplay]"); b.textContent=au.paused?"▶":"❚❚"; b.setAttribute("aria-label",au.paused?L("Play","Reproducir"):L("Pause","Pausa")); pp.classList.toggle("on",!au.paused);
     pp.querySelector('[data-pt="cur"]').textContent=fmtPT(au.currentTime||0); pp.querySelector('[data-pt="dur"]').textContent=fmtPT(au.duration); if(au.duration&&!pp._drag) pp.querySelector(".cl-pbar").value=Math.round((au.currentTime/au.duration)*1000); },true));

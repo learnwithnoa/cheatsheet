@@ -280,7 +280,7 @@ addEventListener("DOMContentLoaded",function(){var h=document.querySelector("hea
     <div data-pane="club" hidden><div class="news" id="clubBox" hidden></div></div>
     <div data-pane="recs" hidden><div class="news" id="recsBox" hidden></div></div>
     <div data-pane="ideas" hidden><div class="news" id="ideas" hidden></div></div>
-    <div data-pane="usage" hidden><div class="news" id="usage" hidden></div></div>
+    <div data-pane="usage" hidden><div class="news" id="usage" hidden></div><div class="news" id="podBox" hidden></div></div>
     <div class="layout" data-pane="students" hidden>
       <div>
         <details class="inv" id="invBox"><summary>＋ Invite someone to Hibi</summary>
@@ -472,7 +472,7 @@ async function load() {
         buddy: parse(data["ncs-buddy"], null),
         loveLog: parse(data["ncs-ttlove-log"], []),
         level: parse(data["ncs-level"], "normal"), simple: parse(data["ncs-simple"], null),
-        mem: parse(data["membership"], null), mods: parse(data["ncs-mods"], {}) || {}, vocab: parse(data["ncs-vocab"], {}) || {}, usage: parse(data["ncs-usage"], {}) || {}, mymis: parse(data["ncs-mymis"], {}) || {}, wk: parse(data["ncs-wk"], null), wkgoal: parse(data["ncs-wkgoal"], 3), modrec: parse(data["ncs-modrec"], {}) || {}, recDocAt,
+        mem: parse(data["membership"], null), mods: parse(data["ncs-mods"], {}) || {}, vocab: parse(data["ncs-vocab"], {}) || {}, usage: parse(data["ncs-usage"], {}) || {}, pod: parse(data["ncs-podlog"], {}) || {}, mymis: parse(data["ncs-mymis"], {}) || {}, wk: parse(data["ncs-wk"], null), wkgoal: parse(data["ncs-wkgoal"], 3), modrec: parse(data["ncs-modrec"], {}) || {}, recDocAt,
         loveLast: parse(data["ncs-ttlove"], ""), mylevel: parse(data["ncs-mylevel"], null),
         role: roles[d.id] || {}
       });
@@ -490,7 +490,7 @@ async function load() {
     const totalW = students.reduce((n, s) => n + s.words.length, 0), totalN = students.reduce((n, s) => n + s.notes.length, 0);
     $("summary").textContent = students.length + (students.length === 1 ? " member has" : " members have") + " signed in · " + totalW + " words · " + totalN + " class notes saved.";
     $("loadedAt").textContent = "Updated " + new Date().toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
-    renderList(); renderLinks(); renderClub(); renderRecs(); renderNews(); renderTips(); renderIdeas(); renderUsage(); syncPark(); renderTabs();
+    renderList(); renderLinks(); renderClub(); renderRecs(); renderNews(); renderTips(); renderIdeas(); renderUsage(); renderPod(); syncPark(); renderTabs();
     if (current) { const s = students.find(x => x.uid === current); if (s) renderDetail(s); else renderOverview(); } else renderOverview();
   } catch (e) {
     console.warn(e);
@@ -632,6 +632,46 @@ function renderUsage() {
     ${topPages.length ? `<p class="hint" style="margin:10px 0 0"><b>Most opened pages:</b> ${topPages.map(([k, v]) => esc(k) + " (" + v + ")").join(" · ")}</p>` : ""}` : `<p class="hint" style="margin:6px 0 0">No data yet. Counting started on November 6, 2026, so give it a few days.</p>`}`;
 }
 document.addEventListener("click", e => { const b = e.target.closest("[data-ud]"); if (!b) return; usageDays = +b.dataset.ud; renderUsage(); });
+/* ---------- 🎧 who listens to the club podcast (Dec 10 2026, only Noa sees this; members aren't told) ----------
+   Listening comes from each member's own ncs-podlog (counting started Dec 10 2026: real seconds played, furthest point, finished, taps).
+   ⭐ ratings come from clubVotes pr_<episode id> and go back to the first episode. */
+let PODS_T = null, POD_VOTES = {}, podOpen = "";
+async function podLoad() {
+  if (PODS_T) return;
+  try { const d = await getDoc(doc(db, "clubStats", "_podcast")); PODS_T = d.exists() ? ((JSON.parse(d.data().json || "{}") || {}).list || []) : []; } catch (e) { console.warn("podcast list", e); PODS_T = []; }
+  try { (await getDocs(collection(db, "clubVotes"))).forEach(x => { const v = x.data() || {}, p = String(v.poll || ""); if (p.startsWith("pr_") && +v.opt >= 1) (POD_VOTES[p.slice(3)] = POD_VOTES[p.slice(3)] || []).push({ uid: v.uid, name: v.name || "", n: +v.opt }); }); } catch (e) { console.warn("podcast ratings", e); }
+}
+const podMin = s => { s = Math.round(+s || 0); return !s ? "–" : s < 60 ? s + " s" : (s < 3600 ? Math.round(s / 60) + " min" : Math.floor(s / 3600) + " h " + Math.round(s % 3600 / 60) + " min"); };
+const podDay = t => t ? new Date(t).toLocaleDateString("en-US", { month: "short", day: "numeric" }) : "";
+async function renderPod() {
+  const box = $("podBox"); if (!box) return;
+  await podLoad(); box.hidden = false;
+  const eps = PODS_T.slice().sort((a, b) => String(b.date).localeCompare(String(a.date)));
+  const club = students.filter(s => s.role && s.role.club === true).length;
+  if (!eps.length) { box.innerHTML = `<h2 style="margin:0">🎧 Who listens to the podcast</h2><p class="hint" style="margin:6px 0 0">No episodes yet.</p>`; return; }
+  const rows = eps.map(e => {
+    const st = POD_VOTES[e.id] || [];
+    const who = students.map(s => ({ s, r: (s.pod || {})[e.id] || null, star: (st.find(v => v.uid === s.uid) || {}).n || 0 })).filter(x => x.r || x.star);
+    st.filter(v => !students.some(s => s.uid === v.uid)).forEach(v => who.push({ s: { uid: v.uid, name: v.name || "(someone)" }, r: null, star: v.n }));
+    const played = who.filter(x => x.r && (+x.r.sec || 0) >= 10), done = who.filter(x => x.r && x.r.done), secs = played.reduce((t, x) => t + (+x.r.sec || 0), 0);
+    const avgPct = played.length ? Math.round(played.reduce((t, x) => t + (x.r.pct | 0), 0) / played.length) : 0;
+    const avgStar = st.length ? (st.reduce((t, v) => t + v.n, 0) / st.length).toFixed(1) : "";
+    return { e, who, played, done, secs, avgPct, st, avgStar };
+  });
+  const anyone = new Set(rows.flatMap(r => r.played.map(x => x.s.uid))).size;
+  const detail = r => {
+    const list = r.who.slice().sort((a, b) => (+(b.r && b.r.sec) || 0) - (+(a.r && a.r.sec) || 0));
+    if (!list.length) return `<p class="hint" style="margin:6px 0 0">Nobody has opened it since counting started.</p>`;
+    return `<div style="overflow-x:auto"><table class="pstbl" style="max-width:760px;margin-top:6px"><thead><tr><td><b>Member</b></td><td><b>Listened</b></td><td><b>Got to</b></td><td><b>Also</b></td><td><b>Last</b></td></tr></thead><tbody>${list.map(({ s, r, star }) => {
+      const also = []; if (r) { if (r.plays > 1) also.push(r.plays + " sessions"); if (r.notes) also.push("📝 notes"); if (r.words) also.push("📚 saved words"); if (r.skips) also.push("↺↻ " + r.skips); if (r.speed && r.speed !== 1) also.push(r.speed + "×"); if (r.home) also.push("🏠 from Home"); if (r.opens) also.push("opened"); if (r.fb) also.push("Drive player (time unknown)"); }
+      if (star) also.push("⭐ " + star);
+      return `<tr><td>${esc(s.name)}</td><td>${r ? podMin(r.sec) : "–"}</td><td>${r && r.pct ? (r.done ? "✓ finished" : r.pct + "%") : "–"}</td><td class="small">${also.join(" · ") || "–"}</td><td class="small muted">${r ? podDay(r.last) : ""}</td></tr>`; }).join("")}</tbody></table></div>`;
+  };
+  box.innerHTML = `<div class="news-top"><h2 style="margin:0">🎧 Who listens to the podcast</h2></div>
+    <p class="hint" style="margin:6px 0 10px">${anyone} ${anyone === 1 ? "person has" : "people have"} listened (10 seconds or more) since counting started on December 10, 2026${club ? `, out of ${club} club members` : ""}. Only you see this. Tap an episode to see who. ⭐ ratings go back to the first episode.</p>
+    <div style="overflow-x:auto"><table class="pstbl" style="max-width:760px"><thead><tr><td><b>Episode</b></td><td><b>Listened</b></td><td><b>Finished</b></td><td><b>Total time</b></td><td><b>Avg. got to</b></td><td><b>⭐</b></td></tr></thead><tbody>${rows.map(r => `<tr><td><button type="button" class="seg" data-podep="${esc(r.e.id)}" aria-expanded="${podOpen === r.e.id}" style="text-align:left;white-space:normal;max-width:240px">${esc(r.e.title || "Club podcast")}<br><span class="small muted">Week of ${esc(r.e.date ? podDay(new Date(r.e.date + "T12:00:00").getTime()) : "")}</span></button></td><td>${r.played.length}</td><td>${r.done.length}</td><td>${podMin(r.secs)}</td><td>${r.played.length ? r.avgPct + "%" : "–"}</td><td>${r.avgStar ? r.avgStar + " (" + r.st.length + ")" : "–"}</td></tr>${podOpen === r.e.id ? `<tr><td colspan="6">${detail(r)}</td></tr>` : ""}`).join("")}</tbody></table></div>`;
+}
+document.addEventListener("click", e => { const b = e.target.closest("[data-podep]"); if (!b) return; podOpen = podOpen === b.dataset.podep ? "" : b.dataset.podep; renderPod(); });
 /* ---------- practice tips from class recordings (written by the nightly helper) ---------- */
 const PAGE_T = { basics: "Sentence basics", be: "Verb to be", tenses: "Verb tenses", verbs: "Irregular verbs", mistakes: "Common mistakes", pronouns: "Pronouns", time: "In / on / at (time)", place: "Prepositions of place", tofor: "To vs for", quantity: "Quantifiers", frequency: "Frequency", compare: "Comparatives", gerund: "-ing or to?", usedto: "Used to", perfect: "Perfect vs past", modals: "Modal verbs", conditionals: "Conditionals", passive: "Passive voice", reported: "Reported speech", phrasal: "Phrasal verbs", domake: "Do vs make", articles: "A, an, the", questions: "Questions", edjing: "Bored or boring?", wish: "Wish and if only", relative: "Who, which, that", causative: "Make, let, have", saytell: "Say, tell, speak, talk", false: "False friends", pronunciation: "Pronunciation", numbers: "Numbers & dates", email: "Emails & meetings", interview: "Job interviews", linking: "Linking words", opinions: "Opinions" };
 const PACK_T = { expr: "Everyday expressions", phrasal: "Everyday phrasal verbs", travel: "Travel", work: "English at work", pairs: "Confusing word pairs", pets: "Pets and animals", meet: "Meetings and workshops" };

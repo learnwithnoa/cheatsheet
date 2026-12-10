@@ -66,6 +66,10 @@ Noa (he/him, spelled "Noa") is an English coach in Chile. He isn't a developer: 
   on the reel "7 expresiones chilenas…" (instagram.com/reel/DgxhQF4R_TO) through Claude's scheduled task "Instagram: CACHAI comment → DM". 25 Chilean expressions in English
   (data in the D object), 🔊 uses the phone's own English voice, 6-question quiz, club CTA = DM Noa on Instagram only (no self sign-up: Noa wants to talk to people first), kickoff = cal.com pop-up, "Mira Hibi por dentro" = the demo. Not in What's new (not a member feature).
   Future reel guides: copy this folder (hibi.cl/<keyword>/).
+- Podcast listening stats (Noa, Dec 10 2026: only to see if the podcast is worth his time; members are NOT told, no note on the page, not in What's new):
+  014 writes each member's own `ncs-podlog` {episodeId:{first,last,plays,sec real seconds played,pct furthest,dur,done,notes,words,skips,speed,opens,home,stars,fb}}
+  (never Noa, View as, guest or preview; merged across devices in cloud.js MERGERS). Shown in Hibi members → 📊 Usage → "🎧 Who listens to the podcast" (renderPod in members.html),
+  plus ⭐ ratings from clubVotes pr_<id> (those go back to the first episode). Counting started Dec 10 2026.
 - `pod/` — podcast MP3s; `.github/workflows/podcast-audio.yml` converts episodes queued in `pod/queue.txt`.
 
 ## Build
