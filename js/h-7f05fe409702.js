@@ -6359,6 +6359,9 @@ document.addEventListener("click",e=>{ if(e.target.closest("[data-welcome]")) op
 /* ---------------- what's new (changelog) ---------------- */
 // Add new entries at the TOP. The popup shows the newest entry once to returning students.
 const CHANGELOG=[
+  {id:"2026-1210-pet", date:"December 10, 2026", title:"Tidier on phones", items:[
+    ["🥚","Your pocket pet steps aside","On phones your buddy's pocket pet is a bit smaller, sits closer to the corner and turns see-through while you scroll, so it doesn't cover what you're reading.","notes"]
+  ]},
   {id:"2026-1209-onair", date:"December 9, 2026", title:"🔴 On air", items:[
     ["🔴","Live classes stand out","When your class is live (from 10 minutes before), a red <b>ON AIR</b> sign appears on your class ticket on Home and on the class card in the Club, and the Join button turns red. Tap it and you're in!",""]
   ]},

@@ -1525,7 +1525,10 @@ html.cs-calm .bd-z{animation:none;opacity:.8}
   if (S.on === true) { const c = counts(); if (c.words > (S.mw | 0)) { rawWords = null; } }
   visible();
   /* Dec 2 2026 (sweep): not on the Buddy park (it has its own "Adopt a buddy"), and shorter on phones, where it covers more of the page */
-  if (S.on === undefined) setTimeout(() => { if (S.on === undefined && !/^#park/.test(location.hash) && (document.getElementById("v-notes") || {}).offsetParent && /* Dec 5 2026 (Noa): the egg nudge only on Home */ !document.documentElement.classList.contains("cs-calm") && ![...document.querySelectorAll(".cs-dlg")].some(x => !x.hidden && x.getClientRects().length)) say("Something's inside this egg… 🥚", `<button class="bd-b go" type="button" data-bd="adopt">Take a look</button><button class="bd-b" type="button" data-bd="later">Later</button>`, innerWidth <= 640 ? 6000 : 9000); }, 4000);
+  if (S.on === undefined) setTimeout(() => { if (S.on === undefined && !/^#park/.test(location.hash) && (document.getElementById("v-notes") || {}).offsetParent && /* Dec 5 2026 (Noa): the egg nudge only on Home */ !document.documentElement.classList.contains("cs-calm") && ![...document.querySelectorAll(".cs-dlg")].some(x => !x.hidden && x.getClientRects().length)) say("Something's inside this egg… 🥚", `<button class="bd-b go" type="button" data-bd="adopt">Take a look</button><button class="bd-b" type="button" data-bd="later">Later</button>`, innerWidth <= 640 ? 6000 : 9000);
+    /* Dec 10 2026 (sweep): it belongs to Home, so it goes away as soon as they open another page instead of covering it */
+    const off = () => { if (!(document.getElementById("v-notes") || {}).offsetParent && /inside this egg/.test(bub.textContent || "")) hideBub(); if (bub.hidden || !/inside this egg/.test(bub.textContent || "")) window.removeEventListener("hashchange", off2); };
+    const off2 = () => setTimeout(off, 50); window.addEventListener("hashchange", off2); }, 4000);
   else if (S.on === true) {
     if (S.hi !== today()) { S.hi = today(); addFP(2); }
     const gapDays = S.vAt ? (Date.now() - S.vAt) / 864e5 : 0; S.vAt = Date.now(); save();

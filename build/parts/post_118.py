@@ -1,7 +1,7 @@
 # after ext patches: buddy.js cache version + What's new entry for the two new modules
 import sys, re
 p=sys.argv[1]; s=open(p,encoding="utf-8").read()
-s=re.sub(r'buddy\.js\?v=\d+','buddy.js?v=91',s)
+s=re.sub(r'buddy\.js\?v=\d+','buddy.js?v=92',s)
 a='const CHANGELOG=[\n'
 assert s.count(a)==1
 if '2026-1113-mods' not in s:
@@ -735,6 +735,14 @@ s=open(p,encoding="utf-8").read()
 if 'id:"2026-1209-onair"' not in s:
     s=s.replace(a,a+'''  {id:"2026-1209-onair", date:"December 9, 2026", title:"🔴 On air", items:[
     ["🔴","Live classes stand out","When your class is live (from 10 minutes before), a red <b>ON AIR</b> sign appears on your class ticket on Home and on the class card in the Club, and the Join button turns red. Tap it and you're in!",""]
+  ]},
+''',1)
+    open(p,"w",encoding="utf-8").write(s)
+# Dec 10: pocket pet on phones
+s=open(p,encoding="utf-8").read()
+if 'id:"2026-1210-pet"' not in s:
+    s=s.replace(a,a+'''  {id:"2026-1210-pet", date:"December 10, 2026", title:"Tidier on phones", items:[
+    ["🥚","Your pocket pet steps aside","On phones your buddy's pocket pet is a bit smaller, sits closer to the corner and turns see-through while you scroll, so it doesn't cover what you're reading.","notes"]
   ]},
 ''',1)
     open(p,"w",encoding="utf-8").write(s)

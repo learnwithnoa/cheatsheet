@@ -337,6 +337,8 @@
       const ang=Math.atan2(dy,dx)*180/Math.PI; if(!hot){ hot=true; last=ang; want=rot; return; }
       let d=ang-last; if(d>180) d-=360; if(d<-180) d+=360; last=ang; if(Math.hypot(dx,dy)>12) want+=d; go(); },{passive:true});
   })();
+  /* Dec 10 2026 (sweep): on phones the pocket pet fades while the page scrolls, so the text under it can be read */
+  (function(){ let t=0; addEventListener("scroll",()=>{ if(innerWidth>600) return; const h=document.documentElement; h.classList.add("rd-scrl"); clearTimeout(t); t=setTimeout(()=>h.classList.remove("rd-scrl"),700); },{passive:true}); })();
   (function waitTama(n){ if(tama()){ peek(); return; } if(n>60) return; setTimeout(()=>waitTama(n+1),500); })(0);
   /* Nov 27 2026 (Noa): on narrower windows the pocket pet hides behind the screen edge and only peeks out.
      Hover (or tap) slides it out; a click while it's out keeps it there until you click somewhere else. */

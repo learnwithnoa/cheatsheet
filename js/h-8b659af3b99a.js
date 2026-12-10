@@ -24,7 +24,8 @@
     const hook=()=>{ try{ if(PEND[k]){ const h="#"+PEND[k]; delete PEND[k]; if(f.contentWindow.location.hash!==h) f.contentWindow.location.hash=h; } f.contentWindow.addEventListener("hashchange",()=>window.__csSyncUrl&&window.__csSyncUrl(k)); window.__csSyncUrl&&window.__csSyncUrl(k); }catch(e){} };
     f.addEventListener("load",hook); try{ if(f.contentDocument&&f.contentDocument.readyState==="complete"&&f.contentWindow.location.href!=="about:blank") hook(); }catch(e){} }
   /* Nov 25 2026 (sweep): a student who opens #students or #members by link goes back Home once we know they aren't Noa */
-  const notMine=()=>{ if(window.__csTeacher!==false||window.__csViewAsMode||window.__csPreview) return; if(["students","members"].some(k=>{ const sc=sec(k); return sc&&!sc.hidden; })){ if(window.csGo) window.csGo("notes"); else location.replace("#notes"); } };
+  /* Dec 10 2026 (sweep): previews too (the guest/demo link and View as), where these pages can't load and only showed "Loading…" */
+  const notMine=()=>{ const pv=!!(window.__csViewAsMode||window.__csPreview||window.__csGuest); if(!pv&&window.__csTeacher!==false) return;if(["students","members"].some(k=>{ const sc=sec(k); return sc&&!sc.hidden; })){ if(window.csGo) window.csGo("notes"); else location.replace("#notes"); } };
   document.addEventListener("cs-teacher",notMine);
   setInterval(()=>{ watch("students"); watch("members"); notMine(); },700);
   function openTab(k,hash){ const b=document.querySelector(`.navbtn[data-go="${k}"]`); if(b) b.click(); load(k); const f=T[k]&&T[k].querySelector("iframe");
