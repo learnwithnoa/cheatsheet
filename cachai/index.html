@@ -181,20 +181,20 @@ footer{margin:40px 0 0;padding-top:14px;border-top:1px solid var(--rule);font:40
   <div class="score" id="score" role="status"></div>
 
   <section class="ticket" aria-label="Noa's English Club">
-    <div class="k"><span>Noa's English Club</span><span>2 semanas gratis</span></div>
+    <div class="k"><span>Noa's English Club</span><span>Prueba gratis</span></div>
     <div class="club"><img src="../img/brand/nec-logo-rounded.png" alt="Noa's English Club"><h3>Ahora úsalas hablando de verdad</h3></div>
     <p>Saber una expresión no es lo mismo que soltarla en una conversación sin congelarte. En el club practicamos inglés en vivo por Zoom, en grupos chicos y en un espacio seguro, con gente de varios países. Es para nivel B1 en adelante.</p>
+    <p>Quieres probarlo gratis? Escríbeme por Instagram, conversamos un poco sobre lo que necesitas y te cuento cómo partir&nbsp;:)</p>
     <div class="btns">
-      <a class="btn" href="https://hibi.cl/?prueba=1">Pruébalo gratis 2 semanas</a>
-      <a class="btn ghost" href="https://ig.me/m/learnwithnoa">Escríbeme por Instagram</a>
+      <a class="btn" href="https://ig.me/m/learnwithnoa">Escríbeme por Instagram</a>
     </div>
   </section>
 
   <div class="more">
     <p><b>Prefieres algo 100% para ti?</b> También hago sesiones 1:1 personalizadas por Zoom. Partimos con una Kickoff Session gratis para ver tu nivel y lo que necesitas.</p>
     <div class="btns">
-      <a class="btn" href="https://cal.com/learn-with-noa/kickoff">Agenda tu Kickoff gratis</a>
-      <a class="btn ghost" href="https://hibi.cl/">Conoce Hibi</a>
+      <a class="btn" href="https://cal.com/learn-with-noa/kickoff" target="_blank" rel="noopener" data-lpcal>Agenda tu Kickoff gratis</a>
+      <a class="btn ghost" href="https://hibi.cl/?guest=hb7k2q&amp;as=demo#coaching">Mira Hibi por dentro</a>
     </div>
   </div>
 
@@ -260,7 +260,24 @@ document.addEventListener("click",e=>{
   speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(b.dataset.say);u.lang="en-US";u.rate=.92;if(voice)u.voice=voice;
   b.classList.add("on");u.onend=u.onerror=()=>b.classList.remove("on");speechSynthesis.speak(u);
 });
-/* quiz */
+/* Kickoff button: cal.com pop-up on this page in Hibi's colours (same as the hibi.cl landing, build/src/scripts/012-…); falls back to opening cal.com */
+const BOOK_FORM="https://cal.com/learn-with-noa/kickoff",lpDark=()=>matchMedia("(prefers-color-scheme:dark)").matches;
+let calReady=false,calAsked=false,calFailed=false;
+function calLoad(){ if(calAsked) return; calAsked=true;
+  (function (C, A, L) { let p = function (a, ar) { a.q.push(ar); }; let d = C.document; C.Cal = C.Cal || function () { let cal = C.Cal; let ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; const sc=d.head.appendChild(d.createElement("script")); sc.src = A; sc.onload=()=>{ calReady=true; }; sc.onerror=()=>{ calFailed=true; }; cal.loaded = true; } if (ar[0] === L) { const api = function () { p(api, arguments); }; const namespace = ar[1]; api.q = api.q || []; if(typeof namespace === "string"){cal.ns[namespace] = cal.ns[namespace] || api;p(cal.ns[namespace], ar);p(cal, ["initNamespace", namespace]);} else p(cal, ar); return;} p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
+  Cal("init","kickoff",{origin:"https://app.cal.com"}); Cal.config=Cal.config||{}; Cal.config.forwardQueryParams=true;
+  Cal.ns.kickoff("on",{action:"bookingSuccessful",callback:()=>{ try{ const n=document.createElement("div"); n.setAttribute("role","status");
+    n.textContent="Listo! Revisa tu correo con los detalles. Nos vemos en el kickoff ✨";
+    n.style.cssText="position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:2147483000;max-width:min(92vw,460px);background:#F2D21B;color:#17171A;border:2px solid #17171A;box-shadow:4px 4px 0 #17171A;padding:12px 18px;font:600 15px/1.35 Saira,system-ui,sans-serif;text-align:center";
+    document.body.appendChild(n); setTimeout(()=>n.remove(),9000); }catch(er){} }}); }
+const calLook=()=>({ theme:lpDark()?"dark":"light", hideEventTypeDetails:false, layout:"month_view",
+  cssVarsPerTheme:{ light:{"cal-brand":"#17171A","cal-brand-emphasis":"#F2D21B","cal-brand-text":"#F2D21B","cal-bg":"#F8F5EE","cal-bg-muted":"#EFEBE1","cal-border":"#17171A","cal-border-subtle":"#CFC9BC","cal-text":"#17171A","cal-text-emphasis":"#17171A","cal-radius":"0px","cal-radius-md":"0px","cal-radius-lg":"0px","cal-radius-full":"0px"},
+    dark:{"cal-brand":"#F2D21B","cal-brand-emphasis":"#F2D21B","cal-brand-text":"#17171A","cal-radius":"0px","cal-radius-md":"0px","cal-radius-lg":"0px","cal-radius-full":"0px"} } });
+["pointerover","touchstart","focusin"].forEach(ev=>document.addEventListener(ev,e=>{ if(e.target.closest&&e.target.closest("[data-lpcal]")) calLoad(); },{passive:true}));
+document.addEventListener("click",e=>{ const b=e.target.closest("[data-lpcal]"); if(!b||e.metaKey||e.ctrlKey||e.shiftKey) return; if(calFailed) return; e.preventDefault(); calLoad();
+  try{ Cal.ns.kickoff("ui",calLook()); Cal.ns.kickoff("modal",{calLink:"learn-with-noa/kickoff",config:{layout:"month_view",useSlotsViewOnSmallScreen:"true",theme:lpDark()?"dark":"light"}}); }catch(er){ location.assign(BOOK_FORM); return; }
+  if(!calReady){ const t0=Date.now(), iv=setInterval(()=>{ if(calReady){ clearInterval(iv); return; } if(calFailed||Date.now()-t0>5000){ clearInterval(iv); location.assign(BOOK_FORM); } },250); } });
+/* quiz (questions) */
 const Q=[
  ["Tu amiga te invita a un asado. Quieres decir “me tinca”:",["I'm down","I'm tinky","I'm up to"],0,"<b>I'm down</b> = me tinca, me apunto."],
  ["“Estoy chato del trabajo” en inglés:",["I'm flat of work","I'm fed up with work","I'm tired from work"],1,"<b>Fed up with</b> = chato de. <i>Tired from</i> es cansancio físico."],
@@ -280,7 +297,7 @@ document.getElementById("quiz").addEventListener("click",e=>{
   q.querySelectorAll(".opt").forEach((x,k)=>{x.disabled=true;if(k===c)x.classList.add("ok")});
   if(j!==c)b.classList.add("no");else got++;
   if(++ans===Q.length){const s=document.getElementById("score");s.style.display="block";
-    s.textContent=got===Q.length?`${got}/${Q.length} · Perfecto. Ya estás listo para usarlas en una conversación real 👇`:got>=4?`${got}/${Q.length} · Bien! Repasa las que fallaste y vuelve a intentarlo mañana.`:`${got}/${Q.length} · Tranqui, para eso es la práctica. Repasa las tarjetas y vuelve a intentarlo.`;}
+    s.textContent=got===Q.length?`${got}/${Q.length} · Perfecto. Ahora a usarlas en una conversación real 👇`:got>=4?`${got}/${Q.length} · Bien! Repasa las que fallaste y vuelve a intentarlo mañana.`:`${got}/${Q.length} · Tranqui, para eso es la práctica. Repasa las tarjetas y vuelve a intentarlo.`;}
 });
 </script>
 </body>
