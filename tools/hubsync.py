@@ -98,8 +98,9 @@ Usage:
       exercises (see LESSON below). Prints the link for the email. Same id (or same kind+date+title) again = replaces it.
   HUB_PASSWORD=... python3 hubsync.py club-rec-set <rec id or YYYY-MM-DD> '{"summary":"…","diff":6,"diffWhy":"…","vocab":[{"w":"word","pos":"noun","tr":"🇨🇱 Spanish · short English meaning","ex":"example from class"}]}'
       vocab "tr" is ALWAYS "🇨🇱 <Spanish> · <short English meaning>" (Noa, Dec 8 2026: cards show the English meaning first, then ES Spanish, then the example; max 200 chars; no " · " inside the Spanish)
-      vocab = "📚 Words from this class" on that recording: up to 10 NEW words that came up in the chat/transcript/recording (not the live board's; only real ones, no padding;
-      first words members asked about, then words Noa explained or corrected). The live board's words are used only when no vocab is given.
+      vocab = "📚 Words from this class" on that recording: max 10 (Noa, Dec 10 2026). Never just a copy of the live board: a mix of live board words and words from the
+      chat/transcript/recording, choosing the ones that were repeated, very useful or specifically taught (incl. what members asked about); only real ones, no padding.
+      The live board's words are used on their own only when no vocab is given.
       Updates a Library recording. diff = difficulty 1-10 for club members (1 ≈ A2+, 4 ≈ B1, 6 ≈ B1+/B2, 8 ≈ B2, 10 ≈ C1),
       judged from the topic, vocabulary, speed and abstractness. club-add-rec and club-add-episode also take "diff" and "diffWhy".
   HUB_PASSWORD=... python3 hubsync.py set-map <student-id> @/tmp/map.json   the student's English Map on My coaching (see MAP below).
@@ -1033,8 +1034,8 @@ def main():
         if d.get("diff"):
             rec["diff"] = max(1, min(10, int(d["diff"]))); rec["diffWhy"] = _txt(d.get("diffWhy"), 160)
         voc = [{k: _txt(v.get(k), n) for k, n in (("w", 120), ("pos", 30), ("tr", 200), ("ex", 300)) if v.get(k)} for v in (d.get("vocab") or []) if isinstance(v, dict) and _txt(v.get("w"), 120)][:40]
-        # Noa, Dec 10 2026: words that came up in the chat/transcript/recording (new ones, not the live board's), up to 10;
-        # the live board's words are only a fallback when none were given (members already see them under "🧩 Live board")
+        # Noa, Dec 10 2026: max 10, chosen from the live board AND the chat/transcript/recording (repeated, very useful or specifically taught);
+        # the live board's words on their own are only a fallback when none were given
         voc = voc[:10] or _board_vocab(tok, rec["date"])[:10]
         if voc: rec["vocab"] = voc
         else: print("WARNING: no 'Words from this class' for this recording. Add them now: club-rec-set " + rec["date"] + " '{\"vocab\":[…]}' (from the chat, transcript or recording)", file=sys.stderr)
