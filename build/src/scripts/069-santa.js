@@ -67,14 +67,14 @@
     const now=Date.now(), u=me();
     if(isNoa()) return adminHTML(now);
     if(now<T.cut){ if(!LIST) return ""; const mine=LIST.find(v=>v.uid===u), n=LIST.length;
-      if(mine) return wrap(["red","🎅 Club special"],`<h3 class="sn-t">You're in! ✓</h3>${n>=C.min?`<div class="sn-ok">${n} people are in. It's on! 🎉</div>`:`<div class="sn-ok sn-wait">${n} in so far · we need ${C.min}+. Invite your club friends!</div>`}
+      if(mine&&!editing) return wrap(["red","🎅 Club special"],`<h3 class="sn-t">You're in! ✓</h3>${n>=C.min?`<div class="sn-ok">${n} people are in. It's on! 🎉</div>`:`<div class="sn-ok sn-wait">${n} in so far · we need ${C.min}+. Invite your club friends!</div>`}
         <div class="sn-lab">What your Santa will see</div><div class="sn-likes">${String(mine.likes||"").split(/\s*,\s*/).filter(Boolean).map(x=>`<span>${esc(x)}</span>`).join("")||'<span>(nothing yet)</span>'}</div>
         <p>On <b>${esc(fmt(T.cut))}</b> Hibi tells you who you got. Only you will see it.</p>
         <button type="button" class="sn-btn ghost" data-snedit="1">✏️ Change my likes</button><button type="button" class="sn-btn ghost" data-snleave="1">Leave Secret Santa</button>
         <div class="sn-small">Sign-ups close ${esc(fmt(T.cut))} · party Mon Dec 21</div>`);
       return wrap(["red","🎅 Club special"],`<h3 class="sn-t">Secret Santa,<br>English edition</h3><p>Join, and Hibi secretly picks a club member for you. Your gift costs nothing:</p>${GIFTS}
-        <form data-snjoin="1"><label class="sn-lab" for="snLikes">Tell your Santa 3 things you like</label><input id="snLikes" name="likes" maxlength="120" placeholder="cats, true crime podcasts, reggaeton…" required>
-        <button type="submit" class="sn-btn">🎁 I'm in</button></form>${meter(n)}<div class="sn-small">${n} in · needs ${C.min}+ · sign up by ${esc(fmt(T.cut))}</div>${PARTY}`); }
+        <form data-snjoin="1"><label class="sn-lab" for="snLikes">Tell your Santa 3 things you like</label><input id="snLikes" name="likes" maxlength="120" placeholder="cats, true crime podcasts, reggaeton…" value="${esc(mine?mine.likes||"":"")}" required>
+        ${mine?`<button type="submit" class="sn-btn">💾 Save my likes</button><button type="button" class="sn-btn ghost" data-snundo="1">Cancel</button>`:`<button type="submit" class="sn-btn">🎁 I'm in</button>`}</form>${meter(n)}<div class="sn-small">${n} in · needs ${C.min}+ · sign up by ${esc(fmt(T.cut))}</div>${PARTY}`); }
     /* after sign-ups close */
     if(MINE&&MINE.got&&now>T.party) { const g=MINE.got; return wrap(["green","🎁 Your gift"],`<h3 class="sn-t">From your Secret Santa</h3><div class="sn-from">From <b>${esc(g.from)}</b></div>${g.poem?`<blockquote class="sn-poem">${nl(g.poem)}</blockquote>`:""}${g.title?`<div class="sn-rec"><b>${esc({series:"📺 Series",book:"📖 Book",podcast:"🎧 Podcast"}[g.kind]||"🎧")}: ${esc(g.title)}</b>${g.why?`<span>${esc(g.why)}</span>`:""}</div>`:""}<div class="sn-small">Merry Christmas! 🎄</div>`); }
     if(MINE&&MINE.to){ const open=now<T.gift, done=GIFT&&(GIFT.poem||GIFT.title);
@@ -135,13 +135,15 @@
   setInterval(()=>later(),5*60*1000); setTimeout(()=>later(),1500);
   document.addEventListener("submit",async e=>{ const f=e.target;
     if(f.matches("[data-snjoin]")){ e.preventDefault(); const likes=f.likes.value.trim().slice(0,120); if(!likes){ f.likes.focus(); return; }
-      try{ await api("PATCH","/clubVotes/"+C.id+"_"+me(),{fields:{uid:S(me()),name:S((F().name&&F().name())||""),poll:S(C.id),opt:S("1"),likes:S(likes),at:I(Date.now())}}); say("🎅 You're in! Hibi tells you your person on Dec 15."); editing=false; render(true); }catch(er){ say(er.message); } }
+      try{ await api("PATCH","/clubVotes/"+C.id+"_"+me(),{fields:{uid:S(me()),name:S((F().name&&F().name())||""),poll:S(C.id),opt:S("1"),likes:S(likes),at:I(Date.now())}}); say(editing?"💾 Your likes are saved.":"🎅 You're in! Hibi tells you your person on Dec 15."); editing=false; document.querySelectorAll(".sn-card").forEach(s=>s.dataset.h=""); render(true); }catch(er){ say(er.message); } }
     if(f.matches("[data-snform]")||f.matches("[data-snbform]")){ e.preventDefault(); const g={poem:f.poem.value.trim().slice(0,1500),kind:(f.querySelector("input[name=kind]:checked")||{}).value||"series",title:f.title.value.trim().slice(0,100),why:f.why.value.trim().slice(0,300),at:Date.now()};
       if(!g.poem||!g.title){ say("Write your poem and the title of your recommendation."); return; }
       try{ if(f.dataset.snbform){ const to=f.dataset.snbform; await saveNoa(cur=>({backup:Object.assign({},cur.backup,{[to]:Object.assign(g,{backup:true})})})); f.closest(".sn-ov").remove(); say("🛟 Backup gift saved."); render(true); return; }
         await setJ(me(),"santa-gift",g); GIFT=g; editing=false; say("🎁 Gift saved! Shh…"); render(true); }catch(er){ say(er.message); } } });
   document.addEventListener("click",async e=>{ const t=e.target;
-    if(t.closest("[data-snedit]")){ if(Date.now()<T.cut){ const card=t.closest(".sn-card"); const ls=(LIST||[]).find(v=>v.uid===me()); LIST=(LIST||[]).filter(v=>v.uid!==me()); card.dataset.h=""; await render(true); const inp=document.querySelector(".sn-card:not([hidden]) #snLikes"); if(inp&&ls){ inp.value=ls.likes||""; inp.focus(); } return; } editing=true; document.querySelectorAll(".sn-card").forEach(s=>s.dataset.h=""); render(true); return; }
+    /* Dec 10 2026 (Laura): "Change my likes" did nothing (the reload put the card back to "You're in"): now it opens the form with her likes filled in */
+    if(t.closest("[data-snedit]")){ editing=true; document.querySelectorAll(".sn-card").forEach(s=>s.dataset.h=""); await render(true); if(Date.now()<T.cut){ const inp=[...document.querySelectorAll(".sn-card #snLikes")].find(x=>x.offsetParent); if(inp){ inp.focus(); inp.setSelectionRange(inp.value.length,inp.value.length); } } return; }
+    if(t.closest("[data-snundo]")){ editing=false; document.querySelectorAll(".sn-card").forEach(s=>s.dataset.h=""); render(true); return; }
     if(t.closest("[data-snleave]")){ try{ await api("DELETE","/clubVotes/"+C.id+"_"+me()); say("You left Secret Santa."); render(true); }catch(er){ say(er.message); } return; }
     if(t.closest("[data-snforce]")){ try{ await saveNoa(()=>({force:true,cancel:false})); say("🎲 Names are drawn in the next hourly run."); render(true); }catch(er){ say(er.message); } return; }
     if(t.closest("[data-sncancel]")){ try{ await saveNoa(()=>({cancel:true})); say("Secret Santa cancelled."); render(true); }catch(er){ say(er.message); } return; }

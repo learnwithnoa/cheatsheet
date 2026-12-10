@@ -66,6 +66,7 @@
     return false;
   }
   function bionicNode(tn, pd) {
+    if (!tn.parentNode) return;   /* Dec 10 2026: the text can disappear from the page before its turn comes (Firefox error from Gustavo) */
     const txt = tn.nodeValue; WORD.lastIndex = 0;
     if (!WORD.test(txt)) return; WORD.lastIndex = 0;
     const frag = document.createDocumentFragment(); let last = 0, m;
