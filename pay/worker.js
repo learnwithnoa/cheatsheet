@@ -521,7 +521,7 @@ async function santaRun(env) {
   const save = () => setJ(env, TEACHER, "t-santa", st);
   if (!st.drawn) {
     const r = await fs(env, "POST", FS + ":runQuery", { structuredQuery: { from: [{ collectionId: "clubVotes" }], where: { fieldFilter: { field: { fieldPath: "poll" }, op: "EQUAL", value: { stringValue: SANTA.id } } }, limit: 300 } });
-    const list = (r || []).filter((x) => x.document).map((x) => plain(x.document)).filter((v) => v.uid && v.uid !== TEACHER && v.opt);
+    const list = (r || []).filter((x) => x.document).map((x) => plain(x.document)).filter((v) => v.uid && v.opt);   // Noa plays too (Dec 10 2026)
     st.n = list.length;
     if (list.length < 2 || (list.length < SANTA.min && !st.force)) { if (!st.short) { st.short = true; await save(); } return { santa: "waiting for Noa", n: list.length }; }
     for (let i = list.length - 1; i > 0; i--) { const j = crypto.getRandomValues(new Uint32Array(1))[0] % (i + 1); [list[i], list[j]] = [list[j], list[i]]; }
@@ -531,6 +531,7 @@ async function santaRun(env) {
     for (const p of st.pairs) {
       await setJ(env, p.uid, "santa", { to: p.to, toName: p.toName, toLikes: p.toLikes, drawn: now });
       const first = p.name.split(/\s+/)[0] || "there";
+      if (p.uid === TEACHER) continue;   // Noa sees his person on his own card
       try { await noaMessage(env, p.uid, p.name, `Hi ${first}! 🎅 The Secret Santa names are drawn. Open Hibi to see who you got (it's on Home and on the Club page). Send your gift on Hibi by Saturday, December 19: a short poem + a series, book or podcast you recommend for them. Shh, it's a secret! 🤫`); sent.push({ uid: p.uid, name: p.name, from: "Noa", at: Date.now(), why: "Secret Santa: your match is ready" }); } catch (e) { console.log("santa message", e.message); }
     }
     if (sent.length) { const cur = (await getJ(env, TEACHER, "t-mailsent")) || []; await setJ(env, TEACHER, "t-mailsent", sent.concat(cur).slice(0, 100)); }
@@ -544,8 +545,9 @@ async function santaRun(env) {
     const key = "rem" + k; if (st[key] || now < chileMs(...SANTA.rem[k]) || now > chileMs(...SANTA.gift)) continue;
     st[key] = now; const sent = [];
     for (const p of st.pairs || []) {
-      if (gifts[p.uid]) continue; const first = p.name.split(/\s+/)[0] || "there";
-      const text = k === 0 ? `Hi ${first}! 🎁 2 days left to send your Secret Santa gift for ${p.toName.split(/\s+/)[0]}: a short poem + a recommendation. It's on Hibi (Home → Secret Santa). Deadline: Saturday, December 19.` : `Hi ${first}! ⏰ Last call: your Secret Santa gift is due tonight. Write your short poem and your recommendation on Hibi (Home → Secret Santa) so ${p.toName.split(/\s+/)[0]} gets a gift on Monday! 🎄`;
+      if (gifts[p.uid] || p.uid === TEACHER) continue; const first = p.name.split(/\s+/)[0] || "there";
+      const who = p.to === TEACHER ? "your person" : p.toName.split(/\s+/)[0];   // messages come from Noa's account: never name him as someone's person
+      const text = k === 0 ? `Hi ${first}! 🎁 2 days left to send your Secret Santa gift for ${who}: a short poem + a recommendation. It's on Hibi (Home → Secret Santa). Deadline: Saturday, December 19.` : `Hi ${first}! ⏰ Last call: your Secret Santa gift is due tonight. Write your short poem and your recommendation on Hibi (Home → Secret Santa) so ${who} gets a gift on Monday! 🎄`;
       try { await noaMessage(env, p.uid, p.name, text); sent.push({ uid: p.uid, name: p.name, from: "Noa", at: Date.now(), why: "Secret Santa: gift reminder" }); } catch (e) { console.log("santa reminder", e.message); }
     }
     if (sent.length) { const cur = (await getJ(env, TEACHER, "t-mailsent")) || []; await setJ(env, TEACHER, "t-mailsent", sent.concat(cur).slice(0, 100)); }

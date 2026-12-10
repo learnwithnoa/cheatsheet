@@ -26,7 +26,7 @@
   async function getJ(uid,key){ const d=await api("GET",`/users/${uid}/data/${key}`); if(!d||!d.fields) return null; const p=plain(d); if(p.deleted) return null; try{ return JSON.parse(p.json||"null"); }catch(e){ return null; } }
   async function setJ(uid,key,obj){ await api("PATCH",`/users/${uid}/data/${key}`,{fields:{json:S(JSON.stringify(obj)),deleted:{booleanValue:false},at:{timestampValue:new Date().toISOString()}}}); }
   async function signups(){ const r=await api("POST",":runQuery",{structuredQuery:{from:[{collectionId:"clubVotes"}],where:{fieldFilter:{field:{fieldPath:"poll"},op:"EQUAL",value:S(C.id)}},limit:300}});
-    return (r||[]).filter(x=>x.document).map(x=>plain(x.document)).filter(v=>v.uid&&v.opt&&v.uid!==NOA); }
+    return (r||[]).filter(x=>x.document).map(x=>plain(x.document)).filter(v=>v.uid&&v.opt); }   /* Dec 10 2026: Noa plays too */
   const say=t=>{ if(typeof window.toast==="function") window.toast(t); };
   const first=n=>String(n||"").trim().split(/\s+/)[0]||"";
   const fmt=t=>new Date(t).toLocaleString("en-US",{timeZone:"America/Santiago",weekday:"short",month:"short",day:"numeric",hour:"numeric",minute:"2-digit"}).replace(/:00/,"");
@@ -52,6 +52,7 @@
     const u=me(); if(!u) return;
     const now=Date.now();
     if(isNoa()){ LIST=await signups().catch(()=>[]); if(now>=T.cut){ ADMIN=(await getJ(NOA,"t-santa").catch(()=>null))||{};
+        MINE=await getJ(NOA,"santa").catch(()=>null); GIFT=MINE&&MINE.to?await getJ(NOA,"santa-gift").catch(()=>null):null;
         if(ADMIN.pairs){ const gs=await Promise.all(ADMIN.pairs.map(p=>getJ(p.uid,"santa-gift").catch(()=>null))); ADMIN.gifts={}; ADMIN.pairs.forEach((p,i)=>{ if(gs[i]&&(gs[i].poem||gs[i].title)) ADMIN.gifts[p.uid]=gs[i]; }); } } return; }
     if(now<T.cut) LIST=await signups().catch(()=>null);
     else { MINE=await getJ(u,"santa").catch(()=>null); if(MINE&&MINE.to) GIFT=await getJ(u,"santa-gift").catch(()=>null); if(!MINE) LIST=await signups().catch(()=>null); }
@@ -76,23 +77,32 @@
         <form data-snjoin="1"><label class="sn-lab" for="snLikes">Tell your Santa 3 things you like</label><input id="snLikes" name="likes" maxlength="120" placeholder="cats, true crime podcasts, reggaeton…" value="${esc(mine?mine.likes||"":"")}" required>
         ${mine?`<button type="submit" class="sn-btn">💾 Save my likes</button><button type="button" class="sn-btn ghost" data-snundo="1">Cancel</button>`:`<button type="submit" class="sn-btn">🎁 I'm in</button>`}</form>${meter(n)}<div class="sn-small">${n} in · needs ${C.min}+ · sign up by ${esc(fmt(T.cut))}</div>${PARTY}`); }
     /* after sign-ups close */
-    if(MINE&&MINE.got&&now>T.party) { const g=MINE.got; return wrap(["green","🎁 Your gift"],`<h3 class="sn-t">From your Secret Santa</h3><div class="sn-from">From <b>${esc(g.from)}</b></div>${g.poem?`<blockquote class="sn-poem">${nl(g.poem)}</blockquote>`:""}${g.title?`<div class="sn-rec"><b>${esc({series:"📺 Series",book:"📖 Book",podcast:"🎧 Podcast"}[g.kind]||"🎧")}: ${esc(g.title)}</b>${g.why?`<span>${esc(g.why)}</span>`:""}</div>`:""}<div class="sn-small">Merry Christmas! 🎄</div>`); }
-    if(MINE&&MINE.to){ const open=now<T.gift, done=GIFT&&(GIFT.poem||GIFT.title);
-      return wrap(["green","🤫 Top secret"],`<h3 class="sn-t">Your person is…</h3><div class="sn-match"><div class="sn-who">${esc(MINE.toName)}</div>${MINE.toLikes?`<div class="sn-lk">likes: ${esc(MINE.toLikes)}</div>`:""}</div>
-        ${open?(done&&!editing?`<div class="sn-ok">✅ Your gift is ready. You can still change it until ${esc(fmt(T.gift))}.</div><button type="button" class="sn-btn ghost" data-snedit="1">✏️ See / change my gift</button>`:giftForm(GIFT,MINE.toName)):(done?`<div class="sn-ok">✅ Gift sent. Now keep the secret until Monday! 🤐</div>`:`<div class="sn-ok sn-wait">The gift deadline passed. Write to Noa if you still want to send yours.</div>`)}
-        <p>Come to the <b>reveal party, Monday Dec 21, 8pm</b>. Everyone guesses who their Santa was. 🎄</p>${now<T.party+3*3600000?`<a class="sn-btn" href="${C.zoom}" target="_blank" rel="noopener">🎥 Zoom link</a>`:""}<div class="sn-small">Don't tell anyone! 🤐</div>`); }
+    if(MINE&&MINE.got&&now>T.party) return wrap(["green","🎁 Your gift"],gotBlock());
+    if(MINE&&MINE.to) return wrap(["green","🤫 Top secret"],mineBlock(now));
     if(LIST&&LIST.some(v=>v.uid===u)) return wrap(["red","🎅 Secret Santa"],`<h3 class="sn-t">Drawing the names…</h3><p>Sign-ups are closed. Hibi draws the names within the hour and sends you a message with your person. If fewer than ${C.min} people joined, Noa decides what happens.</p>${PARTY}`);
     return "";
   }
+  function gotBlock(){ { const g=MINE.got; return `<h3 class="sn-t">From your Secret Santa</h3><div class="sn-from">From <b>${esc(g.from)}</b></div>${g.poem?`<blockquote class="sn-poem">${nl(g.poem)}</blockquote>`:""}${g.title?`<div class="sn-rec"><b>${esc({series:"📺 Series",book:"📖 Book",podcast:"🎧 Podcast"}[g.kind]||"🎧")}: ${esc(g.title)}</b>${g.why?`<span>${esc(g.why)}</span>`:""}</div>`:""}<div class="sn-small">Merry Christmas! 🎄</div>`; } }
+  function mineBlock(now){ { const open=now<T.gift, done=GIFT&&(GIFT.poem||GIFT.title);
+      return `<h3 class="sn-t">Your person is…</h3><div class="sn-match"><div class="sn-who">${esc(MINE.toName)}</div>${MINE.toLikes?`<div class="sn-lk">likes: ${esc(MINE.toLikes)}</div>`:""}</div>
+        ${open?(done&&!editing?`<div class="sn-ok">✅ Your gift is ready. You can still change it until ${esc(fmt(T.gift))}.</div><button type="button" class="sn-btn ghost" data-snedit="1">✏️ See / change my gift</button>`:giftForm(GIFT,MINE.toName)):(done?`<div class="sn-ok">✅ Gift sent. Now keep the secret until Monday! 🤐</div>`:`<div class="sn-ok sn-wait">The gift deadline passed. Write to Noa if you still want to send yours.</div>`)}
+        <p>Come to the <b>reveal party, Monday Dec 21, 8pm</b>. Everyone guesses who their Santa was. 🎄</p>${now<T.party+3*3600000?`<a class="sn-btn" href="${C.zoom}" target="_blank" rel="noopener">🎥 Zoom link</a>`:""}<div class="sn-small">Don't tell anyone! 🤐</div>`; } }
   function adminHTML(now){
     const list=LIST||[], A=ADMIN||{};
+    const mine=list.find(v=>v.uid===NOA);
+    const myJoin=mine&&!editing?`<div class="sn-mine"><div class="sn-lab">🎅 You're playing too · your Santa sees</div><div class="sn-likes">${String(mine.likes||"").split(/\s*,\s*/).filter(Boolean).map(x=>`<span>${esc(x)}</span>`).join("")}</div><button type="button" class="sn-btn ghost" data-snedit="1">✏️ Change my likes</button></div>`
+      :`<form class="sn-mine" data-snjoin="1"><label class="sn-lab" for="snLikes">${mine?"Your likes":"🎅 Play too? Your 3 likes"}</label><input id="snLikes" name="likes" maxlength="120" value="${esc(mine?mine.likes||"":"")}" required>${mine?`<button type="submit" class="sn-btn">💾 Save my likes</button><button type="button" class="sn-btn ghost" data-snundo="1">Cancel</button>`:`<button type="submit" class="sn-btn">🎁 I'm in</button>`}</form>`;
     if(now<T.cut) return wrap(["red","👑 Noa · Secret Santa"],`<h3 class="sn-t">Secret Santa · ${list.length} in</h3>${meter(list.length)}<div class="sn-small">needs ${C.min}+ · sign-ups close ${esc(fmt(T.cut))} · names drawn right after</div>
-      <div class="sn-rows">${list.map(v=>`<div class="sn-row"><span>${esc(v.name)}</span><span class="sn-muted">${esc(v.likes||"")}</span></div>`).join("")||'<p class="sn-muted">Nobody yet.</p>'}</div>${PARTY}`);
+      <div class="sn-rows">${list.map(v=>`<div class="sn-row"><span>${esc(v.name)}</span><span class="sn-muted">${esc(v.likes||"")}</span></div>`).join("")||'<p class="sn-muted">Nobody yet.</p>'}</div>${myJoin}${PARTY}`);
     if(A.cancel) return wrap(["red","👑 Noa · Secret Santa"],`<h3 class="sn-t">Cancelled</h3><p>You cancelled Secret Santa this year.</p>`);
     if(!A.drawn) return wrap(["red","👑 Noa · Secret Santa"],`<h3 class="sn-t">${list.length} signed up</h3>${A.short||list.length<C.min?`<p>Fewer than ${C.min} people joined. What do you want to do?</p><button type="button" class="sn-btn" data-snforce="1"${list.length<2?" disabled":""}>🎲 Draw anyway with ${list.length}</button><button type="button" class="sn-btn ghost" data-sncancel="1">Cancel Secret Santa</button><div class="sn-small">Names are drawn in the next hourly run after you choose.</div>`:`<p>Names are drawn in the next hourly run.</p>`}`);
     const P=A.pairs||[], G=A.gifts||{}, B=A.backup||{}, sent=P.filter(p=>G[p.uid]).length;
-    return wrap(["red","👑 Noa · Secret Santa"],`<h3 class="sn-t">${sent} / ${P.length} gifts sent</h3><div class="sn-rows">${P.map(p=>`<div class="sn-row"><span>${G[p.uid]?"✅":B[p.to]?"🛟":"⏳"} ${esc(p.name)}</span><span class="sn-muted">→ ${esc(p.toName)}${!G[p.uid]&&!B[p.to]&&now>T.gift?` <button type="button" class="sn-mini" data-snbackup="${esc(p.to)}" data-snbn="${esc(p.toName)}">✍️ backup gift</button>`:""}</span></div>`).join("")}</div>
-      <div class="sn-small">✅ sent · ⏳ not yet · 🛟 your backup gift. Reminders go out Thu 10:00 and Sat 12:00.</div>
+    /* Dec 10 2026 (Noa): he plays too, so whoever has him stays a secret on his own card until the party */
+    /* the givers stay hidden (with every other name shown he could work out his own Santa); the party reveals them */
+    const secret=!!(MINE&&MINE.to)&&now<T.party+3*3600000;
+    const own=MINE&&MINE.got&&now>T.party?`<div class="sn-mine">${gotBlock()}</div>`:MINE&&MINE.to?`<div class="sn-mine">${mineBlock(now)}</div>`:"";
+    return wrap(["red","👑 Noa · Secret Santa"],`${own}<h3 class="sn-t">${sent} / ${P.length} gifts sent</h3><div class="sn-rows">${P.map(p=>`<div class="sn-row"><span>${G[p.uid]?"✅":B[p.to]&&p.to!==NOA?"🛟":"⏳"} ${secret?"🤫 Santa":esc(p.name)}</span><span class="sn-muted">→ ${p.to===NOA?"you":esc(p.toName)}${!G[p.uid]&&!B[p.to]&&p.to!==NOA&&now>T.gift?` <button type="button" class="sn-mini" data-snbackup="${esc(p.to)}" data-snbn="${esc(p.toName)}">✍️ backup gift</button>`:""}</span></div>`).join("")}</div>
+      <div class="sn-small">✅ sent · ⏳ not yet · 🛟 your backup gift. Reminders go out Thu 10:00 and Sat 12:00.${secret?" You're playing too, so the Santas stay hidden until the party.":""}</div>
       <button type="button" class="sn-btn" data-snparty="1">🎄 Party mode (share your screen)</button>`);
   }
   /* ---------- party mode: one gift per screen, then reveal the Santa ---------- */

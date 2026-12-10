@@ -95,7 +95,7 @@ window.csScrollTop=function(el){ if(!el) return; var cs=getComputedStyle(documen
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800;900&family=Space+Mono:wght@400;700&family=Nunito:wght@700;800;900&display=swap">
-<link rel="stylesheet" href="css/s-414cb4614259.css">
+<link rel="stylesheet" href="css/s-c7b01642606b.css">
 
 <header class="top">
   <div class="top-in">
@@ -1672,7 +1672,7 @@ document.addEventListener("click",e=>{ const a=e.target.closest("a.brand"); if(!
 <script src="js/h-7f05fe409702.js"></script>
 <script>
 /* ---- a newer Hibi is online: refresh quietly when it's safe, or offer a button ---- */
-(function(){ const BUILD="20261210092613"; let hiddenAt=0, shown=false;
+(function(){ const BUILD="20261210105346"; let hiddenAt=0, shown=false;
   const busy=()=>!!(window.__csBusy&&window.__csBusy());
   async function latest(){ try{ const r=await fetch("version.json?t="+Date.now(),{cache:"no-store"}); if(!r.ok) return null; const j=await r.json(); return j&&j.v||null; }catch(e){ return null; } }
   function offer(){ if(shown) return; shown=true; const b=document.createElement("div"); b.className="cs-upd"; b.setAttribute("role","status");
@@ -2237,7 +2237,7 @@ document.addEventListener("click",e=>{ const b=e.target.closest("[data-ppet]"); 
   function watch(){ const home=document.getElementById("rdHome"); if(!home) return setTimeout(watch,500); new MutationObserver(()=>{ if(!home.querySelector(".xm-box")) later(); }).observe(home,{childList:true}); if(window.ResizeObserver) new ResizeObserver(later).observe(home); paint(); }
   watch(); setInterval(paint,60*60*1000);
 })();
-</script><script src="js/h-754d6adc458a.js"></script>
+</script><script src="js/h-8b8cb83f94af.js"></script>
 <script type="module" src="m-4d5e78fc91b6.js"></script>
 <script>
 /* live board: which cards get "+ My notebook" */

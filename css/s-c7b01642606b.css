@@ -4862,6 +4862,9 @@ html.rd #v-club .cl-tabs{padding-top:1px}
 html.rd .bd:not(.at-bl):not(.at-ml){right:calc(2px + env(safe-area-inset-right,0px))!important}
 html.rd .bd.at-bl,html.rd .bd.at-ml{left:calc(2px + env(safe-area-inset-left,0px))!important}
 html.rd.rd-scrl .rd-tama{opacity:.22}}
+/* Dec 10 2026: Noa's own Secret Santa part on his organizer card */
+html.rd .sn-mine{display:block;border:1px dashed currentColor;padding:12px 14px;margin:10px 0 16px;background:rgba(47,125,70,.07)}
+html.rd .sn-mine .sn-t{margin-top:0}
 
 
 /* landing light/dark switch: line icons that roll (Nov 27 2026) */
