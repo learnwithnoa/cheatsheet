@@ -53,7 +53,7 @@ Usage:
   HUB_PASSWORD=... python3 hubsync.py access-requests   people asking to join Hibi (Noa approves them on Hibi, Home → 🔔)
   HUB_PASSWORD=... python3 hubsync.py access-sync        approve every existing account · access-add <email> ['Name']   approve one email
   HUB_PASSWORD=... python3 hubsync.py club-rec-nowords   recordings still missing "Words from this class" · club-rec-board-words <date>   fill them from that class's live board
-      (Noa, Dec 1 2026: EVERY recording gets words: club-add-rec takes "vocab", else uses the live board, else warns; club-board fills them too)
+      (Noa, Dec 1 2026: EVERY recording gets words: club-add-rec takes "vocab", else uses the live board, else warns; club-board fills them too, only when empty)
   HUB_PASSWORD=... python3 hubsync.py club-recs   ·   club-add-rec '{"url":"https://youtu.be/…","date":"YYYY-MM-DD","wd":3,"topic":"…","summary":"…"}'
       YouTube recordings in the club Library (wd = weekday of the class: 1 Mon, 3 Wed, 4 Thu, 5 Fri). Skips links already there.
   HUB_PASSWORD=... python3 hubsync.py club-episodes  ·  club-add-episode '{"url":"https://drive.google.com/file/d/…/view","date":"<week Monday>","title":"…","notes":"what we cover","vocab":[{"w":"word","tr":"Spanish","ex":"example"}]}'  ·  club-del-episode <id>
@@ -98,7 +98,8 @@ Usage:
       exercises (see LESSON below). Prints the link for the email. Same id (or same kind+date+title) again = replaces it.
   HUB_PASSWORD=... python3 hubsync.py club-rec-set <rec id or YYYY-MM-DD> '{"summary":"…","diff":6,"diffWhy":"…","vocab":[{"w":"word","pos":"noun","tr":"🇨🇱 Spanish · short English meaning","ex":"example from class"}]}'
       vocab "tr" is ALWAYS "🇨🇱 <Spanish> · <short English meaning>" (Noa, Dec 8 2026: cards show the English meaning first, then ES Spanish, then the example; max 200 chars; no " · " inside the Spanish)
-      vocab = "📚 Words from this class" on that recording, from the transcript/chat (use it when there was no live board; a live board's words are used otherwise).
+      vocab = "📚 Words from this class" on that recording: up to 10 NEW words that came up in the chat/transcript/recording (not the live board's; only real ones, no padding;
+      first words members asked about, then words Noa explained or corrected). The live board's words are used only when no vocab is given.
       Updates a Library recording. diff = difficulty 1-10 for club members (1 ≈ A2+, 4 ≈ B1, 6 ≈ B1+/B2, 8 ≈ B2, 10 ≈ C1),
       judged from the topic, vocabulary, speed and abstractness. club-add-rec and club-add-episode also take "diff" and "diffWhy".
   HUB_PASSWORD=... python3 hubsync.py set-map <student-id> @/tmp/map.json   the student's English Map on My coaching (see MAP below).
@@ -1032,7 +1033,9 @@ def main():
         if d.get("diff"):
             rec["diff"] = max(1, min(10, int(d["diff"]))); rec["diffWhy"] = _txt(d.get("diffWhy"), 160)
         voc = [{k: _txt(v.get(k), n) for k, n in (("w", 120), ("pos", 30), ("tr", 200), ("ex", 300)) if v.get(k)} for v in (d.get("vocab") or []) if isinstance(v, dict) and _txt(v.get("w"), 120)][:40]
-        voc = _merge_vocab(_board_vocab(tok, rec["date"]), voc)   # the live board's words + the extra ones from the chat/transcript
+        # Noa, Dec 10 2026: words that came up in the chat/transcript/recording (new ones, not the live board's), up to 10;
+        # the live board's words are only a fallback when none were given (members already see them under "🧩 Live board")
+        voc = voc[:10] or _board_vocab(tok, rec["date"])[:10]
         if voc: rec["vocab"] = voc
         else: print("WARNING: no 'Words from this class' for this recording. Add them now: club-rec-set " + rec["date"] + " '{\"vocab\":[…]}' (from the chat, transcript or recording)", file=sys.stderr)
         lst.append(rec)
@@ -1134,7 +1137,7 @@ def main():
         rl = json.loads(rr.get("fields", {}).get("json", {}).get("stringValue") or "{}").get("list") or []
         bv = _board_vocab(tok, day.isoformat()); filled = 0
         for x in rl:
-            if x.get("date") == day.isoformat() and bv: x["vocab"] = _merge_vocab(bv, x.get("vocab")); filled += 1
+            if x.get("date") == day.isoformat() and bv and not x.get("vocab"): x["vocab"] = bv[:10]; filled += 1   # only when the recording has no words yet (Noa, Dec 10 2026)
         if filled:
             http("PATCH", f"{BASE}/clubStats/_recordings", {"fields": {"uid": {"stringValue": "_recordings"}, "json": {"stringValue": json.dumps({"list": rl}, ensure_ascii=False)}}}, token=tok)
         print(json.dumps({"ok": True, "week": wk, "wd": wd, "cards": len(cards), "recordingWords": filled, "link": SITE + "#club"})); return
@@ -1148,7 +1151,7 @@ def main():
         v = _board_vocab(tok, a[1])
         if not hit or not v:
             raise SystemExit("no recording on that date" if not hit else "no saved live board with words for that date")
-        for x in hit: x["vocab"] = _merge_vocab(v, x.get("vocab"))
+        for x in hit: x["vocab"] = x.get("vocab") or v[:10]   # only fills an empty one: new words from the chat/transcript come first (Noa, Dec 10 2026)
         http("PATCH", f"{BASE}/clubStats/_recordings", {"fields": {"uid": {"stringValue": "_recordings"}, "json": {"stringValue": json.dumps({"list": lst}, ensure_ascii=False)}}}, token=tok)
         print(json.dumps({"ok": True, "words": [x["w"] for x in v]}, ensure_ascii=False)); return
     if cmd == "club-rec-set":
@@ -1164,7 +1167,7 @@ def main():
             if "topic" in d: x["topic"] = _txt(d["topic"], 120)
             if d.get("diff"): x["diff"] = max(1, min(10, int(d["diff"]))); x["diffWhy"] = _txt(d.get("diffWhy"), 160)
             if "vocab" in d:  # "Words from this class" from the chat/transcript/recording (no live board needed); [] removes them
-                x["vocab"] = [{k: _txt(v.get(k), n) for k, n in (("w", 120), ("pos", 30), ("tr", 200), ("ex", 300)) if v.get(k)} for v in (d.get("vocab") or []) if isinstance(v, dict) and _txt(v.get("w"), 120)][:40]
+                x["vocab"] = [{k: _txt(v.get(k), n) for k, n in (("w", 120), ("pos", 30), ("tr", 200), ("ex", 300)) if v.get(k)} for v in (d.get("vocab") or []) if isinstance(v, dict) and _txt(v.get("w"), 120)][:10]
                 if not x["vocab"]: x.pop("vocab")
         http("PATCH", f"{BASE}/clubStats/_recordings", {"fields": {"uid": {"stringValue": "_recordings"}, "json": {"stringValue": json.dumps({"list": lst}, ensure_ascii=False)}}}, token=tok)
         print(json.dumps({"ok": True, "updated": len(hit)})); return
