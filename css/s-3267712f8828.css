@@ -4618,7 +4618,8 @@ html.rd.rd .top #authBtn :is(img,.av,svg){max-width:100%;max-height:100%}
 /* Dec 4 2026 (Noa): the Instagram group button's text is white (easier to read on the orange→purple gradient) */
 html.rd #v-club .cl-igtop,html.rd #v-club .cl-igtop *{color:#fff!important;-webkit-text-fill-color:#fff!important}
 html.rd #v-club .cl-igtop{text-shadow:0 1px 1px rgba(0,0,0,.35)}
-html.rd #v-club .cl-igtop svg{fill:currentColor;stroke:currentColor}
+html.rd #v-club .cl-igtop svg{fill:none!important;stroke:currentColor!important}
+html.rd #v-club .cl-igtop svg circle:last-child{fill:currentColor!important}   /* Dec 10 2026 (Noa): a filled square hid the camera, only the dot is filled */
 /* Dec 4 2026 (Noa): on narrower windows the page buttons (💡 Recommend, 🔊 Listen, ☆ Star) move under the title instead of covering it */
 html.rd .vhead{flex-wrap:wrap}
 html.rd .vhead h1{flex:1 1 auto;min-width:min-content}
