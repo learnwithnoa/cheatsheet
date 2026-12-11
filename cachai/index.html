@@ -10,7 +10,7 @@
 <meta property="og:image" content="https://hibi.cl/img/lp/noa.jpg">
 <meta property="og:url" content="https://hibi.cl/cachai/">
 <meta name="theme-color" content="#E8E6DF">
-<script>try{var t=(localStorage.getItem("ncs-theme")||"").replace(/"/g,"");if(t==="dark"||t==="night"){document.documentElement.classList.add("dark");document.querySelector('meta[name="theme-color"]').content="#17171A"}}catch(e){}</script>
+<script>try{var t=(localStorage.getItem("ncs-theme")||"").replace(/"/g,"");if(t==="dark"||t==="night"||((!t||t==="auto")&&matchMedia("(prefers-color-scheme:dark)").matches)){document.documentElement.classList.add("dark");document.querySelector('meta[name="theme-color"]').content="#17171A"}}catch(e){}</script>
 <link rel="icon" href="../favicon-32.png?v=3" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png?v=3">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -26,7 +26,7 @@
   --display:"Saira",system-ui,sans-serif;--mono:"Space Mono",ui-monospace,monospace;
   --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .6 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");
 }
-/* Dark mode only when the visitor picks it (Noa, Dec 11 2026: light by default). Shares ncs-theme with the hibi.cl landing. */
+/* Dark when the visitor picks it, or (no choice yet) when their phone/computer is set to dark; otherwise light (Noa, Dec 11 2026). Shares ncs-theme with the hibi.cl landing. */
 html.dark{
   --bg:#17171A;--surface:#212125;--surface-2:#1C1C20;--ink:#ECECE4;--muted:#ABA9A0;--rule:#ECECE4;--line:#4A4943;
   --pop-wash:rgba(242,210,27,.13);--shadow:3px 4px 0 rgba(0,0,0,.5);--green:#7FCB83;--red:#FF8A7A}
