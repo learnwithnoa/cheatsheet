@@ -1,6 +1,52 @@
 {
   "days": [
     {
+      "date": "2026-12-11",
+      "by": "auto",
+      "items": [
+        {
+          "k": "celebrate",
+          "emoji": "🎉",
+          "title": "Today in Burkina Faso: Proclamation of Independence Day",
+          "text": "Today is a public holiday in Burkina Faso: Proclamation of Independence Day. Many people don't go to work or school, and families get together to celebrate.",
+          "word": "holiday",
+          "mean": "a special day when most people don't work",
+          "tr": "feriado",
+          "es": "Hoy es feriado en Burkina Faso.",
+          "q": "What's your favorite holiday of the year, and how do you celebrate it?",
+          "link": "https://en.wikipedia.org/wiki/Special:Search?search=Proclamation%20of%20Independence%20Day%20Burkina%20Faso",
+          "src": "Wikipedia",
+          "kind": "read"
+        },
+        {
+          "emoji": "🐌",
+          "title": "Snails can sleep for three years",
+          "text": "When the weather is too dry, some snails close their shell and sleep for a very long time, sometimes for years, until it rains again.",
+          "word": "shell",
+          "mean": "the hard outside part that protects some animals",
+          "tr": "caparazón",
+          "link": "https://en.wikipedia.org/wiki/Snail",
+          "src": "Wikipedia",
+          "q": "How many hours do you usually sleep? Is it enough?",
+          "k": "good",
+          "kind": "read"
+        },
+        {
+          "emoji": "🌻",
+          "title": "Young sunflowers follow the sun",
+          "text": "Young sunflowers turn to face the sun during the day and turn back at night. When they're older, most of them stay facing east.",
+          "word": "face",
+          "mean": "to look towards something",
+          "tr": "mirar hacia",
+          "link": "https://en.wikipedia.org/wiki/Common_sunflower",
+          "src": "Wikipedia",
+          "q": "What's your favorite flower or plant?",
+          "k": "good",
+          "kind": "read"
+        }
+      ]
+    },
+    {
       "date": "2026-12-10",
       "by": "claude",
       "items": [
@@ -620,54 +666,6 @@
           "q": "What would you paint on a street in your neighbourhood, and why?",
           "link": "https://www.goodnewsnetwork.org/asphalt-artworks-seems-to-make-people-drive-more-safely-new-studies-find/",
           "src": "Good News Network",
-          "kind": "read"
-        }
-      ]
-    },
-    {
-      "date": "2026-11-27",
-      "by": "claude",
-      "items": [
-        {
-          "k": "celebrate",
-          "emoji": "🌹",
-          "title": "Happy Lancashire Day, England!",
-          "text": "Today is Lancashire Day, a party for this county in the north of England. It remembers 27 November 1295, when Lancashire first sent people to Parliament. Town criers walk out and read a special proclamation out loud. Hear ye, hear ye!",
-          "word": "out loud",
-          "mean": "in a voice that other people can hear",
-          "tr": "en voz alta",
-          "es": "¡Hoy Lancashire, en el norte de Inglaterra, celebra su día con pregoneros por las calles!",
-          "q": "What makes your city or region special, and how would you celebrate its own day?",
-          "link": "https://en.wikipedia.org/wiki/Lancashire_Day",
-          "src": "Wikipedia",
-          "kind": "read"
-        },
-        {
-          "k": "space",
-          "emoji": "🌌",
-          "title": "Two giant black holes, way too early!",
-          "text": "The James Webb telescope found the oldest pair of quasars ever seen, from just 900 million years after the Big Bang. Each is powered by a huge black hole, and they're surprisingly close together. Its Hawaiian nickname is a real tongue-twister: Nāpōwawāʻenakaulua!",
-          "word": "surprisingly",
-          "mean": "in a way you didn't expect",
-          "tr": "sorprendentemente",
-          "es": "El telescopio Webb descubrió el par de cuásares más antiguo jamás visto, ¡con nombre hawaiano!",
-          "q": "What's the longest or hardest word you know in any language, and can you say it fast?",
-          "link": "https://www.space.com/astronomy/black-holes/astronomers-stunned-after-james-webb-space-telescope-discovers-the-earliest-pair-of-black-hole-powered-quasars",
-          "src": "Space.com",
-          "kind": "read"
-        },
-        {
-          "k": "good",
-          "emoji": "🐕",
-          "title": "Rocker the coonhound wins Best in Show",
-          "text": "A black and tan coonhound called Rocker won Best in Show at the 2026 National Dog Show in Philadelphia, shown on TV on Thanksgiving. The judge loved his beautiful feet! His handler says Rocker loves people and all the commotion.",
-          "word": "commotion",
-          "mean": "a lot of noise, movement and excitement",
-          "tr": "alboroto / bullicio",
-          "es": "¡Rocker, un perro coonhound, ganó el premio al mejor perro del National Dog Show!",
-          "q": "If your pet (or a pet you'd love to have) won a prize, what would it win for?",
-          "link": "https://cbsnews.com/news/2026-national-dog-show-winner-rocker-coonhound",
-          "src": "CBS News",
           "kind": "read"
         }
       ]
