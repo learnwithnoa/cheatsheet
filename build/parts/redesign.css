@@ -1468,3 +1468,9 @@ html.rd .sn-mine .sn-t{margin-top:0}
 /* Noa's own Home ticket (Dec 11 2026): the student's name opens their page in Private students */
 html.rd .rdh-ticket a.rdh-stu{color:inherit;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:3px}
 html.rd .rdh-ticket a.rdh-stu:hover{background:var(--ink);color:var(--pop);text-decoration:none}
+/* Practice → Grammar: the Verb tenses folder looks like a real folder (Noa, Dec 11 2026, option B):
+   a pop-colour tab sticking out on top + a tinted card; the tab takes the card's top margin, so the row stays lined up */
+html.rd .pr-folder{position:relative;overflow:visible!important;margin-top:26px;background:color-mix(in srgb,var(--pop) 22%,var(--surface))!important;border:1.5px solid var(--ink)!important}
+html.rd .pr-folder .pr-ftab{position:absolute;left:-1.5px;top:-26px;height:26px;padding:0 12px;display:flex;align-items:center;gap:6px;background:var(--pop);color:var(--pop-ink,#1a1a1a);border:1.5px solid var(--ink);border-bottom:0;font:700 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+html.rd .pr-folder:hover .pr-ftab{filter:brightness(1.05)}
+html:not(.rd) .pr-folder .pr-ftab{display:none}

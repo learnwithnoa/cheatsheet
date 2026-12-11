@@ -6359,6 +6359,9 @@ document.addEventListener("click",e=>{ if(e.target.closest("[data-welcome]")) op
 /* ---------------- what's new (changelog) ---------------- */
 // Add new entries at the TOP. The popup shows the newest entry once to returning students.
 const CHANGELOG=[
+  {id:"2026-1211-folder", date:"December 11, 2026", title:"Verb tenses is a folder", items:[
+    ["📂","Easier to spot","In Practice → Grammar, <b>Verb tenses</b> now has a folder tab on top, so it's clear it opens 5 modules inside (present simple, past simple, present perfect and more), not just one.","quiz/grammar"]
+  ]},
   {id:"2026-1210-pet", date:"December 10, 2026", title:"Tidier on phones", items:[
     ["🥚","Your pocket pet steps aside","On phones your buddy's pocket pet is a bit smaller, sits closer to the corner and turns see-through while you scroll, so it doesn't cover what you're reading.","notes"]
   ]},

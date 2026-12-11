@@ -746,3 +746,11 @@ if 'id:"2026-1210-pet"' not in s:
   ]},
 ''',1)
     open(p,"w",encoding="utf-8").write(s)
+# Dec 11: Verb tenses looks like a folder
+s=open(p,encoding="utf-8").read()
+if 'id:"2026-1211-folder"' not in s:
+    s=s.replace(a,a+'''  {id:"2026-1211-folder", date:"December 11, 2026", title:"Verb tenses is a folder", items:[
+    ["📂","Easier to spot","In Practice → Grammar, <b>Verb tenses</b> now has a folder tab on top, so it's clear it opens 5 modules inside (present simple, past simple, present perfect and more), not just one.","quiz/grammar"]
+  ]},
+''',1)
+    open(p,"w",encoding="utf-8").write(s)

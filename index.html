@@ -95,7 +95,7 @@ window.csScrollTop=function(el){ if(!el) return; var cs=getComputedStyle(documen
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800;900&family=Space+Mono:wght@400;700&family=Nunito:wght@700;800;900&display=swap">
-<link rel="stylesheet" href="css/s-30d3ece338b6.css">
+<link rel="stylesheet" href="css/s-209ee9e2f57e.css">
 
 <header class="top">
   <div class="top-in">
@@ -1669,10 +1669,10 @@ document.addEventListener("click",e=>{ const a=e.target.closest("a.brand"); if(!
   <div class="note-actions"><button class="pill-btn pill-green" type="submit">Save word</button><span class="count kbd-hint">Enter saves · Esc closes</span></div>
 </form>
 
-<script src="js/h-7f05fe409702.js"></script>
+<script src="js/h-9a1af1dc24e6.js"></script>
 <script>
 /* ---- a newer Hibi is online: refresh quietly when it's safe, or offer a button ---- */
-(function(){ const BUILD="20261211115415"; let hiddenAt=0, shown=false;
+(function(){ const BUILD="20261211120106"; let hiddenAt=0, shown=false;
   const busy=()=>!!(window.__csBusy&&window.__csBusy());
   async function latest(){ try{ const r=await fetch("version.json?t="+Date.now(),{cache:"no-store"}); if(!r.ok) return null; const j=await r.json(); return j&&j.v||null; }catch(e){ return null; } }
   function offer(){ if(shown) return; shown=true; const b=document.createElement("div"); b.className="cs-upd"; b.setAttribute("role","status");
@@ -1977,7 +1977,9 @@ document.addEventListener("click",e=>{
     const tiles=TENSES.map(k=>grid.querySelector('[data-modtile="'+k+'"]')).filter(Boolean); if(!tiles.length) return;
     pan.dataset.folder="1";
     const f=document.createElement("button"); f.type="button"; f.className="pr-tile pr-folder"; f.dataset.gfolder="tenses";
-    f.innerHTML='<span class="pr-ico" aria-hidden="true">🗂️</span><b>Verb tenses</b><span class="pr-fnames">'+tiles.map(t=>t.querySelector("b").textContent).join(" · ")+'</span><span class="pr-sub" data-fsub></span><span class="pr-bar" aria-hidden="true"><i data-fbar></i></span>';
+    f.setAttribute("aria-label","Verb tenses folder: "+tiles.length+" modules inside");
+    /* Dec 11 2026 (Noa, option B): a folder tab on top so it's clear this opens more modules, not one unit */
+    f.innerHTML='<span class="pr-ftab" aria-hidden="true">📂 Folder · '+tiles.length+' modules</span><span class="pr-ico" aria-hidden="true">🗂️</span><b>Verb tenses</b><span class="pr-fnames">'+tiles.map(t=>t.querySelector("b").textContent).join(" · ")+'</span><span class="pr-sub" data-fsub></span><span class="pr-bar" aria-hidden="true"><i data-fbar></i></span>';
     grid.prepend(f);
     const box=document.createElement("div"); box.className="pr-fbox"; box.hidden=true;
     box.innerHTML='<button type="button" class="pr-fback" data-gfback><span aria-hidden="true">←</span> All grammar topics</button><div class="pr-grp">🗂️ Verb tenses</div><div class="pr-tiles pr-fgrid"></div>';

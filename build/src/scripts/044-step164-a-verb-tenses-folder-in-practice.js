@@ -8,7 +8,9 @@
     const tiles=TENSES.map(k=>grid.querySelector('[data-modtile="'+k+'"]')).filter(Boolean); if(!tiles.length) return;
     pan.dataset.folder="1";
     const f=document.createElement("button"); f.type="button"; f.className="pr-tile pr-folder"; f.dataset.gfolder="tenses";
-    f.innerHTML='<span class="pr-ico" aria-hidden="true">🗂️</span><b>Verb tenses</b><span class="pr-fnames">'+tiles.map(t=>t.querySelector("b").textContent).join(" · ")+'</span><span class="pr-sub" data-fsub></span><span class="pr-bar" aria-hidden="true"><i data-fbar></i></span>';
+    f.setAttribute("aria-label","Verb tenses folder: "+tiles.length+" modules inside");
+    /* Dec 11 2026 (Noa, option B): a folder tab on top so it's clear this opens more modules, not one unit */
+    f.innerHTML='<span class="pr-ftab" aria-hidden="true">📂 Folder · '+tiles.length+' modules</span><span class="pr-ico" aria-hidden="true">🗂️</span><b>Verb tenses</b><span class="pr-fnames">'+tiles.map(t=>t.querySelector("b").textContent).join(" · ")+'</span><span class="pr-sub" data-fsub></span><span class="pr-bar" aria-hidden="true"><i data-fbar></i></span>';
     grid.prepend(f);
     const box=document.createElement("div"); box.className="pr-fbox"; box.hidden=true;
     box.innerHTML='<button type="button" class="pr-fback" data-gfback><span aria-hidden="true">←</span> All grammar topics</button><div class="pr-grp">🗂️ Verb tenses</div><div class="pr-tiles pr-fgrid"></div>';
