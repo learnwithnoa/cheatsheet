@@ -118,3 +118,20 @@ html.rd table.club-t th{font-family:var(--mono)!important;font-size:11px!importa
 html.rd table.club-t td:first-child{width:170px;max-width:170px}
 html.rd table.club-t .cl-nm{white-space:normal;text-align:left}
 html.rd table.club-t td .muted.small{font-family:var(--body)!important;text-transform:none!important;letter-spacing:0!important;font-size:12.5px!important;line-height:1.35}
+/* Dec 11 2026 (Noa): student page header — every button in the row under the name looks the same
+   (links, the Email box and real buttons were three different styles), and the "Resources on their My coaching" box
+   gets inner spacing and the same thin frame as the stat boxes above it */
+html.rd #detail .lkrow{gap:8px}
+html.rd #detail .lkb{font:700 12px var(--mono)!important;text-transform:uppercase;letter-spacing:.03em;border:1.5px solid var(--rule)!important;border-radius:0!important;background:var(--surface)!important;color:var(--ink)!important;box-shadow:2px 2px 0 var(--rule);height:32px;padding:0 12px!important;line-height:1;white-space:nowrap;transition:transform .12s,box-shadow .12s,background-color .12s}
+html.rd #detail .lkb:hover{background:var(--pop)!important;color:var(--pop-ink)!important;transform:translate(-1px,-1px);box-shadow:3px 3px 0 var(--rule)}
+html.rd #detail .lkb :is(a,button,span){font:inherit!important;text-transform:inherit;letter-spacing:inherit;color:inherit!important;background:none!important;border:0!important;box-shadow:none!important;padding:0!important;text-decoration:none}
+html.rd #detail .lkb-em{cursor:pointer}
+html.rd #detail .dsec{border:1px solid var(--rule)!important;box-shadow:none!important;padding:12px 14px 14px}
+html.rd #detail .dsec .resrow{gap:8px}
+html.rd #detail .resb{border-radius:0;border-width:1.5px;padding:5px 10px;white-space:normal;max-width:100%;line-height:1.3}
+/* level + status pickers: same height, and they never squeeze the name or wrap one under the other */
+html.rd #detail .dh{row-gap:10px}
+html.rd #detail .cefr-pick{border-radius:0;flex:none}
+@media (max-width:560px){html.rd #detail .dh h2{flex:1 1 calc(100% - 60px);min-width:0}html.rd #detail .lkb{height:30px;padding:0 10px!important;font-size:11px!important}}
+/* very narrow screens: the Overview / Students / Earnings tabs stay on one line each */
+@media (max-width:420px){html.rd .hubtabs [role="tab"]{white-space:nowrap;padding-left:8px!important;padding-right:8px!important;font-size:10.5px!important}}
