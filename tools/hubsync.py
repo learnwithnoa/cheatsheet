@@ -56,6 +56,7 @@ Usage:
       (Noa, Dec 1 2026: EVERY recording gets words: club-add-rec takes "vocab", else uses the live board, else warns; club-board fills them too, only when empty)
   HUB_PASSWORD=... python3 hubsync.py club-recs   ·   club-add-rec '{"url":"https://youtu.be/…","date":"YYYY-MM-DD","wd":3,"topic":"…","summary":"…"}'
       YouTube recordings in the club Library (wd = weekday of the class: 1 Mon, 3 Wed, 4 Thu, 5 Fri). Skips links already there.
+      Special classes (Movie Night etc.): add "name":"Special classes","ico":"🎬" → their own filter pill in the Library (Noa, Dec 11 2026); topic = the class's own title.
   HUB_PASSWORD=... python3 hubsync.py club-episodes  ·  club-add-episode '{"url":"https://drive.google.com/file/d/…/view","date":"<week Monday>","title":"…","notes":"what we cover","vocab":[{"w":"word","tr":"Spanish","ex":"example"}]}'  ·  club-del-episode <id>
       the weekly club podcast at the top of the club Library (same week again = replaces it). Drive files must be shared "anyone with the link can view".
   HUB_PASSWORD=... python3 hubsync.py club-plans-todo [days]   club classes that already happened but whose lesson plan isn't on Hibi yet
@@ -1030,7 +1031,9 @@ def main():
                "wd": int(d["wd"]) if d.get("wd") is not None else None, "topic": _txt(d.get("topic"), 120), "summary": _summ(d.get("summary")),
                "at": int(datetime.datetime.now().timestamp() * 1000)}
         if d.get("name"):
-            rec["name"] = _txt(d["name"], 80)
+            rec["name"] = _txt(d["name"], 80)   # also the Library filter pill, e.g. "Special classes" (Noa, Dec 11 2026)
+        if d.get("ico"):
+            rec["ico"] = _txt(d["ico"], 8)      # icon for that pill / card, e.g. 🎬 for special classes
         if d.get("diff"):
             rec["diff"] = max(1, min(10, int(d["diff"]))); rec["diffWhy"] = _txt(d.get("diffWhy"), 160)
         voc = [{k: _txt(v.get(k), n) for k, n in (("w", 120), ("pos", 30), ("tr", 200), ("ex", 300)) if v.get(k)} for v in (d.get("vocab") or []) if isinstance(v, dict) and _txt(v.get("w"), 120)][:40]

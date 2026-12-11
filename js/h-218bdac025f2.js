@@ -155,8 +155,8 @@
       const p=posts(f).find(x=>x.week===wk), s=sched(f,r.wd!=null?r.wd:wd)||OLDCLS[r.wd!=null?r.wd:wd]||{}, pc=p?pickCls(classesOf(f,p),r.wd!=null?r.wd:wd,s):null;
       const id="yt_"+r.id; if(out.some(o=>o.x.url===r.url)) return;
       const rwd=r.wd!=null?+r.wd:wd; let psum="";
-      for(let k=out.length-1;k>=0;k--){ const o=out[k]; if(!String(o.id).startsWith("yt_")&&o.week===wk&&+o.x.wd===rwd&&!/youtu\.?be/.test(String(o.x.url||""))){ psum=psum||o.x.summary||""; out.splice(k,1); } }
-      out.push({id,week:wk,p:p||{recap:{},title:""},x:{url:r.url,title:r.name||s.name,summary:r.summary||psum||"",wd:r.wd!=null?r.wd:wd,rid:r.id,diff:r.diff,diffWhy:r.diffWhy,vocab:r.vocab},c:{name:r.name||(pc&&pc.name)||s.name||"",title:r.topic||(pc&&pc.title)||"",ico:s.ico||(pc&&pc.ico)||"🎬",teaser:pc&&pc.teaser,date:r.date},date:r.date}); });
+      for(let k=out.length-1;k>=0;k--){ const o=out[k]; if(!r.name&&!String(o.id).startsWith("yt_")&&o.week===wk&&+o.x.wd===rwd&&!/youtu\.?be/.test(String(o.x.url||""))){ psum=psum||o.x.summary||""; out.splice(k,1); } }
+      out.push({id,week:wk,p:p||{recap:{},title:""},x:{url:r.url,title:r.name||s.name,summary:r.summary||psum||"",wd:r.wd!=null?r.wd:wd,rid:r.id,diff:r.diff,diffWhy:r.diffWhy,vocab:r.vocab},c:{name:r.name||(pc&&pc.name)||s.name||"",title:r.topic||(pc&&pc.title)||"",ico:r.ico||(r.name?"🎬":"")||s.ico||(pc&&pc.ico)||"🎬",teaser:pc&&pc.teaser,date:r.date},date:r.date}); });
     return out.sort((a,b)=>b.date.localeCompare(a.date)); }
   /* difficulty 1-10 for club material (1 ≈ A2+, 10 ≈ C1) */
   const DLV=n=>n<=2?"A2+":n<=4?"B1":n<=6?"B1+":n<=8?"B2":n<=9?"B2+":"C1";
