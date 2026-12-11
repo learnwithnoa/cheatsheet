@@ -4866,6 +4866,9 @@ html.rd.rd-scrl .rd-tama{opacity:.22}}
 /* Dec 10 2026: Noa's own Secret Santa part on his organizer card */
 html.rd .sn-mine{display:block;border:1px dashed currentColor;padding:12px 14px;margin:10px 0 16px;background:rgba(47,125,70,.07)}
 html.rd .sn-mine .sn-t{margin-top:0}
+/* Noa's own Home ticket (Dec 11 2026): the student's name opens their page in Private students */
+html.rd .rdh-ticket a.rdh-stu{color:inherit;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:3px}
+html.rd .rdh-ticket a.rdh-stu:hover{background:var(--ink);color:var(--pop);text-decoration:none}
 
 
 /* landing light/dark switch: line icons that roll (Nov 27 2026) */
