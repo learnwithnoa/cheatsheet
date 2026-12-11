@@ -10,6 +10,7 @@
 <meta property="og:image" content="https://hibi.cl/img/lp/noa.jpg">
 <meta property="og:url" content="https://hibi.cl/get/">
 <meta name="theme-color" content="#E8E6DF">
+<script>try{var t=(localStorage.getItem("ncs-theme")||"").replace(/"/g,"");if(t==="dark"||t==="night"){document.documentElement.classList.add("dark");document.querySelector('meta[name="theme-color"]').content="#17171A"}}catch(e){}</script>
 <link rel="icon" href="../favicon-32.png?v=3" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png?v=3">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -25,9 +26,10 @@
   --display:"Saira",system-ui,sans-serif;--mono:"Space Mono",ui-monospace,monospace;
   --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .6 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");
 }
-@media (prefers-color-scheme:dark){:root{
+/* Dark mode only when the visitor picks it (Noa, Dec 11 2026: light by default). Shares ncs-theme with the hibi.cl landing. */
+html.dark{
   --bg:#17171A;--surface:#212125;--surface-2:#1C1C20;--ink:#ECECE4;--muted:#ABA9A0;--rule:#ECECE4;--line:#4A4943;
-  --pop-wash:rgba(242,210,27,.13);--shadow:3px 4px 0 rgba(0,0,0,.5);--green:#7FCB83;--red:#FF8A7A}}
+  --pop-wash:rgba(242,210,27,.13);--shadow:3px 4px 0 rgba(0,0,0,.5);--green:#7FCB83;--red:#FF8A7A}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--display);
@@ -42,6 +44,11 @@ a{color:inherit}
 .logo{display:flex;align-items:center;gap:8px;text-decoration:none}
 .logo b{background:var(--pop);color:var(--pop-ink);font:700 15px/1 var(--mono);padding:6px 8px;letter-spacing:.08em}
 .logo span{font:400 13px/1 var(--mono);color:var(--muted)}
+.top-r{display:flex;align-items:center;gap:8px}
+.mode{width:40px;height:40px;flex:none;display:grid;place-items:center;padding:0;border:1px solid var(--rule);background:var(--surface);color:var(--ink);cursor:pointer}
+.mode svg{width:18px;height:18px}.mode .sun{display:none}html.dark .mode .sun{display:block}html.dark .mode .moon{display:none}
+@media (hover:hover){.mode:hover{background:var(--pop);color:var(--pop-ink)}}
+@media (max-width:360px){.top .tag{display:none}}
 .top .tag{font:400 11px/1 var(--mono);text-transform:uppercase;letter-spacing:.08em;border:1px solid var(--rule);padding:6px 8px}
 
 /* hero */
@@ -137,7 +144,8 @@ footer{margin:40px 0 0;padding-top:14px;border-top:1px solid var(--rule);font:40
 <div class="wrap">
   <header class="top">
     <a class="logo" href="https://hibi.cl/" aria-label="Hibi"><b>HIBI</b><span>日々</span></a>
-    <span class="tag">Guía gratis · by Noa</span>
+    <div class="top-r"><span class="tag">Guía gratis · by Noa</span>
+      <button class="mode" id="mode" type="button" aria-label="Modo oscuro" title="Modo claro / oscuro"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg></button></div>
   </header>
 
   <section class="hero">
@@ -282,6 +290,11 @@ for(const k in D){
     ${note?`<p class="note"><b>Ojo</b>${note}</p>`:""}
   </article>`).join("");
 }
+/* light / dark switch (light by default; saved in ncs-theme, same as the hibi.cl landing) */
+(function(){const b=document.getElementById("mode"),h=document.documentElement,m=document.querySelector('meta[name="theme-color"]');
+  const set=d=>{h.classList.toggle("dark",d);m.content=d?"#17171A":"#E8E6DF";b.setAttribute("aria-label",d?"Modo claro":"Modo oscuro")};
+  set(h.classList.contains("dark"));
+  b.addEventListener("click",()=>{const d=!h.classList.contains("dark");set(d);try{localStorage.setItem("ncs-theme",d?"dark":"light")}catch(e){}});})();
 /* listen (the phone's own English voice) */
 let voice=null;
 function pick(){const v=speechSynthesis.getVoices();voice=v.find(x=>/en[-_]US/i.test(x.lang)&&/samantha|google|aria|jenny|natural/i.test(x.name))||v.find(x=>/en[-_]US/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang))||null}
@@ -293,7 +306,7 @@ document.addEventListener("click",e=>{
   b.classList.add("on");u.onend=u.onerror=()=>b.classList.remove("on");speechSynthesis.speak(u);
 });
 /* Kickoff button: cal.com pop-up on this page in Hibi's colours (same as the hibi.cl landing, build/src/scripts/012-…); falls back to opening cal.com */
-const BOOK_FORM="https://cal.com/learn-with-noa/kickoff",lpDark=()=>matchMedia("(prefers-color-scheme:dark)").matches;
+const BOOK_FORM="https://cal.com/learn-with-noa/kickoff",lpDark=()=>document.documentElement.classList.contains("dark");
 let calReady=false,calAsked=false,calFailed=false;
 function calLoad(){ if(calAsked) return; calAsked=true;
   (function (C, A, L) { let p = function (a, ar) { a.q.push(ar); }; let d = C.document; C.Cal = C.Cal || function () { let cal = C.Cal; let ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; const sc=d.head.appendChild(d.createElement("script")); sc.src = A; sc.onload=()=>{ calReady=true; }; sc.onerror=()=>{ calFailed=true; }; cal.loaded = true; } if (ar[0] === L) { const api = function () { p(api, arguments); }; const namespace = ar[1]; api.q = api.q || []; if(typeof namespace === "string"){cal.ns[namespace] = cal.ns[namespace] || api;p(cal.ns[namespace], ar);p(cal, ["initNamespace", namespace]);} else p(cal, ar); return;} p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");

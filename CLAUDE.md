@@ -65,6 +65,7 @@ Noa (he/him, spelled "Noa") is an English coach in Chile. He isn't a developer: 
 - `cachai/index.html` — public lead-magnet guide (no sign-in), hand-written, Tech Grunge: hibi.cl/cachai/ (Noa, Dec 10 2026). Sent by DM to people who comment "CACHAI"
   on the reel "7 expresiones chilenas…" (instagram.com/reel/DgxhQF4R_TO) through Claude's scheduled task "Instagram: CACHAI comment → DM". 25 Chilean expressions in English
   (data in the D object), 🔊 uses the phone's own English voice, 6-question quiz, club CTA = DM Noa on Instagram only (no self sign-up: Noa wants to talk to people first), kickoff = cal.com pop-up, "Mira Hibi por dentro" = the demo. Not in What's new (not a member feature).
+  Light by default with a ☾/☀ button in the top bar (Noa, Dec 11 2026; saves ncs-theme, shared with the hibi.cl landing; html.dark holds the dark colours).
   Future reel guides: copy this folder (hibi.cl/<keyword>/).
 - `get/index.html` — same kind of guide for the "GET" reel (instagram.com/reel/Dgz5K7hRdEC, Dec 11 2026): hibi.cl/get/, 45 uses of "get" (8 from the reel + basics, get + adjective, get something done, get + participle, phrasal verbs), 8-question quiz. Sent by the scheduled task "Instagram: GET comment → DM".
 - Podcast listening stats (Noa, Dec 10 2026: only to see if the podcast is worth his time; members are NOT told, no note on the page, not in What's new):
