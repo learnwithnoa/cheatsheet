@@ -79,7 +79,7 @@ location.replace("bienvenida.html"+location.search);}catch(e){}})();</script>
 <script>(function(){var t="dark";try{t=localStorage.getItem("ncs-theme")||"dark";if(t==="soft"){t="sepia";localStorage.setItem("ncs-theme",t);}}catch(e){}document.documentElement.setAttribute("data-theme",t);
 /* Nov 24 2026: nobody has signed in on this device (no ncs-sync-uid) → probably a visitor: hide Hibi until we know, so the landing page shows
    straight away instead of Hibi flashing first. 012 shows the landing page right away and removes the class if they turn out to be signed in. */
-try{var q=location.search||"";if(!localStorage.getItem("ncs-sync-uid")&&!/[?&](guest|preview|tb)=/.test(q)&&!sessionStorage.getItem("cs-guest")&&window.top===window){var d=document.documentElement;d.classList.add("cs-out-guess");var lt=localStorage.getItem("ncs-theme");d.style.background=(lt&&["light","unicorn","sepia"].indexOf(lt)<0)?"#0A1424":"#EEF5FC";}}catch(e){}
+try{var q=location.search||"";if(!localStorage.getItem("ncs-sync-uid")&&!/[?&](guest|preview|tb)=/.test(q)&&!sessionStorage.getItem("cs-guest")&&window.top===window){var d=document.documentElement;d.classList.add("cs-out-guess");var lt=localStorage.getItem("ncs-theme");lt=(lt||"").replace(/"/g,"");var dk=(lt&&lt!=="auto")?["light","unicorn","sepia"].indexOf(lt)<0:matchMedia("(prefers-color-scheme: dark)").matches;d.style.background=dk?"#0A1424":"#EEF5FC";}}catch(e){}
 
 /* Hibi 3.0 (Dec 3 2026): the Tech Grunge redesign is on for everyone (065-redesign.js, parts/redesign.css). ?rd=0 shows the old look for one visit (emergency only).
    Theme: the member's redesign theme (cs-rd-theme); the first time, it follows the Hibi theme they already picked (dark → Night, light, sepia, unicorn), else the device. */
@@ -542,7 +542,7 @@ document.addEventListener("click",e=>{ if(e.target.closest("#hdrWord")){ const f
 document.addEventListener("click",e=>{ const a=e.target.closest("a.brand"); if(!a||e.metaKey||e.ctrlKey||e.shiftKey) return; e.preventDefault(); e.stopPropagation(); try{ localStorage.setItem("eep-view","notes"); }catch(er){} history.replaceState(null,"",location.pathname); location.reload(); },true);
 </script>
 
-<script src="js/h-daea24767245.js"></script>
+<script src="js/h-1e005ed48061.js"></script>
 
 <script>document.addEventListener("click",e=>{ const b=e.target.closest("[data-vsetgo]"); if(!b) return; e.preventDefault(); if(typeof window.csVocSet==="function") window.csVocSet(b.dataset.vsetgo); });</script>
 
@@ -1672,7 +1672,7 @@ document.addEventListener("click",e=>{ const a=e.target.closest("a.brand"); if(!
 <script src="js/h-9a1af1dc24e6.js"></script>
 <script>
 /* ---- a newer Hibi is online: refresh quietly when it's safe, or offer a button ---- */
-(function(){ const BUILD="20261212160101"; let hiddenAt=0, shown=false;
+(function(){ const BUILD="20261212161003"; let hiddenAt=0, shown=false;
   const busy=()=>!!(window.__csBusy&&window.__csBusy());
   async function latest(){ try{ const r=await fetch("version.json?t="+Date.now(),{cache:"no-store"}); if(!r.ok) return null; const j=await r.json(); return j&&j.v||null; }catch(e){ return null; } }
   function offer(){ if(shown) return; shown=true; const b=document.createElement("div"); b.className="cs-upd"; b.setAttribute("role","status");

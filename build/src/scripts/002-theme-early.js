@@ -1,7 +1,7 @@
 (function(){var t="dark";try{t=localStorage.getItem("ncs-theme")||"dark";if(t==="soft"){t="sepia";localStorage.setItem("ncs-theme",t);}}catch(e){}document.documentElement.setAttribute("data-theme",t);
 /* Nov 24 2026: nobody has signed in on this device (no ncs-sync-uid) → probably a visitor: hide Hibi until we know, so the landing page shows
    straight away instead of Hibi flashing first. 012 shows the landing page right away and removes the class if they turn out to be signed in. */
-try{var q=location.search||"";if(!localStorage.getItem("ncs-sync-uid")&&!/[?&](guest|preview|tb)=/.test(q)&&!sessionStorage.getItem("cs-guest")&&window.top===window){var d=document.documentElement;d.classList.add("cs-out-guess");var lt=localStorage.getItem("ncs-theme");d.style.background=(lt&&["light","unicorn","sepia"].indexOf(lt)<0)?"#0A1424":"#EEF5FC";}}catch(e){}
+try{var q=location.search||"";if(!localStorage.getItem("ncs-sync-uid")&&!/[?&](guest|preview|tb)=/.test(q)&&!sessionStorage.getItem("cs-guest")&&window.top===window){var d=document.documentElement;d.classList.add("cs-out-guess");var lt=localStorage.getItem("ncs-theme");lt=(lt||"").replace(/"/g,"");var dk=(lt&&lt!=="auto")?["light","unicorn","sepia"].indexOf(lt)<0:matchMedia("(prefers-color-scheme: dark)").matches;d.style.background=dk?"#0A1424":"#EEF5FC";}}catch(e){}
 
 /* Hibi 3.0 (Dec 3 2026): the Tech Grunge redesign is on for everyone (065-redesign.js, parts/redesign.css). ?rd=0 shows the old look for one visit (emergency only).
    Theme: the member's redesign theme (cs-rd-theme); the first time, it follows the Hibi theme they already picked (dark → Night, light, sepia, unicorn), else the device. */
