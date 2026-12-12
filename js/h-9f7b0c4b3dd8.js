@@ -429,6 +429,8 @@ const allWords=()=>showSamples()?SAMPLE:words;
 
 
 const toastEl=document.getElementById("toast"); let toastT;
+/* Dec 12 2026: the toast sat inside My notebook's page, so on every other page it was invisible. It lives on <body> now. */
+if(toastEl&&toastEl.parentElement!==document.body) document.body.appendChild(toastEl);
 function toast(msg){ toastEl.textContent=msg; toastEl.classList.add("show"); clearTimeout(toastT); toastT=setTimeout(()=>toastEl.classList.remove("show"),2400); }
 
 /* sheet link */

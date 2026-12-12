@@ -1475,9 +1475,9 @@ html.rd .pr-folder .pr-ftab{position:absolute;left:-1.5px;top:-26px;height:26px;
 html.rd .pr-folder:hover .pr-ftab{filter:brightness(1.05)}
 html:not(.rd) .pr-folder .pr-ftab{display:none}
 /* Practice timer suggestion closed for good (Dec 12 2026): the ⏱ top-bar button blinks a few times so they see where it lives */
-@keyframes prtFlash{0%,100%{box-shadow:0 0 0 0 transparent}50%{box-shadow:0 0 0 4px var(--pop)}}
-.prt-flash{animation:prtFlash .8s ease-in-out 4}
-@media (prefers-reduced-motion:reduce){.prt-flash{animation:none;outline:3px solid var(--pop)}}
+@keyframes prtFlash{0%,100%{box-shadow:0 0 0 0 transparent;transform:none}50%{box-shadow:0 0 0 5px var(--pop),0 0 0 8px var(--ink,#111);background:var(--pop);transform:scale(1.12)}}
+html .prt-flash{animation:prtFlash .8s ease-in-out 4!important;position:relative;z-index:5}
+@media (prefers-reduced-motion:reduce){html .prt-flash{animation:none!important;outline:3px solid var(--pop)}}
 /* Secret Santa gift pile (Dec 12 2026, option B) */
 html.rd .sn-pile{border:1.5px dashed var(--xg);padding:10px 12px;margin:12px 0 4px}
 html.rd .sn-pile-h{font:700 12px var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--xg);margin-bottom:8px}
