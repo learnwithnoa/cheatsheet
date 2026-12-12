@@ -1384,16 +1384,22 @@ function todays5(){
     lesT=setTimeout(()=>{ if(!d.open||!d.isConnected||document.hidden) return; const w=week(), id=d.dataset.plid; w.les=w.les||[]; if(w.les.includes(id)) return; w.les.push(id); LS.set("ncs-wk",w); bumpWeek(); toast("📖 Lesson read: it counts for your weekly goal"); },40000); },true);
   document.addEventListener("cs-fcround",e=>{ if(!(e.detail&&e.detail.n<5)) bumpWeek(); }); document.addEventListener("cs-irrround",bumpWeek);
 
+  document.addEventListener("click",e=>{ const b=e.target.closest("[data-goalfold]"); if(!b) return; const g=$("prGoal"), body=$("prGoalBody"); if(!g||!body) return;
+    const fold=!body.hidden; body.hidden=fold; g.classList.toggle("pr-folded",fold); b.setAttribute("aria-expanded",String(!fold)); const ch=b.querySelector(".pr-gchev"); if(ch) ch.textContent=fold?"▸":"▾";
+    try{ localStorage.setItem("ncs-goal-fold",fold?"1":"0"); }catch(er){} });
   /* ---- home page ---- */
   function renderHub(){
     const w=week(), g=$("prGoal");
     const sk=streak(), rw=(GOALS[GOAL]||GOALS[3]).r;
-    if(g) g.innerHTML='<div class="pr-goal-top"><b>🎯 This week\'s goal</b><span>'+Math.min(w.n,GOAL)+' / '+GOAL+' rounds</span></div>'+
+    /* Dec 12 2026 (Noa): the card folds; open by default, each member's choice remembered (ncs-goal-fold, synced) */
+    const fold=(()=>{ try{ return localStorage.getItem("ncs-goal-fold")==="1"; }catch(e){ return false; } })();
+    if(g) g.classList.toggle("pr-folded",fold);
+    if(g) g.innerHTML='<button type="button" class="pr-goal-top pr-gfold" data-goalfold aria-expanded="'+(!fold)+'" aria-controls="prGoalBody"><b>🎯 This week\'s goal</b><span>'+Math.min(w.n,GOAL)+' / '+GOAL+' rounds<i class="pr-gchev" aria-hidden="true">'+(fold?"▸":"▾")+'</i></span></button><div id="prGoalBody"'+(fold?' hidden':'')+'>'+
       '<div class="pr-dots" aria-hidden="true">'+Array.from({length:GOAL},(_,i)=>'<i class="'+(i<w.n?"on":"")+'"></i>').join("")+'</div>'+
       '<p>'+(w.got?"Done for this week! 🎉 Your buddy got its reward. Keep going if you want, a new goal starts on Monday.":"Finish "+GOAL+" rounds this week: grammar, flashcards, word packs, pronunciation, job interview practice, reading a lesson or saying phrases out loud. Your buddy gets <b>+"+rw+" 🍪</b> and <b>+"+rw+" friendship</b>.")+'</p>'+
       '<div class="pr-gsize" role="group" aria-label="Goal size"><span class="muted">Goal:</span>'+[3,5,8].map(n=>'<button type="button" class="pr-gs" data-wkgoal="'+n+'" aria-pressed="'+(GOAL===n)+'">'+GOALS[n].k+' · '+n+'</button>').join("")+'</div>'+
       '<p class="pr-streak">'+(sk.n>=1?"🔥 <b>"+sk.n+(sk.n===1?" week":" weeks")+"</b> in a row. ":"")+((sk.best|0)>=4?"Your buddy has the 🔥 campfire.":"Do your goal 4 weeks in a row to unlock a 🔥 <b>campfire</b> for your buddy.")+'</p>'+
-      '<p class="esb">Meta semanal: termina '+GOAL+' rondas esta semana. Elige el tamaño de tu meta: más rondas, más premio.</p>';
+      '<p class="esb">Meta semanal: termina '+GOAL+' rondas esta semana. Elige el tamaño de tu meta: más rondas, más premio.</p></div>';
     view.querySelectorAll("[data-modtile]").forEach(ts=>{ const id=ts.dataset.modtile, md=MODS[id], t=totalStars(id), r=rec()[id], tot=md.stages.filter(st=>!st.adv).length*3; const pp=ps(id); ts.querySelector(".pr-sub").innerHTML=(testedOut(id)?"🎓 ":"")+t+" / "+tot+" ★"+(!t&&(pp.r||pp.tod||pp.pause)?" · started":"")+((pp.last||todT(pp.tod))?' · <span class="pr-when">practiced '+relD(pp.last||todT(pp.tod))+'</span>':"")+(r?'<span class="pr-rec pr-recl">⭐ Noa recommends '+(r==="all"?"this module":"stage "+r)+'</span>':""); ts.querySelector(".pr-bar i").style.width=Math.round(t/tot*100)+"%"; });
     /* Nov 24 2026: everything Noa recommended, in one place at the top of Practice (Belén couldn't find hers inside the Verb tenses folder) */
     const rb=$("prRecs"); if(rb){ const R=rec(), ids=Object.keys(R).filter(id=>MODS[id]);
