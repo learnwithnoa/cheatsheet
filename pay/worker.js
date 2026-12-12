@@ -1152,6 +1152,47 @@ function unreadMailBody(first, froms) {
     { href: SITE + "#chat", label: "Open Hibi" }, "Tap the 🔔 at the top, then 💬 Messages. You get at most one of these emails a day. Don't want them? Turn them off in Hibi: your profile → Settings.");
   return { subject: `💬 New message from ${who} on Hibi`, html: MAIL_V3 ? html3 : html, text };
 }
+// Dec 12 2026 (Noa): "your access is ready" email. Until now it only went out when Noa sent it himself (the members page opened a Gmail draft,
+// and access the helper gave sent nothing), so Raúl and Cristóbal waited a week. Hourly: everyone newly let in (access/{email}, by Noa or the helper)
+// (incl. people who tried to sign in before and were waiting) gets ONE email from hola@hibi.cl with the sign-in steps (+ their club trial end date if Noa gave them one).
+// Skips: removed invites, private students added from Private students (by "hub": Noa's welcome email covers it),
+// and anything approved before ACCESS_MAIL_FROM. Logged in billingConfig/accessmail and in Noa's 🔔 (t-mailsent).
+const ACCESS_MAIL_FROM = Date.parse("2026-12-12T19:00:00Z");
+const ES_DAYS = ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"], ES_MONTHS = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
+const esDate = (ymd) => { const d = new Date(ymd + "T12:00:00Z"); return `${ES_DAYS[d.getUTCDay()]} ${d.getUTCDate()} de ${ES_MONTHS[d.getUTCMonth()]}`; };
+function accessMailBody(first, email, until, len) {
+  const what = len === "month" ? "tu mes gratis en el club" : "tus 2 semanas gratis en el club", What = what[0].toUpperCase() + what.slice(1);
+  const trial = until ? `<p style="margin:0 0 12px"><b>${What}</b> ${len === "month" ? "va" : "van"} hasta el <b>${escH(esDate(until))}</b>. En <b>Club → This week</b> están las clases de la semana y los links de Zoom.</p>` : "";
+  const html = mailFrame(`<p style="margin:0 0 12px;font-size:22px;line-height:1.2"><b>Hola${first ? " " + escH(first) : ""}!</b> ✨</p>
+<p style="margin:0 0 12px">Tu acceso a Hibi ya está listo. Para entrar:</p>
+<p style="margin:0 0 12px">1. Abre <b>hibi.cl</b><br>2. Toca <b>Entrar a Hibi</b><br>3. Usa tu cuenta de Google con este mismo correo (<b>${escH(email)}</b>)</p>${trial}
+<p style="margin:0">Nos vemos por allá!<br>Noa</p>`, { href: SITE + "?entrar=1", label: "Entrar a Hibi" }, "En el celular puedes agregar Hibi a tu pantalla de inicio y se usa como una app.");
+  const text = `Hola${first ? " " + first : ""}!\n\nTu acceso a Hibi ya está listo. Para entrar:\n1. Abre ${SITE}\n2. Toca "Entrar a Hibi"\n3. Usa tu cuenta de Google con este mismo correo (${email})\n` + (until ? `\n${What} ${len === "month" ? "va" : "van"} hasta el ${esDate(until)}. En Club → This week están las clases y los links de Zoom.\n` : "") + `\nNos vemos por allá!\nNoa`;
+  return { subject: "Tu acceso a Hibi está listo ✨", html, text };
+}
+async function accessMail(env) {
+  if (!env.RESEND_API_KEY) return { sent: 0 };
+  const acc = await fs(env, "GET", "access?pageSize=300"); const docs = (acc && acc.documents) || []; if (!docs.length) return { sent: 0 };
+  const st = plain(await fs(env, "GET", "billingConfig/accessmail")) || {}; let log = {}; try { log = JSON.parse(st.json || "{}") || {}; } catch (e) {}
+  const todo = docs.map((d) => ({ email: normEmail(decodeURIComponent(d.name.split("/").pop())), a: plain(d) || {} }))
+    .filter((x) => x.email && x.email.includes("@") && !log[x.email] && !x.a.gone && Number(x.a.at || 0) >= ACCESS_MAIL_FROM && ["noa", "helper"].includes(x.a.by || "noa"));
+  if (!todo.length) return { sent: 0 };
+  const meta = (await getJ(env, TEACHER, "t-hubmeta")) || {}, trials = meta.manualTrials || [];
+  let sent = 0; const sentList = [];
+  for (const x of todo) {
+    try {
+      const t = trials.find((m) => m && normEmail(m.email || "") === x.email), until = t && /^\d{4}-\d\d-\d\d$/.test(t.until || "") ? t.until : "";
+      const first = String(x.a.name || "").trim().split(/\s+/)[0] || "";
+      const m = accessMailBody(first || "", x.email, until, t && t.len);
+      await sendMail(env, x.email, m.subject, m.html, m.text);
+      log[x.email] = { at: Date.now() }; sent++;
+      sentList.push({ uid: "", name: x.a.name || x.email, email: x.email, from: "Hibi", at: Date.now(), why: "access ready: how to sign in" + (until ? " + club trial dates" : "") });
+    } catch (e) { console.log("access mail", e.message); }
+  }
+  await patch(env, "billingConfig/accessmail", { json: JSON.stringify(log) });
+  if (sentList.length) { const cur = (await getJ(env, TEACHER, "t-mailsent")) || []; await setJ(env, TEACHER, "t-mailsent", sentList.concat(cur).slice(0, 100)); }
+  return { sent };   // counts only: the deploy log is public
+}
 async function mailLogFor(env) { const st = plain(await fs(env, "GET", "billingConfig/mailnotif")) || {}; let log = {}; try { log = JSON.parse(st.json || "{}") || {}; } catch (e) {} log.sent = log.sent || {}; log.done = log.done || {}; return log; }
 async function unreadMail(env) {
   if (!env.RESEND_API_KEY) return [];
@@ -1395,5 +1436,5 @@ export default {
   async scheduled(event, env, ctx) {
     if (event.cron === "37 * * * *") { ctx.waitUntil(payCheckBatch(env).catch((e) => logErr(env, "payment check", e.message))); return; }   // the daily payment check, a few members per hour
     if (event.cron === "7 * * * *") { ctx.waitUntil(endTrials(env).catch((e) => logErr(env, "end trials", e.message)).then(() => promoRun(env)).catch((e) => logErr(env, "promo price", e.message)).then(() => specialsRun(env)).catch((e) => logErr(env, "special classes", e.message)).then(() => markFormer(env)).catch((e) => logErr(env, "former members", e.message)).then(() => santaRun(env)).catch((e) => logErr(env, "secret santa", e.message))); return; }   // its own run = its own request budget
-    ctx.waitUntil(Promise.all([manualTrials(env).catch((e) => console.log("manual trials", e.message)).then(() => event.cron === "0 9 * * *" ? null : unreadMail(env).catch((e) => console.log("unread mail", e.message)).then(() => pendingSweep(env)).catch((e) => console.log("pending sweep", e.message)).then(() => skoolMoveNotify(env)).catch((e) => console.log("move notify", e.message)).then(() => calSync(env)).catch((e) => console.log("calendar", e.message))), ytFeed(env)])); },
+    ctx.waitUntil(Promise.all([manualTrials(env).catch((e) => console.log("manual trials", e.message)).then(() => accessMail(env)).catch((e) => console.log("access mail", e.message)).then(() => event.cron === "0 9 * * *" ? null : unreadMail(env).catch((e) => console.log("unread mail", e.message)).then(() => pendingSweep(env)).catch((e) => console.log("pending sweep", e.message)).then(() => skoolMoveNotify(env)).catch((e) => console.log("move notify", e.message)).then(() => calSync(env)).catch((e) => console.log("calendar", e.message))), ytFeed(env)])); },
 };
