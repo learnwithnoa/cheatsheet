@@ -3099,6 +3099,8 @@ html.cs-calm .cs-rxpal button{transition:none}
 .cl-ytp{position:absolute;inset:0;margin:auto;width:68px;height:48px;border-radius:14px;background:#E5533D;color:#fff;display:grid;place-items:center;font-size:22px}
 .cl-yt:hover .cl-ytp{filter:brightness(1.1)}.cl-yt:focus-visible{outline:3px solid #E5533D;outline-offset:2px}
 .cl-ytf{width:100%;max-width:720px;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000}.cl-ytf iframe{width:100%;height:100%;border:0}
+.cl-ytblock{max-width:720px;padding:16px 18px;border:2px dashed var(--line,#999);border-radius:12px;background:var(--card,#fff)}.cl-ytblock p{margin:0 0 12px;line-height:1.45}
+html.rd .cl-ytblock{border-radius:0}
 .cl-recadd summary{cursor:pointer;font:800 15px var(--body)}.cl-recform{display:flex;flex-direction:column;gap:10px;margin-top:10px}
 .cl-recform label{display:flex;flex-direction:column;gap:4px;font:700 13px var(--body)}
 .cl-recform input,.cl-recform select,.cl-recform textarea{font:500 14.5px var(--body);padding:8px 10px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg,var(--surface));color:var(--ink)}

@@ -446,6 +446,12 @@
     const send=(func,args)=>{ try{ f.contentWindow.postMessage(JSON.stringify({event:"command",func,args:args||[]}),"*"); }catch(e){} };
     const on=e=>{ if(e.source!==f.contentWindow) return; try{ const d=JSON.parse(e.data); if(d&&d.info&&typeof d.info.playerState==="number") st=d.info.playerState; }catch(er){} };
     addEventListener("message",on);
+    /* YouTube won't play some recordings inside Hibi (e.g. a music claim blocks embeds, Dec 12 2026): show a clear "Watch on YouTube" card instead of YouTube's error */
+    const err=e=>{ if(!f.isConnected){ removeEventListener("message",err); return; } if(e.source!==f.contentWindow) return; let d=null; try{ d=JSON.parse(e.data); }catch(er){ return; }
+      if(!d||d.event!=="onError") return; removeEventListener("message",err); const vid=(f.src.match(/embed\/([\w-]{6,})/)||[])[1]; if(!vid) return;
+      const c=document.createElement("div"); c.className="cl-ytblock"; c.innerHTML=`<p><b>${L("This recording can't play inside Hibi","Esta grabación no se puede ver dentro de Hibi")}</b><br>${L("YouTube blocks it here (usually because of music played in class), but it plays fine on YouTube.","YouTube la bloquea aquí (normalmente por la música que sonó en la clase), pero en YouTube se ve sin problema.")}</p><a class="cl-join" style="--k:#E5533D" href="https://www.youtube.com/watch?v=${vid}" target="_blank" rel="noopener">▶ ${L("Watch on YouTube","Ver en YouTube")}</a>`;
+      const wrap=f.closest(".cl-ytf")||f; wrap.replaceWith(c); };
+    addEventListener("message",err);
     f.addEventListener("load",()=>{ const t=setInterval(()=>{ tries++; try{ f.contentWindow.postMessage(JSON.stringify({event:"listening",id:1}),"*"); }catch(e){} if(st===1||st===3||!f.isConnected){ clearInterval(t); return; } send("playVideo"); if(tries===6){ send("mute"); send("playVideo"); } if(tries>14){ clearInterval(t); removeEventListener("message",on); } },300); });
   }
   window.__clubTab=k=>{ tab=k; try{ sessionStorage.setItem("cs-club-tab",tab); }catch(er){} render(); };
