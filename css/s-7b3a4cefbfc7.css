@@ -4875,6 +4875,10 @@ html.rd .pr-folder{position:relative;overflow:visible!important;margin-top:26px;
 html.rd .pr-folder .pr-ftab{position:absolute;left:-1.5px;top:-26px;height:26px;padding:0 12px;display:flex;align-items:center;gap:6px;background:var(--pop);color:var(--pop-ink,#1a1a1a);border:1.5px solid var(--ink);border-bottom:0;font:700 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
 html.rd .pr-folder:hover .pr-ftab{filter:brightness(1.05)}
 html:not(.rd) .pr-folder .pr-ftab{display:none}
+/* Practice timer suggestion closed for good (Dec 12 2026): the ⏱ top-bar button blinks a few times so they see where it lives */
+@keyframes prtFlash{0%,100%{box-shadow:0 0 0 0 transparent}50%{box-shadow:0 0 0 4px var(--pop)}}
+.prt-flash{animation:prtFlash .8s ease-in-out 4}
+@media (prefers-reduced-motion:reduce){.prt-flash{animation:none;outline:3px solid var(--pop)}}
 
 
 /* landing light/dark switch: line icons that roll (Nov 27 2026) */

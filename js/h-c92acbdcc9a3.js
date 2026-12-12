@@ -429,16 +429,19 @@
     let c=document.getElementById("prTimer");
     if(!c){ c=document.createElement("div"); c.id="prTimer"; c.className="pr-timer card"; const l=hub.querySelector(".esb")||hub.querySelector(".lede"); if(l) l.insertAdjacentElement("afterend",c); else hub.prepend(c); }
     const T=window.csTimer, st=T?T.state():{run:false,left:0,len:0}, fmt=x=>Math.floor(x/60)+":"+String(x%60).padStart(2,"0");
-    const tip=TIPS[new Date().getDate()%TIPS.length], hide=(()=>{ try{ return localStorage.getItem("cs-prtimer-hide")===new Date().toDateString(); }catch(e){ return false; } })();
+    const tip=TIPS[new Date().getDate()%TIPS.length], hide=(()=>{ try{ return localStorage.getItem("ncs-prtimer-off")==="1"; }catch(e){ return false; } })();   /* Dec 12 2026 (Noa): × hides it for good (synced), not just for the day */
     if(!T){ c.hidden=true; return; }
     const paused=!st.run&&st.left<st.len;
     if(hide&&!st.run&&!paused){ c.hidden=true; return; }
     c.hidden=false;
     c.innerHTML=st.run||paused?`<div class="prt-row"><span class="prt-big">⏱ ${fmt(st.left)}</span><span class="muted">${st.run?"left in your study session. It keeps going on every page.":"paused"}</span><span class="prt-btns"><button type="button" class="prt-b" data-prt="${st.run?"pause":"resume"}">${st.run?"Pause":"Resume"}</button><button type="button" class="prt-b" data-prt="reset">Stop</button></span></div>`
-      :`<div class="prt-row"><b>⏱ Want to study with a timer?</b><span class="prt-btns">${[10,15,25].map(m=>`<button type="button" class="prt-b${m===25?" rec":""}" data-prt="${m}">${m} min</button>`).join("")}<button type="button" class="prt-x" data-prt="hide" aria-label="Hide for today" title="Hide for today">×</button></span></div><p class="prt-tip">💡 ${esc(tip)}</p>`;
+      :`<div class="prt-row"><b>⏱ Want to study with a timer?</b><span class="prt-btns">${[10,15,25].map(m=>`<button type="button" class="prt-b${m===25?" rec":""}" data-prt="${m}">${m} min</button>`).join("")}<button type="button" class="prt-x" data-prt="hide" aria-label="Don't show this again" title="Don't show this again">×</button></span></div><p class="prt-tip">💡 ${esc(tip)}</p>`;
   }
   document.addEventListener("click",e=>{ const b=e.target.closest("[data-prt]"); if(!b||!window.csTimer) return; const k=b.dataset.prt;
-    if(k==="hide"){ try{ localStorage.setItem("cs-prtimer-hide",new Date().toDateString()); }catch(er){} timerCard(); return; }
+    if(k==="hide"){ try{ localStorage.setItem("ncs-prtimer-off","1"); }catch(er){} timerCard();
+      if(typeof window.toast==="function") window.toast("Got it! The timer is always in the ⏱ button at the top right.");
+      const tb=document.getElementById("tmBtn"); if(tb){ tb.classList.remove("prt-flash"); void tb.offsetWidth; tb.classList.add("prt-flash"); setTimeout(()=>tb.classList.remove("prt-flash"),3400); }
+      return; }
     if(k==="pause") window.csTimer.pause(); else if(k==="resume") window.csTimer.resume(); else if(k==="reset") window.csTimer.reset(); else window.csTimer.start(+k);
     timerCard(); });
   let tcT=0; document.addEventListener("cs-timer",()=>{ const now=Date.now(); if(now-tcT<900) return; tcT=now; const v=document.getElementById("v-quiz"); if(v&&!v.hidden) timerCard(); });
