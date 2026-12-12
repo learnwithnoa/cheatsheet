@@ -6238,6 +6238,7 @@ document.addEventListener("click",e=>{
 });
 document.getElementById("restoreTips").addEventListener("click",()=>{
   hiddenTips=[]; LS.set("ncs-hidden-tips",[]); try{localStorage.removeItem("ncs-nudge-snooze");}catch(e){}
+  try{ localStorage.setItem("ncs-prtimer-off","0"); }catch(e){}   /* the Practice timer card comes back too (Dec 12 2026) */
   renderTips(); renderNudge(); toast("All tips are back");
 });
 renderTips();
