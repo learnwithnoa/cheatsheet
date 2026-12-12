@@ -44,7 +44,8 @@
   const HOLLY=`<svg class="sn-holly" width="34" height="26" viewBox="0 0 17 13" shape-rendering="crispEdges" aria-hidden="true"><g fill="#2F7D46"><rect x="0" y="4" width="7" height="3"/><rect x="1" y="3" width="5" height="1"/><rect x="1" y="7" width="5" height="1"/><rect x="9" y="4" width="7" height="3"/><rect x="10" y="3" width="5" height="1"/><rect x="10" y="7" width="5" height="1"/></g><g fill="#1F5A31"><rect x="3" y="5" width="3" height="1"/><rect x="11" y="5" width="3" height="1"/></g><g fill="#C8322B"><rect x="6" y="7" width="3" height="3"/><rect x="8" y="9" width="3" height="3"/><rect x="5" y="10" width="3" height="3"/></g></svg>`;
   const GIFTS=`<div class="sn-gifts"><div><i>✍️</i><span><b>A short poem</b> for them (4–8 lines, in English)</span></div><div><i>🎧</i><span><b>A recommendation</b>: a series, a book or a podcast picked just for them</span></div></div>`;
   const PARTY=`<p class="sn-note">🎉 Reveal party: <b>Monday Dec 21, 8pm</b> (Deep Dive Monday)</p>`;
-  const meter=n=>`<div class="sn-meter" aria-hidden="true">${Array.from({length:Math.max(C.min,n)},(_,i)=>`<span class="${i<n?"on":""}"></span>`).join("")}</div>`;
+  /* Dec 12 2026 (Noa, option B): a gift pile instead of a bar that looked "full" at 6 — one 🎁 per Santa + "+ you?", and it says it's still open */
+  const meter=(n,you)=>`<div class="sn-pile"><div class="sn-pile-h">${n?`${n} Santa${n===1?"":"s"} so far`:"Be the first Santa"} · <b>${n>=C.min?"still open":`${C.min-n} more needed`}</b></div><div class="sn-pile-row" aria-hidden="true">${"<span>🎁</span>".repeat(n)}${you?'<span class="sn-you">+ you?</span>':""}</div></div>`;
   const wrap=(tag,body)=>`<div class="sn-lights"></div>${HOLLY}<span class="sn-tag ${tag[0]}">${tag[1]}</span>${body}`;
 
   let LIST=null, MINE=null, GIFT=null, ADMIN=null, busy=false, editing=false;
@@ -75,7 +76,7 @@
         <div class="sn-small">Sign-ups close ${esc(fmt(T.cut))} · party Mon Dec 21</div>`);
       return wrap(["red","🎅 Club special"],`<h3 class="sn-t">Secret Santa,<br>English edition</h3><p>Join, and Hibi secretly picks a club member for you. Your gift costs nothing:</p>${GIFTS}
         <form data-snjoin="1"><label class="sn-lab" for="snLikes">Tell your Santa 3 things you like</label><input id="snLikes" name="likes" maxlength="120" placeholder="cats, true crime podcasts, reggaeton…" value="${esc(mine?mine.likes||"":"")}" required>
-        ${mine?`<button type="submit" class="sn-btn">💾 Save my likes</button><button type="button" class="sn-btn ghost" data-snundo="1">Cancel</button>`:`<button type="submit" class="sn-btn">🎁 I'm in</button>`}</form>${meter(n)}<div class="sn-small">${n} in · needs ${C.min}+ · sign up by ${esc(fmt(T.cut))}</div>${PARTY}`); }
+        ${mine?`<button type="submit" class="sn-btn">💾 Save my likes</button><button type="button" class="sn-btn ghost" data-snundo="1">Cancel</button>`:`<button type="submit" class="sn-btn">🎁 I'm in</button>`}</form>${meter(n,!mine)}<div class="sn-small">Sign-ups open until ${esc(fmt(T.cut))} · no limit</div>${PARTY}`); }
     /* after sign-ups close */
     if(MINE&&MINE.got&&now>T.party) return wrap(["green","🎁 Your gift"],gotBlock());
     if(MINE&&MINE.to) return wrap(["green","🤫 Top secret"],mineBlock(now));
@@ -92,7 +93,7 @@
     const mine=list.find(v=>v.uid===NOA);
     const myJoin=mine&&!editing?`<div class="sn-mine"><div class="sn-lab">🎅 You're playing too · your Santa sees</div><div class="sn-likes">${String(mine.likes||"").split(/\s*,\s*/).filter(Boolean).map(x=>`<span>${esc(x)}</span>`).join("")}</div><button type="button" class="sn-btn ghost" data-snedit="1">✏️ Change my likes</button></div>`
       :`<form class="sn-mine" data-snjoin="1"><label class="sn-lab" for="snLikes">${mine?"Your likes":"🎅 Play too? Your 3 likes"}</label><input id="snLikes" name="likes" maxlength="120" value="${esc(mine?mine.likes||"":"")}" required>${mine?`<button type="submit" class="sn-btn">💾 Save my likes</button><button type="button" class="sn-btn ghost" data-snundo="1">Cancel</button>`:`<button type="submit" class="sn-btn">🎁 I'm in</button>`}</form>`;
-    if(now<T.cut) return wrap(["red","👑 Noa · Secret Santa"],`<h3 class="sn-t">Secret Santa · ${list.length} in</h3>${meter(list.length)}<div class="sn-small">needs ${C.min}+ · sign-ups close ${esc(fmt(T.cut))} · names drawn right after</div>
+    if(now<T.cut) return wrap(["red","👑 Noa · Secret Santa"],`<h3 class="sn-t">Secret Santa · ${list.length} so far</h3>${meter(list.length,false)}<div class="sn-small">needs ${C.min}+ · sign-ups close ${esc(fmt(T.cut))} · names drawn right after</div>
       <div class="sn-rows">${list.map(v=>`<div class="sn-row"><span>${esc(v.name)}</span><span class="sn-muted">${esc(v.likes||"")}</span></div>`).join("")||'<p class="sn-muted">Nobody yet.</p>'}</div>${myJoin}${PARTY}`);
     if(A.cancel) return wrap(["red","👑 Noa · Secret Santa"],`<h3 class="sn-t">Cancelled</h3><p>You cancelled Secret Santa this year.</p>`);
     if(!A.drawn) return wrap(["red","👑 Noa · Secret Santa"],`<h3 class="sn-t">${list.length} signed up</h3>${A.short||list.length<C.min?`<p>Fewer than ${C.min} people joined. What do you want to do?</p><button type="button" class="sn-btn" data-snforce="1"${list.length<2?" disabled":""}>🎲 Draw anyway with ${list.length}</button><button type="button" class="sn-btn ghost" data-sncancel="1">Cancel Secret Santa</button><div class="sn-small">Names are drawn in the next hourly run after you choose.</div>`:`<p>Names are drawn in the next hourly run.</p>`}`);
