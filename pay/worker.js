@@ -1002,6 +1002,8 @@ async function manualTrials(env) {
     // trialStart = now, so a club change Noa makes from now on still counts as "keep them" in the nightly check
     await saveBill(env, uid, { status: "trial", trialUsed: true, trialStart: new Date().toISOString(), trialUntil: t.until, trialLen: t.len || "2wk", email: normEmail(t.email), name, manualTrial: t.until });
     await trialLog(env, uid, { name, email: normEmail(t.email), start: t.start ? Date.parse(t.start + "T12:00:00Z") : Date.now(), until: t.until, status: "trial" });
+    // Dec 13 2026 (Noa): a trial he gives by hand also opens the club by itself (before, he had to tick "club member" himself)
+    await grantClub(env, uid, name).catch((e) => console.log("manual trial club", e.message));
     applied++;
   }
   return { applied, skipped, noAccount };
