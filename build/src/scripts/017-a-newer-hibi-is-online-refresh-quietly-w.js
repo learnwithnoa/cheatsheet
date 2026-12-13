@@ -1,7 +1,7 @@
 
 /* ---- a newer Hibi is online ----
    Dec 13 2026 (Noa): fewer interruptions. Normal updates never show a bar: Hibi refreshes quietly when the person comes back
-   to it after 20+ minutes away and isn't busy (typing, mid-exercise), or simply the next time they open it.
+   to it after 60+ minutes away and isn't busy (typing, mid-exercise), or simply the next time they open it.
    The "Hibi just got an update" bar only shows for a must-have fix: version.json "must" (from build/MUST_UPDATE) newer than this page. */
 (function(){ const BUILD="⟦build⟧"; let hiddenAt=0, shown=false;
   const busy=()=>!!(window.__csBusy&&window.__csBusy());
@@ -13,7 +13,7 @@
     if(back&&!busy()){ location.reload(); return; }
     if(j.must&&j.must>BUILD) offer(); }
   window.csCheckUpdate=()=>check(false);
-  document.addEventListener("visibilitychange",()=>{ if(document.hidden){ hiddenAt=Date.now(); return; } const away=hiddenAt?Date.now()-hiddenAt:0; check(away>20*60*1000); });
+  document.addEventListener("visibilitychange",()=>{ if(document.hidden){ hiddenAt=Date.now(); return; } const away=hiddenAt?Date.now()-hiddenAt:0; check(away>60*60*1000); });
   setInterval(()=>{ if(!document.hidden) check(false); },30*60*1000);
   setTimeout(()=>check(false),60*1000);
 })();

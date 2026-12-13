@@ -1673,9 +1673,9 @@ document.addEventListener("click",e=>{ const a=e.target.closest("a.brand"); if(!
 <script>
 /* ---- a newer Hibi is online ----
    Dec 13 2026 (Noa): fewer interruptions. Normal updates never show a bar: Hibi refreshes quietly when the person comes back
-   to it after 20+ minutes away and isn't busy (typing, mid-exercise), or simply the next time they open it.
+   to it after 60+ minutes away and isn't busy (typing, mid-exercise), or simply the next time they open it.
    The "Hibi just got an update" bar only shows for a must-have fix: version.json "must" (from build/MUST_UPDATE) newer than this page. */
-(function(){ const BUILD="20261213005250"; let hiddenAt=0, shown=false;
+(function(){ const BUILD="20261213011804"; let hiddenAt=0, shown=false;
   const busy=()=>!!(window.__csBusy&&window.__csBusy());
   async function latest(){ try{ const r=await fetch("version.json?t="+Date.now(),{cache:"no-store"}); if(!r.ok) return null; return await r.json(); }catch(e){ return null; } }
   function offer(){ if(shown) return; shown=true; const b=document.createElement("div"); b.className="cs-upd"; b.setAttribute("role","status");
@@ -1685,7 +1685,7 @@ document.addEventListener("click",e=>{ const a=e.target.closest("a.brand"); if(!
     if(back&&!busy()){ location.reload(); return; }
     if(j.must&&j.must>BUILD) offer(); }
   window.csCheckUpdate=()=>check(false);
-  document.addEventListener("visibilitychange",()=>{ if(document.hidden){ hiddenAt=Date.now(); return; } const away=hiddenAt?Date.now()-hiddenAt:0; check(away>20*60*1000); });
+  document.addEventListener("visibilitychange",()=>{ if(document.hidden){ hiddenAt=Date.now(); return; } const away=hiddenAt?Date.now()-hiddenAt:0; check(away>60*60*1000); });
   setInterval(()=>{ if(!document.hidden) check(false); },30*60*1000);
   setTimeout(()=>check(false),60*1000);
 })();
