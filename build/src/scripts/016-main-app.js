@@ -1291,6 +1291,7 @@ function todays5(){
 ⟦include:parts/sabank.js⟧
 ⟦include:parts/artbank.js⟧
 ⟦include:parts/condbank.js⟧
+⟦include:parts/psppbank.js⟧
 ⟦include:parts/wobank.js⟧
 ⟦include:parts/thbank.js⟧
 ⟦include:parts/intbank.js⟧
@@ -1316,6 +1317,7 @@ function todays5(){
     sa:{id:"sa",name:"Short answers",lname:"short answers",the:"",stages:SA_STAGES,test:SA_TEST,toy:"🪀 Yo-yo",toyName:"Yo-yo",ico:"🙋"},
     art:{id:"art",name:"Articles: a, an, the",lname:"articles",the:"",stages:ART_STAGES,test:ART_TEST,toy:"🧸 Teddy bear",toyName:"Teddy bear",ico:"🅰️"},
     cond:{id:"cond",name:"Conditionals",lname:"conditionals",the:"",stages:COND_STAGES,test:COND_TEST,toy:"🪄 Magic wand",toyName:"Magic wand",ico:"🔀"},
+    pspp:{id:"pspp",name:"Past simple vs present perfect",lname:"past simple vs present perfect",the:"",stages:PSPP_STAGES,test:PSPP_TEST,toy:"📔 Photo album",toyName:"Photo album",ico:"🔁"},
     ed:{id:"ed",name:"-ed endings",lname:"-ed endings",stages:ED_STAGES,test:ED_TEST,toy:"🔔 Little bell",toyName:"Little bell",ico:"🔊"},
     /* English for Specific Purposes (Nov 21 2026): same stages engine, no buddy toy, lives in its own Practice section */
     int:{id:"int",name:"Job interviews",lname:"job interview English",the:"",stages:INT_STAGES,test:INT_TEST,esp:true,noToy:true,ico:"👔"}

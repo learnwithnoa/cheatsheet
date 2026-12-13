@@ -30,6 +30,7 @@ Usage:
            "th" (There is / there are, A1-A2 with Spanish help: 1 There is/there are, 2 Negatives: there isn't/aren't, 3 Questions: Is there/Are there, 4 Past: there was/were, 5 Future: there will be, 6 Mix it up, 7 Tell the story)
            "cou" (Could vs was able to, B1: 1 can/could/be able to, 2 could: ability in general, 3 was able to: one specific moment, 4 Negatives: couldn't, 5 Questions: Could you/Were you able to, 6 will be able to/have been able to, 7 Tell the story)
            "iq" (Indirect questions, B1+ to B2: 1 Back to normal order, 2 do/does/did disappear, 3 Yes/no: if or whether, 4 Polite openers, 5 The who/what trap, 6 Real life mix; 7 = ⭐ Advanced)
+           "pspp" (Past simple vs present perfect, B1 to B2: 1 Finished or not finished?, 2 Experience → details, 3 Today, this week, this year, 4 News and results: just, already, yet, 5 The Spanish trap: hace, desde, ya; 6 = ⭐ Advanced)
            "fut" (Talking about the future, B1 to B2: 1 will: decide now/offer/promise, 2 going to: plans, 3 Predictions: going to or will, 4 Present continuous: arrangements, 5 Present simple: timetables, 6 Real life mix; 7 = ⭐ Advanced)
            "pcc" (Past continuous vs present perfect continuous, B1: 1 Past continuous: was/were + -ing, 2 Interrupted: when and while, 3 Present perfect continuous: how long, 4 You can see the result, 5 Then or up to now?, 6 Real life mix; 7 = ⭐ Advanced)
            "get" (The verb get, B1: 1 get = receive/buy/bring, 2 get = become: get tired/better, 3 get = arrive or move: get home/up/on, 4 Phrasal verbs: get along/over/back, 5 Everyday expressions: get it/ready, 6 Real life mix; 7 = ⭐ Advanced)
@@ -1613,7 +1614,7 @@ def main():
         roles = {}
         for d in (http("GET", f"{BASE}/roles?pageSize=300", token=tok) or {}).get("documents", []):
             f = d.get("fields", {}); roles[d["name"].split("/")[-1]] = (f.get("lv") or {}).get("stringValue", "")
-        MODN = {"ps": "past simple", "pp": "present perfect", "prs": "present simple", "th": "there is / there are", "ing": "verb + -ing", "cou": "could vs was able to", "iq": "indirect questions", "fut": "talking about the future", "pcc": "past continuous vs present perfect continuous", "get": "the verb get", "wo": "word order and object pronouns", "ed": "-ed endings", "int": "job interviews", "sa": "short answers", "art": "articles: a, an, the", "cond": "conditionals"}
+        MODN = {"ps": "past simple", "pp": "present perfect", "prs": "present simple", "th": "there is / there are", "ing": "verb + -ing", "cou": "could vs was able to", "iq": "indirect questions", "fut": "talking about the future", "pcc": "past continuous vs present perfect continuous", "get": "the verb get", "wo": "word order and object pronouns", "ed": "-ed endings", "int": "job interviews", "sa": "short answers", "art": "articles: a, an, the", "cond": "conditionals", "pspp": "past simple vs present perfect"}
         out = []
         for d in users.get("documents", []):
             uid = d["name"].split("/")[-1]; f = d.get("fields", {}); g = lambda k: (f.get(k) or {}).get("stringValue", "")

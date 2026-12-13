@@ -812,5 +812,54 @@ cond: {
       p: { en: "Past cause, present result: <b>If I had taken that job, I would be in Madrid now.</b>", es: "Causa pasada, resultado ahora: <b>If I had taken that job, I would be in Madrid now.</b>" } }
   ]
 }
+,
+pspp: {
+  name: { en: "Past simple vs present perfect", es: "Past simple vs present perfect" },
+  basics: [
+    { h: { en: "What it is", es: "Qué es" },
+      p: { en: "Both talk about the past. The <b>past simple</b> (<i>I went</i>) is for a <b>finished time</b>: yesterday, last year, in 2019, two days ago. The <b>present perfect</b> (<i>I’ve been</i>) connects the past with <b>now</b>: your experience up to now, news, results, or a time that isn’t over yet.",
+           es: "Los dos hablan del pasado. El <b>past simple</b> (<i>I went</i>) es para un <b>tiempo terminado</b>: yesterday, last year, in 2019, two days ago. El <b>present perfect</b> (<i>I’ve been</i>) conecta el pasado con el <b>ahora</b>: tu experiencia hasta hoy, noticias, resultados o un tiempo que todavía no termina." } },
+    { h: { en: "1. Finished or not finished?", es: "1. ¿Terminado o no?" }, stage: 1, key: true,
+      table: [
+        [{ en: "finished → past simple", es: "terminado → past simple" }, "I went to Mendoza last summer.", "yesterday, ago…"],
+        [{ en: "up to now → present perfect", es: "hasta ahora → present perfect" }, "I’ve eaten sushi three times in my life.", "ever, so far…"]
+      ] },
+    { h: { en: "2. Experience → details", es: "2. Experiencia → detalles" }, stage: 2, key: true,
+      p: { en: "Ask about the experience with the present perfect. As soon as you give details (when, where, how), switch to the past simple.", es: "Preguntas por la experiencia con present perfect. Apenas das detalles (cuándo, dónde, cómo), cambias a past simple." },
+      ex: [["Have you ever been to Peru? Yes! I went in 2022.", "¿Has ido a Perú? ¡Sí! Fui en 2022."], ["Where did you stay?", "¿Dónde te quedaste?"]] },
+    { h: { en: "3. Today, this week, this year", es: "3. Today, this week, this year" }, stage: 3, key: true,
+      p: { en: "If that time is still going on → present perfect. If it’s over → past simple.", es: "Si ese tiempo sigue → present perfect. Si ya terminó → past simple." },
+      ex: [["(10 am) I’ve had two coffees this morning.", "(10 am) Me he tomado dos cafés esta mañana."], ["(6 pm) I had two coffees this morning.", "(6 pm) Me tomé dos cafés esta mañana."]] },
+    { h: { en: "4. News and results: just, already, yet", es: "4. Noticias y resultados: just, already, yet" }, stage: 4, key: true,
+      p: { en: "News or a result you can see now → present perfect. The details → past simple. (In American English, just / already / yet also go with the past simple.)", es: "Una noticia o un resultado que se ve ahora → present perfect. Los detalles → past simple. (En inglés americano, just / already / yet también van con past simple.)" },
+      ex: [["I’ve lost my keys! I lost them at the party.", "¡Perdí las llaves! Las perdí en la fiesta."], ["Have you finished yet? I’ve just started.", "¿Ya terminaste? Recién empecé."]] },
+    { h: { en: "5. The Spanish trap", es: "5. La trampa del español" }, stage: 5, key: true,
+      table: [
+        [{ en: "vivo aquí hace 2 años", es: "vivo aquí hace 2 años" }, "I’ve lived here for 2 years.", "for"],
+        [{ en: "lo conozco desde 2015", es: "lo conozco desde 2015" }, "I’ve known him since 2015.", "since"],
+        [{ en: "llegué hace 2 días", es: "llegué hace 2 días" }, "I arrived 2 days ago.", "ago"]
+      ] },
+    { h: { en: "Common mistakes", es: "Errores comunes" },
+      mis: [
+        ["I have gone to Mendoza last summer.", "I went to Mendoza last summer.", { en: "last summer → past simple.", es: "last summer → past simple." }],
+        ["I live here since two years.", "I’ve lived here for two years.", { en: "Still true + for → present perfect.", es: "Sigue siendo cierto + for → present perfect." }],
+        ["When have you arrived?", "When did you arrive?", { en: "When…? → past simple.", es: "When…? → past simple." }],
+        ["Did you ever eat octopus?", "Have you ever eaten octopus?", { en: "Experience → present perfect.", es: "Experiencia → present perfect." }]
+      ] },
+    { h: { en: "Quick check", es: "Prueba rápida" }, quiz: [
+        ["I ___ to Cusco in 2023. (go)", "went", { en: "in 2023 → past simple.", es: "in 2023 → past simple." }],
+        ["___ you ever been to Brazil?", "Have", { en: "Experience → present perfect.", es: "Experiencia → present perfect." }],
+        ["I’ve known her ___ 2015.", "since", { en: "since + the starting point.", es: "since + el punto de inicio." }]
+      ] }
+  ],
+  adv: [
+    { h: { en: "since + past simple", es: "since + past simple" },
+      ex: [["I’ve lived here since I moved from Lima.", "Vivo aquí desde que me mudé de Lima."]] },
+    { h: { en: "the best … I’ve ever…", es: "the best … I’ve ever… (el mejor que he…)" },
+      ex: [["This is the best pisco I’ve ever tasted.", "Es el mejor pisco que he probado."]] },
+    { h: { en: "been vs gone", es: "been vs gone" },
+      p: { en: "<b>She’s been to the bank</b> = she went and came back. <b>She’s gone to the bank</b> = she’s there now.", es: "<b>She’s been to the bank</b> = fue y volvió. <b>She’s gone to the bank</b> = está allá ahora." } }
+  ]
+}
 });
 

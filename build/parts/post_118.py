@@ -1,7 +1,7 @@
 # after ext patches: buddy.js cache version + What's new entry for the two new modules
 import sys, re
 p=sys.argv[1]; s=open(p,encoding="utf-8").read()
-s=re.sub(r'buddy\.js\?v=\d+','buddy.js?v=92',s)
+s=re.sub(r'buddy\.js\?v=\d+','buddy.js?v=93',s)
 a='const CHANGELOG=[\n'
 assert s.count(a)==1
 if '2026-1113-mods' not in s:
@@ -758,6 +758,13 @@ if 'id:"2026-1213-calm"' not in s:
     s=s.replace(a,a+'''  {id:"2026-1213-calm", date:"December 13, 2026", title:"Fewer pop-ups", items:[
     ["🤫","Calmer Hibi","Small fixes no longer interrupt you: Hibi updates itself quietly in the background, and only big news (like a new Practice module or a club activity) pops up. Everything else is here in What's new."],
     ["💬","Short messages fixed","The little confirmation messages (like \\"Comment added ✓\\") now show on every page, not just My notebook."]
+  ]},
+''',1)
+    open(p,"w",encoding="utf-8").write(s)
+if 'id:"2026-1213-pspp"' not in s:
+    s=s.replace(a,a+'''  {id:"2026-1213-pspp", big:true, date:"December 13, 2026", title:"New in Practice: Past simple vs present perfect", items:[
+    ["🔁","Past simple vs present perfect","I went or I've been? A new grammar module in Practice → Verb tenses: finished time vs up to now, experience → details, today/this week, just/already/yet, and the Spanish trap (vivo aquí hace 2 años → I've lived here for 2 years). 5 short stages + a ⭐ Advanced one."],
+    ["📔","New toys for your buddy","Finish it to win a Photo album, and the ⭐ Advanced stage for a Picture frame."]
   ]},
 ''',1)
     open(p,"w",encoding="utf-8").write(s)
