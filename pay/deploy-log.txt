@@ -1,4 +1,4 @@
-Deploy 2026-12-12T19:11:38Z
+Deploy 2026-12-13T21:04:05Z
 CLOUDFLARE_API_TOKEN: set
 CLOUDFLARE_ACCOUNT_ID: set
 FLOW_API_KEY: set
@@ -14,8 +14,8 @@ CAL_ICS: set
 Firebase key: valid, project learnwithnoa-cheatsheet
 deploy exit: 0
 secrets exit: 0
-Uploaded hibi-pay (1.26 sec)
-Deployed hibi-pay triggers (0.55 sec)
+Uploaded hibi-pay (1.66 sec)
+Deployed hibi-pay triggers (0.79 sec)
   https://hibi-pay.learnwithnoa.workers.dev
 Cloudflare collects anonymous telemetry about your usage of Wrangler. Learn more at https://github.com/cloudflare/workers-sdk/tree/main/packages/wrangler/telemetry.md
 ✨ Successfully created secret for key: FLOW_API_KEY
@@ -33,10 +33,10 @@ health: {"ok":true,"flow":"live","flowKeys":true,"firebaseKey":true,"flowApi":"o
 check: ok
 youtube: {"ok":true,"via":"api","videos":25,"newest":"free talk friday december 11"}
 pending sign-ups: {"saved":2,"waiting":2,"states":{"pp/active":2,"mp:pending/none":1,"fixedOther":2,"mp:pending/trial-ended":1}}
-manual trials: {"applied":0,"skipped":3,"noAccount":3}
+manual trials: {"applied":0,"skipped":4,"noAccount":3}
 ai route: {"ok":true,"model":"gemini-3.5-flash-lite","via":"fb-paid"}
 ended trials: {"ended":0,"kept":0,"joined":0,"waiting":0,"errors":0}
 promo prices: [{"until":"2027-01-27","then":35000,"done":null}]
-payment check today: {"day":"2026-12-12","checked":11,"skoolMove":true,"at":"2026-12-12T19:12:05.508Z"}
-skool move reminders: {"sent":0,"errors":0,"skipped":{"not in the club on Hibi":1,"switched: active":5,"leaving the club":11,"already sent":2,"not on Hibi":1},"pausedSent":0}
-calendar (Coming up): {"ok":true,"classes":17,"added":0,"dropped":0,"changed":true}
+payment check today: {"day":"2026-12-13","checked":11,"skoolMove":true,"at":"2026-12-13T21:04:36.654Z"}
+skool move reminders: {"sent":0,"errors":0,"skipped":{"leaving the club":12,"switched: active":5,"already sent":2,"not on Hibi":1},"pausedSent":0}
+calendar (Coming up): {"ok":true,"classes":19,"added":0,"dropped":1,"changed":true}
