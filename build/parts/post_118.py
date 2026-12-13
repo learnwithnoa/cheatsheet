@@ -723,7 +723,7 @@ if 'id:"2026-1209-focus"' not in s:
 # Dec 9: club Secret Santa
 s=open(p,encoding="utf-8").read()
 if 'id:"2026-1209-santa"' not in s:
-    s=s.replace(a,a+'''  {id:"2026-1209-santa", aud:"club", date:"December 9, 2026", title:"🎅 Club Secret Santa", items:[
+    s=s.replace(a,a+'''  {id:"2026-1209-santa", aud:"club", big:true, date:"December 9, 2026", title:"🎅 Club Secret Santa", items:[
     ["🎁","Secret Santa, English edition","Join from the Christmas card on Home (or the Club page) by <b>Tuesday Dec 15, 8pm</b>. Hibi secretly picks a club member for you.","club"],
     ["✍️","A gift that costs nothing","Write them a <b>short poem</b> and recommend a <b>series, book or podcast</b> picked just for them. Send it on Hibi by Saturday Dec 19.",""],
     ["🎉","Reveal party","<b>Monday Dec 21, 8pm</b> (Deep Dive Monday): we read the gifts and guess who each Santa was. At least 6 people need to join.",""]
@@ -751,6 +751,13 @@ s=open(p,encoding="utf-8").read()
 if 'id:"2026-1211-folder"' not in s:
     s=s.replace(a,a+'''  {id:"2026-1211-folder", date:"December 11, 2026", title:"Verb tenses is a folder", items:[
     ["📂","Easier to spot","In Practice → Grammar, <b>Verb tenses</b> now has a folder tab on top, so it's clear it opens 5 modules inside (present simple, past simple, present perfect and more), not just one.","quiz/grammar"]
+  ]},
+''',1)
+    open(p,"w",encoding="utf-8").write(s)
+if 'id:"2026-1213-calm"' not in s:
+    s=s.replace(a,a+'''  {id:"2026-1213-calm", date:"December 13, 2026", title:"Fewer pop-ups", items:[
+    ["🤫","Calmer Hibi","Small fixes no longer interrupt you: Hibi updates itself quietly in the background, and only big news (like a new Practice module or a club activity) pops up. Everything else is here in What's new."],
+    ["💬","Short messages fixed","The little confirmation messages (like \\"Comment added ✓\\") now show on every page, not just My notebook."]
   ]},
 ''',1)
     open(p,"w",encoding="utf-8").write(s)

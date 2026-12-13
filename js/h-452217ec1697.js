@@ -6368,6 +6368,10 @@ document.addEventListener("click",e=>{ if(e.target.closest("[data-welcome]")) op
 /* ---------------- what's new (changelog) ---------------- */
 // Add new entries at the TOP. The popup shows the newest entry once to returning students.
 const CHANGELOG=[
+  {id:"2026-1213-calm", date:"December 13, 2026", title:"Fewer pop-ups", items:[
+    ["🤫","Calmer Hibi","Small fixes no longer interrupt you: Hibi updates itself quietly in the background, and only big news (like a new Practice module or a club activity) pops up. Everything else is here in What's new."],
+    ["💬","Short messages fixed","The little confirmation messages (like \"Comment added ✓\") now show on every page, not just My notebook."]
+  ]},
   {id:"2026-1211-folder", date:"December 11, 2026", title:"Verb tenses is a folder", items:[
     ["📂","Easier to spot","In Practice → Grammar, <b>Verb tenses</b> now has a folder tab on top, so it's clear it opens 5 modules inside (present simple, past simple, present perfect and more), not just one.","quiz/grammar"]
   ]},
@@ -6377,7 +6381,7 @@ const CHANGELOG=[
   {id:"2026-1209-onair", date:"December 9, 2026", title:"🔴 On air", items:[
     ["🔴","Live classes stand out","When your class is live (from 10 minutes before), a red <b>ON AIR</b> sign appears on your class ticket on Home and on the class card in the Club, and the Join button turns red. Tap it and you're in!",""]
   ]},
-  {id:"2026-1209-santa", aud:"club", date:"December 9, 2026", title:"🎅 Club Secret Santa", items:[
+  {id:"2026-1209-santa", aud:"club", big:true, date:"December 9, 2026", title:"🎅 Club Secret Santa", items:[
     ["🎁","Secret Santa, English edition","Join from the Christmas card on Home (or the Club page) by <b>Tuesday Dec 15, 8pm</b>. Hibi secretly picks a club member for you.","club"],
     ["✍️","A gift that costs nothing","Write them a <b>short poem</b> and recommend a <b>series, book or podcast</b> picked just for them. Send it on Hibi by Saturday Dec 19.",""],
     ["🎉","Reveal party","<b>Monday Dec 21, 8pm</b> (Deep Dive Monday): we read the gifts and guess who each Santa was. At least 6 people need to join.",""]
@@ -6972,6 +6976,8 @@ const CL_POP0=CHANGELOG.find(e=>!e.quiet), CL_LATEST=CL_POP0.id; window.__csClLa
 /* footer version (Dec 5 2026, Noa): taken from the newest What's new entry titled "Hibi N.N", so it updates by itself */
 (()=>{ const m=CHANGELOG.map(e=>String(e.title||"").match(/^Hibi (\d+(?:\.\d+)+)/)).find(Boolean); const b=document.querySelector(".foot-ver"); if(m&&b){ b.textContent="v"+m[1]; b.setAttribute("aria-label","What's new (version "+m[1]+")"); } })();
 let CL_POP=CHANGELOG.find(e=>!e.quiet&&!e.aud)||CL_POP0;
+/* Dec 13 2026 (Noa): only BIG news pops up (entries with big:true: a new Practice module, new club-only things like Secret Santa or a vote). Everything else only goes in the What's new list, with a dot on the version number. */
+const CL_LOUD=e=>!e.quiet&&!!e.big;
 const clInClub=()=>{ document.documentElement.classList.toggle("cs-inclub",!!window.__csClub); };
 clInClub(); document.addEventListener("cs-club",clInClub);
 function clItems(e){
@@ -6981,11 +6987,12 @@ const CL_T=e=>{ const t=Date.parse(e.date); return isNaN(t)?0:t; }, CL_CUT=CL_T(
 document.getElementById("clList").innerHTML=CHANGELOG.map((e,i)=>{ const au=e.aud?' data-aud="'+e.aud+'"':''; return (i>0&&CL_T(e)&&CL_T(e)<CL_CUT?'<div class="cl-old"'+au+' hidden>':'<div'+au+'>')+'<article class="card cl-entry"><div class="cl-head"><span class="cl-date">'+e.date+'</span>'+(i===0?'<span class="badge new">latest</span>':'')+'</div><h2 class="cl-title">'+e.title+'</h2>'+clItems(e)+'</article></div>'; }).join("")+'<button type="button" class="swap cl-older" id="clOlder">Show older updates</button>';
 (function(){ const b=document.getElementById("clOlder"); if(!document.querySelector("#clList .cl-old")){ b.remove(); return; } b.addEventListener("click",()=>{ document.querySelectorAll("#clList .cl-old").forEach(x=>x.hidden=false); b.remove(); }); })();
 const wn=document.getElementById("whatsnew"), wnBd=document.getElementById("wnBackdrop");
-const wnFill=()=>{ CL_POP=CHANGELOG.find(e=>!e.quiet&&CL_VIS(e))||CL_POP0; document.getElementById("wnBody").innerHTML='<p class="cl-date" style="margin:0 0 6px">'+CL_POP.date+' · '+CL_POP.title+'</p>'+clItems(CL_POP); };
+const wnFill=()=>{ CL_POP=CHANGELOG.find(e=>CL_LOUD(e)&&CL_VIS(e))||CHANGELOG.find(e=>!e.quiet&&CL_VIS(e))||CL_POP0; document.getElementById("wnBody").innerHTML='<p class="cl-date" style="margin:0 0 6px">'+CL_POP.date+' · '+CL_POP.title+'</p>'+clItems(CL_POP); };
 wnFill();
 /* anything new since they last looked that this person is meant to see? */
-const wnUnseen=()=>{ const seen=String(LS.get("ncs-seen-version","")); for(const e of CHANGELOG){ if(e.id===seen) return false; if(!e.quiet&&CL_VIS(e)) return true; } return true; };
-function wnWeekly(){ const seen=String(LS.get("ncs-seen-version","")); const out=[]; for(const e of CHANGELOG){ if(e.id===seen) break; if(!e.quiet&&CL_VIS(e)) out.push(e); if(out.length>=8) break; }
+const wnUnseen=()=>{ const seen=String(LS.get("ncs-seen-version","")); for(const e of CHANGELOG){ if(e.id===seen) return false; if(CL_LOUD(e)&&CL_VIS(e)) return true; } return false; };
+const wnAnyNew=()=>{ const seen=String(LS.get("ncs-seen-version","")); for(const e of CHANGELOG){ if(e.id===seen) return false; if(!e.quiet&&CL_VIS(e)) return true; } return false; };
+function wnWeekly(){ const seen=String(LS.get("ncs-seen-version","")); const out=[]; for(const e of CHANGELOG){ if(e.id===seen) break; if(CL_LOUD(e)&&CL_VIS(e)) out.push(e); if(out.length>=8) break; }
   if(out.length>1) document.getElementById("wnBody").innerHTML='<p class="cl-date" style="margin:0 0 8px">Your weekly summary · '+out.length+' updates</p>'+out.map(e=>'<h3 class="wn-wk-h">'+e.title+' <small>'+e.date+'</small></h3>'+clItems(e)).join(""); }
 function openWN(){ LS.set("ncs-wnlast",Date.now()); const l=document.getElementById("wnLess"); if(l){ const p=String(LS.get("ncs-wnpref","all")); l.textContent=p==="week"?"Turn these pop-ups off":"See fewer of these"; l.dataset.to=p==="week"?"none":"week"; } wn.hidden=false; wnBd.hidden=false; setTimeout(()=>document.getElementById("wnOk").focus(),30); }
 function closeWN(){ wn.hidden=true; wnBd.hidden=true; LS.set("ncs-seen-version",CL_LATEST); }
@@ -7002,7 +7009,7 @@ else if(LS.get("ncs-seen-version","")!==CL_LATEST){
   const wnPref=String(LS.get("ncs-wnpref","all")), wnLast=+LS.get("ncs-wnlast",0)||0;
   /* wait until we know if they're in the club (usually instant, from this device's copy), then decide */
   const wnGo=()=>{ wnFill();
-    if(!wnUnseen()){ LS.set("ncs-seen-version",CL_LATEST); return; }
+    if(!wnUnseen()){ if(wnAnyNew()){ const f=document.querySelector('footer [data-go="changelog"]'); if(f) f.classList.add("cs-new"); } else LS.set("ncs-seen-version",CL_LATEST); return; }
     /* Hibi 3.0 (Dec 3 2026, Noa): everyone sees the launch news once, even with "See fewer" / "Never" / calm mode */
     if(!LS.get("ncs-wn30",0)&&typeof CHANGELOG!=="undefined"&&CHANGELOG.some(c=>c.id==="2026-3.0")){ LS.set("ncs-wn30",1); openWN(); return; }
     if(document.documentElement.classList.contains("cs-calm")||wnPref==="none"||(wnPref==="week"&&Date.now()-wnLast<7*864e5)){ const f=document.querySelector('footer [data-go="changelog"]'); if(f) f.classList.add("cs-new"); }

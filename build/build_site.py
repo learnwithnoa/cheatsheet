@@ -3,7 +3,11 @@
 import re, sys, os, time, json
 from assemble import assemble
 _bid = time.strftime("%Y%m%d%H%M%S")          # build number: open tabs compare it with version.json to offer a refresh
-open('../version.json', 'w').write(json.dumps({"v": _bid}) + "\n")
+# Dec 13 2026: normal updates refresh quietly. For a must-have fix, run `date +%Y%m%d%H%M%S > build/MUST_UPDATE` before building:
+# open tabs older than that then show the "Hibi just got an update" bar.
+try: _must = open('MUST_UPDATE').read().strip()
+except Exception: _must = ""
+open('../version.json', 'w').write(json.dumps({"v": _bid, **({"must": _must} if _must else {})}) + "\n")
 s = assemble(_bid)
 def R(old, new, cnt=1):
     global s
