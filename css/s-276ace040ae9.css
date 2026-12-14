@@ -1703,14 +1703,17 @@ html.cs-simple:not(.cs-smore) nav.side .navbtn.sm-keep{min-height:54px;font-size
 .vs-item-top b{flex:1 1 auto;min-width:0;overflow-wrap:anywhere;padding-top:4px}
 .vs-item-top .note-actions{flex:none;flex-wrap:nowrap;gap:6px;margin:0}
 .vs-item-top .swap{padding:6px 10px;font-size:13px;white-space:nowrap}
-/* Nov 19 2026: every collapsible (details/summary) shows the same little arrow: ▸ closed, ▾ open */
+/* Nov 19 2026: every collapsible (details/summary) shows the same little arrow.
+   Dec 14 2026 (Noa): the arrow sits on the RIGHT (like the Home section bars): ▾ closed, flips up when open.
+   Full-width summaries: at the far right edge. Small text links (imp-sheet, "Show them"): right after the text. */
 details>summary{list-style:none;cursor:pointer}
 details>summary::-webkit-details-marker{display:none}
 details>summary::marker{content:""}
-details>summary::before{content:"▸";display:inline-block;flex:none;color:var(--muted,#8a93ad);margin-right:.45em;transition:transform .15s;font-weight:700}
-details[open]>summary::before{transform:rotate(90deg)}
+details>summary::before{content:none}
+details>summary::after{content:"▾";display:inline-block;flex:none;float:right;margin-left:auto;padding-left:.5em;color:var(--muted,#8a93ad);transition:transform .15s;font-weight:700;line-height:inherit}
+details[open]>summary::after{transform:rotate(180deg)}
+.imp-sheet>summary::after,li>details>summary::after{float:none;margin-left:.1em;padding-left:.3em}
 
-.ps-lesson>summary::after{content:none}
 .cl-past>summary{justify-content:flex-start}
 .cl-past>summary>span{margin-left:auto}
 
@@ -4771,14 +4774,14 @@ html.rd.rd .lp-top .lp-go{display:inline-flex!important;align-items:center!impor
 html .ag-new .ag-s-trial{display:none}html .ag-new.ag-trial .ag-s-trial{display:revert}html .ag-new.ag-trial .ag-s-help{display:none}
 html.rd .lp .ag-new.ag-quiet:not(.ag-trial){border:0!important;background:none!important;box-shadow:none!important;padding:0!important;margin-top:14px}
 html.rd .lp .ag-new.ag-quiet:not(.ag-trial)>summary{font-size:14px!important;font-weight:500!important;text-decoration:underline;text-underline-offset:3px;color:var(--lp-ink2,inherit)!important;opacity:.85;justify-content:center;padding:6px 0!important;background:none!important;border:0!important}
-html.rd .lp .ag-new.ag-quiet:not(.ag-trial)>summary::marker,html.rd .lp .ag-new.ag-quiet:not(.ag-trial)>summary::before{content:""!important}
+html.rd .lp .ag-new.ag-quiet:not(.ag-trial)>summary::marker,html.rd .lp .ag-new.ag-quiet:not(.ag-trial)>summary::before,html.rd .lp .ag-new.ag-quiet:not(.ag-trial)>summary::after{content:""!important}
 html.rd .lp .ag-new.ag-quiet[open]:not(.ag-trial){border:1px dashed currentColor!important;padding:12px 14px!important}
 html.rd .lp .ag-send{background:#17171A!important;color:#F2D21B!important;border:2px solid #17171A!important;border-radius:0!important;box-shadow:4px 4px 0 #F2D21B!important;font-family:var(--mono,"Space Mono"),monospace!important;text-transform:uppercase;letter-spacing:.04em}
 html.rd .lp.lp-dark .ag-send{background:#F2D21B!important;color:#17171A!important;border-color:#F2D21B!important;box-shadow:4px 4px 0 #000!important}
 html.rd .lp.lp-dark .ag-form :is(input,textarea,select){background:transparent!important;color:inherit!important}
 html.rd .lp .ag-new.ag-trial>summary{list-style:none}html.rd .lp .ag-new.ag-trial>summary::-webkit-details-marker{display:none}
 html.rd .lp.lp-dark .ag-form :is(input,textarea,select){border:1.5px solid rgba(239,235,225,.55)!important}
-html.rd .lp .ag-new.ag-trial>summary::before,html.rd .lp .ag-new.ag-trial>summary::marker{content:""!important;display:none!important}
+html.rd .lp .ag-new.ag-trial>summary::before,html.rd .lp .ag-new.ag-trial>summary::after,html.rd .lp .ag-new.ag-trial>summary::marker{content:""!important;display:none!important}
 /* ---- Dec 7 2026 (Noa): landing v2: results ribbon, how it works, Instagram DM line, "See Hibi inside", phone sticky bar, intro video ---- */
 html.rd .lp .lp-dm{margin:10px 0 0;font-size:14px}html.rd .lp .lp-dm a{color:inherit;text-decoration:underline;text-underline-offset:3px;opacity:.85}
 html.rd .lp .lp-wins{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:14px auto 0;max-width:980px;padding:0 16px}

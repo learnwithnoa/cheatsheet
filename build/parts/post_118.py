@@ -772,7 +772,8 @@ if 'id:"2026-1214-wotd"' not in s:
     s=s.replace(a,a+'''  {id:"2026-1214-wotd", date:"December 14, 2026", title:"Word of the day: one word a day + previous words", items:[
     ["📖","One word a day","The Word of the day no longer changes when you restart your computer: you get the same word all day. Thanks, Laura!","notes"],
     ["📅","Previous words","Missed one? Use the <b>‹ ›</b> arrows on the Word of the day card to see the words from the last 30 days, and save any of them to My notebook.","notes"],
-    ["🗂️","New look for Flashcards","In <b>Practice → Your words</b>, the Flashcards tile now looks like a real stack of index cards.","quiz"]
+    ["🗂️","New look for Flashcards","In <b>Practice → Your words</b>, the Flashcards tile now looks like a real stack of index cards.","quiz"],
+    ["▾","Arrows on the right","Everything you can open and close now has its little arrow on the right, like the sections on Home. The <b>💡 How to use flashcards</b> tips start closed.",""]
   ]},
 ''',1)
 if 'id:"2026-1214-holidays"' not in s:

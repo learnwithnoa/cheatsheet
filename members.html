@@ -171,8 +171,7 @@ li.tip-cov{opacity:.55}
 .inv summary{cursor:pointer;font-weight:800}
 details.mcol>summary{cursor:pointer;list-style:none;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
 details.mcol>summary::-webkit-details-marker{display:none}
-details.mcol>summary::before{content:"▸";color:var(--muted);transition:transform .15s;display:inline-block}
-details.mcol[open]>summary::before{transform:rotate(90deg)}
+
 details.mcol>summary h2{display:inline;margin:0}
 details.mcol:not(.parkbox){margin:22px 0 6px}
 .inv-f{display:flex;flex-wrap:wrap;gap:8px}.inv-f input{flex:1 1 180px;min-width:0}
@@ -231,9 +230,10 @@ select{-webkit-appearance:none;-moz-appearance:none;appearance:none;background-i
 details>summary{list-style:none;cursor:pointer}
 details>summary::-webkit-details-marker{display:none}
 details>summary::marker{content:""}
-details>summary::before{content:"▸";display:inline-block;flex:none;color:var(--muted,#8a93ad);margin-right:.45em;transition:transform .15s;font-weight:700}
-details[open]>summary::before{transform:rotate(90deg)}
-details.mcol>summary::before{content:"▸"}
+details>summary::before{content:none}
+details>summary::after{content:"▾";display:inline-block;flex:none;float:right;margin-left:auto;padding-left:.5em;color:var(--muted,#8a93ad);transition:transform .15s;font-weight:700}
+details[open]>summary::after{transform:rotate(180deg)}
+
 .own-s{margin-top:6px;padding:5px 8px;border-radius:8px;font-size:13.5px;line-height:1.4;color:var(--ink);background:color-mix(in srgb,#22C55E 13%,transparent);border-left:3px solid #22C55E}
 </style>
 <link rel="stylesheet" href="comfort.css?v=23">

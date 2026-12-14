@@ -1,6 +1,10 @@
-/* Nov 19 2026: every collapsible (details/summary) shows the same little arrow: ▸ closed, ▾ open */
+/* Nov 19 2026: every collapsible (details/summary) shows the same little arrow.
+   Dec 14 2026 (Noa): the arrow sits on the RIGHT (like the Home section bars): ▾ closed, flips up when open.
+   Full-width summaries: at the far right edge. Small text links (imp-sheet, "Show them"): right after the text. */
 details>summary{list-style:none;cursor:pointer}
 details>summary::-webkit-details-marker{display:none}
 details>summary::marker{content:""}
-details>summary::before{content:"▸";display:inline-block;flex:none;color:var(--muted,#8a93ad);margin-right:.45em;transition:transform .15s;font-weight:700}
-details[open]>summary::before{transform:rotate(90deg)}
+details>summary::before{content:none}
+details>summary::after{content:"▾";display:inline-block;flex:none;float:right;margin-left:auto;padding-left:.5em;color:var(--muted,#8a93ad);transition:transform .15s;font-weight:700;line-height:inherit}
+details[open]>summary::after{transform:rotate(180deg)}
+.imp-sheet>summary::after,li>details>summary::after{float:none;margin-left:.1em;padding-left:.3em}

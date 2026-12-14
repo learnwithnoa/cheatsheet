@@ -1704,7 +1704,6 @@ html.cs-simple:not(.cs-smore) nav.side .navbtn.sm-keep{min-height:54px;font-size
 .vs-item-top .note-actions{flex:none;flex-wrap:nowrap;gap:6px;margin:0}
 .vs-item-top .swap{padding:6px 10px;font-size:13px;white-space:nowrap}
 ⟦include:parts/sumarrow.css⟧
-.ps-lesson>summary::after{content:none}
 .cl-past>summary{justify-content:flex-start}
 .cl-past>summary>span{margin-left:auto}
 
