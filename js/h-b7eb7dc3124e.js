@@ -259,7 +259,7 @@
     for(let i=1;i<=days;i++){ const d=new Date(y,m,i), iso=isoD(d); if(covered.has(iso)) continue;
       const xs=(info.extra||[]).filter(x=>x.date===iso);
       xs.forEach(x=>{ const start=chileAt(iso,x.time||"20:00"); ev.push(Object.assign({},x,{date:iso,start,end:new Date(start.getTime()+(x.dur||90)*60000),title:x.title||"",teaser:x.desc||""})); });
-      if(off.has(iso)){ if(!xs.length){ const st=chileAt(iso,"12:00"); ev.push({off:1,date:iso,start:st,end:st,ico:"🏖️",k:"off",name:L("No class (holidays)","No hay clase (vacaciones)")}); } continue; }
+      if(off.has(iso)) continue;   /* Noa, Dec 14 2026: no class = the day just stays empty */
       (info.schedule||[]).filter(s=>s.wd===d.getDay()).forEach(s=>{ const start=chileAt(iso,s.time||"20:00"); ev.push(Object.assign({},s,{date:iso,start,end:new Date(start.getTime()+(s.dur||90)*60000),title:"",teaser:s.desc||""})); }); }
     const recs=recList(f); ev.forEach(e=>{ e.rec=recs.find(r=>r.date===e.date&&(r.c.name===e.name||r.x.wd===e.wd)); });
     return ev.sort((a,b)=>a.start-b.start); }
