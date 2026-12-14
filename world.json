@@ -1,6 +1,51 @@
 {
   "days": [
     {
+      "date": "2026-12-14",
+      "by": "auto",
+      "items": [
+        {
+          "emoji": "🌊",
+          "title": "Most of the ocean is still unexplored",
+          "text": "Scientists have mapped only a small part of the ocean floor in detail. There are still many places, and animals, that nobody has ever seen.",
+          "word": "mapped",
+          "mean": "studied and drawn on a map",
+          "tr": "cartografiado",
+          "link": "https://en.wikipedia.org/wiki/Deep_sea",
+          "src": "Wikipedia",
+          "q": "Would you rather explore the deep ocean or outer space?",
+          "k": "good",
+          "kind": "read"
+        },
+        {
+          "emoji": "🦋",
+          "title": "Butterflies taste with their feet",
+          "text": "Butterflies have taste sensors on their feet. When they land on a leaf, they 'taste' it to know if it's a good place for their eggs.",
+          "word": "land",
+          "mean": "to come down onto something after flying",
+          "tr": "posarse",
+          "link": "https://en.wikipedia.org/wiki/Butterfly",
+          "src": "Wikipedia",
+          "q": "What's a food you didn't like as a child but love now?",
+          "k": "good",
+          "kind": "read"
+        },
+        {
+          "emoji": "🐼",
+          "title": "Pandas spend half the day eating",
+          "text": "Giant pandas eat for about 12 hours a day, mostly bamboo, because bamboo gives them very little energy.",
+          "word": "energy",
+          "mean": "the power your body needs to move and work",
+          "tr": "energía",
+          "link": "https://en.wikipedia.org/wiki/Giant_panda",
+          "src": "Wikipedia",
+          "q": "What gives you the most energy in the morning?",
+          "k": "good",
+          "kind": "read"
+        }
+      ]
+    },
+    {
       "date": "2026-12-13",
       "by": "claude",
       "items": [
@@ -620,54 +665,6 @@
           "q": "Which animal (or person) has helped you the most during a hard project, and how?",
           "link": "https://www.goodnewsnetwork.org/assistance-dog-receives-dogtorate/",
           "src": "Good News Network",
-          "kind": "read"
-        }
-      ]
-    },
-    {
-      "date": "2026-11-30",
-      "by": "claude",
-      "items": [
-        {
-          "k": "celebrate",
-          "emoji": "🏴",
-          "title": "Happy St Andrew's Day, Scotland!",
-          "text": "Today, November 30, is St Andrew's Day, Scotland's national holiday. People enjoy traditional food and go to a ceilidh, a party with Scottish music and dancing, where they dance the night away!",
-          "word": "dance the night away",
-          "mean": "to dance for many hours, until very late",
-          "tr": "bailar toda la noche",
-          "es": "¡Hoy Escocia celebra San Andrés con comida típica, música y baile!",
-          "q": "What is your favourite way to celebrate a holiday in your country?",
-          "link": "https://www.visitscotland.com/see-do/events/st-andrews-day/",
-          "src": "VisitScotland",
-          "kind": "read"
-        },
-        {
-          "k": "space",
-          "emoji": "🌘",
-          "title": "The Moon hides Jupiter, over Chile!",
-          "text": "Today, the Moon passes right in front of Jupiter and hides the giant planet for a short time. Only a narrow path can see it, and it crosses parts of Chile and Argentina! In some places it happens in daylight, so it's tricky to watch.",
-          "word": "tricky",
-          "mean": "difficult, needing care or skill",
-          "tr": "complicado",
-          "es": "¡Hoy la Luna tapa a Júpiter y se puede ver desde partes de Chile!",
-          "q": "What's the most amazing thing you have ever seen in the sky?",
-          "link": "https://starwalk.space/en/news/night-sky-tonight",
-          "src": "Star Walk",
-          "kind": "read"
-        },
-        {
-          "k": "good",
-          "emoji": "🏊",
-          "title": "She swam almost the whole California coast!",
-          "text": "Swimmer Catherine Breed swam about 900 miles along the coast of California, from the Oregon border south toward Mexico. It took her 111 days of swimming, a little every day, with a support team by her side. What a challenge!",
-          "word": "challenge",
-          "mean": "something difficult that tests your strength or skill",
-          "tr": "desafío",
-          "es": "¡Una nadadora recorrió casi toda la costa de California en 111 días!",
-          "q": "What's a big challenge you would love to try one day?",
-          "link": "https://www.globalpositivenewsnetwork.com/good-news-this-week-november-22nd-2026/",
-          "src": "Global Positive News Network",
           "kind": "read"
         }
       ]
