@@ -108,17 +108,27 @@ function sheetRow(tab,cols){
   });
 }
 const CK="csdaily-"+today;
+/* Dec 14 2026: one word a day, no switching. Before, a word from the built-in list showed while the sheet loaded,
+   then got replaced (Laura saw two words on the same day). Now: today's saved word from daily-bank.json first
+   (same words as the sheet), the sheet only to catch Noa's later edits, the built-in list only if both fail. */
 let cached=null; try{ cached=JSON.parse(localStorage.getItem(CK)||"null"); }catch(e){}
+function keep(w,t){ try{ const o=JSON.parse(localStorage.getItem(CK)||"null")||{}; if(w) o.w=w; if(t) o.t=t;
+  Object.keys(localStorage).filter(k=>k.startsWith("csdaily-")&&k!==CK).forEach(k=>localStorage.removeItem(k)); localStorage.setItem(CK,JSON.stringify(o)); }catch(e){} }
+const same=(a,b)=>a&&b&&String(a[0]).trim().toLowerCase()===String(b[0]).trim().toLowerCase()&&(a[1]||"")===(b[1]||"")&&(a[2]||"")===(b[2]||"")&&(a[3]||"")===(b[3]||"");
 if(cached&&cached.w&&cached.t){ show(cached.w,cached.t); }
 else {
-  show(WOTD[day%WOTD.length],THOUGHTS[day%THOUGHTS.length]); // placeholder while loading
+  if(cached) show(cached.w,cached.t);
   (async()=>{
-    let w=null,t=null;
-    try{ w=await sheetRow("Words","B,C,D,E"); }catch(e){}
-    try{ const r=await sheetRow("Thoughts","B"); t=r[0]; }catch(e){}
-    if(!w||!t){ try{ const b=await (await fetch("daily-bank.json",{cache:"no-cache"})).json(); w=w||b.w[today]; t=t||b.t[today]; }catch(e){} }
-    if(w||t) show(w,t);
-    if(w&&t){ try{ Object.keys(localStorage).filter(k=>k.startsWith("csdaily-")).forEach(k=>localStorage.removeItem(k)); localStorage.setItem(CK,JSON.stringify({w,t})); }catch(e){} }
+    let w=cached&&cached.w||null,t=cached&&cached.t||null;
+    if(!w||!t){ try{ const b=await (await fetch("daily-bank.json")).json(); window.__csDailyBank=b; w=w||b.w[today]||null; t=t||b.t[today]||null; }catch(e){} }
+    if(w||t){ show(w,t); keep(w,t); }
+    let sw=null,st=null;
+    try{ sw=await sheetRow("Words","B,C,D,E"); }catch(e){}
+    try{ const r=await sheetRow("Thoughts","B"); st=r[0]; }catch(e){}
+    if(sw&&sw[0]&&!same(sw,w)){ w=sw; show(w,null); keep(w,null); }
+    if(st&&st!==t){ t=st; show(null,t); keep(null,t); }
+    if(!w) show(WOTD[day%WOTD.length],null);
+    if(!t) show(null,THOUGHTS[day%THOUGHTS.length]);
   })();
 }
 const sb=document.getElementById("twSay");
