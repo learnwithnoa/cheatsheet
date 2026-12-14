@@ -16,7 +16,10 @@
 .tw-watch{font-size:14px;color:var(--ink);background:color-mix(in srgb,#F5B800 14%,var(--surface));border-left:3px solid #E0A100;border-radius:0 8px 8px 0;padding:6px 10px}
 .tw-watch::before{content:"⚠ Watch out: ";font-weight:800}
 
-.tw-nav{display:inline-flex;align-items:center;gap:8px;margin-left:auto}
+.tw-nav{display:inline-flex;align-items:center;gap:8px;margin-left:auto;align-self:center}
+#todayBox .tw-row{flex-wrap:wrap;row-gap:8px}
+html.rd #todayBox .today-word .td-top{display:none!important}
+@media (max-width:520px){#todayBox .tw-nav{order:-1;flex:0 0 100%;justify-content:space-between;margin:0}}
 .tw-nb{width:30px;height:30px;display:inline-grid;place-items:center;font:700 18px/1 var(--body);color:var(--ink);background:var(--surface);border:1.5px solid var(--line);cursor:pointer;padding:0;border-radius:6px}
 .tw-nb:disabled{opacity:.35;cursor:default}
 .tw-day{min-width:118px;text-align:center;white-space:nowrap}

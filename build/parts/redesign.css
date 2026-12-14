@@ -1504,5 +1504,5 @@ html.rd .pr-tile[data-pr="flash"] .pr-sub{color:#4a4a45!important;line-height:22
 html.rd .pr-tile[data-pr="flash"]::after{color:#8b877a}
 html.rd .pr-tile[data-pr="flash"]:hover{background-color:var(--fc-paper)!important}
 /* A: stack of white index cards */
-html.rd .pr-tile[data-pr="flash"]{transform:rotate(-1deg);box-shadow:5px 5px 0 -1px #f3f0e6,5px 5px 0 0 #b9b3a3,10px 10px 0 -1px #ece8dc,10px 10px 0 0 #b9b3a3!important}
-html.rd .pr-tile[data-pr="flash"]:hover{transform:rotate(0) translateY(-3px)}
+html.rd .pr-tile[data-pr="flash"]{transform:none;box-shadow:5px 5px 0 -1px #f3f0e6,5px 5px 0 0 #b9b3a3,10px 10px 0 -1px #ece8dc,10px 10px 0 0 #b9b3a3!important}
+html.rd .pr-tile[data-pr="flash"]:hover{transform:rotate(-1.5deg) translateY(-3px)}

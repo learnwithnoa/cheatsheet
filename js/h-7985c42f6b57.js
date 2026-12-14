@@ -921,6 +921,8 @@ window.addEventListener("storage",e=>{ if(e.key==="ncs-words") savedMark(); });
 (function(){
   const bk=document.getElementById("twBack"), fw=document.getElementById("twFwd"), dl=document.getElementById("tdDate"); if(!bk||!fw||!dl) return;
   const MAX=30; let off=0, todayCur=null;
+  /* Dec 14 2026 (Noa): arrows on the same line as the word, so there is no empty line above it */
+  const row=document.querySelector("#todayBox .tw-row"), nav=bk.parentNode; if(row&&nav) row.appendChild(nav);
   const iso=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
   const dayAt=o=>{ const d=new Date(now.getFullYear(),now.getMonth(),now.getDate()-o,12); return d; };
   async function bankW(){ if(!window.__csDailyBank){ try{ window.__csDailyBank=await (await fetch("daily-bank.json")).json(); }catch(e){} } return window.__csDailyBank&&window.__csDailyBank.w||{}; }
