@@ -17,7 +17,7 @@ week.json:
      "topic": "Short topic (max ~26 characters)", "desc": "One line, max ~50 characters"}
   ],                                              // kind mon/tue/wed/thu/fri/special sets the stripe colour; "off": true = cancelled
   "next": ["🎅 Mon 21: Secret Santa", "🎬 Tue 22: Movie Night"],   // optional sticky note "NEXT WEEK" (max 3 short lines)
-  "cta": "Want in? DM me 👋", "cta_sub": "2 weeks free for new members"   // optional
+  "cta": "Reply CLUB to this story 👋", "cta_sub": "2 weeks free for new members"   // optional
 }
 Needs Python Playwright with its Chromium (preinstalled in Claude's sandbox).
 Prints {"ok": true/false, "out": ..., "overlap": bool, "cut": [texts that didn't fit]}. If ok is false, shorten the texts and run again.
@@ -41,27 +41,27 @@ body{width:1080px;height:1920px;background:var(--bg);font-family:Saira;color:var
 .dots{position:absolute;inset:0;background-image:radial-gradient(#b9b5aa 2.2px,transparent 2.6px);background-size:40px 40px;background-position:20px 20px}
 .margin{position:absolute;top:0;bottom:0;left:92px;width:3px;background:#e2726b;opacity:.7}
 .grain{position:absolute;inset:0;opacity:.25;mix-blend-mode:multiply;pointer-events:none;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .1  0 0 0 0 .1  0 0 0 0 .1  0 0 0 .55 0'/></filter><rect width='300' height='300' filter='url(%23n)'/></svg>")}
-.wrap{position:absolute;inset:0;padding:84px 84px 0 140px}
+.wrap{position:absolute;inset:0;padding:58px 84px 0 140px}
 .handle{font:700 26px SM;letter-spacing:.22em;text-transform:uppercase;text-align:center;margin-left:-56px}
-.top{position:relative;display:flex;justify-content:center;margin:14px 0 0 -56px}
-.logo{width:290px;mix-blend-mode:multiply}
-.tag{display:inline-block;margin-top:28px;background:var(--ink);color:var(--sf);font:700 25px SM;letter-spacing:.12em;text-transform:uppercase;padding:14px 22px}
-h1{margin-top:30px;font:300 82px/1 Saira;text-transform:uppercase;letter-spacing:-.01em}
+.top{position:relative;display:flex;justify-content:center;margin:4px 0 0 -56px}
+.logo{width:370px;mix-blend-mode:multiply}
+.tag{display:inline-block;margin-top:18px;background:var(--ink);color:var(--sf);font:700 25px SM;letter-spacing:.12em;text-transform:uppercase;padding:14px 22px}
+h1{margin-top:24px;font:300 82px/1 Saira;text-transform:uppercase;letter-spacing:-.01em}
 h1 em{font-style:normal;font-weight:500;background:linear-gradient(transparent 58%,var(--pop) 58%,var(--pop) 92%,transparent 92%);padding:0 6px}
 .px{display:inline-flex;gap:6px;margin-left:16px;vertical-align:middle}.px i{width:18px;height:18px;display:block}
 .lead{margin-top:22px;font:400 28px SM;color:var(--mu);text-transform:uppercase;letter-spacing:.04em;white-space:nowrap;overflow:hidden}
-.cards{margin-top:40px;display:flex;flex-direction:column;gap:22px}
+.cards{margin-top:34px;display:flex;flex-direction:column;gap:18px}
 .c{position:relative;display:flex;gap:28px;align-items:stretch;background:var(--sf);border:2px dashed var(--ink);box-shadow:6px 7px 0 rgba(26,26,26,.16)}
 .c::before{content:"";position:absolute;left:-2px;right:-2px;top:-2px;height:10px;background:var(--s)}
 .c.off{opacity:.45}.c.off .tp{text-decoration:line-through}
 .d{width:150px;flex:none;background:var(--ink);color:var(--sf);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:18px 0}
 .d small{font:700 24px SM;letter-spacing:.2em}.d b{font:700 76px/1 Saira}
-.t{padding:26px 26px 22px 0;flex:1;min-width:0}
+.t{padding:22px 26px 18px 0;flex:1;min-width:0}
 .n{font:700 22px SM;letter-spacing:.12em;text-transform:uppercase;color:var(--mu);white-space:nowrap;overflow:hidden;padding-right:130px}
 .tp{font:600 46px/1.08 Saira;margin-top:6px;white-space:nowrap;overflow:hidden}
 .ds{font:400 28px/1.3 Saira;color:#3a3833;margin-top:8px;white-space:nowrap;overflow:hidden}
 .tm{position:absolute;top:24px;right:22px;font:700 24px SM;background:var(--pop);border:2px solid var(--ink);padding:4px 12px}
-.row{position:relative;display:flex;justify-content:space-between;align-items:flex-start;margin-top:30px}
+.row{position:relative;display:flex;justify-content:space-between;align-items:flex-start;margin-top:22px}
 .who{position:relative;display:flex;align-items:center;gap:30px}
 .miki{width:150px;height:165px;flex:none}
 .bub{position:relative;background:var(--sf);border:2px solid var(--ink);padding:14px 18px;font:700 22px/1.35 SM;text-transform:uppercase;box-shadow:4px 5px 0 rgba(26,26,26,.16)}
@@ -70,8 +70,8 @@ h1 em{font-style:normal;font-weight:500;background:linear-gradient(transparent 5
 .note::before{content:"";position:absolute;top:-16px;left:110px;width:110px;height:30px;background:rgba(198,255,0,.75);transform:rotate(-4deg)}
 .note b{font:700 21px SM;letter-spacing:.1em;display:block;margin-bottom:6px}
 .sp{position:absolute;z-index:7}
-.cta{position:absolute;left:140px;right:84px;bottom:72px;background:var(--pop);border:3px solid var(--ink);box-shadow:8px 9px 0 var(--ink);padding:30px 40px;text-align:center}
-.cta b{display:block;font:700 54px Saira;text-transform:uppercase}.cta span{font:700 26px SM;letter-spacing:.06em;text-transform:uppercase}
+.cta{position:absolute;left:140px;right:84px;bottom:60px;background:var(--pop);border:3px solid var(--ink);box-shadow:8px 9px 0 var(--ink);padding:30px 40px;text-align:center}
+.cta b{display:block;font:700 48px Saira;text-transform:uppercase}.cta b i{font-style:normal;background:var(--ink);color:var(--pop);padding:0 12px;margin:0 4px}.cta span{font:700 26px SM;letter-spacing:.06em;text-transform:uppercase}
 """
 
 
@@ -95,7 +95,7 @@ def build(d):
     Y, P, B, L = "#F2D21B", "#FF3EA5", "#4F73FF", "#9BD000"
     return f"""<!doctype html><html><head><meta charset="utf-8"><style>{CSS}</style></head><body><div class="dots"></div><div class="margin"></div>
 <div class="wrap"><div class="handle">@learnwithnoa</div>
-<div class="top"><img class="logo" src="nec-logo.png">{spark(Y,30,150,40)}{spark(P,30,600,20)}</div>
+<div class="top"><img class="logo" src="nec-logo.png"></div>
 <div class="tag">This week · {e(d.get("week"))} · on Zoom</div>
 <h1>{title}<span class="px"><i style="background:var(--l)"></i><i style="background:var(--p)"></i><i style="background:var(--b)"></i></span></h1>
 <div class="lead">{e(d.get("lead"))}</div>
@@ -103,7 +103,7 @@ def build(d):
 <div class="row"><div class="who">{miki}<div class="bub">Chile time ✨<br>join when you can,<br>no prep needed!</div>
 {spark(Y,34,-20,-24)}{spark(B,22,110,-10)}{spark(P,24,140,150)}</div>{note}</div></div>
 <div class="grain"></div>
-<div class="cta"><b>{e(d.get("cta") or "Want in? DM me 👋")}</b><span>{e(d.get("cta_sub") or "2 weeks free for new members")}</span></div>
+<div class="cta"><b>{e(d.get("cta") or "Reply CLUB to this story 👋").replace("CLUB","<i>CLUB</i>")}</b><span>{e(d.get("cta_sub") or "2 weeks free for new members")}</span></div>
 </body></html>"""
 
 
