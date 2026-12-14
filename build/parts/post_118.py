@@ -768,3 +768,9 @@ if 'id:"2026-1213-pspp"' not in s:
   ]},
 ''',1)
     open(p,"w",encoding="utf-8").write(s)
+if 'id:"2026-1214-holidays"' not in s:
+    s=s.replace(a,a+'''  {id:"2026-1214-holidays", aud:"club", date:"December 14, 2026", title:"Club holiday schedule", items:[
+    ["🗓️","Holiday schedule on the club calendar","Mon Dec 21 is the 🎅 Secret Santa reveal party, Tue Dec 22 is a 🎬 Movie Night (8pm), and Wed Dec 23 is Wildcard Wednesday. No class on Fri Dec 25, Wed Dec 30 or Fri Jan 1: the week of Dec 28 is just Monday. Regular classes come back the week of Jan 4."]
+  ]},
+''',1)
+    open(p,"w",encoding="utf-8").write(s)

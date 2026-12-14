@@ -6486,6 +6486,9 @@ document.addEventListener("click",e=>{ if(e.target.closest("[data-welcome]")) op
 /* ---------------- what's new (changelog) ---------------- */
 // Add new entries at the TOP. The popup shows the newest entry once to returning students.
 const CHANGELOG=[
+  {id:"2026-1214-holidays", aud:"club", date:"December 14, 2026", title:"Club holiday schedule", items:[
+    ["🗓️","Holiday schedule on the club calendar","Mon Dec 21 is the 🎅 Secret Santa reveal party, Tue Dec 22 is a 🎬 Movie Night (8pm), and Wed Dec 23 is Wildcard Wednesday. No class on Fri Dec 25, Wed Dec 30 or Fri Jan 1: the week of Dec 28 is just Monday. Regular classes come back the week of Jan 4."]
+  ]},
   {id:"2026-1213-pspp", big:true, date:"December 13, 2026", title:"New in Practice: Past simple vs present perfect", items:[
     ["🔁","Past simple vs present perfect","I went or I've been? A new grammar module in Practice → Verb tenses: finished time vs up to now, experience → details, today/this week, just/already/yet, and the Spanish trap (vivo aquí hace 2 años → I've lived here for 2 years). 5 short stages + a ⭐ Advanced one."],
     ["📔","New toys for your buddy","Finish it to win a Photo album, and the ⭐ Advanced stage for a Picture frame."]
