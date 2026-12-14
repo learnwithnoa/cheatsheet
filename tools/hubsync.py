@@ -111,6 +111,8 @@ Usage:
   HUB_PASSWORD=... python3 hubsync.py link-new     link new Cheat Sheet accounts to hub students (email / full name); prints unsure ones
   HUB_PASSWORD=... python3 hubsync.py add-student '<json>'   a NEW private student, same as Private students → Add student (+ Add pack):
       {"name":"Matías Abadie","email":"x@gmail.com","level":"B1","schedule":"Mon 7:00pm","objective":"...","alwaysStd":false,"kind":"pack"|"trueque",
+       "res":["fabulang","simplified","tedideas"] (homework resources from the welcome email, shown on My coaching from day one: fabulang chatterbox simplified tedideas tedtalks slow),
+       "fabLevel":"B2" (Fabulang level, optional; else their level), "slowUrl":"<Slow English playlist>" (optional),
        "pack":{"size":12|36|72,"first":true,"paid":"full"|"half"|"pending","price":85000 (optional, else standard price, -15% if first),"deadline":"YYYY-MM-DD" (optional),"date":"YYYY-MM-DD" (payment date, optional)}}
       Private student only (never adds them to the club). Approves their Hibi sign-in (access list). Refuses if the email is already a student.
       Prints the new student id. They link to their page when they first sign in (or run link-new).
@@ -1342,6 +1344,14 @@ def main():
         st = {"id": sid, "name": name, "status": "active", "kind": kind, "email": d.get("email", "").strip(), "level": str(d.get("level") or "").strip(),
               "schedule": str(d.get("schedule") or "").strip(), "objective": str(d.get("objective") or "").strip(), "about": "", "zoomKey": name.split(" ")[0],
               "sheetId": "", "folderId": str(d.get("folderId") or ""), "boleta": "", "info": {}, "packs": [], "classes": [], "payments": [], "words": [], "other": [], "created": today_}
+        # Dec 14 2026 (Noa): the homework resources from the welcome email show on My coaching from day one
+        RES_OK = ("fabulang", "chatterbox", "simplified", "tedideas", "tedtalks", "slow")
+        if isinstance(d.get("res"), list):
+            st["res"] = [k for k in d["res"] if k in RES_OK]
+        if d.get("fabLevel"):
+            st["fabLevel"] = str(d["fabLevel"]).strip()
+        if d.get("slowUrl"):
+            st["slowUrl"] = str(d["slowUrl"]).strip()
         if d.get("alwaysStd"):
             st["alwaysStd"] = True
         pk = d.get("pack")
