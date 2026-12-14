@@ -27,3 +27,7 @@ html.rd #todayBox .today-word .td-top{display:none!important}
 html.rd .tw-nb{border-radius:0;border:2px solid var(--ink);box-shadow:2px 2px 0 var(--ink)}
 html.rd .tw-nb:not(:disabled):active{transform:translate(1px,1px);box-shadow:1px 1px 0 var(--ink)}
 html.rd .tw-nb:disabled{box-shadow:none;border-color:var(--line)}
+/* Dec 14 2026 (Noa): Word of the day had 32px between its title bar and the word; the other Home cards have 12px. Same now. */
+html.rd #todayBox > .rd-cbar{margin-bottom:-4px}
+html.rd #todayBox .today-word{padding-top:0}
+html.rd #todayBox .today-word .tw-row{margin-top:0}
