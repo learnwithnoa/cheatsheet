@@ -1506,3 +1506,19 @@ html.rd .pr-tile[data-pr="flash"]:hover{background-color:var(--fc-paper)!importa
 /* A: stack of white index cards */
 html.rd .pr-tile[data-pr="flash"]{transform:none;box-shadow:5px 5px 0 -1px #f3f0e6,5px 5px 0 0 #b9b3a3,10px 10px 0 -1px #ece8dc,10px 10px 0 0 #b9b3a3!important}
 html.rd .pr-tile[data-pr="flash"]:hover{transform:rotate(-1.5deg) translateY(-3px)}
+/* Dec 14 2026 (sweep): the "Swipe the table →" hint was too quiet on phones: now a pop-colour tag on the table's top-right corner + a stronger fade on the cut-off edge */
+html.rd .tbl-hint{display:table;margin:0 0 -1px auto;padding:4px 9px;background:var(--pop);color:var(--pop-ink,#1a1a1a);border:1.5px solid var(--ink);border-bottom:0;font:700 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;position:relative;z-index:1}
+html.rd .tbl-hint[hidden]{display:none}
+html.rd .tbl-wrap.tbl-more{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 70px),rgba(0,0,0,.12));mask-image:linear-gradient(90deg,#000 calc(100% - 70px),rgba(0,0,0,.12))}
+@media (prefers-reduced-motion:no-preference){html.rd .tbl-hint:not([hidden]){animation:rdNudge 1.6s ease-in-out 3}}
+@keyframes rdNudge{0%,100%{transform:translateX(0)}50%{transform:translateX(5px)}}
+/* Dec 14 2026 (sweep): on phones the pocket pet still sat on the ends of lines. While you scroll it now slides mostly off the edge (instead of only fading),
+   and pages get extra space at the bottom so the last lines can always be scrolled up above it */
+@media (max-width:600px){
+ html.rd .bd{transition:transform .3s ease}
+ html.rd.rd-scrl .rd-tama{opacity:.5}
+ html.rd.rd-scrl .bd:not(.at-bl):not(.at-ml){transform:translateX(62%)}
+ html.rd.rd-scrl .bd.at-bl,html.rd.rd-scrl .bd.at-ml{transform:translateX(-62%)}
+ html.rd main{padding-bottom:calc(var(--rd-mainpb,0px) + 96px)!important}
+}
+@media (max-width:600px) and (prefers-reduced-motion:reduce){html.rd .bd{transition:none}}

@@ -742,7 +742,7 @@
     const board=all.map(x=>({x,pt:points(x.id,m)})).sort((a,b)=>b.pt-a.pt);
     const postsM=(POSTS||[]).filter(p=>new Date(p.at).toISOString().slice(0,7)===m).length, comM=all.reduce((n,x)=>n+((((x.prof||{}).mo||{})[m]||{}).comments|0),0);
     const thisW=wk(0,0)[0], lastW=wk(-1,-1)[0], came=w=>all.filter(x=>((((STATS||{})[x.id]||{}).weeks)||[]).includes(w)).length;
-    const soon=[]; for(const k of ["dm","digest","courses","join"]){ try{ soon.push([k,(await votes("soon_"+k,true)).length]); }catch(e){} }
+    const soon=[]; for(const k of ["dm","digest","courses"]){ try{ soon.push([k,(await votes("soon_"+k,true)).length]); }catch(e){} }
     const nm=x=>`<button type="button" class="cs-nameb" data-prof="${esc(x.id)}" data-pname="${esc(x.name||"")}">${esc(x.name||"(no name)")}</button>`;
     el.innerHTML=`<p class="cl-mintro">Only you see this tab.</p>
       <div class="cl-istats"><div><b>${all.length}</b><span>members with the Club page</span></div><div><b>${all.length-never.length}</b><span>opened it</span></div><div><b>${postsM}</b><span>posts this month</span></div><div><b>${comM}</b><span>comments this month</span></div><div><b>${came(lastW)}</b><span>came to class last week</span></div><div><b>${came(thisW)}</b><span>this week so far</span></div></div>

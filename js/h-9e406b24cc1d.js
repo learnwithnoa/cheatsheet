@@ -6518,6 +6518,10 @@ document.addEventListener("click",e=>{ if(e.target.closest("[data-welcome]")) op
 /* ---------------- what's new (changelog) ---------------- */
 // Add new entries at the TOP. The popup shows the newest entry once to returning students.
 const CHANGELOG=[
+  {id:"2026-1214-sweep", date:"December 14, 2026", title:"Small fixes on phones", items:[
+    ["↔️","Wide tables","Tables that are wider than your phone now show a yellow <b>Swipe the table →</b> tag, so you know there's more to the right.",""],
+    ["🥚","Your pocket pet moves out of the way","On phones, your buddy slides to the edge while you scroll, and there's extra space at the bottom of each page so it never covers the last lines.",""]
+  ]},
   {id:"2026-1214-holidays", aud:"club", date:"December 14, 2026", title:"Club holiday schedule", items:[
     ["🗓️","Holiday schedule on the club calendar","Mon Dec 21 is the 🎅 Secret Santa reveal party, Tue Dec 22 is a 🎬 Movie Night (8pm), and Wed Dec 23 is Wildcard Wednesday. No class on Fri Dec 25, Wed Dec 30 or Fri Jan 1: the week of Dec 28 is just Monday. Regular classes come back the week of Jan 4."]
   ]},

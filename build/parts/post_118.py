@@ -781,4 +781,10 @@ if 'id:"2026-1214-holidays"' not in s:
     ["🗓️","Holiday schedule on the club calendar","Mon Dec 21 is the 🎅 Secret Santa reveal party, Tue Dec 22 is a 🎬 Movie Night (8pm), and Wed Dec 23 is Wildcard Wednesday. No class on Fri Dec 25, Wed Dec 30 or Fri Jan 1: the week of Dec 28 is just Monday. Regular classes come back the week of Jan 4."]
   ]},
 ''',1)
+if 'id:"2026-1214-sweep"' not in s:
+    s=s.replace(a,a+'''  {id:"2026-1214-sweep", date:"December 14, 2026", title:"Small fixes on phones", items:[
+    ["↔️","Wide tables","Tables that are wider than your phone now show a yellow <b>Swipe the table →</b> tag, so you know there's more to the right.",""],
+    ["🥚","Your pocket pet moves out of the way","On phones, your buddy slides to the edge while you scroll, and there's extra space at the bottom of each page so it never covers the last lines.",""]
+  ]},
+''',1)
     open(p,"w",encoding="utf-8").write(s)
