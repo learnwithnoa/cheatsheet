@@ -955,6 +955,12 @@ def main():
                                  "host": _txt(x.get("host"), 60), "desc": _txt(x.get("desc"), 300), "zoom": _url(x.get("zoom"))} for x in d["schedule"]]
         if "links" in d:
             info["links"] = [{"ico": _txt(x.get("ico"), 8), "title": _txt(x.get("title"), 80), "url": _url(x.get("url")), "note": _txt(x.get("note"), 200)} for x in d["links"] if _url(x.get("url"))]
+        if "off" in d:  # cancelled dates (holidays) for weeks that don't have a post yet: the club calendar skips them (Dec 14 2026)
+            info["off"] = sorted({_txt(x, 10) for x in d["off"] if re.match(r"^\d{4}-\d\d-\d\d$", str(x))})
+        if "extra" in d:  # one-off classes on the club calendar before their week's post exists (e.g. a Tuesday Movie Night)
+            info["extra"] = [{"date": _txt(x.get("date"), 10), "time": _txt(x.get("time") or "20:00", 5), "dur": int(x.get("dur") or 90), "ico": _txt(x.get("ico"), 8),
+                              "name": _txt(x.get("name"), 80), "title": _txt(x.get("title"), 120), "desc": _txt(x.get("desc"), 300), "zoom": _url(x.get("zoom"))}
+                             for x in d["extra"] if re.match(r"^\d{4}-\d\d-\d\d$", str(x.get("date") or ""))]
         if "rules" in d:  # club guidelines shown to members (welcome card + Schedule & links)
             info["rules"] = [_txt(x, 200) for x in d["rules"] if _txt(x, 200)][:10]
         feed["info"] = info; m["clubFeed"] = feed

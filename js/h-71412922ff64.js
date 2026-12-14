@@ -254,7 +254,11 @@
   function eventsIn(f,y,m){ const ev=[], ps=posts(f), info=f.info||{}, covered=new Set();
     ps.forEach(p=>{ const at=weekDates(p.week); for(let i=0;i<7;i++) covered.add(at(i)); classesOf(f,p).forEach(c=>{ const d=new Date(c.date+"T12:00:00"); if(d.getFullYear()===y&&d.getMonth()===m) ev.push(Object.assign({},c,{post:p})); }); });
     const days=new Date(y,m+1,0).getDate();
+    /* Dec 14 2026 (Noa): weeks without a post yet follow the schedule, minus info.off (cancelled dates, e.g. holidays) plus info.extra (one-off classes like a Tuesday Movie Night) */
+    const off=new Set(info.off||[]);
     for(let i=1;i<=days;i++){ const d=new Date(y,m,i), iso=isoD(d); if(covered.has(iso)) continue;
+      (info.extra||[]).filter(x=>x.date===iso).forEach(x=>{ const start=chileAt(iso,x.time||"20:00"); ev.push(Object.assign({},x,{date:iso,start,end:new Date(start.getTime()+(x.dur||90)*60000),title:x.title||"",teaser:x.desc||""})); });
+      if(off.has(iso)) continue;
       (info.schedule||[]).filter(s=>s.wd===d.getDay()).forEach(s=>{ const start=chileAt(iso,s.time||"20:00"); ev.push(Object.assign({},s,{date:iso,start,end:new Date(start.getTime()+(s.dur||90)*60000),title:"",teaser:s.desc||""})); }); }
     const recs=recList(f); ev.forEach(e=>{ e.rec=recs.find(r=>r.date===e.date&&(r.c.name===e.name||r.x.wd===e.wd)); });
     return ev.sort((a,b)=>a.start-b.start); }
