@@ -125,6 +125,7 @@ MAP json (English Map from Session Zero; TO the student, "you"; short lines; nev
    "goal":"their real goal in a few words",
    "routine":[{"k":"Read","v":"Fabulang A2 story","url":"https://fabulang.com"},{"k":"Listen","v":"..."},{"k":"Words","v":"..."},{"k":"Watch","v":"..."}],
    "how":"pack / schedule line", "dayone":"this class is your day one...",
+   "from":"From your kickoff" (optional, default "From Session Zero"), "first":"Juan Pablo" (optional name to greet, default first word of the name),
    "reviews":["2026-12-09","2027-02-09"]}   check-in dates: Noa gets a reminder in Private students 3 days before each.
 
 LESSON json (TO the student, "you", at their level; **bold** and *italic* work; never private things):
@@ -1697,7 +1698,7 @@ def main():
         s.setdefault("guides", []).append(g); save(tok, tu, s); print("ok"); return
     if cmd == "set-map":
         old = s.get("map") or {}
-        m = {k: data.get(k) for k in ("date", "level", "where", "power", "focus", "route", "goal", "routine", "how", "dayone", "reviews") if data.get(k) not in (None, "", [])}
+        m = {k: data.get(k) for k in ("date", "level", "where", "power", "focus", "route", "goal", "routine", "how", "dayone", "reviews", "from", "first") if data.get(k) not in (None, "", [])}
         m["focus"] = (m.get("focus") or [])[:3]
         m["reviewed"] = [d for d in old.get("reviewed", []) if d in (m.get("reviews") or [])]
         s["map"] = m; save(tok, tu, s)

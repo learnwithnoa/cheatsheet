@@ -40,12 +40,12 @@
   try{ const sp=new URLSearchParams(location.search); if(sp.has("map")){ sessionStorage.setItem(MAP_P,"1"); sp.delete("map"); const q=sp.toString(); history.replaceState(null,"",location.pathname+(q?"?"+q:"")+"#coaching"); } }catch(e){}  /* keeps ?viewas= (Noa's "🗺️ English Map" link) */
   const LV=["A1","A2","B1","B2","C1","C2"];
   const MODNM={prs:"Present simple",th:"There is / there are",ps:"Past simple",pp:"Present perfect",ing:"Verb + -ing",cou:"Could vs was able to",iq:"Indirect questions",fut:"Talking about the future",pcc:"Past continuous vs present perfect continuous",get:"The verb get",wo:"Word order and object pronouns",int:"Job interviews",ed:"-ed endings",sa:"Short answers",art:"Articles: a, an, the",cond:"Conditionals",pspp:"Past simple vs present perfect"};
-  function mapHTML(v){ const m=v.map||{}, lv=String(m.level||v.level||"").toUpperCase().match(/[ABC][12]/), cur=lv?lv[0]:"", first=(v.name||"").split(" ")[0];
+  function mapHTML(v){ const m=v.map||{}, lv=String(m.level||v.level||"").toUpperCase().match(/[ABC][12]/), cur=lv?lv[0]:"", first=m.first||(v.name||"").split(" ")[0];
     const nextRev=(m.reviews||[]).filter(d=>!(m.reviewed||[]).includes(d)).sort()[0];
     const route=(m.route||[]).slice(0,4);
     const RICO={read:"📖",listen:"🎧",words:"📝",watch:"🎬",speak:"🗣️",write:"✍️"};
     return `<div class="em" id="emView"><button type="button" class="ch-tab lx-back" data-mapback="1">← Back to My coaching</button>
-    <header class="em-hd"><div><div class="em-k">Your English Map</div><h2>${esc(first)}, here's where you are and where we're going</h2>${m.date?`<p class="em-sub">From Session Zero · ${esc(fd(m.date))}</p>`:""}</div>
+    <header class="em-hd"><div><div class="em-k">Your English Map</div><h2>${esc(first)}, here's where you are and where we're going</h2>${m.date?`<p class="em-sub">${esc(m.from||"From Session Zero")} · ${esc(fd(m.date))}</p>`:""}</div>
       ${cur?`<div class="em-lv" role="img" aria-label="Your level: ${cur}">${LV.map(l=>`<span class="${l===cur?"on":LV.indexOf(l)<LV.indexOf(cur)?"past":""}">${l}${l===cur?"<i>you</i>":""}</span>`).join("")}</div>`:""}</header>
     ${m.where?`<section class="em-sec"><h3>📍 Where you are now</h3><p>${md(m.where)}</p></section>`:""}
     ${m.power?`<section class="em-sec em-power"><h3>⭐ Your superpower: ${esc(m.power.title||"")}</h3>${m.power.quote?`<blockquote>“${esc(m.power.quote)}”</blockquote>`:""}${m.power.note?`<p>${md(m.power.note)}</p>`:""}</section>`:""}
