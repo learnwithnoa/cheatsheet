@@ -894,11 +894,11 @@ else {
   (async()=>{
     let w=cached&&cached.w||null,t=cached&&cached.t||null;
     if(!w||!t){ try{ const b=await (await fetch("daily-bank.json")).json(); window.__csDailyBank=b; w=w||b.w[today]||null; t=t||b.t[today]||null; }catch(e){} }
-    if(w||t){ show(w,t); keep(w,t); }
+    if(w||t){ if(!box.classList.contains("tw-past")) show(w,t); keep(w,t); }
     let sw=null,st=null;
     try{ sw=await sheetRow("Words","B,C,D,E"); }catch(e){}
     try{ const r=await sheetRow("Thoughts","B"); st=r[0]; }catch(e){}
-    if(sw&&sw[0]&&!same(sw,w)){ w=sw; show(w,null); keep(w,null); }
+    if(sw&&sw[0]&&!same(sw,w)){ w=sw; if(!box.classList.contains("tw-past")) show(w,null); keep(w,null); }
     if(st&&st!==t){ t=st; show(null,t); keep(null,t); }
     if(!w) show(WOTD[day%WOTD.length],null);
     if(!t) show(null,THOUGHTS[day%THOUGHTS.length]);
@@ -917,6 +917,26 @@ svb.addEventListener("click",()=>{
   if(cur) addWord(cur[0],cur[1],cur[2]); setTimeout(savedMark,50); });
 savedMark(); setTimeout(savedMark,1500); setTimeout(savedMark,5000); setInterval(savedMark,15000);
 window.addEventListener("storage",e=>{ if(e.key==="ncs-words") savedMark(); });
+/* Dec 14 2026 (Noa): browse previous words of the day with ‹ › arrows on the card (like Coming up), last 30 days */
+(function(){
+  const bk=document.getElementById("twBack"), fw=document.getElementById("twFwd"), dl=document.getElementById("tdDate"); if(!bk||!fw||!dl) return;
+  const MAX=30; let off=0, todayCur=null;
+  const iso=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+  const dayAt=o=>{ const d=new Date(now.getFullYear(),now.getMonth(),now.getDate()-o,12); return d; };
+  async function bankW(){ if(!window.__csDailyBank){ try{ window.__csDailyBank=await (await fetch("daily-bank.json")).json(); }catch(e){} } return window.__csDailyBank&&window.__csDailyBank.w||{}; }
+  function label(){ const d=dayAt(off); dl.textContent=off===0?"Today · "+d.toLocaleDateString("en-US",{month:"short",day:"numeric"}):d.toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric"});
+    fw.disabled=off===0; box.classList.toggle("tw-past",off>0); }
+  async function go(o){
+    if(off===0) todayCur=cur;
+    const W=await bankW(); const d=iso(dayAt(o)); let w=o===0?todayCur:W[d];
+    if(!w&&o>0){ bk.disabled=true; return; }
+    off=o; if(w){ cur=null; show(w,null); } label();
+    bk.disabled=off>=MAX||!W[iso(dayAt(off+1))];
+    if(typeof savedMark==="function") savedMark();
+  }
+  bk.addEventListener("click",()=>go(off+1)); fw.addEventListener("click",()=>{ if(off>0) go(off-1); });
+  label();
+})();
 })();
 
 (function(){ const s=document.getElementById("wSort"); if(!s) return; s.value=wSortMode; s.addEventListener("change",()=>{ wSortMode=s.value; renderWords(); });
@@ -4896,7 +4916,7 @@ Since I joined the company, I ___ two promotions. (get)|have got/have gotten/'ve
     const box=$("vsetArea"), v=VSET[vsCur]; if(!box||!v) return; const o=vprog()[v.id]||{}, have=haveW();
     const ttl=$("vsetTitle"); if(ttl) ttl.innerHTML=v.ico+" <em>"+esc(v.t)+"</em>";
     const saveBtn=i=>{ const it=v.items[i], on=have.has(it.w.toLowerCase()); return '<button class="swap" type="button" data-vsave="'+i+'"'+(on?" disabled":"")+'>'+(on?"✓ In My notebook":"+ Save to My notebook")+'</button>'; };
-    const top='<div class="card vs-top"><div><b>'+v.items.length+' words</b> · '+stars(o.s|0)+(o.b!=null?' <span class="muted">best '+o.b+'/10</span>':"")+'</div><div class="note-actions"><button class="pill-btn pill-green" type="button" data-vqstart="'+v.id+'">✏️ Quiz · 10 questions</button>'+(vsMode==="cards"?'<button class="swap" type="button" data-vlist>☰ See the list</button>':'<button class="swap" type="button" data-vlearn="'+v.id+'">🃏 Flashcards</button>')+'</div></div>';
+    const top='<div class="card vs-top"><div><b>'+v.items.length+' words</b> · '+stars(o.s|0)+(o.b!=null?' <span class="muted">best '+o.b+'/10</span>':"")+'</div><div class="note-actions"><button class="pill-btn pill-green" type="button" data-vqstart="'+v.id+'">✏️ Quiz · 10 questions</button>'+(vsMode==="cards"?'<button class="swap" type="button" data-vlist>☰ See the list</button>':'<button class="swap" type="button" data-vlearn="'+v.id+'">🗂️ Flashcards</button>')+'</div></div>';
     if(vsMode==="cards"){
       const it=v.items[vsI];
       box.innerHTML=top+'<div class="card vs-card"><div class="quiz-top"><span class="tag">Flashcards</span><span class="count">'+(vsI+1)+' / '+v.items.length+'</span></div>'+
@@ -6499,8 +6519,10 @@ const CHANGELOG=[
   {id:"2026-1214-holidays", aud:"club", date:"December 14, 2026", title:"Club holiday schedule", items:[
     ["🗓️","Holiday schedule on the club calendar","Mon Dec 21 is the 🎅 Secret Santa reveal party, Tue Dec 22 is a 🎬 Movie Night (8pm), and Wed Dec 23 is Wildcard Wednesday. No class on Fri Dec 25, Wed Dec 30 or Fri Jan 1: the week of Dec 28 is just Monday. Regular classes come back the week of Jan 4."]
   ]},
-  {id:"2026-1214-wotd", date:"December 14, 2026", title:"Word of the day fix", items:[
-    ["📖","One word a day","The Word of the day no longer changes when you restart your computer: you get the same word all day. Thanks, Laura!","notes"]
+  {id:"2026-1214-wotd", date:"December 14, 2026", title:"Word of the day: one word a day + previous words", items:[
+    ["📖","One word a day","The Word of the day no longer changes when you restart your computer: you get the same word all day. Thanks, Laura!","notes"],
+    ["📅","Previous words","Missed one? Use the <b>‹ ›</b> arrows on the Word of the day card to see the words from the last 30 days, and save any of them to My notebook.","notes"],
+    ["🗂️","New look for Flashcards","In <b>Practice → Your words</b>, the Flashcards tile now looks like a real stack of index cards.","quiz"]
   ]},
   {id:"2026-1213-pspp", big:true, date:"December 13, 2026", title:"New in Practice: Past simple vs present perfect", items:[
     ["🔁","Past simple vs present perfect","I went or I've been? A new grammar module in Practice → Verb tenses: finished time vs up to now, experience → details, today/this week, just/already/yet, and the Spanish trap (vivo aquí hace 2 años → I've lived here for 2 years). 5 short stages + a ⭐ Advanced one."],
@@ -7070,7 +7092,7 @@ const CHANGELOG=[
     ["🌈","A third look","tap the theme button at the top (next to Music) to switch between dark, light and a bright rainbow <b>Unicorn</b> mode.",null]
   ]},
   {id:"2026-today", date:"October 29, 2026", title:"Something new every day ☀️", items:[
-    ["📖","Word of the day","a useful word or expression on your Home page every day, with an example. Tap <b>+ Save to My notebook</b> to keep it.","notes"],
+    ["📖","Word of the day","a useful word or expression on your Home page every day, with an example. Tap <b>+ Save to My notebook</b> to keep it, and use the <b>‹ ›</b> arrows to see the words you missed.","notes"],
     ["🌱","Thought for today","a short daily reminder about patience, progress and learning at your own pace.","notes"],
     ["⇄","Translator, pinned","it now sits in the green menu with Home, My class notes and My words.","translate"]
   ]},

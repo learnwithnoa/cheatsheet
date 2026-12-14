@@ -17,7 +17,7 @@
     const box=document.getElementById("irrHub"); if(!box) return; const vs=verbs(), k=vs.filter(known).length, rv=toReview().length;
     box.innerHTML=`<div class="irr-sets">${[["ess","⭐ Essential ("+ESS.length+")"],["all","🔁 All ("+V.length+")"]].map(([id,l])=>`<button type="button" class="chip" data-irrset="${id}" aria-pressed="${set===id}">${l}</button>`).join("")}</div>
       <div class="irr-prog"><span>You know <b>${k}</b> of ${vs.length}</span><span class="irr-bar"><i style="width:${Math.round(100*k/vs.length)}%"></i></span>${rv?`<span>📌 ${rv} to review</span>`:""}</div>
-      <div class="irr-modes">${[["cards","🃏 Flashcards","learn them"],["quiz","✏️ Quiz","10 questions"],["write","⌨️ Writing drill","type both forms"],["review","📌 Review",rv?rv+" you missed":"nothing yet"]].map(([id,t,sub])=>`<button type="button" class="irr-mode" data-irrmode="${id}" aria-pressed="${mode===id}"${id==="review"&&!rv?" disabled":""}><b>${t}</b><small>${sub}</small></button>`).join("")}</div>`;
+      <div class="irr-modes">${[["cards","🗂️ Flashcards","learn them"],["quiz","✏️ Quiz","10 questions"],["write","⌨️ Writing drill","type both forms"],["review","📌 Review",rv?rv+" you missed":"nothing yet"]].map(([id,t,sub])=>`<button type="button" class="irr-mode" data-irrmode="${id}" aria-pressed="${mode===id}"${id==="review"&&!rv?" disabled":""}><b>${t}</b><small>${sub}</small></button>`).join("")}</div>`;
   }
   const area=()=>document.getElementById("irrArea");
   function start(m){
@@ -32,7 +32,7 @@
       a.innerHTML=`<div class="card irr-done"><b>${mode==="review"?"Review done":"Deck done"} 🎉</b><p>You knew <b>${tally.k}</b> of ${tally.k+tally.m}.</p><div class="note-actions" style="justify-content:center">${rv?`<button type="button" class="pill-btn pill-green" data-irrgo="review">📌 Review the ${rv} you missed</button>`:""}<button type="button" class="swap" data-irrgo="${mode}">↻ Again (new order)</button></div></div>`;
       if(tally.k+tally.m>=5) document.dispatchEvent(new CustomEvent("cs-irrround")); hub(); return; }
     const v=BY[deck[di]], st=rec()[v[0]]||{};
-    a.innerHTML=`<div class="card"><div class="irr-row"><span class="tag">${mode==="review"?"📌 Review":"🃏 Flashcards · "+(set==="all"?"all verbs":"essential")}</span><span class="count">${di+1} / ${deck.length}</span></div>
+    a.innerHTML=`<div class="card"><div class="irr-row"><span class="tag">${mode==="review"?"📌 Review":"🗂️ Flashcards · "+(set==="all"?"all verbs":"essential")}</span><span class="count">${di+1} / ${deck.length}</span></div>
       ${window.__fcHow?window.__fcHow("irr"):""}<button type="button" class="irr-card" data-irrflip>${flip?`<span class="w">${esc(v[0])}</span><span class="f">${esc(v[1])} · ${esc(v[2])}</span><span class="es">${esc(v[3])}</span>`:`<span class="w">${esc(v[0])}</span><span class="es">${esc(v[3])}</span><span class="h">Past simple and past participle? Tap to check</span>`}</button>
       ${flip?`<div class="fc-answer"><button class="fc-no" type="button" data-irrans="0">✗ Didn't know</button><button class="fc-yes" type="button" data-irrans="1">✓ I knew it</button></div>`:""}
       <div class="irr-row"><button type="button" class="swap" data-irrsay="${esc(v[0]+", "+sp(v[1]).join(" or ")+", "+sp(v[2]).join(" or "))}" aria-label="Listen">🔊 Listen</button><span class="fc-stats" style="margin:0">${known(v[0])?"✓ you know this one":st.m?"📌 one to review":""}</span><button type="button" class="swap" data-irrskip>Skip →</button></div></div>`;

@@ -121,11 +121,11 @@ else {
   (async()=>{
     let w=cached&&cached.w||null,t=cached&&cached.t||null;
     if(!w||!t){ try{ const b=await (await fetch("daily-bank.json")).json(); window.__csDailyBank=b; w=w||b.w[today]||null; t=t||b.t[today]||null; }catch(e){} }
-    if(w||t){ show(w,t); keep(w,t); }
+    if(w||t){ if(!box.classList.contains("tw-past")) show(w,t); keep(w,t); }
     let sw=null,st=null;
     try{ sw=await sheetRow("Words","B,C,D,E"); }catch(e){}
     try{ const r=await sheetRow("Thoughts","B"); st=r[0]; }catch(e){}
-    if(sw&&sw[0]&&!same(sw,w)){ w=sw; show(w,null); keep(w,null); }
+    if(sw&&sw[0]&&!same(sw,w)){ w=sw; if(!box.classList.contains("tw-past")) show(w,null); keep(w,null); }
     if(st&&st!==t){ t=st; show(null,t); keep(null,t); }
     if(!w) show(WOTD[day%WOTD.length],null);
     if(!t) show(null,THOUGHTS[day%THOUGHTS.length]);
@@ -144,5 +144,25 @@ svb.addEventListener("click",()=>{
   if(cur) addWord(cur[0],cur[1],cur[2]); setTimeout(savedMark,50); });
 savedMark(); setTimeout(savedMark,1500); setTimeout(savedMark,5000); setInterval(savedMark,15000);
 window.addEventListener("storage",e=>{ if(e.key==="ncs-words") savedMark(); });
+/* Dec 14 2026 (Noa): browse previous words of the day with ‹ › arrows on the card (like Coming up), last 30 days */
+(function(){
+  const bk=document.getElementById("twBack"), fw=document.getElementById("twFwd"), dl=document.getElementById("tdDate"); if(!bk||!fw||!dl) return;
+  const MAX=30; let off=0, todayCur=null;
+  const iso=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+  const dayAt=o=>{ const d=new Date(now.getFullYear(),now.getMonth(),now.getDate()-o,12); return d; };
+  async function bankW(){ if(!window.__csDailyBank){ try{ window.__csDailyBank=await (await fetch("daily-bank.json")).json(); }catch(e){} } return window.__csDailyBank&&window.__csDailyBank.w||{}; }
+  function label(){ const d=dayAt(off); dl.textContent=off===0?"Today · "+d.toLocaleDateString("en-US",{month:"short",day:"numeric"}):d.toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric"});
+    fw.disabled=off===0; box.classList.toggle("tw-past",off>0); }
+  async function go(o){
+    if(off===0) todayCur=cur;
+    const W=await bankW(); const d=iso(dayAt(o)); let w=o===0?todayCur:W[d];
+    if(!w&&o>0){ bk.disabled=true; return; }
+    off=o; if(w){ cur=null; show(w,null); } label();
+    bk.disabled=off>=MAX||!W[iso(dayAt(off+1))];
+    if(typeof savedMark==="function") savedMark();
+  }
+  bk.addEventListener("click",()=>go(off+1)); fw.addEventListener("click",()=>{ if(off>0) go(off-1); });
+  label();
+})();
 })();
 

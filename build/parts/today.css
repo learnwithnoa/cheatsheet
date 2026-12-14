@@ -15,3 +15,12 @@
 .tt{margin:6px 0 0;font-family:var(--display);font-size:21px;line-height:1.35;color:var(--ink)}
 .tw-watch{font-size:14px;color:var(--ink);background:color-mix(in srgb,#F5B800 14%,var(--surface));border-left:3px solid #E0A100;border-radius:0 8px 8px 0;padding:6px 10px}
 .tw-watch::before{content:"⚠ Watch out: ";font-weight:800}
+
+.tw-nav{display:inline-flex;align-items:center;gap:8px;margin-left:auto}
+.tw-nb{width:30px;height:30px;display:inline-grid;place-items:center;font:700 18px/1 var(--body);color:var(--ink);background:var(--surface);border:1.5px solid var(--line);cursor:pointer;padding:0;border-radius:6px}
+.tw-nb:disabled{opacity:.35;cursor:default}
+.tw-day{min-width:118px;text-align:center;white-space:nowrap}
+.tw-past .tw-day{font-weight:800;color:var(--ink)}
+html.rd .tw-nb{border-radius:0;border:2px solid var(--ink);box-shadow:2px 2px 0 var(--ink)}
+html.rd .tw-nb:not(:disabled):active{transform:translate(1px,1px);box-shadow:1px 1px 0 var(--ink)}
+html.rd .tw-nb:disabled{box-shadow:none;border-color:var(--line)}
