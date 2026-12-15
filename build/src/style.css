@@ -2272,14 +2272,14 @@ nav.side .tr-ico{display:inline-flex;align-items:center;justify-content:center;h
 .esp-more .linklike{all:unset;cursor:pointer;color:var(--c-sky,#4F9DF0);font-weight:700;text-decoration:underline;text-underline-offset:2px}
 
 /* 🖨️ Print or save as PDF button on module pages (062-print-module.js): same small pill as 💡 Recommend, side by side */
-#v-quiz .ps-head{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px}
+#v-quiz .ps-head{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;margin-bottom:16px}
 #v-quiz .ps-head h1{margin-right:auto}
 #v-quiz .ps-head .star-btn{margin:0;float:none}
 #v-quiz .ps-head .ps-recbtn{order:3}
 .prt-btn[hidden]{display:none}
 .prt-btn span:first-child{color:inherit}
 #v-quiz .prt-btn .star-txt{display:inline!important}
-@media (max-width:640px){#v-quiz .ps-head{margin-bottom:14px}#v-quiz .ps-head h1{flex-basis:100%;margin-bottom:2px}}
+@media (max-width:640px){#v-quiz .ps-head h1{flex-basis:100%;margin-bottom:2px}}
 
 /* 🌈 part of speech colors (063-pos-colors.js): same rainbow as the Library / podcast word cards */
 [data-pk="noun"]{--pk:#EF4444}[data-pk="verb"]{--pk:#F97316}[data-pk="phrasal"]{--pk:#D4A106}[data-pk="adj"]{--pk:#22C55E}[data-pk="adv"]{--pk:#06B6D4}[data-pk="expr"]{--pk:#6366F1}[data-pk="slang"]{--pk:#A855F7}[data-pk="other"]{--pk:#94A3B8}
