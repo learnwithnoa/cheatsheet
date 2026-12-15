@@ -571,6 +571,14 @@ function publishAll() { S.forEach(s => publish(s)); }
 /* sheet words → the student's "My words" on Hibi (once each; if they delete one, it stays deleted) */
 const nw = x => normName(x).replace(/ /g, "");
 async function pushSheetWords(s) {
+  /* Dec 14 2026: words that reached this student's notebook by mistake (e.g. another student's sheet): the helper lists them in s.removeWords,
+     this page (the only one allowed to edit a student's notebook) takes them out once, only cards still marked as auto-added from a sheet */
+  if (s.uid && Array.isArray(s.removeWords) && s.removeWords.length) {
+    const rm = new Set(s.removeWords.map(nw)), cur = appWords[s.id] || [];
+    const keep = cur.filter(w => !(w && w.src === "sheet" && rm.has(nw(w.w || ""))));
+    if (keep.length !== cur.length) await setDoc(doc(db, "users", s.uid, "data", "ncs-words"), { json: JSON.stringify(keep), deleted: false, at: serverTimestamp() });
+    appWords[s.id] = keep; delete s.removeWords; save(s, true);
+  }
   if (!s.uid || !s.words.length) return;
   const have = new Set((appWords[s.id] || []).map(w => nw(w.w))), done = new Set((s.pushedWords || []).map(nw));
   const add = s.words.filter(w => w.w && !have.has(nw(w.w)) && !done.has(nw(w.w)));

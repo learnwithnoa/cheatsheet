@@ -20,7 +20,7 @@ Usage:
   HUB_PASSWORD=... python3 hubsync.py set-zrecs <id> '[{"date","url":<Zoom share_url>,"until":<auto_delete_date>,"min":<duration>}]'   their class recordings on My coaching
   HUB_PASSWORD=... python3 hubsync.py stoic-add '{"d":"YYYY-MM-DD","title":..,"idea":..,"todo":..}'   Daily Stoic line on Noa's Home (and members' Home if they turn it on in Settings)
   HUB_PASSWORD=... python3 hubsync.py set-meta '<json>'                e.g. {"upcoming":[{"start":ISO,"student":id,"name":..,"zoom":"https://us06web.zoom.us/j/…"}]}
-  HUB_PASSWORD=... python3 hubsync.py add-words <student-id> '[{"w":"word","tr":"meaning","ex":"example"}, ...]'   (skips words already there)
+  HUB_PASSWORD=... python3 hubsync.py add-words <student-id> '[{"w":"word","tr":"meaning","ex":"example"}, ...]'   (skips words already there and the sheet's example rows Leverage/Drawbacks; refuses a batch that is mostly another student's words, add --force to override)
   HUB_PASSWORD=... python3 hubsync.py club <student-id> on|off   (on = private + club member, sits in the middle of the park)
   HUB_PASSWORD=... python3 hubsync.py recommend '{"hub":"laura","name":"Laura Porcile","mod":"pp","stage":6,"title":"Present perfect or past simple?","why":"said 'I have seen it yesterday' twice","from":"private class Nov 9","imp":2}'
       imp = how much it gets in the way (1 small slip, 2 common mistake, 3 blocks understanding). The same tip again (same student + module/page/pack) adds +1 to its count instead of a new tip.
@@ -1828,6 +1828,21 @@ def main():
         save(tok, tu, s); print("ok"); return
     if cmd == "add-words":
         have = {norm_name(w.get("w", "")).replace(" ", "") for w in s.get("words", [])}
+        # Dec 14 2026 (Noa): Pascal's whole word list once landed in Noelia's notebook. Guard: if most of the NEW words in this batch
+        # already belong to ONE other student, it's almost surely the wrong student's sheet: refuse (add --force as the last argument if it's really right).
+        # Also skip the 2 example rows every English Journey sheet starts with.
+        TEMPLATE = {"leverage", "drawbacks"}
+        data = [w for w in data if norm_name(w.get("w", "")).split(" (")[0].split("(")[0].strip() not in TEMPLATE]
+        fresh = {norm_name(w.get("w", "")).replace(" ", "") for w in data} - have - {""}
+        if len(fresh) >= 3 and "--force" not in a:
+            for o in list_students(tok, tu):
+                if o.get("id") == sid:
+                    continue
+                theirs = {norm_name(w.get("w", "")).replace(" ", "") for w in o.get("words", [])}
+                hit = fresh & theirs
+                if len(hit) >= 3 and len(hit) >= 0.6 * len(fresh):
+                    print(json.dumps({"error": f"refused: {len(hit)} of these {len(fresh)} new words are already {o.get('name') or o.get('id')}'s words. Wrong student's sheet? Nothing was added. If it's really right, run again with --force at the end."}, ensure_ascii=False))
+                    sys.exit(1)
         now = int(datetime.datetime.now().timestamp() * 1000)
         added = []
         for w in data:
