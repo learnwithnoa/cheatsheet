@@ -70,6 +70,10 @@ Noa (he/him, spelled "Noa") is an English coach in Chile. He isn't a developer: 
   Light/dark: a ☾/☀ button in the top bar (saves ncs-theme, shared with the hibi.cl landing; html.dark holds the dark colours). No choice yet = follow the device, light if it has none (Noa, Dec 11 2026).
   Future reel guides: copy this folder (hibi.cl/<keyword>/).
 - `get/index.html` — same kind of guide for the "GET" reel (instagram.com/reel/Dgz5K7hRdEC, Dec 11 2026): hibi.cl/get/, 45 uses of "get" (8 from the reel + basics, get + adjective, get something done, get + participle, phrasal verbs), 8-question quiz. Sent by the scheduled task "Instagram: GET comment → DM".
+- `sinnervios/index.html` — sign-up page for Noa's group course "Sin Nervios" (Noa, Dec 15 2026): hibi.cl/sinnervios/, public, noindex, same Tech Grunge look as cachai/.
+  4 Tuesdays Jan 5/12/19/26 2027, 20:00–21:30 Chile, max 6, B1+; prices $75.000 preventa (until Dec 28 23:59) / $85.000 / $150.000 dúo; bank details + "Copiar datos"; form (name, email, Instagram, level, where they freeze, amount paid, dúo partner, receipt photo/PDF, policies checkbox).
+  Noa sends the link by DM only after the person confirms. It posts to the pay helper `/api/course-signup` (courseSignup in pay/worker.js): saves courseSignups/{id} (no file), emails Noa with the receipt attached (reply-to = the person), lists it in t-mailsent; max 40/hour; honeypot field.
+  Policies (Noa's words): payment is non-refundable and non-transferable from the moment they pay; course runs even with a small group; classes recorded on Hibi for the group only. Then Noa gives them Hibi access by hand. Not in What's new (not a member feature).
 - Podcast listening stats (Noa, Dec 10 2026: only to see if the podcast is worth his time; members are NOT told, no note on the page, not in What's new):
   014 writes each member's own `ncs-podlog` {episodeId:{first,last,plays,sec real seconds played,pct furthest,dur,done,notes,words,skips,speed,opens,home,stars,fb}}
   (never Noa, View as, guest or preview; merged across devices in cloud.js MERGERS). Shown in Hibi members → 📊 Usage → "🎧 Who listens to the podcast" (renderPod in members.html),

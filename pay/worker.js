@@ -1379,6 +1379,43 @@ async function health(env) {
   return r;
 }
 
+// ---------- Sin Nervios course sign-ups (hibi.cl/sinnervios/, Noa Dec 15 2026) ----------
+// Public form (no sign-in): name, email, Instagram, level, answers + the bank-transfer receipt (photo or PDF, base64).
+// Saved in courseSignups/{id} (no file) and emailed to Noa with the receipt attached (reply-to = the person). Max 40 sign-ups an hour.
+async function courseSignup(env, req) {
+  if (req.method !== "POST") return json({ error: "POST only" }, 405, req);
+  const o = req.headers.get("origin"); if (!o || !ORIGINS.includes(o)) return json({ error: "origin" }, 403, req);
+  const raw = await req.text(); if (raw.length > 9000000) return json({ error: "too big" }, 413, req);
+  let b; try { b = JSON.parse(raw); } catch (e) { return json({ error: "bad request" }, 400, req); }
+  if (b.hp) return json({ ok: true }, 200, req);   // hidden field only bots fill in
+  const s = (v, n) => String(v || "").replace(/\s+/g, " ").trim().slice(0, n);
+  const d = { course: s(b.course, 40) || "sinnervios-2027-01", name: s(b.name, 120), email: normEmail(b.email).slice(0, 160), ig: s(b.ig, 60).replace(/^@+/, ""),
+    level: s(b.level, 30), blocker: String(b.blocker || "").trim().slice(0, 1500), paid: s(b.paid, 40), friend: s(b.friend, 120), friendPays: !!b.friendPays, accepted: !!b.accepted };
+  if (!d.name || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email) || !d.paid || !d.accepted) return json({ error: "missing" }, 400, req);
+  const f = b.file || null;
+  const fileOk = f && typeof f.data === "string" && f.data.length < 8000000 && /^(image\/(jpeg|png|webp|heic|heif)|application\/pdf)$/.test(String(f.type || ""));
+  if (!fileOk && !d.friendPays) return json({ error: "file" }, 400, req);
+  const st = plain(await fs(env, "GET", "billingConfig/coursesignups")) || {}, hr = Math.floor(Date.now() / 3600e3);
+  const n = +st.hour === hr ? (+st.n || 0) : 0; if (n >= 40) return json({ error: "busy" }, 429, req);
+  await patch(env, "billingConfig/coursesignups", { hour: String(hr), n: String(n + 1) });
+  const id = d.course + "-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+  await fs(env, "PATCH", `courseSignups/${id}`, { fields: fields(Object.assign({}, d, { at: new Date().toISOString(), file: fileOk ? String(f.type) : "none" })) });
+  let mailed = false;
+  if (env.RESEND_API_KEY) {
+    const nd = plain(await fs(env, "GET", `users/${TEACHER}`)) || {}, to = nd.email || "learnwithnoa@gmail.com";
+    const rows = [["Nombre", d.name], ["Email", d.email], ["Instagram", d.ig ? "@" + d.ig : "—"], ["Nivel", d.level || "—"], ["Pagó", d.paid],
+      ["Dúo", d.friend ? d.friend + (d.friendPays ? " (el comprobante lo sube la otra persona)" : "") : "—"], ["Se bloquea cuando…", d.blocker || "—"], ["Políticas", "aceptadas ✓"], ["Comprobante", fileOk ? "adjunto" : "lo sube la otra persona"]];
+    const html = `<div style="font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.5;color:#1A1A1A;max-width:560px"><p style="font-size:18px"><b>🎟️ Nueva inscripción · Sin Nervios</b></p><table style="border-collapse:collapse;width:100%">${rows.map(([k, v]) => `<tr><td style="padding:6px 10px 6px 0;color:#55524A;vertical-align:top;white-space:nowrap">${escH(k)}</td><td style="padding:6px 0;border-bottom:1px solid #E8E6DF">${escH(v).replace(/\n/g, "<br>")}</td></tr>`).join("")}</table><p style="color:#55524A;font-size:13px">Responder a este correo le escribe a ${escH(d.name)}. Siguiente paso: revisar la transferencia y darle acceso en Hibi.</p></div>`;
+    const text = "Nueva inscripción · Sin Nervios\n\n" + rows.map(([k, v]) => k + ": " + v).join("\n");
+    const ext = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp", "image/heic": "heic", "image/heif": "heif", "application/pdf": "pdf" };
+    const body = { from: MAIL_FROM, to: [to], reply_to: d.email, subject: `🎟️ Sin Nervios · ${d.name} se inscribió`, html, text };
+    if (fileOk) body.attachments = [{ filename: "comprobante-" + d.name.replace(/[^\w]+/g, "-").replace(/^-|-$/g, "").toLowerCase() + "." + ext[f.type], content: f.data }];
+    try { const r = await fetch("https://api.resend.com/emails", { method: "POST", headers: { authorization: "Bearer " + env.RESEND_API_KEY, "content-type": "application/json" }, body: JSON.stringify(body) }); mailed = r.ok; if (!r.ok) console.log("course mail", r.status, (await r.text()).slice(0, 200)); } catch (e) { console.log("course mail", e.message); }
+    try { const cur = (await getJ(env, TEACHER, "t-mailsent")) || []; await setJ(env, TEACHER, "t-mailsent", [{ uid: TEACHER, name: "Noa", from: "Sin Nervios", at: Date.now(), why: "course sign-up: " + d.name + (mailed ? "" : " (email failed)") }].concat(cur).slice(0, 100)); } catch (e) {}
+  }
+  return json({ ok: true, mailed }, 200, req);
+}
+
 export default {
   async fetch(req, env) {
     const url = new URL(req.url);
@@ -1401,6 +1438,7 @@ export default {
         case "/api/cancel": return await cancel(env, req);
         case "/api/update-card": return await updateCard(env, req, url);
         case "/api/trial": return await startTrial(env, req);
+        case "/api/course-signup": return await courseSignup(env, req);   // Sin Nervios sign-up form (hibi.cl/sinnervios/)
         case "/api/my-price": return await myPrice(env, req);
         case "/api/world-reacts": return await worldReacts(env, req, url);
         case "/api/world-react": return await worldReact(env, req);
