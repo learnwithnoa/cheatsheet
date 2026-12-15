@@ -784,6 +784,7 @@ if 'id:"2026-1214-holidays"' not in s:
 if 'id:"2026-1214-sweep"' not in s:
     s=s.replace(a,a+'''  {id:"2026-1214-sweep", date:"December 14, 2026", title:"Small fixes on phones", items:[
     ["↔️","Wide tables","Tables that are wider than your phone now show a yellow <b>Swipe the table →</b> tag, so you know there's more to the right.",""],
+    ["📏","Tidier page tops","The text under each page's title and buttons (Listen, Star…) now has the same space on every page, so nothing sits squashed under the buttons.",""],
     ["🥚","Your pocket pet moves out of the way","On phones, your buddy slides to the edge while you scroll, and there's extra space at the bottom of each page so it never covers the last lines.",""]
   ]},
 ''',1)

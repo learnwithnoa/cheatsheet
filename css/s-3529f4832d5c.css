@@ -4945,6 +4945,12 @@ html.rd .tbl-wrap.tbl-more{-webkit-mask-image:linear-gradient(90deg,#000 calc(10
  html.rd main{padding-bottom:calc(var(--rd-mainpb,0px) + 96px)!important}
 }
 @media (max-width:600px) and (prefers-reduced-motion:reduce){html.rd .bd{transition:none}}
+/* Dec 15 2026 (Noa, sweep): one rule for every page header (title + Recommend / Listen / Star buttons): the text under it starts 16px below,
+   on every screen size (it was 0 on most pages and 36 on some big screens) — same as the practice module pages (.ps-head) */
+html.rd .vhead{margin-bottom:16px;align-items:center}
+html.rd .vhead h1{margin-bottom:0}
+html.rd .vhead .cs-read-row{margin-bottom:0}
+html.rd .vhead + .lede, html.rd .vhead + p{margin-top:0}
 
 
 /* landing light/dark switch: line icons that roll (Nov 27 2026) */
