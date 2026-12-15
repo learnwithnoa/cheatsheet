@@ -453,6 +453,14 @@ ${paras.slice(-1).join("")}
 }
 async function skoolMoveNotify(env, force) {
   const meta = (await getJ(env, TEACHER, "t-hubmeta")) || {};
+  // Dec 15 2026: one-off Hibi messages from Noa to specific members (the nightly helper can't write in Hibi's private chats):
+  // t-hubmeta.noaMsgQueue = [{uid, name, text}] → sent on the next hourly run, listed in Noa's 🔔 (t-mailsent), then the list is emptied
+  if ((meta.noaMsgQueue || []).length) {
+    const done = [];
+    for (const q of meta.noaMsgQueue) { try { if (q && q.uid && q.text) { await noaMessage(env, q.uid, q.name || "", String(q.text)); done.push({ uid: q.uid, name: q.name || "", from: "Noa", at: Date.now(), why: "Message: " + String(q.text).slice(0, 60) }); } } catch (e) { console.log("noaMsgQueue", e.message); } }
+    const fresh = (await getJ(env, TEACHER, "t-hubmeta")) || {}; fresh.noaMsgQueue = []; await setJ(env, TEACHER, "t-hubmeta", fresh);
+    if (done.length) { const cur = (await getJ(env, TEACHER, "t-mailsent")) || []; await setJ(env, TEACHER, "t-mailsent", done.concat(cur).slice(0, 100)); }
+  }
   if (meta.moveNoticeOff) return { off: true };
   const ch = chileNow(); if (!force && (ch.hour < 10 || ch.hour > 20)) return { waiting: "outside 10:00–20:59 Chile time" };
   const ms = (meta.club && meta.club.members) || [], clubUids = new Set(meta.clubUids || []), prices = meta.clubPrices || {};
