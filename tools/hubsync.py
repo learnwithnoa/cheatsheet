@@ -76,7 +76,7 @@ Usage:
       after-class material on that week's club post ("After class": recordings, words members can save). Merges with what's there. No phrases (Noa's rule).
   HUB_PASSWORD=... python3 hubsync.py club-attend <week-monday> '["Laura Porcile","Daniel Soto", ...]'   who came to club classes that week (Zoom names);
       builds streaks + badges on members' Hibi profiles. Prints names it couldn't match.
-  HUB_PASSWORD=... python3 hubsync.py club-message @/tmp/msg.txt [--dry]   a Hibi message from Noa to every club member ({name} = first name); listed in Noa's 🔔
+  HUB_PASSWORD=... python3 hubsync.py club-message @/tmp/msg.txt [--dry] [--to "felipe,cris"]   a Hibi message from Noa to every club member (or only the named ones) ({name} = first name); listed in Noa's 🔔
   HUB_PASSWORD=... python3 hubsync.py club-sync   give/remove club page access (new sign-ups who match the Skool roster, role changes)
   HUB_PASSWORD=... python3 hubsync.py idea '{"kind":"grammar"|"words","title":"Future: will vs going to","why":"what keeps coming up","example":"I will go tomorrow (planned)","student":"Laura Porcile"}'
       an idea for a NEW grammar module / word pack Hibi doesn't have yet; the same title again adds +1 and the student
@@ -993,6 +993,10 @@ def main():
         removed = set((m.get("removed") or {}).keys())
         names = {x["uid"]: x.get("name", "") for x in get_accounts(tok)}
         uids = [u for u in (m.get("clubUids") or []) if u != tu and u not in removed]
+        if "--to" in a:   # only these members: --to "felipe,cris" (parts of their names, any case)
+            want = [w.strip().lower() for w in a[a.index("--to") + 1].split(",") if w.strip()]
+            hit = lambda nm, w: nm == w[1:] if w.startswith("=") else w in nm   # "=cris" = exactly that name
+            uids = [u for u in uids if any(hit((names.get(u, "") or "").lower(), w) for w in want)]
         sent, log = 0, []
         for uid in uids:
             nm = names.get(uid, ""); first = (nm.split() or ["there"])[0]
