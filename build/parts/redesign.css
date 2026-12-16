@@ -954,6 +954,10 @@ html.rd #clDm.cl-dm-ov{background:transparent!important;border:0!important;box-s
 /* small dialogs (monthly recap, install…) in the redesign (Noa, Dec 1 2026): they open under the top bar like the other windows,
    so the grain covers all of them, and the × is big and stays visible while the window scrolls */
 html.rd .cs-dlg{top:calc(env(safe-area-inset-top,0px) + var(--hdr-h,61px) + var(--va-h,0px) + 8px)!important;transform:translateX(-50%)!important;max-height:calc(100dvh - env(safe-area-inset-top,0px) - var(--hdr-h,61px) - var(--va-h,0px) - 20px)!important;overscroll-behavior:contain}
+/* study buddy window too (Noa, Dec 16 2026: its top was paler where it covered the top bar, which has no grain) */
+html.rd .bd-modal{top:calc(env(safe-area-inset-top,0px) + var(--hdr-h,61px) + var(--va-h,0px) + 8px)!important;transform:translateX(-50%)!important;max-height:calc(100dvh - env(safe-area-inset-top,0px) - var(--hdr-h,61px) - var(--va-h,0px) - 20px)!important;overscroll-behavior:contain}
+/* on phones and tablets the grain also starts under the row of menu pills, so these windows do too */
+@media (max-width:900px){html.rd :is(.bd-modal,.cs-dlg){top:calc(env(safe-area-inset-top,0px) + var(--hdr-h,61px) + var(--va-h,0px) + var(--nav-row-h,0px) + 8px)!important;max-height:calc(100dvh - env(safe-area-inset-top,0px) - var(--hdr-h,61px) - var(--va-h,0px) - var(--nav-row-h,0px) - 20px)!important}}
 html.rd .cs-dlg-x{position:sticky!important;top:0;float:right;margin:-8px -8px 4px 8px;width:42px!important;height:42px!important;display:grid!important;place-items:center;font:400 28px/1 var(--mono)!important;background:var(--surface)!important;border:1.5px solid var(--rule)!important;color:var(--ink)!important;z-index:3}
 html.rd .cs-dlg-x:hover{background:var(--pop)!important;color:var(--pop-ink)!important}
 html.rd .rc-dlg #rcImg{border-radius:0!important;border:1.5px solid var(--rule);background:var(--bg)!important;box-shadow:6px 7px 0 color-mix(in srgb,var(--rule) 25%,transparent)}
