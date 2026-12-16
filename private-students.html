@@ -1063,11 +1063,19 @@ function since(s) {
   const len = y ? `${y} yr${y > 1 ? "s" : ""}${m ? " " + m + " mo" : ""}` : `${m || "<1"} mo`;
   return `🎓 Student since ${new Date(a + "T12:00").toLocaleDateString("en-US", { month: "short", year: "numeric" })} (${len})`;
 }
+/* Dec 16 2026 (Noa): policies + boleta details people send from hibi.cl/politicas/ (pay helper → users/{Noa}/data/t-policies, newest first). Matched to a student by email. Noa-only: never shown in My coaching / View as. */
+let POL;
+function polFor(s) {
+  if (POL === undefined) { POL = null; getDoc(doc(db, "users", tUid, "data", "t-policies")).then(d => { POL = d.exists() ? (JSON.parse(d.data().json || "[]") || []) : []; if (POL.length) renderDetail(); }).catch(() => { POL = []; }); return null; }
+  const em = String(s.email || "").trim().toLowerCase(); if (!em || !POL) return null;
+  return POL.find(q => String(q.email || "").toLowerCase() === em) || null;
+}
 function renderDetail() {
   const s = S_(); const box = $("detail");
   if (!s) { box.innerHTML = ""; return; }
   const p = curPack(s), st = p ? packStats(s, p) : null, en = engagement(s), r = roles[s.id];
-  const links = [`<a class="lkb" href="index.html?viewas=${encodeURIComponent(s.id)}#coaching" title="Opens Hibi showing exactly what ${esc(s.name.split(" ")[0])} sees (read-only)">👁 Their My coaching</a>`, hasMap(s) ? `<button type="button" class="lkb" data-tab="map" title="${esc(s.name.split(" ")[0])}'s English Maps, right here">🗺️ English Map${(s.mapHist || []).length ? " (" + (1 + s.mapHist.length) + ")" : ""}</button>` : "",emailUI(s) ? `<span class="lkb lkb-em">${emailUI(s)}</span>` : "", s.boleta ? `<button type="button" class="lkb lkb-q" data-copy="${esc(s.boleta)}" title="Copy for the SII">🧾 Boleta ${esc(s.boleta)}</button>` : ""].filter(Boolean).join("");
+  const links = [`<a class="lkb" href="index.html?viewas=${encodeURIComponent(s.id)}#coaching" title="Opens Hibi showing exactly what ${esc(s.name.split(" ")[0])} sees (read-only)">👁 Their My coaching</a>`, hasMap(s) ? `<button type="button" class="lkb" data-tab="map" title="${esc(s.name.split(" ")[0])}'s English Maps, right here">🗺️ English Map${(s.mapHist || []).length ? " (" + (1 + s.mapHist.length) + ")" : ""}</button>` : "",emailUI(s) ? `<span class="lkb lkb-em">${emailUI(s)}</span>` : "", s.boleta ? `<button type="button" class="lkb lkb-q" data-copy="${esc(s.boleta)}" title="Copy for the SII">🧾 Boleta ${esc(s.boleta)}</button>`, polFor(s) ? (() => { const q = polFor(s), d = new Date(q.at), dt = d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+      return `<button type="button" class="lkb lkb-q" data-copy="${esc([q.name, q.rut, q.address, q.extra].filter(Boolean).join("\n"))}" title="Accepted the policies on ${esc(dt)} (hibi.cl/politicas). Boleta details: ${esc(q.name)} · ${esc(q.rut)} · ${esc(q.address)}${q.extra ? " · " + esc(q.extra) : ""}. Tap to copy them for the SII.">📝 Policies ✓ ${esc(dt)}</button>`; })() : ""].filter(Boolean).join("");
   const tabs = TABS.concat(hasMap(s) ? [["map", "🗺️ English Map", "k-pink"]] : [], s.other.length ? [["other", "Other tabs", "k-teal"]] : []);
   box.innerHTML = `<div class="dh"><span class="av${avSync(s)}" style="--av:${avc(s)};width:44px;height:44px;font-size:16px${avIn(s).st}">${avIn(s).html}</span><h2><span class="nm-wrap">${esc(s.name)}${en ? `<sup class="eng-pill ${en.k}" title="Engagement: ${en.lvl} (${esc(en.parts.join(" · "))})">${en.k === "k-green" ? "🔥" : en.k === "k-amber" ? "🙂" : "💤"} ${en.lvl}</sup>` : ""}</span></h2>
     ${(() => { const LV = ["A1", "A2", "A2-B1", "B1", "B1-B2", "B2", "B2-C1", "C1", "C2"], fromLevel = String(s.level || "").toUpperCase().replace(/[–—]/g, "-").replace(/\s+/g, ""), cur = s.cefr || (LV.includes(fromLevel) ? fromLevel : "");

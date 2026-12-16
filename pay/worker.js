@@ -1416,6 +1416,42 @@ async function courseSignup(env, req) {
   return json({ ok: true, mailed }, 200, req);
 }
 
+// ---------- Coaching policies + boleta details (hibi.cl/politicas/, Noa Dec 16 2026; replaces the "Políticas" Google Form) ----------
+// Public form: email, "acepto" + boleta details (name, RUT/ID, address, extra). Kept ONLY in Noa's own data (users/{Noa}/data/t-policies,
+// newest first, last 300), shown on that student's page in Private students; emailed to Noa, and a copy to the person (like Google Forms did).
+async function policiesAccept(env, req) {
+  if (req.method !== "POST") return json({ error: "POST only" }, 405, req);
+  const o = req.headers.get("origin"); if (!o || !ORIGINS.includes(o)) return json({ error: "origin" }, 403, req);
+  const raw = await req.text(); if (raw.length > 20000) return json({ error: "too big" }, 413, req);
+  let b; try { b = JSON.parse(raw); } catch (e) { return json({ error: "bad request" }, 400, req); }
+  if (b.hp) return json({ ok: true }, 200, req);
+  const s = (v, n) => String(v || "").replace(/\s+/g, " ").trim().slice(0, n);
+  const d = { email: normEmail(b.email).slice(0, 160), name: s(b.name, 140), rut: s(b.rut, 40), address: s(b.address, 240), extra: s(b.extra, 400), accepted: !!b.accepted, v: s(b.v, 20) || "2026-12" };
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email) || !d.name || !d.rut || !d.address || !d.accepted) return json({ error: "missing" }, 400, req);
+  const st = plain(await fs(env, "GET", "billingConfig/policysignups")) || {}, hr = Math.floor(Date.now() / 3600e3);
+  const n = +st.hour === hr ? (+st.n || 0) : 0; if (n >= 30) return json({ error: "busy" }, 429, req);
+  await patch(env, "billingConfig/policysignups", { hour: String(hr), n: String(n + 1) });
+  const at = Date.now();
+  const cur = (await getJ(env, TEACHER, "t-policies")) || [];
+  await setJ(env, TEACHER, "t-policies", [Object.assign({ at }, d)].concat(cur).slice(0, 300));
+  let mailed = false;
+  if (env.RESEND_API_KEY) {
+    const nd = plain(await fs(env, "GET", `users/${TEACHER}`)) || {}, to = nd.email || "learnwithnoa@gmail.com";
+    const rows = [["Email", d.email], ["Políticas", "aceptadas ✓"], ["Nombre completo", d.name], ["RUT o documento", d.rut], ["Dirección", d.address], ["Info adicional", d.extra || "—"]];
+    const tbl = `<table style="border-collapse:collapse;width:100%">${rows.map(([k, v]) => `<tr><td style="padding:6px 10px 6px 0;color:#55524A;vertical-align:top;white-space:nowrap">${escH(k)}</td><td style="padding:6px 0;border-bottom:1px solid #E8E6DF">${escH(v)}</td></tr>`).join("")}</table>`;
+    const html = `<div style="font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.5;color:#1A1A1A;max-width:560px"><p style="font-size:18px"><b>📝 Políticas aceptadas · ${escH(d.name)}</b></p>${tbl}<p style="color:#55524A;font-size:13px">También quedó guardado en Private students (en la página de ${escH(d.name.split(" ")[0])}, si el email coincide).</p></div>`;
+    const text = "Políticas aceptadas\n\n" + rows.map(([k, v]) => k + ": " + v).join("\n");
+    try { const r = await fetch("https://api.resend.com/emails", { method: "POST", headers: { authorization: "Bearer " + env.RESEND_API_KEY, "content-type": "application/json" },
+      body: JSON.stringify({ from: MAIL_FROM, to: [to], reply_to: d.email, subject: `📝 ${d.name} aceptó las políticas`, html, text }) }); mailed = r.ok; } catch (e) { console.log("policies mail", e.message); }
+    // the person's own copy of their answers (Google Forms used to send this)
+    const mine = mailFrame(`<p style="margin:0 0 12px"><b>Hola ${escH(d.name.split(" ")[0])}!</b></p><p style="margin:0 0 14px">Recibí tus datos y tu aceptación de las políticas del Programa de English Coaching. Esta es tu copia:</p>${tbl}<p style="margin:14px 0 0">Puedes volver a leer las políticas cuando quieras en hibi.cl/politicas.</p>`,
+      { href: "https://hibi.cl/politicas/", label: "Ver las políticas" }, "Noa · Learn with Noa");
+    try { await sendMail(env, d.email, "Tu copia · Políticas del Programa de English Coaching", mine, "Recibí tus datos y tu aceptación de las políticas.\n\n" + rows.map(([k, v]) => k + ": " + v).join("\n") + "\n\nhttps://hibi.cl/politicas/"); } catch (e) { console.log("policies copy", e.message); }
+    try { const ms = (await getJ(env, TEACHER, "t-mailsent")) || []; await setJ(env, TEACHER, "t-mailsent", [{ uid: TEACHER, name: "Noa", from: "Políticas", at, why: "policies accepted: " + d.name + (mailed ? "" : " (email failed)") }].concat(ms).slice(0, 100)); } catch (e) {}
+  }
+  return json({ ok: true, mailed }, 200, req);
+}
+
 export default {
   async fetch(req, env) {
     const url = new URL(req.url);
@@ -1439,6 +1475,7 @@ export default {
         case "/api/update-card": return await updateCard(env, req, url);
         case "/api/trial": return await startTrial(env, req);
         case "/api/course-signup": return await courseSignup(env, req);   // Sin Nervios sign-up form (hibi.cl/sinnervios/)
+        case "/api/policies": return await policiesAccept(env, req);   // coaching policies + boleta details (hibi.cl/politicas/)
         case "/api/my-price": return await myPrice(env, req);
         case "/api/world-reacts": return await worldReacts(env, req, url);
         case "/api/world-react": return await worldReact(env, req);
