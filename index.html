@@ -1675,7 +1675,7 @@ document.addEventListener("click",e=>{ const a=e.target.closest("a.brand"); if(!
    Dec 13 2026 (Noa): fewer interruptions. Normal updates never show a bar: Hibi refreshes quietly when the person comes back
    to it after 60+ minutes away and isn't busy (typing, mid-exercise), or simply the next time they open it.
    The "Hibi just got an update" bar only shows for a must-have fix: version.json "must" (from build/MUST_UPDATE) newer than this page. */
-(function(){ const BUILD="20261216150302"; let hiddenAt=0, shown=false;
+(function(){ const BUILD="20261216150745"; let hiddenAt=0, shown=false;
   const busy=()=>!!(window.__csBusy&&window.__csBusy());
   async function latest(){ try{ const r=await fetch("version.json?t="+Date.now(),{cache:"no-store"}); if(!r.ok) return null; return await r.json(); }catch(e){ return null; } }
   function offer(){ if(shown) return; shown=true; const b=document.createElement("div"); b.className="cs-upd"; b.setAttribute("role","status");
@@ -1936,7 +1936,7 @@ document.addEventListener("click",e=>{ const b=e.target.closest("[data-tipstage]
     r[b.dataset.gomod]= st>0 ? st : "all"; localStorage.setItem(k,JSON.stringify(r)); if(window.__csOnSet) window.__csOnSet(k); }catch(er){}
 },true);
 </script>
-<script src="js/h-66c23341212d.js"></script>
+<script src="js/h-d028ba485657.js"></script>
 <script>
 /* step149: Settings switch for the unread-message emails */
 (function(){

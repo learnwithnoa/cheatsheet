@@ -35,11 +35,11 @@
     let body;
     if(preview()) body=`${head("Same price")}<p>Members who still pay on Skool see <b>their own price</b> here, with a button to switch. Their first Hibi payment waits until the day Skool would have charged them.</p>`;
     else if(P.annual) body=`${head("Paid")}<p>Your year is <b>already paid</b>${P.renew?` until <b>${/^\d{4}-\d\d-\d\d$/.test(P.renew)?new Date(P.renew+"T12:00:00").toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"}):String(P.renew).replace(/[<>&]/g,"")}</b>`:""}. Nothing to do now: you keep the club, and Noa will remind you before it ends.</p>`;
-    else if(P.gift){ const usdOnly=P.usdOnly, price=usdOnly?`US$${P.usd} a month`:`${clp(P.clp)} a month`;   /* Dec 16 2026: a free period that ends (Mafer's free year), not a Skool move */
-      const when=P.start?`Your free year ends on <b>${day(P.start)}</b>. Subscribe now and nothing is charged today: your first payment is on ${day(P.start)}.<br><span class="hb-mv-warn">If you haven’t subscribed by then, your club access pauses the next morning (the rest of Hibi stays).</span>`
-        :P.ended?`Your free year ends <b>today</b>. Subscribe today to keep your club access: tomorrow morning it pauses until you do. Your first payment is today, and then once a month.`
+    else if(P.gift){ const usdOnly=P.usdOnly, price=usdOnly?`US$${P.usd} a month`:`${clp(P.clp)} a month`;   /* Dec 16 2026: a free period that ends (Mafer's free access), not a Skool move */
+      const when=P.start?`Your free club access ends on <b>${day(P.start)}</b>. Subscribe now and nothing is charged today: your first payment is on ${day(P.start)}.<br><span class="hb-mv-warn">If you haven’t subscribed by then, your club access pauses the next morning (the rest of Hibi stays).</span>`
+        :P.ended?`Your free club access ends <b>today</b>. Subscribe today to keep your club access: tomorrow morning it pauses until you do. Your first payment is today, and then once a month.`
         :`Your first payment is today, and then once a month.`;
-      body=`<div class="hb-mem-h"><b>💛 Your free year in the club is ending</b><span class="hb-tag">${price}</span><button class="hb-mem-min" data-hbmove="min" aria-expanded="${!min}">${min?"Show ▾":"Minimize ▴"}</button></div><p>${when}</p>
+      body=`<div class="hb-mem-h"><b>💛 Your free club access is ending</b><span class="hb-tag">${price}</span><button class="hb-mem-min" data-hbmove="min" aria-expanded="${!min}">${min?"Show ▾":"Minimize ▴"}</button></div><p>${when}</p>
         <div class="hb-mem-cta">${usdOnly?`<button class="hb-pay-btn" data-hbjoin="monthly" data-pp="1">💛 Subscribe with PayPal<small>US$${P.usd} a month</small></button>`:`<button class="hb-pay-btn" data-hbjoin="monthly">💛 Subscribe<small>${price} · Mercado Pago</small></button>`}</div>
         ${usdOnly?"":`<p class="hb-pay-note hb-pp">Outside Chile? Pay in US dollars with PayPal: <button class="hb-pp-btn" data-hbjoin="monthly" data-pp="1">US$${P.usd} a month</button></p>`}
         <p class="hb-pay-note">Questions? <a href="#" data-joindm="ask">Message Noa</a>.</p>`; }

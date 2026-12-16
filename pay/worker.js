@@ -389,15 +389,15 @@ async function sendPaused(env, meta, byEmail, email) {
   const cur = (await getJ(env, TEACHER, "t-mailsent")) || []; await setJ(env, TEACHER, "t-mailsent", [{ uid: u.uid, name: u.name || m.name || "", email: normEmail(u.email), from: "Noa", at: Date.now(), why: "Skool ended, club paused: how to come back (message + email)" }].concat(cur).slice(0, 100));
   return "sent";
 }
-// Dec 16 2026 (Noa): club-list members with gift:true had a free period (e.g. Mafer's free year); same reminders and pause, their own words (no Skool)
-const GIFT_NOTICE_3 = `Hey {name}! Quick heads-up 💛 Your free year in Noa's English Club ends on {end date}.
+// Dec 16 2026 (Noa): club-list members with gift:true had a free period (e.g. Mafer's free access, passed on to her by Magda); same reminders and pause, their own words (no Skool)
+const GIFT_NOTICE_3 = `Hey {name}! Quick heads-up 💛 Your free access to Noa's English Club ends on {end date}.
 
 To keep coming to classes, tap "Subscribe" at the top of the Club page. It takes a minute with Mercado Pago (or PayPal if you're outside Chile), and your first payment only happens on {end date}.
 
 If you haven't subscribed by then, your club access pauses the next morning at 6 am. Everything else on Hibi stays: your words, notes and buddy.
 
 Any questions, just reply here. See you in class! ✨`;
-const GIFT_NOTICE_LAST = `Hey {name}! Quick heads-up 💛 Your free year in Noa's English Club {ended}.
+const GIFT_NOTICE_LAST = `Hey {name}! Quick heads-up 💛 Your free access to Noa's English Club {ended}.
 
 To keep coming to classes, tap "Subscribe" at the top of the Club page. It takes a minute with Mercado Pago (or PayPal if you're outside Chile).
 
@@ -464,7 +464,7 @@ ${paras.slice(-1).join("")}
 </div>`;
   const html3 = mailFrame(paras.slice(0, -1).join("\n") + paras.slice(-1).join("") + "<p>Noa</p>", { href: SITE + "#club", label: "Go to the Club page" },
     "You're getting this because you're a member of Noa's English Club. This message is also waiting for you on Hibi (🔔 → 💬 Messages).");
-  return { subject: last ? "Keep your spot in Noa's English Club 💛" : gift ? "Your free club year ends on " + endLong + " 💛" : "Your club is moving to Hibi: switch by " + endLong + " 💛", html: MAIL_V3 ? html3 : html, text: text + `\n\nGo to the Club page: ${SITE}#club\n\nNoa` };
+  return { subject: last ? "Keep your spot in Noa's English Club 💛" : gift ? "Your free club access ends on " + endLong + " 💛" : "Your club is moving to Hibi: switch by " + endLong + " 💛", html: MAIL_V3 ? html3 : html, text: text + `\n\nGo to the Club page: ${SITE}#club\n\nNoa` };
 }
 async function skoolMoveNotify(env, force) {
   const meta = (await getJ(env, TEACHER, "t-hubmeta")) || {};
