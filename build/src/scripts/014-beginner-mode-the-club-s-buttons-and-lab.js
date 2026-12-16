@@ -329,6 +329,8 @@
     return `<div class="cl-sec cl-rules">${inWelcome?"":`<h2>🤝 ${L("Club guidelines","Normas del club")}</h2>`}<ol>${r.map(x=>`<li>${esc(x)}</li>`).join("")}</ol></div>`; }
   const WELC="cs-club-welcomed";
   function welcomeHTML(f){ try{ if(localStorage.getItem(WELC)) return ""; }catch(e){ return ""; } if((window.__csPreview&&!window.__csGuest)||window.__csViewAsMode) return "";
+    /* Dec 16 2026 (Noa): it hides itself a week after a member first sees it, even without "Got it" */
+    if(!window.__csGuest) try{ const k="ncs-club-welc-first", t0=+(JSON.parse(localStorage.getItem(k)||"0"))||0; if(!t0){ localStorage.setItem(k,JSON.stringify(Date.now())); try{ window.__csOnSet&&window.__csOnSet(k); }catch(er){} } else if(Date.now()-t0>7*864e5) return ""; }catch(e){}
     const nm=(window.__csFire&&window.__csFire.name&&window.__csFire.name()||"").split(" ")[0];
     return `<div class="cl-welc"><button type="button" class="cl-welc-x" data-welcx="1" aria-label="${L("Close","Cerrar")}">✕</button><h2>👋 ${L("Welcome to the club","Bienvenido al club")}${nm?", "+esc(nm):""}!</h2><p>${L("A few small things to get started:","Unas cositas para empezar:")}</p>
       <ol class="cl-steps"><li><b>${L("Say hi on the wall","Saluda en el muro")}</b><span>${L("Tell us your name, where you’re from and why you’re learning English.","Cuéntanos tu nombre, de dónde eres y por qué aprendes inglés.")}</span><button type="button" class="cl-join" style="--k:var(--c2)" data-intro="1">👋 ${L("Introduce yourself","Preséntate")}</button></li>

@@ -795,3 +795,13 @@ if 'id:"2026-1216-practice"' not in s:
   ]},
 ''',1)
     open(p,"w",encoding="utf-8").write(s)
+if 'id:"2026-1216-tidy"' not in s:
+    s=s.replace(a,a+'''  {id:"2026-1216-tidy", date:"December 16, 2026", title:"A tidier, lighter Hibi", items:[
+    ["🧹","Less repeated stuff","Home's Today log now only shows what's new for you (like a new recap or words to review). The word of the day, the club week and Around the world keep their own cards.",""],
+    ["🗂️","Home on computers","The stamps on Home now only show on phones. On a computer the same pages are already in the menu on the left.",""],
+    ["🎯","Weekly goal in one line","In Practice, your weekly goal is now one line (<b>This week: 1/3 rounds</b>). Tap it to see the details or change the goal. The timer card is gone: the ⏱ button at the top does the same.",""],
+    ["📊","Your class stats","In My coaching, your stats (classes, hours, streak) now live in the Progress reports tab.",""],
+    ["⚡","Faster start","Hibi downloads less when it opens, so it starts a bit faster, especially on phones.",""]
+  ]},
+''',1)
+    open(p,"w",encoding="utf-8").write(s)

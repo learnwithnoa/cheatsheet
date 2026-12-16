@@ -1532,3 +1532,5 @@ html.rd .vhead{margin-bottom:16px;align-items:center}
 html.rd .vhead h1{margin-bottom:0}
 html.rd .vhead .cs-read-row{margin-bottom:0}
 html.rd .vhead + .lede, html.rd .vhead + p{margin-top:0}
+/* Home stamps only where the left menu isn't on screen (Noa, Dec 16 2026): on computers they repeated the menu */
+@media (min-width:901px){html.rd:not(.nav-hidden) #rdHome .rdh-stw{display:none!important}}

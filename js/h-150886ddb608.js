@@ -4675,15 +4675,15 @@ Since I joined the company, I ___ two promotions. (get)|have got/have gotten/'ve
 
   document.addEventListener("click",e=>{ const b=e.target.closest("[data-goalfold]"); if(!b) return; const g=$("prGoal"), body=$("prGoalBody"); if(!g||!body) return;
     const fold=!body.hidden; body.hidden=fold; g.classList.toggle("pr-folded",fold); b.setAttribute("aria-expanded",String(!fold)); const ch=b.querySelector(".pr-gchev"); if(ch) ch.textContent=fold?"▸":"▾";
-    try{ localStorage.setItem("ncs-goal-fold",fold?"1":"0"); }catch(er){} });
+    try{ localStorage.setItem("ncs-goal-open",fold?"0":"1"); }catch(er){} });
   /* ---- home page ---- */
   function renderHub(){
     const w=week(), g=$("prGoal");
     const sk=streak(), rw=(GOALS[GOAL]||GOALS[3]).r;
-    /* Dec 12 2026 (Noa): the card folds; open by default, each member's choice remembered (ncs-goal-fold, synced) */
-    const fold=(()=>{ try{ return localStorage.getItem("ncs-goal-fold")==="1"; }catch(e){ return false; } })();
+    /* Dec 16 2026 (Noa): one line ("This week: 0/3 rounds ▸") that opens on tap; closed by default, opening is remembered (ncs-goal-open) */
+    const fold=(()=>{ try{ return localStorage.getItem("ncs-goal-open")!=="1"; }catch(e){ return true; } })();
     if(g) g.classList.toggle("pr-folded",fold);
-    if(g) g.innerHTML='<button type="button" class="pr-goal-top pr-gfold" data-goalfold aria-expanded="'+(!fold)+'" aria-controls="prGoalBody"><b>🎯 This week\'s goal</b><span>'+Math.min(w.n,GOAL)+' / '+GOAL+' rounds<i class="pr-gchev" aria-hidden="true">'+(fold?"▸":"▾")+'</i></span></button><div id="prGoalBody"'+(fold?' hidden':'')+'>'+
+    if(g) g.innerHTML='<button type="button" class="pr-goal-top pr-gfold" data-goalfold aria-expanded="'+(!fold)+'" aria-controls="prGoalBody"><b>🎯 This week: '+Math.min(w.n,GOAL)+'/'+GOAL+' rounds</b><span>'+(w.got?'Done 🎉':'')+'<i class="pr-gchev" aria-hidden="true">'+(fold?"▸":"▾")+'</i></span></button><div id="prGoalBody"'+(fold?' hidden':'')+'>'+
       '<div class="pr-dots" aria-hidden="true">'+Array.from({length:GOAL},(_,i)=>'<i class="'+(i<w.n?"on":"")+'"></i>').join("")+'</div>'+
       '<p>'+(w.got?"Done for this week! 🎉 Your buddy got its reward. Keep going if you want, a new goal starts on Monday.":"Finish "+GOAL+" rounds this week: grammar, flashcards, word packs, pronunciation, job interview practice, reading a lesson or saying phrases out loud. Your buddy gets <b>+"+rw+" 🍪</b> and <b>+"+rw+" friendship</b>.")+'</p>'+
       '<div class="pr-gsize" role="group" aria-label="Goal size"><span class="muted">Goal:</span>'+[3,5,8].map(n=>'<button type="button" class="pr-gs" data-wkgoal="'+n+'" aria-pressed="'+(GOAL===n)+'">'+GOALS[n].k+' · '+n+'</button>').join("")+'</div>'+
@@ -6518,6 +6518,13 @@ document.addEventListener("click",e=>{ if(e.target.closest("[data-welcome]")) op
 /* ---------------- what's new (changelog) ---------------- */
 // Add new entries at the TOP. The popup shows the newest entry once to returning students.
 const CHANGELOG=[
+  {id:"2026-1216-tidy", date:"December 16, 2026", title:"A tidier, lighter Hibi", items:[
+    ["🧹","Less repeated stuff","Home's Today log now only shows what's new for you (like a new recap or words to review). The word of the day, the club week and Around the world keep their own cards.",""],
+    ["🗂️","Home on computers","The stamps on Home now only show on phones. On a computer the same pages are already in the menu on the left.",""],
+    ["🎯","Weekly goal in one line","In Practice, your weekly goal is now one line (<b>This week: 1/3 rounds</b>). Tap it to see the details or change the goal. The timer card is gone: the ⏱ button at the top does the same.",""],
+    ["📊","Your class stats","In My coaching, your stats (classes, hours, streak) now live in the Progress reports tab.",""],
+    ["⚡","Faster start","Hibi downloads less when it opens, so it starts a bit faster, especially on phones.",""]
+  ]},
   {id:"2026-1216-practice", date:"December 16, 2026", title:"Practice questions checked", items:[
     ["✅","More right answers count","We checked every practice question. When you type another answer that's also correct English (like <b>has been raining</b> or <b>per hour</b>), Hibi now accepts it.",""],
     ["🧩","The verb get is a real challenge now","The hints in The verb get now give you the meaning in Spanish (like <i>llevarse bien</i>), so you have to think of the right phrase.",""]

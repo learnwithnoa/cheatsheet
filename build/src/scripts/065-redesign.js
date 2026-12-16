@@ -131,11 +131,9 @@
   function logLines(){
     const L=[];
     try{ const n=window.__csCoachNews&&window.__csCoachNews.list(); (n||[]).slice(0,2).forEach(x=>L.push({t:x.d?dd(new Date(x.d+"T12:00:00")):"COACHING",x:String(x.t||"").replace(/<[^>]+>/g,""),go:"coaching",isNew:true})); }catch(e){}
-    const tw=document.getElementById("twWord"); if(tw&&tw.textContent.trim()) L.push({t:"WORD",x:"Word of the day: "+tw.textContent.trim(),scroll:"todayBox"});
+    /* Only things that are new or need doing (Noa, Dec 16 2026): word of the day, the club week and Around the world already have their own cards below */
     const rv=document.getElementById("rvList"); if(vis("rvBox")&&rv&&rv.children.length) L.push({t:"NOTEBOOK",x:rv.children.length+" "+(rv.children.length===1?"word":"words")+" to review",scroll:"rvBox"});
-    const c=typeof window.__csClubNext==="function"?window.__csClubNext():null; if(c&&c.post&&c.post.title&&vis("navClub")) L.push({t:"CLUB",x:"This week: "+c.post.title,go:"club:week"});
-    if(vis("awBox")) L.push({t:"WORLD",x:"Around the world today",scroll:"awBox"});
-    L.push({t:"BUDDY",x:"Say hi to your study buddy",go:"buddy"});
+    if(!L.length) L.push({t:"BUDDY",x:"Say hi to your study buddy",go:"buddy"});
     return L.slice(0,5);
   }
   function note(){

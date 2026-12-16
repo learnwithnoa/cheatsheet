@@ -1037,7 +1037,9 @@ async function manualTrials(env) {
 function formerMember(meta, role, email) {
   if (role && role.clubEnded) return true;
   const em = normEmail(email || "");
-  return !!em && ((meta.club && meta.club.members) || []).some((x) => x && x.email && normEmail(x.email) === em);
+  // Dec 16 2026: people archived off the club list (Hibi members → 📦 Archive) count as former members too
+  const C = meta.club || {};
+  return !!em && ((C.members || []).concat(C.archived || [])).some((x) => x && x.email && normEmail(x.email) === em);
 }
 async function markFormer(env) {
   const meta = (await getJ(env, TEACHER, "t-hubmeta")) || {}, inClub = new Set(meta.clubUids || []);

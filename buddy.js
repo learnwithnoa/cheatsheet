@@ -1967,6 +1967,9 @@ html.cs-calm .bd-z{animation:none;opacity:.8}
   window.addEventListener("cs-auth", e => { if (e.detail && e.detail.signedIn) { setTimeout(publishPark, 2500); setTimeout(claimLove, 3000); setTimeout(duelCheck, 5000); } renderPark(); });
 
   document.addEventListener("cs-teacher", () => { try { paintPet(); if (!modal.hidden) renderModal(); publishPark(); } catch (e) {} });
+  /* Dec 16 2026: buddy.js now loads a moment after the page, so sign-in may already have happened: catch up once */
+  if (window.__csAuth === true) { setTimeout(publishPark, 1500); setTimeout(claimLove, 2000); setTimeout(duelCheck, 3500); setTimeout(() => { try { renderPark(); } catch (e) {} }, 0); }
+  if (window.__csTeacher === true) setTimeout(() => { try { paintPet(); } catch (e) {} }, 0);
   /* ---------- study music: the buddy's own lofi study room ----------
      The window follows the time of day where the student is (their device clock), and it rains outside with the rain sounds. */
   function skyPhase() { const h = new Date().getHours() + new Date().getMinutes() / 60; return h >= 5 && h < 8 ? "dawn" : h >= 8 && h < 17 ? "day" : h >= 17 && h < 20.5 ? "sunset" : "night"; }

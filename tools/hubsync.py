@@ -82,7 +82,8 @@ Usage:
       an idea for a NEW grammar module / word pack Hibi doesn't have yet; the same title again adds +1 and the student
   HUB_PASSWORD=... python3 hubsync.py ideas      list them
   HUB_PASSWORD=... python3 hubsync.py ideas yes  only the ones Noa marked "Build it" (the weekly builder builds these)
-  HUB_PASSWORD=... python3 hubsync.py idea-built '<title or id>' '<link>' ['<one line>']   mark one as built (Noa sees ✅ Built on Hibi members)
+  HUB_PASSWORD=... python3 hubsync.py idea-built '<title or id>' '<link>' ['<one line>']   mark one as built
+  HUB_PASSWORD=... python3 hubsync.py idea-set '<title or id>' yes|no|new ['<roadmap card id>']   Noa's answer from the Hibi roadmap (Dec 16 2026: ideas are asked there, not on Hibi members)
   HUB_PASSWORD=... python3 hubsync.py add-payment <student-id> '{"date":"2026-11-09","what":"2nd half of Pack 36","clp":112200,"pack":"p1","paid":"full"}'
   HUB_PASSWORD=... python3 hubsync.py add-guide <student-id> '{"title":"Past simple guide","url":"https://docs.google.com/...","date":"2026-11-09"}'
   HUB_PASSWORD=... python3 hubsync.py set-focus <student-id> '{"focus":"what we're working on (the student sees it, written to them)","objective":"(optional) new goal"}'
@@ -1546,6 +1547,21 @@ def main():
         if len(a) > 3:
             x["builtNote"] = _txt(a[3], 200)
         set_doc(tok, tu, "t-hubmeta", m); print("ok: built", x["title"]); return
+    if cmd == "idea-set":
+        # idea-set '<title, key or id>' yes|no|new ['<roadmap card id>']   (Dec 16 2026: Noa answers ideas on the Hibi roadmap now)
+        m = get_doc(tok, tu, "t-hubmeta") or {}; q = a[1]; qk = norm_name(q).replace(" ", "")
+        x = next((i for i in m.get("ideas", []) if i.get("id") == q or i.get("key") == qk or norm_name(i.get("title")) == norm_name(q)), None)
+        if not x:
+            raise SystemExit("no idea matches " + q)
+        st = a[2] if len(a) > 2 else ""
+        if st not in ("yes", "no", "new"):
+            raise SystemExit("status must be yes, no or new")
+        x["status"] = st
+        if st == "yes":
+            x["asked"] = datetime.date.today().isoformat()
+        if len(a) > 3:
+            x["card"] = _txt(a[3], 80)
+        set_doc(tok, tu, "t-hubmeta", m); print("ok:", x["title"], "->", st); return
     if cmd == "set-level":
         # set-level '<name or email>' B1 ['why']   club member's English level (from club class recordings); their Hibi adapts feedback to it
         who, lv = a[1], a[2].upper().replace(" ", "")

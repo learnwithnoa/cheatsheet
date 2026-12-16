@@ -1390,15 +1390,15 @@ function todays5(){
 
   document.addEventListener("click",e=>{ const b=e.target.closest("[data-goalfold]"); if(!b) return; const g=$("prGoal"), body=$("prGoalBody"); if(!g||!body) return;
     const fold=!body.hidden; body.hidden=fold; g.classList.toggle("pr-folded",fold); b.setAttribute("aria-expanded",String(!fold)); const ch=b.querySelector(".pr-gchev"); if(ch) ch.textContent=fold?"▸":"▾";
-    try{ localStorage.setItem("ncs-goal-fold",fold?"1":"0"); }catch(er){} });
+    try{ localStorage.setItem("ncs-goal-open",fold?"0":"1"); }catch(er){} });
   /* ---- home page ---- */
   function renderHub(){
     const w=week(), g=$("prGoal");
     const sk=streak(), rw=(GOALS[GOAL]||GOALS[3]).r;
-    /* Dec 12 2026 (Noa): the card folds; open by default, each member's choice remembered (ncs-goal-fold, synced) */
-    const fold=(()=>{ try{ return localStorage.getItem("ncs-goal-fold")==="1"; }catch(e){ return false; } })();
+    /* Dec 16 2026 (Noa): one line ("This week: 0/3 rounds ▸") that opens on tap; closed by default, opening is remembered (ncs-goal-open) */
+    const fold=(()=>{ try{ return localStorage.getItem("ncs-goal-open")!=="1"; }catch(e){ return true; } })();
     if(g) g.classList.toggle("pr-folded",fold);
-    if(g) g.innerHTML='<button type="button" class="pr-goal-top pr-gfold" data-goalfold aria-expanded="'+(!fold)+'" aria-controls="prGoalBody"><b>🎯 This week\'s goal</b><span>'+Math.min(w.n,GOAL)+' / '+GOAL+' rounds<i class="pr-gchev" aria-hidden="true">'+(fold?"▸":"▾")+'</i></span></button><div id="prGoalBody"'+(fold?' hidden':'')+'>'+
+    if(g) g.innerHTML='<button type="button" class="pr-goal-top pr-gfold" data-goalfold aria-expanded="'+(!fold)+'" aria-controls="prGoalBody"><b>🎯 This week: '+Math.min(w.n,GOAL)+'/'+GOAL+' rounds</b><span>'+(w.got?'Done 🎉':'')+'<i class="pr-gchev" aria-hidden="true">'+(fold?"▸":"▾")+'</i></span></button><div id="prGoalBody"'+(fold?' hidden':'')+'>'+
       '<div class="pr-dots" aria-hidden="true">'+Array.from({length:GOAL},(_,i)=>'<i class="'+(i<w.n?"on":"")+'"></i>').join("")+'</div>'+
       '<p>'+(w.got?"Done for this week! 🎉 Your buddy got its reward. Keep going if you want, a new goal starts on Monday.":"Finish "+GOAL+" rounds this week: grammar, flashcards, word packs, pronunciation, job interview practice, reading a lesson or saying phrases out loud. Your buddy gets <b>+"+rw+" 🍪</b> and <b>+"+rw+" friendship</b>.")+'</p>'+
       '<div class="pr-gsize" role="group" aria-label="Goal size"><span class="muted">Goal:</span>'+[3,5,8].map(n=>'<button type="button" class="pr-gs" data-wkgoal="'+n+'" aria-pressed="'+(GOAL===n)+'">'+GOALS[n].k+' · '+n+'</button>').join("")+'</div>'+

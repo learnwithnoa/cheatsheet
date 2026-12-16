@@ -262,7 +262,9 @@
     const newsBox=news.length?`<div class="ch-news" role="status"><div class="ch-news-h"><b>🔔 New in your coaching</b><button type="button" class="ch-go" data-cnseen="1">Got it ✓</button></div><ul>${news.map(n=>`<li>${n.ico} ${n.t} <span class="muted">· ${fd(n.d)}</span></li>`).join("")}</ul><small class="muted">New things from Noa also show up under the 🔔 at the top.</small></div>`:"";
     const mapBox=v.map?`<button type="button" class="em-card ch-s" data-openmap="1"><span class="em-ci" aria-hidden="true">🗺️</span><span><b>Your English Map</b><small>Your level, your superpower, 3 focus areas and the route to ${esc((v.map.goal||"your goal").replace(/\.$/,""))}</small></span><span class="em-cgo" aria-hidden="true">→</span></button>`:"";
     setTimeout(()=>window.__csSyncUrl&&window.__csSyncUrl("coaching"),0);
-    box.innerHTML=newsBox+top+mapBox+recapBox+tipsBox+guideBox+zBox+resBox+stats+`<div class="ch-tabs">${tabs.map(([k,l,c])=>`<button type="button" class="ch-tab ${c}" data-ct="${k}" aria-pressed="${tab===k}">${l}</button>`).join("")}</div>`+body;
+    /* Dec 16 2026 (Noa): the stats row lives in the Progress reports tab (My classes when there are no reports yet) */
+    if(tab==="reports"||(tab==="classes"&&!reps.length)) body=stats+body;
+    box.innerHTML=newsBox+top+mapBox+recapBox+tipsBox+guideBox+zBox+resBox+`<div class="ch-tabs">${tabs.map(([k,l,c])=>`<button type="button" class="ch-tab ${c}" data-ct="${k}" aria-pressed="${tab===k}">${l}</button>`).join("")}</div>`+body;
   }
   box.addEventListener("click",e=>{ const rv=window.__csHubView&&window.__csHubView.recap; if(!rv) return;
     const one=e.target.closest("[data-rcw]"), all=e.target.closest("[data-rcall]"); if(!one&&!all) return;
@@ -434,7 +436,7 @@
     if(!c){ c=document.createElement("div"); c.id="prTimer"; c.className="pr-timer card"; const l=hub.querySelector(".esb")||hub.querySelector(".lede"); if(l) l.insertAdjacentElement("afterend",c); else hub.prepend(c); }
     const T=window.csTimer, st=T?T.state():{run:false,left:0,len:0}, fmt=x=>Math.floor(x/60)+":"+String(x%60).padStart(2,"0");
     const tip=TIPS[new Date().getDate()%TIPS.length], hide=(()=>{ try{ return localStorage.getItem("ncs-prtimer-off")==="1"; }catch(e){ return false; } })();   /* Dec 12 2026 (Noa): × hides it for good (synced), not just for the day */
-    if(!T){ c.hidden=true; return; }
+    if(!T||1){ c.hidden=true; return; }   /* Dec 16 2026 (Noa): gone, the ⏱ button in the top bar does the same */
     const paused=!st.run&&st.left<st.len;
     if(hide&&!st.run&&!paused){ c.hidden=true; return; }
     c.hidden=false;

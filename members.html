@@ -849,7 +849,8 @@ let mTab = null; try { mTab = sessionStorage.getItem("cs-m-tab"); } catch (e) {}
 if (location.hash === "#unassigned") { mTab = "students"; try { $("tKind").value = "none"; localStorage.setItem("cs-t-kind", "none"); history.replaceState(null, "", location.pathname); } catch (e) {} }
 const cntOf = id => { const b = $(id); if (!b || b.hidden) return 0; const n = b.querySelector(".news-n"); return n ? (parseInt(n.textContent, 10) || 0) : 0; };
 function renderTabs() {
-  const todo = cntOf("news") + cntOf("tips") + cntOf("linkBox"), T = [["todo", "📥 To do", todo], ["students", "👥 Hibi members", students.length, 1], ["club", "🌼 Club members", cntOf("clubBox"), 1], ["recs", "💡 Recommended", recCount(), 1], ["ideas", "🧱 Ideas to build", cntOf("ideas")], ["usage", "📊 Usage", 0]];
+  const todo = cntOf("news") + cntOf("tips") + cntOf("linkBox"), T = [["todo", "📥 To do", todo], ["students", "👥 Hibi members", students.length, 1], ["club", "🌼 Club members", cntOf("clubBox"), 1], ["recs", "💡 Recommended", recCount(), 1], ["usage", "📊 Usage", 0]];   /* Dec 16 2026 (Noa): no "Ideas to build" tab: new ideas are asked on the Hibi roadmap */
+  if (mTab === "ideas") mTab = "";
   if (!mTab) mTab = todo ? "todo" : "students";
   $("mTabs").innerHTML = T.map(([k, l, n, plain]) => `<button type="button" class="seg" data-mtab="${k}" aria-pressed="${mTab === k}">${l}${n ? ` <span class="mt-n${plain ? " cnt" : ""}">${n}</span>` : ""}</button>`).join("");
   document.querySelectorAll("[data-pane]").forEach(p => p.hidden = p.dataset.pane !== mTab);
