@@ -37,6 +37,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--dis
   background-image:radial-gradient(circle,rgba(127,122,110,.35) 1px,transparent 1.3px);background-size:22px 22px}
 body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;background-image:var(--grain);opacity:.25}
 a{color:inherit}
+.totab{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px;text-decoration-color:var(--pop)}.totab::after{content:" →"}
 .wrap{max-width:760px;margin:0 auto;padding:0 18px 40px}
 .mono{font-family:var(--mono)}
 
@@ -235,7 +236,7 @@ footer{margin:40px 0 0;padding-top:14px;border-top:1px solid var(--rule);font:40
           <li><span>45'</span><div><b>Sesiones de 45 minutos por Zoom</b>, solo tú y yo, armadas según lo que necesitas.</div></li>
           <li><span>L–V</span><div><b>De lunes a viernes, entre 8:00 y 21:00</b> (hora Chile). Tú eliges los días, el horario y cuántas a la semana.</div></li>
           <li><span>A1+</span><div><b>Para todos los niveles</b>, también principiante. Partimos donde estás y vamos a tu ritmo.</div></li>
-          <li><span>日々</span><div><b>Acceso a Hibi</b> (mi plataforma de aprendizaje, donde haces ejercicios para reforzar tus puntos débiles) y un <b>mes gratis del club</b>.</div></li>
+          <li><span>日々</span><div><b>Acceso a Hibi</b> (mi plataforma de aprendizaje, donde haces ejercicios para reforzar tus puntos débiles) y un <a class="totab" href="#club" data-totab="club"><b>mes gratis del club</b></a>.</div></li>
         </ul>
       </div>
     </div>
@@ -259,10 +260,10 @@ footer{margin:40px 0 0;padding-top:14px;border-top:1px solid var(--rule);font:40
     <p class="note"><b>15% de descuento en tu primer pack</b> si te inscribes dentro de 48 horas después del kickoff.</p>
 
     <h3 class="h3">Cómo funcionan los créditos</h3>
-    <p class="p">Cada pack trae créditos, y cada sesión usa créditos según la hora en que empieza. Por eso el número de sesiones es un rango y no un número fijo.</p>
+    <p class="p">Cada pack trae créditos, y cada sesión usa créditos según la hora en que empieza, siempre en <b>hora Chile</b> (si vives en otro país, cuenta la hora de Chile, no la tuya). Por eso el número de sesiones es un rango y no un número fijo.</p>
     <div class="hours">
-      <div class="hr" style="--c:var(--hl1)"><b>3 créditos</b><span>Horario estándar</span><p>Sesiones que empiezan entre <b>10:00 y 14:45</b></p></div>
-      <div class="hr" style="--c:var(--hl2)"><b>4 créditos</b><span>Horario prioritario</span><p>Sesiones que empiezan entre <b>8:00 y 9:45</b>, o desde las <b>15:00</b></p></div>
+      <div class="hr" style="--c:var(--hl1)"><b>3 créditos</b><span>Horario estándar</span><p>Sesiones que empiezan entre <b>10:00 y 14:45</b> (hora Chile)</p></div>
+      <div class="hr" style="--c:var(--hl2)"><b>4 créditos</b><span>Horario prioritario</span><p>Sesiones que empiezan entre <b>8:00 y 9:45</b>, o desde las <b>15:00</b> (hora Chile)</p></div>
     </div>
     <div class="tbl" role="table" aria-label="Sesiones por pack según el horario">
       <div class="tr th" role="row"><span role="columnheader">Pack</span><span role="columnheader">Créditos</span><span role="columnheader">Horario estándar</span><span role="columnheader">Horario prioritario</span></div>
@@ -297,7 +298,7 @@ footer{margin:40px 0 0;padding-top:14px;border-top:1px solid var(--rule);font:40
       <li><b>Resúmenes y guías de estudio</b> con ejercicios en Hibi, que Hibi te corrige.</li>
       <li><b>Un reporte de progreso cada 3 semanas</b>, con lo que mejoraste y en qué enfocarte.</li>
       <li><b>Hibi</b>: tus palabras nuevas, flashcards, práctica de gramática y todo lo de tus sesiones en un solo lugar.</li>
-      <li><b>Un mes gratis de Noa's English Club</b>, si tienes nivel B1 o más.</li>
+      <li><a class="totab" href="#club" data-totab="club"><b>Un mes gratis de Noa's English Club</b></a>, si tienes nivel B1 o más.</li>
     </ul>
 
     <h2 style="--c:var(--hl2)">Preguntas frecuentes</h2>
@@ -305,14 +306,13 @@ footer{margin:40px 0 0;padding-top:14px;border-top:1px solid var(--rule);font:40
     <div class="faq">
       <details><summary>Es un pago mensual?</summary><p>No, se paga <b>por pack</b>. Cada pack trae un número de sesiones y dura un tiempo fijo (4, 10 o 16 semanas). Lo que cambia es cuántas sesiones haces a la semana, y eso lo eliges tú.</p></details>
       <details><summary>Puedo hacer todas las sesiones en una semana?</summary><p>Sí, si quieres. Puedes hacer 4 sesiones en una semana o 1 a la semana durante un mes, según lo que te acomode y mi disponibilidad. Lo único es que el pack tiene que usarse dentro de su duración.</p></details>
-      <details><summary>Cuánto me sale si quiero 4 sesiones a la semana?</summary><p>El precio no depende de cuántas veces a la semana, sino del pack. Con 4 a la semana entre 10:00 y 14:45, el <b>Intermedio</b> ($264.000 CLP) te dura 3 semanas y el <b>Intensivo</b> ($480.000 CLP) 6 semanas. En horario prioritario te duran un poco menos. Usa la calculadora de arriba para ver tu caso.</p></details>
       <details><summary>Hay una clase de prueba?</summary><p>No hay sesión de prueba, pero el <b>kickoff es gratis</b>: 30 minutos donde vemos tu caso y te explico cómo trabajaríamos, así conoces la metodología antes de decidir. Y si veo que no es para ti, te lo digo.</p></details>
       <details><summary>Es personalizado o somos varias personas?</summary><p>Las sesiones 1:1 son <b>solo tú y yo</b>. Si quieres practicar en grupo, eso es Noa's English Club (mira la otra pestaña).</p></details>
       <details><summary>Me sirve para preparar un examen o una entrevista?</summary><p>Sí. Trabajo preparación para entrevistas de trabajo, presentaciones y exámenes (IELTS, TOEFL, certificaciones como el B2) como parte de las sesiones personalizadas, junto con el inglés que necesitas para hablar con seguridad.</p></details>
       <details><summary>Cuándo empieza a correr el pack?</summary><p>Desde tu primera sesión agendada, o automáticamente 7 días después del pago si no agendas ninguna. Las fechas del pack son fijas: no se extienden por vacaciones, viajes o pega.</p></details>
       <details><summary>Qué pasa si tengo que cancelar una sesión?</summary><p>Me avisas por correo: para sesiones antes de las 15:00, hasta las 20:00 del día anterior; para sesiones desde las 15:00, hasta las 9:00 del mismo día. Después de eso la sesión cuenta como hecha. Puedes reagendar con mi link de reservas, según disponibilidad.</p></details>
-      <details><summary>Cómo pago? Puedo pagar en cuotas?</summary><p>En Chile, por <b>transferencia</b>. Desde otro país, en dólares por <b>Global66, Payoneer o Remitly</b> (las comisiones van por tu cuenta).</p><p>El <b>Intermedio</b> y el <b>Intensivo</b> se pueden pagar en <b>2 cuotas</b>: la mitad al empezar y la otra mitad antes de la sesión 7 del Intermedio o la 12 del Intensivo (en horario prioritario, antes de la sesión 5 o la 9).</p></details>
-      <details><summary>Qué es un crédito?</summary><p>Es la forma de medir el pack. Una sesión entre 10:00 y 14:45 usa <b>3 créditos</b>, y una sesión temprano en la mañana o desde las 15:00 usa <b>4</b>, porque son los horarios más pedidos. Mira la tabla de arriba para ver cuántas sesiones te da cada pack.</p></details>
+      <details><summary>Cómo pago? Puedo pagar en cuotas?</summary><p>En Chile, por <b>transferencia</b>, o con <b>tarjeta de crédito o débito por Mercado Pago</b>: te mando un link de pago (ahí se suma la comisión de Mercado Pago). Desde otro país, en dólares por <b>PayPal</b>, Global66, Payoneer o Remitly (las comisiones van por tu cuenta).</p><p>El <b>Intermedio</b> y el <b>Intensivo</b> se pueden pagar en <b>2 cuotas</b>: la mitad al empezar y la otra mitad antes de la sesión 7 del Intermedio o la 12 del Intensivo (en horario prioritario, antes de la sesión 5 o la 9).</p></details>
+      <details><summary>Qué es un crédito?</summary><p>Es la forma de medir el pack. Una sesión entre 10:00 y 14:45 (hora Chile) usa <b>3 créditos</b>, y una sesión temprano en la mañana o desde las 15:00 usa <b>4</b>, porque son los horarios más pedidos. Mira la tabla de arriba para ver cuántas sesiones te da cada pack.</p></details>
       <details><summary>Cómo renuevo cuando se me acaba el pack?</summary><p>Pagas el siguiente pack al menos <b>48 horas antes</b> de tu próxima sesión. Si pasan más de 7 días sin pago ni aviso, tus horarios quedan libres para otros estudiantes.</p></details>
       <details><summary>Me devuelven la plata si no uso todas las sesiones?</summary><p>No, los packs no tienen devolución ni se pueden traspasar a otra persona. Por eso conviene elegir un pack que alcances a usar: la calculadora de arriba te ayuda.</p></details>
       <details><summary>Vivo fuera de Chile. Puedo tomar clases?</summary><p>Sí, las sesiones son por Zoom. Te paso los precios en dólares, y cuando agendas en mi link de reservas ves los horarios en tu propia hora.</p></details>
@@ -334,7 +334,7 @@ footer{margin:40px 0 0;padding-top:14px;border-top:1px solid var(--rule);font:40
         <img class="nec" src="../img/brand/nec-logo.png" alt="Noa's English Club" width="260">
         <ul class="facts">
           <li><span>B1+</span><div><b>Clases grupales de conversación por Zoom</b>, desde nivel B1 (si ya puedes mantener una conversación simple).</div></li>
-          <li><span>3×</span><div><b>3 clases a la semana</b>, y a veces clases especiales. Vas a las que te acomoden.</div></li>
+          <li><span>3×</span><div><b>3 a 4 clases a la semana</b>, y a veces clases especiales. Vas a las que te acomoden.</div></li>
           <li><span>14d</span><div><b>2 semanas gratis</b> para probarlo, sin tarjeta.</div></li>
           <li><span>日々</span><div><b>Acceso a Hibi</b> (mi plataforma de aprendizaje, donde haces ejercicios para reforzar tus puntos débiles), con las grabaciones de las clases.</div></li>
         </ul>
@@ -346,9 +346,9 @@ footer{margin:40px 0 0;padding-top:14px;border-top:1px solid var(--rule);font:40
     <div class="sched">
       <div class="cls" style="--c:var(--hl3)"><b>Deep Dive Monday</b><span class="when">Lunes · 20:00 · 90 min</span><p>Temas con más profundidad para conversar y dar tu opinión. A veces partimos con un video o una historia corta.</p></div>
       <div class="cls" style="--c:var(--hl2)"><b>Wildcard Wednesday</b><span class="when">Miércoles · 20:00 · 90 min</span><p>Juegos y actividades para hablar sin darte cuenta: hot takes, rankings, hipotéticos, dos verdades y una mentira.</p></div>
-      <div class="cls" style="--c:var(--hl1)"><b>Free Talk Friday</b><span class="when">Viernes · 14:30 · 60 min</span><p>Conversación relajada para cerrar la semana, todos juntos, sin plan de clase.</p></div>
+      <div class="cls" style="--c:var(--hl1)"><b>Free Talk Friday</b><span class="when">Viernes · 14:30 · 60 min</span><p>Conversación relajada para cerrar la semana, todos juntos, sin plan de clase. La dirige <span style="font-weight:700">Laura</span>, miembro del club desde el primer día.</p></div>
     </div>
-    <p class="note">Además, a veces hay <b>clases especiales</b> en otros días, como una Movie Night donde vemos cortometrajes y después conversamos, o la fiesta del amigo secreto de diciembre. En feriados y vacaciones el horario puede cambiar: siempre está actualizado en Hibi.</p>
+    <p class="note">Además, a veces hay <b>clases especiales</b> en otros días, como una <b>Movie Night</b> donde vemos cortometrajes y después conversamos, o una <b>Game Night</b> para jugar en inglés. En feriados y vacaciones el horario puede cambiar: siempre está actualizado en Hibi.</p>
 
     <h2 style="--c:var(--pop)">Cómo es una clase</h2>
     <ol class="steps">
@@ -372,7 +372,7 @@ footer{margin:40px 0 0;padding-top:14px;border-top:1px solid var(--rule);font:40
     <h2 style="--c:var(--hl2)">Preguntas frecuentes</h2>
     <p class="sub">Las que más me hacen por Instagram</p>
     <div class="faq">
-      <details><summary>Cómo sé si mi nivel me alcanza?</summary><p>El club es desde <b>B1</b>: si puedes mantener una conversación simple, te va a servir. Si no estás seguro, mándame por Instagram un audio en inglés de máximo 60 segundos contándome de tus últimas vacaciones, y te digo.</p></details>
+      <details><summary>Cómo sé si mi nivel me alcanza?</summary><p>El club es desde <b>B1</b>: si puedes mantener una conversación simple, te va a servir. Si no estás seguro, <a href="https://ig.me/m/learnwithnoa" target="_blank" rel="noopener">escríbeme por Instagram</a> y vemos juntos tu nivel.</p></details>
       <details><summary>Son horarios fijos? Tengo que ir a todas?</summary><p>Sí, los horarios son fijos (hora Chile), pero <b>no tienes que ir a todas</b>: vas a las que te acomoden. Las grabaciones quedan en Hibi.</p></details>
       <details><summary>Cuántas personas hay por clase?</summary><p>Normalmente se conectan <b>entre 4 y 10 personas</b>. Los lunes y miércoles nos dividimos en salas de <b>2 a 4 personas</b>, así todos hablan harto. Los viernes estamos todos juntos.</p></details>
       <details><summary>Me da vergüenza hablar. Igual me sirve?</summary><p>Justo para eso es. Es un espacio relajado donde nadie se ríe de los errores, y en las salas pequeñas es más fácil soltarse. La mayoría llega con nervios.</p></details>
@@ -431,6 +431,7 @@ const tabs=[...document.querySelectorAll("[data-tab]")];
 function show(k,push){ if(k!=="club") k="1a1";
   tabs.forEach(b=>{ const on=b.dataset.tab===k; b.setAttribute("aria-selected",String(on)); b.tabIndex=on?0:-1; document.getElementById("p-"+b.dataset.tab).hidden=!on; });
   if(push){ try{ history.replaceState(null,"","#"+k); }catch(e){} } }
+document.addEventListener("click",e=>{ const a=e.target.closest("[data-totab]"); if(!a) return; e.preventDefault(); show(a.dataset.totab,true); const t=document.querySelector(".tabs"); window.scrollTo({top:t.offsetTop,behavior:"smooth"}); });
 tabs.forEach(b=>{ b.addEventListener("click",()=>{ show(b.dataset.tab,true); const t=document.querySelector(".tabs"); if(t.getBoundingClientRect().top<-2||window.scrollY>t.offsetTop) window.scrollTo({top:t.offsetTop,behavior:"smooth"}); });
   b.addEventListener("keydown",e=>{ if(e.key==="ArrowRight"||e.key==="ArrowLeft"){ const o=tabs.find(x=>x!==b); o.focus(); o.click(); } }); });
 show(location.hash.replace("#",""),false);
