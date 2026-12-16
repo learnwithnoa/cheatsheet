@@ -135,3 +135,13 @@ html.rd #detail .cefr-pick{border-radius:0;flex:none}
 @media (max-width:560px){html.rd #detail .dh h2{flex:1 1 calc(100% - 60px);min-width:0}html.rd #detail .lkb{height:30px;padding:0 10px!important;font-size:11px!important}}
 /* very narrow screens: the Overview / Students / Earnings tabs stay on one line each */
 @media (max-width:420px){html.rd .hubtabs [role="tab"]{white-space:nowrap;padding-left:8px!important;padding-right:8px!important;font-size:10.5px!important}}
+/* Dec 16 2026 (Noa): tidy control rows on the teacher pages: one height (40px), even 12px gaps, 16px before the content */
+html.rd .hubbar{gap:12px!important;padding:12px 0!important;margin:4px 0 16px!important;align-items:center!important}
+html.rd .hubtabs{padding:0!important;border:0!important;background:none!important;box-shadow:none!important;gap:6px!important}
+html.rd .hubbar :is([role="tab"],.histb){height:40px!important;box-sizing:border-box!important;display:inline-flex!important;align-items:center!important;padding:0 14px!important;margin:0!important}
+html.rd .hubbar .jump input{height:40px!important}
+html.rd .backb{margin:0 0 16px!important;height:40px!important;padding:0 14px!important;box-sizing:border-box!important;display:inline-flex!important;align-items:center}
+html.rd .mtabs{gap:8px!important;margin:4px 0 16px!important}
+html.rd .mtabs .seg{min-height:40px;display:inline-flex!important;align-items:center;padding:0 14px!important}
+html.rd #tSortSel,html.rd #tFiltSel,html.rd .row>select{height:40px;border-radius:0!important;border:1.5px solid var(--rule)!important;padding:0 10px!important}
+@media (max-width:820px){html.rd .hubbar{gap:8px!important}html.rd .hubbar .jump{flex:1 1 100%;max-width:none;order:3}html.rd .hubbar .histb{margin-left:auto!important}}
