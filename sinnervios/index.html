@@ -47,7 +47,7 @@ a{color:inherit}
 .logo span{font:400 13px/1 var(--mono);color:var(--muted)}
 .top-r{display:flex;align-items:center;gap:8px}
 .mode{width:40px;height:40px;flex:none;display:grid;place-items:center;padding:0;border:1px solid var(--rule);background:var(--surface);color:var(--ink);cursor:pointer}
-.mode svg{width:18px;height:18px}.mode .sun{display:none}html.dark .mode .sun{display:block}html.dark .mode .moon{display:none}
+.mode{position:relative;overflow:hidden;transition:transform .2s ease,background .15s}.mode .mi{grid-area:1/1;display:grid;place-items:center;width:18px;height:18px}.mode .mi svg{width:18px;height:18px;display:block}.mode .mi-in{animation:miIn .55s cubic-bezier(.2,.9,.3,1.25) both}.mode .mi-in .rays{stroke-dasharray:3;stroke-dashoffset:3;animation:miRays .4s .3s ease-out forwards}.mode .mi-out{animation:miOut .38s cubic-bezier(.5,0,.8,.4) forwards}@keyframes miIn{0%{transform:translateY(-130%) rotate(-90deg) scale(.6);opacity:0}60%{opacity:1}100%{transform:none;opacity:1}}@keyframes miOut{to{transform:translateY(130%) rotate(90deg) scale(.6);opacity:0}}@keyframes miRays{to{stroke-dashoffset:0}}@media (hover:hover){.mode:hover{transform:rotate(-14deg) scale(1.08)}}@media (prefers-reduced-motion:reduce){.mode .mi-in,.mode .mi-out,.mode .mi-in .rays{animation:none}.mode .mi-out{display:none}.mode:hover{transform:none}}
 @media (hover:hover){.mode:hover{background:var(--pop);color:var(--pop-ink)}}
 @media (max-width:360px){.top .tag{display:none}}
 .top .tag{font:400 11px/1 var(--mono);text-transform:uppercase;letter-spacing:.08em;border:1px solid var(--rule);padding:6px 8px}
@@ -152,7 +152,7 @@ footer{margin:40px 0 0;padding-top:14px;border-top:1px solid var(--rule);font:40
   <header class="top">
     <a class="logo" href="https://hibi.cl/" aria-label="Hibi"><b>HIBI</b><span>日々</span></a>
     <div class="top-r"><span class="tag">Inscripción · by Noa</span>
-      <button class="mode" id="mode" type="button" aria-label="Modo oscuro" title="Modo claro / oscuro"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg></button></div>
+      <button class="mode" id="mode" type="button" aria-label="Modo oscuro" title="Modo claro / oscuro"></button></div>
   </header>
 
   <section class="hero">
@@ -261,7 +261,8 @@ const API="https://hibi-pay.learnwithnoa.workers.dev/api/course-signup", $=id=>d
 (function(){const b=$("mode"),h=document.documentElement,m=document.querySelector('meta[name="theme-color"]');
   const set=d=>{h.classList.toggle("dark",d);m.content=d?"#17171A":"#E8E6DF";b.setAttribute("aria-label",d?"Modo claro":"Modo oscuro")};
   set(h.classList.contains("dark"));
-  b.addEventListener("click",()=>{const d=!h.classList.contains("dark");set(d);try{localStorage.setItem("ncs-theme",d?"dark":"light")}catch(e){}});})();
+  const I={sun:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path class="rays" d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>',moon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M20 14.6A8.3 8.3 0 0 1 9.4 4a8.3 8.3 0 1 0 10.6 10.6z"/></svg>'};const draw=from=>{const now=h.classList.contains("dark")?"sun":"moon";b.innerHTML=(from&&from!==now?`<span class="mi mi-out" aria-hidden="true">${I[from]}</span>`:"")+`<span class="mi${from&&from!==now?" mi-in":""}" aria-hidden="true">${I[now]}</span>`};draw("");
+  b.addEventListener("click",()=>{const was=h.classList.contains("dark")?"sun":"moon";const d=!h.classList.contains("dark");set(d);draw(was);try{localStorage.setItem("ncs-theme",d?"dark":"light")}catch(e){}});})();
 /* copy bank details */
 $("copy").addEventListener("click",async()=>{
   const t="Douglas Abrahan Perez Pavez\n22.048.034-8\nCuenta Corriente\n0 000 65 76466 0\nBanco Santander\nlearnwithnoa@gmail.com";
