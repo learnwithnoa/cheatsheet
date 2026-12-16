@@ -81,9 +81,9 @@ const SA_STAGES=[
 "I went to the concert." "So ___ I!"|did|went,was,do|Past → So did I.|Pasado → So did I.
 "I've never been to Japan." "Neither ___ I."|have|haven't,did,am|Have → Neither have I.|Have → Neither have I.
 "Is it going to rain?" "I think ___."|so|yes,it,that|I think so = creo que sí.|I think so = creo que sí.
-"Will the class be cancelled?" "I hope ___."|not|no,don't,isn't|I hope not = espero que no.|I hope not = espero que no.
+"Will the class be cancelled?" "I hope ___."|not/~so|no,don't,isn't|I hope not = espero que no.|I hope not = espero que no.
 "I wasn't at the meeting." "Neither ___ I."|was|wasn't,did,were|Was → Neither was I.|Was → Neither was I.
-"She's from Chile." "So ___ her husband."|is|does,has,are|is → So is her husband.|is → So is her husband.
+"She's from Chile." "So ___ her brother."|is|does,has,are|is → So is her brother.|is → So is her brother.
 "I'll be there at 8." "So ___ I."|will|am,do,'ll|Will → So will I.|Will → So will I.
 "Are they coming?" "I don't think ___."|so|yes,it,that|I don't think so = creo que no.|I don't think so = creo que no.
 `}
@@ -116,5 +116,5 @@ const SA_TEST=`
 "I love this song." "So ___ I!"|do|So do I = yo también.
 "I can't cook." "Neither ___ I."|can|Neither can I = yo tampoco.
 "Is it true?" "I think ___."|so|I think so = creo que sí.
-"Will it rain?" "I hope ___."|not|I hope not = espero que no.
+"Will it rain?" "I hope ___."|not/~so|I hope not = espero que no.
 `.trim().split("\n").map((l,i)=>{ const p=l.split("|").map(x=>x.trim()); return {id:"sat-"+i, st:0, q:p[0], a:p[1].split("/").map(x=>x.trim()), o:[], why:p[2], es:""}; });

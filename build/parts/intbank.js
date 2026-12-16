@@ -7,7 +7,7 @@ const INT_STAGES=[
  {n:1, t:"Tell me about yourself", sub:"I've been working as… · I'm responsible for… · I'm currently…", why:"Talk about your career with the present simple (your job now), the present continuous (these days) and the present perfect (from the past until now).", es:"Habla de tu carrera con el presente simple (tu trabajo actual), el presente continuo (estos días) y el present perfect (desde el pasado hasta ahora).", q:`
 I ___ as a project manager for three years. (work)|have been working/'ve been working/~have worked/~'ve worked|am working,work,have been work|Started in the past and still true → have been working + for.|Empezó en el pasado y sigue → have been working + for.
 Currently, I ___ for a logistics company in Santiago. (work)|work/~am working/~'m working|worked,have work,working|Your job now → present simple: I work for…|Tu trabajo actual → presente simple: I work for…
-I'm ___ for a team of five people. (responsible)|responsible|in charge,the responsible,responsable|Be responsible for + people or tasks (in charge takes "of").|Ser responsable de → be responsible for (in charge va con "of").
+I'm ___ for a team of five people. (responsable)|responsible|in charge,the responsible,responsable|Be responsible for + people or tasks (in charge takes "of").|Ser responsable de → be responsible for (in charge va con "of").
 I ___ in marketing since 2019. (be)|have been/'ve been|am,was,have be|since + a year → present perfect.|since + un año → present perfect.
 I ___ a degree in Civil Engineering. (have)|have/~'ve got/~have got|has,am having,having|Your degree → I have a degree in…|Tu título → I have a degree in…
 *(Interviewer: "So, tell me about yourself.") ___|I'm a civil engineer with five years of experience in construction.|My name is Pedro and I have 30 years.,I am engineer since five years.,I have five years working of engineer.|Start with who you are professionally and your experience. Your age isn't needed (and in English you ARE 30, you don't HAVE 30).|Empieza con quién eres profesionalmente y tu experiencia. Tu edad no hace falta (y en inglés se dice I AM 30).
@@ -37,7 +37,7 @@ ___ the time, I was working as a sales assistant. (En ese momento)|At|In,On,By|A
 We had a big problem: the client ___ to cancel the contract. (want)|wanted|want,wanting,has wanted|A past story → past simple.|Una historia pasada → pasado simple.
 While I ___ on the report, my manager called me. (work)|was working/~worked|am working,have worked,was work|Background action in progress → past continuous.|Una acción de fondo en progreso → pasado continuo.
 ___, I talked to the client to understand the problem. (primero)|First/First of all/Firstly|In first,Firstly of all,On first|First / First of all = primero (for steps).|Primero (para pasos) → First / First of all.
-___ I offered a discount, they agreed to stay. (después de que)|After|Before of,After of,Then|After + an action.|Después de que → After + acción.
+___ I offered a discount, they agreed to stay. (después de que)|After/~Once/~When|Before of,After of,Then|After + an action.|Después de que → After + acción.
 ___, we kept the client and sales grew 10%. (como resultado)|As a result/~In the end|As result,Like a result,For result|As a result = como resultado.|Como resultado → As a result (con "a").
 I decided ___ a meeting with the whole team. (organize)|to organize/to organise|organize,organizing,for organize|decide + to + verb.|decide + to + verbo.
 In the end, the project ___ on time. (finish)|finished/was finished|has finished,finish,finishing|In the end → past simple.|In the end (al final) → pasado simple.
@@ -62,7 +62,7 @@ I always ___ problems before they become big. (try / anticipate)|try to anticipa
 `},
  {n:5, t:"\"What would you do if…?\"", sub:"If a client was angry, I would… · If I were you, I'd…", why:"Hypothetical questions use the second conditional: If + past simple, … would + verb.", es:"Las preguntas hipotéticas usan el segundo condicional: If + pasado simple, … would + verbo.", q:`
 If a client ___ angry, I would listen first. (be)|was/were|is,would be,will be|If + past (was / were), … would.|If + pasado (was / were), … would.
-If I disagreed with my manager, I ___ to him in private. (talk)|would talk/'d talk|will talk,talk,talked|An imagined situation → would + verb.|Una situación imaginada → would + verbo.
+If I disagreed with my manager, I ___ to them in private. (talk)|would talk/'d talk|will talk,talk,talked|An imagined situation → would + verb.|Una situación imaginada → would + verbo.
 What ___ if you missed a deadline? (you / do)|would you do|will you do,you would do,did you do|What would you do if…? (question order).|What would you do if…? (orden de pregunta).
 If I ___ the answer, I would ask a colleague. (not know)|didn't know/did not know|don't know,wouldn't know,not knew|If + past negative → didn't know.|If + pasado negativo → didn't know.
 If I were you, I ___ for more information. (ask)|would ask/'d ask|will ask,asked,ask|If I were you → would.|If I were you (yo que tú) → would.
@@ -110,7 +110,7 @@ Could you tell me ___ the next steps are? (cuáles)|what|which,how,that|what the
 I was wondering ___ there are opportunities for training. (si)|if/whether|that,what,are|I was wondering if / whether…|Me preguntaba si… → I was wondering if…
 Do you know when the position ___? (start)|starts/will start/~is starting|does start,start,starting|Normal order after Do you know when…|Orden normal después de Do you know when…
 *A good question to ask at the end:|What do you enjoy most about working here?|What you enjoy more of work here?,Which is the thing you like working here?,Why do you like to work here so much you?|Interviewers like questions about the team and the culture.|A los entrevistadores les gustan las preguntas sobre el equipo y la cultura.
-Could you tell me how many people ___ in the team? (be)|there are|are there,there is,is there|Indirect question → there are (normal order).|Pregunta indirecta → there are (orden normal).
+Could you tell me how many people ___ in the team? (be)|there are/~are|are there,there is,is there|Indirect question → there are (normal order).|Pregunta indirecta → there are (orden normal).
 I'd like to know what the biggest challenges for this role ___. (be)|are|is,are they,do|the challenges = they → are, at the end.|the challenges = they → are, al final.
 *A polite way to ask about the salary:|Could you tell me what the salary range is for this position?|How much you pay?,Which is the salary for this position?,What is the money of this job?|Indirect + "salary range" sounds professional.|Indirecta + "salary range" suena profesional.
 Can I ask how the team ___ success? (measure)|measures|does measure,measure,measuring|Normal order: how the team measures success.|Orden normal: how the team measures success.

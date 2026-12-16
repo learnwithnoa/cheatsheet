@@ -24,7 +24,7 @@ If she ___ the exam, she'll be so happy. (pass)|passes|pass,will pass,passed|Aft
 I ___ you if I hear anything. (call)|'ll call/will call|call,called,would call|Result → will call.|Resultado → will call.
 If we don't hurry, we ___ late. (be)|'ll be/will be|are,were,would be|Result → will be.|Resultado → will be.
 If you ___ me, I'll help you. (help)|help|will help,helped,helps|After if → present.|Después de if → presente.
-What ___ you do if they say no?|will/~would|do,did,are|What will you do if…? (real possibility)|What will you do if…? (posibilidad real)
+What ___ you do if they say no?|will/~would|have,did,are|What will you do if…? (real possibility)|What will you do if…? (posibilidad real)
 If it ___ sunny, we'll go to the beach. (be)|is/'s|will be,was,be|After if → present: it is.|Después de if → presente: it is.
 He won't come if you ___ him. (not / invite)|don't invite/do not invite|won't invite,didn't invite,not invite|After if → present: don't invite.|Después de if → presente: don't invite.
 If I ___ time, I'll call you tonight. (have)|have|will have,had,has|After if → present.|Después de if → presente.
@@ -80,7 +80,7 @@ I wish I ___ to the party last night. (go)|had gone/'d gone|went,would go,have g
 If I had taken that job, I ___ in Madrid now. (live)|would be living/'d be living/would live/'d live|will live,lived,would have lived|Mixed: past cause (had taken), present result (would live now).|Mixto: causa pasada, resultado ahora (would live now).
 If she weren't so shy, she ___ the presentation yesterday. (give)|would have given/'d have given|would give,will give,gave|Mixed: present cause, past result → would have given.|Mixto: causa presente, resultado pasado → would have given.
 ___ I known, I would have come.|Had|If,Have,Would|Had I known = If I had known (formal).|Had I known = If I had known (formal).
-You can borrow my car ___ you drive carefully. (on condition that)|as long as/provided/providing/~if|unless,without,except|as long as = siempre que.|as long as = siempre que.
+You can borrow my car ___ you drive carefully. (on condition that)|as long as/provided/providing/~if/~so long as/~provided that/~providing that|unless,without,except|as long as = siempre que.|as long as = siempre que.
 If only I ___ his number! (know)|knew|know,will know,would know|If only + past = ojalá (now).|If only + pasado = ojalá (ahora).
 Should you need help, ___ me. (call)|call|calling,to call,called|Should you need… = If you need… (formal) → call me.|Should you need… = If you need… (formal).
 I'd rather you ___ here. (not / smoke)|didn't smoke/did not smoke|don't smoke,won't smoke,not smoke|I'd rather you + past.|I'd rather you + pasado.
@@ -116,5 +116,5 @@ If you mix yellow and blue, you ___ green. (get)|get/~will get|Always true → p
 If it ___ tomorrow, we'll stay in. (rain)|rains|After if → present.
 She'd be happier if she ___ less. (work)|worked|After if → past.
 If I'd known about the party, I ___. (go)|would have gone/'d have gone|Imaginary past.
-If I hadn't met my wife, I ___ in Chile now. (not / live)|wouldn't live/wouldn't be living/would not live/would not be living|Mixed: past cause, present result.
+If I hadn't met my partner, I ___ in Chile now. (not / live)|wouldn't live/wouldn't be living/would not live/would not be living|Mixed: past cause, present result.
 `.trim().split("\n").map((l,i)=>{ const p=l.split("|").map(x=>x.trim()); return {id:"condt-"+i, st:0, q:p[0], a:p[1].split("/").map(x=>x.trim()), o:[], why:p[2], es:""}; });

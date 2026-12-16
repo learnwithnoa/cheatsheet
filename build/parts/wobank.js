@@ -42,7 +42,7 @@ Our teacher gave ___ a lot of homework. (we)|us|we,our,ours|we → us.|we → us
 My keys! I can't find ___ anywhere. (they)|them|they,it,their|Keys = plural → them.|Keys es plural → them.
 I bought a new phone, but I don't like ___. (it)|it|him,them,its|A thing → it (not him or her).|Una cosa → it (no him ni her, aunque en español sea "lo").
 Ana and Tomás are coming. I'll wait for ___. (they)|them|they,their,theirs|they → them (after for).|they → them (después de for).
-This gift is for ___, Mom! (you)|you|your,yours,you're|you → you (it doesn't change).|you no cambia: for you.
+This gift is from Tomás and ___. (I)|me|I,my,mine|After a preposition (from) → me, even with "and": from Tomás and me.|Después de una preposición (from) → me, aunque haya "and": from Tomás and me.
 My grandpa is 90. I visit ___ on Sundays. (he)|him|he,his,her|he → him.|he → him. Lo visito = I visit him.
 Laura sent ___ a message last night. (I)|me|I,my,mine|I → me.|I → me. Me mandó = sent me.
 Between you and ___, I don't like this. (I)|me|I,my,mine|After between: me.|Después de between: me.

@@ -120,7 +120,7 @@ We ___ really excited before the trip. (be)|were|was,are,did
 Yesterday I ___ to the gym. (go)|went|was go,was went,goed|For actions, use the past verb (went), not was + verb.|Para acciones usa el verbo en pasado, no "was go".
 She ___ very nervous before her interview yesterday. (be)|was|were,did,is
 The weather ___ perfect yesterday. (be)|was|were,is,did
-My sister and her husband ___ in Spain last month. (be)|were|was,are,did|"My sister and her husband" = they → were.|"My sister and her husband" = they → were.
+My sister and her partner ___ in Spain last month. (be)|were|was,are,did|"My sister and her partner" = they → were.|"My sister and her partner" = they → were.
 I ___ really happy with my results last semester. (be)|was|were,am,did
 ___ your last vacation expensive? (be)|Was|Were,Did,Is|In questions, put was / were first: Was it…?|En preguntas, was / were va primero.
 The shops ___ closed last Sunday. (be)|were|was,are,did
@@ -167,7 +167,7 @@ She ___ to the gym last week. (not / go)|didn't go/did not go|didn't went,not we
 We ___ dinner last night, we ordered sushi. (not / cook)|didn't cook/did not cook|didn't cooked,not cooked,wasn't cook
 He ___ his keys anywhere. (not / find)|didn't find/did not find|didn't found,not found,wasn't find
 They ___ the driving test. (not / pass)|didn't pass/did not pass|didn't passed,not passed,wasn't pass
-I ___ you with your new haircut! (not / recognize)|didn't recognize/did not recognize|didn't recognized,not recognized,wasn't recognize
+I ___ you with your new haircut! (not / recognize)|didn't recognize/did not recognize/didn't recognise/did not recognise|didn't recognized,not recognized,wasn't recognize
 The phone ___ all day yesterday. (not / ring)|didn't ring/did not ring|didn't rang,not rang,wasn't ring
 We ___ a taxi, we walked. (not / take)|didn't take/did not take|didn't took,not took,wasn't take
 He ___ time for breakfast today. (not / have)|didn't have/did not have|didn't had,hadn't,not had
@@ -248,7 +248,7 @@ Where ___ before Santiago? (you / live)|did you live|did you lived,you lived,wer
 It ___ a great day at the beach yesterday. (be)|was|were,did,is|It → was.|It → was.
 My sister ___ a new car last month. (buy)|bought|buyed,brought,was buy|Buy is irregular: bought (brought comes from bring).|bought = compró, brought = trajo.
 ___ they finish the project on time last month?|Did|Were,Was,Do|Did + person + base verb: Did they finish…?|Did + persona + verbo base.
-We ___ to the radio while we cooked. (listen)|listened|listen,were listen,listenned|Regular verb: add -ed.|Verbo regular: agrega -ed.
+We ___ to the radio while we cooked. (listen)|listened/~were listening|listen,were listen,listenned|Regular verb: add -ed.|Verbo regular: agrega -ed.
 I finished my homework ___ evening.|yesterday/this/that|before,ago,past|Say "yesterday evening", "yesterday morning" (but "last night").|ayer en la tarde = yesterday evening.
 I ___ to the party because I was sick. (not / go)|didn't go/did not go|didn't went,wasn't go,not went|After didn't, use the base verb.|Después de didn't, el verbo va en forma base.
 We ___ really tired after the trip last weekend. (be)|were|was,did,are|We → were.|We → were.
@@ -361,6 +361,6 @@ The baby ___ at 3 a.m. and didn't go back to sleep. (wake up)|woke up|wake up �
 We ___ the whole night talking. (spend)|spent|spend → spent.
 She ___ me she was tired. (tell)|told|tell → told.
 He ___ his phone into the pool by accident. (drop)|dropped|Short verbs like drop double the last letter: dropped.
-The kids ___ in the garden all afternoon. (lie)|lay|lie (= acostarse) → lay. Tricky!
+The kids ___ in the garden all afternoon. (lie)|lay/~were lying|lie (= acostarse) → lay. Tricky!
 I ___ English for three years when I was at school. (study)|studied|Consonant + y → -ied: studied.
 `.trim().split("\n").map((l,i)=>{ const p=l.split("|").map(x=>x.trim()); return {id:"pst-"+i, st:0, q:p[0], a:p[1].split("/").map(x=>x.trim()), o:[], why:p[2], es:""}; });

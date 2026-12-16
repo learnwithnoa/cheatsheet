@@ -10,13 +10,13 @@ I ___ my mind. (change)|have changed/~changed|has changed,have changing,have cha
 My sister ___ a cake for us. (bake)|has baked/~baked|have baked,has baking,has bake
 You ___ a lot this year. (improve)|have improved/~improved|has improved,have improving,have improve
 The train ___. (arrive)|has arrived/~arrived|have arrived,has arriving,has arrive
-It ___ all week. (rain)|has rained/~rained|have rained,has raining,has rain
+It ___ all week. (rain)|has rained/~rained/~has been raining/~'s been raining|have rained,has raining,has rain
 We ___ the whole house. (clean)|have cleaned/~cleaned|has cleaned,have cleaning,have clean
 My parents ___ a new sofa. (order)|have ordered/~ordered|has ordered,have ordering,have order
 He ___ smoking. (stop)|has stopped/~stopped|have stopped,has stoped,has stop|Stop doubles the p: has stopped.|Stop duplica la p: stopped.
 I ___ really hard for this exam. (study)|have studied/~studied|has studied,have studyed,have study|Consonant + y → -ied: studied.|Consonante + y → -ied.
 She ___ us to her wedding. (invite)|has invited/~invited|have invited,has inviting,has invite
-The kids ___ outside all afternoon. (play)|have played/~played|has played,have playing,have play
+The kids ___ outside all afternoon. (play)|have played/~played/~have been playing|has played,have playing,have play
 Our team ___ very hard this season. (try)|has tried/~tried|have tried,has tryed,has try|"Our team" is one group → has.|"Our team" = it → has.
 I ___ to your message. (reply)|have replied/~replied|has replied,have replyed,have reply
 Prices ___ a lot this year. (increase)|have increased/~increased|has increased,have increasing,have increase|Prices is plural → have.|Prices = they → have.
@@ -24,21 +24,21 @@ The company ___ ten new people. (hire)|has hired/~hired|have hired,has hiring,ha
 You ___ the right answer! (guess)|have guessed/~guessed|has guessed,have guessing,have guess
 My brother ___ to Canada. (move)|has moved/~moved|have moved,has moving,has move
 We ___ three trips this year. (plan)|have planned/~planned|has planned,have planed,have plan|Plan doubles the n: planned.|Plan duplica la n: planned.
-She ___ English for two years. (learn)|has learned/has learnt/~learned/~learnt|have learned,has learning,has learn
+She ___ English for two years. (learn)|has learned/has learnt/~learned/~learnt/~has been learning|have learned,has learning,has learn
 I ___ my grandmother twice this week. (call)|have called/~called|has called,have calling,have call
 The weather ___ a lot today. (change)|has changed/~changed|have changed,has changing,has change
 They ___ the date of the party. (confirm)|have confirmed/~confirmed|has confirmed,have confirming,have confirm
-He ___ about this for weeks. (talk)|has talked/~talked|have talked,has talking,has talk
+He ___ about this for weeks. (talk)|has talked/~talked/~has been talking|have talked,has talking,has talk
 I ___ to this song a hundred times. (listen)|have listened/~listened|has listened,have listening,have listen
 My dog ___ the sofa again! (destroy)|has destroyed/~destroyed|have destroyed,has destroying,has destroy
-We ___ for this moment for so long. (wait)|have waited/~waited|has waited,have waiting,have wait
+We ___ for this moment for so long. (wait)|have waited/~waited/~have been waiting|has waited,have waiting,have wait
 Someone ___ the window. (open)|has opened/~opened|have opened,has open,has openned
 You ___ me so much! (help)|have helped/~helped|has helped,have helping,have help
 The shop on the corner ___. (close)|has closed/~closed|have closed,has closing,has close
 I ___ two new apps. (download)|have downloaded/~downloaded|has downloaded,have downloading,have download
 She ___ in three marathons. (compete)|has competed/~competed|have competed,has competing,has compete
 They ___ really well together. (work)|have worked/~worked|has worked,have working,have work
-It ___ since this morning. (snow)|has snowed|have snowed,snowed,has snow
+It ___ since this morning. (snow)|has snowed/~has been snowing/~'s been snowing|have snowed,snowed,has snow
 I ___ to learn the guitar. (decide)|have decided/~decided|has decided,have deciding,have decide
 My friends ___ me a lot. (support)|have supported/~supported|has supported,have supporting,have support
 `},
@@ -66,10 +66,10 @@ I ___ the news. (read)|have read/~read|have readed,has read,have red|Read, read,
 They ___ to visit us. (come)|have come/~came|have came,has come,have comed
 You ___ my favorite shirt again! (wear)|have worn/~wore|have wore,has worn,have weared
 He ___ his phone at home. (leave)|has left/~left|has leaved,have left,has leave
-I ___ really tired lately. (feel)|have felt|have feeled,has felt,have fell
-She ___ English for ten years. (teach)|has taught/~taught|has teached,have taught,has thought|Taught comes from teach. Thought comes from think.|taught = enseñado.
+I ___ really tired lately. (feel)|have felt/~have been feeling/~'ve been feeling|have feeled,has felt,have fell
+She ___ English for ten years. (teach)|has taught/~taught/~has been teaching|has teached,have taught,has thought|Taught comes from teach. Thought comes from think.|taught = enseñado.
 We ___ a lot of new people here. (meet)|have met/~met|have meeted,has met,have meet
-I ___ my bike to work all week. (ride)|have ridden/~rode|have rode,has ridden,have rided
+I ___ my bike to work all week. (ride)|have ridden/~rode/~have been riding|have rode,has ridden,have rided
 The baby ___ asleep. (fall)|has fallen/~fell|has fell,have fallen,has falled
 I ___ in the sea today. (swim)|have swum/~swam|have swam,has swum,have swimmed
 He ___ me his secret. (tell)|has told/~told|has telled,have told,has tell
@@ -202,7 +202,7 @@ Fix it: "How long do you live here?" → How long ___ you lived here?|have|do,di
 Fix it: "We are married for five years." → We ___ married for five years.|have been|are,were,has been|With for (until now), use the present perfect.|"Llevamos cinco años casados" = We have been married for five years.
 It's been a long time ___ I saw you!|since|for,ago,from
 I've been awake ___ 6 a.m.|since|for,ago,from
-She's played the piano ___ most of her life.|for|since,ago,during
+She's played the piano ___ most of her life.|for|since,ago,from
 We haven't talked ___ the party.|since|for,ago,from
 He's been in the meeting ___ two hours.|for|since,ago,during
 I've wanted this ___ a long time.|for|since,ago,during
@@ -218,7 +218,7 @@ She ___ me three times today. (call)|has called/~called|have called,calls,call|T
 We ___ the movie on Friday. (see)|saw|have seen,has seen,seen
 ___ you ever eaten sushi?|Have|Did,Do,Has|Life experience (ever) → present perfect.|Experiencia de vida (ever) → present perfect.
 ___ you eat sushi last night?|Did|Have,Do,Has|Last night is finished → past simple.|Last night → pasado simple.
-He ___ here since 2020. (work)|has worked|worked,works,have worked|Since + until now → present perfect.|Since → present perfect.
+He ___ here since 2020. (work)|has worked/~has been working/~'s been working|worked,works,have worked|Since + until now → present perfect.|Since → present perfect.
 He ___ here from 2015 to 2020. (work)|worked|has worked,have worked,works|From… to… is a finished period → past simple.|Período terminado → pasado simple.
 I ___ my keys. I can't find them! (lose)|have lost/~lost|lose,loses,has lost|The result is now (I can't find them) → present perfect.|El resultado es ahora → present perfect.
 I ___ my keys yesterday, but I found them. (lose)|lost|have lost,has lost,lose

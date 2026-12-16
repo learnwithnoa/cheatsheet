@@ -1569,7 +1569,7 @@ We ___ really excited before the trip. (be)|were|was,are,did
 Yesterday I ___ to the gym. (go)|went|was go,was went,goed|For actions, use the past verb (went), not was + verb.|Para acciones usa el verbo en pasado, no "was go".
 She ___ very nervous before her interview yesterday. (be)|was|were,did,is
 The weather ___ perfect yesterday. (be)|was|were,is,did
-My sister and her husband ___ in Spain last month. (be)|were|was,are,did|"My sister and her husband" = they → were.|"My sister and her husband" = they → were.
+My sister and her partner ___ in Spain last month. (be)|were|was,are,did|"My sister and her partner" = they → were.|"My sister and her partner" = they → were.
 I ___ really happy with my results last semester. (be)|was|were,am,did
 ___ your last vacation expensive? (be)|Was|Were,Did,Is|In questions, put was / were first: Was it…?|En preguntas, was / were va primero.
 The shops ___ closed last Sunday. (be)|were|was,are,did
@@ -1616,7 +1616,7 @@ She ___ to the gym last week. (not / go)|didn't go/did not go|didn't went,not we
 We ___ dinner last night, we ordered sushi. (not / cook)|didn't cook/did not cook|didn't cooked,not cooked,wasn't cook
 He ___ his keys anywhere. (not / find)|didn't find/did not find|didn't found,not found,wasn't find
 They ___ the driving test. (not / pass)|didn't pass/did not pass|didn't passed,not passed,wasn't pass
-I ___ you with your new haircut! (not / recognize)|didn't recognize/did not recognize|didn't recognized,not recognized,wasn't recognize
+I ___ you with your new haircut! (not / recognize)|didn't recognize/did not recognize/didn't recognise/did not recognise|didn't recognized,not recognized,wasn't recognize
 The phone ___ all day yesterday. (not / ring)|didn't ring/did not ring|didn't rang,not rang,wasn't ring
 We ___ a taxi, we walked. (not / take)|didn't take/did not take|didn't took,not took,wasn't take
 He ___ time for breakfast today. (not / have)|didn't have/did not have|didn't had,hadn't,not had
@@ -1697,7 +1697,7 @@ Where ___ before Santiago? (you / live)|did you live|did you lived,you lived,wer
 It ___ a great day at the beach yesterday. (be)|was|were,did,is|It → was.|It → was.
 My sister ___ a new car last month. (buy)|bought|buyed,brought,was buy|Buy is irregular: bought (brought comes from bring).|bought = compró, brought = trajo.
 ___ they finish the project on time last month?|Did|Were,Was,Do|Did + person + base verb: Did they finish…?|Did + persona + verbo base.
-We ___ to the radio while we cooked. (listen)|listened|listen,were listen,listenned|Regular verb: add -ed.|Verbo regular: agrega -ed.
+We ___ to the radio while we cooked. (listen)|listened/~were listening|listen,were listen,listenned|Regular verb: add -ed.|Verbo regular: agrega -ed.
 I finished my homework ___ evening.|yesterday/this/that|before,ago,past|Say "yesterday evening", "yesterday morning" (but "last night").|ayer en la tarde = yesterday evening.
 I ___ to the party because I was sick. (not / go)|didn't go/did not go|didn't went,wasn't go,not went|After didn't, use the base verb.|Después de didn't, el verbo va en forma base.
 We ___ really tired after the trip last weekend. (be)|were|was,did,are|We → were.|We → were.
@@ -1810,7 +1810,7 @@ The baby ___ at 3 a.m. and didn't go back to sleep. (wake up)|woke up|wake up �
 We ___ the whole night talking. (spend)|spent|spend → spent.
 She ___ me she was tired. (tell)|told|tell → told.
 He ___ his phone into the pool by accident. (drop)|dropped|Short verbs like drop double the last letter: dropped.
-The kids ___ in the garden all afternoon. (lie)|lay|lie (= acostarse) → lay. Tricky!
+The kids ___ in the garden all afternoon. (lie)|lay/~were lying|lie (= acostarse) → lay. Tricky!
 I ___ English for three years when I was at school. (study)|studied|Consonant + y → -ied: studied.
 `.trim().split("\n").map((l,i)=>{ const p=l.split("|").map(x=>x.trim()); return {id:"pst-"+i, st:0, q:p[0], a:p[1].split("/").map(x=>x.trim()), o:[], why:p[2], es:""}; });
 
@@ -1962,13 +1962,13 @@ I ___ my mind. (change)|have changed/~changed|has changed,have changing,have cha
 My sister ___ a cake for us. (bake)|has baked/~baked|have baked,has baking,has bake
 You ___ a lot this year. (improve)|have improved/~improved|has improved,have improving,have improve
 The train ___. (arrive)|has arrived/~arrived|have arrived,has arriving,has arrive
-It ___ all week. (rain)|has rained/~rained|have rained,has raining,has rain
+It ___ all week. (rain)|has rained/~rained/~has been raining/~'s been raining|have rained,has raining,has rain
 We ___ the whole house. (clean)|have cleaned/~cleaned|has cleaned,have cleaning,have clean
 My parents ___ a new sofa. (order)|have ordered/~ordered|has ordered,have ordering,have order
 He ___ smoking. (stop)|has stopped/~stopped|have stopped,has stoped,has stop|Stop doubles the p: has stopped.|Stop duplica la p: stopped.
 I ___ really hard for this exam. (study)|have studied/~studied|has studied,have studyed,have study|Consonant + y → -ied: studied.|Consonante + y → -ied.
 She ___ us to her wedding. (invite)|has invited/~invited|have invited,has inviting,has invite
-The kids ___ outside all afternoon. (play)|have played/~played|has played,have playing,have play
+The kids ___ outside all afternoon. (play)|have played/~played/~have been playing|has played,have playing,have play
 Our team ___ very hard this season. (try)|has tried/~tried|have tried,has tryed,has try|"Our team" is one group → has.|"Our team" = it → has.
 I ___ to your message. (reply)|have replied/~replied|has replied,have replyed,have reply
 Prices ___ a lot this year. (increase)|have increased/~increased|has increased,have increasing,have increase|Prices is plural → have.|Prices = they → have.
@@ -1976,21 +1976,21 @@ The company ___ ten new people. (hire)|has hired/~hired|have hired,has hiring,ha
 You ___ the right answer! (guess)|have guessed/~guessed|has guessed,have guessing,have guess
 My brother ___ to Canada. (move)|has moved/~moved|have moved,has moving,has move
 We ___ three trips this year. (plan)|have planned/~planned|has planned,have planed,have plan|Plan doubles the n: planned.|Plan duplica la n: planned.
-She ___ English for two years. (learn)|has learned/has learnt/~learned/~learnt|have learned,has learning,has learn
+She ___ English for two years. (learn)|has learned/has learnt/~learned/~learnt/~has been learning|have learned,has learning,has learn
 I ___ my grandmother twice this week. (call)|have called/~called|has called,have calling,have call
 The weather ___ a lot today. (change)|has changed/~changed|have changed,has changing,has change
 They ___ the date of the party. (confirm)|have confirmed/~confirmed|has confirmed,have confirming,have confirm
-He ___ about this for weeks. (talk)|has talked/~talked|have talked,has talking,has talk
+He ___ about this for weeks. (talk)|has talked/~talked/~has been talking|have talked,has talking,has talk
 I ___ to this song a hundred times. (listen)|have listened/~listened|has listened,have listening,have listen
 My dog ___ the sofa again! (destroy)|has destroyed/~destroyed|have destroyed,has destroying,has destroy
-We ___ for this moment for so long. (wait)|have waited/~waited|has waited,have waiting,have wait
+We ___ for this moment for so long. (wait)|have waited/~waited/~have been waiting|has waited,have waiting,have wait
 Someone ___ the window. (open)|has opened/~opened|have opened,has open,has openned
 You ___ me so much! (help)|have helped/~helped|has helped,have helping,have help
 The shop on the corner ___. (close)|has closed/~closed|have closed,has closing,has close
 I ___ two new apps. (download)|have downloaded/~downloaded|has downloaded,have downloading,have download
 She ___ in three marathons. (compete)|has competed/~competed|have competed,has competing,has compete
 They ___ really well together. (work)|have worked/~worked|has worked,have working,have work
-It ___ since this morning. (snow)|has snowed|have snowed,snowed,has snow
+It ___ since this morning. (snow)|has snowed/~has been snowing/~'s been snowing|have snowed,snowed,has snow
 I ___ to learn the guitar. (decide)|have decided/~decided|has decided,have deciding,have decide
 My friends ___ me a lot. (support)|have supported/~supported|has supported,have supporting,have support
 `},
@@ -2018,10 +2018,10 @@ I ___ the news. (read)|have read/~read|have readed,has read,have red|Read, read,
 They ___ to visit us. (come)|have come/~came|have came,has come,have comed
 You ___ my favorite shirt again! (wear)|have worn/~wore|have wore,has worn,have weared
 He ___ his phone at home. (leave)|has left/~left|has leaved,have left,has leave
-I ___ really tired lately. (feel)|have felt|have feeled,has felt,have fell
-She ___ English for ten years. (teach)|has taught/~taught|has teached,have taught,has thought|Taught comes from teach. Thought comes from think.|taught = enseñado.
+I ___ really tired lately. (feel)|have felt/~have been feeling/~'ve been feeling|have feeled,has felt,have fell
+She ___ English for ten years. (teach)|has taught/~taught/~has been teaching|has teached,have taught,has thought|Taught comes from teach. Thought comes from think.|taught = enseñado.
 We ___ a lot of new people here. (meet)|have met/~met|have meeted,has met,have meet
-I ___ my bike to work all week. (ride)|have ridden/~rode|have rode,has ridden,have rided
+I ___ my bike to work all week. (ride)|have ridden/~rode/~have been riding|have rode,has ridden,have rided
 The baby ___ asleep. (fall)|has fallen/~fell|has fell,have fallen,has falled
 I ___ in the sea today. (swim)|have swum/~swam|have swam,has swum,have swimmed
 He ___ me his secret. (tell)|has told/~told|has telled,have told,has tell
@@ -2154,7 +2154,7 @@ Fix it: "How long do you live here?" → How long ___ you lived here?|have|do,di
 Fix it: "We are married for five years." → We ___ married for five years.|have been|are,were,has been|With for (until now), use the present perfect.|"Llevamos cinco años casados" = We have been married for five years.
 It's been a long time ___ I saw you!|since|for,ago,from
 I've been awake ___ 6 a.m.|since|for,ago,from
-She's played the piano ___ most of her life.|for|since,ago,during
+She's played the piano ___ most of her life.|for|since,ago,from
 We haven't talked ___ the party.|since|for,ago,from
 He's been in the meeting ___ two hours.|for|since,ago,during
 I've wanted this ___ a long time.|for|since,ago,during
@@ -2170,7 +2170,7 @@ She ___ me three times today. (call)|has called/~called|have called,calls,call|T
 We ___ the movie on Friday. (see)|saw|have seen,has seen,seen
 ___ you ever eaten sushi?|Have|Did,Do,Has|Life experience (ever) → present perfect.|Experiencia de vida (ever) → present perfect.
 ___ you eat sushi last night?|Did|Have,Do,Has|Last night is finished → past simple.|Last night → pasado simple.
-He ___ here since 2020. (work)|has worked|worked,works,have worked|Since + until now → present perfect.|Since → present perfect.
+He ___ here since 2020. (work)|has worked/~has been working/~'s been working|worked,works,have worked|Since + until now → present perfect.|Since → present perfect.
 He ___ here from 2015 to 2020. (work)|worked|has worked,have worked,works|From… to… is a finished period → past simple.|Período terminado → pasado simple.
 I ___ my keys. I can't find them! (lose)|have lost/~lost|lose,loses,has lost|The result is now (I can't find them) → present perfect.|El resultado es ahora → present perfect.
 I ___ my keys yesterday, but I found them. (lose)|lost|have lost,has lost,lose
@@ -3030,7 +3030,7 @@ He ___ stolen it. He was with me all day. (impossible)|can't have/couldn't have|
 I'd love ___ speak English without thinking.|to be able to|to can,being able,can|After love / want / need → to be able to (never "to can").|Después de love / want / need → to be able to (nunca "to can").
 ___ able to work from home is a big advantage.|Being/~To be|Be,To can,Can|As the subject of a sentence → being able to.|Como sujeto de la oración → being able to.
 We were so tired that we ___ stay awake.|couldn't/could not|can't,didn't could,couldn't to|General past inability → couldn't.|Incapacidad en el pasado → couldn't.
-I ___ have finished earlier if you'd helped me.|could/~would|can,would can,could to|Could have + participle = an unreal past possibility.|Could have + participio = una posibilidad que no se dio.
+I ___ have finished earlier if you'd helped me.|could/~would/~might|can,would can,could to|Could have + participle = an unreal past possibility.|Could have + participio = una posibilidad que no se dio.
 ___ you possibly close the window? (very polite)|Could|Should,Must,Did|"Could you possibly…?" is a very polite request.|"Could you possibly…?" es una petición muy amable.
 The firefighters ___ to rescue everyone. (one specific success)|were able/managed|could,can,are able|One specific success in the past → were able to / managed to.|Un logro puntual en el pasado → were able to / managed to.
 I haven't ___ to sleep well since I moved. (be able)|been able|could,be able,can|Present perfect: haven't been able to.|Present perfect: haven't been able to.
@@ -3405,7 +3405,7 @@ The kitchen smells amazing! What ___ ? (you / cook)|have you been cooking/~are y
 Your hands are dirty. ___ in the garden? (you / work)|Have you been working/~Were you working|Has you been working,Are you work,Have you been work|Result you can see → Have you been working?|Un resultado que se ve → Have you been working?
 I'm exhausted. ___ all day. (I / clean)|I've been cleaning/I have been cleaning|I'm cleaning,I been cleaning,I've been clean|I'm tired now because of it → I've been cleaning.|Estoy cansado ahora por eso → I've been cleaning.
 Why is the street wet? ___ ? (it / rain)|Has it been raining/~Was it raining/~Did it rain/~Is it raining|Have it been raining,Has it raining,Has it been rain|Result you can see → Has it been raining?|Un resultado que se ve → Has it been raining?
-You look tired. ___ late? (you / work)|Have you been working|Has you been working,Have you been work,Are you been working|Result you can see → Have you been working late?|Un resultado que se ve → Have you been working late?
+You look tired. ___ late? (you / work)|Have you been working/~Were you working|Has you been working,Have you been work,Are you been working|Result you can see → Have you been working late?|Un resultado que se ve → Have you been working late?
 Look at the mess! The kids ___ with paint. (play)|have been playing/~were playing|has been playing,have been play,are play|Result you can see → have been playing.|Un resultado que se ve → have been playing.
 My legs hurt. ___ all morning. (I / walk)|I've been walking/I have been walking/~I was walking|I'm walk,I been walking,I've been walk|The result is the pain → I've been walking.|El resultado es el dolor → I've been walking.
 Your voice sounds strange. ___ ? (you / shout)|Have you been shouting|Has you been shouting,Are you shout,Have you been shout|Result you can hear → Have you been shouting?|Un resultado que se escucha → Have you been shouting?
@@ -3416,7 +3416,7 @@ At 6 p.m. yesterday, ___ . (I / work)|I was working|I've been working,I have bee
 ___ here since 9 a.m. and I'm hungry. (I / work)|I've been working/I have been working/~I've worked/~I have worked|I was working,I'm working,I work|Since 9, up to now → I've been working.|Desde las 9, hasta ahora → I've been working.
 When you called, ___ a shower. (I / have)|I was having|I've been having,I have been having,I'm having|At that moment in the past → I was having.|En ese momento del pasado → I was having.
 ___ for two hours and I'm still not finished! (I / write)|I've been writing/I have been writing|I was writing,I'm writing,I write|Two hours up to now → I've been writing.|Dos horas hasta ahora → I've been writing.
-She ___ in London when she met her husband. (live)|was living/~lived|has been living,have been living,is living|At that time in the past → was living.|En ese tiempo del pasado → was living.
+She ___ in London when she met her partner. (live)|was living/~lived|has been living,have been living,is living|At that time in the past → was living.|En ese tiempo del pasado → was living.
 She ___ in London for ten years. She loves it there. (live)|has been living/~has lived|was living,is living,lives|Ten years, and still there → has been living.|Diez años, y sigue ahí → has been living.
 What ___ when I saw you yesterday? (you / do)|were you doing|have you been doing,are you doing,was you doing|Yesterday, at that moment → were you doing?|Ayer, en ese momento → were you doing?
 What ___ lately? I haven't seen you for ages! (you / do)|have you been doing/~have you done|were you doing,are you doing,did you doing|Lately, up to now → have you been doing?|Últimamente, hasta ahora → have you been doing?
@@ -3493,7 +3493,7 @@ What ___ lately? (you / do)|have you been doing/~have you done|Lately → have y
    6 core stages + the ⭐ Advanced one (Noa promised Francisco a GET module on Nov 27; built Dec 4 2026) */
 const GET_STAGES=[
  {n:1, t:"get = receive, buy, bring", sub:"I got your email · Can you get some bread? · I'll get you a coffee", why:"get often means receive (recibir), buy (comprar), obtain (conseguir) or bring (traer).", es:"get muchas veces significa recibir, comprar, conseguir o traer.", q:`
-These days I ___ about fifty emails a day. (get)|get/~receive|gets,getting,to get|I → get (present).|I → get (presente).
+These days I ___ about fifty emails a day. (recibir)|get/~receive|gets,getting,to get|I → get (present).|I → get (presente).
 She ___ a new job last month! (get)|got/~found|get,gets,getted|Past → got. Never "getted".|Pasado → got. Nunca "getted".
 Can you ___ some bread on your way home? (buy)|get/~buy/~pick up|got,gets,getting|get = buy (comprar). After can → the base form.|get = comprar. Después de can → la forma base.
 Where did you ___ that jacket? It's great. (buy)|get/~buy/~find|got,gets,gotten|After did → the base form: get.|Después de did → la forma base: get.
@@ -3508,15 +3508,15 @@ Can I ___ you something to drink? (offer)|get/~offer|got,gets,getting|Can I get 
 `},
  {n:2, t:"get = become: get tired, get better", sub:"It's getting dark · I get nervous · They got married", why:"get + an adjective = a change: you become that. get tired (cansarse), get better (mejorar), get married (casarse).", es:"get + adjetivo = un cambio: llegas a estar así. get tired (cansarse), get better (mejorar), get married (casarse).", q:`
 It's ___ dark. Let's go home. (get)|getting|get,gets,to get|It's + getting = it's becoming dark now.|It's + getting = se está oscureciendo.
-I always ___ nervous before a job interview. (get)|get/~feel|gets,getting,to get|I → get. get nervous = ponerse nervioso.|I → get. get nervous = ponerse nervioso.
-Don't ___ angry! It was just a joke. (get)|get/~be|got,gets,getting|Don't + get. get angry = enojarse.|Don't + get. get angry = enojarse.
+I always ___ nervous before a job interview. (ponerse)|get/~feel|gets,getting,to get|I → get. get nervous = ponerse nervioso.|I → get. get nervous = ponerse nervioso.
+Don't ___ angry! It was just a joke. (ponerse)|get/~be|got,gets,getting|Don't + get. get angry = enojarse.|Don't + get. get angry = enojarse.
 My English is ___ better every week. (get)|getting|get,got,gets|is + getting = it's improving now.|is + getting = está mejorando.
 They ___ married in 2019. (get, past)|got/~were|get,gets,getting|get married = casarse. Past → got married.|get married = casarse. Pasado → got married.
 She ___ sick after eating that sushi. (get, past)|got/~felt/~became|get,gets,getting|get sick = enfermarse. Past → got.|get sick = enfermarse. Pasado → got.
 Hurry up, your food is ___ cold! (get)|getting|get,got,gets|is + getting = se está enfriando.|is + getting = se está enfriando.
-I ___ tired very quickly when I run. (get)|get|gets,getting,to get|I → get. get tired = cansarse.|I → get. get tired = cansarse.
+I ___ tired very quickly when I run. (ponerse)|get|gets,getting,to get|I → get. get tired = cansarse.|I → get. get tired = cansarse.
 Lately, prices ___ more and more expensive. (get)|are getting/have been getting/~have gotten/~have got|gets,getting,to get|A change happening now → are getting.|Un cambio que pasa ahora → are getting.
-Don't worry, it will ___ easier. (get)|get/~become|got,gets,getting|will + get. get easier = ponerse más fácil.|will + get. get easier = ponerse más fácil.
+Don't worry, it will ___ easier. (ponerse)|get/~become|got,gets,getting|will + get. get easier = ponerse más fácil.|will + get. get easier = ponerse más fácil.
 We ___ lost in the city center last night. (get, past)|got/~were|get,gets,getting|get lost = perderse. Past → got lost.|get lost = perderse. Pasado → got lost.
 I'm ___ old! I need my glasses to read. (get)|getting|get,got,gets|I'm + getting = me estoy poniendo viejo.|I'm + getting = me estoy poniendo viejo.
 `},
@@ -3524,28 +3524,28 @@ I'm ___ old! I need my glasses to read. (get)|getting|get,got,gets|I'm + getting
 What time do you usually ___ to work? (arrive)|get/~come/~go|arrive,reach,got|get to work = llegar al trabajo. (arrive AT, not arrive to)|get to work = llegar al trabajo. (se dice arrive AT, no arrive to)
 I ___ home at 11 last night. (arrive, past)|got/~arrived/~came|got to,arrived to,get|get home, with no to → got home.|get home, sin to → got home.
 How do I ___ to the station from here? (go)|get/~go|arrive,reach,got|get to = llegar a. After do I → get.|get to = llegar a. Después de do I → get.
-On weekdays, I ___ up at 6:30. (get)|get/~wake|gets,getting,get on|get up = levantarse. I → get.|get up = levantarse. I → get.
-___ in the car, we're late! (get)|Get|Get on,Get up,Get at|A car or taxi → get in / get out of.|Un auto o taxi → get in / get out of.
-You have to ___ off the bus at the next stop. (get)|get|get out,get away,go out|A bus, train or plane → get on / get off.|Micro, tren o avión → get on / get off.
+On weekdays, I ___ up at 6:30. (levantarse)|get/~wake|gets,getting,get on|get up = levantarse. I → get.|get up = levantarse. I → get.
+___ in the car, we're late! (subirse)|Get|Get on,Get up,Get at|A car or taxi → get in / get out of.|Un auto o taxi → get in / get out of.
+You have to ___ off the bus at the next stop. (bajarse)|get|get out,get away,go out|A bus, train or plane → get on / get off.|Micro, tren o avión → get on / get off.
 She ___ on the train at Baquedano. (get, past)|got|get,gets,getting|get on a train = subirse. Past → got on.|get on a train = subirse. Pasado → got on.
 We ___ to the airport two hours early. (arrive, past)|got/~went/~came|arrived,reached,get|got to the airport = llegamos. (arrived AT, reached with no to)|got to the airport = llegamos. (arrived AT, reached sin to)
-I can't ___ out of bed on Mondays! (get)|get|go,take,leave|get out of bed = levantarse de la cama.|get out of bed = levantarse de la cama.
+I can't ___ out of bed on Mondays! (salir)|get|go,take,leave|get out of bed = levantarse de la cama.|get out of bed = levantarse de la cama.
 How long does it take to ___ there by car? (arrive)|get/~go/~drive|arrive,got,gets|get there = llegar ahí (no to).|get there = llegar ahí (sin to).
 Text me when you ___ home. (arrive)|get/~arrive/~are|arrive to,will get,got to|when + present → get home. Not "will get".|when + presente → get home. No "will get".
-Can you help me ___ the box down from the shelf? (get)|get/~take|got,gets,getting|get something down = bajar algo.|get something down = bajar algo.
+Can you help me ___ the box down from the shelf? (bajar)|get/~take|got,gets,getting|get something down = bajar algo.|get something down = bajar algo.
 `},
  {n:4, t:"Phrasal verbs: get along, get over, get back", sub:"I get along with my sister · get over a breakup · I'll get back to you", why:"get + a small word changes the meaning: get along (llevarse bien), get over (superar), get back (volver), get by (arreglárselas), get rid of (deshacerse de).", es:"get + una palabra pequeña cambia el significado: get along (llevarse bien), get over (superar), get back (volver), get by (arreglárselas), get rid of (deshacerse de).", q:`
-I ___ along really well with my sister. (get)|get|go,come,take|get along with = llevarse bien con.|get along with = llevarse bien con.
-It took me months to ___ over the breakup. (get)|get|go,take,come|get over = superar.|get over = superar.
-When did you ___ back from your trip? (get)|get/~come|got,gets,go|get back = volver. After did → get.|get back = volver. Después de did → get.
-I don't earn much, but I ___ by. (get)|get/~manage|go,come,make|get by = arreglárselas con poco.|get by = arreglárselas con poco.
-We need to ___ rid of these old boxes. (get)|get|make,take,do|get rid of = deshacerse de.|get rid of = deshacerse de.
-Let's ___ together this weekend! (get)|get|make,do,take|get together = juntarse.|get together = juntarse.
-I'll ___ back to you tomorrow with the answer. (get)|get|give,take,return|get back to someone = responderle más tarde.|get back to someone = responderle más tarde.
-Don't let it ___ you down. (get)|get|go,come,make|get someone down = bajonearlo.|get someone down = bajonear a alguien.
+I ___ along really well with my sister. (llevarse bien)|get|go,come,take|get along with = llevarse bien con.|get along with = llevarse bien con.
+It took me months to ___ over the breakup. (superar)|get|go,take,come|get over = superar.|get over = superar.
+When did you ___ back from your trip? (volver)|get/~come|got,gets,go|get back = volver. After did → get.|get back = volver. Después de did → get.
+I don't earn much, but I ___ by. (arreglárselas)|get/~manage|go,come,make|get by = arreglárselas con poco.|get by = arreglárselas con poco.
+We need to ___ rid of these old boxes. (deshacerse de)|get|make,take,do|get rid of = deshacerse de.|get rid of = deshacerse de.
+Let's ___ together this weekend! (juntarse)|get|make,do,take|get together = juntarse.|get together = juntarse.
+I'll ___ back to you tomorrow with the answer. (responder)|get|give,take,return|get back to someone = responderle más tarde.|get back to someone = responderle más tarde.
+Don't let it ___ you down. (bajonear)|get|go,come,make|get someone down = bajonearlo.|get someone down = bajonear a alguien.
 She ___ away with cheating on the test! (get, past)|got|went,came,took|get away with = salirse con la suya.|get away with = salirse con la suya.
-Hurry up and ___ in! It's cold. (get)|get/~come|take,make,put|get in = entrar.|get in = entrar.
-I can't ___ used to waking up so early. (get)|get|do,make,take|get used to = acostumbrarse a.|get used to = acostumbrarse a.
+Hurry up and ___ in! It's cold. (entrar)|get/~come|take,make,put|get in = entrar.|get in = entrar.
+I can't ___ used to waking up so early. (acostumbrarse)|get|do,make,take|get used to = acostumbrarse a.|get used to = acostumbrarse a.
 How are you ___ on with your new job? (get)|getting/~doing|going,coming,taking|How are you getting on? = ¿Cómo te va?|How are you getting on? = ¿Cómo te va?
 `},
  {n:5, t:"Everyday expressions: get it, get ready", sub:"I don't get it · I'm getting ready · get the bus · get started", why:"Some very common expressions: get it (entender), get ready (prepararse), get a chance (tener la oportunidad), get the bus (tomar la micro), get started (empezar).", es:"Algunas expresiones muy comunes: get it (entender), get ready (prepararse), get a chance (tener la oportunidad), get the bus (tomar la micro), get started (empezar).", q:`
@@ -3553,28 +3553,28 @@ Sorry, I don't ___ it. Can you explain again? (understand)|get/~understand|take,
 Wait for me, I'm ___ ready! (get)|getting|get,got,gets|I'm getting ready = me estoy preparando.|I'm getting ready = me estoy preparando.
 I didn't ___ a chance to call you. Sorry! (have)|get/~have/~find|got,make,catch|get a chance = tener la oportunidad. After didn't → get.|get a chance = tener la oportunidad. Después de didn't → get.
 I usually ___ the bus to work. (take)|get/take/catch|go,drive,make|get / take / catch the bus = tomar la micro.|get / take / catch the bus = tomar la micro.
-It's late, I should ___ going. (get)|get/~be|go,make,do|get going = irse, ponerse en marcha.|get going = irse, ponerse en marcha.
-Let's ___ started! We have a lot to do. (get)|get|go,make,take|get started = empezar.|get started = empezar.
+It's late, I should ___ going. (irse)|get/~be|go,make,do|get going = irse, ponerse en marcha.|get going = irse, ponerse en marcha.
+Let's ___ started! We have a lot to do. (empezar)|get|go,make,take|get started = empezar.|get started = empezar.
 Did you ___ the joke? (understand)|get/~understand|do,have,make|get a joke = entender un chiste.|get a joke = entender un chiste.
-I'm going to ___ a haircut tomorrow. (get)|get/~have|make,do,take|get a haircut = cortarse el pelo (en la peluquería).|get a haircut = cortarse el pelo (en la peluquería).
+I'm going to ___ a haircut tomorrow. (hacerse)|get/~have|make,do,take|get a haircut = cortarse el pelo (en la peluquería).|get a haircut = cortarse el pelo (en la peluquería).
 Can you ___ the door? Someone's knocking. (answer)|get/~answer/~open|take,make,do|get the door = abrir la puerta.|get the door = ir a abrir la puerta.
 I'll ___ the phone! (answer)|get/~answer|catch,make,do|I'll get it = yo contesto.|I'll get it = yo contesto.
 We ___ a lot of rain in winter here. (have)|get/~have|make,take,do|get rain / snow = tener lluvia / nieve (el clima).|get rain / snow = tener lluvia / nieve.
-You ___ what you pay for. (get)|get|make,take,have|You get what you pay for = lo barato sale caro.|You get what you pay for = lo barato sale caro.
+You ___ what you pay for. (recibir)|get|make,take,have|You get what you pay for = lo barato sale caro.|You get what you pay for = lo barato sale caro.
 `},
  {n:6, t:"Real life mix", sub:"at work, with friends, traveling", why:"get = receive / buy, become (get tired), arrive (get home), phrasal verbs (get along) and expressions (get it).", es:"get = recibir / comprar, llegar a estar (get tired), llegar (get home), phrasal verbs (get along) y expresiones (get it).", q:`
 Text me when you ___ there. (arrive)|get/~arrive/~are|got,arrive to,will get|when + present → get there.|when + presente → get there.
-I ___ really bored in long meetings. (get)|get/~feel|gets,getting,to get|get bored = aburrirse.|get bored = aburrirse.
+I ___ really bored in long meetings. (ponerse)|get/~feel|gets,getting,to get|get bored = aburrirse.|get bored = aburrirse.
 Did you ___ my voice message? (receive)|get/~receive/~hear|got,gets,getting|After did → get.|Después de did → get.
 We ___ lost on the way to the hotel. (get, past)|got/~were|get,gets,getting|get lost = perderse. Past → got.|get lost = perderse. Pasado → got.
-I need to ___ some cash from the ATM. (get)|get/~take/~withdraw|make,do,give|get cash = sacar plata.|get cash = sacar plata.
+I need to ___ some cash from the ATM. (sacar)|get/~take/~withdraw|make,do,give|get cash = sacar plata.|get cash = sacar plata.
 She's ___ much better at English this year. (get)|gotten/got/~become|get,gets,getted|has + gotten (US) / got (UK).|has + gotten (EE.UU.) / got (Reino Unido).
-Where did you ___ the idea from? (get)|get|got,gotten,gets|After did → get.|Después de did → get.
+Where did you ___ the idea from? (sacar)|get|got,gotten,gets|After did → get.|Después de did → get.
 Let's ___ a taxi, it's raining. (take)|get/take/catch|make,go,do|get / take a taxi = tomar un taxi.|get / take a taxi = tomar un taxi.
-I ___ up late on Sundays. (get)|get/~wake|gets,getting,to get|get up = levantarse. I → get.|get up = levantarse. I → get.
+I ___ up late on Sundays. (levantarse)|get/~wake|gets,getting,to get|get up = levantarse. I → get.|get up = levantarse. I → get.
 My boss ___ angry when we're late. (get)|gets|get,getting,to get|He / she → gets.|He / she → gets.
 It's ___ late. Let's call it a day. (get)|getting|get,gets,to get|It's getting late = se está haciendo tarde.|It's getting late = se está haciendo tarde.
-I hope you ___ well soon! (get)|get/~feel|gets,getting,got|get well = mejorarse.|get well = mejorarse.
+I hope you ___ well soon! (ponerse)|get/~feel|gets,getting,got|get well = mejorarse.|get well = mejorarse.
 `},
  {n:7, t:"Not get: reach, make, take", sub:"reach an agreement · make a decision · take advantage", why:"Spanish speakers often use get where English uses another verb: reach an agreement / a goal (llegar a, lograr), make a decision / a mistake / progress / friends (tomar, cometer, hacer), take advantage / an exam / notes (aprovechar, dar, tomar). Added Dec 7 2026 from Francisco's classes.", es:"En español usamos “conseguir/tomar/hacer”, pero en inglés va otro verbo: reach an agreement (llegar a un acuerdo), make a decision (tomar una decisión), take advantage (aprovechar), take an exam (dar un examen).", q:`
 After two hours, we finally ___ an agreement. (llegar a)|reached/came to/~made|arrived,did,took|reach an agreement = llegar a un acuerdo. Not "arrive to an agreement".|reach an agreement = llegar a un acuerdo.
@@ -3592,7 +3592,7 @@ Remember to ___ notes during the class. (tomar apuntes)|take/~make|get,do,have|t
 `},
  {n:8, adv:true, t:"Advanced: get it done, get used to, have got", sub:"I got my car fixed · I'm getting used to it · I've got a headache", why:"B2: get + thing + past participle (someone does it for you), get used to + -ing, get + past participle (got fired), and have got = have.", es:"B2: get + cosa + participio (otra persona lo hace por ti), get used to + -ing, get + participio (got fired) y have got = have.", q:`
 I ___ my car fixed yesterday. (get, past)|got/~had|get,gets,getting|get + thing + fixed = a mechanic fixed it for me.|get + cosa + fixed = otra persona lo arregló.
-You should ___ your eyes checked. (get)|get/~have|make,do,take|get your eyes checked = que te revisen la vista.|get your eyes checked = que te revisen la vista.
+You should ___ your eyes checked. (hacerse)|get/~have|make,do,take|get your eyes checked = que te revisen la vista.|get your eyes checked = que te revisen la vista.
 I'm slowly ___ used to driving on the left. (get)|getting|get,got,gets|getting used to = acostumbrándome.|getting used to = acostumbrándome.
 He ___ fired for being late every day. (get, past)|got/~was|get,gets,getting|got fired = lo despidieron.|got fired = lo despidieron.
 I ___ a headache. Do you have any aspirin? (have got)|'ve got/have got/~have|'m got,'s got,have get|have got = have (tener).|have got = have (tener).
@@ -3600,9 +3600,9 @@ I finally ___ my brother to help me move. (get, past)|got|get,made to,gets|get s
 Have you ___ any plans for tonight? (got)|got|get,getted,getting|Have you got…? = Do you have…?|Have you got…? = Do you have…?
 It took me a year to get used to ___ in English at work. (speak)|speaking|speak,spoke,spoken|get used to + -ing.|get used to + -ing.
 Our flight ___ cancelled because of the snow. (get, past)|got/~was|get,gets,getting|get + past participle = something happened to it.|get + participio = algo le pasó.
-You need to ___ your passport renewed. (get)|get/~have|make,do,take|get + thing + renewed = someone renews it for you.|get + cosa + renewed = otra persona lo renueva.
+You need to ___ your passport renewed. (mandar a)|get/~have|make,do,take|get + thing + renewed = someone renews it for you.|get + cosa + renewed = otra persona lo renueva.
 She's ___ promoted twice this year! (get)|gotten/got/~been|get,getting,gets|has + gotten (US) / got (UK) + promoted.|has + gotten (EE.UU.) / got (Reino Unido) + promoted.
-I can't ___ this window to open! (get)|get|do,take,let|get something to work = lograr que funcione.|get something to work = lograr que funcione.
+I can't ___ this window to open! (lograr)|get|do,take,let|get something to work = lograr que funcione.|get something to work = lograr que funcione.
 `}
 ];
 GET_STAGES.forEach(st=>{
@@ -3616,21 +3616,21 @@ It's ___ cold. Close the window. (get)|getting|It's getting cold = se está poni
 They ___ married last summer. (get, past)|got/~were|get married → got married.
 What time did you ___ home? (arrive)|get/~arrive/~come|get home, no to.
 How do I ___ to the museum? (go)|get/~go|get to = llegar a.
-I ___ up at 7 on weekdays. (get)|get/~wake|get up = levantarse.
-___ off the train at the next stop. (get)|Get|get off a train.
-Do you ___ along with your boss? (get)|get|get along with = llevarse bien.
-It took her a year to ___ over it. (get)|get/~move|get over = superar.
-I'll ___ back to you after lunch. (get)|get|get back to someone = responderle.
+I ___ up at 7 on weekdays. (levantarse)|get/~wake|get up = levantarse.
+___ off the train at the next stop. (bajarse)|Get|get off a train.
+Do you ___ along with your boss? (llevarse bien)|get|get along with = llevarse bien.
+It took her a year to ___ over it. (superar)|get/~move|get over = superar.
+I'll ___ back to you after lunch. (responder)|get|get back to someone = responderle.
 Sorry, I don't ___ it. (understand)|get/~understand|I don't get it = no entiendo.
-Hurry up, we need to ___ ready! (get)|get|get ready = prepararse.
+Hurry up, we need to ___ ready! (prepararse)|get|get ready = prepararse.
 I didn't ___ a chance to finish it. (have)|get/~have/~find|get a chance = tener la oportunidad.
 We ___ lost in the forest. (get, past)|got/~were|get lost → got lost.
 My English is ___ better. (get)|getting|is getting better = está mejorando.
 Can I ___ you anything? (offer)|get/~offer|Can I get you…? = a polite offer.
 She ___ angry very easily. (get)|gets|She → gets.
-Let's ___ started. (get)|get|get started = empezar.
+Let's ___ started. (empezar)|get|get started = empezar.
 I'm ___ tired. Let's stop for a bit. (get)|getting|I'm getting tired.
-We need to ___ rid of the old sofa. (get)|get|get rid of = deshacerse de.
+We need to ___ rid of the old sofa. (deshacerse de)|get|get rid of = deshacerse de.
 I ___ my hair cut yesterday. (get, past)|got/~had|get + thing + cut.
 I'm still ___ used to the new office. (get)|getting|getting used to = acostumbrándome.
 Has she ___ the job? (get)|got/gotten|has + got / gotten.
@@ -3719,9 +3719,9 @@ const SA_STAGES=[
 "I went to the concert." "So ___ I!"|did|went,was,do|Past → So did I.|Pasado → So did I.
 "I've never been to Japan." "Neither ___ I."|have|haven't,did,am|Have → Neither have I.|Have → Neither have I.
 "Is it going to rain?" "I think ___."|so|yes,it,that|I think so = creo que sí.|I think so = creo que sí.
-"Will the class be cancelled?" "I hope ___."|not|no,don't,isn't|I hope not = espero que no.|I hope not = espero que no.
+"Will the class be cancelled?" "I hope ___."|not/~so|no,don't,isn't|I hope not = espero que no.|I hope not = espero que no.
 "I wasn't at the meeting." "Neither ___ I."|was|wasn't,did,were|Was → Neither was I.|Was → Neither was I.
-"She's from Chile." "So ___ her husband."|is|does,has,are|is → So is her husband.|is → So is her husband.
+"She's from Chile." "So ___ her brother."|is|does,has,are|is → So is her brother.|is → So is her brother.
 "I'll be there at 8." "So ___ I."|will|am,do,'ll|Will → So will I.|Will → So will I.
 "Are they coming?" "I don't think ___."|so|yes,it,that|I don't think so = creo que no.|I don't think so = creo que no.
 `}
@@ -3754,7 +3754,7 @@ const SA_TEST=`
 "I love this song." "So ___ I!"|do|So do I = yo también.
 "I can't cook." "Neither ___ I."|can|Neither can I = yo tampoco.
 "Is it true?" "I think ___."|so|I think so = creo que sí.
-"Will it rain?" "I hope ___."|not|I hope not = espero que no.
+"Will it rain?" "I hope ___."|not/~so|I hope not = espero que no.
 `.trim().split("\n").map((l,i)=>{ const p=l.split("|").map(x=>x.trim()); return {id:"sat-"+i, st:0, q:p[0], a:p[1].split("/").map(x=>x.trim()), o:[], why:p[2], es:""}; });
 
 /* ---------- Articles question bank (A2–B2, Spanish help on every question) ----------
@@ -3837,15 +3837,15 @@ I love ___. (nature)|nature|the nature,a nature,natures|In general → no the (n
 What ___ beautiful day!|a|the,an,these|What a + noun! = ¡Qué día más lindo!|What a + sustantivo! = ¡Qué día más lindo!
 ___ should pay more taxes. (rich people)|The rich|Rich,A rich,The riches|the + adjective = a group of people.|the + adjetivo = un grupo de personas.
 He's ___ only person who knows.|the|a,an,these|the only = el único.|the only = el único.
-I go to the gym twice ___ week.|a|the,an,these|twice a week = dos veces por semana.|twice a week = dos veces por semana.
-She earns $20 ___ hour.|an|a,these,much|an hour = por hora (h silent → an).|an hour = por hora (la h no suena → an).
+I go to the gym twice ___ week.|a/~per|the,an,these|twice a week = dos veces por semana.|twice a week = dos veces por semana.
+She earns $20 ___ hour.|an/~per|a,these,much|an hour = por hora (h silent → an).|an hour = por hora (la h no suena → an).
 I have ___ few friends here, so I'm not lonely.|a|the,an,these|a few = some (positive). few = not many.|a few = algunos (positivo). few = pocos.
 There's ___ little milk left, enough for a coffee.|a|the,an,these|a little = some (positive).|a little = un poco (positivo).
 ___ Amazon is the longest river in South America.|The|A,An,These|Rivers → the.|Ríos → the.
 He was ___ first to arrive.|the|a,an,these|the first = el primero.|the first = el primero.
 It's ___ honor to meet you.|an|a,these,much|The h in honor is silent → an.|La h de honor no suena → an.
 They're ___ Smiths, our new neighbors.|the|a,an,these|the + family name (plural) = the family.|the + apellido (plural) = la familia.
-How much is it ___ kilo?|a|an,these,much|a = per: 2,000 pesos a kilo.|a = por: 2.000 pesos el kilo.
+How much is it ___ kilo?|a/~per|an,these,much|a = per: 2,000 pesos a kilo.|a = por: 2.000 pesos el kilo.
 `}
 ];
 ART_STAGES.forEach(st=>{
@@ -3874,7 +3874,7 @@ We swam in ___. (Atlantic)|the Atlantic|Oceans → the.
 Can you open ___? (window, in this room)|the window|We know which one → the.
 I play ___. (piano)|the piano/piano|Instruments → the piano.
 What ___ great idea!|a|What a + noun!
-I go swimming three times ___ week.|a|three times a week.
+I go swimming three times ___ week.|a/~per|three times a week.
 He's ___ only one here.|the|the only.
 I love ___. (nature)|nature|In general → no the.
 `.trim().split("\n").map((l,i)=>{ const p=l.split("|").map(x=>x.trim()); return {id:"artt-"+i, st:0, q:p[0], a:p[1].split("/").map(x=>x.trim()), o:[], why:p[2], es:""}; });
@@ -3905,7 +3905,7 @@ If she ___ the exam, she'll be so happy. (pass)|passes|pass,will pass,passed|Aft
 I ___ you if I hear anything. (call)|'ll call/will call|call,called,would call|Result → will call.|Resultado → will call.
 If we don't hurry, we ___ late. (be)|'ll be/will be|are,were,would be|Result → will be.|Resultado → will be.
 If you ___ me, I'll help you. (help)|help|will help,helped,helps|After if → present.|Después de if → presente.
-What ___ you do if they say no?|will/~would|do,did,are|What will you do if…? (real possibility)|What will you do if…? (posibilidad real)
+What ___ you do if they say no?|will/~would|have,did,are|What will you do if…? (real possibility)|What will you do if…? (posibilidad real)
 If it ___ sunny, we'll go to the beach. (be)|is/'s|will be,was,be|After if → present: it is.|Después de if → presente: it is.
 He won't come if you ___ him. (not / invite)|don't invite/do not invite|won't invite,didn't invite,not invite|After if → present: don't invite.|Después de if → presente: don't invite.
 If I ___ time, I'll call you tonight. (have)|have|will have,had,has|After if → present.|Después de if → presente.
@@ -3961,7 +3961,7 @@ I wish I ___ to the party last night. (go)|had gone/'d gone|went,would go,have g
 If I had taken that job, I ___ in Madrid now. (live)|would be living/'d be living/would live/'d live|will live,lived,would have lived|Mixed: past cause (had taken), present result (would live now).|Mixto: causa pasada, resultado ahora (would live now).
 If she weren't so shy, she ___ the presentation yesterday. (give)|would have given/'d have given|would give,will give,gave|Mixed: present cause, past result → would have given.|Mixto: causa presente, resultado pasado → would have given.
 ___ I known, I would have come.|Had|If,Have,Would|Had I known = If I had known (formal).|Had I known = If I had known (formal).
-You can borrow my car ___ you drive carefully. (on condition that)|as long as/provided/providing/~if|unless,without,except|as long as = siempre que.|as long as = siempre que.
+You can borrow my car ___ you drive carefully. (on condition that)|as long as/provided/providing/~if/~so long as/~provided that/~providing that|unless,without,except|as long as = siempre que.|as long as = siempre que.
 If only I ___ his number! (know)|knew|know,will know,would know|If only + past = ojalá (now).|If only + pasado = ojalá (ahora).
 Should you need help, ___ me. (call)|call|calling,to call,called|Should you need… = If you need… (formal) → call me.|Should you need… = If you need… (formal).
 I'd rather you ___ here. (not / smoke)|didn't smoke/did not smoke|don't smoke,won't smoke,not smoke|I'd rather you + past.|I'd rather you + pasado.
@@ -3997,7 +3997,7 @@ If you mix yellow and blue, you ___ green. (get)|get/~will get|Always true → p
 If it ___ tomorrow, we'll stay in. (rain)|rains|After if → present.
 She'd be happier if she ___ less. (work)|worked|After if → past.
 If I'd known about the party, I ___. (go)|would have gone/'d have gone|Imaginary past.
-If I hadn't met my wife, I ___ in Chile now. (not / live)|wouldn't live/wouldn't be living/would not live/would not be living|Mixed: past cause, present result.
+If I hadn't met my partner, I ___ in Chile now. (not / live)|wouldn't live/wouldn't be living/would not live/would not be living|Mixed: past cause, present result.
 `.trim().split("\n").map((l,i)=>{ const p=l.split("|").map(x=>x.trim()); return {id:"condt-"+i, st:0, q:p[0], a:p[1].split("/").map(x=>x.trim()), o:[], why:p[2], es:""}; });
 
 /* ---------- Past simple vs present perfect question bank (B1–B2, Spanish help on every question) ----------
@@ -4051,7 +4051,7 @@ Last month, my company ___ me to Lima. (send)|sent|has sent,sends,have sent|Last
 Oh no, I ___ my keys! I can't get in. (lose)|'ve lost/have lost/~lost|lose,losed,have lose|A result now (I can't get in) → present perfect.|Un resultado ahora (no puedo entrar) → present perfect.
 I ___ them at the party last night. (lose)|lost|have lost,lose,losed|last night → past simple.|last night → past simple.
 ___ you finished the report yet?|Have|Did,Do,Has|Have you finished…? (finished = participle).|Have you finished…? (finished = participio).
-I've ___ arrived. Where are you?|just|yet,ever,since|just = hace un momento.|just = recién, hace un momento.
+I've ___ arrived. Where are you?|just/~already|yet,ever,since|just = hace un momento.|just = recién, hace un momento.
 She hasn't called me ___.|yet|already,just,ever|Negative + yet (at the end).|Negativo + yet (al final) = todavía.
 "Do you want lunch?" "No thanks, I ___ eaten."|'ve already/have already/'ve just/have just|already,did already,'ve yet|I've already eaten = ya comí.|I've already eaten = ya comí.
 Guess what? Sofía ___ a new job! (get)|'s got/has got/'s gotten/has gotten/~got|gets,have got,getting|News → present perfect.|Una noticia → present perfect.
@@ -4084,7 +4084,7 @@ He ___ in Chile for three years, then he moved to Spain. (live)|lived|has lived,
 Since 2020, prices ___ a lot. (go up)|'ve gone up/have gone up|went up,go up,goes up|since 2020 → present perfect.|since 2020 → present perfect.
 I've been to Cusco twice. The first time, I ___ altitude sickness. (get)|got|have got,have gotten,get|The first time → past simple.|The first time → past simple.
 "Where's Maca?" "She ___ to the bank. She'll be back soon." (go)|'s gone/has gone/~went|'s been,goes,go|gone = she's there now; been = she went and came back.|gone = está allá ahora; been = fue y volvió.
-That's the third time you ___ me that story! (tell)|'ve told/have told|told,tell,has told|the third time + present perfect.|the third time + present perfect.
+That's the third time you ___ me that story! (tell)|'ve told/have told/~told|tells,tell,has told|the third time + present perfect.|the third time + present perfect.
 I've worked here since I ___ 25. (be)|was|have been,am,were|since + past simple.|since + past simple.
 Recently, I ___ a lot of podcasts in English. (listen to)|'ve listened to/have listened to/'ve been listening to/have been listening to|listen to,listened,has listened to|recently → present perfect.|recently → present perfect.
 I ___ him since we left school. (not / see)|haven't seen/have not seen|didn't see,don't see,not seen|since + present perfect (main verb).|since → present perfect (verbo principal).
@@ -4161,7 +4161,7 @@ Our teacher gave ___ a lot of homework. (we)|us|we,our,ours|we → us.|we → us
 My keys! I can't find ___ anywhere. (they)|them|they,it,their|Keys = plural → them.|Keys es plural → them.
 I bought a new phone, but I don't like ___. (it)|it|him,them,its|A thing → it (not him or her).|Una cosa → it (no him ni her, aunque en español sea "lo").
 Ana and Tomás are coming. I'll wait for ___. (they)|them|they,their,theirs|they → them (after for).|they → them (después de for).
-This gift is for ___, Mom! (you)|you|your,yours,you're|you → you (it doesn't change).|you no cambia: for you.
+This gift is from Tomás and ___. (I)|me|I,my,mine|After a preposition (from) → me, even with "and": from Tomás and me.|Después de una preposición (from) → me, aunque haya "and": from Tomás and me.
 My grandpa is 90. I visit ___ on Sundays. (he)|him|he,his,her|he → him.|he → him. Lo visito = I visit him.
 Laura sent ___ a message last night. (I)|me|I,my,mine|I → me.|I → me. Me mandó = sent me.
 Between you and ___, I don't like this. (I)|me|I,my,mine|After between: me.|Después de between: me.
@@ -4439,7 +4439,7 @@ const INT_STAGES=[
  {n:1, t:"Tell me about yourself", sub:"I've been working as… · I'm responsible for… · I'm currently…", why:"Talk about your career with the present simple (your job now), the present continuous (these days) and the present perfect (from the past until now).", es:"Habla de tu carrera con el presente simple (tu trabajo actual), el presente continuo (estos días) y el present perfect (desde el pasado hasta ahora).", q:`
 I ___ as a project manager for three years. (work)|have been working/'ve been working/~have worked/~'ve worked|am working,work,have been work|Started in the past and still true → have been working + for.|Empezó en el pasado y sigue → have been working + for.
 Currently, I ___ for a logistics company in Santiago. (work)|work/~am working/~'m working|worked,have work,working|Your job now → present simple: I work for…|Tu trabajo actual → presente simple: I work for…
-I'm ___ for a team of five people. (responsible)|responsible|in charge,the responsible,responsable|Be responsible for + people or tasks (in charge takes "of").|Ser responsable de → be responsible for (in charge va con "of").
+I'm ___ for a team of five people. (responsable)|responsible|in charge,the responsible,responsable|Be responsible for + people or tasks (in charge takes "of").|Ser responsable de → be responsible for (in charge va con "of").
 I ___ in marketing since 2019. (be)|have been/'ve been|am,was,have be|since + a year → present perfect.|since + un año → present perfect.
 I ___ a degree in Civil Engineering. (have)|have/~'ve got/~have got|has,am having,having|Your degree → I have a degree in…|Tu título → I have a degree in…
 *(Interviewer: "So, tell me about yourself.") ___|I'm a civil engineer with five years of experience in construction.|My name is Pedro and I have 30 years.,I am engineer since five years.,I have five years working of engineer.|Start with who you are professionally and your experience. Your age isn't needed (and in English you ARE 30, you don't HAVE 30).|Empieza con quién eres profesionalmente y tu experiencia. Tu edad no hace falta (y en inglés se dice I AM 30).
@@ -4469,7 +4469,7 @@ ___ the time, I was working as a sales assistant. (En ese momento)|At|In,On,By|A
 We had a big problem: the client ___ to cancel the contract. (want)|wanted|want,wanting,has wanted|A past story → past simple.|Una historia pasada → pasado simple.
 While I ___ on the report, my manager called me. (work)|was working/~worked|am working,have worked,was work|Background action in progress → past continuous.|Una acción de fondo en progreso → pasado continuo.
 ___, I talked to the client to understand the problem. (primero)|First/First of all/Firstly|In first,Firstly of all,On first|First / First of all = primero (for steps).|Primero (para pasos) → First / First of all.
-___ I offered a discount, they agreed to stay. (después de que)|After|Before of,After of,Then|After + an action.|Después de que → After + acción.
+___ I offered a discount, they agreed to stay. (después de que)|After/~Once/~When|Before of,After of,Then|After + an action.|Después de que → After + acción.
 ___, we kept the client and sales grew 10%. (como resultado)|As a result/~In the end|As result,Like a result,For result|As a result = como resultado.|Como resultado → As a result (con "a").
 I decided ___ a meeting with the whole team. (organize)|to organize/to organise|organize,organizing,for organize|decide + to + verb.|decide + to + verbo.
 In the end, the project ___ on time. (finish)|finished/was finished|has finished,finish,finishing|In the end → past simple.|In the end (al final) → pasado simple.
@@ -4494,7 +4494,7 @@ I always ___ problems before they become big. (try / anticipate)|try to anticipa
 `},
  {n:5, t:"\"What would you do if…?\"", sub:"If a client was angry, I would… · If I were you, I'd…", why:"Hypothetical questions use the second conditional: If + past simple, … would + verb.", es:"Las preguntas hipotéticas usan el segundo condicional: If + pasado simple, … would + verbo.", q:`
 If a client ___ angry, I would listen first. (be)|was/were|is,would be,will be|If + past (was / were), … would.|If + pasado (was / were), … would.
-If I disagreed with my manager, I ___ to him in private. (talk)|would talk/'d talk|will talk,talk,talked|An imagined situation → would + verb.|Una situación imaginada → would + verbo.
+If I disagreed with my manager, I ___ to them in private. (talk)|would talk/'d talk|will talk,talk,talked|An imagined situation → would + verb.|Una situación imaginada → would + verbo.
 What ___ if you missed a deadline? (you / do)|would you do|will you do,you would do,did you do|What would you do if…? (question order).|What would you do if…? (orden de pregunta).
 If I ___ the answer, I would ask a colleague. (not know)|didn't know/did not know|don't know,wouldn't know,not knew|If + past negative → didn't know.|If + pasado negativo → didn't know.
 If I were you, I ___ for more information. (ask)|would ask/'d ask|will ask,asked,ask|If I were you → would.|If I were you (yo que tú) → would.
@@ -4542,7 +4542,7 @@ Could you tell me ___ the next steps are? (cuáles)|what|which,how,that|what the
 I was wondering ___ there are opportunities for training. (si)|if/whether|that,what,are|I was wondering if / whether…|Me preguntaba si… → I was wondering if…
 Do you know when the position ___? (start)|starts/will start/~is starting|does start,start,starting|Normal order after Do you know when…|Orden normal después de Do you know when…
 *A good question to ask at the end:|What do you enjoy most about working here?|What you enjoy more of work here?,Which is the thing you like working here?,Why do you like to work here so much you?|Interviewers like questions about the team and the culture.|A los entrevistadores les gustan las preguntas sobre el equipo y la cultura.
-Could you tell me how many people ___ in the team? (be)|there are|are there,there is,is there|Indirect question → there are (normal order).|Pregunta indirecta → there are (orden normal).
+Could you tell me how many people ___ in the team? (be)|there are/~are|are there,there is,is there|Indirect question → there are (normal order).|Pregunta indirecta → there are (orden normal).
 I'd like to know what the biggest challenges for this role ___. (be)|are|is,are they,do|the challenges = they → are, at the end.|the challenges = they → are, al final.
 *A polite way to ask about the salary:|Could you tell me what the salary range is for this position?|How much you pay?,Which is the salary for this position?,What is the money of this job?|Indirect + "salary range" sounds professional.|Indirecta + "salary range" suena profesional.
 Can I ask how the team ___ success? (measure)|measures|does measure,measure,measuring|Normal order: how the team measures success.|Orden normal: how the team measures success.
@@ -6518,6 +6518,10 @@ document.addEventListener("click",e=>{ if(e.target.closest("[data-welcome]")) op
 /* ---------------- what's new (changelog) ---------------- */
 // Add new entries at the TOP. The popup shows the newest entry once to returning students.
 const CHANGELOG=[
+  {id:"2026-1216-practice", date:"December 16, 2026", title:"Practice questions checked", items:[
+    ["✅","More right answers count","We checked every practice question. When you type another answer that's also correct English (like <b>has been raining</b> or <b>per hour</b>), Hibi now accepts it.",""],
+    ["🧩","The verb get is a real challenge now","The hints in The verb get now give you the meaning in Spanish (like <i>llevarse bien</i>), so you have to think of the right phrase.",""]
+  ]},
   {id:"2026-1214-sweep", date:"December 14, 2026", title:"Small fixes on phones", items:[
     ["↔️","Wide tables","Tables that are wider than your phone now show a yellow <b>Swipe the table →</b> tag, so you know there's more to the right.",""],
     ["📏","Tidier page tops","The text under each page's title and buttons (Listen, Star…) now has the same space on every page, so nothing sits squashed under the buttons.",""],

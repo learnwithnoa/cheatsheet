@@ -78,15 +78,15 @@ I love ___. (nature)|nature|the nature,a nature,natures|In general → no the (n
 What ___ beautiful day!|a|the,an,these|What a + noun! = ¡Qué día más lindo!|What a + sustantivo! = ¡Qué día más lindo!
 ___ should pay more taxes. (rich people)|The rich|Rich,A rich,The riches|the + adjective = a group of people.|the + adjetivo = un grupo de personas.
 He's ___ only person who knows.|the|a,an,these|the only = el único.|the only = el único.
-I go to the gym twice ___ week.|a|the,an,these|twice a week = dos veces por semana.|twice a week = dos veces por semana.
-She earns $20 ___ hour.|an|a,these,much|an hour = por hora (h silent → an).|an hour = por hora (la h no suena → an).
+I go to the gym twice ___ week.|a/~per|the,an,these|twice a week = dos veces por semana.|twice a week = dos veces por semana.
+She earns $20 ___ hour.|an/~per|a,these,much|an hour = por hora (h silent → an).|an hour = por hora (la h no suena → an).
 I have ___ few friends here, so I'm not lonely.|a|the,an,these|a few = some (positive). few = not many.|a few = algunos (positivo). few = pocos.
 There's ___ little milk left, enough for a coffee.|a|the,an,these|a little = some (positive).|a little = un poco (positivo).
 ___ Amazon is the longest river in South America.|The|A,An,These|Rivers → the.|Ríos → the.
 He was ___ first to arrive.|the|a,an,these|the first = el primero.|the first = el primero.
 It's ___ honor to meet you.|an|a,these,much|The h in honor is silent → an.|La h de honor no suena → an.
 They're ___ Smiths, our new neighbors.|the|a,an,these|the + family name (plural) = the family.|the + apellido (plural) = la familia.
-How much is it ___ kilo?|a|an,these,much|a = per: 2,000 pesos a kilo.|a = por: 2.000 pesos el kilo.
+How much is it ___ kilo?|a/~per|an,these,much|a = per: 2,000 pesos a kilo.|a = por: 2.000 pesos el kilo.
 `}
 ];
 ART_STAGES.forEach(st=>{
@@ -115,7 +115,7 @@ We swam in ___. (Atlantic)|the Atlantic|Oceans → the.
 Can you open ___? (window, in this room)|the window|We know which one → the.
 I play ___. (piano)|the piano/piano|Instruments → the piano.
 What ___ great idea!|a|What a + noun!
-I go swimming three times ___ week.|a|three times a week.
+I go swimming three times ___ week.|a/~per|three times a week.
 He's ___ only one here.|the|the only.
 I love ___. (nature)|nature|In general → no the.
 `.trim().split("\n").map((l,i)=>{ const p=l.split("|").map(x=>x.trim()); return {id:"artt-"+i, st:0, q:p[0], a:p[1].split("/").map(x=>x.trim()), o:[], why:p[2], es:""}; });

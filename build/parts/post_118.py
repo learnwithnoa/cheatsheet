@@ -788,4 +788,10 @@ if 'id:"2026-1214-sweep"' not in s:
     ["🥚","Your pocket pet moves out of the way","On phones, your buddy slides to the edge while you scroll, and there's extra space at the bottom of each page so it never covers the last lines.",""]
   ]},
 ''',1)
+if 'id:"2026-1216-practice"' not in s:
+    s=s.replace(a,a+'''  {id:"2026-1216-practice", date:"December 16, 2026", title:"Practice questions checked", items:[
+    ["✅","More right answers count","We checked every practice question. When you type another answer that's also correct English (like <b>has been raining</b> or <b>per hour</b>), Hibi now accepts it.",""],
+    ["🧩","The verb get is a real challenge now","The hints in The verb get now give you the meaning in Spanish (like <i>llevarse bien</i>), so you have to think of the right phrase.",""]
+  ]},
+''',1)
     open(p,"w",encoding="utf-8").write(s)

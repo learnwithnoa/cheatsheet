@@ -49,7 +49,7 @@ Last month, my company ___ me to Lima. (send)|sent|has sent,sends,have sent|Last
 Oh no, I ___ my keys! I can't get in. (lose)|'ve lost/have lost/~lost|lose,losed,have lose|A result now (I can't get in) → present perfect.|Un resultado ahora (no puedo entrar) → present perfect.
 I ___ them at the party last night. (lose)|lost|have lost,lose,losed|last night → past simple.|last night → past simple.
 ___ you finished the report yet?|Have|Did,Do,Has|Have you finished…? (finished = participle).|Have you finished…? (finished = participio).
-I've ___ arrived. Where are you?|just|yet,ever,since|just = hace un momento.|just = recién, hace un momento.
+I've ___ arrived. Where are you?|just/~already|yet,ever,since|just = hace un momento.|just = recién, hace un momento.
 She hasn't called me ___.|yet|already,just,ever|Negative + yet (at the end).|Negativo + yet (al final) = todavía.
 "Do you want lunch?" "No thanks, I ___ eaten."|'ve already/have already/'ve just/have just|already,did already,'ve yet|I've already eaten = ya comí.|I've already eaten = ya comí.
 Guess what? Sofía ___ a new job! (get)|'s got/has got/'s gotten/has gotten/~got|gets,have got,getting|News → present perfect.|Una noticia → present perfect.
@@ -82,7 +82,7 @@ He ___ in Chile for three years, then he moved to Spain. (live)|lived|has lived,
 Since 2020, prices ___ a lot. (go up)|'ve gone up/have gone up|went up,go up,goes up|since 2020 → present perfect.|since 2020 → present perfect.
 I've been to Cusco twice. The first time, I ___ altitude sickness. (get)|got|have got,have gotten,get|The first time → past simple.|The first time → past simple.
 "Where's Maca?" "She ___ to the bank. She'll be back soon." (go)|'s gone/has gone/~went|'s been,goes,go|gone = she's there now; been = she went and came back.|gone = está allá ahora; been = fue y volvió.
-That's the third time you ___ me that story! (tell)|'ve told/have told|told,tell,has told|the third time + present perfect.|the third time + present perfect.
+That's the third time you ___ me that story! (tell)|'ve told/have told/~told|tells,tell,has told|the third time + present perfect.|the third time + present perfect.
 I've worked here since I ___ 25. (be)|was|have been,am,were|since + past simple.|since + past simple.
 Recently, I ___ a lot of podcasts in English. (listen to)|'ve listened to/have listened to/'ve been listening to/have been listening to|listen to,listened,has listened to|recently → present perfect.|recently → present perfect.
 I ___ him since we left school. (not / see)|haven't seen/have not seen|didn't see,don't see,not seen|since + present perfect (main verb).|since → present perfect (verbo principal).
