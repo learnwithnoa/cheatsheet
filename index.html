@@ -103,7 +103,7 @@ window.csScrollTop=function(el){ if(!el) return; var cs=getComputedStyle(documen
     <div class="search" id="searchWrap" role="search">
       <label for="gSearch" class="sr">Search Hibi</label>
       <span class="search-ico" aria-hidden="true"></span>
-      <input id="gSearch" type="search" placeholder="Search everything… (try “since” or “make”)" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="gResults" aria-autocomplete="list"><script>/* phones: a shorter hint so it isn't cut off */ try{ if(matchMedia("(max-width:600px)").matches) document.getElementById("gSearch").placeholder="Search everything…"; }catch(e){}</script>
+      <input id="gSearch" type="search" placeholder="Search everything…" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="gResults" aria-autocomplete="list">
       <kbd class="search-kbd" aria-hidden="true">/</kbd>
       <div class="g-results" id="gResults" role="listbox" hidden></div>
     </div>
@@ -1675,7 +1675,7 @@ document.addEventListener("click",e=>{ const a=e.target.closest("a.brand"); if(!
    Dec 13 2026 (Noa): fewer interruptions. Normal updates never show a bar: Hibi refreshes quietly when the person comes back
    to it after 60+ minutes away and isn't busy (typing, mid-exercise), or simply the next time they open it.
    The "Hibi just got an update" bar only shows for a must-have fix: version.json "must" (from build/MUST_UPDATE) newer than this page. */
-(function(){ const BUILD="20261216172341"; let hiddenAt=0, shown=false;
+(function(){ const BUILD="20261216174428"; let hiddenAt=0, shown=false;
   const busy=()=>!!(window.__csBusy&&window.__csBusy());
   async function latest(){ try{ const r=await fetch("version.json?t="+Date.now(),{cache:"no-store"}); if(!r.ok) return null; return await r.json(); }catch(e){ return null; } }
   function offer(){ if(shown) return; shown=true; const b=document.createElement("div"); b.className="cs-upd"; b.setAttribute("role","status");
