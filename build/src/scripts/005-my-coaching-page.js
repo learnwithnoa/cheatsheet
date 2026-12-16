@@ -138,7 +138,7 @@
   const fd=iso=>{ if(!iso) return ""; const [y,m,d]=iso.split("-").map(Number); return new Date(y,m-1,d).toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric",year:"numeric"}); };
   const fs=iso=>{ if(!iso) return ""; const [y,m,d]=iso.split("-").map(Number); return new Date(y,m-1,d).toLocaleDateString("en-US",{month:"short",day:"numeric"}); };
   /* "What's new": guides, classes and tips added since the student last looked */
-  const SEEN_K="cs-coach-seen";
+  const SEEN_K="cs-coach-seen"; let seenT=0;
   const seenGet=()=>{ try{ return JSON.parse(localStorage.getItem(SEEN_K)||"null"); }catch(e){ return null; } };
   function newsFor(v){
     if(!v) return []; let sn=seenGet(); const wk=new Date(Date.now()-7*864e5).toISOString().slice(0,10);
@@ -259,7 +259,10 @@
       body=w.length?`<p class="muted" style="font-size:14px">Words from your English Journey sheet. Your own saved words are in <b>My notebook</b>.</p><div class="ch-sort">Order: ${[["new","Newest added"],["old","Oldest added"],["az","A → Z"],["za","Z → A"]].map(([k,l])=>`<button type="button" class="ch-tab ch-a" data-ws="${k}" aria-pressed="${wSort===k}">${l}</button>`).join("")}</div><div class="ch-scroll"><table class="ch-tbl"><thead><tr><th>Word</th><th>Meaning</th><th>Example</th></tr></thead><tbody>${w.map(x=>`<tr><td><b>${esc(x.w)}</b></td><td>${esc(x.tr)}</td><td>${esc(x.ex)}</td></tr>`).join("")}</tbody></table></div>`:'<p class="muted">No words here yet. Your saved words are in <b>My notebook</b>.</p>';
     }
     const news=window.__csPreview?[]:newsFor(v);
-    const newsBox=news.length?`<div class="ch-news" role="status"><div class="ch-news-h"><b>🔔 New in your coaching</b><button type="button" class="ch-go" data-cnseen="1">Got it ✓</button></div><ul>${news.map(n=>`<li>${n.ico} ${n.t} <span class="muted">· ${fd(n.d)}</span></li>`).join("")}</ul><small class="muted">New things from Noa also show up under the 🔔 at the top.</small></div>`:"";
+    /* Dec 16 2026 (Noa, option A): no blue "New in your coaching" box here any more: Home's Today log and the 🔔 show the news.
+       Spending a few seconds on My coaching counts as having seen it. */
+    if(news.length&&!window.__csPreview&&!seenT) seenT=setTimeout(()=>{ seenT=0; const vw=document.getElementById("v-coaching"); if(vw&&!vw.hidden&&!document.hidden){ markSeen(window.__csHubView); nav(); } },5000);
+    const newsBox=false?`<div class="ch-news" role="status"><div class="ch-news-h"><b>🔔 New in your coaching</b><button type="button" class="ch-go" data-cnseen="1">Got it ✓</button></div><ul>${news.map(n=>`<li>${n.ico} ${n.t} <span class="muted">· ${fd(n.d)}</span></li>`).join("")}</ul><small class="muted">New things from Noa also show up under the 🔔 at the top.</small></div>`:"";
     const mapBox=v.map?`<button type="button" class="em-card ch-s" data-openmap="1"><span class="em-ci" aria-hidden="true">🗺️</span><span><b>Your English Map</b><small>Your level, your superpower, 3 focus areas and the route to ${esc((v.map.goal||"your goal").replace(/\.$/,""))}</small></span><span class="em-cgo" aria-hidden="true">→</span></button>`:"";
     setTimeout(()=>window.__csSyncUrl&&window.__csSyncUrl("coaching"),0);
     /* Dec 16 2026 (Noa): the stats row lives in the Progress reports tab (My classes when there are no reports yet) */
