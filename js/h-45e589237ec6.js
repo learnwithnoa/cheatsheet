@@ -32,7 +32,7 @@ document.addEventListener("click",e=>{ const g=e.target.closest('[data-pr="gram"
     const count=()=>{ const n=el.querySelectorAll("#psrList input:checked").length; el.querySelector("#psrSend").disabled=!n; el.querySelector("#psrN").textContent=n?n+(n===1?" person":" people"):"Pick at least one person"; };
     const draw=()=>{ const L=el.querySelector("#psrList"), sel=new Set([...L.querySelectorAll("input:checked")].map(i=>i.value));
       const ps=people.filter(p=>(kind==="all"||p.kind===kind)&&(!q||p.name.toLowerCase().includes(q)));
-      L.innerHTML=ps.map(p=>`<label class="rec-p"><input type="checkbox" value="${esc(p.uid)}" ${sel.has(p.uid)?"checked":""}> ${p.kind==="private"?"🌳":p.kind==="both"?"🌳🌼":"🌼"} ${esc(p.name)}</label>`).join("")||`<p class="muted">Nobody here.</p>`; count(); };
+      L.innerHTML=ps.map(p=>`<label class="rec-p"><input type="checkbox" value="${esc(p.uid)}" ${sel.has(p.uid)?"checked":""}> ${p.kind==="private"?"🌳":p.kind==="both"?"🌳🌼":p.kind==="hibi"?"📘":"🌼"} ${esc(p.name)}</label>`).join("")||`<p class="muted">Nobody here.</p>`; count(); };
     draw();
     el.addEventListener("input",ev=>{ if(ev.target.id==="psrQ"){ q=ev.target.value.toLowerCase().trim(); draw(); } });
     el.addEventListener("change",ev=>{ if(ev.target.matches("#psrList input")) count(); });

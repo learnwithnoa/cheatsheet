@@ -96,7 +96,7 @@ const el=dlg.el; let kind="all", q="";
 try{ recPeople=recPeople||await window.__csTeach.people(); }catch(err){ recPeople=[]; }
 const draw=()=>{ const L=el.querySelector("#recList"); const sel=new Set([...L.querySelectorAll("input:checked")].map(i=>i.value));
 const ps=recPeople.filter(p=>(kind==="all"||p.kind===kind)&&(!q||p.name.toLowerCase().includes(q)));
-L.innerHTML=ps.map(p=>`<label class="rec-p"><input type="checkbox" value="${esc(p.uid)}" ${sel.has(p.uid)?"checked":""}> ${p.kind==="private"?"🌳":p.kind==="both"?"🌳🌼":"🌼"} ${esc(p.name)}</label>`).join("")||`<p class="muted">Nobody here.</p>`; count(); };
+L.innerHTML=ps.map(p=>`<label class="rec-p"><input type="checkbox" value="${esc(p.uid)}" ${sel.has(p.uid)?"checked":""}> ${p.kind==="private"?"🌳":p.kind==="both"?"🌳🌼":p.kind==="hibi"?"📘":"🌼"} ${esc(p.name)}</label>`).join("")||`<p class="muted">Nobody here.</p>`; count(); };
 const count=()=>{ const n=el.querySelectorAll("#recList input:checked").length; el.querySelector("#recSend").disabled=!n; el.querySelector("#recN").textContent=n?n+(n===1?" student":" students"):"Pick at least one student"; };
 draw();
 el.addEventListener("input",ev=>{ if(ev.target.id==="recQ"){ q=ev.target.value.toLowerCase().trim(); draw(); } });

@@ -555,7 +555,7 @@ window.__csTeach = {
     if (!window.__csTeacher || !user) return [];
     const roles = {}; try { (await getDocs(collection(db, "roles"))).forEach(d => roles[d.id] = d.data() || {}); } catch (e) {}
     const out = []; (await getDocs(collection(db, "users"))).forEach(d => { const p = d.data() || {}, r = roles[d.id] || {}; if (d.id === user.uid || r.hidden || p.waiting === true) return;
-      out.push({ uid: d.id, name: p.name || p.email || "(no name)", kind: r.hibiOnly && !r.hub && r.club !== true ? "hibi" : (r.private || r.hub) ? (r.club === false ? "private" : "both") : r.club === false ? "hibi" : "club" }); });   /* same rule as Hibi members (roleType): a private student is linked with r.hub (Nov 19 2026 fix: hub-linked students showed as Club) */
+      out.push({ uid: d.id, name: p.name || p.email || "(no name)", kind: (r.private || (r.hub && !r.hibiOnly)) ? (r.club === true ? "both" : "private") : (r.club === false || r.clubEnded || (r.hibiOnly && r.club !== true)) ? "hibi" : "club" }); });   /* Dec 16 2026: past students (hub + hibiOnly) and people who left the club count as Hibi only */   /* same rule as Hibi members (roleType): a private student is linked with r.hub (Nov 19 2026 fix: hub-linked students showed as Club) */
     return out.sort((a, b) => a.name.localeCompare(b.name));
   },
   /* Home notifications: every account with when it joined / was last here, plus its role */
@@ -603,6 +603,11 @@ window.__csViewAs = {
         try { const s = JSON.parse(v.json); if (!s || !s.name) return; ds0.push(s); const uid = hubUid[s.id] || s.uid || ""; const r = roles[uid] || {};
           priv.push({ key: "hub:" + s.id, uid, both: !!(uid && r.club === true), status: s.status || "active", view: makeView(s, meta) }); } catch (e) {} });
     } catch (e) { console.warn("view as: students", e); }
+    /* Dec 16 2026 (Noa): the list follows the real categories. In the club = has club access right now (t-hubmeta.clubUids, the same list the club page uses);
+       everyone else who isn't a private student is "Hibi only" (left the club, trial ended, never joined). Removed accounts are left out. */
+    const cu = new Set(meta.clubUids || []), rm = meta.removed || {};
+    const inClub = uid => meta.clubUids ? cu.has(uid) : !!(roles[uid] && roles[uid].club === true && !roles[uid].clubEnded);
+    priv.forEach(x => { x.both = !!(x.uid && inClub(x.uid)); });
     const club = [];
     /* Dec 3 2026 (Noa): nobody twice. Someone with a private-student page is listed once, there (🌳🌼 if they're also in the club),
        even when they signed in to Hibi with a second account (e.g. a work email): same name or email = same person. */
@@ -610,8 +615,8 @@ window.__csViewAs = {
     const pUid = new Set(priv.map(x => x.uid).filter(Boolean)), pName = new Set(priv.map(x => nn(x.view && x.view.name))), pMail = new Set();
     ds0.forEach(s => { if (s.email) pMail.add(nn(s.email)); });
     try { (await getDocs(collection(db, "users"))).forEach(d => { const p = d.data() || {}, r = roles[d.id] || {};
-      if (d.id === user.uid || r.private || r.hub || r.hidden) return;
-      if (pUid.has(d.id) || (p.name && pName.has(nn(p.name))) || (p.email && pMail.has(nn(p.email)))) { const pv = priv.find(x => x.uid === d.id || nn(x.view && x.view.name) === nn(p.name)); if (pv && !pv.both && (r.club === true || (meta.clubUids || []).includes(d.id))) pv.both = true; return; } club.push({ key: "uid:" + d.id, uid: d.id, name: p.name || p.email || "(no name)", inClub: r.club === true || (meta.clubUids || []).includes(d.id) }); }); } catch (e) {}
+      if (d.id === user.uid || r.private || r.hub || r.hidden || rm[d.id]) return;
+      if (pUid.has(d.id) || (p.name && pName.has(nn(p.name))) || (p.email && pMail.has(nn(p.email)))) { const pv = priv.find(x => x.uid === d.id || nn(x.view && x.view.name) === nn(p.name)); if (pv && !pv.both && inClub(d.id)) pv.both = true; return; } club.push({ key: "uid:" + d.id, uid: d.id, name: p.name || p.email || "(no name)", inClub: inClub(d.id), left: !!r.clubEnded }); }); } catch (e) {}
     const by = (a, b) => a.localeCompare(b);
     return { priv: priv.sort((a, b) => by(a.view.name, b.view.name)), club: club.sort((a, b) => by(a.name, b.name)) };
   },

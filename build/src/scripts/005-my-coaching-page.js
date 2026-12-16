@@ -325,11 +325,15 @@
     const m=n=>!q||String(n).toLowerCase().includes(q);
     const pv=vaData.priv.filter(x=>m(x.view.name)), cl=vaData.club.filter(x=>m(x.name));
     const act=pv.filter(x=>x.status!=="inactive"&&x.status!=="past"), old=pv.filter(x=>!act.includes(x));
-    const pb=x=>`<button type="button" data-va="${esc(x.key)}">${x.both?"🌳🌼":"🌳"} ${esc(x.view.name)}</button>`;
+    /* Dec 16 2026 (Noa): same categories as Hibi members. Private students (paused ones say so), Club members (has club access now), 📘 Hibi only (past students 📦 and people not in the club) */
+    const pb=x=>`<button type="button" data-va="${esc(x.key)}" title="${x.status==="paused"?"Private student · paused":act.includes(x)?(x.both?"Private student + club":"Private student"):(x.both?"Past student · in the club":"Past student · Hibi only")}">${act.includes(x)?(x.both?"🌳🌼":"🌳"):(x.both?"📦🌼":"📦")} ${esc(x.view.name)}${x.status==="paused"?' <span class="muted">· paused</span>':""}</button>`;
+    const inC=cl.filter(x=>x.inClub!==false), hb=cl.filter(x=>x.inClub===false), oldC=old.filter(x=>x.both), oldH=old.filter(x=>!x.both);
+    const cb=(x,ico)=>`<button type="button" data-va="${esc(x.key)}" title="${ico==="📘"?(x.left?"Hibi only · left the club":"Hibi only · not in the club"):"Club member"}">${ico} ${esc(x.name)}</button>`;
     L.querySelector(".va-res").innerHTML=(q?"":`<div class="va-h">Generic</div><div class="va-grid"><button type="button" data-va="club">🌼 Club member</button><button type="button" data-va="private" title="A new private student (not in the club), with sample classes: good for kickoff sessions">🌳 New private student</button><button type="button" data-va="both">🌳🌼 Both</button></div>`)+
       (act.length?`<div class="va-h">Private students (${act.length})</div><div class="va-grid">${act.map(pb).join("")}</div>`:"")+
-      ((cl.length||old.some(x=>x.both))?`<div class="va-h">Club members (${cl.length+old.filter(x=>x.both).length})</div><div class="va-grid">${old.filter(x=>x.both).map(pb).join("")}${cl.map(x=>`<button type="button" data-va="${esc(x.key)}">🌼 ${esc(x.name)}</button>`).join("")}</div>`:"")+
-      (q&&!act.length&&!old.some(x=>x.both)&&!cl.length?`<p class="muted">Nobody called “${esc(q)}”.</p>`:"");
+      ((inC.length||oldC.length)?`<div class="va-h">Club members (${inC.length+oldC.length})</div><div class="va-grid">${oldC.map(pb).join("")}${inC.map(x=>cb(x,"🌼")).join("")}</div>`:"")+
+      ((hb.length||oldH.length)?`<div class="va-h">📘 Hibi only (${hb.length+oldH.length})</div><div class="va-grid">${oldH.map(pb).join("")}${hb.map(x=>cb(x,"📘")).join("")}</div>`:"")+
+      (q&&!act.length&&!old.length&&!cl.length?`<p class="muted">Nobody called “${esc(q)}”.</p>`:"");
   }
   function banner(label){ let b=document.getElementById("vaBanner"); if(!label){ if(b) b.remove(); return; } if(!b){ b=document.createElement("div"); b.id="vaBanner"; b.className="va-banner"; document.body.prepend(b); } b.innerHTML=`👁 Viewing as ${esc(label)} <button type="button" id="vaExit">Back to my view</button>`; }
   function preview(label,view,kind){ window.__csPreview={label,kind:kind||(view?"private":"club")}; window.__csHubView=view; banner(label); document.dispatchEvent(new CustomEvent("cs-hubview")); document.dispatchEvent(new CustomEvent("cs-preview")); const c=document.getElementById("csClose"); if(c) c.click(); const vp=document.getElementById("vaPop"); if(vp) vp.hidden=true; if(view){ const b=document.getElementById("navCoaching"); if(b) b.click(); } else { const h=document.querySelector('[data-go="notes"]'); if(h) h.click(); } }
@@ -364,8 +368,8 @@
         pick.disabled=true; pick.textContent="Loading…";
         const go=v=>{ try{ sessionStorage.setItem("cs-viewas",JSON.stringify({label:"a new private student (sample)",kind:"private",view:v,uid:null,data:{},sample:true,at:Date.now()})); location.hash="#coaching"; location.reload(); }catch(er){ preview("a private student (example)",v,"private"); } };
         (window.__csSampleView?window.__csSampleView():Promise.reject()).then(go,()=>go(SAMPLE)); } else if(k==="both") preview("a private student who's also in the club (example)",SAMPLE,"both");
-      else if(k.startsWith("hub:")){ const x=vaData.priv.find(x=>x.key===k); if(x){ const lb=x.view.name+(x.both?" (private + club)":" (private)"); if(x.uid) realView(lb,x.view,x.both?"both":"private",x.uid,pick); else preview(lb+" · not on Hibi yet, so no words or notes",x.view,x.both?"both":"private"); } }
-      else { const x=vaData.club.find(x=>x.key===k); if(x) realView(x.name+(x.inClub===false?" (not in the club yet)":" (club)"),null,"club",x.uid,pick); }
+      else if(k.startsWith("hub:")){ const x=vaData.priv.find(x=>x.key===k); if(x){ const past=x.status==="inactive"||x.status==="past", lb=x.view.name+(past?(x.both?" (past student · club)":" (past student · Hibi only)"):x.both?" (private + club)":" (private)"); if(x.uid) realView(lb,x.view,x.both?"both":"private",x.uid,pick); else preview(lb+" · not on Hibi yet, so no words or notes",x.view,x.both?"both":"private"); } }
+      else { const x=vaData.club.find(x=>x.key===k); if(x) realView(x.name+(x.inClub===false?(x.left?" (Hibi only · left the club)":" (Hibi only)"):" (club)"),null,"club",x.uid,pick); }
       return; }
     const op=e.target.closest("#vaOpen"); if(op){ const L=document.getElementById("vaList"); L.hidden=!L.hidden; op.setAttribute("aria-expanded",L.hidden?"false":"true"); if(L.hidden) return;
       L.innerHTML=`<input type="search" id="vaQ" placeholder="Search a name…" autocomplete="off"><div class="va-res"><p class="muted">Loading everyone…</p></div>`;
@@ -402,7 +406,7 @@
     try{ recPeople=recPeople||await window.__csTeach.people(); }catch(err){ recPeople=[]; }
     const draw=()=>{ const L=el.querySelector("#recList"); const sel=new Set([...L.querySelectorAll("input:checked")].map(i=>i.value));
       const ps=recPeople.filter(p=>(kind==="all"||p.kind===kind)&&(!q||p.name.toLowerCase().includes(q)));
-      L.innerHTML=ps.map(p=>`<label class="rec-p"><input type="checkbox" value="${esc(p.uid)}" ${sel.has(p.uid)?"checked":""}> ${p.kind==="private"?"🌳":p.kind==="both"?"🌳🌼":"🌼"} ${esc(p.name)}</label>`).join("")||`<p class="muted">Nobody here.</p>`; count(); };
+      L.innerHTML=ps.map(p=>`<label class="rec-p"><input type="checkbox" value="${esc(p.uid)}" ${sel.has(p.uid)?"checked":""}> ${p.kind==="private"?"🌳":p.kind==="both"?"🌳🌼":p.kind==="hibi"?"📘":"🌼"} ${esc(p.name)}</label>`).join("")||`<p class="muted">Nobody here.</p>`; count(); };
     const count=()=>{ const n=el.querySelectorAll("#recList input:checked").length; el.querySelector("#recSend").disabled=!n; el.querySelector("#recN").textContent=n?n+(n===1?" student":" students"):"Pick at least one student"; };
     draw();
     el.addEventListener("input",ev=>{ if(ev.target.id==="recQ"){ q=ev.target.value.toLowerCase().trim(); draw(); } });
