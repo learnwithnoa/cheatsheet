@@ -197,6 +197,11 @@ html.dark .cta .send{background:#17171A}
 @media (max-width:620px){.quotes{grid-template-columns:1fr}}
 footer{margin:40px 0 0;padding-top:14px;border-top:1px solid var(--rule);font:400 11px/1.6 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.sn-ban{display:grid;gap:2px;margin:22px 0 0;padding:12px 14px;text-decoration:none;color:var(--ink);background:var(--surface);border:1.5px solid var(--ink);border-left:8px solid var(--hl2);box-shadow:var(--shadow)}
+.sn-ban .sn-k{font:700 10.5px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.sn-ban b{font:600 19px/1.2 var(--display);text-transform:uppercase}
+.sn-ban span:last-child{font-size:15px}
+@media (hover:hover){.sn-ban:hover{background:var(--pop-wash)}}
 </style>
 </head>
 <body>
@@ -214,6 +219,7 @@ footer{margin:40px 0 0;padding-top:14px;border-top:1px solid var(--rule);font:40
     <div class="by"><img src="../img/lp/noa.jpg" alt="" width="48" height="48"><p><b>Noa</b> · English coach<br>12+ años enseñando · TEFL</p></div>
   </section>
 
+  <a class="sn-ban" href="https://ig.me/m/learnwithnoa" target="_blank" rel="noopener"><span class="sn-k">Nuevo · enero 2027</span><b>Sin Nervios</b><span>Curso grupal de 4 martes para hablar sin quedarte en blanco. Máx. 6 personas. Escríbeme para más info →</span></a>
   <div class="tabs" role="tablist" aria-label="Programas">
     <button type="button" role="tab" id="t-1a1" aria-controls="p-1a1" aria-selected="true" data-tab="1a1"><span class="tn">01</span>Sesiones 1:1<small>solo tú y yo</small></button>
     <button type="button" role="tab" id="t-club" aria-controls="p-club" aria-selected="false" data-tab="club"><span class="tn">02</span>Noa's English Club<small>clases grupales</small></button>
@@ -275,7 +281,7 @@ footer{margin:40px 0 0;padding-top:14px;border-top:1px solid var(--rule);font:40
         <label><input type="radio" name="pw" value="4"><span>4</span></label>
         <label><input type="radio" name="pw" value="5"><span>5</span></label>
       </div>
-      <div class="calc-h"><span>A qué hora?</span></div>
+      <div class="calc-h"><span>A qué hora? (hora Chile)</span></div>
       <div class="chips" role="radiogroup" aria-label="Horario">
         <label><input type="radio" name="hr" value="3" checked><span>10:00–14:45</span></label>
         <label><input type="radio" name="hr" value="4"><span>Temprano o desde 15:00</span></label>
