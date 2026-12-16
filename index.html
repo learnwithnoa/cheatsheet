@@ -1675,7 +1675,7 @@ document.addEventListener("click",e=>{ const a=e.target.closest("a.brand"); if(!
    Dec 13 2026 (Noa): fewer interruptions. Normal updates never show a bar: Hibi refreshes quietly when the person comes back
    to it after 60+ minutes away and isn't busy (typing, mid-exercise), or simply the next time they open it.
    The "Hibi just got an update" bar only shows for a must-have fix: version.json "must" (from build/MUST_UPDATE) newer than this page. */
-(function(){ const BUILD="20261215195133"; let hiddenAt=0, shown=false;
+(function(){ const BUILD="20261216120124"; let hiddenAt=0, shown=false;
   const busy=()=>!!(window.__csBusy&&window.__csBusy());
   async function latest(){ try{ const r=await fetch("version.json?t="+Date.now(),{cache:"no-store"}); if(!r.ok) return null; return await r.json(); }catch(e){ return null; } }
   function offer(){ if(shown) return; shown=true; const b=document.createElement("div"); b.className="cs-upd"; b.setAttribute("role","status");
@@ -1734,7 +1734,7 @@ document.addEventListener("click",e=>{ const a=e.target.closest("a.brand"); if(!
     if(document.getElementById("clDm")&&window.__clubDmClose) window.__clubDmClose(); });
 })();
 </script>
-<script src="js/h-8b659af3b99a.js"></script><script>
+<script src="js/h-92a0e82c5c06.js"></script><script>
 /* Noa's notifications: click anywhere on a notification to open it; × hides one; "joined" opens a welcome message */
 (function(){
   const rowOf=t=>t.closest(".tn-box li, .tn-box p.tn-line");

@@ -28,7 +28,8 @@
   const notMine=()=>{ const pv=!!(window.__csViewAsMode||window.__csPreview||window.__csGuest); if(!pv&&window.__csTeacher!==false) return;if(["students","members"].some(k=>{ const sc=sec(k); return sc&&!sc.hidden; })){ if(window.csGo) window.csGo("notes"); else location.replace("#notes"); } };
   document.addEventListener("cs-teacher",notMine);
   setInterval(()=>{ watch("students"); watch("members"); notMine(); },700);
-  function openTab(k,hash){ const b=document.querySelector(`.navbtn[data-go="${k}"]`); if(b) b.click(); load(k); const f=T[k]&&T[k].querySelector("iframe");
+  /* Dec 16 2026 (Noa): a link to one student opened Hibi members instead, because the Students menu item reopens the tab used last (060); remember the tab we're opening first */
+  function openTab(k,hash){ try{ localStorage.setItem("cs-adm-last",k); }catch(er){} const b=document.querySelector(`.navbtn[data-go="${k}"]`); if(b) b.click(); load(k); const f=T[k]&&T[k].querySelector("iframe");
     if(f&&hash){ try{ if(f.contentWindow.location.hash!==hash) f.contentWindow.location.hash=hash; }catch(er){ f.src=T[k].dataset.src.split("#")[0]+hash; } } }
   /* links on Home to the teacher pages (notifications…) open the tabs instead */
   document.addEventListener("click",e=>{ const a=e.target.closest('a[href^="private-students.html"],a[href^="members.html"]'); if(!a||!ok()||a.target==="_blank"||e.metaKey||e.ctrlKey) return;
