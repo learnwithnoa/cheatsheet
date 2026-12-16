@@ -144,4 +144,8 @@ html.rd .backb{margin:0 0 16px!important;height:40px!important;padding:0 14px!im
 html.rd .mtabs{gap:8px!important;margin:4px 0 16px!important}
 html.rd .mtabs .seg{min-height:40px;display:inline-flex!important;align-items:center;padding:0 14px!important}
 html.rd #tSortSel,html.rd #tFiltSel,html.rd .row>select{height:40px;border-radius:0!important;border:1.5px solid var(--rule)!important;padding:0 10px!important}
-@media (max-width:820px){html.rd .hubbar{gap:8px!important}html.rd .hubbar .jump{flex:1 1 100%;max-width:none;order:3}html.rd .hubbar .histb{margin-left:auto!important}}
+/* Dec 16 2026 (Noa): Undo / history looks like the tabs (flat, no raised shadow) and stays on the tabs' row; on narrow windows it shrinks to just the 🕘 icon */
+html.rd .hubbar .histb{box-shadow:none!important;transform:none!important}
+html.rd .hubbar .histb:hover{background:var(--pop,#F2D21B)!important;color:#1A1A1A!important}
+html.rd .hubbar .histb{gap:6px}
+@media (max-width:820px){html.rd .hubbar{gap:8px!important}html.rd .hubbar .hubtabs{flex:1 1 100%}html.rd .hubbar .jump{flex:1 1 0;max-width:none;order:3}html.rd .hubbar .histb{order:4;margin:0!important;padding:0 12px!important;flex:none}html.rd .hubbar .histb .hbl{display:none}}

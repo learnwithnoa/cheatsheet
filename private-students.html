@@ -224,7 +224,7 @@ details.logc>form{margin:0 10px 10px!important}
 <script src="tbar.js?v=3" defer></script>
 <script>/* Tech Grunge redesign on this device (Noa's 🧪 switch on Home, cs-rd=1): same look here (rd-teacher.css) */
 try{if(!/[?&]rd=0(&|$)/.test(location.search)){var R=document.documentElement;R.classList.add("rd");var rt=localStorage.getItem("cs-rd-theme")||(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"night":"light");R.setAttribute("data-rdt",rt);var pp=localStorage.getItem("ncs-pop")||"";try{pp=JSON.parse(pp)}catch(e){}var PC={yellow:"#F2D21B",fuchsia:"#FF3EA5",lime:"#C6FF00",blue:"#7D96FF",orange:"#FF7A2F",mint:"#5CE0B0"};R.style.setProperty("--pop",PC[pp]||PC.yellow);
-document.write('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira:wght@300;400;500;600;700;800&display=swap"><link rel="stylesheet" href="rd-teacher.css?v=10">');
+document.write('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira:wght@300;400;500;600;700;800&display=swap"><link rel="stylesheet" href="rd-teacher.css?v=12">');
 addEventListener("DOMContentLoaded",function(){var h=document.querySelector("header");if(!h)return;var f=function(){R.style.setProperty("--rdt-hdr",Math.round(h.getBoundingClientRect().height)+"px")};f();try{new ResizeObserver(f).observe(h)}catch(e){}});}}catch(e){}</script>
 </head>
 <body>
@@ -398,7 +398,7 @@ html.emb body{background:transparent}
     <div class="hubbar" id="hubbar">
       <div class="hubtabs" role="tablist"><button type="button" role="tab" data-view="overview" id="tabOv">📊 Overview</button><button type="button" role="tab" data-view="students" id="tabSt">🎓 Students</button><button type="button" role="tab" data-view="money" id="tabMn">💰 Earnings</button></div>
       <div class="jump"><input type="search" id="jumpQ" placeholder="Jump to a student…" aria-label="Jump to a student" autocomplete="off"><div class="jump-res" id="jumpRes" hidden></div></div>
-      <button type="button" class="histb" id="histBtn" title="Undo changes: see everything you changed recently">🕘 Undo / history</button>
+      <button type="button" class="histb" id="histBtn" title="Undo changes: see everything you changed recently" aria-label="Undo / history">🕘<span class="hbl"> Undo / history</span></button>
     </div>
     <div id="ovView">
     <p class="lede" id="summary" style="margin-top:6px">Loading…</p>
