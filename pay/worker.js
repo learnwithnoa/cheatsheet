@@ -389,6 +389,21 @@ async function sendPaused(env, meta, byEmail, email) {
   const cur = (await getJ(env, TEACHER, "t-mailsent")) || []; await setJ(env, TEACHER, "t-mailsent", [{ uid: u.uid, name: u.name || m.name || "", email: normEmail(u.email), from: "Noa", at: Date.now(), why: "Skool ended, club paused: how to come back (message + email)" }].concat(cur).slice(0, 100));
   return "sent";
 }
+// Dec 16 2026 (Noa): club-list members with gift:true had a free period (e.g. Mafer's free year); same reminders and pause, their own words (no Skool)
+const GIFT_NOTICE_3 = `Hey {name}! Quick heads-up 💛 Your free year in Noa's English Club ends on {end date}.
+
+To keep coming to classes, tap "Subscribe" at the top of the Club page. It takes a minute with Mercado Pago (or PayPal if you're outside Chile), and your first payment only happens on {end date}.
+
+If you haven't subscribed by then, your club access pauses the next morning at 6 am. Everything else on Hibi stays: your words, notes and buddy.
+
+Any questions, just reply here. See you in class! ✨`;
+const GIFT_NOTICE_LAST = `Hey {name}! Quick heads-up 💛 Your free year in Noa's English Club {ended}.
+
+To keep coming to classes, tap "Subscribe" at the top of the Club page. It takes a minute with Mercado Pago (or PayPal if you're outside Chile).
+
+If you haven't subscribed by tonight, your club access pauses {deadline} at 6 am. Everything else on Hibi stays: your words, notes and buddy. You can come back anytime from the Club page.
+
+Any questions, just reply here. Hope to see you in class! ✨`;
 const MOVE_NOTICE_LAST = `Hey {name}! Quick heads-up 💛 Your Skool membership {ended}, and the club now lives here on Hibi.
 
 To keep coming to classes, tap "Switch to Hibi" at the top of the Club page. It's the same price you paid on Skool and takes a minute with Mercado Pago (or PayPal if you're outside Chile).
@@ -438,8 +453,8 @@ ${btn}
 <tr><td class="hb-mut hb-rule" style="padding:12px 4px 0;font:700 10px/1 'Space Mono',Menlo,Consolas,monospace;letter-spacing:.12em;color:#8A867C;border-top:1px dashed #B9B5AA">HIBI.CL &middot; NOA'S ENGLISH COMPANION</td></tr>
 </table></td></tr></table></body></html>`;
 }
-function moveMail(text, last, endLong) {
-  const paras = text.split(/\n\s*\n/).map((p) => `<p>${escH(p).replace(/"Switch to Hibi"/, "<b>Switch to Hibi</b>")}</p>`);
+function moveMail(text, last, endLong, gift) {
+  const paras = text.split(/\n\s*\n/).map((p) => `<p>${escH(p).replace(/"Switch to Hibi"/, "<b>Switch to Hibi</b>").replace(/"Subscribe"/, "<b>Subscribe</b>")}</p>`);
   const html = `<div style="font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.5;color:#1f2937;max-width:520px">
 ${paras.slice(0, -1).join("\n")}
 <p><a href="${SITE}#club" style="display:inline-block;background:#3FB37F;color:#fff;text-decoration:none;font-weight:700;padding:10px 18px;border-radius:999px">Go to the Club page</a></p>
@@ -449,7 +464,7 @@ ${paras.slice(-1).join("")}
 </div>`;
   const html3 = mailFrame(paras.slice(0, -1).join("\n") + paras.slice(-1).join("") + "<p>Noa</p>", { href: SITE + "#club", label: "Go to the Club page" },
     "You're getting this because you're a member of Noa's English Club. This message is also waiting for you on Hibi (🔔 → 💬 Messages).");
-  return { subject: last ? "Keep your spot in Noa's English Club 💛" : "Your club is moving to Hibi: switch by " + endLong + " 💛", html: MAIL_V3 ? html3 : html, text: text + `\n\nGo to the Club page: ${SITE}#club\n\nNoa` };
+  return { subject: last ? "Keep your spot in Noa's English Club 💛" : gift ? "Your free club year ends on " + endLong + " 💛" : "Your club is moving to Hibi: switch by " + endLong + " 💛", html: MAIL_V3 ? html3 : html, text: text + `\n\nGo to the Club page: ${SITE}#club\n\nNoa` };
 }
 async function skoolMoveNotify(env, force) {
   const meta = (await getJ(env, TEACHER, "t-hubmeta")) || {};
@@ -489,14 +504,14 @@ async function skoolMoveNotify(env, force) {
       const first = String(u.name || m.name || "").split(/\s+/)[0] || "there";
       const ended = end === ch.day ? "ends today (" + longDate(end) + ")" : "ended on " + longDate(end);
       const deadline = "tomorrow (" + longDate(addDays(ch.day, 1)) + ")";
-      const text = String(stage === "3d" ? meta.moveNotice3 || MOVE_NOTICE_3 : meta.moveNoticeLast || MOVE_NOTICE_LAST)
+      const text = String(m.gift ? (stage === "3d" ? GIFT_NOTICE_3 : GIFT_NOTICE_LAST) : stage === "3d" ? meta.moveNotice3 || MOVE_NOTICE_3 : meta.moveNoticeLast || MOVE_NOTICE_LAST)
         .replace(/\{name\}/g, first).replace(/\{end ?date\}/gi, longDate(end)).replace(/\{ended\}/g, ended).replace(/\{deadline\}/g, deadline);
       await noaMessage(env, u.uid, u.name || m.name, text);
-      const mm = moveMail(text, stage === "last", longDate(end));
+      const mm = moveMail(text, stage === "last", longDate(end), !!m.gift);
       if (env.RESEND_API_KEY) await sendMail(env, u.email, mm.subject, mm.html, mm.text);
       await markMailed(env, u.uid).catch(() => {});
       log[key] = Date.now(); sent++;
-      sentList.push({ uid: u.uid, name: u.name || m.name || "", email: normEmail(u.email), from: "Noa", at: Date.now(), why: stage === "3d" ? "Skool ends in 3 days (message + email)" : "Skool ended: last day to switch (message + email)" });
+      sentList.push({ uid: u.uid, name: u.name || m.name || "", email: normEmail(u.email), from: "Noa", at: Date.now(), why: m.gift ? (stage === "3d" ? "Free period ends in 3 days (message + email)" : "Free period ended: last day to subscribe (message + email)") : stage === "3d" ? "Skool ends in 3 days (message + email)" : "Skool ended: last day to switch (message + email)" });
     } catch (e) { errors++; console.log("move notice", e.message); }
   }
   if (sent) {
@@ -612,6 +627,7 @@ async function myPrice(env, req) {
   if (p && p.usd && !p.clp) o.usdOnly = true;
   if (m && m.per === "year" && !o.start && !o.ended) o.annual = true;   // within 70 days of the end of their Skool year they get the normal switch card
   if (m && !(Number(m.price) > 0) && !p) o.free = true;
+  if (m && m.gift) o.gift = true;   // Dec 16 2026: a free period that ends (not Skool): the Club page says "Subscribe", not "Switch"
   return json(o, 200, req);
 }
 async function priceFor(env, email, name) { const p = await legacyPrice(env, email, name); return Number(p && p.clp) || STD_MONTH; }
