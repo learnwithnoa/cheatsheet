@@ -6523,7 +6523,7 @@ const CHANGELOG=[
     ["🗂️","Home on computers","The stamps on Home now only show on phones. On a computer the same pages are already in the menu on the left. Around the world's day buttons now look and sit just like Word of the day's (‹ Today ›, on the right).",""],
     ["🎯","Weekly goal in one line","In Practice, your weekly goal is now one line (<b>This week: 1/3 rounds</b>). Tap it to see the details or change the goal. The timer card is gone: the ⏱ button at the top does the same.",""],
     ["📊","Your class stats","In My coaching, your stats (classes, hours, streak) now live in the Progress reports tab. News from Noa shows up in Home's Today log and the 🔔 (no more blue box on My coaching).",""],
-    ["📖","Grammar reference","The grammar notes are now called <b>Grammar reference</b>. Each one has a <b>📝 Practice this</b> button at the bottom that takes you to the matching Practice module, and the modules link back to them. The translator box left Home: it's still in <b>+ Word</b>, the menu and the search.",""],
+    ["📖","Grammar reference","The grammar notes are now called <b>Grammar reference</b>. Each one has a <b>📝 Practice this</b> button at the bottom that takes you to the matching Practice module, and the modules link back to them. On computers the translator box left Home (it's still in <b>+ Word</b>, the menu and the search); on phones it stays on Home.",""],
     ["⚡","Faster start","Hibi downloads less when it opens, so it starts a bit faster, especially on phones.",""]
   ]},
   {id:"2026-1216-practice", date:"December 16, 2026", title:"Practice questions checked", items:[
