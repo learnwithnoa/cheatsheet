@@ -4971,6 +4971,8 @@ html.rd #rdHome .rdh-side>.rdh-note>span:not(.rdh-tape){font-size:clamp(17px,1.6
 html.rd #awBox .aw-top{justify-content:flex-end}
 html.rd #awBox .aw-days{margin-left:auto}
 @media (max-width:520px){html.rd #awBox .aw-days{flex:0 0 100%;justify-content:space-between;margin:0}}
+/* Messages window, list view (Dec 17 2026, Noa): the whole window scrolls, so its scrollbar sits at the window's edge like Notifications, Profile and Settings (a chat keeps its own scrolling + the box at the bottom) */
+html.rd #clDm .cl-dm:has(.cl-dmnew) .cl-dmb{overflow:visible!important;flex:0 0 auto!important;min-height:auto!important}
 
 
 /* landing light/dark switch: line icons that roll (Nov 27 2026) */
