@@ -1,6 +1,54 @@
 {
   "days": [
     {
+      "date": "2026-12-17",
+      "by": "claude",
+      "items": [
+        {
+          "k": "celebrate",
+          "emoji": "🐉",
+          "title": "Happy National Day, Bhutan!",
+          "text": "Today Bhutan, the small 'Land of the Thunder Dragon' in the Himalayas, has its big birthday party. It remembers the day its first king was crowned in 1907. People wear their best traditional clothes and enjoy songs and colourful dances.",
+          "word": "traditional clothes",
+          "mean": "clothes people have worn in a place for a very long time",
+          "tr": "ropa tradicional",
+          "es": "¡Hoy Bhutan celebra su Día Nacional con bailes y ropa tradicional!",
+          "q": "What do people in your country do on their national day?",
+          "link": "https://en.wikipedia.org/wiki/National_Day_of_Bhutan",
+          "src": "Wikipedia",
+          "kind": "read"
+        },
+        {
+          "k": "space",
+          "emoji": "🌕",
+          "title": "A Christmas Eve supermoon is coming",
+          "text": "Look up next week! The full moon on December 24 is a supermoon, the closest one since 2018. It will look a bit bigger and brighter than usual, so it's a perfect excuse to step outside after dinner.",
+          "word": "excuse",
+          "mean": "a reason to do something you want to do anyway",
+          "tr": "excusa",
+          "es": "La luna llena del 24 de diciembre será la superluna más cercana desde 2018.",
+          "q": "Where's your favourite place to look at the Moon or the stars?",
+          "link": "https://earthsky.org/tonight/december-full-moon-mimics-the-june-sun/",
+          "src": "EarthSky",
+          "kind": "read"
+        },
+        {
+          "k": "good",
+          "emoji": "🚂",
+          "title": "A train made of chocolate made the list",
+          "text": "Guinness World Records shared its favourite records of 2026. One star is a train made completely of chocolate by a chocolatier from Malta. It's more than 50 metres long! Nobody says if anyone got a bite.",
+          "word": "made completely of",
+          "mean": "with nothing else in it, only that material",
+          "tr": "hecho completamente de",
+          "es": "Un tren de chocolate de más de 50 metros está entre los mejores récords de 2026.",
+          "q": "If you could break a world record, what would it be?",
+          "link": "https://www.guinnessworldrecords.com/news/2026/12/best-world-records-of-2026-from-huge-chocolate-sculpture-to-woman-with-the-longest-hair",
+          "src": "Guinness World Records",
+          "kind": "read"
+        }
+      ]
+    },
+    {
       "date": "2026-12-16",
       "by": "claude",
       "items": [
@@ -620,54 +668,6 @@
           "q": "What's a natural place near you that you love to visit, and what do you do there?",
           "link": "https://www.goodnewsnetwork.org/massachusetts-golf-course-is-becoming-a-wetland-wonderland-with-2-8-million-for-rewilding/",
           "src": "Good News Network",
-          "kind": "read"
-        }
-      ]
-    },
-    {
-      "date": "2026-12-03",
-      "by": "claude",
-      "items": [
-        {
-          "k": "celebrate",
-          "emoji": "🏮",
-          "title": "Lanterns and fireworks in Chichibu, Japan!",
-          "text": "Tonight is the big night of the Chichibu Night Festival, near Tokyo. Huge floats covered in lanterns are pulled through the streets to drums and flutes, and fireworks light up the winter sky for almost two and a half hours!",
-          "word": "floats",
-          "mean": "big decorated vehicles in a parade",
-          "tr": "carros alegóricos",
-          "es": "¡Hoy es la gran noche del Festival Nocturno de Chichibu, en Japón, con carros iluminados y fuegos artificiales!",
-          "q": "What's the best festival or parade you've ever been to, and what made it special?",
-          "link": "https://www.japan-guide.com/e/e6552.html",
-          "src": "japan-guide.com",
-          "kind": "read"
-        },
-        {
-          "k": "space",
-          "emoji": "🪵",
-          "title": "Swiss wood is flying in space!",
-          "text": "Four pieces of special Swiss wood just went up to the International Space Station. For six months, scientists will test if wood can replace aluminium in satellites. It's lighter, renewable and burns up cleanly when it comes back down.",
-          "word": "renewable",
-          "mean": "able to grow or be made again, so it doesn't run out",
-          "tr": "renovable",
-          "es": "¡Unas muestras de madera suiza viajaron a la Estación Espacial para ver si sirven para fabricar satélites!",
-          "q": "What everyday object would you like to see made from a more natural material, and why?",
-          "link": "https://ethz.ch/en/news-and-events/eth-news/news/2026/11/swiss-wood-to-fly-through-space-for-six-months.html",
-          "src": "ETH Zurich",
-          "kind": "read"
-        },
-        {
-          "k": "good",
-          "emoji": "🏊",
-          "title": "Six world records in one day!",
-          "text": "The World Short Course Swimming Championships began in Beijing, and the swimmers went super fast. On the very first day, six world records fell, including Léon Marchand in the 200m medley and Lani Pallister in the 400m freestyle.",
-          "word": "world records",
-          "mean": "the best results ever achieved by anyone in the world",
-          "tr": "récords mundiales",
-          "es": "¡En el primer día del Mundial de natación en Pekín se rompieron seis récords mundiales!",
-          "q": "What's something you've gotten faster or better at over the years, and how did you do it?",
-          "link": "https://www.nbcsports.com/olympics/news/swimming-world-championships-short-course-2026-kate-douglass-world-record",
-          "src": "NBC Sports",
           "kind": "read"
         }
       ]
