@@ -13,6 +13,8 @@ document.addEventListener("click",async e=>{
   const API="https://hibi-pay.learnwithnoa.workers.dev", RX=["💛","🤯","😂"];
   const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
   const chileDay=()=>{ try{ return new Intl.DateTimeFormat("en-CA",{timeZone:"America/Santiago",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date()); }catch(e){ return new Date().toISOString().slice(0,10); } };
+  /* Dec 16 2026 (Noa): the day buttons look and sit exactly like Word of the day's (‹ Today · Dec 16 ›, on the right) */
+  const dlabel=(d,isT)=>{ try{ const x=new Date(d+"T12:00:00"); return isT?"Today · "+x.toLocaleDateString("en-US",{month:"short",day:"numeric"}):x.toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric"}); }catch(e){ return d; } };
   const nice=d=>{ try{ return new Date(d+"T12:00:00").toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"}); }catch(e){ return d; } };
   const K={celebrate:"🎉 Celebrated today",space:"🚀 Space, science & tech",good:"😊 Good news"};
   let DAYS=[], at=0, RXD={}, busy=false;
@@ -37,7 +39,7 @@ document.addEventListener("click",async e=>{
     const today=chileDay(), hid=(RXD[d.date]&&RXD[d.date].hidden)||[], T=teacher();
     const items=(d.items||[]).map((it,i)=>({it,i})).filter(x=>T||!hid.includes(x.i));
     box.hidden=!items.length; if(!items.length) return;
-    box.innerHTML=`<div class="aw-top"><h2 id="awTitle">🌍 Around the world ${d.date===today?"today":""}</h2><div class="aw-nav"><button type="button" data-awnav="1" ${at>=DAYS.length-1?"disabled":""} aria-label="Earlier day">‹ ${at===0&&d.date===today?"Yesterday":"Earlier"}</button><span>${d.date===today?"Today":esc(nice(d.date))}</span><button type="button" data-awnav="-1" ${at===0?"disabled":""} aria-label="Later day">${at===1&&DAYS[0].date===today?"Today":"Later"} ›</button></div></div>
+    box.innerHTML=`<div class="aw-top"><h2 id="awTitle">🌍 Around the world ${d.date===today?"today":""}</h2><span class="tw-nav aw-days"><button type="button" class="tw-nb" data-awnav="1" ${at>=DAYS.length-1?"disabled":""} aria-label="Earlier day">‹</button><span class="count tw-day" aria-live="polite">${esc(dlabel(d.date,d.date===today))}</span><button type="button" class="tw-nb" data-awnav="-1" ${at===0?"disabled":""} aria-label="Later day">›</button></span></div>
       <div class="aw-list">${items.map(({it,i})=>{ const ok=it.link&&/^https:\/\//.test(it.link); return `<article class="aw-it${hid.includes(i)?" aw-hid":""}"><div class="aw-head"><div class="aw-bud" aria-hidden="true">${buddy(d.date,i,it.emoji)}</div><span class="aw-k">${esc(K[it.k]||"")}</span><button type="button" class="aw-say" data-awsay="${i}" aria-label="Listen">🔊</button></div>
         <h3>${ok?`<a href="${esc(it.link)}" target="_blank" rel="noopener" title="${esc((it.kind==="watch"?"Watch on ":"Read on ")+(it.src||"the website"))}">${esc(it.title)}<span class="aw-ext" aria-hidden="true"> ${it.kind==="watch"?"▶":"↗"}</span></a>`:esc(it.title)}</h3>
         <p class="aw-t" data-awmore="${i}">${withWord(it)}</p>${it.es?`<p class="esb" lang="es">${esc(it.es)}</p>`:""}

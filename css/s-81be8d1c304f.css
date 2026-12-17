@@ -4966,6 +4966,10 @@ html.rd #rdHome .rdh-side>.rdh-note>span:not(.rdh-tape){font-size:clamp(17px,1.6
 .gl-prac span{display:flex;flex-wrap:wrap;gap:8px}
 .gl-prac a{display:inline-block;padding:7px 11px;background:var(--pop,#F2D21B);color:var(--pop-ink,#1a1a1a);font-weight:700;text-decoration:none;border:1px solid var(--ink,#1a1a1a)}
 .gl-ref{display:inline-block;margin:4px 0 14px;font-weight:700;text-decoration:underline;text-decoration-color:var(--pop,#F2D21B);text-decoration-thickness:3px;text-underline-offset:3px}
+/* Around the world: day buttons = Word of the day's (Dec 16 2026) */
+html.rd #awBox .aw-top{justify-content:flex-end}
+html.rd #awBox .aw-days{margin-left:auto}
+@media (max-width:520px){html.rd #awBox .aw-days{flex:0 0 100%;justify-content:space-between;margin:0}}
 
 
 /* landing light/dark switch: line icons that roll (Nov 27 2026) */
