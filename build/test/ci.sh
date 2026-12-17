@@ -6,6 +6,7 @@ cd "$(dirname "$0")/../.." || exit 1
 (curl -s -o /dev/null localhost:8768 || (python3 build/test/srv.py >/dev/null 2>&1 &)); sleep 1
 fail=0
 echo "== page loads (desktop + phone)"; out=$(node build/test/smoke.js 2>&1); echo "$out" | tail -3; echo "$out" | grep -q "^ok: no page errors" || fail=1
+echo "== syntax of the hand-written pages"; out=$(node build/test/syntax.js 2>&1); echo "$out" | tail -6; echo "$out" | grep -q "^ok: no syntax errors" || fail=1
 echo "== practice questions"; out=$(node build/test/questions.js 2>&1); echo "$out" | head -2; echo "$out" | grep -q "^no conflicts" || fail=1
 echo "== sign-in gate"; out=$(node build/test/gate_t.js 2>&1); echo "$out"
 echo "$out" | grep -q '^yes  {"gate":false' && echo "$out" | grep -q '^no  {"gate":true' && echo "$out" | grep -q '^gone  {"gate":true' && echo "$out" | grep -q '^down  {"gate":true' && echo "$out" | grep -q "^no errors" || fail=1
