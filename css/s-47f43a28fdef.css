@@ -4974,6 +4974,32 @@ html.rd #awBox .aw-days{margin-left:auto}
 @media (max-width:520px){html.rd #awBox .aw-days{flex:0 0 100%;justify-content:space-between;margin:0}}
 /* Messages window, list view (Dec 17 2026, Noa): the whole window scrolls, so its scrollbar sits at the window's edge like Notifications, Profile and Settings (a chat keeps its own scrolling + the box at the bottom) */
 html.rd #clDm .cl-dm:has(.cl-dmnew) .cl-dmb{overflow:visible!important;flex:0 0 auto!important;min-height:auto!important}
+/* Dec 18 2026 (Noa): Secret Santa + Movie Night side by side on computers (same height), stacked on phones */
+html.rd .ev-pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0 26px;align-items:stretch;max-width:1146px;margin:34px 0 26px}
+html.rd .ev-pair>.sn-card{max-width:none;margin:0 0 26px}
+html.rd .ev-pair:empty,html.rd .ev-pair:not(:has(>.sn-card:not([hidden]))){display:none}
+@media (max-width:700px){html.rd .ev-pair{grid-template-columns:1fr}html.rd .ev-pair>.sn-card+.sn-card{margin-top:14px}}
+html.rd .mn-card{--xr:#1A1A1A;--xg:#3a7bd5;--xgd:#1A1A1A;border-color:#1A1A1A;box-shadow:5px 6px 0 #F2C21B;display:flex;flex-direction:column}
+html.rd .mn-card::before{display:none}
+html.rd .mn-card>.sn-small:last-child{margin-top:auto}
+html.rd .mn-strip{position:absolute;left:0;right:0;top:0;height:14px;background:#1A1A1A;border-bottom:2px solid #1A1A1A}
+html.rd .mn-strip::after{content:"";position:absolute;left:4px;right:4px;top:4px;height:6px;background:repeating-linear-gradient(90deg,#FFF6D6 0 7px,transparent 7px 14px)}
+html.rd .mn-pop{position:absolute;right:16px;top:22px}
+html.rd .mn-tag{background:#1A1A1A;align-self:flex-start}
+html.rd .mn-card .sn-t{color:var(--ink)}
+html.rd .mn-when{display:grid;grid-template-columns:repeat(3,1fr);border:1.5px solid var(--ink);margin:0 0 12px;background:var(--surface-2)}
+html.rd .mn-when>div{padding:8px 6px;text-align:center;border-left:1.5px dashed var(--ink)}html.rd .mn-when>div:first-child{border-left:0}
+html.rd .mn-when b{display:block;font:700 15px/1.1 var(--display,Saira,sans-serif);text-transform:uppercase}
+html.rd .mn-when span{display:block;font:10px var(--mono,'Space Mono',monospace);text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin-top:2px}
+html.rd .mn-tba{display:flex;flex-direction:column;gap:2px;border:1.5px dashed var(--ink);padding:8px 10px;margin:0 0 12px;font-size:14px}
+html.rd .mn-tba-k{font:700 10px var(--mono,'Space Mono',monospace);text-transform:uppercase;letter-spacing:.06em}
+html.rd .mn-films{margin:0 0 12px;padding-left:18px;font-size:15px}
+html.rd .mn-card .sn-btn{background:#1A1A1A;border-color:#1A1A1A;box-shadow:3px 4px 0 #F2C21B}
+html.rd .mn-card .sn-btn.ghost{background:transparent;color:var(--ink)!important;box-shadow:none}
+html.rd[data-rdt="night"] .mn-card .sn-btn:not(.ghost){background:#F2C21B;color:#1A1A1A!important;border-color:#F2C21B;box-shadow:3px 4px 0 #ECECE4}
+html.rd[data-rdt="night"] .mn-card,html.rd[data-rdt="night"] .mn-strip{border-color:#ECECE4}
+html.rd .ev-pair>#snClub.sn-card{margin-top:0}
+html.rd[data-rdt="night"] .mn-tag{background:#F2C21B;color:#1A1A1A}
 
 
 /* landing light/dark switch: line icons that roll (Nov 27 2026) */

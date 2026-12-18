@@ -95,7 +95,7 @@ window.csScrollTop=function(el){ if(!el) return; var cs=getComputedStyle(documen
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap">
-<link rel="stylesheet" href="css/s-f6be748865c5.css">
+<link rel="stylesheet" href="css/s-47f43a28fdef.css">
 
 <header class="top">
   <div class="top-in">
@@ -1669,13 +1669,13 @@ document.addEventListener("click",e=>{ const a=e.target.closest("a.brand"); if(!
   <div class="note-actions"><button class="pill-btn pill-green" type="submit">Save word</button><span class="count kbd-hint">Enter saves · Esc closes</span></div>
 </form>
 
-<script src="js/h-7f978c427a2d.js"></script>
+<script src="js/h-3fdc789ddab8.js"></script>
 <script>
 /* ---- a newer Hibi is online ----
    Dec 13 2026 (Noa): fewer interruptions. Normal updates never show a bar: Hibi refreshes quietly when the person comes back
    to it after 60+ minutes away and isn't busy (typing, mid-exercise), or simply the next time they open it.
    The "Hibi just got an update" bar only shows for a must-have fix: version.json "must" (from build/MUST_UPDATE) newer than this page. */
-(function(){ const BUILD="20261218100245"; let hiddenAt=0, shown=false;
+(function(){ const BUILD="20261218101208"; let hiddenAt=0, shown=false;
   const busy=()=>!!(window.__csBusy&&window.__csBusy());
   async function latest(){ try{ const r=await fetch("version.json?t="+Date.now(),{cache:"no-store"}); if(!r.ok) return null; return await r.json(); }catch(e){ return null; } }
   function offer(){ if(shown) return; shown=true; const b=document.createElement("div"); b.className="cs-upd"; b.setAttribute("role","status");
@@ -2244,7 +2244,7 @@ document.addEventListener("click",e=>{ const b=e.target.closest("[data-ppet]"); 
   function watch(){ const home=document.getElementById("rdHome"); if(!home) return setTimeout(watch,500); new MutationObserver(()=>{ if(!home.querySelector(".xm-box")) later(); }).observe(home,{childList:true}); if(window.ResizeObserver) new ResizeObserver(later).observe(home); paint(); }
   watch(); setInterval(paint,60*60*1000);
 })();
-</script><script src="js/h-1b7ffc1c9abe.js"></script><script>
+</script><script src="js/h-7c6d143885f3.js"></script><script>
 /* Grammar notes ↔ Practice (Noa, Dec 16 2026, point 10 "c"): the notes stay quick references, and each one links to the
    Practice module that drills it ("📝 Practice this"); each module links back to its note ("📖 Quick reference"). */
 (function(){
@@ -2276,7 +2276,7 @@ document.addEventListener("click",e=>{ const b=e.target.closest("[data-ppet]"); 
   setTimeout(go,800); window.addEventListener("hashchange",()=>setTimeout(back,80));
   const t=document.getElementById("psTitle"); if(t) try{ new MutationObserver(back).observe(t,{childList:true,subtree:true,characterData:true}); }catch(e){}
 })();
-</script>
+</script><script src="js/h-c5b54b9024b3.js"></script>
 <script type="module" src="m-b622c260ec59.js"></script>
 <script>
 /* live board: which cards get "+ My notebook" */

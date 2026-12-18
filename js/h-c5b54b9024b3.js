@@ -1,0 +1,74 @@
+/* Dec 18 2026 (Noa): club Movie Night card, next to the Secret Santa card on Home and on the Club page (side by side on computers, below it on phones).
+   Sign-ups use the same RSVP as the class on Club → This week (clubVotes poll "r_<week>", opt = the weekdays the member is going to),
+   so saving a seat here = "I'm going" on that week's Movie Night. Special class rule: it happens if MIN people sign up before the cutoff.
+   The films are announced later: put their names in FILMS (one line each) and the card shows them. */
+(function(){
+  const NOA="J8D2tjQmBaaA2QN730tSfSrjfm73";
+  const C={week:"2026-12-21",wd:2,date:"2026-12-22",time:"20:00",dur:90,min:4,cutH:6,zoom:"https://us06web.zoom.us/j/82201790640"};
+  const FILMS=[];   /* e.g. ["Validation (short film)","Lava (Pixar short)"] */
+  const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  function chileMs(iso,hm){ const [y,m,d]=iso.split("-").map(Number),[h,mi]=String(hm).split(":").map(Number),guess=Date.UTC(y,m-1,d,h,mi);
+    const off=t=>{ const p=Object.fromEntries(new Intl.DateTimeFormat("en-US",{timeZone:"America/Santiago",hourCycle:"h23",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit"}).formatToParts(new Date(t)).map(x=>[x.type,x.value])); return Date.UTC(+p.year,+p.month-1,+p.day,+p.hour%24,+p.minute)-t; };
+    return guess-off(guess-off(guess)); }
+  const T={start:chileMs(C.date,C.time)}; T.end=T.start+C.dur*60000; T.cut=T.start-C.cutH*3600000;
+  const POLL="r_"+C.week, WD=String(C.wd);
+  const F=()=>window.__csFire, me=()=>F()&&F().uid&&F().uid();
+  const S=v=>({stringValue:String(v)}), I=v=>({integerValue:String(Math.round(v))});
+  async function api(method,path,body){ const f=F(); if(!f||!f.token) throw new Error("not ready");
+    if(f.readOnly&&f.readOnly()&&method!=="GET"&&!/:runQuery$/.test(path)) throw new Error("View as is read-only: nothing is saved.");
+    const tok=await f.token(); if(!tok) throw new Error("Please sign in again.");
+    const r=await fetch(f.base+path,{method,headers:{"Authorization":"Bearer "+tok,"Content-Type":"application/json"},body:body?JSON.stringify(body):undefined});
+    if(r.status===404) return null; if(!r.ok) throw new Error(r.status===403?"Hibi couldn't save that (no permission).":"Hibi couldn't reach the server. Try again.");
+    return r.json(); }
+  const val=v=>v.stringValue!=null?v.stringValue:v.integerValue!=null?+v.integerValue:v.booleanValue!=null?v.booleanValue:null;
+  const plain=d=>{ const o={}; const f=(d&&d.fields)||{}; for(const k in f) o[k]=val(f[k]); return o; };
+  async function rsvps(){ const r=await api("POST",":runQuery",{structuredQuery:{from:[{collectionId:"clubVotes"}],where:{fieldFilter:{field:{fieldPath:"poll"},op:"EQUAL",value:S(POLL)}},limit:300}});
+    return (r||[]).filter(x=>x.document).map(x=>plain(x.document)).filter(v=>v.uid); }
+  const days=v=>String((v&&v.opt)||"").split(",").filter(Boolean);
+  const say=t=>{ if(typeof window.toast==="function") window.toast(t); };
+  const fmt=(t,o)=>new Date(t).toLocaleString("en-US",Object.assign({timeZone:"America/Santiago"},o));
+  const isNoa=()=>me()===NOA&&!window.__csPreview;
+  const member=()=>isNoa()||!!window.__csClub;
+
+  /* pixel popcorn box for the corner (same idea as the Santa card's holly) */
+  const POP=`<svg class="mn-pop" width="30" height="36" viewBox="0 0 15 18" shape-rendering="crispEdges" aria-hidden="true"><g fill="#FFF6D6"><rect x="2" y="2" width="4" height="3"/><rect x="5" y="0" width="5" height="4"/><rect x="9" y="2" width="4" height="3"/><rect x="1" y="5" width="13" height="2"/></g><g fill="#F2C21B"><rect x="4" y="3" width="2" height="1"/><rect x="8" y="1" width="2" height="1"/><rect x="11" y="4" width="2" height="1"/></g><g fill="#C8322B"><rect x="2" y="7" width="2" height="11"/><rect x="6" y="7" width="3" height="11"/><rect x="11" y="7" width="2" height="11"/></g><g fill="#fff"><rect x="4" y="7" width="2" height="11"/><rect x="9" y="7" width="2" height="11"/></g></svg>`;
+  /* seats: one 🎟️ per person going + "+ you?" */
+  const seats=(n,you)=>`<div class="sn-pile"><div class="sn-pile-h">${n?`${n} going so far`:"Be the first one in"} · <b>${n>=C.min?"it's on!":`${C.min-n} more needed`}</b></div><div class="sn-pile-row" aria-hidden="true">${"<span>🎟️</span>".repeat(n)}${you?'<span class="sn-you">+ you?</span>':""}</div></div>`;
+  const when=`<div class="mn-when"><div><b>${esc(fmt(T.start,{month:"short",day:"numeric"}))}</b><span>${esc(fmt(T.start,{weekday:"long"}))}</span></div><div><b>${esc(fmt(T.start,{hour:"numeric",minute:"2-digit"}).replace(":00",""))}</b><span>Chile time</span></div><div><b>${C.dur} min</b><span>on Zoom</span></div></div>`;
+  const films=()=>FILMS.length?`<div class="sn-lab">🎞️ What we're watching</div><ul class="mn-films">${FILMS.map(f=>`<li>${esc(f)}</li>`).join("")}</ul>`:`<div class="mn-tba"><span class="mn-tba-k">🎞️ Films</span><span>Noa picks them this week, announced soon</span></div>`;
+  const wrap=body=>`<div class="mn-strip" aria-hidden="true"></div>${POP}<span class="sn-tag mn-tag">🎬 Club special</span>${body}`;
+
+  let LIST=null, busy=false;
+  function html(){
+    const now=Date.now(), u=me(); if(!LIST) return "";
+    const going=LIST.filter(v=>days(v).includes(WD)&&v.uid!==NOA), n=going.length, mine=LIST.find(v=>v.uid===u), on=!!mine&&days(mine).includes(WD);
+    const live=now>=T.start-15*60000&&now<T.end;
+    if(isNoa()) return wrap(`<h3 class="sn-t">Movie Night · ${n} going</h3>${when}${films()}${seats(n,false)}
+      <div class="sn-rows">${going.map(v=>`<div class="sn-row"><span>${esc(v.name)}</span></div>`).join("")||'<p class="sn-muted">Nobody yet.</p>'}</div>
+      <div class="sn-small">needs ${C.min}+ by ${esc(fmt(T.cut,{weekday:"short",hour:"numeric",minute:"2-digit"}))} · add the films in 071-movie-night.js (FILMS)</div>${live?`<a class="sn-btn" href="${C.zoom}" target="_blank" rel="noopener">🎥 Zoom link</a>`:""}`);
+    if(now>=T.cut&&n<C.min&&!on) return wrap(`<h3 class="sn-t">Movie Night</h3><div class="sn-ok sn-wait">Not enough people signed up this time. We'll try again soon! 🍿</div>`);
+    return wrap(`<h3 class="sn-t">Movie Night</h3><p>We watch together on Zoom, then talk about it in English. Popcorn is on you. 🍿</p>${when}${films()}
+      ${on?`<div class="sn-ok">✓ Your seat is saved!${n>=C.min?" It's happening.":` We need ${C.min}+ people.`}</div>${live?`<a class="sn-btn" href="${C.zoom}" target="_blank" rel="noopener">🎥 Join on Zoom</a>`:""}<button type="button" class="sn-btn ghost" data-mngo="0">Can't make it anymore</button>`
+        :(now<T.end?`<button type="button" class="sn-btn mn-btn" data-mngo="1">🍿 Save my seat</button>`:"")}
+      ${seats(n,!on&&now<T.cut)}<div class="sn-small">Happens if ${C.min}+ sign up by ${esc(fmt(T.cut,{weekday:"short",hour:"numeric",minute:"2-digit"}))}</div>`);
+  }
+  async function render(){
+    const now=Date.now(), sl=[["home","mnHome"],["club","mnClub"]].map(([w,id])=>{ const p=window.__csEvPair&&window.__csEvPair(w); if(!p) return null; let s=document.getElementById(id); if(!s){ s=document.createElement("section"); s.id=id; s.className="sn-card mn-card"; } if(s.parentElement!==p) p.append(s); return s; }).filter(Boolean);
+    const off=!me()||!member()||window.__csGuest||window.__csPreview||now>T.end||!document.documentElement.classList.contains("rd");
+    if(off){ sl.forEach(s=>{ s.hidden=true; s.innerHTML=""; }); return; }
+    if(busy) return; busy=true; try{ LIST=await rsvps(); }catch(e){} busy=false;
+    const h=html(); sl.forEach(s=>{ if(!h){ s.hidden=true; s.innerHTML=""; return; } s.hidden=false; if(s.dataset.h!==h){ s.dataset.h=h; s.innerHTML=h; } });
+  }
+  let tm=0; const later=()=>{ clearTimeout(tm); tm=setTimeout(render,400); };
+  ["cs-club","cs-hubview"].forEach(ev=>document.addEventListener(ev,later));
+  window.addEventListener("cs-auth",later); window.addEventListener("hashchange",later);
+  setInterval(later,5*60*1000); setTimeout(later,1800);
+  document.addEventListener("click",async e=>{ const b=e.target.closest("[data-mngo]"); if(!b) return;
+    const go=b.dataset.mngo==="1", u=me(); if(!u) return; b.disabled=true;
+    try{ const cur=(LIST||[]).find(v=>v.uid===u), ds=new Set(days(cur)); go?ds.add(WD):ds.delete(WD);
+      const opt=[...ds].sort().join(","), id="/clubVotes/"+POLL+"_"+u;
+      if(!opt) await api("DELETE",id); else await api("PATCH",id,{fields:{uid:S(u),name:S((F().name&&F().name())||""),poll:S(POLL),opt:S(opt),at:I(Date.now())}});
+      say(go?"🍿 Your seat is saved! See you at Movie Night.":"OK, maybe next time!");
+      document.querySelectorAll(".mn-card").forEach(s=>s.dataset.h=""); await render(); }
+    catch(er){ say(er.message); b.disabled=false; } });
+})();

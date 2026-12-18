@@ -806,3 +806,12 @@ if 'id:"2026-1216-tidy"' not in s:
   ]},
 ''',1)
     open(p,"w",encoding="utf-8").write(s)
+# Dec 18: club Movie Night card (next to Secret Santa)
+s=open(p,encoding="utf-8").read()
+if 'id:"2026-1218-movie"' not in s:
+    s=s.replace(a,a+'''  {id:"2026-1218-movie", aud:"club", big:true, date:"December 18, 2026", title:"🍿 Movie Night sign-ups are open", items:[
+    ["🎬","Movie Night","<b>Tuesday Dec 22, 8pm</b> (Chile time), 90 minutes on Zoom. We watch together, then talk about it in English.","club"],
+    ["🎟️","Save your seat","Tap <b>Save my seat</b> on the Movie Night card on Home (or the Club page). It happens if at least 4 people sign up by Tuesday 2pm.",""]
+  ]},
+''',1)
+    open(p,"w",encoding="utf-8").write(s)

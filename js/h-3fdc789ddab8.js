@@ -6518,6 +6518,10 @@ document.addEventListener("click",e=>{ if(e.target.closest("[data-welcome]")) op
 /* ---------------- what's new (changelog) ---------------- */
 // Add new entries at the TOP. The popup shows the newest entry once to returning students.
 const CHANGELOG=[
+  {id:"2026-1218-movie", aud:"club", big:true, date:"December 18, 2026", title:"🍿 Movie Night sign-ups are open", items:[
+    ["🎬","Movie Night","<b>Tuesday Dec 22, 8pm</b> (Chile time), 90 minutes on Zoom. We watch together, then talk about it in English.","club"],
+    ["🎟️","Save your seat","Tap <b>Save my seat</b> on the Movie Night card on Home (or the Club page). It happens if at least 4 people sign up by Tuesday 2pm.",""]
+  ]},
   {id:"2026-1216-tidy", date:"December 16, 2026", title:"A tidier, lighter Hibi", items:[
     ["🧹","Less repeated stuff","Home's Today log now only shows what's new for you (like a new recap or words to review). The word of the day, the club week and Around the world keep their own cards.",""],
     ["🗂️","Home on computers","The stamps on Home now only show on phones. On a computer the same pages are already in the menu on the left. Around the world's day buttons now look and sit just like Word of the day's (‹ Today ›, on the right).",""],
