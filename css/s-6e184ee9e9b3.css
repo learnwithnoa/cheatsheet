@@ -4561,8 +4561,10 @@ html.rd.cs-simple .rdh-stuck span{white-space:nowrap;align-items:baseline;justif
 html.rd.cs-simple .rdh-stuck span br{display:none}
 /* landing fixes (Noa, Dec 3 2026): the two program cards line up row by row (buttons on the same line), feature icons float like the buddy with a wider, stronger glow */
 @media (min-width:900px){
-  html.rd .lp-progs{grid-template-rows:repeat(7,auto);align-items:stretch}
-  html.rd .lp-prog{display:grid!important;grid-row:span 7;grid-template-rows:subgrid;row-gap:0;align-content:start}
+  /* 9 rows since Dec 18 2026: the club card has 2 price lines + the "Ver … en detalle" link (always in the last row, so both links line up) */
+  html.rd .lp-progs{grid-template-rows:repeat(9,auto);align-items:stretch}
+  html.rd .lp-prog{display:grid!important;grid-row:span 9;grid-template-rows:subgrid;row-gap:0;align-content:start}
+  html.rd .lp-prog>.lp-more{grid-row:-2/-1;align-self:end;margin-top:12px}
   html.rd .lp-prog>.lp-btn{margin-top:0;align-self:end}
   html.rd .lp-prog .lp-price{min-height:0}
 }
@@ -5185,3 +5187,6 @@ html[data-rdt="night"] .lp-pk-sc.pkx{--k:#ECECE4;--pp:#1C1C1C;--pb:#121212;--mu:
 
 /* Dec 12 2026: short messages always sit above windows and pop-ups */
 .toast,#csToast{z-index:2147483600!important}
+
+/* Dec 18 2026 (Noa): link from each program card to hibi.cl/programas */
+.lp-more{margin:10px 0 0;text-align:center;font-size:13.5px}.lp-more a{color:var(--lp-royal);font-weight:700;text-decoration:underline;text-underline-offset:3px}

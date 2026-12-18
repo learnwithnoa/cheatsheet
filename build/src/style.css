@@ -2486,3 +2486,6 @@ html[data-rdt="night"] .lp-pk-sc.pkx{--k:#ECECE4;--pp:#1C1C1C;--pb:#121212;--mu:
 
 /* Dec 12 2026: short messages always sit above windows and pop-ups */
 .toast,#csToast{z-index:2147483600!important}
+
+/* Dec 18 2026 (Noa): link from each program card to hibi.cl/programas */
+.lp-more{margin:10px 0 0;text-align:center;font-size:13.5px}.lp-more a{color:var(--lp-royal);font-weight:700;text-decoration:underline;text-underline-offset:3px}
