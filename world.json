@@ -1,6 +1,54 @@
 {
   "days": [
     {
+      "date": "2026-12-18",
+      "by": "claude",
+      "items": [
+        {
+          "k": "celebrate",
+          "emoji": "✍️",
+          "title": "Happy World Arabic Language Day!",
+          "text": "Today the world celebrates Arabic, a language spoken by hundreds of millions of people. The UN chose December 18 because Arabic became one of its official languages on this day in 1973. Fun fact: it's written from right to left!",
+          "word": "official languages",
+          "mean": "the languages a country or organisation uses for its work and documents",
+          "tr": "idiomas oficiales",
+          "es": "¡Hoy es el Día Mundial de la Lengua Árabe, que se escribe de derecha a izquierda!",
+          "q": "Which language would you love to learn next, and why?",
+          "link": "https://www.un.org/en/observances/arabiclanguageday",
+          "src": "United Nations",
+          "kind": "read"
+        },
+        {
+          "k": "space",
+          "emoji": "☀️",
+          "title": "The solstice is this Monday",
+          "text": "On Monday, December 21, we get the solstice. Here in the south it's the longest day of the year, and up north it's the shortest. Around the same nights, the small Ursid meteor shower peaks, so look up for a shooting star or two!",
+          "word": "longest day",
+          "mean": "the day with the most hours of sunlight in the year",
+          "tr": "el día más largo",
+          "es": "El lunes 21 de diciembre es el solsticio: el día más largo del año en el hemisferio sur.",
+          "q": "What's your favourite way to spend a long summer evening?",
+          "link": "https://www.timeanddate.com/calendar/december-solstice.html",
+          "src": "timeanddate.com",
+          "kind": "read"
+        },
+        {
+          "k": "good",
+          "emoji": "🐭",
+          "title": "Meet Colorado's brand-new tiny shrew",
+          "text": "Scientists in Colorado found a new kind of shrew, the Miipʉvʉchi shrew. It weighs less than a coin! It's the first new land mammal found in the US since 1938, which shows nature can still surprise us.",
+          "word": "surprise",
+          "mean": "to do something people didn't expect",
+          "tr": "sorprender",
+          "es": "Científicos encontraron en Colorado una musaraña nueva, el primer mamífero terrestre nuevo de EE.UU. desde 1938.",
+          "q": "What's the most surprising animal you've ever seen in real life?",
+          "link": "https://www.cpr.org/2026/12/16/colorado-new-shrew-species/",
+          "src": "Colorado Public Radio",
+          "kind": "read"
+        }
+      ]
+    },
+    {
       "date": "2026-12-17",
       "by": "claude",
       "items": [
@@ -620,54 +668,6 @@
           "q": "What's something old or forgotten that you once found at home, and what was the story behind it?",
           "link": "https://www.iflscience.com/ancient-vampire-camels-with-4-hooked-fangs-roamed-north-america-13-million-years-ago-85234",
           "src": "IFLScience",
-          "kind": "read"
-        }
-      ]
-    },
-    {
-      "date": "2026-12-04",
-      "by": "claude",
-      "items": [
-        {
-          "k": "celebrate",
-          "emoji": "🍪",
-          "title": "Happy National Cookie Day!",
-          "text": "Today, December 4, people in the USA celebrate National Cookie Day. A cookie company started it in 1987, and now it's the perfect excuse to bake, share or just eat a few warm cookies. Chocolate chip, anyone?",
-          "word": "excuse",
-          "mean": "a reason you give for doing something you want to do anyway",
-          "tr": "excusa",
-          "es": "¡Hoy en Estados Unidos se celebra el Día Nacional de la Galleta, desde 1987!",
-          "q": "What's your favourite cookie or sweet snack, and when do you usually eat it?",
-          "link": "https://www.twinkl.com/event/national-cookie-day-usa-2026",
-          "src": "Twinkl",
-          "kind": "read"
-        },
-        {
-          "k": "space",
-          "emoji": "🌙",
-          "title": "The Moon lines up with Venus",
-          "text": "Wake up early this week for a pretty show! Before sunrise, a thin crescent Moon sits close to bright Venus and the star Spica. On December 4 they make a line, and on December 5 a little triangle in the dawn sky.",
-          "word": "crescent",
-          "mean": "the thin, curved shape of the Moon when only a small part is lit",
-          "tr": "creciente / media luna",
-          "es": "¡Antes del amanecer, la Luna, Venus y la estrella Espiga forman una línea y luego un triángulo!",
-          "q": "When was the last time you looked up at the night sky, and what did you see?",
-          "link": "https://www.skyatnightmagazine.com/news/moon-planets-1-5-december-2026",
-          "src": "BBC Sky at Night Magazine",
-          "kind": "read"
-        },
-        {
-          "k": "good",
-          "emoji": "🦫",
-          "title": "A golf course turns back into a wetland",
-          "text": "In Northampton, USA, an old golf course is becoming wild again. Workers freed a stream and built beaver-style dams, and they will plant over 7,000 trees and shrubs. Soon there will be boardwalks so visitors can enjoy nature.",
-          "word": "wild",
-          "mean": "natural, not controlled or changed by people",
-          "tr": "salvaje / silvestre",
-          "es": "¡Un antiguo campo de golf en Estados Unidos vuelve a ser un humedal lleno de vida!",
-          "q": "What's a natural place near you that you love to visit, and what do you do there?",
-          "link": "https://www.goodnewsnetwork.org/massachusetts-golf-course-is-becoming-a-wetland-wonderland-with-2-8-million-for-rewilding/",
-          "src": "Good News Network",
           "kind": "read"
         }
       ]
