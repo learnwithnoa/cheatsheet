@@ -832,8 +832,13 @@ def match_accounts(students, accounts, roles):
         if len(f) == 1:
             sure.append({"uid": a["uid"], "hub": f[0]["id"], "why": "name"}); continue
         first = nm.split(" ")[0] if nm else ""
+        # Dec 18 2026 (Noa): a shared first name alone is not a match when both have a different last name
+        # (Sebastian Rivas, a club trialist, was suggested as Sebastián Guzmán, a private student). Only same first name + a missing last name stays a "maybe" for Noa to check.
+        def last_differs(s):
+            a_rest, s_rest = nm.split(" ")[1:], norm_name(s["name"]).split(" ")[1:]
+            return bool(a_rest and s_rest and not (set(a_rest) & set(s_rest)))
         for s in free:
-            if first and norm_name(s["name"]).split(" ")[0] == first:
+            if first and norm_name(s["name"]).split(" ")[0] == first and not last_differs(s):
                 maybe.append({"uid": a["uid"], "hub": s["id"], "name": a["name"], "email": a["email"]})
     cnt = {}
     for x in sure:

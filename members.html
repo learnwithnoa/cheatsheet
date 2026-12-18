@@ -681,7 +681,8 @@ function renderLinks() {
   const taken = new Set(hubList.filter(h => h.uid).map(h => h.id).concat(students.map(s => s.role.hub).filter(Boolean)));
   const free = hubList.filter(h => !taken.has(h.id) && h.status !== "inactive");
   const first = x => norm(x).split(" ")[0];
-  const sug = s => { const g = guessHub(s); if (g && !taken.has(g)) return g; const f = free.filter(h => first(h.name) && first(h.name) === first(s.name)); return f.length === 1 ? f[0].id : ""; };
+  /* Dec 18 2026 (Noa): only an email or full-name match is pre-selected; a shared first name alone is never suggested (Sebastian Rivas ≠ Sebastián Guzmán) */
+  const sug = s => { const g = guessHub(s); return g && !taken.has(g) ? g : ""; };
   const NOT_LINK = ["Bh1mtEtTgxg6DJagqNddDyqKeiH2"];   /* Noa's own test account: never in "Accounts to link" */
   const loose = students.filter(s => !NOT_LINK.includes(s.uid) && !s.role.hub && !s.role.hibiOnly && !dism.has(s.uid) &&!(s.role.club === true && !s.role.private) && (s.role.club === false || s.role.private || free.some(h => first(h.name) && first(h.name) === first(s.name)) || sug(s)));
   box.hidden = !loose.length; if (!loose.length) { box.innerHTML = ""; return; }
@@ -1094,7 +1095,7 @@ const roleType = r => (r.hibiOnly || r.clubEnded) && !r.private && r.club !== tr
 let hubList = [];
 async function loadHubList() { if (!tUid) return; try { const ds = await getDocs(collection(db, "users", tUid, "data")); hubList = []; ds.forEach(x => { if (!x.id.startsWith("t-hub-")) return; const v = x.data(); if (v.deleted) return; try { const j = JSON.parse(v.json); hubList.push(j); } catch (e) {} }); hubList.sort((a, b) => a.name.localeCompare(b.name)); } catch (e) { console.warn("hub list", e); } }
 const norm = x => String(x || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/\./g, "");
-function guessHub(s) { const e = norm(s.email); const m = hubList.find(h => h.email && norm(h.email) === e) || hubList.find(h => norm(h.name) === norm(s.name)) || hubList.find(h => norm(h.name).split(" ")[0] === norm(s.name).split(" ")[0] && hubList.filter(k => norm(k.name).split(" ")[0] === norm(s.name).split(" ")[0]).length === 1); return m ? m.id : ""; }
+function guessHub(s) { const e = norm(s.email); const m = hubList.find(h => h.email && norm(h.email) === e) || hubList.find(h => norm(h.name) === norm(s.name)); return m ? m.id : ""; }   /* no first-name-only guess (Dec 18 2026) */
 function hubOpts(s) { return `<option value="">— not linked —</option>` + hubList.filter(h => h.status !== "inactive" || h.id === s.role.hub).map(h => `<option value="${esc(h.id)}" ${s.role.hub === h.id ? "selected" : ""}>${esc(h.name)}</option>`).join(""); }
 /* put a Club / Both person on the club list now (fresh copy of Noa's settings, so nothing newer is overwritten) */
 async function clubOn(s) {

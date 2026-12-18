@@ -157,7 +157,9 @@ export function matchAccounts(students, accounts, roles) {
     if (byEmail.length === 1) { sure.push({ uid: a.uid, hub: byEmail[0].id, why: "email" }); return; }
     const full = free.filter(s => { const sn = normName(s.name); return sn && nm && (sn === nm || (sn.split(" ").length > 1 && nm.includes(sn)) || (nm.split(" ").length > 1 && sn.includes(nm))); });
     if (full.length === 1) { sure.push({ uid: a.uid, hub: full[0].id, why: "name" }); return; }
-    const first = nm.split(" ")[0]; const f1 = first ? free.filter(s => normName(s.name).split(" ")[0] === first) : [];
+    /* Dec 18 2026 (Noa): same first name but a different last name is not a match (Sebastian Rivas ≠ Sebastián Guzmán); a missing last name stays a "maybe" for Noa to check */
+    const lastDiffers = s => { const a = nm.split(" ").slice(1), b = normName(s.name).split(" ").slice(1); return a.length && b.length && !a.some(w => b.includes(w)); };
+    const first = nm.split(" ")[0]; const f1 = first ? free.filter(s => normName(s.name).split(" ")[0] === first && !lastDiffers(s)) : [];
     if (f1.length >= 1) f1.forEach(s => maybe.push({ uid: a.uid, hub: s.id, why: "first name" }));
   });
   // never two accounts on the same student automatically

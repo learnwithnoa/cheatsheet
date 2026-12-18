@@ -201,6 +201,7 @@ Pages updates about a minute after the push. End commit messages with the attrib
   Past students (Nov 26 2026): Private students → status "📦 Archived · past student" (status inactive). They stay linked (role hub + private:false + hibiOnly:true, club unchanged)
   and keep My coaching: classes, recaps, guides, reports, map, words; makeView (hubview.js) / past_view (hubsync.py) drop packs, payments, schedule, next class, booking, map check-ins
   and add the "💛 Want to come back?" card (💬 Write to Noa = data-joindm="back"). Nothing is deleted: Active again brings everything back. Never unlink a past student (that deletes their My coaching).
+  Linking accounts to students (Noa, Dec 18 2026): only an email or full-name match counts. A shared first name alone is never a match or a pre-selected suggestion (Sebastian Rivas, club trialist ≠ Sebastián Guzmán, private student); same first name + different last name is dropped, and anything unclear is checked with Noa (last name, email, how they came in) before linking.
   Recommendation dates: `users/{Noa}/data/t-recs` ({uid:{mod:{at,n}}}), shown in Hibi members → 💡 Recommended. Ask Noa before adding uncertain payments or deleting data. Never invent data.
 
 ## Ideas to build (daily builder)
