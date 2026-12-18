@@ -49,7 +49,7 @@ html.rd,html.rd body{overscroll-behavior-y:none;background-color:var(--bg)}
 /* iPhone Safari blurs the strip under the clock when the topmost fixed layer is see-through (the grain).
    So the grain starts under the top bar, and the top bar + the strip above it are plain paper: Safari tints instead of blurring (Noa, Nov 28 2026) */
 html.rd body::after{top:calc(env(safe-area-inset-top,0px) + var(--hdr-h,61px) + var(--va-h,0px))}
-@media (max-width:900px){html.rd body::after{top:calc(env(safe-area-inset-top,0px) + var(--hdr-h,61px) + var(--va-h,0px) + var(--nav-row-h,0px))}}
+@media (max-width:900px){html.rd body::after{top:calc(env(safe-area-inset-top,0px) + var(--hdr-h,61px) + var(--va-h,0px) + var(--nav-row-h,0px) - 1px)}}  /* -1px: the menu row overlaps the top bar by 1px, which left a thin grain-less line under it (Noa, Dec 18 2026) */
 html.rd .brand small{display:inline-block;font:400 10px/1.2 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);-webkit-text-fill-color:currentColor;background:none;margin-left:6px}
 html.rd .brand span{font:300 26px/1 var(--display);letter-spacing:.06em;text-transform:uppercase;background:none;color:var(--ink);-webkit-text-fill-color:currentColor}
 html.rd .theme-btn{border-radius:0;border:1px solid var(--rule);background:transparent;font:700 13px var(--mono);box-shadow:none}
@@ -1579,3 +1579,18 @@ html.rd[data-rdt="night"] .mn-card .sn-btn:not(.ghost){background:#F2C21B;color:
 html.rd[data-rdt="night"] .mn-card,html.rd[data-rdt="night"] .mn-strip{border-color:#ECECE4}
 html.rd .ev-pair>#snClub.sn-card{margin-top:0}
 html.rd[data-rdt="night"] .mn-tag{background:#F2C21B;color:#1A1A1A}
+/* Dec 18 2026 (Noa): nothing may stick out past a phone's edge (even 1px lets the whole page slide sideways):
+   the Students/Hibi members tabs shrink a little, and long buttons in class notes wrap */
+@media (max-width:640px){html.rd .adm-tabs{max-width:100%;min-width:0}html.rd .adm-tabs>button{min-width:0;flex:1 1 auto;white-space:normal}
+  html.rd .note-actions>button{max-width:100%;white-space:normal;height:auto}}
+@media (max-width:360px){html.rd main h1{overflow-wrap:anywhere;hyphens:auto}}
+/* Dec 18 2026 (Noa): on phones the page grain starts under the row of menu pills, but the top-bar windows (notifications, messages, account,
+   music, timer…) open right under the top bar, so their top part had no grain and looked paler. While one is open, the grain also covers that strip. */
+@media (max-width:900px){
+  html.rd:has(#tNotif .tn-box, #clDm, :is(#authPanel,#csPanel,#musicPanel,#tmPanel,#clBellPanel):not([hidden]))::after{content:"";position:fixed;left:0;right:0;
+    top:calc(env(safe-area-inset-top,0px) + var(--hdr-h,61px) + var(--va-h,0px) + 1px);height:calc(var(--nav-row-h,0px) - 1px);
+    pointer-events:none;z-index:2147483000;background-image:var(--grain);opacity:.25}
+  html.rd[data-rdt="night"]:has(#tNotif .tn-box, #clDm, :is(#authPanel,#csPanel,#musicPanel,#tmPanel,#clBellPanel):not([hidden]))::after{opacity:.22}
+}
+/* Dec 18 2026 (Noa): on phones a tapped notification kept a grey-green "hover" tint; the tint is for mouse hover only */
+@media (hover:none){.tn-box li[data-dmto]:hover,.tn-box li[data-tnmail]:hover,.tn-box li:has(> .tn-go):hover,.tn-box p.tn-line:has(> .tn-go):hover{background:transparent!important;box-shadow:none!important}}

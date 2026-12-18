@@ -815,3 +815,13 @@ if 'id:"2026-1218-movie"' not in s:
   ]},
 ''',1)
     open(p,"w",encoding="utf-8").write(s)
+# Dec 18: phone fixes (quiet: no pop-up)
+s=open(p,encoding="utf-8").read()
+if 'id:"2026-1218-phone"' not in s:
+    s=s.replace(a,a+'''  {id:"2026-1218-phone", date:"December 18, 2026", title:"Smoother on phones", items:[
+    ["📱","No more sliding sideways","Home no longer slides left and right on some phones.",""],
+    ["🔔","Notifications","Tapping a notification closes the window and takes you straight to that post.",""],
+    ["📄","Paper look","The top windows (notifications, messages, profile, music, timer) have the same paper grain all the way to the top.",""]
+  ]},
+''',1)
+    open(p,"w",encoding="utf-8").write(s)

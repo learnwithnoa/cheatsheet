@@ -6518,6 +6518,11 @@ document.addEventListener("click",e=>{ if(e.target.closest("[data-welcome]")) op
 /* ---------------- what's new (changelog) ---------------- */
 // Add new entries at the TOP. The popup shows the newest entry once to returning students.
 const CHANGELOG=[
+  {id:"2026-1218-phone", date:"December 18, 2026", title:"Smoother on phones", items:[
+    ["📱","No more sliding sideways","Home no longer slides left and right on some phones.",""],
+    ["🔔","Notifications","Tapping a notification closes the window and takes you straight to that post.",""],
+    ["📄","Paper look","The top windows (notifications, messages, profile, music, timer) have the same paper grain all the way to the top.",""]
+  ]},
   {id:"2026-1218-movie", aud:"club", big:true, date:"December 18, 2026", title:"🍿 Movie Night sign-ups are open", items:[
     ["🎬","Movie Night","<b>Tuesday Dec 22, 8pm</b> (Chile time), 90 minutes on Zoom. We watch together, then talk about it in English.","club"],
     ["🎟️","Save your seat","Tap <b>Save my seat</b> on the Movie Night card on Home (or the Club page). It happens if at least 4 people sign up by Tuesday 2pm.",""]

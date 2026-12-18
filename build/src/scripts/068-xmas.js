@@ -17,9 +17,10 @@
     home.classList.add("xm-on");
     const txt=d===0?"Merry Christmas!":d===1?"1 day to Christmas":d+" days to Christmas";
     const hw=Math.round(home.getBoundingClientRect().width); if(hw<200) return; /* Home is hidden (another page is open): wait until it shows (Dec 7 2026) */
-    const w=hw+60;
-    if(box&&box.dataset.w==String(w)&&box.dataset.t===txt) return;
     if(!box){ box=document.createElement("div"); box.className="xm-box"; box.setAttribute("aria-hidden","true"); home.prepend(box); }
+    /* never wider than the screen: 1px past the edge let phones slide the whole page sideways (Noa, Dec 18 2026) */
+    const w=Math.max(200,Math.min(hw+60,Math.floor(document.documentElement.clientWidth-box.getBoundingClientRect().left)));
+    if(box.dataset.w==String(w)&&box.dataset.t===txt) return;
     box.dataset.w=String(w); box.dataset.t=txt;
     box.innerHTML=`<div class="xm-lights">${lights(w)}</div><div class="xm-tag"><span class="xm-tape"></span>${txt}</div>`; }
   let t=0; const later=()=>{ clearTimeout(t); t=setTimeout(paint,80); };
