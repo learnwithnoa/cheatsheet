@@ -16,6 +16,7 @@
   function openDm(){ if(dmOpen()||!window.__clubInbox) return; window.__clubInbox(); }
   function show(t){ last=t; if(t==="m"){ closeNotif(); openDm(); } else { closeDm(); openNotif(); } }   /* both happen before the next paint, so the page never shows through */
   function closeAll(){ closeDm(); closeNotif(); }
+  window.__nmCloseAll=()=>{ try{ closeAll(); }catch(er){} };
   window.addEventListener("click",e=>{ if(passing||!on()||!e.target.closest) return;
     const tab=e.target.closest("[data-nm]"), x=e.target.closest("[data-nmclose]"), b=bell(), onBell=b&&b.btn.contains(e.target);
     if(!tab&&!x&&!onBell) return;

@@ -11,6 +11,8 @@
       const row=d.closest("li"); if(row) row.remove(); if(window.toast) window.toast("Hidden. It comes back if something about it changes."); try{ document.dispatchEvent(new CustomEvent("cs-teacher")); }catch(er){} return; }
     const row=rowOf(e.target); if(!row||row.dataset.dmto||e.target.closest("a,button,input,textarea,select,form")) return;
     if(act(row)) e.preventDefault(); },true);
+  /* Dec 18 2026 (Noa): opening a notification closes the notifications window right away (it stayed open on phones) */
+  document.addEventListener("click",e=>{ const g=e.target.closest&&e.target.closest(".tn-box a.tn-go"); if(!g) return; setTimeout(()=>{ if(window.__nmCloseAll) window.__nmCloseAll(); else { const x=document.querySelector('#tNotif [data-tn="hide"]'); if(x) x.click(); } },0); });
   /* a welcome message: open the chat with it ready to send (Noa can edit it first) */
   document.addEventListener("click",e=>{ const t=e.target.closest("[data-dmdraft]"); if(!t) return; const draft=t.dataset.dmdraft;
     let n=0; const put=()=>{ const ta=document.querySelector("#clDm textarea"); if(ta){ if(!ta.value.trim()){ ta.value=draft; ta.dispatchEvent(new Event("input",{bubbles:true})); } ta.focus(); try{ ta.setSelectionRange(ta.value.length,ta.value.length); }catch(er){} return; } if(++n<20) setTimeout(put,100); }; setTimeout(put,80); });

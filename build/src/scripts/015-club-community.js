@@ -116,11 +116,15 @@
     if(!G()&&!getSeen()) setSeen(Date.now()-7*864e5);
     SEEN_AT=getSeen(); { const rd=getRd(); NEWIDS=new Set(POSTS.filter(p=>isNew(p,SEEN_AT)&&(rd[p.id]||0)<lastOf(p)).map(p=>p.id)); } if(G()) NEWIDS=new Set(["s1"]);
     paintWall(el); paintCount();
-    if(FOCUS){ const id=FOCUS; FOCUS=null; const art=el.querySelector(`[data-pid="${CSS.escape(id)}"]`); if(art){ art.scrollIntoView({block:"center",behavior:"smooth"}); art.classList.add("cs-flash");
+    if(FOCUS){ const id=FOCUS, art=el.querySelector(`[data-pid="${CSS.escape(id)}"]`); if(art){ FOCUS=null; focusArt(art,id); } }
+  }
+  function focusArt(art,id){ art.scrollIntoView({block:"center",behavior:"smooth"}); art.classList.add("cs-flash");
       (async()=>{ const sub=art.querySelector(".cs-sub"); if(art._subP) await art._subP.catch(()=>{}); else if(sub&&sub.hidden) await openSub(art,id);
         /* go down to the newest reply */
-        const cs=art.querySelectorAll(".cs-sub .cs-c"), last=cs[cs.length-1]; if(last){ setTimeout(()=>{ last.scrollIntoView({block:"center",behavior:"smooth"}); last.classList.add("cs-flash"); },250); } })(); } }
-  }
+        const cs=art.querySelectorAll(".cs-sub .cs-c"), last=cs[cs.length-1]; if(last){ setTimeout(()=>{ last.scrollIntoView({block:"center",behavior:"smooth"}); last.classList.add("cs-flash"); },250); } })(); }
+  /* Dec 18 2026 (Noa): a notification always lands on its post, also when the wall was already open (FOCUS used to work only on the first load) */
+  function focusSoon(id){ let n=0; const t=()=>{ if(FOCUS!==id) return; const art=[...document.querySelectorAll(`#v-club [data-pid="${CSS.escape(id)}"]`)].find(a=>a.getClientRects().length);
+      if(art){ FOCUS=null; focusArt(art,id); return; } if(++n<40) setTimeout(t,150); else FOCUS=null; }; setTimeout(t,350); }
   function badge(n){ document.querySelectorAll("[data-unread]").forEach(b=>{ b.hidden=!n; b.textContent=n>9?"9+":String(n); });
     document.querySelectorAll("[data-wallbar]").forEach(b=>{ b.hidden=!n; const t=b.querySelector("[data-wallbar-n]"); if(t) t.textContent=n===1?L("1 new post or comment","1 post o comentario nuevo"):L(n+" new posts or comments",n+" posts o comentarios nuevos"); }); }
   document.addEventListener("click",e=>{ if(!e.target.closest("[data-wallread]")) return; e.preventDefault();
@@ -492,7 +496,7 @@
   document.addEventListener("click",e=>{ const g=e.target.closest("[data-bgo]"); if(!g) return; const pid=g.dataset.bgo; const pn=document.getElementById("clBellPanel"); if(pn) pn.hidden=true; paintBell();
     if(/^dm:/.test(pid)){ const n=(NOTES||[]).find(x=>x.pid===pid); window.__clubDM(pid.slice(3),n&&n.name); return; }
     if(location.hash!=="#club") location.hash="#club";
-    setTimeout(()=>{ if(/^w\d{8}$/.test(pid)||!pid){ window.__clubTab&&window.__clubTab("week"); setTimeout(()=>document.querySelector(".cl-thread")?.scrollIntoView({block:"start",behavior:"smooth"}),500); } else { FOCUS=pid; window.__clubTab&&window.__clubTab("wall"); } },60); });
+    setTimeout(()=>{ if(/^w\d{8}$/.test(pid)||!pid){ window.__clubTab&&window.__clubTab("week"); setTimeout(()=>document.querySelector(".cl-thread")?.scrollIntoView({block:"start",behavior:"smooth"}),500); } else { FOCUS=pid; window.__clubTab&&window.__clubTab("wall"); focusSoon(pid); } },60); });
   /* ---------- @mentions: suggestions while typing, and who to notify ---------- */
   function people(){ const m=new Map(); (PROFS||[]).forEach(p=>m.set(p.id,p.name)); (POSTS||[]).forEach(p=>{ if(p.uid&&!m.has(p.uid)) m.set(p.uid,p.name); }); Object.values(COMM).flat().forEach(c=>{ if(c.uid&&!m.has(c.uid)) m.set(c.uid,c.name); }); m.delete(me()); return [...m].map(([uid,name])=>({uid,name})).filter(x=>x.name); }
   function mentionsIn(form,text){ const at=form._at||{}, out=new Set(), ppl=people();
