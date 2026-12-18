@@ -127,11 +127,14 @@
 
   /* ---------- placing the card on Home and on the Club page ---------- */
   function paintLights(root){ root.querySelectorAll(".sn-lights").forEach(l=>{ const w=Math.round(l.parentElement.getBoundingClientRect().width)+28; if(w<60||l.dataset.w==String(w)) return; l.dataset.w=String(w); l.innerHTML=lights(w); }); }
-  function slots(){ const out=[]; const home=document.getElementById("v-notes"), rd=document.getElementById("rdHome");
-    if(home&&rd){ let s=document.getElementById("snHome"); if(!s){ s=document.createElement("section"); s.id="snHome"; s.className="sn-card"; } const more=document.getElementById("rdMore"), arr=rd.nextElementSibling&&rd.nextElementSibling.classList.contains("rd-arr")?rd.nextElementSibling:rd;
-      if(more&&more.parentElement===arr.parentElement){ if(s.nextElementSibling!==more) more.before(s); } else if(arr.nextElementSibling!==s) arr.after(s); out.push(s); }
-    const cm=document.getElementById("clubMain"); if(cm){ let s=document.getElementById("snClub"); if(!s){ s=document.createElement("section"); s.id="snClub"; s.className="sn-card"; cm.before(s); } out.push(s); }
-    return out; }
+  /* Dec 18 2026 (Noa): the card now sits in a pair box (#evHome / #evClub) next to the Movie Night card (071), side by side on computers */
+  function pair(id){ let p=document.getElementById(id); if(!p){ p=document.createElement("div"); p.id=id; p.className="ev-pair"; } return p; }
+  window.__csEvPair=function(where){ const home=document.getElementById("v-notes"), rd=document.getElementById("rdHome");
+    if(where==="home"){ if(!home||!rd) return null; const p=pair("evHome"), more=document.getElementById("rdMore"), arr=rd.nextElementSibling&&rd.nextElementSibling.classList.contains("rd-arr")?rd.nextElementSibling:rd;
+      if(more&&more.parentElement===arr.parentElement){ if(p.nextElementSibling!==more) more.before(p); } else if(arr.nextElementSibling!==p) arr.after(p); return p; }
+    const cm=document.getElementById("clubMain"); if(!cm) return null; const p=pair("evClub"); if(p.nextElementSibling!==cm) cm.before(p); return p; };
+  function slot(where,id){ const p=window.__csEvPair(where); if(!p) return null; let s=document.getElementById(id); if(!s){ s=document.createElement("section"); s.id=id; s.className="sn-card"; } if(s.parentElement!==p) p.prepend(s); return s; }
+  function slots(){ return [slot("home","snHome"),slot("club","snClub")].filter(Boolean); }
   async function render(force){
     const now=Date.now(), sl=slots();
     const off=!me()||!member()||window.__csGuest||window.__csPreview||now>T.end||(!document.documentElement.classList.contains("rd"));
