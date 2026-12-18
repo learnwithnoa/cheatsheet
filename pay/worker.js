@@ -1159,10 +1159,15 @@ async function nightly(env, docs) {
 // at most one a day, and no new email while a message we already emailed about is still unread (no reminders). Not for Noa. Members can turn it off in Settings (users/{uid}/data/ncs-mailnotif = "off").
 // Every email sent is listed for Noa in users/{Noa}/data/t-mailsent (his 🔔 shows it).
 const MAIL_FROM = "Hibi <hola@hibi.cl>", MAIL_AFTER_H = 12;
+// Dec 18 2026 (Noa): emails to members come from "Noa · Hibi" and replies go to his Gmail (looks personal, and replies help them land in the inbox, not spam)
+const MAIL_FROM_MEMBERS = "Noa · Hibi <hola@hibi.cl>";
+let NOA_MAIL = null;   // Noa's own address, read once from his user doc (users/{TEACHER}.email)
+async function noaMail(env) { if (NOA_MAIL === null) { try { NOA_MAIL = (plain(await fs(env, "GET", `users/${TEACHER}`)) || {}).email || ""; } catch (e) { NOA_MAIL = ""; } } return NOA_MAIL; }
 const escH = (x) => String(x || "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 async function sendMail(env, to, subject, html, text) {
+  const rt = await noaMail(env);
   const r = await fetch("https://api.resend.com/emails", { method: "POST", headers: { authorization: "Bearer " + env.RESEND_API_KEY, "content-type": "application/json" },
-    body: JSON.stringify({ from: MAIL_FROM, to: [to], subject, html, text }) });
+    body: JSON.stringify(Object.assign({ from: MAIL_FROM_MEMBERS, to: [to], subject, html, text }, rt ? { reply_to: rt } : {})) });
   const j = await r.json().catch(() => ({}));
   if (!r.ok) throw new Error("Resend " + r.status + ": " + String(j.message || j.name || "").slice(0, 120));
   return j.id || "";
