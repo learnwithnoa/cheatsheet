@@ -755,12 +755,12 @@ const TTS_MODELS = ["gemini-3.1-flash-tts-preview", "gemini-2.5-flash-preview-tt
 let ttsIdx = 0;
 /* style "natural" (Sound natural cards, Dec 19 2026): native speed, reduced forms said exactly as spelled (whatcha, gonna, gotta) */
 const TTS_STYLE = { natural: "Say this exactly as it is written, the way an American says it in a relaxed, everyday conversation, at normal native speed (not slow, not careful). Pronounce the reduced forms exactly as spelled: " };
-async function ttsOnce(text, style, how) {
+async function ttsOnce(text, style, how, voice) {
   let last; aiCount("ai-voice");
   /* Dec 19 2026: the pay helper's Gemini voice first (cached for everyone, works when the browser's own Gemini call doesn't) */
   if (auth.currentUser && !window.__csNoHelperTTS) {
     try {
-      const r = await fetch("https://hibi-pay.learnwithnoa.workers.dev/api/tts", { method: "POST", headers: { "content-type": "application/json", authorization: "Bearer " + await auth.currentUser.getIdToken() }, body: JSON.stringify({ text, style: style || "slow", how: how || "" }) });
+      const r = await fetch("https://hibi-pay.learnwithnoa.workers.dev/api/tts", { method: "POST", headers: { "content-type": "application/json", authorization: "Bearer " + await auth.currentUser.getIdToken() }, body: JSON.stringify({ text, style: style || "slow", how: how || "", voice: voice === "m" ? "m" : "" }) });
       const d = await r.json().catch(() => ({}));
       if (r.ok && d.data) { aiCount("tts-helper"); return { data: d.data, mime: d.mime || "" }; }
       aiCount("ttsh" + r.status); if (r.status === 502) window.__csNoHelperTTS = true;
@@ -768,7 +768,7 @@ async function ttsOnce(text, style, how) {
   }
   for (let i = ttsIdx; i < TTS_MODELS.length; i++) {
     try {
-      const m = getGenerativeModel(ai, { model: TTS_MODELS[i], generationConfig: { responseModalities: ["AUDIO"], speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: "Kore" } } } } });
+      const m = getGenerativeModel(ai, { model: TTS_MODELS[i], generationConfig: { responseModalities: ["AUDIO"], speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: voice === "m" ? "Puck" : "Kore" } } } } });
       const r = await m.generateContent((TTS_STYLE[style] || "Say clearly and naturally, in a friendly American English voice, at a slightly slow pace for an English learner: ") + text);
       const parts = r.response.inlineDataParts ? r.response.inlineDataParts() : [];
       const d = parts && parts[0] && parts[0].inlineData;
@@ -778,4 +778,4 @@ async function ttsOnce(text, style, how) {
   }
   throw last;
 }
-if (ai) window.__csTTS = (text, style, how) => Promise.race([ttsOnce(text, style, how),new Promise((_, rej) => setTimeout(() => { const e = new Error("timeout"); e.code = "timeout"; rej(e); }, 15000))]);
+if (ai) window.__csTTS = (text, style, how, voice) => Promise.race([ttsOnce(text, style, how, voice),new Promise((_, rej) => setTimeout(() => { const e = new Error("timeout"); e.code = "timeout"; rej(e); }, 15000))]);

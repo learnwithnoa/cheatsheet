@@ -1,7 +1,7 @@
 # after ext patches: buddy.js cache version + What's new entry for the two new modules
 import sys, re
 p=sys.argv[1]; s=open(p,encoding="utf-8").read()
-s=re.sub(r'buddy\.js\?v=\d+','buddy.js?v=93',s)
+s=re.sub(r'buddy\.js\?v=\d+','buddy.js?v=94',s)
 a='const CHANGELOG=[\n'
 assert s.count(a)==1
 if '2026-1113-mods' not in s:
@@ -830,7 +830,8 @@ s=open(p,encoding="utf-8").read()
 if 'id:"2026-1219-natural"' not in s:
     s=s.replace(a,a+'''  {id:"2026-1219-natural", big:true, date:"December 19, 2026", title:"🗣️ New: Sound natural", items:[
     ["🗣️","Sound natural","Read a sentence, say it out loud the natural way, then hear how people really say it: <i>What are you going to do?</i> → <b>Whatcha gonna do?</b> It's in Practice → Pronunciation.","quiz"],
-    ["🔁","Comes back when you need it","12 lessons in 3 parts (from <i>gonna, wanna, gotta</i> to intonation and fillers), all open. Rate each card and the hard ones come back in <b>Today’s review</b>. 🎧 Listen mode trains your ear.",""]
+    ["🔁","Comes back when you need it","12 lessons in 3 parts (from <i>gonna, wanna, gotta</i> to intonation and fillers), all open. Rate each card and the hard ones come back in <b>Today’s review</b>. 🎧 Listen mode trains your ear.",""],
+    ["🎤","A toy for each part","Learn every card in a part and your study buddy gets a new toy: a 🎤 microphone, a 📻 retro radio and a 📣 megaphone.",""]
   ]},
 ''',1)
     open(p,"w",encoding="utf-8").write(s)

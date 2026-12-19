@@ -168,8 +168,8 @@ const NAT_PARTS=[
   function idb(){ if(db) return db; db=new Promise(res=>{ try{ const r=indexedDB.open("cs-voice",1); r.onupgradeneeded=()=>r.result.createObjectStore("clips"); r.onsuccess=()=>res(r.result); r.onerror=()=>res(null); }catch(e){ res(null); } }); return db; }
   const dbGet=k=>idb().then(d=>d?new Promise(res=>{ try{ const q=d.transaction("clips").objectStore("clips").get(k); q.onsuccess=()=>res(q.result||null); q.onerror=()=>res(null); }catch(e){ res(null); } }):null);
   const dbPut=(k,v)=>idb().then(d=>{ try{ if(d) d.transaction("clips","readwrite").objectStore("clips").put(v,k); }catch(e){} });
-  function clip(text,style,how){ style=style||"natural"; how=how||""; const k="kore|"+(style==="natural"?"nat":"slow2")+(how?"|"+how:"")+"|"+text.trim().toLowerCase(); if(mem[k]) return mem[k];
-    mem[k]=dbGet(k).then(hit=>hit||window.__csTTS(text,style,how).then(r=>{ dbPut(k,r); return r; })).catch(e=>{ delete mem[k]; throw e; }); return mem[k]; }
+  function clip(text,style,how){ style=style||"natural"; how=how||""; const k="puck|"+(style==="natural"?"nat":"slow2")+(how?"|"+how:"")+"|"+text.trim().toLowerCase(); if(mem[k]) return mem[k];
+    mem[k]=dbGet(k).then(hit=>hit||window.__csTTS(text,style,how,"m").then(r=>{ dbPut(k,r); return r; })).catch(e=>{ delete mem[k]; throw e; }); return mem[k]; }
   function toBuffer(r){ const bin=atob(r.data), n=bin.length>>1, m=/rate=(\d+)/.exec(r.mime||""), b=vac.createBuffer(1,n,m?+m[1]:24000), ch=b.getChannelData(0);
     for(let i=0;i<n;i++){ let v=(bin.charCodeAt(2*i+1)<<8)|bin.charCodeAt(2*i); if(v>=32768) v-=65536; ch[i]=v/32768; } return b; }
   function stop(){ sid++; if(src){ try{ src.onended=null; src.stop(); }catch(e){} src=null; } try{ speechSynthesis.cancel(); }catch(e){} document.querySelectorAll("#natArea .playing").forEach(x=>x.classList.remove("playing")); }
@@ -193,9 +193,13 @@ const NAT_PARTS=[
     cards.forEach(c=>{ const r=S[c.id]; if(!r) fresh++; else { if(r.l>=2) learned++; if(r.d<=now) due++; } }); return {learned,due,fresh,all:cards.length}; };
   function sub(){ const t=document.getElementById("prNatSub"); if(!t) return; const s=stat(ALL);
     t.textContent=s.learned||s.due?`${s.learned} / ${s.all} learned${s.due?` · ${s.due} to review`:""}`:`${L.length} lessons · gonna, wanna, gotta and more`; }
-  function rate(c,how){ const S=get(), r=S[c.id]||{l:0}, now=Date.now();
+  const partCards=pi=>[].concat(...NAT_PARTS[pi].lessons.map(x=>x.cards));
+  const partDone=pi=>{ const s=stat(partCards(pi)); return s.all>0&&s.learned===s.all; };
+  window.__csNatDone=pi=>!!NAT_PARTS[pi]&&partDone(pi);   /* buddy.js: a part's toy unlocks when every card in it is learned */
+  function rate(c,how){ const S=get(), r=S[c.id]||{l:0}, now=Date.now(), pi=c.ls?c.ls.part:-1, was=pi>=0&&partDone(pi);
     let l=r.l|0; if(how==="miss") l=0; else if(how==="hard") l=Math.max(1,l); else if(how==="ok") l=Math.min(5,l+1); else l=Math.min(5,l+2);
     S[c.id]={l, d: how==="miss"?now:dayStart(now)+IV[l]*DAY, t:now}; put(S);
+    if(pi>=0&&!was&&partDone(pi)){ try{ window.__bdNatCheer&&window.__bdNatCheer(pi); }catch(e){} }
     if(how==="miss") queue.push(c);   /* comes back at the end of this round */
     done++; try{ window.csUse&&window.csUse("nat-"+how); }catch(e){} }
 

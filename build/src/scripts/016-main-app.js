@@ -1534,7 +1534,7 @@ function todays5(){
     const fb=$("psFb");
     fb.className="ps-fb "+(ok?"ok":"no");
     fb.innerHTML=(ok?'<b>✓ '+["Correct!","Nice!","That's it!","Exactly!"][Math.floor(Math.random()*4)]+'</b>':'<b>✗ The answer is: '+esc(q.a[0])+'</b>')+
-      '<p>'+esc(q.why)+'</p>'+(q.es&&(beg()||!ok)?'<p class="es">'+esc(q.es)+'</p>':"")+
+      '<p>'+esc(q.why)+'</p>'+(q.es&&(beg()||!ok)&&String(q.es).toLowerCase().replace(/[^a-z0-9áéíóúñ]+/g,"")!==String(q.why||"").toLowerCase().replace(/[^a-z0-9áéíóúñ]+/g,"")?'<p class="es">'+esc(q.es)+'</p>':"")+
       '<button class="pill-btn pill-green" type="button" id="psNext">'+(R.i+1<R.list.length?"Next →":R.retry||!R.missed.length?"See my results":"Next →")+'</button>';
     const nb=$("psNext"); if(nb) nb.focus({preventScroll:true});
   }

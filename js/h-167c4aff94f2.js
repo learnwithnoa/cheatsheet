@@ -4819,7 +4819,7 @@ Since I joined the company, I ___ two promotions. (get)|have got/have gotten/'ve
     const fb=$("psFb");
     fb.className="ps-fb "+(ok?"ok":"no");
     fb.innerHTML=(ok?'<b>✓ '+["Correct!","Nice!","That's it!","Exactly!"][Math.floor(Math.random()*4)]+'</b>':'<b>✗ The answer is: '+esc(q.a[0])+'</b>')+
-      '<p>'+esc(q.why)+'</p>'+(q.es&&(beg()||!ok)?'<p class="es">'+esc(q.es)+'</p>':"")+
+      '<p>'+esc(q.why)+'</p>'+(q.es&&(beg()||!ok)&&String(q.es).toLowerCase().replace(/[^a-z0-9áéíóúñ]+/g,"")!==String(q.why||"").toLowerCase().replace(/[^a-z0-9áéíóúñ]+/g,"")?'<p class="es">'+esc(q.es)+'</p>':"")+
       '<button class="pill-btn pill-green" type="button" id="psNext">'+(R.i+1<R.list.length?"Next →":R.retry||!R.missed.length?"See my results":"Next →")+'</button>';
     const nb=$("psNext"); if(nb) nb.focus({preventScroll:true});
   }
@@ -6538,7 +6538,8 @@ document.addEventListener("click",e=>{ if(e.target.closest("[data-welcome]")) op
 const CHANGELOG=[
   {id:"2026-1219-natural", big:true, date:"December 19, 2026", title:"🗣️ New: Sound natural", items:[
     ["🗣️","Sound natural","Read a sentence, say it out loud the natural way, then hear how people really say it: <i>What are you going to do?</i> → <b>Whatcha gonna do?</b> It's in Practice → Pronunciation.","quiz"],
-    ["🔁","Comes back when you need it","12 lessons in 3 parts (from <i>gonna, wanna, gotta</i> to intonation and fillers), all open. Rate each card and the hard ones come back in <b>Today’s review</b>. 🎧 Listen mode trains your ear.",""]
+    ["🔁","Comes back when you need it","12 lessons in 3 parts (from <i>gonna, wanna, gotta</i> to intonation and fillers), all open. Rate each card and the hard ones come back in <b>Today’s review</b>. 🎧 Listen mode trains your ear.",""],
+    ["🎤","A toy for each part","Learn every card in a part and your study buddy gets a new toy: a 🎤 microphone, a 📻 retro radio and a 📣 megaphone.",""]
   ]},
   {id:"2026-1218-phone", date:"December 18, 2026", title:"Smoother on phones", items:[
     ["📱","No more sliding sideways","Home no longer slides left and right on some phones.",""],
