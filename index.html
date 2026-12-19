@@ -95,7 +95,7 @@ window.csScrollTop=function(el){ if(!el) return; var cs=getComputedStyle(documen
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap">
-<link rel="stylesheet" href="css/s-8ab572583412.css">
+<link rel="stylesheet" href="css/s-8800a8207730.css">
 
 <header class="top">
   <div class="top-in">
@@ -1675,7 +1675,7 @@ document.addEventListener("click",e=>{ const a=e.target.closest("a.brand"); if(!
    Dec 13 2026 (Noa): fewer interruptions. Normal updates never show a bar: Hibi refreshes quietly when the person comes back
    to it after 60+ minutes away and isn't busy (typing, mid-exercise), or simply the next time they open it.
    The "Hibi just got an update" bar only shows for a must-have fix: version.json "must" (from build/MUST_UPDATE) newer than this page. */
-(function(){ const BUILD="20261219174137"; let hiddenAt=0, shown=false;
+(function(){ const BUILD="20261219175007"; let hiddenAt=0, shown=false;
   const busy=()=>!!(window.__csBusy&&window.__csBusy());
   async function latest(){ try{ const r=await fetch("version.json?t="+Date.now(),{cache:"no-store"}); if(!r.ok) return null; return await r.json(); }catch(e){ return null; } }
   function offer(){ if(shown) return; shown=true; const b=document.createElement("div"); b.className="cs-upd"; b.setAttribute("role","status");
@@ -2280,8 +2280,8 @@ document.addEventListener("click",e=>{ const b=e.target.closest("[data-ppet]"); 
   setTimeout(go,800); window.addEventListener("hashchange",()=>setTimeout(back,80));
   const t=document.getElementById("psTitle"); if(t) try{ new MutationObserver(back).observe(t,{childList:true,subtree:true,characterData:true}); }catch(e){}
 })();
-</script><script src="js/h-9f51e38f10b6.js"></script><script src="js/h-58a25939c80e.js"></script>
-<script type="module" src="m-8d3d500535ee.js"></script>
+</script><script src="js/h-9f51e38f10b6.js"></script><script src="js/h-ee604c4685ff.js"></script>
+<script type="module" src="m-b48992b2bea8.js"></script>
 <script>
 /* live board: which cards get "+ My notebook" */
 (function(){

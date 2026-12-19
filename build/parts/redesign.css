@@ -1636,3 +1636,26 @@ html.rd .pr-tile.nt-feat .nt-feat-d{flex-basis:100%;font-size:15px;line-height:1
 html.rd .pr-tile.nt-feat .pr-sub{grid-area:s;font:700 12px var(--mono);text-transform:uppercase;color:inherit;opacity:.8;margin-top:6px}
 html.rd .pr-tile.nt-feat .pr-newb{background:var(--ink);color:var(--pop)}
 @media (max-width:520px){html.rd .pr-tile.nt-feat{grid-template-columns:1fr;grid-template-areas:"i" "t" "s";padding:16px}html.rd .pr-tile.nt-feat .pr-ico{font-size:36px}}
+/* Sound natural as a full module (Dec 19 2026): parts, lessons, today's review, listen mode */
+html.rd #natArea details.nt-how summary{cursor:pointer;list-style:none}html.rd #natArea details.nt-how summary::before{content:"▸ ";font-family:var(--mono)}html.rd #natArea details.nt-how[open] summary::before{content:"▾ "}
+html.rd #natArea .nt-how p{margin:6px 0 0;font-size:13px;color:var(--muted)}
+html.rd #natArea .nt-today{display:flex;justify-content:space-between;align-items:center;width:100%;box-sizing:border-box;background:var(--pop);color:var(--pop-ink);border:2px solid var(--ink);box-shadow:4px 5px 0 var(--ink);padding:14px 16px;margin:0 0 18px;font:700 15px var(--mono);text-transform:uppercase;cursor:pointer;border-radius:0}
+html.rd #natArea .nt-part{margin:0 0 22px}
+html.rd #natArea .nt-ph{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;padding:0 0 8px;margin:0 0 12px}
+html.rd #natArea .nt-ph .nt-k{flex-basis:100%}
+html.rd #natArea .nt-ph b{font:700 24px var(--display)}
+html.rd #natArea .nt-ph .nt-bar{flex-basis:100%}
+html.rd #natArea .nt-badge{font:700 12px var(--mono);background:var(--ink);color:var(--pop);padding:3px 8px}
+html.rd #natArea .nt-bar{display:block;height:6px;background:var(--surface-2,rgba(0,0,0,.08));border:1px solid var(--rule);margin-top:6px}
+html.rd #natArea .nt-bar i{display:block;height:100%;background:var(--pop)}
+html.rd #natArea .nt-li{flex:1}
+html.rd #natArea .nt-lb{display:flex;flex-direction:column;gap:8px}
+html.rd #natArea .nt-lesson b{font-size:18px}
+html.rd #natArea .nt-big-play{display:block;width:100%;background:var(--ink);color:var(--bg);border:1.5px solid var(--ink);font:700 14px var(--mono);text-transform:uppercase;padding:14px;margin:4px 0 12px;cursor:pointer;border-radius:0}
+html.rd #natArea .nt-opts{display:flex;flex-direction:column;gap:8px;margin:0 0 10px}
+html.rd #natArea .nt-opts button{text-align:left;font-size:17px;padding:12px 14px;border:1.5px solid var(--ink);background:var(--surface);color:var(--ink);cursor:pointer;border-radius:0}
+html.rd #natArea .nt-opts .nt-right{background:#2f8f4e;border-color:#2f8f4e;color:#fff}
+html.rd #natArea .nt-opts .nt-wrong{border-color:#D9442B;color:#D9442B;text-decoration:line-through}
+html.rd #natArea .nt-opts .nt-dim{opacity:.45}
+html.rd #natArea .nt-verdict{font-weight:700;margin:4px 0 8px}
+@media (max-width:520px){html.rd #natArea .nt-lb{flex-direction:row}html.rd #natArea .nt-lb button{flex:1}}
