@@ -142,6 +142,47 @@ async function aiGenerate(env, prompt) {
   }
   throw new Error("AI " + errs.join(" | "));
 }
+/* Gemini voice (Dec 19 2026, Noa: the Sound natural audio sounded robotic: the browser's own Gemini voice call wasn't working, so the phone voice played).
+   Same routes as aiGenerate, with audio out. Clips are cached by Cloudflare for 30 days (same text + style = same file). */
+const TTS_MODELS = ["gemini-2.5-flash-preview-tts", "gemini-3.1-flash-tts-preview", "gemini-2.5-flash-tts", "gemini-2.5-pro-preview-tts"];
+const TTS_STYLE = { natural: "Say this exactly as it is written, the way an American says it in a relaxed, everyday conversation, at normal native speed (not slow, not careful). Pronounce the reduced forms exactly as spelled: ",
+  slow: "Say clearly and naturally, in a friendly American English voice, at a slightly slow pace for an English learner: " };
+async function ttsGenerate(env, text, style) {
+  const body = JSON.stringify({ contents: [{ role: "user", parts: [{ text: (TTS_STYLE[style] || TTS_STYLE.slow) + String(text).slice(0, 400) }] }],
+    generationConfig: { responseModalities: ["AUDIO"], speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: "Kore" } } } } });
+  const proj = JSON.parse(env.FIREBASE_SERVICE_ACCOUNT).project_id, errs = [], routes = [];
+  if (Date.now() > aiNoVertex) routes.push(["vertex", async (m) => fetch(`https://aiplatform.googleapis.com/v1/projects/${proj}/locations/global/publishers/google/models/${m}:generateContent`, { method: "POST", headers: { authorization: "Bearer " + (await gTokenAI(env)), "content-type": "application/json" }, body })]);
+  const ac = await appCheckToken(env).catch(() => "");
+  const fbh = { "x-goog-api-key": env.FIREBASE_API_KEY, "content-type": "application/json" }; if (ac) fbh["X-Firebase-AppCheck"] = ac;
+  routes.push(["fb-paid", async (m) => fetch(`https://firebasevertexai.googleapis.com/v1beta/projects/${proj}/locations/global/publishers/google/models/${m}:generateContent`, { method: "POST", headers: fbh, body })]);
+  routes.push(["fb-free", async (m) => fetch(`https://firebasevertexai.googleapis.com/v1beta/projects/${proj}/models/${m}:generateContent`, { method: "POST", headers: fbh, body })]);
+  for (const [via, call] of routes) {
+    for (const m of TTS_MODELS) {
+      const r = await call(m); const d = await r.json().catch(() => ({}));
+      const p = r.ok && ((((d.candidates || [])[0] || {}).content || {}).parts || []).find((x) => x.inlineData && x.inlineData.data);
+      if (p) return { data: p.inlineData.data, mime: p.inlineData.mimeType || "", model: m, via };
+      errs.push(via + " " + m + " " + r.status + " " + ((d.error && d.error.message) || (r.ok ? "no audio" : "")).slice(0, 80));
+      if (r.status === 401 || r.status === 403) { if (via === "vertex") aiNoVertex = Date.now() + 600000; break; }
+    }
+  }
+  throw new Error("TTS " + errs.join(" | "));
+}
+const ttsHits = new Map();
+async function ttsRoute(env, req, ctx) {
+  const who = await whoIs(env, req); if (!who) return json({ error: "Sign in first" }, 401, req);
+  const b = await req.json().catch(() => ({})); const text = String(b.text || "").trim().slice(0, 400), style = b.style === "natural" ? "natural" : "slow";
+  if (!text) return json({ error: "no text" }, 400, req);
+  const key = new Request("https://hibi-tts.cache/" + style + "/" + encodeURIComponent(text.toLowerCase()));
+  const hit = await caches.default.match(key); if (hit) { const d = await hit.json(); return json(d, 200, req); }
+  const now = Date.now(), h = (ttsHits.get(who.uid) || []).filter((t) => now - t < 60000); if (h.length >= 30) return json({ error: "rate_limited" }, 429, req);
+  h.push(now); ttsHits.set(who.uid, h);
+  try {
+    const r = await ttsGenerate(env, text, style), out = { data: r.data, mime: r.mime };
+    const put = caches.default.put(key, new Response(JSON.stringify(out), { headers: { "content-type": "application/json", "cache-control": "public, max-age=2592000" } }));
+    if (ctx && ctx.waitUntil) ctx.waitUntil(put); else await put;
+    return json(out, 200, req);
+  } catch (e) { return json({ error: String(e.message).replace(/projects\/[^\s/'"]+/g, "projects/…").slice(0, 300) }, 502, req); }
+}
 const aiHits = new Map();   // a few calls a minute per member (per Cloudflare copy; enough to stop runaway loops)
 async function aiRoute(env, req) {
   const who = await whoIs(env, req); if (!who) return json({ error: "Sign in first" }, 401, req);
@@ -1491,6 +1532,8 @@ export default {
         case "/api/end-trials": return json(await once(env, "endtrials", 60) || await endTrials(env), 200, req);
         case "/api/promos": { const c = plain(await fs(env, "GET", "billingConfig/promos")) || {}; return json(JSON.parse(c.list || "[]").map((p) => ({ until: p.until, then: p.then, done: p.done || null })), 200, req); }   // no names (the deploy log is public)   // only counts, no names (the deploy log is public)   // only counts, no names (the deploy log is public)   // refreshes the club playlist list now (public videos only, no personal data)
         case "/api/ai": return req.method === "POST" ? await aiRoute(env, req) : json({ error: "POST only" }, 405, req);
+        case "/api/tts": return req.method === "POST" ? await ttsRoute(env, req, null) : json({ error: "POST only" }, 405, req);
+        case "/api/tts-check": { if (Date.now() - (globalThis.__ttsChk || 0) < 60000) return json({ error: "once a minute" }, 429, req); globalThis.__ttsChk = Date.now(); try { const r = await ttsGenerate(env, "What are you gonna do?", "natural"); return json({ ok: !!r.data, model: r.model, via: r.via, bytes: r.data.length, mime: r.mime }, 200, req); } catch (e) { return json({ ok: false, error: String(e.message).replace(/projects\/[^\s/'"]+/g, "projects/…").slice(0, 600) }, 200, req); } }   // deploy log: is the voice route working? (fixed text)
         case "/api/ai-check": { try { const r = await aiGenerate(env, "Reply with the single word OK."); return json({ ok: /ok/i.test(r.text), model: r.model, via: r.via }, 200, req); } catch (e) { return json({ ok: false, error: String(e.message).replace(/projects\/[^\s/'"]+/g, "projects/…").slice(0, 400) }, 200, req); } }   // deploy log: is the AI route working? (fixed prompt, no data)
         case "/api/subscribe": return await subscribe(env, req, url);
         case "/api/card-return": return await cardReturn(env, req, url);

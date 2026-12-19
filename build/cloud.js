@@ -757,6 +757,15 @@ let ttsIdx = 0;
 const TTS_STYLE = { natural: "Say this exactly as it is written, the way an American says it in a relaxed, everyday conversation, at normal native speed (not slow, not careful). Pronounce the reduced forms exactly as spelled: " };
 async function ttsOnce(text, style) {
   let last; aiCount("ai-voice");
+  /* Dec 19 2026: the pay helper's Gemini voice first (cached for everyone, works when the browser's own Gemini call doesn't) */
+  if (auth.currentUser && !window.__csNoHelperTTS) {
+    try {
+      const r = await fetch("https://hibi-pay.learnwithnoa.workers.dev/api/tts", { method: "POST", headers: { "content-type": "application/json", authorization: "Bearer " + await auth.currentUser.getIdToken() }, body: JSON.stringify({ text, style: style || "slow" }) });
+      const d = await r.json().catch(() => ({}));
+      if (r.ok && d.data) { aiCount("tts-helper"); return { data: d.data, mime: d.mime || "" }; }
+      aiCount("ttsh" + r.status); if (r.status === 502) window.__csNoHelperTTS = true;
+    } catch (e) { aiCount("ttsh-x"); }
+  }
   for (let i = ttsIdx; i < TTS_MODELS.length; i++) {
     try {
       const m = getGenerativeModel(ai, { model: TTS_MODELS[i], generationConfig: { responseModalities: ["AUDIO"], speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: "Kore" } } } } });

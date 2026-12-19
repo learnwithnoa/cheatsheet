@@ -43,10 +43,13 @@
   function local(text,rate,btn){ try{ if(window.csSpeak){ window.csSpeak(text,{rate,onend:()=>btn&&btn.classList.remove("playing")}); return; }
     const u=new SpeechSynthesisUtterance(text); u.lang="en-US"; u.rate=rate; u.onend=u.onerror=()=>btn&&btn.classList.remove("playing"); speechSynthesis.speak(u); }catch(e){ btn&&btn.classList.remove("playing"); } }
   function natural(text,btn){ stop(); const id=++sid; btn&&btn.classList.add("playing"); ctx(); window.csUnlockAudio&&window.csUnlockAudio(false);
-    if(typeof window.__csTTS!=="function"){ local(text,1,btn); return; }
-    clip(text).then(r=>{ if(id!==sid) return; const a=ctx(); if(!a) throw new Error("no audio"); const s=a.createBufferSource(); s.buffer=toBuffer(r); s.connect(a.destination);
+    const fell=()=>{ if(natural.told) return; natural.told=1; try{ window.toast&&window.toast("The AI voice isn't available right now, so this is your device's voice. Try again in a bit."); }catch(e){} };
+    if(typeof window.__csTTS!=="function"){ local(text,1,btn); fell(); return; }
+    clip(text).then(r=>{ const a=ctx(); if(!a) throw new Error("no audio");
+        return /l16|pcm/i.test(r.mime||"l16")?toBuffer(r):a.decodeAudioData(Uint8Array.from(atob(r.data),ch=>ch.charCodeAt(0)).buffer); })
+      .then(buf=>{ if(id!==sid) return; const a=ctx(); const s=a.createBufferSource(); s.buffer=buf; s.connect(a.destination);
       s.onended=()=>{ if(src===s) src=null; btn&&btn.classList.remove("playing"); }; src=s; s.start(); })
-      .catch(()=>{ if(id===sid) local(text,1,btn); }); }
+      .catch(()=>{ if(id===sid){ local(text,1,btn); fell(); } }); }
   function prefetch(c){ try{ if(typeof window.__csTTS==="function"&&c) clip(c.n).catch(()=>{}); }catch(e){} }
 
   /* ---------- progress ---------- */
