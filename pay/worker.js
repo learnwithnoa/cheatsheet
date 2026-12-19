@@ -171,7 +171,7 @@ async function ttsGenerate(env, text, style, how, voice) {
 const ttsHits = new Map();
 async function ttsRoute(env, req, ctx) {
   const who = await whoIs(env, req); if (!who) return json({ error: "Sign in first" }, 401, req);
-  const b = await req.json().catch(() => ({})); const text = String(b.text || "").trim().slice(0, 400), style = b.style === "natural" ? "natural" : "slow", how = /^[a-z ,'-]{0,90}$/i.test(String(b.how || "")) ? String(b.how || "").trim() : "", voice = b.voice === "m" ? "m" : "f";
+  const b = await req.json().catch(() => ({})); const text = String(b.text || "").trim().slice(0, 400), style = b.style === "natural" ? "natural" : "slow", how = /^[a-z ,'-]{0,90}$/i.test(String(b.how || "")) ? String(b.how || "").trim() : "", voice = b.voice === "f" ? "f" : "m";   // Puck everywhere since Dec 19 2026 (Noa)
   if (!text) return json({ error: "no text" }, 400, req);
   const key = new Request("https://hibi-tts.cache/" + style + (voice === "m" ? "-m" : "") + "/" + encodeURIComponent(how) + "/" + encodeURIComponent(text.toLowerCase()));
   const hit = await caches.default.match(key); if (hit) { const d = await hit.json(); return json(d, 200, req); }

@@ -58,10 +58,10 @@ location.replace("bienvenida.html"+location.search);}catch(e){}})();</script>
   const f0=window.fetch; window.fetch=function(u,o){ const url=String(u&&u.url||u||""); if(/workers\.dev\/api\//.test(url)&&!/\/api\/(my-price|world-reacts)\b/.test(url)){ try{ window.__csVaNo&&window.__csVaNo(); }catch(e){} return Promise.reject(new Error("View as: nothing is saved")); } return f0.apply(this,arguments); };
 }catch(e){} })();
 </script>
-<script src="ios-sound.js?v=2"></script>
+<script src="ios-sound.js?v=3"></script>
 <link rel="stylesheet" href="comfort.css?v=23">
 <script>(function(){try{var s=JSON.parse(localStorage.getItem("ncs-comfort")||"{}"),r=document.documentElement;if(s.size)r.style.setProperty("--cs-zoom",s.size);if(s.calm)r.classList.add("cs-calm");if(s.space)r.classList.add("cs-space");if(s.focus)r.classList.add("cs-focus");if(s.inshort===false)r.classList.add("cs-no-inshort");if(s.read===false)r.classList.add("cs-no-read");if(s.font&&s.font!=="default")r.classList.add("cs-font-"+s.font);}catch(e){}})();</script>
-<script src="comfort.js?v=36" defer></script>
+<script src="comfort.js?v=37" defer></script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=3">
 <meta name="theme-color" content="#1D4ED8">
@@ -1675,7 +1675,7 @@ document.addEventListener("click",e=>{ const a=e.target.closest("a.brand"); if(!
    Dec 13 2026 (Noa): fewer interruptions. Normal updates never show a bar: Hibi refreshes quietly when the person comes back
    to it after 60+ minutes away and isn't busy (typing, mid-exercise), or simply the next time they open it.
    The "Hibi just got an update" bar only shows for a must-have fix: version.json "must" (from build/MUST_UPDATE) newer than this page. */
-(function(){ const BUILD="20261219192409"; let hiddenAt=0, shown=false;
+(function(){ const BUILD="20261219193048"; let hiddenAt=0, shown=false;
   const busy=()=>!!(window.__csBusy&&window.__csBusy());
   async function latest(){ try{ const r=await fetch("version.json?t="+Date.now(),{cache:"no-store"}); if(!r.ok) return null; return await r.json(); }catch(e){ return null; } }
   function offer(){ if(shown) return; shown=true; const b=document.createElement("div"); b.className="cs-upd"; b.setAttribute("role","status");
@@ -2281,7 +2281,7 @@ document.addEventListener("click",e=>{ const b=e.target.closest("[data-ppet]"); 
   const t=document.getElementById("psTitle"); if(t) try{ new MutationObserver(back).observe(t,{childList:true,subtree:true,characterData:true}); }catch(e){}
 })();
 </script><script src="js/h-9f51e38f10b6.js"></script><script src="js/h-2a7daf7d4556.js"></script>
-<script type="module" src="m-a8f1864f551f.js"></script>
+<script type="module" src="m-034529831030.js"></script>
 <script>
 /* live board: which cards get "+ My notebook" */
 (function(){

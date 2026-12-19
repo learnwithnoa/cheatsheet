@@ -40,7 +40,7 @@
   }
   function dbGet(k) { return idb().then(function (d) { return d ? new Promise(function (res) { try { var q = d.transaction("clips").objectStore("clips").get(k); q.onsuccess = function () { res(q.result || null); }; q.onerror = function () { res(null); }; } catch (e) { res(null); } }) : null; }); }
   function dbPut(k, v) { idb().then(function (d) { try { if (d) d.transaction("clips", "readwrite").objectStore("clips").put(v, k); } catch (e) {} }); }
-  var key = function (t) { return "kore|" + String(t).trim().toLowerCase(); };
+  var key = function (t) { return "puck|" + String(t).trim().toLowerCase(); };
   function clip(text) {
     var k = key(text);
     if (mem[k]) return mem[k];
@@ -58,7 +58,7 @@
     return b;
   }
   window.csVoice = {
-    active: function () { return ios && !off && typeof window.__csTTS === "function"; },
+    active: function () { return !off && typeof window.__csTTS === "function"; },   /* every device since Dec 19 2026 (Noa: Gemini "Puck" voice everywhere) */
     prefetch: function (text) { if (this.active() && text) clip(text).catch(function () {}); },
     stop: function () { sid++; if (src) { try { src.onended = null; src.stop(); } catch (e) {} src = null; } },
     speak: function (text) {

@@ -33,10 +33,10 @@
   const f0=window.fetch; window.fetch=function(u,o){ const url=String(u&&u.url||u||""); if(/workers\.dev\/api\//.test(url)&&!/\/api\/(my-price|world-reacts)\b/.test(url)){ try{ window.__csVaNo&&window.__csVaNo(); }catch(e){} return Promise.reject(new Error("View as: nothing is saved")); } return f0.apply(this,arguments); };
 }catch(e){} })();
 </script>
-<script src="ios-sound.js?v=2"></script>
+<script src="ios-sound.js?v=3"></script>
 <link rel="stylesheet" href="comfort.css?v=23">
 <script>(function(){try{var s=JSON.parse(localStorage.getItem("ncs-comfort")||"{}"),r=document.documentElement;if(s.size)r.style.setProperty("--cs-zoom",s.size);if(s.calm)r.classList.add("cs-calm");if(s.space)r.classList.add("cs-space");if(s.focus)r.classList.add("cs-focus");if(s.inshort===false)r.classList.add("cs-no-inshort");if(s.read===false)r.classList.add("cs-no-read");if(s.font&&s.font!=="default")r.classList.add("cs-font-"+s.font);}catch(e){}})();</script>
-<script src="comfort.js?v=36" defer></script>
+<script src="comfort.js?v=37" defer></script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=3">
 <meta name="theme-color" content="#1D4ED8">

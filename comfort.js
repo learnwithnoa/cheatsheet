@@ -228,12 +228,12 @@
     if (window.csUnlockAudio) window.csUnlockAudio(false);
     o = o || {};
     if (!text) { o.onend && o.onend(); return false; }
-    /* iPhone: the built-in voice is muted in silent mode, so use the Gemini voice (played like music) */
+    /* the Gemini voice ("Puck") on every device; on iPhone it also plays in silent mode (played like music). Falls back to the built-in voice */
     if (window.csVoice && window.csVoice.active()) {
       const id = ++speakId;
       try { if (canSpeak) speechSynthesis.cancel(); } catch (e) {}
       window.csVoice.speak(text).then(r => { if (id === speakId && r !== "stopped") o.onend && o.onend(); })
-        .catch(err => { console.warn("Gemini voice failed, using the built-in voice", err); if (id !== speakId) return; silentTip(); speakNative(text, o, id); });
+        .catch(err => { console.warn("Gemini voice failed, using the built-in voice", err); if (id !== speakId) return; if (/iPhone|iPad|iPod/i.test(navigator.userAgent || "")) silentTip(); speakNative(text, o, id); });
       return true;
     }
     if (!canSpeak) { o.onend && o.onend(); return false; }

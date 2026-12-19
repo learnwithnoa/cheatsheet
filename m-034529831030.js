@@ -769,7 +769,7 @@ async function ttsOnce(text, style, how, voice) {
   }
   for (let i = ttsIdx; i < TTS_MODELS.length; i++) {
     try {
-      const m = getGenerativeModel(ai, { model: TTS_MODELS[i], generationConfig: { responseModalities: ["AUDIO"], speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: voice === "m" ? "Puck" : "Kore" } } } } });
+      const m = getGenerativeModel(ai, { model: TTS_MODELS[i], generationConfig: { responseModalities: ["AUDIO"], speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: voice === "f" ? "Kore" : "Puck" } } } } });
       const r = await m.generateContent((TTS_STYLE[style] || "Say clearly and naturally, in a friendly American English voice, at a slightly slow pace for an English learner: ") + text);
       const parts = r.response.inlineDataParts ? r.response.inlineDataParts() : [];
       const d = parts && parts[0] && parts[0].inlineData;
