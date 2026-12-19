@@ -35,22 +35,22 @@
   function idb(){ if(db) return db; db=new Promise(res=>{ try{ const r=indexedDB.open("cs-voice",1); r.onupgradeneeded=()=>r.result.createObjectStore("clips"); r.onsuccess=()=>res(r.result); r.onerror=()=>res(null); }catch(e){ res(null); } }); return db; }
   const dbGet=k=>idb().then(d=>d?new Promise(res=>{ try{ const q=d.transaction("clips").objectStore("clips").get(k); q.onsuccess=()=>res(q.result||null); q.onerror=()=>res(null); }catch(e){ res(null); } }):null);
   const dbPut=(k,v)=>idb().then(d=>{ try{ if(d) d.transaction("clips","readwrite").objectStore("clips").put(v,k); }catch(e){} });
-  function clip(text){ const k="kore|nat|"+text.trim().toLowerCase(); if(mem[k]) return mem[k];
-    mem[k]=dbGet(k).then(hit=>hit||window.__csTTS(text,"natural").then(r=>{ dbPut(k,r); return r; })).catch(e=>{ delete mem[k]; throw e; }); return mem[k]; }
+  function clip(text,style){ style=style||"natural"; const k="kore|"+(style==="natural"?"nat":"slow2")+"|"+text.trim().toLowerCase(); if(mem[k]) return mem[k];
+    mem[k]=dbGet(k).then(hit=>hit||window.__csTTS(text,style).then(r=>{ dbPut(k,r); return r; })).catch(e=>{ delete mem[k]; throw e; }); return mem[k]; }
   function toBuffer(r){ const bin=atob(r.data), n=bin.length>>1, m=/rate=(\d+)/.exec(r.mime||""), b=vac.createBuffer(1,n,m?+m[1]:24000), ch=b.getChannelData(0);
     for(let i=0;i<n;i++){ let v=(bin.charCodeAt(2*i+1)<<8)|bin.charCodeAt(2*i); if(v>=32768) v-=65536; ch[i]=v/32768; } return b; }
   function stop(){ sid++; if(src){ try{ src.onended=null; src.stop(); }catch(e){} src=null; } try{ speechSynthesis.cancel(); }catch(e){} document.querySelectorAll("#natArea .nt-play.playing").forEach(x=>x.classList.remove("playing")); }
   function local(text,rate,btn){ try{ if(window.csSpeak){ window.csSpeak(text,{rate,onend:()=>btn&&btn.classList.remove("playing")}); return; }
     const u=new SpeechSynthesisUtterance(text); u.lang="en-US"; u.rate=rate; u.onend=u.onerror=()=>btn&&btn.classList.remove("playing"); speechSynthesis.speak(u); }catch(e){ btn&&btn.classList.remove("playing"); } }
-  function natural(text,btn){ stop(); const id=++sid; btn&&btn.classList.add("playing"); ctx(); window.csUnlockAudio&&window.csUnlockAudio(false);
+  function natural(text,btn,style){ style=style||"natural"; const rate=style==="natural"?1:.75; stop(); const id=++sid; btn&&btn.classList.add("playing"); ctx(); window.csUnlockAudio&&window.csUnlockAudio(false);
     const fell=()=>{ if(natural.told) return; natural.told=1; try{ window.toast&&window.toast("The AI voice isn't available right now, so this is your device's voice. Try again in a bit."); }catch(e){} };
-    if(typeof window.__csTTS!=="function"){ local(text,1,btn); fell(); return; }
-    clip(text).then(r=>{ const a=ctx(); if(!a) throw new Error("no audio");
+    if(typeof window.__csTTS!=="function"){ local(text,rate,btn); fell(); return; }
+    clip(text,style).then(r=>{ const a=ctx(); if(!a) throw new Error("no audio");
         return /l16|pcm/i.test(r.mime||"l16")?toBuffer(r):a.decodeAudioData(Uint8Array.from(atob(r.data),ch=>ch.charCodeAt(0)).buffer); })
       .then(buf=>{ if(id!==sid) return; const a=ctx(); const s=a.createBufferSource(); s.buffer=buf; s.connect(a.destination);
       s.onended=()=>{ if(src===s) src=null; btn&&btn.classList.remove("playing"); }; src=s; s.start(); })
-      .catch(()=>{ if(id===sid){ local(text,1,btn); fell(); } }); }
-  function prefetch(c){ try{ if(typeof window.__csTTS==="function"&&c) clip(c.n).catch(()=>{}); }catch(e){} }
+      .catch(()=>{ if(id===sid){ local(text,rate,btn); fell(); } }); }
+  function prefetch(c){ try{ if(typeof window.__csTTS==="function"&&c) { clip(c.n).catch(()=>{}); clip(c.w,"slow").catch(()=>{}); } }catch(e){} }
 
   /* ---------- progress ---------- */
   const stat=ls=>{ const S=get(), now=Date.now(); let learned=0, due=0, fresh=0;
@@ -89,7 +89,7 @@
     if(t.hasAttribute("data-ntreveal")){ shown=true; return card(); }
     const c=queue[pos]; if(!c) return;
     if(t.dataset.ntplay==="n") return natural(c.n,t);
-    if(t.dataset.ntplay==="w"){ stop(); t.classList.add("playing"); window.csUnlockAudio&&window.csUnlockAudio(false); return local(c.w,.75,t); }
+    if(t.dataset.ntplay==="w") return natural(c.w,t,"slow");
     if(t.dataset.ntrate){ rate(c,t.dataset.ntrate); pos++; shown=false; card(); } });
   document.addEventListener("click",e=>{ if(e.target.closest&&e.target.closest('[data-pr="natural"]')) setTimeout(()=>{ if(!lesson) home(); },0); });
   document.addEventListener("keydown",e=>{ const box=area(); if(!box||!box.offsetParent||/INPUT|TEXTAREA/.test((document.activeElement||{}).tagName||"")) return;
