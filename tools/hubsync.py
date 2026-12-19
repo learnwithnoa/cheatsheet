@@ -1452,12 +1452,22 @@ def main():
         m = get_doc(tok, tu, "t-hubmeta") or {}
         club = set(m.get("clubUids") or [])
         accts = [x for x in get_accounts(tok) if x["uid"] in club and x["uid"] != tu]
+        # Noa's club list (full names + emails): a Zoom name that matches a list name exactly is linked by email,
+        # so members whose Hibi account has a nickname (e.g. "Vale Voyage") still count
+        by_mail = {(x.get("email") or "").strip().lower(): x for x in accts if x.get("email")}
+        list_hit = {}
+        for mm in ((m.get("club") or {}).get("members") or []):
+            ln, le = norm_name(mm.get("name", "")), (mm.get("email") or "").strip().lower()
+            if ln and le in by_mail:
+                list_hit.setdefault(ln, []).append(by_mail[le])
         matched, unmatched = [], []
         for raw_name in names:
             n = norm_name(raw_name)
             if not n:
                 continue
             hit = [x for x in accts if norm_name(x.get("name", "")) == n]
+            if not hit and len(list_hit.get(n, [])) == 1:
+                hit = list_hit[n]
             if not hit:
                 parts = n.split()
                 hit = [x for x in accts if norm_name(x.get("name", "")).split()[:1] == parts[:1]]
