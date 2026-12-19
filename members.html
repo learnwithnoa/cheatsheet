@@ -627,7 +627,25 @@ function renderUsage() {
     ${any ? `<p class="hint" style="margin:6px 0 10px">${active} of ${students.length} students used it in the last ${usageDays} days. Counting started on November 6, 2026.</p>
     <table class="pstbl" style="max-width:640px"><thead><tr><td><b>What</b></td><td><b>Times</b></td><td><b>Students</b></td></tr></thead><tbody>${rows.map(r => `<tr><td>${r.l}</td><td>${r.tot}</td><td>${r.who}</td></tr>`).join("")}</tbody></table>
     ${(() => { const a = per.reduce((t, x) => t + (x.u.ai | 0) + (x.u["ai-voice"] | 0), 0), lim = per.reduce((t, x) => t + (x.u["ai-limit"] | 0), 0); return a ? `<p class="hint" style="margin:10px 0 0"><b>AI:</b> ${a} requests in ${usageDays} days (about ${Math.round(a / usageDays)} a day).${lim ? ` ⚠️ ${lim} hit the free limit: if this keeps happening, it's time to look at the Blaze plan.` : " No limit problems. 👍"}</p>` : ""; })()}
-    ${topPages.length ? `<p class="hint" style="margin:10px 0 0"><b>Most opened pages:</b> ${topPages.map(([k, v]) => esc(k) + " (" + v + ")").join(" · ")}</p>` : ""}` : `<p class="hint" style="margin:6px 0 0">No data yet. Counting started on November 6, 2026, so give it a few days.</p>`}`;
+    ${topPages.length ? `<p class="hint" style="margin:10px 0 0"><b>Most opened pages:</b> ${topPages.map(([k, v]) => esc(k) + " (" + v + ")").join(" · ")}</p>` : ""}
+    ${clicksHtml(per)}` : `<p class="hint" style="margin:6px 0 0">No data yet. Counting started on November 6, 2026, so give it a few days.</p>`}`;
+}
+/* Dec 19 2026 (Noa): what members click (usage.js CLICKS), to decide what to keep, move or remove. Counting started Dec 19, 2026. Members aren't told. */
+const USE_C = { "c:stuck": "🆘 I'm stuck (Home)", "c:ticket-home": "🎫 Boarding pass on Home", "c:ticket-club": "🎫 Next-class pass on Club", "c:buddy-note": "🐾 \"Say hi to your buddy\" (Home)",
+  "c:thought-love": "💛 I like this (Thought for today)", "c:thought": "🖼️ Thought for today picture", "c:movie": "🎬 Movie Night card", "c:santa": "🎅 Secret Santa card", "c:arrange": "✏️ Arrange Home",
+  "c:home-club": "🌼 This week in the club (Home card)", "c:word-day": "📖 Word of the day", "c:world": "🌍 Around the world", "c:review": "🔁 Words to review", "c:duels": "⚔️ Duels card", "c:stoic": "🏛️ Daily Stoic",
+  "c:recording": "🎬 Opened a club recording", "c:stage-start": "▶️ Started a practice stage", "b:go": "🐾 Buddy: go to a page", "b:feed": "🍪 Fed the buddy", "b:pet": "✋ Petted the buddy", "b:open": "🏠 Opened the buddy's home",
+  "b:min": "🐾 Tucked the buddy away", "b:adopt": "🥚 Looked at the egg", "b:later": "🥚 Egg: later", "b:duels": "⚔️ Buddy: see duels" };
+const PG_N = { notes: "Home", quiz: "Practice", club: "Club", coaching: "My coaching", notebook: "Weekly summaries", classnotes: "My class notes", words: "My notebook", park: "Buddy park", stuck: "I'm stuck page", translate: "Translator", changelog: "What's new" };
+function clicksHtml(per) {
+  const tot = {}, who = {};
+  per.forEach(x => Object.entries(x.u).forEach(([k, v]) => { if (!/^(c|b|pr|club|m|p):/.test(k)) return; tot[k] = (tot[k] | 0) + (v | 0); who[k] = (who[k] | 0) + 1; }));
+  const lab = k => USE_C[k] || (k.startsWith("pr:") ? "🎯 Practice: " + k.slice(3) : k.startsWith("club:") ? "🌼 Club tab: " + k.slice(5) : k.startsWith("m:") ? "🧩 " + ((MODT[k.slice(2)] || {}).name || k.slice(2)) + " (rounds)" : k.startsWith("p:") ? "📄 Opened " + (PG_N[k.slice(2)] || k.slice(2)) : k.startsWith("b:") ? "🐾 Buddy: " + k.slice(2) : k);
+  const grp = [["What they click", k => /^(c|b|club):/.test(k)], ["Practice", k => /^(pr|m):/.test(k)], ["Pages opened", k => k.startsWith("p:")]];
+  const rows = f => Object.keys(tot).filter(f).sort((a, b) => who[b] - who[a] || tot[b] - tot[a]);
+  if (!Object.keys(tot).length) return "";
+  return `<h3 style="margin:18px 0 4px">👆 What members click</h3><p class="hint" style="margin:0 0 8px">Sorted by how many people used it. Click counting started on December 19, 2026, so give it 2–3 weeks before deciding what to remove.</p>` +
+    grp.map(([t, f]) => { const r = rows(f); return r.length ? `<p style="margin:12px 0 4px"><b>${t}</b></p><table class="pstbl" style="max-width:640px"><thead><tr><td><b>What</b></td><td><b>People</b></td><td><b>Times</b></td></tr></thead><tbody>${r.map(k => `<tr><td>${esc(lab(k))}</td><td>${who[k]}</td><td>${tot[k]}</td></tr>`).join("")}</tbody></table>` : ""; }).join("");
 }
 document.addEventListener("click", e => { const b = e.target.closest("[data-ud]"); if (!b) return; usageDays = +b.dataset.ud; renderUsage(); });
 /* ---------- 🎧 who listens to the club podcast (Dec 10 2026, only Noa sees this; members aren't told) ----------

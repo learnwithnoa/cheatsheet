@@ -89,6 +89,9 @@ Noa (he/him, spelled "Noa") is an English coach in Chile. He isn't a developer: 
   014 writes each member's own `ncs-podlog` {episodeId:{first,last,plays,sec real seconds played,pct furthest,dur,done,notes,words,skips,speed,opens,home,stars,fb}}
   (never Noa, View as, guest or preview; merged across devices in cloud.js MERGERS). Shown in Hibi members → 📊 Usage → "🎧 Who listens to the podcast" (renderPod in members.html),
   plus ⭐ ratings from clubVotes pr_<id> (those go back to the first episode). Counting started Dec 10 2026.
+- Usage + click stats (Noa, Dec 19 2026: to decide what to keep, move or remove; members are NOT told, not in What's new): each member's `ncs-usage` {day:{key:count}} (build/parts/usage.js; last 35 days; Noa / View as / guest don't count).
+  Keys: p:<page> (since Nov 6), activities (word, flash, gram, ai…), and since Dec 19 2026 clicks: c:* (stuck, ticket-home, ticket-club, world, word-day, movie, santa…; the CLICKS list in usage.js), b:* buddy buttons, pr:* Practice tiles, m:<module> rounds, club:<tab>.
+  Shown in Hibi members → 📊 Usage ("👆 What members click", USE_C labels in members.html). When Noa asks about stats in chat: `hubsync.py usage-stats [days]`. New things worth tracking: add a rule to CLICKS + a label to USE_C.
 - `pod/` — podcast MP3s; `.github/workflows/podcast-audio.yml` converts episodes queued in `pod/queue.txt`.
 
 ## Build

@@ -74,6 +74,7 @@ Usage:
   HUB_PASSWORD=... python3 hubsync.py club-recap <week-monday> '{"recordings":[{"wd":5,"title":"Free Talk Friday","url":"https://zoom.us/rec/share/...","summary":"2-3 lines on what we did"}],
       "notes":"1-2 friendly lines about the class","vocab":[{"w":"word or expression","tr":"Spanish meaning","ex":"example from class"}]}'
       after-class material on that week's club post ("After class": recordings, words members can save). Merges with what's there. No phrases (Noa's rule).
+  HUB_PASSWORD=... python3 hubsync.py usage-stats [days=7]   what members use/click on Hibi (people + times per thing), for Noa's questions about what to keep or remove
   HUB_PASSWORD=... python3 hubsync.py club-attend <week-monday> '["Laura Porcile","Daniel Soto", ...]'   who came to club classes that week (Zoom names);
       builds streaks + badges on members' Hibi profiles. Prints names it couldn't match.
   HUB_PASSWORD=... python3 hubsync.py club-message @/tmp/msg.txt [--dry] [--to "felipe,cris"]   a Hibi message from Noa to every club member (or only the named ones) ({name} = first name); listed in Noa's 🔔
@@ -1451,6 +1452,35 @@ def main():
         uids = club_sync(tok, tu, m, quiet=True)
         r = post["recap"]
         print(json.dumps({"ok": True, "week": week, "recordings": len(r["recordings"]), "words": len(r["vocab"]), "phrases": len(r["phrases"]), "members": len(uids)})); return
+    if cmd == "usage-stats":
+        # usage-stats [days=7]: what all members used on Hibi (same counts as Hibi members → 📊 Usage): {key: {"people", "times"}}, most people first.
+        # Keys: c:* clicks (c:stuck, c:ticket-home…), b:* buddy, pr:* practice tiles, m:<module> rounds, p:<page> pages opened, club:<tab>, plus word/flash/gram/ai…
+        # Page and click counts started Nov 6 / Dec 19, 2026. Each member keeps the last 35 days.
+        days = int(a[1]) if len(a) > 1 else 7
+        cut = datetime.date.today() - datetime.timedelta(days=days - 1)
+        removed = set(((get_doc(tok, tu, "t-hubmeta") or {}).get("removed") or {}).keys())
+        tot, who, active, n = {}, {}, 0, 0
+        for x in get_accounts(tok):
+            if x["uid"] == tu or x["uid"] in removed:
+                continue
+            n += 1
+            try:
+                u = get_doc(tok, x["uid"], "ncs-usage") or {}
+            except SystemExit:
+                continue
+            mine = {}
+            for d, v in u.items():
+                m = re.match(r"^(\d{4})-(\d{1,2})-(\d{1,2})$", str(d))
+                if not m or datetime.date(int(m[1]), int(m[2]), int(m[3])) < cut:
+                    continue
+                for k, c in (v or {}).items():
+                    mine[k] = mine.get(k, 0) + int(c or 0)
+            if mine:
+                active += 1
+            for k, c in mine.items():
+                tot[k] = tot.get(k, 0) + c; who[k] = who.get(k, 0) + 1
+        out = {k: {"people": who[k], "times": tot[k]} for k in sorted(tot, key=lambda k: (-who[k], -tot[k]))}
+        print(json.dumps({"days": days, "members": n, "active": active, "usage": out}, ensure_ascii=False)); return
     if cmd == "club-attend":
         # who came to club classes in a week (from Zoom): builds streaks and badges on members' Hibi profiles
         week = str(a[1])[:10]; wd = datetime.date.fromisoformat(week)
