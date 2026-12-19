@@ -552,7 +552,14 @@ def _merge_vocab(*lists):
     return out[:40]
 def _url(x):
     x = str(x or "").strip()
-    return x if re.match(r"^https://", x) else ""
+    if not re.match(r"^https://", x):
+        return ""
+    # Zoom share/play links always end in "<long id>.<key>"; a link without the ".<key>" part was retyped or cut
+    # and opens "This recording does not exist (3,301)" (Free Talk Friday, Dec 18 2026). Copy share_url exactly from recordings_list.
+    z = re.match(r"^https://[\w.-]*zoom\.us/rec/(share|play)/(.+)$", x)
+    if z and not re.fullmatch(r"[\w-]{20,}\.[\w-]{8,}", z.group(2).split("?")[0]):
+        raise SystemExit("Broken Zoom link (cut or retyped): " + x + "\nCopy the recording's share_url exactly as Zoom's recordings_list returns it (it ends in '.<key>'). Nothing was saved.")
+    return x
 
 
 def clean_report(d):
