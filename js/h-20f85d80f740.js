@@ -6538,7 +6538,7 @@ document.addEventListener("click",e=>{ if(e.target.closest("[data-welcome]")) op
 const CHANGELOG=[
   {id:"2026-1219-natural", big:true, date:"December 19, 2026", title:"🗣️ New: Sound natural", items:[
     ["🗣️","Sound natural","Read a sentence, say it out loud the natural way, then hear how people really say it: <i>What are you going to do?</i> → <b>Whatcha gonna do?</b> It's in Practice → Pronunciation.","quiz"],
-    ["🔁","Comes back when you need it","Rate each card (Missed, Hard, Got it, Easy). The hard ones come back sooner. First lesson: gonna, wanna, gotta.",""]
+    ["🔁","Comes back when you need it","12 lessons in 3 parts (from <i>gonna, wanna, gotta</i> to intonation and fillers), all open. Rate each card and the hard ones come back in <b>Today’s review</b>. 🎧 Listen mode trains your ear.",""]
   ]},
   {id:"2026-1218-phone", date:"December 18, 2026", title:"Smoother on phones", items:[
     ["📱","No more sliding sideways","Home no longer slides left and right on some phones.",""],

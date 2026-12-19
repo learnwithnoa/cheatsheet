@@ -830,7 +830,7 @@ s=open(p,encoding="utf-8").read()
 if 'id:"2026-1219-natural"' not in s:
     s=s.replace(a,a+'''  {id:"2026-1219-natural", big:true, date:"December 19, 2026", title:"🗣️ New: Sound natural", items:[
     ["🗣️","Sound natural","Read a sentence, say it out loud the natural way, then hear how people really say it: <i>What are you going to do?</i> → <b>Whatcha gonna do?</b> It's in Practice → Pronunciation.","quiz"],
-    ["🔁","Comes back when you need it","Rate each card (Missed, Hard, Got it, Easy). The hard ones come back sooner. First lesson: gonna, wanna, gotta.",""]
+    ["🔁","Comes back when you need it","12 lessons in 3 parts (from <i>gonna, wanna, gotta</i> to intonation and fillers), all open. Rate each card and the hard ones come back in <b>Today’s review</b>. 🎧 Listen mode trains your ear.",""]
   ]},
 ''',1)
     open(p,"w",encoding="utf-8").write(s)
