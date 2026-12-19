@@ -1626,3 +1626,4 @@ html.rd #natArea .nt-r-easy{background:var(--ink)!important;color:var(--bg)!impo
 html.rd #natArea .nt-back{background:none;border:0;color:var(--muted);font:12px var(--mono);cursor:pointer;padding:8px 0 0}
 html.rd #natArea .nt-end{text-align:center}html.rd #natArea .nt-end .nt-row{justify-content:center}html.rd #natArea .nt-big{font-size:40px}
 @media (max-width:520px){html.rd #natArea .nt-lesson{flex-direction:column;align-items:stretch}html.rd #natArea .nt-q{font-size:22px}html.rd #natArea .nt-rate{grid-template-columns:repeat(2,1fr)}}
+html.rd #natArea .nt-mean span:last-child{font-size:14px;color:var(--muted)}

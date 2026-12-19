@@ -829,7 +829,7 @@ if 'id:"2026-1218-phone"' not in s:
 s=open(p,encoding="utf-8").read()
 if 'id:"2026-1219-natural"' not in s:
     s=s.replace(a,a+'''  {id:"2026-1219-natural", big:true, date:"December 19, 2026", title:"🗣️ New: Sound natural", items:[
-    ["🗣️","Sound natural","See a sentence in Spanish, say it in English out loud, then hear how people really say it: <i>What are you going to do?</i> → <b>Whatcha gonna do?</b> It's in Practice → Pronunciation.","quiz"],
+    ["🗣️","Sound natural","Read a sentence, say it out loud the natural way, then hear how people really say it: <i>What are you going to do?</i> → <b>Whatcha gonna do?</b> It's in Practice → Pronunciation.","quiz"],
     ["🔁","Comes back when you need it","Rate each card (Missed, Hard, Got it, Easy). The hard ones come back sooner. First lesson: gonna, wanna, gotta.",""]
   ]},
 ''',1)

@@ -1,6 +1,6 @@
 /* Practice → Pronunciation → 🗣️ Sound natural (Noa, Dec 19 2026; idea from a Portuguese course reel).
-   Each card: a Spanish prompt → the member says it in English out loud at normal speed → Reveal shows
-   WRITTEN (how you'd write it) → STEP (what happens first) → NATURAL (how people really say it), with 🔊 the natural version
+   Each card (Noa, Dec 19 2026: start from the English sentence, not Spanish): the written English sentence → the member says it
+   out loud the natural way → Reveal shows STEP (what happens first) → NATURAL (how people really say it), with 🔊 the natural version
    in Hibi's Gemini voice ("natural" style in cloud.js ttsOnce, cached on the device in the cs-voice IndexedDB), 🐢 the written
    version slowly in the phone's own voice, why it works, a watch-out, and Missed / Hard / Got it / Easy.
    Ratings feed spaced repetition in ncs-natsr {cardId:{l 0-5, d due ms, t last}} (synced like every ncs- key; QUIET in cloud.js).
@@ -61,7 +61,7 @@
 
   /* ---------- screens ---------- */
   function home(){ const box=area(); if(!box) return; stop(); lesson=null; sub();
-    box.innerHTML=`<div class="nt-how"><b>How it works</b><ol><li>Read the Spanish.</li><li>Say it in English, <b>out loud</b>, at normal speed.</li><li>Reveal it and 🔊 hear how people really say it.</li><li>Be honest: Missed, Hard, Got it or Easy. Hard ones come back sooner.</li></ol></div>`+
+    box.innerHTML=`<div class="nt-how"><b>How it works</b><ol><li>Read the sentence.</li><li>Say it <b>out loud</b>, fast and relaxed, the way you'd say it to a friend.</li><li>Reveal it and 🔊 hear how people really say it.</li><li>Be honest: Missed, Hard, Got it or Easy. Hard ones come back sooner.</li></ol></div>`+
       L.map((ls,i)=>{ const s=stat(ls); return `<div class="nt-lesson"><div><span class="nt-k">Lesson ${i+1}</span><b>${esc(ls.name)}</b><span class="nt-es">${esc(ls.es)} · ${ls.cards.length} cards</span><span class="nt-st">${s.learned} learned${s.due?` · ${s.due} to review`:""}${s.fresh?` · ${s.fresh} new`:""}</span></div><button type="button" class="nt-go" data-ntstart="${i}">${s.fresh===s.all?"Start":s.due||s.fresh?"Continue":"Practice again"} →</button></div>`; }).join("")+
       `<p class="nt-soon">More lessons are on the way: <i>did you → didja</i>, dropped t's, linking words…</p>`; }
   function start(i){ lesson=L[i]; const S=get(), now=Date.now();
@@ -72,8 +72,8 @@
     if(!c){ sub(); box.innerHTML=`<div class="nt-card nt-end"><div class="nt-big">🎉</div><b>Round done: ${done} card${done===1?"":"s"}.</b><p>The ones you found hard come back sooner. Come back tomorrow for your reviews.</p><div class="nt-row"><button type="button" class="nt-go" data-ntstart="${L.indexOf(lesson)}">Practice again</button><button type="button" class="nt-ghost" data-nthome>All lessons</button></div></div>`; return; }
     prefetch(c);
     box.innerHTML=`<div class="nt-card"><div class="nt-top"><span>${esc(lesson.name)}</span><span>${pos+1} / ${queue.length}</span></div>
-      <p class="nt-lab">Say it in English, out loud</p><p class="nt-q">${esc(c.es)}</p>
-      ${shown?`<div class="nt-steps"><div><span class="nt-k">Written</span><span>${esc(c.w)}</span></div>${c.s&&c.s!==c.w&&c.s!==c.n?`<div><span class="nt-k">Step</span><span>${esc(c.s)}</span></div>`:""}<div class="nt-nat"><span class="nt-k">How people say it</span><span>${esc(c.n)}</span></div></div>
+      <p class="nt-lab">Say it out loud, the way you'd say it to a friend</p><p class="nt-q">${esc(c.w)}</p>
+      ${shown?`<div class="nt-steps">${c.s&&c.s!==c.w&&c.s!==c.n?`<div><span class="nt-k">Step</span><span>${esc(c.s)}</span></div>`:""}<div class="nt-nat"><span class="nt-k">How people say it</span><span>${esc(c.n)}</span></div><div class="nt-mean"><span class="nt-k">Means</span><span>${esc(c.es)}</span></div></div>
         <div class="nt-row"><button type="button" class="nt-play nt-go" data-ntplay="n">🔊 Hear it</button><button type="button" class="nt-play nt-ghost" data-ntplay="w">🐢 Slow, as written</button></div>
         <p class="nt-why"><span class="nt-k">Why</span>${c.why}</p>${c.out?`<p class="nt-why nt-out"><span class="nt-k">Watch out</span>${c.out}</p>`:""}
         <div class="nt-rate">${[["miss","Missed"],["hard","Hard"],["ok","Got it"],["easy","Easy"]].map(([k,l])=>`<button type="button" data-ntrate="${k}" class="nt-r-${k}">${l}</button>`).join("")}</div>`
