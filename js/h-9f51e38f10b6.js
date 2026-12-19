@@ -5,7 +5,7 @@
 (function(){
   const NOA="J8D2tjQmBaaA2QN730tSfSrjfm73";
   const C={week:"2026-12-21",wd:2,date:"2026-12-22",time:"20:00",dur:90,min:4,cutH:6,zoom:"https://us06web.zoom.us/j/82201790640"};
-  const FILMS=[];   /* e.g. ["Validation (short film)","Lava (Pixar short)"] */
+  const FILMS=["The Call Centre · a dark British comedy-thriller (17 min)","Corporate Monster · a paranoid thriller (17 min)"];   /* Noa, Dec 19 2026; no spoilers here */
   const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   function chileMs(iso,hm){ const [y,m,d]=iso.split("-").map(Number),[h,mi]=String(hm).split(":").map(Number),guess=Date.UTC(y,m-1,d,h,mi);
     const off=t=>{ const p=Object.fromEntries(new Intl.DateTimeFormat("en-US",{timeZone:"America/Santiago",hourCycle:"h23",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit"}).formatToParts(new Date(t)).map(x=>[x.type,x.value])); return Date.UTC(+p.year,+p.month-1,+p.day,+p.hour%24,+p.minute)-t; };
