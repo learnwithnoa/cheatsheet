@@ -192,7 +192,7 @@ async function pushKey(k) {
 /* the page keeps lists in memory: after a merge brought in something from another device, reload it (not while typing) */
 let reloadWanted = false;
 /* counters, "seen" markers and progress the page re-reads anyway: never worth reloading the page for (usage minutes went back and forth between devices and reloaded the page every few seconds) */
-const QUIET = new Set(["ncs-podlog", "ncs-wnlast","ncs-lesson-prog", "ncs-usage", "ncs-ptime", "ncs-tnotif-read", "ncs-seen-version", "ncs-mst", "ncs-fc", "ncs-fcsr", "ncs-irr", "ncs-irrset", "ncs-wk", "ncs-buddy",
+const QUIET = new Set(["ncs-podlog", "ncs-natsr", "ncs-wnlast","ncs-lesson-prog", "ncs-usage", "ncs-ptime", "ncs-tnotif-read", "ncs-seen-version", "ncs-mst", "ncs-fc", "ncs-fcsr", "ncs-irr", "ncs-irrset", "ncs-wk", "ncs-buddy",
   /* small settings and markers (music volume, last copied, dismissed tips, filters…): never worth a reload either */
   "ncs-music-vol", "ncs-music-mode", "ncs-music-bal", "ncs-lastcopy", "ncs-hidden-tips", "ncs-nudge-snooze", "ncs-tnotif-seen", "ncs-tnotif-dis",
   "ncs-ttlove", "ncs-ttlove-log", "ncs-recap-bg", "ncs-welcomed", "ncs-joined", "ncs-modrec", "ncs-fcpick", "ncs-photo", "ncs-kudos", "ncs-feedback",
@@ -754,12 +754,14 @@ if (ai) { window.__csSample = withTimeout; window.dispatchEvent(new Event("cs-sa
 /* Gemini voice (used on iPhone, where the built-in voice is muted in silent mode) */
 const TTS_MODELS = ["gemini-3.1-flash-tts-preview", "gemini-2.5-flash-preview-tts"];
 let ttsIdx = 0;
-async function ttsOnce(text) {
+/* style "natural" (Sound natural cards, Dec 19 2026): native speed, reduced forms said exactly as spelled (whatcha, gonna, gotta) */
+const TTS_STYLE = { natural: "Say this exactly as it is written, the way an American says it in a relaxed, everyday conversation, at normal native speed (not slow, not careful). Pronounce the reduced forms exactly as spelled: " };
+async function ttsOnce(text, style) {
   let last; aiCount("ai-voice");
   for (let i = ttsIdx; i < TTS_MODELS.length; i++) {
     try {
       const m = getGenerativeModel(ai, { model: TTS_MODELS[i], generationConfig: { responseModalities: ["AUDIO"], speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: "Kore" } } } } });
-      const r = await m.generateContent("Say clearly and naturally, in a friendly American English voice, at a slightly slow pace for an English learner: " + text);
+      const r = await m.generateContent((TTS_STYLE[style] || "Say clearly and naturally, in a friendly American English voice, at a slightly slow pace for an English learner: ") + text);
       const parts = r.response.inlineDataParts ? r.response.inlineDataParts() : [];
       const d = parts && parts[0] && parts[0].inlineData;
       if (!d || !d.data) throw new Error("no audio in reply");
@@ -768,5 +770,5 @@ async function ttsOnce(text) {
   }
   throw last;
 }
-if (ai) window.__csTTS = text => Promise.race([ttsOnce(text), new Promise((_, rej) => setTimeout(() => { const e = new Error("timeout"); e.code = "timeout"; rej(e); }, 15000))]);
+if (ai) window.__csTTS = (text, style) => Promise.race([ttsOnce(text, style),new Promise((_, rej) => setTimeout(() => { const e = new Error("timeout"); e.code = "timeout"; rej(e); }, 15000))]);
 

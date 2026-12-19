@@ -5017,6 +5017,38 @@ html.rd[data-rdt="night"] .mn-tag{background:#F2C21B;color:#1A1A1A}
 }
 /* Dec 18 2026 (Noa): on phones a tapped notification kept a grey-green "hover" tint; the tint is for mouse hover only */
 @media (hover:none){.tn-box li[data-dmto]:hover,.tn-box li[data-tnmail]:hover,.tn-box li:has(> .tn-go):hover,.tn-box p.tn-line:has(> .tn-go):hover{background:transparent!important;box-shadow:none!important}}
+/* Practice → Pronunciation → 🗣️ Sound natural (Dec 19 2026, 072-sound-natural.js) */
+html.rd #natArea{max-width:640px}
+html.rd #natArea .nt-how{border:1.5px dashed var(--rule);padding:10px 14px;margin:6px 0 14px;font-size:14px;line-height:1.45}
+html.rd #natArea .nt-how ol{margin:6px 0 0;padding-left:20px}
+html.rd #natArea .nt-lesson{display:flex;gap:12px;align-items:center;justify-content:space-between;background:var(--surface);border:1.5px solid var(--ink);box-shadow:4px 5px 0 var(--pop);padding:14px 16px;margin:0 0 12px}
+html.rd #natArea .nt-lesson>div{display:flex;flex-direction:column;gap:3px;min-width:0}
+html.rd #natArea .nt-lesson b{font:700 20px var(--display)}
+html.rd #natArea .nt-k{display:block;font:700 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+html.rd #natArea .nt-es{font-size:13px;color:var(--muted)}
+html.rd #natArea .nt-st{font:12px var(--mono)}
+html.rd #natArea .nt-soon{font-size:13px;color:var(--muted)}
+html.rd #natArea .nt-go,html.rd #natArea .nt-ghost,html.rd #natArea .nt-reveal{font:700 13px var(--mono);text-transform:uppercase;padding:11px 14px;border:1.5px solid var(--ink);cursor:pointer;border-radius:0;white-space:nowrap}
+html.rd #natArea .nt-go{background:var(--ink);color:var(--bg)}
+html.rd #natArea .nt-ghost{background:transparent;color:var(--ink)}
+html.rd #natArea .nt-card{background:var(--surface);border:1.5px solid var(--ink);box-shadow:5px 6px 0 var(--pop);padding:16px 18px 12px}
+html.rd #natArea .nt-top{display:flex;justify-content:space-between;font:12px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+html.rd #natArea .nt-lab{margin:14px 0 2px;font:700 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+html.rd #natArea .nt-q{font:700 26px/1.2 var(--display);margin:0 0 16px}
+html.rd #natArea .nt-reveal{display:block;width:100%;background:var(--pop);color:var(--pop-ink);box-shadow:3px 4px 0 var(--ink);padding:14px;font-size:15px;margin:0 0 10px}
+html.rd #natArea .nt-steps>div{display:flex;flex-direction:column;gap:2px;padding:8px 0;border-top:1px dashed var(--rule);font-size:17px}
+html.rd #natArea .nt-nat span:last-child{font:700 24px/1.2 var(--display);background:var(--pop);color:var(--pop-ink);padding:2px 8px;align-self:flex-start}
+html.rd #natArea .nt-row{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}
+html.rd #natArea .nt-play.playing{outline:3px solid var(--pop);outline-offset:2px}
+html.rd #natArea .nt-why{font-size:14px;line-height:1.45;margin:8px 0;padding-left:10px;border-left:3px solid var(--pop)}
+html.rd #natArea .nt-out{border-left-color:#D9442B}
+html.rd #natArea .nt-rate{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0 6px}
+html.rd #natArea .nt-rate button{font:700 12px var(--mono);text-transform:uppercase;padding:12px 4px;border:1.5px solid var(--ink);background:var(--surface);color:var(--ink);cursor:pointer;border-radius:0}
+html.rd #natArea .nt-r-miss{border-color:#D9442B!important;color:#D9442B!important}
+html.rd #natArea .nt-r-easy{background:var(--ink)!important;color:var(--bg)!important}
+html.rd #natArea .nt-back{background:none;border:0;color:var(--muted);font:12px var(--mono);cursor:pointer;padding:8px 0 0}
+html.rd #natArea .nt-end{text-align:center}html.rd #natArea .nt-end .nt-row{justify-content:center}html.rd #natArea .nt-big{font-size:40px}
+@media (max-width:520px){html.rd #natArea .nt-lesson{flex-direction:column;align-items:stretch}html.rd #natArea .nt-q{font-size:22px}html.rd #natArea .nt-rate{grid-template-columns:repeat(2,1fr)}}
 
 
 /* landing light/dark switch: line icons that roll (Nov 27 2026) */

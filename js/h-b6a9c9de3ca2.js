@@ -6536,6 +6536,10 @@ document.addEventListener("click",e=>{ if(e.target.closest("[data-welcome]")) op
 /* ---------------- what's new (changelog) ---------------- */
 // Add new entries at the TOP. The popup shows the newest entry once to returning students.
 const CHANGELOG=[
+  {id:"2026-1219-natural", big:true, date:"December 19, 2026", title:"🗣️ New: Sound natural", items:[
+    ["🗣️","Sound natural","See a sentence in Spanish, say it in English out loud, then hear how people really say it: <i>What are you going to do?</i> → <b>Whatcha gonna do?</b> It's in Practice → Pronunciation.","quiz"],
+    ["🔁","Comes back when you need it","Rate each card (Missed, Hard, Got it, Easy). The hard ones come back sooner. First lesson: gonna, wanna, gotta.",""]
+  ]},
   {id:"2026-1218-phone", date:"December 18, 2026", title:"Smoother on phones", items:[
     ["📱","No more sliding sideways","Home no longer slides left and right on some phones.",""],
     ["🔔","Notifications","Tapping a notification closes the window and takes you straight to that post.",""],

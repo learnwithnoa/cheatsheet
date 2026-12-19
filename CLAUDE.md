@@ -92,6 +92,9 @@ Noa (he/him, spelled "Noa") is an English coach in Chile. He isn't a developer: 
 - Usage + click stats (Noa, Dec 19 2026: to decide what to keep, move or remove; members are NOT told, not in What's new): each member's `ncs-usage` {day:{key:count}} (build/parts/usage.js; last 35 days; Noa / View as / guest don't count).
   Keys: p:<page> (since Nov 6), activities (word, flash, gram, ai…), and since Dec 19 2026 clicks: c:* (stuck, ticket-home, ticket-club, world, word-day, movie, santa…; the CLICKS list in usage.js), b:* buddy buttons, pr:* Practice tiles, m:<module> rounds, club:<tab>.
   Shown in Hibi members → 📊 Usage ("👆 What members click", USE_C labels in members.html). When Noa asks about stats in chat: `hubsync.py usage-stats [days]`. New things worth tracking: add a rule to CLICKS + a label to USE_C.
+- Practice → Pronunciation → 🗣️ Sound natural (Noa, Dec 19 2026): `src/scripts/072-sound-natural.js` (panel data-pp="natural", tile #prNatTile in views/v-quiz.html, styles `#natArea .nt-*` in redesign.css).
+  Cards: Spanish prompt → say it out loud → Reveal written / step / natural (whatcha gonna do?) + why + watch out; Missed/Hard/Got it/Easy → spaced repetition in `ncs-natsr`.
+  🔊 = Hibi's Gemini voice with the "natural" style (`__csTTS(text,"natural")`, TTS_STYLE in build/cloud.js; cached in the cs-voice IndexedDB; falls back to the phone's voice). Noa does NOT want his own voice. More lessons: add to L in 072.
 - `pod/` — podcast MP3s; `.github/workflows/podcast-audio.yml` converts episodes queued in `pod/queue.txt`.
 
 ## Build
