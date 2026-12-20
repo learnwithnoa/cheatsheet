@@ -5,11 +5,11 @@
   const M={ /* module name (as in MODS) → slug used in #quiz/grammar/<slug> */
     ps:"Past simple", prs:"Present simple", pp:"Present perfect", fut:"Talking about the future",
     pcc:"Past continuous vs present perfect continuous", pspp:"Past simple vs present perfect", art:"Articles: a, an, the",
-    iq:"Indirect questions", sa:"Short answers", wo:"Word order and object pronouns", ing:"Verb + -ing", cond:"Conditionals" };
+    iq:"Indirect questions", sa:"Short answers", wo:"Word order and object pronouns", ing:"Verb + -ing", cond:"Conditionals", prep:"Prepositions", cw:"Confused words" };
   const NOTE={ tenses:["ps","prs","pp","fut","pcc"], perfect:["pspp","pp"], articles:["art"], questions:["iq","sa"],
-    pronouns:["wo"], gerund:["ing"], conditionals:["cond"] };
+    pronouns:["wo"], gerund:["ing"], conditionals:["cond"], time:["prep"], place:["prep"], tofor:["prep"], domake:["cw"], saytell:["cw"] };
   const NOTE_T={ tenses:"Verb tenses", perfect:"Present perfect vs past simple", articles:"Articles", questions:"Making questions",
-    pronouns:"Pronouns", gerund:"-ing or to?", conditionals:"Conditionals" };
+    pronouns:"Pronouns", gerund:"-ing or to?", conditionals:"Conditionals", time:"Prepositions of time", place:"Prepositions of place", tofor:"to or for?", domake:"Do or make?", saytell:"Say or tell?" };
   const slug=n=>String(n).toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"");
   const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
   function notes(){

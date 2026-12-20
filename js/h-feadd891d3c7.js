@@ -861,5 +861,109 @@ pspp: {
       p: { en: "<b>She’s been to the bank</b> = she went and came back. <b>She’s gone to the bank</b> = she’s there now.", es: "<b>She’s been to the bank</b> = fue y volvió. <b>She’s gone to the bank</b> = está allá ahora." } }
   ]
 }
+,
+prep: {
+  name: { en: "Prepositions", es: "Preposiciones" },
+  basics: [
+    { h: { en: "What it is", es: "Qué es" },
+      p: { en: "Prepositions are small words like <b>in, on, at, to, for</b>. Spanish often uses one word (<i>en</i>) where English uses three. There are a few clear rules, and some pairs you just learn together.",
+           es: "Las preposiciones son palabras chicas como <b>in, on, at, to, for</b>. El español muchas veces usa una sola (<i>en</i>) donde el inglés usa tres. Hay reglas claras y algunas parejas que se aprenden juntas." } },
+    { h: { en: "1. Time: at, on, in", es: "1. Tiempo: at, on, in" }, stage: 1, key: true,
+      table: [
+        [{ en: "at + clock time", es: "at + hora" }, "at 8 o'clock · at night", "at"],
+        [{ en: "on + day or date", es: "on + día o fecha" }, "on Monday · on May 5th", "on"],
+        [{ en: "in + month, year, season", es: "in + mes, año, estación" }, "in July · in 2020 · in the morning", "in"]
+      ] },
+    { h: { en: "2. No preposition", es: "2. Sin preposición" }, stage: 2, key: true,
+      p: { en: "With <b>next, last, this, every, today, tomorrow, yesterday</b> → no preposition. <i>hace dos días</i> = <b>two days ago</b>.", es: "Con <b>next, last, this, every, today, tomorrow, yesterday</b> → sin preposición. <i>hace dos días</i> = <b>two days ago</b>." },
+      ex: [["See you next week!", "¡Nos vemos la próxima semana!"], ["I called her two days ago.", "La llamé hace dos días."]] },
+    { h: { en: "3. Place: in, on, at", es: "3. Lugar: in, on, at" }, stage: 3, key: true,
+      table: [
+        [{ en: "in = inside", es: "in = dentro" }, "in the fridge · in Chile · in the car", "in"],
+        [{ en: "on = on a surface", es: "on = sobre una superficie" }, "on the table · on the wall · on the bus", "on"],
+        [{ en: "at = a point or place", es: "at = un punto o lugar" }, "at the bus stop · at work · at a party", "at"]
+      ] },
+    { h: { en: "4. Movement", es: "4. Movimiento" }, stage: 4, key: true,
+      p: { en: "<b>go to</b> a place · <b>arrive in</b> a city/country, <b>arrive at</b> a building (never “arrive to”) · <b>go home</b> (no “to”) · get <b>into</b> a car, get <b>on</b> a bus.", es: "<b>go to</b> un lugar · <b>arrive in</b> ciudad/país, <b>arrive at</b> edificio (nunca “arrive to”) · <b>go home</b> (sin “to”) · get <b>into</b> un auto, get <b>on</b> un bus." } },
+    { h: { en: "5. for, since, during, until, by", es: "5. for, since, during, until, by" }, stage: 5, key: true,
+      table: [
+        [{ en: "for + how long", es: "for + duración" }, "for five years", "for"],
+        [{ en: "since + starting point", es: "since + desde cuándo" }, "since 2020", "since"],
+        [{ en: "during + an event", es: "during + evento" }, "during the movie", "during"],
+        [{ en: "until = up to · by = no later than", es: "until = hasta · by = a más tardar" }, "open until 9 · send it by Friday", "until / by"]
+      ] },
+    { h: { en: "6–7. Word partners", es: "6–7. Parejas fijas" }, stage: 6, key: true,
+      ex: [["good at · interested in · afraid of · married to", "bueno para · interesado en · miedo a · casado con"], ["depend on · wait for · listen to · look for", "depender de · esperar · escuchar · buscar"]] },
+    { h: { en: "Common mistakes", es: "Errores comunes" },
+      mis: [
+        ["It depends of the weather.", "It depends on the weather.", { en: "depend on.", es: "depend on (nunca of)." }],
+        ["She's married with a doctor.", "She's married to a doctor.", { en: "married to.", es: "married to (nunca with)." }],
+        ["We arrived to Santiago.", "We arrived in Santiago.", { en: "arrive in a city.", es: "arrive in + ciudad." }],
+        ["I dreamed with you.", "I dreamed about you.", { en: "dream about / of.", es: "dream about (nunca with)." }],
+        ["Explain me this.", "Explain this to me.", { en: "explain something to someone.", es: "explain algo to alguien." }]
+      ] },
+    { h: { en: "Quick check", es: "Prueba rápida" }, quiz: [
+        ["The class starts ___ 8.", "at", { en: "Clock time → at.", es: "Hora → at." }],
+        ["I've lived here ___ 2020.", "since", { en: "Starting point → since.", es: "Desde cuándo → since." }],
+        ["It depends ___ you.", "on", { en: "depend on.", es: "depend on." }]
+      ] }
+  ],
+  adv: [
+    { h: { en: "Preposition at the end", es: "La preposición al final" },
+      ex: [["Who are you talking to?", "¿Con quién hablas?"], ["This is the city I grew up in.", "Esta es la ciudad donde crecí."]] },
+    { h: { en: "on time vs in time · at the end vs in the end", es: "on time vs in time · at the end vs in the end" },
+      p: { en: "<b>on time</b> = punctual · <b>in time</b> = early enough · <b>at the end of</b> the movie · <b>in the end</b> = finally.", es: "<b>on time</b> = puntual · <b>in time</b> = a tiempo para algo · <b>at the end of</b> = al final de · <b>in the end</b> = finalmente." } },
+    { h: { en: "Fixed phrases", es: "Frases fijas" },
+      ex: [["by mistake · on purpose · on holiday · in my opinion", "sin querer · a propósito · de vacaciones · en mi opinión"]] }
+  ]
+}
+,
+cw: {
+  name: { en: "Confused words", es: "Palabras que se confunden" },
+  basics: [
+    { h: { en: "What it is", es: "Qué es" },
+      p: { en: "Spanish uses one verb where English uses two: <i>hacer</i> = make / do, <i>decir</i> = say / tell, <i>prestar</i> = borrow / lend, <i>ganar</i> = win / earn. The trick is knowing which one fits.",
+           es: "El español usa un verbo donde el inglés usa dos: <i>hacer</i> = make / do, <i>decir</i> = say / tell, <i>prestar</i> = borrow / lend, <i>ganar</i> = win / earn. El truco es saber cuál va." } },
+    { h: { en: "1. make or do?", es: "1. ¿make o do?" }, stage: 1, key: true,
+      table: [
+        [{ en: "make = create, produce", es: "make = crear, producir" }, "make a cake · a mistake · a decision · money · friends", "make"],
+        [{ en: "do = tasks, activities", es: "do = tareas, actividades" }, "do homework · the dishes · exercise · your best · a favor", "do"]
+      ] },
+    { h: { en: "2. say, tell, speak, talk", es: "2. say, tell, speak, talk" }, stage: 2, key: true,
+      table: [
+        [{ en: "tell + person", es: "tell + persona" }, "Tell me the truth.", "tell"],
+        [{ en: "say + words", es: "say + palabras" }, "She said hello.", "say"],
+        [{ en: "speak + language", es: "speak + idioma" }, "Do you speak English?", "speak"],
+        [{ en: "talk = conversation", es: "talk = conversar" }, "We talked for hours.", "talk"]
+      ] },
+    { h: { en: "3. borrow / lend · bring / take", es: "3. borrow / lend · bring / take" }, stage: 3, key: true,
+      ex: [["Can I borrow your pen? / Can you lend me your pen?", "¿Me prestas tu lápiz? (yo recibo / tú das)"], ["Bring it here. / Take it there.", "Tráelo. / Llévalo."]] },
+    { h: { en: "4. remember or remind?", es: "4. ¿remember o remind?" }, stage: 4, key: true,
+      ex: [["I remember your name.", "Me acuerdo de tu nombre."], ["Remind me to call her.", "Recuérdame llamarla."], ["You remind me of my sister.", "Me recuerdas a mi hermana."]] },
+    { h: { en: "5. see / look / watch · hear / listen", es: "5. see / look / watch · hear / listen" }, stage: 5, key: true,
+      p: { en: "<b>see, hear</b> = it just happens to your eyes or ears. <b>look at, listen to</b> = on purpose. <b>watch</b> = something that moves for a while (TV, a game).", es: "<b>see, hear</b> = pasa solo. <b>look at, listen to</b> = a propósito. <b>watch</b> = algo que se mueve un rato (tele, un partido)." } },
+    { h: { en: "6. win / earn · lose / miss", es: "6. win / earn · lose / miss" }, stage: 6, key: true,
+      ex: [["win a game · earn money", "ganar un partido · ganar plata"], ["lose your keys · miss the bus · I miss you", "perder las llaves · perder el bus · te extraño"]] },
+    { h: { en: "Common mistakes", es: "Errores comunes" },
+      mis: [
+        ["I did a mistake.", "I made a mistake.", { en: "make a mistake.", es: "make a mistake." }],
+        ["She said me the truth.", "She told me the truth.", { en: "tell + person.", es: "tell + persona." }],
+        ["Can you borrow me your car?", "Can you lend me your car?", { en: "lend = give.", es: "lend = prestar (dar)." }],
+        ["Remember me to call him.", "Remind me to call him.", { en: "remind someone.", es: "remind = recordarle a otro." }],
+        ["I lost the bus.", "I missed the bus.", { en: "miss a bus.", es: "miss = perder un transporte." }]
+      ] },
+    { h: { en: "Quick check", es: "Prueba rápida" }, quiz: [
+        ["I have to ___ my homework.", "do", { en: "Tasks → do.", es: "Tareas → do." }],
+        ["Can you ___ me your pen?", "lend", { en: "lend = give.", es: "lend = prestar." }],
+        ["Hurry or we'll ___ the bus!", "miss", { en: "miss a bus.", es: "miss = perder el bus." }]
+      ] }
+  ],
+  adv: [
+    { h: { en: "rob / steal · rise / raise", es: "rob / steal · rise / raise" },
+      ex: [["They robbed a bank. / Someone stole my phone.", "Asaltaron un banco. / Me robaron el celular."], ["Prices rise. / Raise your hand.", "Los precios suben. / Levanta la mano."]] },
+    { h: { en: "False friends", es: "Falsos amigos" },
+      p: { en: "<b>actually</b> = en realidad (actualmente = <b>currently</b>) · <b>attend</b> = asistir (assist = ayudar) · <b>sensitive</b> = sensible (sensible = sensato) · <b>I agree</b> (never “I am agree”).", es: "<b>actually</b> = en realidad (actualmente = <b>currently</b>) · <b>attend</b> = asistir (assist = ayudar) · <b>sensitive</b> = sensible (sensible = sensato) · <b>I agree</b> (nunca “I am agree”)." } }
+  ]
+}
 });
 

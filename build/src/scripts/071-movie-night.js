@@ -45,7 +45,7 @@
     const live=now>=T.start-15*60000&&now<T.end;
     if(isNoa()) return wrap(`<h3 class="sn-t">Movie Night · ${n} going</h3>${when}${films()}${seats(n,false)}
       <div class="sn-rows">${going.map(v=>`<div class="sn-row"><span>${esc(v.name)}</span></div>`).join("")||'<p class="sn-muted">Nobody yet.</p>'}</div>
-      <div class="sn-small">needs ${C.min}+ by ${esc(fmt(T.cut,{weekday:"short",hour:"numeric",minute:"2-digit"}))} · add the films in 071-movie-night.js (FILMS)</div>${live?`<a class="sn-btn" href="${C.zoom}" target="_blank" rel="noopener">🎥 Zoom link</a>`:""}`);
+      <div class="sn-small">needs ${C.min}+ by ${esc(fmt(T.cut,{weekday:"short",hour:"numeric",minute:"2-digit"}))} · only you see this card</div>${live?`<a class="sn-btn" href="${C.zoom}" target="_blank" rel="noopener">🎥 Zoom link</a>`:""}`);
     if(now>=T.cut&&n<C.min&&!on) return wrap(`<h3 class="sn-t">Movie Night</h3><div class="sn-ok sn-wait">Not enough people signed up this time. We'll try again soon! 🍿</div>`);
     return wrap(`<h3 class="sn-t">Movie Night</h3><p>We watch together on Zoom, then talk about it in English. Popcorn is on you. 🍿</p>${when}${films()}
       ${on?`<div class="sn-ok">✓ Your seat is saved!${n>=C.min?" It's happening.":` We need ${C.min}+ people.`}</div>${live?`<a class="sn-btn" href="${C.zoom}" target="_blank" rel="noopener">🎥 Join on Zoom</a>`:""}<button type="button" class="sn-btn ghost" data-mngo="0">Can't make it anymore</button>`

@@ -4580,6 +4580,342 @@ I'm a fast ___. (learn)|learner|I'm a fast learner.
 Since I joined the company, I ___ two promotions. (get)|have got/have gotten/'ve got/'ve gotten|Since… → present perfect.
 `.trim().split("\n").map((l,i)=>{ const p=l.split("|").map(x=>x.trim()); return {id:"intt-"+i, st:0, q:p[0], a:p[1].split("/").map(x=>x.trim()), o:[], why:p[2], es:""}; });
 
+/* ---------- Prepositions question bank (A1–B2, Spanish help on every question) ----------
+   same format as the other banks: sentence with ___ (hint) | right answer(s) / ... | 3 wrong options | why | Spanish hint
+   ~ = also correct English, but not the form this stage practices (never marked wrong)
+   Noa, Dec 20 2026: sized by content (CEFR Core Inventory: time/place A1–A2, movement A2, duration/deadlines B1,
+   dependent prepositions B1–B2), not by the other modules. 9 core stages + ⭐ Advanced. */
+const PREP_STAGES=[
+ {n:1, t:"Time: at, on, in", sub:"at 8, on Monday, in July", why:"at + a time (at 8, at noon, at night) · on + a day or date (on Monday, on May 5th) · in + a month, season, year or part of the day (in July, in summer, in 2020, in the morning).", es:"at + hora (at 8) · on + día o fecha (on Monday) · in + mes, estación, año o parte del día (in July, in the morning).", q:`
+The class starts ___ 8 o'clock.|at|on,in,to|Clock times → at.|Horas → at: a las 8.
+My birthday is ___ March.|in|on,at,to|Months → in.|Meses → in: en marzo.
+I have English class ___ Monday.|on|in,at,to|Days → on.|Días → on: el lunes.
+We met ___ 2019.|in|on,at,to|Years → in.|Años → in: en 2019.
+The party is ___ Friday night.|on|in,at,to|A specific day (even with night) → on Friday night.|Un día específico (aunque diga night) → on Friday night.
+It's really hot here ___ summer.|in|on,at,to|Seasons → in.|Estaciones del año → in: en verano.
+I'll see you ___ midnight.|at|in,on,to|Midnight, noon, lunchtime → at.|Medianoche, mediodía → at.
+I was born ___ June 5th.|on|in,at,to|A date → on.|Una fecha → on: el 5 de junio.
+We usually have lunch ___ 1:30.|at|on,in,to|Clock times → at.|Horas → at: a la 1:30.
+Independence Day in Chile is ___ September.|in|on,at,to|Months → in.|Meses → in: en septiembre.
+I go to the gym ___ the morning.|in|on,at,to|in the morning / in the afternoon / in the evening.|in the morning = en la mañana.
+I can't sleep ___ night.|at|in,on,to|at night (not "in the night") for habits.|at night = en la noche (para hábitos, nunca "in the night").
+My flight leaves ___ Tuesday morning.|on|in,at,to|Day + part of the day → on (on Tuesday morning).|Día + parte del día → on: el martes en la mañana.
+The store closes ___ 9 p.m.|at|in,on,to|Clock times → at.|Horas → at: a las 9.
+`},
+ {n:2, t:"Time with no preposition", sub:"next week, last night, this morning, two days ago", why:"next, last, this, every, tomorrow, yesterday → NO preposition: last night, next week, this morning, every day. 'Hace dos días' = two days ago.", es:"next, last, this, every, tomorrow, yesterday → SIN preposición: last night, next week. 'Hace dos días' = two days ago.", q:`
+I'm going to Brazil ___. (next month)|next month|in next month,on next month,at next month|next month → no preposition.|next month → sin preposición: el próximo mes.
+I saw that movie ___. (last night)|last night|in last night,on last night,at last night|last night → no preposition.|last night → sin preposición: anoche.
+She called me ___. (this morning)|this morning|in this morning,on this morning,at this morning|this morning → no preposition.|this morning → sin preposición: esta mañana.
+I study English ___. (every day)|every day|in every day,every days,the every day|every day → no preposition.|every day → sin preposición: todos los días.
+I'll call you ___. (tomorrow)|tomorrow|on tomorrow,in tomorrow,at tomorrow|tomorrow → no preposition.|tomorrow → sin preposición: mañana.
+I visited my grandma ___. (hace dos días)|two days ago|before two days,in two days ago,ago two days|hace + time = time + ago.|hace dos días = two days ago (nunca "before two days").
+What did you do ___? (last weekend)|last weekend|in last weekend,on the last weekend,at last weekend|last weekend → no preposition.|last weekend → sin preposición: el fin de semana pasado.
+I'll be ready ___ five minutes. (5 minutes from now)|in|on,at,to|in + time = from now (en cinco minutos).|en cinco minutos = in five minutes.
+I'll see you ___ the weekend.|on/at|in,to,from|on the weekend (US) · at the weekend (UK).|on the weekend (EE.UU.) · at the weekend (Reino Unido).
+We open our presents ___ Christmas Day.|on|in,at,to|A specific day → on (on Christmas Day, on my birthday).|Un día específico → on: el día de Navidad.
+She was born ___ the morning of May 3rd.|on|in,at,to|A specific morning → on.|Una mañana específica → on.
+My parents got married ___. (hace 30 años)|30 years ago|before 30 years,ago 30 years,since 30 years|hace + time = time + ago.|hace 30 años = 30 years ago.
+`},
+ {n:3, t:"Place: in, on, at", sub:"in the box, on the table, at work, in Santiago", why:"in = inside (in the fridge, in Chile) · on = on a surface (on the table, on the wall, on the 5th floor) · at = a point or a place where you do something (at the bus stop, at work, at a party).", es:"in = dentro (in the fridge, in Chile) · on = sobre una superficie (on the table) · at = un punto o lugar donde haces algo (at work, at a party).", q:`
+Your keys are ___ the table.|on|in,at,to|On a surface → on.|Sobre una superficie → on.
+The milk is ___ the fridge.|in|on,at,to|Inside → in.|Dentro → in.
+I'm ___ work right now.|at|in,on,to|at work · at home · at school.|at work = en el trabajo.
+She lives ___ Valparaíso.|in|at,on,to|Cities and countries → in.|Ciudades y países → in.
+Wait for me ___ the bus stop.|at|in,on,to|A point → at.|Un punto → at: en el paradero.
+There's a picture ___ the wall.|on|in,at,to|On a surface (a wall too) → on.|Sobre una superficie (la pared también) → on.
+I read it ___ a magazine.|in|on,at,to|Books, magazines, newspapers → in.|Libros, revistas, diarios → in.
+We met ___ a party.|at|in,on,to|Events → at (at a party, at a concert, at a wedding).|Eventos → at: en una fiesta.
+My apartment is ___ the 5th floor.|on|in,at,to|Floors → on.|Pisos de un edificio → on: en el 5º piso.
+I left my phone ___ the car.|in|on,at,to|Cars and taxis → in.|Autos y taxis → in.
+I'm ___ the bus. I'll be there soon.|on|in,at,to|Buses, trains, planes → on.|Buses, trenes, aviones → on.
+Write your name ___ the top of the page.|at|in,to,for|at the top / at the bottom.|at the top = arriba.
+I saw it ___ TV.|on|in,at,to|on TV · on the internet · on Instagram.|on TV = en la tele.
+She's ___ the hospital. She's visiting her dad.|at/in|on,to,for|at the hospital (visiting) · in the hospital (as a patient).|at = de visita · in = internada.
+`},
+ {n:4, t:"Movement: to, into, arrive in / at", sub:"go to work, get into the car, arrive in Chile, go home", why:"go to a place · get into / out of a car · get on / off a bus · arrive in + a city or country, arrive at + a building or point. Never 'arrive to'. go home, no 'to'.", es:"go to un lugar · get into un auto · get on un bus · arrive in + ciudad o país, arrive at + edificio. Nunca 'arrive to'. go home, sin 'to'.", q:`
+We arrived ___ Santiago at night.|in|to,at,on|arrive in + a city or country. Never "arrive to".|arrive in + ciudad o país. Nunca "arrive to".
+What time did you arrive ___ the airport?|at|to,in,on|arrive at + a building or point.|arrive at + edificio o punto.
+I go ___ work by bus.|to|at,in,on|go to + a place.|ir a = go to.
+I'm tired. I'm going ___. (to my house)|home|to home,at home,in home|go home (no "to").|go home: sin "to".
+She got ___ the taxi.|into/in|on,to,at|Car or taxi → get into (get in).|Auto o taxi → get into.
+Get ___ the bus at the next stop.|off|out,away,to|Bus, train, plane → get on / get off.|Bus, tren, avión → get on (subir) / get off (bajar).
+I'm going ___ bed.|to|at,in,on|go to bed (no "the").|irse a acostar = go to bed.
+We drove from Santiago ___ Viña del Mar.|to|at,in,until|from … to …|de … a … = from … to …
+Put the milk back ___ the fridge.|in/into|on,at,to|Inside → in / into.|Dentro → in / into.
+She came ___ Chile in 2015.|to|at,in,on|come to / move to + a place.|venir a = come to.
+Welcome ___ Chile!|to|at,in,on|Welcome to …|Bienvenido a … = Welcome to …
+He walked ___ the room and sat down.|into/~in|at,to,on|Moving inside → into.|Entrar caminando a = walk into.
+Give it ___ me, please.|to|at,for,on|give something to someone.|dárselo a alguien = give it to someone.
+`},
+ {n:5, t:"How long and by when: for, since, during, until, by", sub:"for five years, since 2020, during the meeting, until 6, by Friday", why:"for + a period (for two weeks) · since + a starting point (since 2020) · during + an event (during the movie) · until = up to that moment (until 6) · by = no later than (by Friday).", es:"for + duración (for two weeks) · since + desde cuándo (since 2020) · during + evento (during the movie) · until = hasta · by = a más tardar.", q:`
+I've lived here ___ 2020.|since|for,from,during|A starting point → since.|Desde cuándo → since.
+I've lived here ___ five years.|for|since,during,from|A period of time → for.|Duración → for.
+My phone rang ___ the meeting.|during|for,while,since|during + an event (a noun).|during + evento: durante la reunión.
+The store is open ___ 10 p.m.|until/till|by,for,during|until = up to that moment.|until = hasta.
+Please send it ___ Friday. (Friday is the deadline)|by|until,since,during|by = no later than.|by = a más tardar.
+I waited ___ midnight, but he never came.|until/till|by,for,since|until = up to that moment.|until = hasta.
+We were in Peru ___ two weeks.|for|during,since,by|A period of time → for.|Duración → for.
+I fell asleep ___ the movie.|during|for,while,since|during + an event (a noun). while + a sentence.|during + sustantivo · while + oración.
+The office is open from Monday ___ Friday.|to/through/until/till|for,since,at|from … to …|de lunes a viernes = from Monday to Friday.
+I'll be back ___ 6. Don't worry. (not later than 6)|by|until,since,for|by = no later than.|by = a más tardar.
+She hasn't eaten anything ___ yesterday.|since|for,from,during|A starting point → since.|Desde cuándo → since.
+I studied English ___ three hours last night.|for|during,since,by|A period of time → for.|Duración → for.
+___ the summer, I worked in a café.|During/In|For,Since,While|During (or in) + a period.|During o in + un periodo.
+`},
+ {n:6, t:"After adjectives: good at, afraid of", sub:"good at, interested in, afraid of, married to", why:"Some adjectives always take the same preposition: good at, bad at, interested in, afraid of, tired of, proud of, married to, similar to, responsible for, worried about. Learn them as a pair.", es:"Algunos adjetivos van siempre con la misma preposición: good at, interested in, afraid of, married to. Apréndelos en pareja.", q:`
+I'm good ___ math.|at|in,on,with|good at / bad at.|bueno para = good at.
+She's interested ___ art.|in|on,for,about|interested in.|interesada en = interested in.
+My son is afraid ___ dogs.|of|to,from,with|afraid of.|tener miedo a = be afraid of.
+I'm tired ___ waiting.|of|from,with,to|tired of (+ -ing).|cansado de = tired of.
+He's married ___ a doctor.|to|with,at,for|married to (never "married with" a person).|casado con = married to (nunca "married with").
+Are you angry ___ me?|with/at|to,on,for|angry with / angry at a person.|enojado conmigo = angry with me.
+I'm worried ___ the exam.|about|with,of,on|worried about.|preocupado por = worried about.
+She's very different ___ her sister.|from/than/to|of,with,at|different from (or than in the US, to in the UK).|diferente de = different from.
+I'm really bad ___ cooking.|at|in,on,with|bad at (+ -ing).|malo para = bad at.
+Thanks, that's very kind ___ you.|of|from,for,to|kind of you · nice of you.|muy amable de tu parte = kind of you.
+We're so proud ___ you!|of|for,with,about|proud of.|orgulloso de = proud of.
+He's responsible ___ the project.|for|of,on,about|responsible for.|responsable de = responsible for.
+I'm excited ___ the trip.|about/for|with,on,of|excited about (excited for is also common in the US).|emocionado por = excited about.
+Is this phone similar ___ the old one?|to|with,as,than|similar to.|parecido a = similar to.
+`},
+ {n:7, t:"After verbs: depend on, wait for", sub:"depend on, wait for, listen to, look for, belong to", why:"Some verbs always take the same preposition: depend on, wait for, listen to, look for (buscar), look after (cuidar), agree with, pay for, dream about, belong to, apologize for.", es:"Algunos verbos van siempre con la misma preposición: depend on, wait for, listen to, look for (buscar), look after (cuidar).", q:`
+It depends ___ the weather.|on|of,from,in|depend on (never "depend of").|depender de = depend on (nunca "of").
+I'm waiting ___ the bus.|for|to,at,from|wait for.|esperar a / esperar el = wait for.
+Listen ___ this song!|to|at,for,on|listen to.|escuchar algo = listen to something.
+Can you look ___ my dog this weekend? (take care of)|after|for,at,on|look after = take care of.|look after = cuidar.
+I'm looking ___ my keys. Have you seen them?|for|after,at,on|look for = try to find.|look for = buscar.
+Let's talk ___ the plan.|about|on,in,from|talk about.|hablar de = talk about.
+I don't agree ___ you.|with|to,on,at|agree with a person.|estar de acuerdo con = agree with.
+She paid ___ dinner.|for|to,on,of|pay for something.|pagar algo = pay for something.
+I dreamed ___ you last night.|about/of|with,on,in|dream about / dream of (never "dream with").|soñar con = dream about (nunca "with").
+We have to think ___ a solution.|of/about|in,at,for|think of / think about.|pensar en = think of / about (nunca "think in" aquí).
+Did you ask ___ the bill?|for|to,by,of|ask for = request.|pedir algo = ask for something.
+He apologized ___ being late.|for|of,by,to|apologize for (+ -ing).|disculparse por = apologize for.
+This bag belongs ___ my brother.|to|of,with,from|belong to.|pertenecer a = belong to.
+I'll explain it ___ you.|to|with,at,on|explain something to someone (never "explain me").|explicarte = explain it to you.
+`},
+ {n:8, t:"The Spanish traps", sub:"married to, depend on, enter the room, discuss the plan", why:"Spanish adds or changes prepositions where English doesn't: enter the room (no to), discuss the plan (no about), call me (no to), explain it to me, married to, depends on, dream about, at night.", es:"El español agrega o cambia preposiciones: enter the room (sin to), discuss the plan (sin about), call me (sin to), explain it to me, married to, depends on.", q:`
+I want to ___ the class now. (entrar a la clase)|enter/go into|enter to,enter in,enter at|enter + place, no preposition.|enter + lugar, sin preposición: entrar a = enter.
+We need to ___ the problem. (discutir el problema)|discuss|discuss about,discuss of,discuss on|discuss + topic, no preposition.|discuss + tema, sin preposición.
+She's ___ a Chilean guy. (casada con)|married to|married with,married of,married at|married to + a person.|casada con = married to.
+Can you ___? I don't understand. (explicármelo)|explain it to me|explain me,explain me it,explain to me it|explain it to me (never "explain me").|explícamelo = explain it to me.
+I ___ you last night. (soñé contigo)|dreamed about/dreamt about/dreamed of/dreamt of|dreamed with,dreamt with,dreamed on|dream about / of (never "with").|soñar con = dream about.
+It ___ the price. (depende del precio)|depends on|depends of,depends from,depends in|depend on (never "of").|depende de = depends on.
+I usually work ___. (en la noche)|at night|in the night,on the night,in night|at night for habits.|en la noche (hábito) = at night.
+I'm ___ my birthday party. (pensando en)|thinking about/thinking of|thinking in,thinking on,thinking at|think about / of something.|pensar en algo = think about.
+Please ___ tomorrow. (llámame)|call me|call to me,call at me,call for me|call + person, no "to".|llámame = call me (sin "to").
+The book ___ five chapters. (consiste en)|consists of|consists on,consists by,consists with|consist of.|consiste en = consists of.
+I ___ in 2015. (me casé)|got married|married me,married with,got marry|get married = casarse.|casarse = get married.
+I'm going ___ the doctor tomorrow. (al médico)|to|at,in,for|go to the doctor.|ir al médico = go to the doctor.
+`},
+ {n:9, t:"Real life mix", sub:"time, place, movement and the classic pairs together", why:"Time: at 8, on Monday, in July · Place: in, on, at · Movement: to, into, arrive in/at · for/since/until/by · good at, depend on, married to.", es:"Tiempo: at, on, in · Lugar: in, on, at · Movimiento: to, into, arrive in/at · for/since/until/by · good at, depend on.", q:`
+I'll meet you ___ the entrance of the mall.|at|in,on,to|A point → at.|Un punto → at.
+I've known her ___ we were kids.|since|for,from,during|since + a starting point.|desde que = since.
+She's really good ___ remembering names.|at|in,on,for|good at (+ -ing).|buena para = good at.
+I'll finish the report ___ Monday. (Monday is the deadline)|by|until,since,on|by = no later than.|a más tardar = by.
+My family lives ___ the south of Chile.|in|on,at,to|Regions → in.|Regiones → in: en el sur.
+Can you turn ___ the lights? I can't see.|on|in,at,up|turn on / turn off.|prender = turn on.
+Is there a pharmacy ___ this street?|on/~in|at,to,from|on a street (US) / in a street (UK) — here: on.|en una calle = on a street.
+I'm so tired ___ this weather.|of|from,with,to|tired of.|cansado de = tired of.
+It's my turn. Wait ___ me!|for|to,at,on|wait for.|espérame = wait for me.
+We went ___ a concert last night.|to|at,in,on|go to + an event.|fuimos a un concierto = went to a concert.
+The movie starts ___ ten minutes.|in|on,at,after|in + time = from now.|en diez minutos = in ten minutes.
+I'm not interested ___ politics.|in|on,for,about|interested in.|interesado en = interested in.
+`},
+ {n:10, adv:true, t:"Advanced: at the end of the question, in time vs on time", sub:"Who are you talking to? · in time / on time · in the end / at the end", why:"B2: the preposition often goes at the END of questions and relative clauses (Who are you talking to? the city I grew up in) · on time = punctual, in time = early enough · at the end of = the final part, in the end = finally · by mistake, on purpose, in my opinion, on holiday.", es:"B2: la preposición va al FINAL de preguntas (Who are you talking to?) · on time = puntual, in time = a tiempo para algo · at the end of = al final de, in the end = finalmente.", q:`
+Who are you talking ___?|to/with|in,for,of|The preposition goes at the end: Who are you talking to?|La preposición va al final: ¿Con quién hablas? = Who are you talking to?
+What are you looking ___? (buscando)|for|in,on,to|looking for = buscando, at the end of the question.|¿Qué buscas? = What are you looking for?
+This is the city I grew ___ in.|up|on,at,to|grow up in → the city I grew up in.|la ciudad donde crecí = the city I grew up in.
+Where are you ___? (de dónde eres)|from|of,in,to|Where are you from? — the preposition goes at the end.|¿De dónde eres? = Where are you from?
+We got there just ___ time to catch the train. (early enough)|in|on,at,for|in time = early enough (with a little time left).|in time = a tiempo (justo para algo).
+The train left ___ time, at exactly 9:00.|on|in,at,by|on time = punctual, not late.|on time = puntual.
+___ the end, we decided to stay home. (finalmente)|In|At,On,By|In the end = finally.|In the end = al final / finalmente.
+___ the end of the movie, everyone cried.|At|In,On,By|At the end of + something.|At the end of = al final de.
+You can stay ___ Sunday. Then you have to leave.|until/till|by,since,for|until = up to that moment.|hasta = until.
+She's ___ holiday this week.|on|in,at,of|on holiday / on vacation.|de vacaciones = on holiday.
+Sorry, I deleted it ___ mistake.|by|for,on,with|by mistake (not on purpose).|sin querer = by mistake.
+He did it ___ purpose.|on|by,for,with|on purpose = intentionally.|a propósito = on purpose.
+___ my opinion, it's too expensive.|In|On,For,By|In my opinion.|En mi opinión = In my opinion.
+`}
+];
+PREP_STAGES.forEach(st=>{
+  st.items=st.q.trim().split("\n").filter(l=>l.trim()).map((l,i)=>{ const p=l.split("|").map(x=>x.trim()); return {id:"prep"+st.n+"-"+i, st:st.n, q:p[0], a:p[1].split("/").map(x=>x.trim()), o:(p[2]||"").split(",").map(x=>x.trim()).filter(Boolean), why:p[3]||st.why, es:p[4]||st.es}; });
+  delete st.q;
+});
+const PREP_TEST=`
+The meeting is ___ 10 a.m.|at|Clock times → at.
+My birthday is ___ August.|in|Months → in.
+We have class ___ Wednesday.|on|Days → on.
+I'll see you ___. (next week)|next week|No preposition with next.
+I moved here three years ___.|ago|hace tres años = three years ago.
+The keys are ___ the kitchen table.|on|On a surface → on.
+She lives ___ Lima.|in|Cities → in.
+I'm ___ home tonight.|at|at home.
+We arrived ___ the hotel late.|at|arrive at + a building.
+I'm going ___. See you tomorrow. (to my house)|home|go home, no "to".
+Get ___ the train at the next station.|off|get on / get off a train.
+I've worked here ___ 2021.|since|A starting point → since.
+I've worked here ___ two years.|for|A period → for.
+Send it ___ Friday at the latest.|by|by = no later than.
+I fell asleep ___ the movie.|during|during + an event.
+I'm good ___ languages.|at|good at.
+He's married ___ my cousin.|to|married to.
+It depends ___ you.|on|depend on.
+I'm waiting ___ a call.|for|wait for.
+Can you explain it ___ me?|to|explain it to me.
+We need to ___ the budget. (discutir)|discuss|discuss, no "about".
+Who are you waiting ___?|for|The preposition goes at the end.
+The bus was ___ time today, exactly at 8.|on|on time = punctual.
+___ the end, everything worked out.|In|In the end = finally.
+`.trim().split("\n").map((l,i)=>{ const p=l.split("|").map(x=>x.trim()); return {id:"prept-"+i, st:0, q:p[0], a:p[1].split("/").map(x=>x.trim()), o:[], why:p[2], es:""}; });
+
+/* ---------- Confused words question bank (A2–B2, Spanish help on every question) ----------
+   Noa, Dec 20 2026: pairs Spanish speakers mix up because Spanish uses one word for both
+   (hacer, decir, prestar, recordar, ver/oír, ganar/perder). Sized by content: 7 core stages + ⭐ Advanced.
+   format: sentence with ___ (hint) | right answer(s) / ... | 3 wrong options | why | Spanish hint
+   ~ = also correct English, not what this stage practices (never marked wrong) */
+const CW_STAGES=[
+ {n:1, t:"Make or do?", sub:"make a cake, do homework", why:"make = create or produce something (make a cake, make a mistake, make a decision, make money, make friends) · do = activities, tasks and work (do homework, do the dishes, do exercise, do your best, do a favor).", es:"make = crear o producir algo (make a cake, make a mistake) · do = actividades y tareas (do homework, do the dishes).", q:`
+I need to ___ my homework.|do|make,doing,makes|Tasks and work → do.|Tareas → do: hacer la tarea.
+She ___ a cake for my birthday.|made|did,maked,done|Creating something → make (made).|Crear algo → make: hizo una torta.
+Don't worry, everybody ___ mistakes.|makes|does,do,make|make a mistake.|equivocarse = make a mistake.
+Can you ___ me a favor?|do|make,give,doing|do someone a favor.|hacerme un favor = do me a favor.
+I ___ exercise three times a week.|do|make,practice of,does|do exercise (or "exercise" as a verb).|hacer ejercicio = do exercise.
+We have to ___ a decision today.|make|do,take a,doing|make a decision.|tomar una decisión = make a decision.
+Who's going to ___ the dishes?|do|make,wash of,doing|do the dishes.|lavar la loza = do the dishes.
+He ___ a lot of money in his new job.|makes|does,wins,earns of|make money.|ganar plata = make money (o earn money).
+I'm going to ___ dinner tonight.|make/cook|do,doing,makes|make dinner (cook it).|hacer la comida = make dinner.
+Just ___ your best!|do|make,give,doing|do your best.|haz lo mejor que puedas = do your best.
+She ___ a lot of friends at university.|made|did,knew,won|make friends.|hacer amigos = make friends.
+Can I ___ a phone call?|make|do,doing,take|make a call.|hacer una llamada = make a call.
+I ___ the laundry on Sundays.|do|make,wash,does|do the laundry.|lavar la ropa = do the laundry.
+Sorry, I ___ a mess in the kitchen.|made|did,done,maked|make a mess.|dejar la escoba = make a mess.
+`},
+ {n:2, t:"Say, tell, speak, talk", sub:"say something, tell someone, speak English, talk to a friend", why:"tell + PERSON (tell me, tell her the truth, tell a story/a joke/a lie) · say + WORDS (say hello, say something, say that…, say it to me) · speak + a language or formally (speak English) · talk = have a conversation (talk to someone, talk about something).", es:"tell + PERSONA (tell me) · say + palabras (say hello, say that…) · speak + idioma (speak English) · talk = conversar (talk to someone).", q:`
+Can you ___ me the time?|tell|say,speak,talk|tell + person.|decirme la hora = tell me the time.
+She ___ hello and left.|said|told,talked,spoke|say + words (say hello).|dijo hola = said hello.
+Do you ___ English?|speak|talk,say,tell|speak + a language.|hablar inglés = speak English.
+We ___ for hours last night.|talked|said,told,spoke to|talk = have a conversation.|conversamos = we talked.
+He ___ me that he was tired.|told|said,talked,spoke|tell + person + that…|me dijo que… = he told me that…
+He ___ that he was tired.|said|told,talked,spoke|say + that… (no person).|dijo que… = he said that…
+Don't ___ lies!|tell|say,speak,talk|tell a lie / a joke / a story / the truth.|mentir = tell lies.
+What did you ___? I didn't hear you.|say|tell,talk,speak|say + words.|¿Qué dijiste? = What did you say?
+I need to ___ to my boss about the schedule.|talk/speak|say,tell,tell to|talk to / speak to someone.|hablar con alguien = talk to someone.
+My grandpa loves to ___ stories.|tell|say,talk,speak|tell a story.|contar una historia = tell a story.
+Can I ___ something?|say|tell,talk,speak|say + something.|¿puedo decir algo? = can I say something?
+She ___ three languages.|speaks|talks,says,tells|speak + a language.|habla tres idiomas = speaks three languages.
+___ me about your weekend!|Tell|Say,Speak,Talk|Tell me about…|Cuéntame de… = Tell me about…
+`},
+ {n:3, t:"Borrow / lend · bring / take", sub:"Can I borrow your pen? · Can you lend me $10? · bring it here, take it there", why:"borrow = you GET something for a while (Can I borrow your pen?) · lend = you GIVE it for a while (Can you lend me your pen?) · bring = come HERE with it · take = go THERE with it.", es:"borrow = pedir prestado (yo recibo) · lend = prestar (yo doy) · bring = traer (hacia acá) · take = llevar (hacia allá).", q:`
+Can I ___ your pen? (pedirte prestado)|borrow|lend,loan me,take of|borrow = get something for a while.|pedir prestado = borrow.
+Can you ___ me your pen? (prestarme)|lend/loan|borrow,borrowing,give of|lend = give something for a while.|prestar = lend.
+I ___ my bike to my brother last week.|lent/loaned|borrowed,lended,borrow|lend → lent (past).|le presté = I lent.
+She ___ a book from the library.|borrowed|lent,lended,loaned|borrow from a place or person.|sacó prestado = borrowed.
+Don't forget to ___ your umbrella when you go out. (llevar)|take/~bring|carry of,brought|take = go there with it.|llevar = take.
+Can you ___ some chips to the party at my house? (traer)|bring|take,carry,brought|bring = come here with it.|traer = bring.
+I'll ___ you to the airport tomorrow.|take|bring,carry,drive of|take someone somewhere (there).|llevarte al aeropuerto = take you to the airport.
+___ me a glass of water, please. (tráeme)|Bring|Take,Carry,Borrow|bring = to where I am.|tráeme = bring me.
+Could you ___ me 5,000 pesos until Friday?|lend/loan|borrow,borrow to,lending|lend someone money.|prestarme plata = lend me money.
+Can I ___ your phone for a second?|borrow/use|lend,loan,lending|borrow (or just "use" for a quick moment).|¿me prestas tu celular? = can I borrow your phone?
+I always ___ my laptop to work.|take/~bring|carry of,brought,borrow|take = go there with it.|llevo mi computador al trabajo = I take my laptop to work.
+He ___ his girlfriend to the party last night.|brought/took|borrowed,lent,carried of|bring (to where the speaker was) or take (from the speaker's place).|llevó / trajo a su polola = brought / took his girlfriend.
+`},
+ {n:4, t:"Remember or remind?", sub:"I remember your name · Remind me to call her", why:"remember = keep something in your own memory (I remember your name, remember to call) · remind = make SOMEONE ELSE remember (remind me to call, you remind me of my sister).", es:"remember = recordar tú mismo · remind = hacer que OTRA persona recuerde (recuérdame = remind me). remind someone of = recordarle a alguien (parecerse).", q:`
+I can't ___ his name.|remember|remind,remind me,memory|remember = in your own memory.|no me acuerdo de su nombre = I can't remember his name.
+Can you ___ me to call my mom? (recuérdame)|remind|remember,remember to,reminds|remind someone to do something.|recuérdame = remind me.
+You ___ me of my sister. (te pareces a)|remind|remember,remembers,are remembering|remind someone of someone.|me recuerdas a mi hermana = you remind me of my sister.
+Did you ___ to lock the door?|remember|remind,reminded,remind you|remember to do something.|¿te acordaste de cerrar? = did you remember to lock?
+This song ___ me of summer.|reminds|remembers,remember,reminding|something reminds you of something.|esta canción me recuerda el verano = reminds me of summer.
+I ___ that day very well.|remember|remind,reminded of,am reminding|remember something from the past.|recuerdo ese día = I remember that day.
+Please ___ him about the meeting.|remind|remember,remember to,recall him|remind someone about something.|recuérdale la reunión = remind him about the meeting.
+___ to bring your passport!|Remember|Remind,Remind you,Reminding|Remember to + verb.|Acuérdate de traer = Remember to bring.
+I set an alarm to ___ me.|remind|remember,remember to,reminding|remind = make someone remember.|para que me recuerde = to remind me.
+Do you ___ me? We met in Valparaíso.|remember|remind,remind of,reminds|remember someone.|¿te acuerdas de mí? = do you remember me?
+`},
+ {n:5, t:"Look, see, watch · hear, listen", sub:"look at, see, watch TV · hear a noise, listen to music", why:"see = your eyes just notice it · look (at) = you turn your eyes on purpose · watch = look at something that moves or changes for a while (TV, a movie, a game) · hear = your ears just notice it · listen (to) = you pay attention on purpose.", es:"see = ver (sin intención) · look at = mirar (a propósito) · watch = ver algo en movimiento (TV, película) · hear = oír · listen to = escuchar (a propósito).", q:`
+Did you ___ the game last night? (en la tele)|watch/see|look,look at,hear|watch a game / TV / a movie.|ver un partido = watch a game.
+___ at this photo!|Look|See,Watch,Listen|look at = turn your eyes on purpose.|mira esta foto = look at this photo.
+I can't ___ anything. It's too dark.|see|look,watch,look at|see = your eyes notice.|no veo nada = I can't see anything.
+Did you ___ that noise?|hear|listen,listen to,hearing|hear = your ears notice.|¿escuchaste ese ruido? = did you hear that noise?
+I love ___ to podcasts.|listening|hearing,hear,listen|listen to = pay attention on purpose.|escuchar podcasts = listen to podcasts.
+We ___ a movie on Netflix last night.|watched/saw|looked,looked at,heard|watch a movie (see a movie is fine too).|vimos una película = watched a movie.
+___ to me, please. This is important.|Listen|Hear,Look,Watch|listen to = pay attention.|escúchame = listen to me.
+I ___ Daniela at the supermarket yesterday.|saw|watched,looked,looked at|see someone (by chance).|vi a Daniela = I saw Daniela.
+Can you ___ me? Is my microphone on?|hear|listen,listen to,listen me|hear = your ears notice (Zoom!).|¿me escuchas? = can you hear me?
+She ___ out of the window for a long time.|looked|saw,watched of,listened|look out of the window.|miró por la ventana = looked out of the window.
+I ___ the news every morning.|watch/listen to/read|look,look at,hear of|watch the news (TV), listen to it (radio).|veo las noticias = I watch the news.
+I ___ what you mean.|see|look,watch,look at|I see = I understand.|entiendo = I see.
+`},
+ {n:6, t:"Win, earn · lose, miss", sub:"win a game, earn money · lose your keys, miss the bus", why:"win = a game, prize or competition · earn = get money for work (make money too) · lose = not find something, or not win · miss = not catch (a bus), not go (a class), or feel sad someone isn't here (I miss you).", es:"ganar → win (un juego) o earn (plata por trabajo) · perder → lose (llaves, un partido) o miss (el bus, una clase) · extrañar = miss.", q:`
+Chile ___ the game 2–0!|won|earned,gained,winned|win a game.|ganó el partido = won the game.
+How much do you ___ a month? (por trabajo)|earn/make|win,gain,winning|earn / make money from work.|¿cuánto ganas? = how much do you earn?
+I ___ my keys again!|lost|missed,forgot of,loosed|lose something = can't find it.|perdí las llaves = I lost my keys.
+Hurry or we'll ___ the bus!|miss|lose,lost,loose|miss the bus = not catch it.|perder el bus = miss the bus.
+I ___ you so much! (extraño)|miss|lose,lost,am missing of|miss someone = feel sad they're not here.|te extraño = I miss you.
+She ___ the lottery!|won|earned,gained,winned|win a prize / the lottery.|ganó la lotería = won the lottery.
+Sorry, I ___ the class yesterday. I was sick.|missed|lost,losed,failed of|miss a class = not go.|me perdí la clase = I missed the class.
+Our team ___ the final. We were so sad.|lost|missed,lose,losed|lose a game = not win.|perdimos la final = we lost the final.
+He ___ a lot of money as a lawyer.|earns/makes|wins,gains of,earn|earn / make money from work.|gana mucha plata = earns a lot of money.
+Don't ___ this opportunity!|miss|lose of,lost,loose|miss an opportunity / a chance.|no te pierdas esta oportunidad = don't miss this opportunity.
+I ___ weight on vacation.|lost|missed,losed,lose of|lose weight.|bajé de peso = I lost weight.
+Who ___ the race?|won|earned,gained,winned|win a race.|¿quién ganó la carrera? = who won the race?
+`},
+ {n:7, t:"Real life mix", sub:"all the pairs together", why:"make (create) / do (tasks) · tell (person) / say (words) / speak (language) / talk (conversation) · borrow (get) / lend (give) · bring (here) / take (there) · remember / remind · see / look / watch · hear / listen · win / earn · lose / miss.", es:"Todas las parejas juntas: make/do, say/tell, borrow/lend, bring/take, remember/remind, see/look/watch, hear/listen, win/earn, lose/miss.", q:`
+I ___ a mistake in the email. Sorry!|made|did,done,maked|make a mistake.|me equivoqué = I made a mistake.
+Can you ___ me how to get there?|tell|say,speak,talk|tell + person.|¿me dices cómo llegar? = can you tell me how to get there?
+Can I ___ your charger? Mine is dead.|borrow|lend,loan,lending|borrow = get it for a while.|¿me prestas tu cargador? = can I borrow your charger?
+That smell ___ me of my grandma's house.|reminds|remembers,remember,reminding|remind someone of something.|me recuerda = reminds me of.
+We're going to ___ a series tonight.|watch|look,see of,look at|watch a series.|ver una serie = watch a series.
+I ___ the 8:15 train, so I was late.|missed|lost,losed,loosed|miss a train.|perdí el tren = I missed the train.
+Can you ___ me? The connection is bad.|hear|listen,listen to,listen me|hear = your ears notice.|¿me escuchas? = can you hear me?
+Who's going to ___ the shopping today?|do|make,doing,makes|do the shopping.|hacer las compras = do the shopping.
+She ___ that she would come later.|said|told,talked,spoke|say + that (no person).|dijo que vendría = she said that she would come.
+Don't forget to ___ your ID to the exam. (llevar)|take/bring|borrow,lend,carry of|take (there) / bring (to the place you'll be).|lleva tu carnet = take your ID.
+I ___ every word you said.|remember|remind,remind of,am reminding|remember something.|recuerdo cada palabra = I remember every word.
+We ___ about everything: work, family, food…|talked|said,told,spoke of|talk about.|hablamos de todo = we talked about everything.
+`},
+ {n:8, adv:true, t:"Advanced: the tricky extras", sub:"rob/steal · raise/rise · lie/lay · actually · assist/attend · sensible/sensitive", why:"B2 false friends and look-alikes: rob a person or a place / steal a thing · rise (no object: prices rise) / raise (an object: raise your hand) · lie down / lay something down · actually = in fact (not 'actualmente' = currently) · attend = go to (asistir) / assist = help · sensitive = sensible (Spanish) / sensible = sensato.", es:"rob (persona/lugar) / steal (cosa) · rise (sube solo) / raise (subes algo) · actually = en realidad (actualmente = currently) · attend = asistir / assist = ayudar · sensitive = sensible / sensible = sensato.", q:`
+Someone ___ my phone on the bus.|stole|robbed,stealed,stolen|steal a thing.|me robaron el celular = someone stole my phone.
+They ___ a bank in the city center.|robbed|stole,stealed,steal|rob a place or a person.|asaltaron un banco = robbed a bank.
+Prices ___ every year. (suben)|rise/go up|raise,raises,arise|rise = go up by itself (no object).|los precios suben = prices rise.
+If you have a question, ___ your hand.|raise|rise,arise,rose|raise something (object).|levanta la mano = raise your hand.
+I'm tired. I'm going to ___ down for a bit. (acostarme)|lie|lay,laid,lying|lie down (no object).|acostarme = lie down.
+I ___ in Santiago now. (actualmente)|currently live/live|actually live,actual live,actually lives|actualmente = currently. actually = en realidad.|actualmente = currently (no "actually").
+I thought he was Spanish, but ___ he's Argentinian. (en realidad)|actually|currently,actual,at the moment|actually = in fact.|en realidad = actually.
+How many people ___ the conference? (asistieron)|attended|assisted,assisted to,attended to|attend = go to an event.|asistir = attend (assist = ayudar).
+She cries at every movie. She's very ___. (sensible, en español)|sensitive|sensible,sensibly,sensitivity|sensitive = sensible (español).|sensible = sensitive.
+Saving money for emergencies is a very ___ idea. (sensata)|sensible|sensitive,sensitively,sense|sensible = sensato.|sensato = sensible.
+I ___ with you. (estoy de acuerdo)|agree|am agree,am agreed,agree to|agree is a verb: I agree — never "I am agree".|estoy de acuerdo = I agree (nunca "I am agree").
+He ___ me to help with the move. (pidió)|asked|asked for,questioned,demanded|ask someone to do something.|me pidió que = he asked me to.
+`}
+];
+CW_STAGES.forEach(st=>{
+  st.items=st.q.trim().split("\n").filter(l=>l.trim()).map((l,i)=>{ const p=l.split("|").map(x=>x.trim()); return {id:"cw"+st.n+"-"+i, st:st.n, q:p[0], a:p[1].split("/").map(x=>x.trim()), o:(p[2]||"").split(",").map(x=>x.trim()).filter(Boolean), why:p[3]||st.why, es:p[4]||st.es}; });
+  delete st.q;
+});
+const CW_TEST=`
+I have to ___ my homework tonight.|do|Tasks → do.
+She ___ a big mistake.|made|make a mistake.
+He ___ me a funny story.|told|tell a story.
+What did she ___?|say|say + words.
+Do you ___ Portuguese?|speak|speak + a language.
+Can I ___ your umbrella?|borrow|borrow = get it for a while.
+Can you ___ me your umbrella?|lend|lend = give it for a while.
+___ me a coffee when you come back. (tráeme)|Bring|bring = here.
+Can you ___ me to send the email?|remind|remind someone to do something.
+I don't ___ where I parked.|remember|remember = in your own memory.
+We ___ a movie last night.|watched|watch a movie.
+___ at that dog! It's so cute.|Look|look at = on purpose.
+I love ___ to music while I cook.|listening|listen to.
+Can you ___ me? My mic isn't working well.|hear|hear = your ears notice.
+Colo-Colo ___ the game.|won|win a game.
+How much does a teacher ___ in Chile?|earn|earn money from work.
+I ___ my wallet!|lost|lose something.
+I ___ my family so much.|miss|miss = extrañar.
+Someone ___ my bike.|stole|steal a thing.
+I ___ the meeting yesterday. (asistí)|attended|attend = go to an event.
+`.trim().split("\n").map((l,i)=>{ const p=l.split("|").map(x=>x.trim()); return {id:"cwt-"+i, st:0, q:p[0], a:p[1].split("/").map(x=>x.trim()), o:[], why:p[2], es:""}; });
+
 /* ---------- Practice home page, grammar modules, My mistakes, weekly goal ---------- */
 (function(){
   const view=document.getElementById("v-quiz"), hub=document.getElementById("prHub"); if(!view||!hub) return;
@@ -4603,6 +4939,8 @@ Since I joined the company, I ___ two promotions. (get)|have got/have gotten/'ve
     art:{id:"art",name:"Articles: a, an, the",lname:"articles",the:"",stages:ART_STAGES,test:ART_TEST,toy:"🧸 Teddy bear",toyName:"Teddy bear",ico:"🅰️"},
     cond:{id:"cond",name:"Conditionals",lname:"conditionals",the:"",stages:COND_STAGES,test:COND_TEST,toy:"🪄 Magic wand",toyName:"Magic wand",ico:"🔀"},
     pspp:{id:"pspp",name:"Past simple vs present perfect",lname:"past simple vs present perfect",the:"",stages:PSPP_STAGES,test:PSPP_TEST,toy:"📔 Photo album",toyName:"Photo album",ico:"🔁"},
+    prep:{id:"prep",name:"Prepositions",lname:"prepositions",the:"",stages:PREP_STAGES,test:PREP_TEST,toy:"🧳 Travel suitcase",toyName:"Travel suitcase",ico:"📍"},
+    cw:{id:"cw",name:"Confused words",lname:"confused words",the:"",stages:CW_STAGES,test:CW_TEST,toy:"🪞 Hand mirror",toyName:"Hand mirror",ico:"⚖️"},
     ed:{id:"ed",name:"-ed endings",lname:"-ed endings",stages:ED_STAGES,test:ED_TEST,toy:"🔔 Little bell",toyName:"Little bell",ico:"🔊"},
     /* English for Specific Purposes (Nov 21 2026): same stages engine, no buddy toy, lives in its own Practice section */
     int:{id:"int",name:"Job interviews",lname:"job interview English",the:"",stages:INT_STAGES,test:INT_TEST,esp:true,noToy:true,ico:"👔"}
@@ -6536,6 +6874,11 @@ document.addEventListener("click",e=>{ if(e.target.closest("[data-welcome]")) op
 /* ---------------- what's new (changelog) ---------------- */
 // Add new entries at the TOP. The popup shows the newest entry once to returning students.
 const CHANGELOG=[
+  {id:"2026-1220-prep", big:true, date:"December 20, 2026", title:"📍 New: Prepositions and Confused words", items:[
+    ["📍","Prepositions","<b>at</b> 8, <b>on</b> Monday, <b>in</b> July, <b>arrive in</b> Santiago, <b>married to</b>, <b>depends on</b>… 9 stages plus a ⭐ Advanced one, with the classic Spanish traps. It's in Practice → Grammar.","quiz"],
+    ["⚖️","Confused words","<b>make</b> or <b>do</b>? <b>say</b> or <b>tell</b>? <b>borrow</b> or <b>lend</b>? <b>lose</b> or <b>miss</b>? The pairs Spanish mixes up because it uses one word for both. It's in Practice → Word packs.","quiz"],
+    ["🧳","New toys","Finish them and your study buddy gets a 🧳 suitcase and a 🪞 mirror (and a ⛵ sailboat and a 🎩 top hat for the Advanced stages).",""]
+  ]},
   {id:"2026-1220-buddy", date:"December 20, 2026", title:"Buddy, voice and tidier windows", items:[
     ["🐾","Bigger buddy on phones","Your pocket pet is bigger on phones, slides smoothly out of the way while you scroll, and its speech bubble is shorter so it covers less of the page. Hunger and progress are still in your buddy’s home.",""],
     ["🔊","A new voice","The 🔊 Listen buttons now use the same AI voice on every device.",""],

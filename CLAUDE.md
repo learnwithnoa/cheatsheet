@@ -98,6 +98,8 @@ Noa (he/him, spelled "Noa") is an English coach in Chile. He isn't a developer: 
   Male voice (Noa, Dec 19 2026): Sound natural passes voice "m" = Gemini "Puck" (TTS_VOICE in pay/worker.js, also in cloud.js's fallback); since later that day every Listen button uses Puck too, on every device (ios-sound.js csVoice.active() no longer iPhone-only; the device voice is the backup). voice "f" = Kore, unused.
   Buddy toys: learning every card in a part unlocks 🎤 Microphone / 📻 Retro radio / 📣 Megaphone (buddy.js ITEMS with `nt:` part index, pixel art in T; 072 sets window.__csNatDone and calls __bdNatCheer when a part completes).
   Content: `build/parts/natbank.js` (NAT_PARTS: 3 parts, 12 lessons, all open from the start — Noa; card ids must never change). Home: Today's review (due cards from every lesson), parts with progress + 🏅 when done, each lesson has Start and 🎧 Listen (hear it, pick what was said).
+- Prepositions (`prep`, `build/parts/prepbank.js`, 9 stages + ⭐) and Confused words (`cw`, `build/parts/cwbank.js`, 7 stages + ⭐; make/do, say/tell, borrow/lend, remember/remind, see/look/watch, win/earn/lose/miss) (Noa, Dec 20 2026): sized by content using the CEFR Core Inventory, not by the other modules.
+  prep's tile is in Grammar (ORDER after art); cw's tile sits above the word packs (`#cwTiles` in v-quiz.html's vocab panel) but runs on the grammar stages engine. Lessons in lessons_more.js; notes time/place/tofor → prep, domake/saytell → cw (070). Toys: 🧳 suitcase / ⛵ sailboat, 🪞 mirror / 🎩 top hat.
 - `pod/` — podcast MP3s; `.github/workflows/podcast-audio.yml` converts episodes queued in `pod/queue.txt`.
 
 ## Build

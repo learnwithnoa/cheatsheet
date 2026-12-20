@@ -5130,6 +5130,9 @@ html.rd body :is(.qa-x,.cs-x,.bd-x,.tip-x,.sn-x,.rdt-x,.tw-x,.nm-x,.cs-lbx,.cs-u
 html.rd body #buddy .bd-bub .bd-bx:not(#z):not(#z){box-sizing:border-box!important;width:28px!important;height:28px!important;min-width:28px!important;min-height:28px!important}
 html.rd body #buddy .bd-bub .bd-bx:not(#z):not(#z)::before{font-size:17px}
 html.rd #buddy .bd-bub .bd-ic-top{min-height:28px;align-items:center}
+/* Confused words (Dec 20 2026): its tile sits above the word packs, in its own row (no 01 number, it is a module, not a pack) */
+html.rd #cwTiles .pr-tile::after{content:none}
+#cwTiles{margin-bottom:14px}
 
 
 /* landing light/dark switch: line icons that roll (Nov 27 2026) */

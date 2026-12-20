@@ -1,7 +1,7 @@
 # after ext patches: buddy.js cache version + What's new entry for the two new modules
 import sys, re
 p=sys.argv[1]; s=open(p,encoding="utf-8").read()
-s=re.sub(r'buddy\.js\?v=\d+','buddy.js?v=95',s)
+s=re.sub(r'buddy\.js\?v=\d+','buddy.js?v=96',s)
 a='const CHANGELOG=[\n'
 assert s.count(a)==1
 if '2026-1113-mods' not in s:
@@ -843,6 +843,16 @@ if 'id:"2026-1220-buddy"' not in s:
     ["🔊","A new voice","The 🔊 Listen buttons now use the same AI voice on every device.",""],
     ["✖️","One close button","Every pop-up and window now closes with the same × in the top-right corner, and your buddy’s speech bubble has one too.",""],
     ["📅","Club week on phones","On Home, “This week in the club” is easier to read on phones: each class has a date stamp, and recordings have a ▶ button.",""]
+  ]},
+''',1)
+    open(p,"w",encoding="utf-8").write(s)
+# Dec 20: two new practice modules (big: pop-up)
+s=open(p,encoding="utf-8").read()
+if 'id:"2026-1220-prep"' not in s:
+    s=s.replace(a,a+'''  {id:"2026-1220-prep", big:true, date:"December 20, 2026", title:"📍 New: Prepositions and Confused words", items:[
+    ["📍","Prepositions","<b>at</b> 8, <b>on</b> Monday, <b>in</b> July, <b>arrive in</b> Santiago, <b>married to</b>, <b>depends on</b>… 9 stages plus a ⭐ Advanced one, with the classic Spanish traps. It's in Practice → Grammar.","quiz"],
+    ["⚖️","Confused words","<b>make</b> or <b>do</b>? <b>say</b> or <b>tell</b>? <b>borrow</b> or <b>lend</b>? <b>lose</b> or <b>miss</b>? The pairs Spanish mixes up because it uses one word for both. It's in Practice → Word packs.","quiz"],
+    ["🧳","New toys","Finish them and your study buddy gets a 🧳 suitcase and a 🪞 mirror (and a ⛵ sailboat and a 🎩 top hat for the Advanced stages).",""]
   ]},
 ''',1)
     open(p,"w",encoding="utf-8").write(s)
