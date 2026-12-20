@@ -2,11 +2,11 @@
    Club members sign up with 3 things they like (clubVotes, poll "santa26", field likes) until Tue Dec 15, 8pm (Chile).
    The pay helper's hourly run (pay/worker.js santaRun) then draws the names, writes each person's match to users/{uid}/data/santa
    and sends a Hibi message. Each member writes their gift (a short poem + a series/book/podcast recommendation) to their own
-   users/{uid}/data/santa-gift until Sat Dec 19, 23:59. Reveal party: Deep Dive Monday, Dec 21, 8pm. After it, everyone finds the gift
+   users/{uid}/data/santa-gift until Mon Dec 21, 14:00 (moved from Sat 19 23:59, Noa Dec 20). Reveal party: Deep Dive Monday, Dec 21, 8pm. After it, everyone finds the gift
    they received on this card. Noa sees the sign-ups, the pairs, who has sent a gift, backup gifts and a Party mode for screen sharing. */
 (function(){
   const NOA="J8D2tjQmBaaA2QN730tSfSrjfm73";
-  const C={id:"santa26",signup:["2026-12-15","20:00"],gift:["2026-12-19","23:59"],party:["2026-12-21","20:00"],min:6,end:"2026-12-31",zoom:"https://us06web.zoom.us/j/87831226919"};
+  const C={id:"santa26",signup:["2026-12-15","20:00"],gift:["2026-12-21","14:00"],party:["2026-12-21","20:00"],min:6,end:"2026-12-31",zoom:"https://us06web.zoom.us/j/87831226919"};
   const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const nl=s=>esc(s).replace(/\n/g,"<br>");
   function chileMs(iso,hm){ const [y,m,d]=iso.split("-").map(Number),[h,mi]=String(hm).split(":").map(Number),guess=Date.UTC(y,m-1,d,h,mi);

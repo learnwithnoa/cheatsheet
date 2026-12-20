@@ -65,8 +65,8 @@ Noa (he/him, spelled "Noa") is an English coach in Chile. He isn't a developer: 
   Sign-ups = the week's RSVP (clubVotes poll r_<week>, weekday in opt), so "Save my seat" = "I'm going" on that week's post. Date/min/zoom in C; films in FILMS (empty = "announced soon"). Hides after the class ends.
 - Club Secret Santa (Noa, Dec 9 2026): `src/scripts/069-santa.js` (card on Home before "More for today" + on the Club page, styles `.sn-*` at the end of redesign.css) + pay/worker.js `santaRun` (hourly :07 chain).
   Sign-ups = clubVotes poll `santa26` (field likes) until Tue Dec 15 20:00 Chile; min 6 (fewer: Noa taps "Draw anyway" / "Cancel" on his card → t-santa.force / cancel);
-  the draw writes users/{uid}/data/santa {to,toName,toLikes} + a Hibi message; gifts (poem + series/book/podcast recommendation) in users/{uid}/data/santa-gift until Sat Dec 19 23:59;
-  reminders Thu 17 10:00 + Sat 19 12:00; Noa's overview users/{Noa}/data/t-santa (pairs, sent, backup gifts he writes); Party mode on his card for the reveal party (Deep Dive Monday Dec 21, 8pm);
+  the draw writes users/{uid}/data/santa {to,toName,toLikes} + a Hibi message; gifts (poem + series/book/podcast recommendation) in users/{uid}/data/santa-gift until Mon Dec 21 14:00 (moved from Sat 19 23:59 by Noa on Dec 20);
+  reminders Thu 17 10:00 + Sat 19 12:00 + Mon 21 10:00 ("you have a little more time"); Noa's overview users/{Noa}/data/t-santa (pairs, sent, backup gifts he writes); Party mode on his card for the reveal party (Deep Dive Monday Dec 21, 8pm);
   after the party each person's santa doc gets `got` (the gift they received). Dates live in BOTH files (C in 069, SANTA in worker.js).
   Noa plays too (Dec 10 2026): his card has his own sign-up / "Your person is…" + gift form above the organizer tools, and once he has a match every Santa is shown as "🤫 Santa" to him until 3 h after the party (no Hibi messages to himself; reminders never name him as someone's person).
 - `cachai/index.html` — public lead-magnet guide (no sign-in), hand-written, Tech Grunge: hibi.cl/cachai/ (Noa, Dec 10 2026). Sent by DM to people who comment "CACHAI"

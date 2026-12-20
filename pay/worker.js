@@ -577,7 +577,7 @@ function chileMs(iso, hm) {
 // member to their own users/{uid}/data/santa-gift; reminders go out on Thu (10:00) and Sat (12:00) to whoever hasn't sent one;
 // after the reveal party each person's santa doc gets the gift they received. Noa's overview: users/{Noa}/data/t-santa.
 // Fewer than SANTA.min sign-ups: nothing is drawn until Noa taps "Draw anyway" on Hibi (t-santa.force) or cancels (t-santa.cancel).
-const SANTA = { id: "santa26", signup: ["2026-12-15", "20:00"], gift: ["2026-12-19", "23:59"], party: ["2026-12-21", "20:00"], min: 6, zoom: "https://us06web.zoom.us/j/87831226919", rem: [["2026-12-17", "10:00"], ["2026-12-19", "12:00"]] };
+const SANTA = { id: "santa26", signup: ["2026-12-15", "20:00"], gift: ["2026-12-21", "14:00"], party: ["2026-12-21", "20:00"], min: 6, zoom: "https://us06web.zoom.us/j/87831226919", rem: [["2026-12-17", "10:00"], ["2026-12-19", "12:00"], ["2026-12-21", "10:00"]] };   // gift deadline moved from Sat 19 23:59 to Mon 21 14:00 (Noa, Dec 20 2026), plus a 3rd reminder that morning
 async function santaRun(env) {
   const now = Date.now(), cut = chileMs(...SANTA.signup), party = chileMs(...SANTA.party);
   if (now < cut || now > party + 10 * 86400000) return { santa: "not now" };
@@ -612,7 +612,7 @@ async function santaRun(env) {
     for (const p of st.pairs || []) {
       if (gifts[p.uid] || p.uid === TEACHER) continue; const first = p.name.split(/\s+/)[0] || "there";
       const who = p.to === TEACHER ? "your person" : p.toName.split(/\s+/)[0];   // messages come from Noa's account: never name him as someone's person
-      const text = k === 0 ? `Hi ${first}! 🎁 2 days left to send your Secret Santa gift for ${who}: a short poem + a recommendation. It's on Hibi (Home → Secret Santa). Deadline: Saturday, December 19.` : `Hi ${first}! ⏰ Last call: your Secret Santa gift is due tonight. Write your short poem and your recommendation on Hibi (Home → Secret Santa) so ${who} gets a gift on Monday! 🎄`;
+      const text = k === 0 ? `Hi ${first}! 🎁 2 days left to send your Secret Santa gift for ${who}: a short poem + a recommendation. It's on Hibi (Home → Secret Santa). Deadline: Saturday, December 19.` : k === 1 ? `Hi ${first}! ⏰ Last call: your Secret Santa gift is due tonight. Write your short poem and your recommendation on Hibi (Home → Secret Santa) so ${who} gets a gift on Monday! 🎄` : `Hi ${first}! 🎁 Good news: you have a little more time. Send your Secret Santa gift for ${who} (a short poem + a recommendation) on Hibi (Home → Secret Santa) by today at 2 pm, before tonight's party. 🎄`;
       try { await noaMessage(env, p.uid, p.name, text); sent.push({ uid: p.uid, name: p.name, from: "Noa", at: Date.now(), why: "Secret Santa: gift reminder" }); } catch (e) { console.log("santa reminder", e.message); }
     }
     if (sent.length) { const cur = (await getJ(env, TEACHER, "t-mailsent")) || []; await setJ(env, TEACHER, "t-mailsent", sent.concat(cur).slice(0, 100)); }
