@@ -598,6 +598,8 @@ html.cs-focus .bd,html.cs-focus .bd-mini{display:none!important}
 @keyframes bdTw{0%,100%{opacity:0;transform:scale(.5)}50%{opacity:1;transform:scale(1.1)}}
 .bd-bub{pointer-events:auto;background:var(--surface,#fff);color:var(--ink,#222);border:1.5px solid var(--line,#ddd);border-radius:14px 14px 4px 14px;box-shadow:0 8px 24px rgba(0,0,0,.14);padding:9px 11px;font:600 13.5px/1.4 var(--body,sans-serif);max-width:270px;margin-bottom:34px}
 .bd-bub[hidden]{display:none}
+.bd-bub{position:relative}.bd-bub .bd-bx{position:absolute;top:6px;right:6px;width:28px;height:28px;padding:0;display:grid;place-items:center;border:1.5px solid var(--line,#ccc);background:var(--surface,#fff);color:var(--ink,#222);font:700 17px/1 ui-monospace,monospace;cursor:pointer;border-radius:8px;z-index:1}
+.bd-bub .bd-bx+.bd-msg{padding-right:30px}.bd-bub .bd-bx+.bd-acts{margin-right:34px}
 .bd-bub .bd-acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px;align-items:center}
 .bd-acts-l{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .bd-bub .bd-tuck{margin-left:auto;padding:6px 9px}
@@ -891,7 +893,7 @@ html.cs-calm .bd-z{animation:none;opacity:.8}
       if (html) { const t = document.createElement("div"); t.innerHTML = html; t.querySelectorAll(".bd-ic").forEach(x => x.remove()); const h = t.innerHTML.trim(); if (h) setTimeout(() => stageSay(h, ms), 0); }
       return; }
     clearTimeout(bubTimer);
-    bub.innerHTML = (html ? `<div class="bd-msg">${html}</div>` : "") + (acts ? `<div class="bd-acts">${acts}</div>` : "");
+    bub.innerHTML = `<button class="bd-bx" type="button" data-bd="bubx" aria-label="Close" title="Close">×</button>` + (html ? `<div class="bd-msg">${html}</div>` : "") + (acts ? `<div class="bd-acts">${acts}</div>` : "");   /* × on every bubble (Noa, Dec 20 2026) */
     bub.hidden = false;
     if (ms !== 0) bubTimer = setTimeout(() => { bub.hidden = true; }, ms || 5000);
   }
@@ -1151,7 +1153,7 @@ html.cs-calm .bd-z{animation:none;opacity:.8}
     const b = e.target.closest("[data-bd]"); if (!b) return;
     const a = b.dataset.bd;
     if (a === "feed") feed(); else if (a === "pet") petIt(); else if (a === "open") { hideBub(); openModal(); } else if (a === "min") setMin(true);
-    else if (a === "adopt") { hideBub(); openModal("adopt"); } else if (a === "later") { hideBub(); }
+    else if (a === "adopt") { hideBub(); openModal("adopt"); } else if (a === "later" || a === "bubx") { hideBub(); }
     else if (a === "duels") { hideBub(); if (window.csGo) window.csGo("park"); setTimeout(() => { const d = $("duelBoard"); if (d) d.scrollIntoView({ behavior: "smooth", block: "start" }); }, 900); }
   });
 

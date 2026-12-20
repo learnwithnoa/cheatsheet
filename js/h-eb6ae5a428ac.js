@@ -6536,9 +6536,10 @@ document.addEventListener("click",e=>{ if(e.target.closest("[data-welcome]")) op
 /* ---------------- what's new (changelog) ---------------- */
 // Add new entries at the TOP. The popup shows the newest entry once to returning students.
 const CHANGELOG=[
-  {id:"2026-1220-buddy", date:"December 20, 2026", title:"Buddy, voice and club week", items:[
+  {id:"2026-1220-buddy", date:"December 20, 2026", title:"Buddy, voice and tidier windows", items:[
     ["🐾","Bigger buddy on phones","Your pocket pet is bigger on phones, and its speech bubble is shorter so it covers less of the page. Hunger and progress are still in your buddy’s home.",""],
     ["🔊","A new voice","The 🔊 Listen buttons now use the same AI voice on every device.",""],
+    ["✖️","One close button","Every pop-up and window now closes with the same × in the top-right corner, and your buddy’s speech bubble has one too.",""],
     ["📅","Club week on phones","On Home, “This week in the club” is easier to read on phones: each class has a date stamp, and recordings have a ▶ button.",""]
   ]},
   {id:"2026-1219-natural", big:true, date:"December 19, 2026", title:"🗣️ New: Sound natural", items:[
@@ -7213,7 +7214,7 @@ function wnWeekly(){ const seen=String(LS.get("ncs-seen-version","")); const out
   if(out.length>1) document.getElementById("wnBody").innerHTML='<p class="cl-date" style="margin:0 0 8px">Your weekly summary · '+out.length+' updates</p>'+out.map(e=>'<h3 class="wn-wk-h">'+e.title+' <small>'+e.date+'</small></h3>'+clItems(e)).join(""); }
 function openWN(){ LS.set("ncs-wnlast",Date.now()); const l=document.getElementById("wnLess"); if(l){ const p=String(LS.get("ncs-wnpref","all")); l.textContent=p==="week"?"Turn these pop-ups off":"See fewer of these"; l.dataset.to=p==="week"?"none":"week"; } wn.hidden=false; wnBd.hidden=false; setTimeout(()=>document.getElementById("wnOk").focus(),30); }
 function closeWN(){ wn.hidden=true; wnBd.hidden=true; LS.set("ncs-seen-version",CL_LATEST); }
-document.getElementById("wnOk").addEventListener("click",closeWN);
+document.getElementById("wnOk").addEventListener("click",closeWN); { const x=document.getElementById("wnX"); if(x) x.addEventListener("click",closeWN); }
 document.getElementById("wnLess").addEventListener("click",e=>{ const to=e.currentTarget.dataset.to||"week"; LS.set("ncs-wnpref",to); LS.set("ncs-wnlast",Date.now()); closeWN();
   const t=to==="week"?"OK! You'll get one summary a week instead. Change it anytime in Settings → Home & notifications.":"OK, no more pop-ups. New things show as a dot on the version number at the bottom of the page. Change it in Settings → Home & notifications.";
   if(typeof window.toast==="function") window.toast(t); });

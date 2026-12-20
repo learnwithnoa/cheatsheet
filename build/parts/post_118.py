@@ -1,7 +1,7 @@
 # after ext patches: buddy.js cache version + What's new entry for the two new modules
 import sys, re
 p=sys.argv[1]; s=open(p,encoding="utf-8").read()
-s=re.sub(r'buddy\.js\?v=\d+','buddy.js?v=94',s)
+s=re.sub(r'buddy\.js\?v=\d+','buddy.js?v=95',s)
 a='const CHANGELOG=[\n'
 assert s.count(a)==1
 if '2026-1113-mods' not in s:
@@ -838,9 +838,10 @@ if 'id:"2026-1219-natural"' not in s:
 # Dec 20: buddy on phones + male voice (quiet: no pop-up)
 s=open(p,encoding="utf-8").read()
 if 'id:"2026-1220-buddy"' not in s:
-    s=s.replace(a,a+'''  {id:"2026-1220-buddy", date:"December 20, 2026", title:"Buddy, voice and club week", items:[
+    s=s.replace(a,a+'''  {id:"2026-1220-buddy", date:"December 20, 2026", title:"Buddy, voice and tidier windows", items:[
     ["🐾","Bigger buddy on phones","Your pocket pet is bigger on phones, and its speech bubble is shorter so it covers less of the page. Hunger and progress are still in your buddy’s home.",""],
     ["🔊","A new voice","The 🔊 Listen buttons now use the same AI voice on every device.",""],
+    ["✖️","One close button","Every pop-up and window now closes with the same × in the top-right corner, and your buddy’s speech bubble has one too.",""],
     ["📅","Club week on phones","On Home, “This week in the club” is easier to read on phones: each class has a date stamp, and recordings have a ▶ button.",""]
   ]},
 ''',1)
