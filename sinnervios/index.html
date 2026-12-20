@@ -106,6 +106,20 @@ h2::before{content:"";width:12px;height:12px;flex:none;background:var(--c,var(--
 .bank dd{margin:0;font:700 15px/1.6 var(--mono);word-break:break-word}
 .copy{display:flex;width:100%;align-items:center;justify-content:center;gap:8px;min-height:46px;border:0;border-top:1.5px solid var(--ink);background:var(--ink);color:var(--bg);font:700 13px/1 var(--mono);text-transform:uppercase;letter-spacing:.06em;cursor:pointer}
 .copy.ok{background:var(--green);color:#fff}
+/* pay by card with Mercado Pago (Dec 20 2026) */
+.or{display:flex;align-items:center;gap:12px;margin:22px 0 12px;font:700 12px var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.or::before,.or::after{content:"";flex:1;border-top:1.5px dashed var(--line,#B9B5AA)}
+.mp{background:var(--surface);border:1.5px solid var(--ink);box-shadow:4px 5px 0 rgba(26,26,26,.16);padding:14px 16px}
+.mp p{margin:0 0 12px;font-size:15px;line-height:1.5}
+.mpb{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.mpb button{min-height:56px;border:2px solid var(--ink);background:var(--pop);color:#1A1A1A;font:700 13px/1.25 var(--mono);text-transform:uppercase;letter-spacing:.04em;cursor:pointer;box-shadow:3px 3px 0 var(--ink);padding:8px 10px}
+.mpb button small{display:block;font:400 10.5px var(--mono);letter-spacing:.04em;margin-top:2px}
+.mpb button:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink)}
+.mpb button:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.mpb button[disabled]{opacity:.6;cursor:wait}
+@media (max-width:560px){.mpb{grid-template-columns:1fr}}
+.mpok{display:none;margin:0 0 16px;padding:12px 14px;border:2px solid var(--ink);background:var(--pop-wash,#FBF3C4);font-size:15px;line-height:1.5}
+.mpok.bad{background:var(--surface)}
 @media (hover:hover){.copy:hover{background:var(--pop);color:var(--pop-ink)}}
 
 /* form */
@@ -180,8 +194,8 @@ footer{margin:40px 0 0;padding-top:14px;border-top:1px solid var(--rule);font:40
     </div>
   </section>
 
-  <h2 style="--c:var(--hl1)">1 · Transfiere</h2>
-  <p class="sub">El valor es por el curso completo</p>
+  <h2 style="--c:var(--hl1)">1 · Paga</h2>
+  <p class="sub">Por transferencia o con tarjeta · el valor es por el curso completo</p>
   <div class="prices">
     <div class="price on" style="--c:var(--pop)"><b>$75.000</b><small>Preventa · hasta el 28 de diciembre</small></div>
     <div class="price" style="--c:var(--hl3)"><b>$85.000</b><small>Valor normal</small></div>
@@ -198,9 +212,19 @@ footer{margin:40px 0 0;padding-top:14px;border-top:1px solid var(--rule);font:40
     </dl>
     <button class="copy" type="button" id="copy">Copiar datos</button>
   </div>
+  <div class="or">o con tarjeta</div>
+  <div class="mp" id="mpBox">
+    <p>Prefieres pagar con tarjeta de crédito o débito? Puedes hacerlo con <b>Mercado Pago</b>. El valor con tarjeta incluye la comisión de Mercado Pago.</p>
+    <div class="mpb">
+      <button type="button" data-mp="pre" id="mpPre">$78.000<small>Preventa · hasta el 28 dic</small></button>
+      <button type="button" data-mp="normal">$88.500<small>Valor normal</small></button>
+      <button type="button" data-mp="duo">$156.000<small>Dúo · 2 cupos</small></button>
+    </div>
+  </div>
 
   <h2 style="--c:var(--hl2)">2 · Tus datos</h2>
-  <p class="sub">Después de transferir</p>
+  <p class="sub">Después de pagar</p>
+  <div class="mpok" id="mpOk" role="status"></div>
   <form id="form" novalidate>
     <div class="f">
       <div class="fld"><label for="name">Nombre y apellido</label><input type="text" id="name" autocomplete="name" required></div>
@@ -214,7 +238,7 @@ footer{margin:40px 0 0;padding-top:14px;border-top:1px solid var(--rule);font:40
           <label><input type="radio" name="level" value="No estoy seguro/a"><span>No estoy seguro/a</span></label>
         </div></div>
       <div class="fld"><label for="blocker">En qué situación te bloqueas más cuando hablas inglés?</label><textarea id="blocker" placeholder="Ej: en reuniones de trabajo, cuando me preguntan algo de la nada…"></textarea></div>
-      <div class="fld"><span class="lbl" id="paidL">Cuánto transferiste?</span>
+      <div class="fld" id="paidF"><span class="lbl" id="paidL">Cuánto transferiste?</span>
         <div class="chips" role="radiogroup" aria-labelledby="paidL">
           <label><input type="radio" name="paid" value="$75.000 (preventa)"><span>$75.000 preventa</span></label>
           <label><input type="radio" name="paid" value="$85.000"><span>$85.000</span></label>
@@ -223,7 +247,7 @@ footer{margin:40px 0 0;padding-top:14px;border-top:1px solid var(--rule);font:40
       <div class="fld" id="duo" hidden>
         <label for="friend">Con quién te inscribes?</label><p class="hint">Cada persona completa su propio formulario.</p>
         <input type="text" id="friend" autocomplete="off">
-        <label class="check"><input type="checkbox" id="friendPays"><span>La otra persona ya subió el comprobante (pagamos en una sola transferencia)</span></label>
+        <label class="check" id="friendPaysL"><input type="checkbox" id="friendPays"><span>La otra persona ya subió el comprobante (pagamos en una sola transferencia)</span></label>
       </div>
       <div class="fld" id="fileF"><span class="lbl">Comprobante de la transferencia</span>
         <label class="drop" id="drop"><input type="file" id="file" accept="image/*,application/pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 15v5h16v-5"/></svg><div><b id="fileT">Subir foto o PDF</b><small id="fileS">Un pantallazo sirve</small></div></label>
@@ -232,11 +256,12 @@ footer{margin:40px 0 0;padding-top:14px;border-top:1px solid var(--rule);font:40
       <div class="fld"><span class="lbl">Políticas y condiciones</span>
         <ol class="pol">
           <li>El valor es por el <b>curso completo</b> (4 clases) y se paga antes de empezar.</li>
-          <li>Tu cupo queda reservado cuando envías este formulario con el comprobante. Son <b>máximo 6 cupos</b>, por orden de inscripción.</li>
+          <li>Tu cupo queda reservado cuando envías este formulario con el comprobante (o después de pagar con tarjeta). Son <b>máximo 6 cupos</b>, por orden de inscripción.</li>
           <li>El curso se realiza aunque el grupo sea pequeño.</li>
           <li><b>El pago no es reembolsable ni transferible:</b> una vez que pagas no hay devoluciones, y el cupo no se puede traspasar a otra persona.</li>
           <li>Las clases se graban y quedan en Hibi solo para el grupo. Si faltas a una, puedes verla ahí, pero no se recupera ni se devuelve.</li>
-          <li>El precio de preventa ($75.000) es válido para transferencias hasta el <b>28 de diciembre a las 23:59</b>.</li>
+          <li>El precio de preventa ($75.000 por transferencia o $78.000 con tarjeta) es válido hasta el <b>28 de diciembre a las 23:59</b>.</li>
+          <li>Con tarjeta el valor incluye la comisión de Mercado Pago. Si eliges pagar en cuotas, los intereses los cobra tu banco o Mercado Pago.</li>
           <li>Promo dúo ($150.000): cada persona completa su propio formulario.</li>
         </ol>
         <label class="check"><input type="checkbox" id="accept"><span>Leí y acepto las políticas y condiciones</span></label>
@@ -249,14 +274,31 @@ footer{margin:40px 0 0;padding-top:14px;border-top:1px solid var(--rule);font:40
 
   <section class="done" id="done" role="status" tabindex="-1">
     <h3>Listo, estás dentro ✨</h3>
-    <p>Recibí tu inscripción. Reviso la transferencia y te escribo pronto con tu acceso a Hibi y el link de Zoom.</p>
+    <p>Recibí tu inscripción. Reviso el pago y te escribo pronto con tu acceso a Hibi y el link de Zoom.</p>
     <p>Nos vemos el martes 5 de enero a las 20:00 🫰🏻</p>
   </section>
 
   <footer><span>Hibi 日々 · Learn with Noa</span><span><a href="https://ig.me/m/learnwithnoa">Dudas? Escríbeme por Instagram</a></span></footer>
 </div>
 <script>
-const API="https://hibi-pay.learnwithnoa.workers.dev/api/course-signup", $=id=>document.getElementById(id);
+const API="https://hibi-pay.learnwithnoa.workers.dev/api/course-signup", MPAPI="https://hibi-pay.learnwithnoa.workers.dev/api/course-mp", $=id=>document.getElementById(id);
+/* pay by card (Mercado Pago): the helper makes the payment link, then Mercado Pago sends them back here with ?mp=ok&payment_id=… */
+let mpPay="",mpPlan="";
+(function(){const PRE_END=Date.parse("2026-12-29T02:59:59Z");if(Date.now()>PRE_END){const b=$("mpPre");if(b)b.remove();}
+  document.querySelectorAll("[data-mp]").forEach(b=>b.addEventListener("click",async()=>{const t=b.innerHTML;b.disabled=true;b.textContent="Abriendo Mercado Pago…";
+    try{const r=await fetch(MPAPI,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({plan:b.dataset.mp})});const j=await r.json().catch(()=>({}));
+      if(!r.ok||!j.url)throw new Error(j.error||r.status);location.href=j.url;}
+    catch(e){b.disabled=false;b.innerHTML=t;alertMp(/ended/.test(e.message)?"La preventa ya terminó. Elige el valor normal o el dúo.":"No se pudo abrir Mercado Pago. Prueba de nuevo, o paga por transferencia. Si sigue fallando, escríbeme por Instagram.",true);}}));
+  const q=new URLSearchParams(location.search),st=q.get("mp");let saved=null;try{saved=JSON.parse(sessionStorage.getItem("sn-mp")||"null")}catch(e){}
+  if(st==="ok"&&q.get("payment_id")&&q.get("status")==="approved"){saved={id:q.get("payment_id"),plan:(q.get("external_reference")||"").split("|")[1]||""};try{sessionStorage.setItem("sn-mp",JSON.stringify(saved))}catch(e){}history.replaceState(null,"",location.pathname);}
+  else if(st==="pending"){history.replaceState(null,"",location.pathname);alertMp("Tu pago quedó <b>pendiente</b> en Mercado Pago. Cuando se apruebe, te llega el comprobante por email: completa el formulario y súbelo como comprobante.",true);}
+  else if(st==="fail"){history.replaceState(null,"",location.pathname);alertMp("El pago no se completó. Puedes intentarlo de nuevo o pagar por transferencia.",true);}
+  if(saved&&saved.id){mpPay=saved.id;mpPlan=saved.plan;const L={pre:"$78.000 preventa",normal:"$88.500",duo:"$156.000 dúo"};
+    alertMp("<b>Pago recibido ✓</b> ("+(L[mpPlan]||"Mercado Pago")+"). Ahora completa tus datos y envía la inscripción para reservar tu cupo.",false);
+    $("paidF").hidden=true;$("fileF").hidden=true;$("friendPaysL").hidden=true;$("duo").hidden=mpPlan!=="duo";
+    setTimeout(()=>{$("mpOk").scrollIntoView({block:"start",behavior:"smooth"})},300);}
+  function alertMp(h,bad){const e=$("mpOk");e.innerHTML=h;e.classList.toggle("bad",!!bad);e.style.display="block";if(bad)e.scrollIntoView({block:"center",behavior:"smooth"});}
+  window.__snAlert=alertMp;})();
 /* light / dark switch (shared ncs-theme with hibi.cl) */
 (function(){const b=$("mode"),h=document.documentElement,m=document.querySelector('meta[name="theme-color"]');
   const set=d=>{h.classList.toggle("dark",d);m.content=d?"#17171A":"#E8E6DF";b.setAttribute("aria-label",d?"Modo claro":"Modo oscuro")};
@@ -271,8 +313,8 @@ $("copy").addEventListener("click",async()=>{
 });
 /* duo + file */
 const val=n=>{const x=document.querySelector(`input[name="${n}"]:checked`);return x?x.value:""};
-const duoOn=()=>/dúo/.test(val("paid"));
-const syncDuo=()=>{$("duo").hidden=!duoOn();$("fileF").hidden=duoOn()&&$("friendPays").checked};
+const duoOn=()=>mpPay?mpPlan==="duo":/dúo/.test(val("paid"));
+const syncDuo=()=>{if(mpPay)return;$("duo").hidden=!duoOn();$("fileF").hidden=duoOn()&&$("friendPays").checked};
 document.querySelectorAll('input[name="paid"]').forEach(r=>r.addEventListener("change",syncDuo));$("friendPays").addEventListener("change",syncDuo);
 let picked=null;
 $("file").addEventListener("change",()=>{const f=$("file").files[0];picked=f||null;$("drop").classList.toggle("has",!!f);
@@ -288,25 +330,25 @@ const b64=blob=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(S
 function oops(m,el){const e=$("err");e.textContent=m;e.style.display="block";if(el){el.focus({preventScroll:false});el.scrollIntoView({block:"center",behavior:"smooth"})}else e.scrollIntoView({block:"center"})}
 $("form").addEventListener("submit",async ev=>{
   ev.preventDefault();$("err").style.display="none";
-  const name=$("name").value.trim(),email=$("email").value.trim(),paid=val("paid"),friendPays=duoOn()&&$("friendPays").checked;
+  const name=$("name").value.trim(),email=$("email").value.trim(),paid=mpPay?"Mercado Pago":val("paid"),friendPays=!mpPay&&duoOn()&&$("friendPays").checked;
   if(!name)return oops("Falta tu nombre.",$("name"));
   if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))return oops("Revisa tu email, parece que le falta algo.",$("email"));
   if(!paid)return oops("Elige cuánto transferiste.",document.querySelector('input[name="paid"]'));
   if(duoOn()&&!$("friend").value.trim())return oops("Escribe con quién te inscribes.",$("friend"));
-  if(!friendPays&&!picked)return oops("Sube el comprobante de la transferencia.",$("file"));
+  if(!mpPay&&!friendPays&&!picked)return oops("Sube el comprobante de la transferencia.",$("file"));
   if(picked&&picked.size>15e6)return oops("El archivo es muy grande. Prueba con un pantallazo.",$("file"));
   if(!$("accept").checked)return oops("Para inscribirte tienes que aceptar las políticas.",$("accept"));
   const btn=$("send");btn.disabled=true;btn.textContent="Enviando…";
   try{
     let file=null;
-    if(picked&&!friendPays){const s=await shrink(picked);if(s.blob.size>5.5e6){btn.disabled=false;btn.textContent="Enviar inscripción";return oops("El archivo es muy grande. Prueba con un pantallazo.",$("file"))}
+    if(picked&&!friendPays&&!mpPay){const s=await shrink(picked);if(s.blob.size>5.5e6){btn.disabled=false;btn.textContent="Enviar inscripción";return oops("El archivo es muy grande. Prueba con un pantallazo.",$("file"))}
       file={type:s.type,data:await b64(s.blob)};}
-    const r=await fetch(API,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({course:"sinnervios-2027-01",name,email,ig:$("ig").value.trim(),level:val("level"),blocker:$("blocker").value.trim(),paid,friend:duoOn()?$("friend").value.trim():"",friendPays,accepted:true,file,hp:$("hp").value})});
+    const r=await fetch(API,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({course:"sinnervios-2027-01",name,email,ig:$("ig").value.trim(),level:val("level"),blocker:$("blocker").value.trim(),paid,friend:duoOn()?$("friend").value.trim():"",friendPays,accepted:true,file,mpPay,hp:$("hp").value})});
     const j=await r.json().catch(()=>({}));
     if(!r.ok||!j.ok)throw new Error(j.error||r.status);
-    $("form").style.display="none";const d=$("done");d.style.display="block";d.focus();d.scrollIntoView({block:"start",behavior:"smooth"});
+    try{sessionStorage.removeItem("sn-mp")}catch(e){}$("mpOk").style.display="none";$("form").style.display="none";const d=$("done");d.style.display="block";d.focus();d.scrollIntoView({block:"start",behavior:"smooth"});
   }catch(e){btn.disabled=false;btn.textContent="Enviar inscripción";
-    oops(/file/.test(e.message)?"No pude leer el comprobante. Prueba con un pantallazo (JPG o PNG) o un PDF.":"No se pudo enviar. Revisa tu conexión y vuelve a intentarlo. Si sigue fallando, escríbeme por Instagram.");}
+    oops(/^mp$/.test(e.message)?"No pude confirmar tu pago de Mercado Pago. Escríbeme por Instagram y lo revisamos.":/file/.test(e.message)?"No pude leer el comprobante. Prueba con un pantallazo (JPG o PNG) o un PDF.":"No se pudo enviar. Revisa tu conexión y vuelve a intentarlo. Si sigue fallando, escríbeme por Instagram.");}
 });
 </script>
 </body>

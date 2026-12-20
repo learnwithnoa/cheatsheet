@@ -1447,6 +1447,39 @@ async function health(env) {
 // ---------- Sin Nervios course sign-ups (hibi.cl/sinnervios/, Noa Dec 15 2026) ----------
 // Public form (no sign-in): name, email, Instagram, level, answers + the bank-transfer receipt (photo or PDF, base64).
 // Saved in courseSignups/{id} (no file) and emailed to Noa with the receipt attached (reply-to = the person). Max 40 sign-ups an hour.
+// Sin Nervios by card (Noa, Dec 20 2026): a Mercado Pago Checkout Pro payment for the course, priced so Noa still gets the full transfer price after MP's ~3,8% fee.
+// The page asks for a plan; the amount is decided HERE (never by the page). After paying, MP sends them back to hibi.cl/sinnervios/?mp=ok&payment_id=…, and the form sends that id instead of a receipt.
+const COURSE_MP = { pre: { amt: 78000, title: "Curso Sin Nervios · preventa", until: "2026-12-29T02:59:59Z" }, normal: { amt: 88500, title: "Curso Sin Nervios" }, duo: { amt: 156000, title: "Curso Sin Nervios · dúo (2 cupos)" } };
+const COURSE_REF = "sinnervios-2027-01";
+async function courseMpPref(env, plan, origin) {
+  const P = COURSE_MP[plan]; if (!P) throw new Error("plan");
+  const back = "https://hibi.cl/sinnervios/";
+  const pref = await mp(env, "POST", "/checkout/preferences", { items: [{ id: COURSE_REF + "-" + plan, title: P.title, quantity: 1, unit_price: P.amt, currency_id: "CLP" }],
+    external_reference: COURSE_REF + "|" + plan, statement_descriptor: "SIN NERVIOS", auto_return: "approved",
+    back_urls: { success: back + "?mp=ok", pending: back + "?mp=pending", failure: back + "?mp=fail" } });
+  return pref;
+}
+async function courseMp(env, req) {
+  if (req.method !== "POST") return json({ error: "POST only" }, 405, req);
+  const o = req.headers.get("origin"); if (!o || !ORIGINS.includes(o)) return json({ error: "origin" }, 403, req);
+  if (!env.MP_ACCESS_TOKEN) return json({ error: "off" }, 400, req);
+  let b; try { b = JSON.parse(await req.text()); } catch (e) { return json({ error: "bad request" }, 400, req); }
+  const plan = String(b.plan || ""); const P = COURSE_MP[plan]; if (!P) return json({ error: "plan" }, 400, req);
+  if (P.until && Date.now() > Date.parse(P.until)) return json({ error: "ended" }, 400, req);
+  const st = plain(await fs(env, "GET", "billingConfig/coursemp")) || {}, hr = Math.floor(Date.now() / 3600e3);
+  const n = +st.hour === hr ? (+st.n || 0) : 0; if (n >= 60) return json({ error: "busy" }, 429, req);
+  await patch(env, "billingConfig/coursemp", { hour: String(hr), n: String(n + 1) });
+  const pref = await courseMpPref(env, plan, o);
+  return json({ url: pref.init_point }, 200, req);
+}
+// checks a Mercado Pago payment the form says paid for the course; null when it isn't an approved Sin Nervios payment
+async function courseMpPaid(env, id) {
+  if (!/^\d{5,20}$/.test(String(id || "")) || !env.MP_ACCESS_TOKEN) return null;
+  try { const p = await mp(env, "GET", "/v1/payments/" + id);
+    const ref = String(p.external_reference || ""); if (p.status !== "approved" || !ref.startsWith(COURSE_REF + "|")) return null;
+    return { id: String(p.id), plan: ref.split("|")[1] || "", amount: p.transaction_amount, payer: (p.payer && p.payer.email) || "" };
+  } catch (e) { return null; }
+}
 async function courseSignup(env, req) {
   if (req.method !== "POST") return json({ error: "POST only" }, 405, req);
   const o = req.headers.get("origin"); if (!o || !ORIGINS.includes(o)) return json({ error: "origin" }, 403, req);
@@ -1456,10 +1489,13 @@ async function courseSignup(env, req) {
   const s = (v, n) => String(v || "").replace(/\s+/g, " ").trim().slice(0, n);
   const d = { course: s(b.course, 40) || "sinnervios-2027-01", name: s(b.name, 120), email: normEmail(b.email).slice(0, 160), ig: s(b.ig, 60).replace(/^@+/, ""),
     level: s(b.level, 30), blocker: String(b.blocker || "").trim().slice(0, 1500), paid: s(b.paid, 40), friend: s(b.friend, 120), friendPays: !!b.friendPays, accepted: !!b.accepted };
+  const mpPaid = b.mpPay ? await courseMpPaid(env, b.mpPay) : null;
+  if (b.mpPay && !mpPaid) return json({ error: "mp" }, 400, req);
+  if (mpPaid) { const L = { pre: "preventa", normal: "valor normal", duo: "dúo" }; d.paid = "$" + Number(mpPaid.amount).toLocaleString("es-CL") + " con tarjeta (Mercado Pago, " + (L[mpPaid.plan] || mpPaid.plan) + ")"; d.mpPay = mpPaid.id; d.friendPays = false; }
   if (!d.name || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email) || !d.paid || !d.accepted) return json({ error: "missing" }, 400, req);
   const f = b.file || null;
   const fileOk = f && typeof f.data === "string" && f.data.length < 8000000 && /^(image\/(jpeg|png|webp|heic|heif)|application\/pdf)$/.test(String(f.type || ""));
-  if (!fileOk && !d.friendPays) return json({ error: "file" }, 400, req);
+  if (!fileOk && !d.friendPays && !mpPaid) return json({ error: "file" }, 400, req);
   const st = plain(await fs(env, "GET", "billingConfig/coursesignups")) || {}, hr = Math.floor(Date.now() / 3600e3);
   const n = +st.hour === hr ? (+st.n || 0) : 0; if (n >= 40) return json({ error: "busy" }, 429, req);
   await patch(env, "billingConfig/coursesignups", { hour: String(hr), n: String(n + 1) });
@@ -1469,7 +1505,7 @@ async function courseSignup(env, req) {
   if (env.RESEND_API_KEY) {
     const nd = plain(await fs(env, "GET", `users/${TEACHER}`)) || {}, to = nd.email || "learnwithnoa@gmail.com";
     const rows = [["Nombre", d.name], ["Email", d.email], ["Instagram", d.ig ? "@" + d.ig : "—"], ["Nivel", d.level || "—"], ["Pagó", d.paid],
-      ["Dúo", d.friend ? d.friend + (d.friendPays ? " (el comprobante lo sube la otra persona)" : "") : "—"], ["Se bloquea cuando…", d.blocker || "—"], ["Políticas", "aceptadas ✓"], ["Comprobante", fileOk ? "adjunto" : "lo sube la otra persona"]];
+      ["Dúo", d.friend ? d.friend + (d.friendPays ? " (el comprobante lo sube la otra persona)" : "") : "—"], ["Se bloquea cuando…", d.blocker || "—"], ["Políticas", "aceptadas ✓"], ["Comprobante", mpPaid ? "pago Mercado Pago N° " + mpPaid.id + " (aprobado, ya revisado por Hibi)" : fileOk ? "adjunto" : "lo sube la otra persona"]];
     const html = `<div style="font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.5;color:#1A1A1A;max-width:560px"><p style="font-size:18px"><b>🎟️ Nueva inscripción · Sin Nervios</b></p><table style="border-collapse:collapse;width:100%">${rows.map(([k, v]) => `<tr><td style="padding:6px 10px 6px 0;color:#55524A;vertical-align:top;white-space:nowrap">${escH(k)}</td><td style="padding:6px 0;border-bottom:1px solid #E8E6DF">${escH(v).replace(/\n/g, "<br>")}</td></tr>`).join("")}</table><p style="color:#55524A;font-size:13px">Responder a este correo le escribe a ${escH(d.name)}. Siguiente paso: revisar la transferencia y darle acceso en Hibi.</p></div>`;
     const text = "Nueva inscripción · Sin Nervios\n\n" + rows.map(([k, v]) => k + ": " + v).join("\n");
     const ext = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp", "image/heic": "heic", "image/heif": "heif", "application/pdf": "pdf" };
@@ -1542,6 +1578,8 @@ export default {
         case "/api/update-card": return await updateCard(env, req, url);
         case "/api/trial": return await startTrial(env, req);
         case "/api/course-signup": return await courseSignup(env, req);   // Sin Nervios sign-up form (hibi.cl/sinnervios/)
+        case "/api/course-mp": return await courseMp(env, req);   // Sin Nervios: pay by card with Mercado Pago
+        case "/api/course-mp-check": { try { const p = await courseMpPref(env, "normal", ""); return json({ ok: !!p.init_point, host: p.init_point ? new URL(p.init_point).host : "" }, 200, req); } catch (e) { return json({ ok: false, error: e.message }, 200, req); } }   // deploy check: can we make a payment link?
         case "/api/policies": return await policiesAccept(env, req);   // coaching policies + boleta details (hibi.cl/politicas/)
         case "/api/my-price": return await myPrice(env, req);
         case "/api/world-reacts": return await worldReacts(env, req, url);
