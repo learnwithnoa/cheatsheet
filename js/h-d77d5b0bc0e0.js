@@ -6874,6 +6874,11 @@ document.addEventListener("click",e=>{ if(e.target.closest("[data-welcome]")) op
 /* ---------------- what's new (changelog) ---------------- */
 // Add new entries at the TOP. The popup shows the newest entry once to returning students.
 const CHANGELOG=[
+  {id:"2026-1220-tidy", date:"December 20, 2026", title:"Easier to read and tap", items:[
+    ["📖","Easier to read","The short explanation at the top of each page is now normal text, bigger and easier to read.",""],
+    ["👆","Easier to tap","The buttons at the top and the links at the bottom are easier to hit on a phone, and your study buddy steps aside while you type.",""],
+    ["⬛","Tidier settings","Settings switches and colour picks are square like the rest of Hibi.",""]
+  ]},
   {id:"2026-1220-prep", big:true, date:"December 20, 2026", title:"📍 New: Prepositions and Confused words", items:[
     ["📍","Prepositions","<b>at</b> 8, <b>on</b> Monday, <b>in</b> July, <b>arrive in</b> Santiago, <b>married to</b>, <b>depends on</b>… 9 stages plus a ⭐ Advanced one, with the classic Spanish traps. It's in Practice → Grammar.","quiz"],
     ["⚖️","Confused words","<b>make</b> or <b>do</b>? <b>say</b> or <b>tell</b>? <b>borrow</b> or <b>lend</b>? <b>lose</b> or <b>miss</b>? The pairs Spanish mixes up because it uses one word for both. It's in Practice → Word packs.","quiz"],

@@ -1705,3 +1705,37 @@ html.rd #buddy .bd-bub .bd-ic-top{min-height:28px;align-items:center}
 /* Confused words (Dec 20 2026): its tile sits above the word packs, in its own row (no 01 number, it is a module, not a pack) */
 html.rd #cwTiles .pr-tile::after{content:none}
 #cwTiles{margin-bottom:14px}
+
+/* ===== Dec 20 2026 design review (Noa picked 1–9 from the Gemini + ChatGPT reports) ===== */
+/* 1. page intros: normal sentences in the reading font, bigger (they were tiny all-caps typewriter text) */
+html.rd .lede{font-family:var(--body);font-size:16px;line-height:1.5;text-transform:none;letter-spacing:0;color:var(--ink);max-width:68ch}
+html.rd .lede b{font-weight:700}
+html.rd.cs-simple .lede{font-size:16px}
+@media (max-width:600px){html.rd .lede{font-size:15px}}
+/* 2. buddy on phones: more room at the bottom so the last lines never end up under it, and it steps aside while you type */
+@media (max-width:600px){
+  html.rd main{padding-bottom:calc(var(--rd-mainpb,0px) + 170px)!important}
+  html.rd.bd-typing body #buddy.bd{transform:translate3d(130%,0,0)!important;opacity:0!important;pointer-events:none!important}
+  html.rd.bd-typing body #buddy.bd.at-bl,html.rd.bd-typing body #buddy.bd.at-ml{transform:translate3d(-130%,0,0)!important}
+}
+/* 3. bigger tap areas: the top-bar buttons look the same but the finger target is ~44px; footer links are taller and stack on phones */
+html.rd .top :is(#searchToggle,#hdrWord,#musicBtn,#themeBtn,#clBell,#tmBtn,#csBtn,#dmTopBtn,#authBtn,#rdBtn,#vaHdr,#tNotif .tn-bell){position:relative}
+html.rd .top :is(#searchToggle,#hdrWord,#musicBtn,#themeBtn,#clBell,#tmBtn,#csBtn,#dmTopBtn,#authBtn,#rdBtn,#vaHdr,#tNotif .tn-bell)::before{content:"";position:absolute;inset:-5px -3px;background:none}
+html.rd footer .foot-link{display:inline-flex;align-items:center;min-height:36px}
+@media (max-width:600px){html.rd footer .foot-row{flex-direction:column;align-items:flex-start;gap:2px}html.rd footer .foot-link{min-height:44px;font-size:15px}html.rd footer .foot-ver{min-height:36px}}
+/* 4. the club trial button: the same yellow main button as everywhere else (it was the only green one) */
+html.rd .hb-trial-btn{background:var(--pop)!important;color:var(--pop-ink)!important;border:2px solid var(--rule)!important;border-radius:0!important;box-shadow:3px 3px 0 var(--rule)!important;font:700 13px var(--mono)!important;text-transform:uppercase;letter-spacing:.04em;padding:0 20px!important;min-height:46px;display:inline-flex;align-items:center;gap:8px;transition:transform .12s,box-shadow .12s}
+html.rd .hb-trial-btn:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--rule)!important}
+html.rd .hb-trial-btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--rule)!important}
+/* 5. Settings: square switches and square colour picks, like the rest of Hibi */
+html.rd .cs-tog input{border-radius:0!important;width:42px;height:24px;background:var(--surface)!important;border:1.5px solid var(--rule)!important;box-sizing:border-box}
+html.rd .cs-tog input::after{border-radius:0!important;top:3px;left:3px;width:15px;height:15px;background:var(--rule)!important;box-shadow:none!important}
+html.rd .cs-tog input:checked{background:var(--pop)!important}
+html.rd .cs-tog input:checked::after{left:20px}
+html.rd.rd .rd-look .rdh-dot,html.rd .rdh-dot{border-radius:0!important}
+/* 7. small grey text a little darker on the light paper */
+html.rd:not(#_rd):not([data-rdt]),html.rd:not(#_rd)[data-rdt="light"]{--muted:#4A473F}
+/* 8. "Viewing as" strip: black with a yellow edge, Space Mono, square Exit (it was a purple gradient) */
+html.rd .va-banner{background:#1A1A1A!important;color:#fff!important;font:700 12px/1.35 var(--mono)!important;letter-spacing:.02em;border-bottom:3px solid var(--pop,#F2D21B)}
+html.rd .va-banner button{border-radius:0!important;background:none!important;border:1.5px solid #fff!important;padding:3px 10px!important;font:700 12px var(--mono)!important}
+html.rd .va-banner button:hover{background:var(--pop,#F2D21B)!important;color:#1A1A1A!important;border-color:var(--pop,#F2D21B)!important}

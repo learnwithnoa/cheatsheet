@@ -337,6 +337,10 @@
   })();
   /* Dec 10 2026 (sweep): on phones the pocket pet fades while the page scrolls, so the text under it can be read */
   /* Dec 20 2026 (Noa: "it stutters to the side"): the class goes on the buddy only (not <html>, which restyled the whole page mid-scroll), added once per scroll */
+  /* Dec 20 2026: on phones the buddy steps aside while you type in a field (it used to cover forms) */
+  (function(){ const R=document.documentElement, typing=e=>e&&e.matches&&e.matches('input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=button]),textarea,select,[contenteditable="true"]')&&!e.closest("#buddy");
+    addEventListener("focusin",e=>{ if(innerWidth<=600&&typing(e.target)) R.classList.add("bd-typing"); });
+    addEventListener("focusout",()=>{ setTimeout(()=>{ if(!typing(document.activeElement)) R.classList.remove("bd-typing"); },120); }); })();
   (function(){ let t=0, on=false; addEventListener("scroll",()=>{ if(innerWidth>600) return; const b=document.getElementById("buddy"); if(!b) return; if(!on){ on=true; b.classList.add("bd-scrl"); } clearTimeout(t); t=setTimeout(()=>{ on=false; b.classList.remove("bd-scrl"); },700); },{passive:true}); })();
   (function waitTama(n){ if(tama()){ peek(); return; } if(n>60) return; setTimeout(()=>waitTama(n+1),500); })(0);
   /* Nov 27 2026 (Noa): on narrower windows the pocket pet hides behind the screen edge and only peeks out.

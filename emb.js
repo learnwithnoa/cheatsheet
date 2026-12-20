@@ -30,7 +30,7 @@
   /* 1:1 students: this page's own title row (title + New student / Import / Backup on one line) stands in for Home's title, styled like Home's */
   function title() { const h = document.querySelector(".dh h1.hubt"); if (!h || ID !== "students") return; let ref = null;
     try { ref = P.document.querySelector("#v-members > h1") || P.document.querySelector(".view h1"); } catch (e) {}
-    h.innerHTML = '1:1 <em>students</em>'; h.style.flex = "1";
+    h.innerHTML = 'Private <em>students</em>'; h.style.flex = "1";
     if (ref) { const c = P.getComputedStyle(ref); ["fontFamily", "fontSize", "fontWeight", "lineHeight", "letterSpacing", "color"].forEach(k => h.style[k] = c[k]);
       const re = ref.querySelector("em"), e = h.querySelector("em"); if (re && e) { const ce = P.getComputedStyle(re); ["color", "fontStyle", "fontFamily", "fontWeight", "backgroundImage", "backgroundClip", "webkitBackgroundClip", "webkitTextFillColor"].forEach(k => { try { e.style[k] = ce[k]; } catch (er) {} }); } } }
   document.addEventListener("DOMContentLoaded", title); addEventListener("load", title);

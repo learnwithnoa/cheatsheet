@@ -856,3 +856,13 @@ if 'id:"2026-1220-prep"' not in s:
   ]},
 ''',1)
     open(p,"w",encoding="utf-8").write(s)
+# Dec 20: design review fixes (quiet: no pop-up)
+s=open(p,encoding="utf-8").read()
+if 'id:"2026-1220-tidy"' not in s:
+    s=s.replace(a,a+'''  {id:"2026-1220-tidy", date:"December 20, 2026", title:"Easier to read and tap", items:[
+    ["📖","Easier to read","The short explanation at the top of each page is now normal text, bigger and easier to read.",""],
+    ["👆","Easier to tap","The buttons at the top and the links at the bottom are easier to hit on a phone, and your study buddy steps aside while you type.",""],
+    ["⬛","Tidier settings","Settings switches and colour picks are square like the rest of Hibi.",""]
+  ]},
+''',1)
+    open(p,"w",encoding="utf-8").write(s)
