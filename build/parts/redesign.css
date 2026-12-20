@@ -1468,7 +1468,7 @@ html.rd #v-club .cl-tabs{padding-top:1px}
 @media (max-width:600px){html.rd .rd-tama{transform:scale(.54)!important;transition:opacity .25s}
 html.rd .bd:not(.at-bl):not(.at-ml){right:calc(2px + env(safe-area-inset-right,0px))!important}
 html.rd .bd.at-bl,html.rd .bd.at-ml{left:calc(2px + env(safe-area-inset-left,0px))!important}
-html.rd.rd-scrl .rd-tama{opacity:.22}}
+html.rd .bd.bd-scrl .rd-tama{opacity:.22}}
 /* Dec 10 2026: Noa's own Secret Santa part on his organizer card */
 html.rd .sn-mine{display:block;border:1px dashed currentColor;padding:12px 14px;margin:10px 0 16px;background:rgba(47,125,70,.07)}
 html.rd .sn-mine .sn-t{margin-top:0}
@@ -1522,13 +1522,16 @@ html.rd .tbl-wrap.tbl-more{-webkit-mask-image:linear-gradient(90deg,#000 calc(10
 /* Dec 14 2026 (sweep): on phones the pocket pet still sat on the ends of lines. While you scroll it now slides mostly off the edge (instead of only fading),
    and pages get extra space at the bottom so the last lines can always be scrolled up above it */
 @media (max-width:600px){
- html.rd .bd{transition:transform .3s ease}
- html.rd.rd-scrl .rd-tama{opacity:.5}
- html.rd.rd-scrl .bd:not(.at-bl):not(.at-ml){transform:translateX(62%)}
- html.rd.rd-scrl .bd.at-bl,html.rd.rd-scrl .bd.at-ml{transform:translateX(-62%)}
+ /* Dec 20 2026 (Noa: it stuttered): GPU slide (translate3d + will-change), a softer curve, and the fade on the wrapper instead of the filtered pet */
+ html.rd body #buddy.bd{transition:transform .45s cubic-bezier(.22,.61,.36,1),opacity .45s ease;will-change:transform;backface-visibility:hidden}   /* #buddy: style.css's "#buddy{transition:opacity}" used to win, so the slide had no animation at all and just jumped */
+ html.rd .bd .rd-tama{transition:none}
+ html.rd body #buddy.bd.bd-scrl,html.rd.cs-scrolling body #buddy.bd:not(:has(.bd-bub:not([hidden]))){opacity:.55}
+ html.rd .bd.bd-scrl .rd-tama{opacity:1}
+ html.rd .bd.bd-scrl:not(.at-bl):not(.at-ml){transform:translate3d(62%,0,0)}
+ html.rd .bd.bd-scrl.at-bl,html.rd .bd.bd-scrl.at-ml{transform:translate3d(-62%,0,0)}
  html.rd main{padding-bottom:calc(var(--rd-mainpb,0px) + 96px)!important}
 }
-@media (max-width:600px) and (prefers-reduced-motion:reduce){html.rd .bd{transition:none}}
+@media (max-width:600px) and (prefers-reduced-motion:reduce){html.rd body #buddy.bd{transition:none}}
 /* Dec 15 2026 (Noa, sweep): one rule for every page header (title + Recommend / Listen / Star buttons): the text under it starts 16px below,
    on every screen size (it was 0 on most pages and 36 on some big screens) — same as the practice module pages (.ps-head) */
 html.rd .vhead{margin-bottom:16px;align-items:center}
@@ -1588,7 +1591,7 @@ html.rd[data-rdt="night"] .mn-tag{background:#F2C21B;color:#1A1A1A}
    music, timer…) open right under the top bar, so their top part had no grain and looked paler. While one is open, the grain also covers that strip. */
 @media (max-width:900px){
   html.rd:has(#tNotif .tn-box, #clDm, :is(#authPanel,#csPanel,#musicPanel,#tmPanel,#clBellPanel):not([hidden]))::after{content:"";position:fixed;left:0;right:0;
-    top:calc(env(safe-area-inset-top,0px) + var(--hdr-h,61px) + var(--va-h,0px) + 1px);height:calc(var(--nav-row-h,0px) - 1px);
+    top:calc(env(safe-area-inset-top,0px) + var(--hdr-h,61px) + var(--va-h,0px) + 1px);height:calc(var(--nav-row-h,0px) - 2px);   /* ends exactly where body::after starts (nav-row-h - 1px): ending 1px lower doubled the grain into a grey line across the open window (Noa, Dec 20 2026) */
     pointer-events:none;z-index:2147483000;background-image:var(--grain);opacity:.25}
   html.rd[data-rdt="night"]:has(#tNotif .tn-box, #clDm, :is(#authPanel,#csPanel,#musicPanel,#tmPanel,#clBellPanel):not([hidden]))::after{opacity:.22}
 }

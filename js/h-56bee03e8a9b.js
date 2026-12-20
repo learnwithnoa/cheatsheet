@@ -336,7 +336,8 @@
       let d=ang-last; if(d>180) d-=360; if(d<-180) d+=360; last=ang; if(Math.hypot(dx,dy)>12) want+=d; go(); },{passive:true});
   })();
   /* Dec 10 2026 (sweep): on phones the pocket pet fades while the page scrolls, so the text under it can be read */
-  (function(){ let t=0; addEventListener("scroll",()=>{ if(innerWidth>600) return; const h=document.documentElement; h.classList.add("rd-scrl"); clearTimeout(t); t=setTimeout(()=>h.classList.remove("rd-scrl"),700); },{passive:true}); })();
+  /* Dec 20 2026 (Noa: "it stutters to the side"): the class goes on the buddy only (not <html>, which restyled the whole page mid-scroll), added once per scroll */
+  (function(){ let t=0, on=false; addEventListener("scroll",()=>{ if(innerWidth>600) return; const b=document.getElementById("buddy"); if(!b) return; if(!on){ on=true; b.classList.add("bd-scrl"); } clearTimeout(t); t=setTimeout(()=>{ on=false; b.classList.remove("bd-scrl"); },700); },{passive:true}); })();
   (function waitTama(n){ if(tama()){ peek(); return; } if(n>60) return; setTimeout(()=>waitTama(n+1),500); })(0);
   /* Nov 27 2026 (Noa): on narrower windows the pocket pet hides behind the screen edge and only peeks out.
      Hover (or tap) slides it out; a click while it's out keeps it there until you click somewhere else. */
