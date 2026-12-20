@@ -1,4 +1,4 @@
-2026-12-03T12:01:42.772314Z deploy
+2026-12-20T23:52:51.974450Z deploy
 live ruleset: 831cc905-316e-49dc-a681-db372d8060cf (9449 chars)
-no change
+published ba54f3d0-3fd0-4c2a-a218-fc3c6fe676ed
 storage: not in use (no rules ever published, so every request is refused): nothing to lock
