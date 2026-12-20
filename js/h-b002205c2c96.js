@@ -9,19 +9,23 @@
     {t:["#hdrWord"],k:"My notebook",h:"This is <b>+ Word</b>",p:"Heard a new word in class? Tap here and type it. Just the word is enough: Hibi adds the meaning, how to say it and an example.",tip:"Or double-click any word on Hibi (press and hold on a phone)."},
     {t:['nav.side .navbtn[data-go="words"]','nav.side .navbtn[data-go="notebook"]'],k:"My notebook",h:"Your <b>notebook</b>",p:"Every word you save lives here, with flashcards that bring back the ones you miss. Class notes and weekly summaries too."},
     {t:['nav.side .navbtn[data-go="quiz"]'],k:"Practice",h:"Time to <b>practice</b>",p:"Grammar step by step, word packs, pronunciation and job interviews. Short rounds count, and your buddy gets treats."},
-    {t:['nav.side .navbtn[data-go="coaching"]'],k:"Your classes",h:"<b>My coaching</b>",p:"Your private classes with Noa: next class, recaps with exercises, guides and progress reports."},
-    {t:['nav.side .navbtn[data-go="club"]'],k:"Your classes",h:"The <b>Club</b>",p:"This week's live classes, the wall, recordings and the calendar. Try it free for 2 weeks."},
+    {id:"coaching",t:['nav.side .navbtn[data-go="coaching"]'],k:"Your classes",h:"<b>My coaching</b>",p:"Your private classes with Noa: next class, recaps with exercises, guides and progress reports."},
+    {id:"sinnervios",t:['nav.side .navbtn[data-go="sinnervios"]'],k:"Your course",h:"<b>Sin Nervios</b>",p:"Your 4-week course: the dates, the Zoom link, the class recordings and recaps, and Noa's notes for you."},
+    /* Dec 20 2026: members and non-members get different words (it used to tell members to "try it free") */
+    {id:"club",t:['nav.side .navbtn[data-go="club"]'],k:"Your classes",h:"The <b>Club</b>",p:()=>window.__csClub||window.__csTeacher?"This week's live classes, the wall, recordings and the calendar.":"Noa's English Club: live conversation classes on Zoom with other learners. Open it to see this week's classes and how to join."},
     {t:["#clBellWrap","#dmTopBtn"],k:"Messages",h:"Your <b>messages</b>",p:"Notes from Noa and chats with the club show up under the bell."},
     {t:["#rdTama","#buddy"],k:"Study buddy",h:"Your <b>study buddy</b>",p:"It starts as an egg: tap it to hatch it. Feed it treats you earn by studying, dress it up and visit Buddy park."},
     {t:["#tmBtn","#musicBtn"],k:"Focus",h:"Timer &amp; <b>music</b>",p:"Focus for 25 minutes with lo-fi or rain. Short rounds, real breaks."},
     {t:["#authBtn","#csWrap"],k:"Settings",h:"You &amp; <b>settings</b>",p:"Your photo, theme and pop color, text size, Simple mode and more. Everything follows you to every device."}
   ];
-  let on=false, list=[], i=0, hole=null, card=null, arrow=null, bd=null;
+  let on=false, single=false, list=[], i=0, hole=null, card=null, arrow=null, bd=null;
   function clear(){ [hole,card,arrow,bd].forEach(x=>x&&x.remove()); hole=card=arrow=bd=null; }
   function end(toWindow){ on=false; clear(); removeEventListener("resize",place); removeEventListener("scroll",place,true); document.removeEventListener("keydown",keys,true);
+    if(single){ single=false; return; }
+    markSeen();
     if(toWindow==="last") window.__wl.open(window.__wl.n()-1); else if(toWindow==="first") window.__wl.open(2); else window.__wl.done(); }
   function keys(e){ if(!on) return; if(e.key==="Escape"){ e.preventDefault(); end(); } else if(e.key==="ArrowRight"){ e.preventDefault(); go(1); } else if(e.key==="ArrowLeft"){ e.preventDefault(); go(-1); } }
-  function go(d){ i+=d; if(i<0) return end("first"); if(i>=list.length) return end("last"); show(); }
+  function go(d){ if(single) return end(); i+=d; if(i<0) return end("first"); if(i>=list.length) return end("last"); show(); }
   function place(){ if(!on||!card) return; const st=list[i], el=pick(st.t); if(!el){ return; } const r=el.getBoundingClientRect(), pad=6;
     Object.assign(hole.style,{left:(r.left-pad)+"px",top:(r.top-pad)+"px",width:(r.width+pad*2)+"px",height:(r.height+pad*2)+"px"});
     const W=Math.min(340,innerWidth-32), cw=card.offsetWidth||W, ch=card.offsetHeight||220;
@@ -40,8 +44,12 @@
     arrow=document.createElement("div"); arrow.className="tw-arrow"; arrow.setAttribute("aria-hidden","true");
     const total=list.length, nPages=3;
     card=document.createElement("div"); card.className="tw-card"; card.setAttribute("role","dialog"); card.setAttribute("aria-modal","true"); card.setAttribute("aria-labelledby","twH");
-    card.innerHTML=`<span class="tw-tape" aria-hidden="true"></span><div class="tw-k"><span>Tour · ${st.k}</span><span>${String(nPages+i+1).padStart(2,"0")} / ${String(nPages+total+1).padStart(2,"0")}</span></div>
-      <h3 id="twH">${st.h}</h3><p>${st.p}</p>${st.tip?`<p class="tw-tip">✏️ ${st.tip}</p>`:""}
+    if(single){ card.innerHTML=`<span class="tw-tape" aria-hidden="true"></span><div class="tw-k"><span>New for you · ${st.k}</span></div>
+      <h3 id="twH">${st.h}</h3><p>${typeof st.p==="function"?st.p():st.p}</p>
+      <div class="tw-f"><span></span><span class="tw-b"><button type="button" class="go" data-tw="next">Got it</button></span></div>
+      <button type="button" class="tw-x" data-tw="skip" aria-label="Close">×</button>`; }
+    else card.innerHTML=`<span class="tw-tape" aria-hidden="true"></span><div class="tw-k"><span>Tour · ${st.k}</span><span>${String(nPages+i+1).padStart(2,"0")} / ${String(nPages+total+1).padStart(2,"0")}</span></div>
+      <h3 id="twH">${st.h}</h3><p>${typeof st.p==="function"?st.p():st.p}</p>${st.tip?`<p class="tw-tip">✏️ ${st.tip}</p>`:""}
       <div class="tw-f"><span class="tw-dots" aria-hidden="true">${Array.from({length:nPages+total+1},(_,k)=>`<i class="${k<nPages+i?"on":k===nPages+i?"now":""}"></i>`).join("")}</span>
       <span class="tw-b"><button type="button" data-tw="back">← Back</button><button type="button" class="go" data-tw="next">${i===total-1?"Finish →":"Next →"}</button></span></div>
       <button type="button" class="tw-x" data-tw="skip" aria-label="Close the tour">×</button>`;
@@ -51,6 +59,22 @@
     addEventListener("resize",place); addEventListener("scroll",place,true); document.addEventListener("keydown",keys,true);
     show(); return true; }
   /* hooks from the tour window (016): Next on "Make it yours" starts the walkthrough; Back on "You're ready" goes back into it */
+  /* Dec 20 2026 (Noa): when someone gets a NEW section later (My coaching, the Club, Sin Nervios), its menu item lights up once with a short note.
+     cs-navseen (this device) = the sections they already know. The first time, everything already there counts as known (except Sin Nervios, which is new for everyone). */
+  const SPOT=["coaching","sinnervios","club"], SK="cs-navseen";
+  const have=()=>SPOT.filter(id=>{ const st=STEPS.find(x=>x.id===id); return st&&pick(st.t)&&(id!=="club"||window.__csClub); });
+  const seen=()=>{ try{ return JSON.parse(localStorage.getItem(SK)||"null"); }catch(e){ return null; } };
+  const save=a=>{ try{ localStorage.setItem(SK,JSON.stringify(a)); }catch(e){} };
+  function markSeen(){ const s=seen()||[]; have().forEach(id=>{ if(!s.includes(id)) s.push(id); }); save(s); }
+  function spot(id){ const st=STEPS.find(x=>x.id===id); if(!st||on||!pick(st.t)) return false; single=true; list=[st]; i=0; on=true;
+    addEventListener("resize",place); addEventListener("scroll",place,true); document.addEventListener("keydown",keys,true); show(); return true; }
+  window.__csSpot=spot;
+  let checks=0; const timer=setInterval(()=>{ if(++checks>40) clearInterval(timer); if(on||!RD()) return;
+    let w=null; try{ w=localStorage.getItem("ncs-welcomed"); }catch(e){} if(!w) return;   /* the welcome tour hasn't run yet: it will show them everything */
+    if(window.__csViewAsMode||window.__csPreview||document.querySelector("#welcome:not([hidden]),.qa-backdrop,.wn-backdrop,#whatsnew:not([hidden])")) return;
+    if(typeof window.__csBusy==="function"&&window.__csBusy()) return;
+    let s=seen(); if(!s){ if(checks<3) return; s=have().filter(id=>id!=="sinnervios"); save(s); }
+    const id=have().find(x=>!s.includes(x)); if(!id) return; s.push(id); save(s); if(innerWidth<=900) window.scrollTo(0,0); spot(id); },3000);
   window.__csTourCount=()=>STEPS.filter(st=>pick(st.t)).length;
   window.__csTourNext=at=>{ if(!RD()) return false; const step=document.querySelectorAll("#welcome .wl-step")[at]; if(!step||step.dataset.step!=="1b") return false; return start(0); };
   window.__csTourBack=at=>{ if(!RD()) return false; if(at!==window.__wl.n()-1) return false; return start(-1); };

@@ -1,6 +1,15 @@
 #!/usr/bin/env python3
 """Nightly helper for Noa's student hub (no secrets in this file).
 
+Sin Nervios course page (Dec 20 2026):
+  course                                   show the course (classes, who's in, notes count)
+  course-add '<email>' ['<name>']          add a student (they see the Sin Nervios page once they sign in to Hibi)
+  course-remove '<email or full name>'     take someone out (their page disappears)
+  course-set '{"zoom":"https://…"}'        change name / zoom / time ["20:00","21:30"] / clubWeeks / hide
+  course-class N '{"rec":"…","recap":"…"}' add a class's recording link and recap (also title, topic, date)
+  course-note '<email or full name>' '<text>' [YYYY-MM-DD]   a private note for one student (only they and Noa see it)
+  course-sync                              rewrite everyone's page (e.g. after they sign in for the first time)
+
 Signs in as the nightly helper account (password from the HUB_PASSWORD env var)
 and reads/writes ONLY the hub documents the Firestore rules allow:
 users/{teacher}/data/t-hub-<student>, users/{teacher}/data/t-hubmeta and
@@ -861,6 +870,95 @@ def set_role(tok, uid, role):
     http("PATCH", f"{BASE}/roles/{uid}?{mask}", {"fields": fields}, token=tok)
 
 
+# ---------- Sin Nervios course page (Dec 20 2026): master copy in t-hubmeta.snCourse, each student gets users/{uid}/data/sn-view ----------
+SN_DEFAULT = {"id": "sinnervios-2027-01", "name": "Sin Nervios", "zoom": "", "time": ["20:00", "21:30"], "clubWeeks": 2,
+    "classes": [
+        {"n": 1, "date": "2027-01-05", "title": "Small talk without freezing", "topic": "Start a conversation, keep it going, and the rescue phrases for when your mind goes blank."},
+        {"n": 2, "date": "2027-01-12", "title": "Saying what you think", "topic": "Give your opinion, agree and disagree, and buy time while you think."},
+        {"n": 3, "date": "2027-01-19", "title": "Improvising", "topic": "Answer questions you didn't expect, and keep talking when you don't know a word."},
+        {"n": 4, "date": "2027-01-26", "title": "Your mini talk", "topic": "A short talk about something you love, in front of the group. Then we look back at day one."}],
+    "members": [], "notes": {}}
+
+def sn_get(tok, tu):
+    m = get_doc(tok, tu, "t-hubmeta") or {}
+    c = m.get("snCourse")
+    if not c:
+        c = json.loads(json.dumps(SN_DEFAULT))
+    return m, c
+
+def sn_find(c, who):
+    w = (who or "").strip()
+    ms = c.get("members", [])
+    hit = [x for x in ms if w and norm_email(x.get("email")) == norm_email(w)] if "@" in w else [x for x in ms if norm_name(x.get("name")) == norm_name(w)]
+    if not hit and "@" not in w:   # full-name match only (never a first name alone, Noa Dec 18 2026)
+        hit = [x for x in ms if len(norm_name(w).split()) > 1 and norm_name(w) in norm_name(x.get("name"))]
+    if len(hit) != 1:
+        raise SystemExit(f"Couldn't find exactly one course student for '{who}'. Use their email. Students: " + ", ".join((x.get("name") or x.get("email")) for x in ms))
+    return hit[0]
+
+def sn_sync(tok, tu, m, c, quiet=False):
+    """Saves the master copy and writes each student's own view (course + classes + only their notes)."""
+    removed = c.pop("_removed", None) or []
+    accts = None
+    for x in c.get("members", []):
+        if not x.get("uid") and x.get("email"):
+            accts = accts if accts is not None else get_accounts(tok)
+            a = [y for y in accts if norm_email(y["email"]) == norm_email(x["email"])]
+            if len(a) == 1:
+                x["uid"] = a[0]["uid"]
+                if not x.get("name"): x["name"] = a[0]["name"]
+    m["snCourse"] = c
+    set_doc(tok, tu, "t-hubmeta", m)
+    base = {k: c.get(k) for k in ("id", "name", "zoom", "time", "clubWeeks", "classes")}
+    done = []
+    for x in c.get("members", []):
+        if not x.get("uid"): continue
+        v = dict(base); v["me"] = x.get("name", ""); v["myNotes"] = (c.get("notes") or {}).get(x["uid"], [])
+        set_doc(tok, x["uid"], "sn-view", v); done.append(x.get("name") or x["uid"])
+    for uid in removed:
+        set_doc(tok, uid, "sn-view", {"hide": True})
+    if not quiet:
+        print(json.dumps({"ok": True, "synced": done, "notSignedInYet": [x.get("email") for x in c.get("members", []) if not x.get("uid")]}, ensure_ascii=False))
+
+def course_cmd(tok, tu, a):
+    cmd = a[0]
+    m, c = sn_get(tok, tu)
+    if cmd == "course":
+        out = {k: c.get(k) for k in ("name", "zoom", "time", "clubWeeks")}
+        out["classes"] = [{"n": x["n"], "date": x["date"], "title": x.get("title"), "rec": bool(x.get("rec")), "recap": bool(x.get("recap"))} for x in c.get("classes", [])]
+        out["members"] = [{"name": x.get("name"), "email": x.get("email"), "onHibi": bool(x.get("uid")), "notes": len((c.get("notes") or {}).get(x.get("uid") or "-", []))} for x in c.get("members", [])]
+        out["saved"] = bool(m.get("snCourse"))
+        print(json.dumps(out, ensure_ascii=False, indent=1)); return
+    if cmd == "course-add":       # course-add '<email>' ['<name>']
+        em = a[1].strip()
+        if "@" not in em: raise SystemExit("course-add needs the student's email.")
+        if any(norm_email(x.get("email")) == norm_email(em) for x in c["members"]):
+            raise SystemExit("Already in the course.")
+        c["members"].append({"email": em, "name": a[2] if len(a) > 2 else ""})
+    elif cmd == "course-remove":  # course-remove '<email or full name>'
+        x = sn_find(c, a[1]); c["members"].remove(x)
+        if x.get("uid"): c["_removed"] = [x["uid"]]
+    elif cmd == "course-set":     # course-set '{"zoom":"https://…"}'  (name, zoom, time, clubWeeks, hide)
+        o = json.loads(a[1])
+        for k in ("name", "zoom", "time", "clubWeeks", "hide"):
+            if k in o: c[k] = o[k]
+    elif cmd == "course-class":   # course-class N '{"rec":"https://youtu.be/…","recap":"text with **bold** and - bullets","title":…,"topic":…,"date":…}'
+        n, o = int(a[1]), json.loads(a[2])
+        cl = [x for x in c["classes"] if x["n"] == n]
+        if not cl: raise SystemExit("No class number %d." % n)
+        for k in ("rec", "recap", "title", "topic", "date"):
+            if k in o: cl[0][k] = o[k]
+    elif cmd == "course-note":    # course-note '<email or full name>' '<text>' [YYYY-MM-DD]
+        x = sn_find(c, a[1])
+        if not x.get("uid"): raise SystemExit("They haven't signed in to Hibi yet, so the note has nowhere to go. Add it after they sign in.")
+        c.setdefault("notes", {}).setdefault(x["uid"], []).append({"date": a[3] if len(a) > 3 else datetime.date.today().isoformat(), "text": a[2]})
+    elif cmd == "course-sync":
+        pass
+    else:
+        raise SystemExit("Unknown course command.")
+    sn_sync(tok, tu, m, c)
+
+
 def main():
     a = sys.argv[1:]
     if not a:
@@ -868,6 +966,8 @@ def main():
     tok = login()
     tu = teacher_uid(tok)
     cmd = a[0]
+    if cmd == "course" or cmd.startswith("course-"):
+        course_cmd(tok, tu, a); return
     if cmd == "whoami":
         print(json.dumps({"teacherUid": tu})); return
     if cmd == "backup" and (len(a) < 2 or a[1].endswith(".gz")):
