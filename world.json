@@ -1,6 +1,54 @@
 {
   "days": [
     {
+      "date": "2026-12-20",
+      "by": "claude",
+      "items": [
+        {
+          "k": "celebrate",
+          "emoji": "🎲",
+          "title": "Happy Games Day! Time to roll the dice",
+          "text": "December 20 is Games Day, a fun day to switch off the TV and play together. Board games, card games, puzzles or charades: everything counts! Just try not to be a sore loser when your cousin wins again.",
+          "word": "sore loser",
+          "mean": "a person who gets angry or upset when they lose",
+          "tr": "mal perdedor",
+          "es": "Hoy es el Día de los Juegos: ¡a sacar los juegos de mesa y jugar en familia!",
+          "q": "What game always gets your family or friends laughing (or arguing)?",
+          "link": "https://nationaltoday.com/games-day/",
+          "src": "National Today",
+          "kind": "read"
+        },
+        {
+          "k": "space",
+          "emoji": "🌠",
+          "title": "One last meteor shower before Christmas",
+          "text": "Missed the Geminids? No problem! The Ursids, the last meteor shower of the year, peak around December 22, right after the solstice. They are best seen from the northern half of the world, so friends up north, look up!",
+          "word": "look up",
+          "mean": "to raise your eyes to see something above you",
+          "tr": "mirar hacia arriba",
+          "es": "Las Úrsidas, la última lluvia de estrellas del año, llegan a su punto máximo cerca del 22 de diciembre.",
+          "q": "Where is the best place you know to look at the stars?",
+          "link": "https://starwalk.space/en/news/ursids-meteor-shower",
+          "src": "Star Walk",
+          "kind": "read"
+        },
+        {
+          "k": "good",
+          "emoji": "🐢",
+          "title": "Cancún's beaches: a record year for baby turtles",
+          "text": "Cancún had its best sea turtle season ever in 2026! Turtles made more than 13,000 nests on its beaches, and over 1.3 million babies hatched and ran to the sea. That's a lot of tiny flippers!",
+          "word": "hatched",
+          "mean": "came out of an egg",
+          "tr": "nacieron (salieron del huevo)",
+          "es": "¡Récord en Cancún: más de 1,3 millones de tortuguitas nacieron en sus playas en 2026!",
+          "q": "What wild animal would you love to see in real life, and where?",
+          "link": "https://www.theweather.com/news/trending/historic-record-in-cancun-more-than-1-3-million-sea-turtle-hatchlings-emerged-on-its-beaches-in.html",
+          "src": "The Weather",
+          "kind": "read"
+        }
+      ]
+    },
+    {
       "date": "2026-12-19",
       "by": "claude",
       "items": [
@@ -620,54 +668,6 @@
           "q": "How do you keep your home cool in summer or warm in winter?",
           "link": "https://www.euronews.com/2026/11/20/what-are-2226-buildings-and-why-dont-they-require-heating-or-ac",
           "src": "Euronews",
-          "kind": "read"
-        }
-      ]
-    },
-    {
-      "date": "2026-12-06",
-      "by": "claude",
-      "items": [
-        {
-          "k": "celebrate",
-          "emoji": "🎉",
-          "title": "¡Viva Quito! Ecuador's capital parties",
-          "text": "Today Quito, Ecuador, celebrates its birthday with music, dancing and party buses called chivas. Kids build wooden go-karts and race them down the steep old streets, and people warm up with a hot drink called canelazo.",
-          "word": "steep",
-          "mean": "going up or down very sharply, not flat",
-          "tr": "empinado",
-          "es": "¡Hoy Quito celebra su fundación con chivas, música, carreras de coches de madera y canelazo!",
-          "q": "How does your city or town celebrate its birthday or its big local party?",
-          "link": "https://happygringo.com/blog/fiestas-de-quito/",
-          "src": "Happy Gringo",
-          "kind": "read"
-        },
-        {
-          "k": "space",
-          "emoji": "🌠",
-          "title": "Shooting stars for the south tonight!",
-          "text": "Tonight the Puppid-Velid meteor shower reaches its peak, with up to about 10 shooting stars an hour. Good news for Chile: it's best seen from the Southern Hemisphere, and the thin Moon won't spoil the show.",
-          "word": "spoil",
-          "mean": "to make something less good or less fun",
-          "tr": "arruinar, echar a perder",
-          "es": "¡Esta noche hay lluvia de estrellas Puppid-Velid, ideal para verla desde el hemisferio sur!",
-          "q": "Where would you go to watch the night sky, and who would you take with you?",
-          "link": "https://starwalk.space/en/news/night-sky-tonight",
-          "src": "Star Walk",
-          "kind": "read"
-        },
-        {
-          "k": "good",
-          "emoji": "🦥",
-          "title": "Rope bridges for sloths in Costa Rica",
-          "text": "Sloths live high in the trees, but small gaps can force them down to the ground. So a team in Costa Rica has hung about 410 rope bridges, and cameras have filmed more than 22,000 animal crossings. Slow and steady!",
-          "word": "crossings",
-          "mean": "times when someone goes from one side to the other",
-          "tr": "cruces",
-          "es": "En Costa Rica, unos 410 puentes de cuerda ayudan a los perezosos a cruzar de árbol en árbol.",
-          "q": "Which animal would you most like to see in the wild, and where?",
-          "link": "https://www.wcax.com/2026/11/24/costa-rica-simple-rope-bridges-offer-sloths-lifeline-forests-disappear/",
-          "src": "AP (via WCAX)",
           "kind": "read"
         }
       ]
