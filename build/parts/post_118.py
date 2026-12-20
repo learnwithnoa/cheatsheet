@@ -835,3 +835,12 @@ if 'id:"2026-1219-natural"' not in s:
   ]},
 ''',1)
     open(p,"w",encoding="utf-8").write(s)
+# Dec 20: buddy on phones + male voice (quiet: no pop-up)
+s=open(p,encoding="utf-8").read()
+if 'id:"2026-1220-buddy"' not in s:
+    s=s.replace(a,a+'''  {id:"2026-1220-buddy", date:"December 20, 2026", title:"Buddy and voice", items:[
+    ["🐾","Bigger buddy on phones","Your pocket pet is bigger on phones, and its speech bubble is shorter so it covers less of the page. Hunger and progress are still in your buddy’s home.",""],
+    ["🔊","A new voice","The 🔊 Listen buttons now use the same AI voice on every device.",""]
+  ]},
+''',1)
+    open(p,"w",encoding="utf-8").write(s)

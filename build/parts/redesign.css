@@ -1659,3 +1659,13 @@ html.rd #natArea .nt-opts .nt-wrong{border-color:#D9442B;color:#D9442B;text-deco
 html.rd #natArea .nt-opts .nt-dim{opacity:.45}
 html.rd #natArea .nt-verdict{font-weight:700;margin:4px 0 8px}
 @media (max-width:520px){html.rd #natArea .nt-lb{flex-direction:row}html.rd #natArea .nt-lb button{flex:1}}
+/* Buddy on phones, option B (Noa, Dec 20 2026): bigger pocket pet, shorter bubble (no bar / hunger line; those stay in the buddy's home), buttons on one line */
+@media (max-width:600px){html.rd body .rd-tama{transform:scale(.92)!important}
+#buddy .bd-bub{max-width:222px!important;padding:8px 10px!important}
+#buddy .bd-bub .bd-msg{font-size:12.5px!important;line-height:1.35!important}
+#buddy .bd-bub .bd-bar,#buddy .bd-bub .bd-ic-sub{display:none!important}
+#buddy .bd-bub .bd-ic{padding-bottom:4px!important;margin-bottom:5px!important}
+#buddy .bd-bub .bd-ic-top{font-size:11.5px!important}
+#buddy .bd-bub .bd-acts-l{display:flex!important;flex-wrap:nowrap!important;gap:5px!important}
+#buddy .bd-bub .bd-acts{flex-wrap:nowrap!important;gap:5px!important;border-bottom:0!important;padding-bottom:0!important;margin-bottom:0!important}
+#buddy .bd-bub .bd-b{font-size:10.5px!important;padding:4px 6px!important}}
