@@ -3356,6 +3356,11 @@ html.rd .cl-ytblock{border-radius:0}
 
 /* phone: the tabs row scrolls sideways; a soft fade at the edge shows there's more (sweep Nov 28 2026) */
 @media (max-width:600px){ .cl-tabs{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);padding-right:28px} }
+/* Home club card pieces (Dec 20 2026): on computers they read exactly like before */
+.hc-list .d i,.hc-list .hc-nm i{font-style:normal}
+.hc-list .d b,.hc-list .d small{font:inherit}
+.hc-list .hc-n{font-weight:inherit}
+.hc-i2,.hc-rp,.hc-open{display:none}
 /* Nov 20 2026: one "Students" menu item, two tabs inside */
 #navMembers{display:none!important}
 .adm-head{display:flex;margin:4px 0 14px}
@@ -5092,6 +5097,25 @@ html.rd #natArea .nt-verdict{font-weight:700;margin:4px 0 8px}
 #buddy .bd-bub .bd-acts-l{display:flex!important;flex-wrap:nowrap!important;gap:5px!important}
 #buddy .bd-bub .bd-acts{flex-wrap:nowrap!important;gap:5px!important;border-bottom:0!important;padding-bottom:0!important;margin-bottom:0!important}
 #buddy .bd-bub .bd-b{font-size:10.5px!important;padding:4px 6px!important}}
+/* Home "This week in the club" on phones, option B (Noa, Dec 20 2026): date stamps, name + topic stacked, ▶ for recordings, "Open the club" at the bottom */
+@media (max-width:600px){
+html.rd #homeClub .hc-h{display:none!important}
+html.rd #homeClub .hc-list{gap:10px;padding-top:4px;font-size:15px}
+html.rd #homeClub .hc-list>div{display:grid;grid-template-columns:58px minmax(0,1fr) auto;gap:12px;align-items:center}
+html.rd #homeClub .hc-list .past>span{opacity:1}
+html.rd #homeClub .hc-list .d{width:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;border:1.5px solid var(--rule);background:var(--pop);color:var(--pop-ink);min-height:58px;padding:4px 2px;font:700 15px/1.1 var(--mono);letter-spacing:.02em;text-transform:uppercase;white-space:normal;text-align:center}
+html.rd #homeClub .hc-list .d .hc-tm{font:400 10.5px/1.2 var(--mono);margin-top:3px;text-transform:none}
+html.rd #homeClub .hc-list .past .d{background:transparent;color:var(--muted)}
+html.rd #homeClub .hc-i1{display:none}
+html.rd #homeClub .hc-i2{display:inline}
+html.rd #homeClub .hc-n{display:block;font-weight:700;line-height:1.25;color:var(--ink)}
+html.rd #homeClub .hc-tp{display:block;font-size:14px;line-height:1.35;color:var(--muted);margin-top:2px}
+html.rd #homeClub .hc-c{display:none}
+html.rd #homeClub .hc-rec{width:40px;height:40px;padding:0;display:grid;place-items:center;font-size:15px;color:var(--ink)}
+html.rd #homeClub .hc-rl{display:none}html.rd #homeClub .hc-rp{display:inline}
+html.rd #homeClub .hc-wall:not([hidden]){display:block;align-self:stretch;font:600 14px/1.35 var(--body)!important;padding:10px 12px!important;text-align:left;background:var(--surface)!important;border:1.5px solid var(--rule)!important;border-left:5px solid var(--pop)!important;color:var(--ink)!important;border-radius:0!important}
+html.rd #homeClub .hc-open{display:block;all:unset;box-sizing:border-box;display:block;width:100%;margin-top:4px;padding:12px;cursor:pointer;text-align:center;font:700 13px var(--mono);letter-spacing:.04em;text-transform:uppercase;border:1.5px solid var(--rule);background:var(--ink);color:var(--bg)}
+html.rd #homeClub .hc-open:focus-visible{outline:3px solid var(--pop);outline-offset:2px}}
 
 
 /* landing light/dark switch: line icons that roll (Nov 27 2026) */
