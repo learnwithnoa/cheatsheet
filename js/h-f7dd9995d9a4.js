@@ -7858,6 +7858,9 @@ document.addEventListener("click",e=>{ if(e.target.closest("[data-welcome]")) op
 /* ---------------- what's new (changelog) ---------------- */
 // Add new entries at the TOP. The popup shows the newest entry once to returning students.
 const CHANGELOG=[
+  {id:"2026-1221-doodles", date:"December 21, 2026", aud:"club", title:"Doodles", items:[
+    ["✏️","Margin doodles","On a computer, the Movie Night card is shorter now, and the space under it has a few pencil doodles. Move your mouse over one. 👀",""]
+  ]},
   {id:"2026-1221-tamacolor", date:"December 21, 2026", title:"Your buddy, in colour", items:[
     ["🌈","Colour screen","The little pocket pet that holds your study buddy can now show it in its real colours, outfit and all, on a pixel screen. Turn it on in your buddy's <b>⚙ Settings → Colour screen</b>.",""]
   ]},

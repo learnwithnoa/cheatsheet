@@ -59,6 +59,21 @@
     if(busy) return; busy=true; try{ LIST=await rsvps(); }catch(e){} busy=false;
     const h=html(); sl.forEach(s=>{ if(!h){ s.hidden=true; s.innerHTML=""; return; } s.hidden=false; if(s.dataset.h!==h){ s.dataset.h=h; s.innerHTML=h; } });
   }
+  /* Dec 21 2026 (Noa): on computers the Movie Night card ends where its content ends; the space under it (next to the taller
+     Secret Santa card) gets pencil doodles from the Hibi Tech Grunge kit (img/doodle/), as many as fit. Decoration only;
+     a mouse over one smudges it a little, like a thumb on graphite. */
+  const DOODLES=["scribble","contours","orbit","globe","wavegrid","torus","spiky","star"];
+  function doodles(){
+    document.querySelectorAll(".ev-pair").forEach(p=>{
+      let d=p.querySelector(":scope>.ev-doodles"); if(!d){ d=document.createElement("div"); d.className="ev-doodles"; d.setAttribute("aria-hidden","true"); p.append(d); }
+      if(!d.offsetParent){ if(d.childElementCount) d.innerHTML=""; return; }
+      const H=d.clientHeight, W=d.clientWidth, cols=W>420?3:2, rows=Math.floor((H-10)/150), n=Math.max(0,Math.min(DOODLES.length,rows*cols));
+      if(+d.dataset.n===n&&+d.dataset.c===cols) return; d.dataset.n=n; d.dataset.c=cols; d.style.setProperty("--cols",cols);
+      const seed=p.id==="evHome"?3:0, R=[-8,6,-3,10,-6,4,-11,7];
+      d.innerHTML=Array.from({length:n},(_,i)=>{ const k=DOODLES[(i+seed)%DOODLES.length]; return `<span class="ev-dd" style="--r:${R[i%R.length]}deg;--x:${(i*37%41)-20}px;--y:${(i*53%31)-15}px;--w:${[118,92,128,100,84,122,96,110][i%8]}px"><img src="img/doodle/${k}.png" alt="" loading="lazy" decoding="async" draggable="false"></span>`; }).join("");
+    }); }
+  { let dt=0; const dl=()=>{ clearTimeout(dt); dt=setTimeout(doodles,120); }; addEventListener("resize",dl); setInterval(dl,3000);
+    if(window.ResizeObserver){ const ro=new ResizeObserver(dl); const watch=()=>document.querySelectorAll(".ev-pair>.sn-card").forEach(c=>{ if(!c.dataset.ro){ c.dataset.ro="1"; ro.observe(c); } }); setInterval(watch,2000); watch(); } }
   let tm=0; const later=()=>{ clearTimeout(tm); tm=setTimeout(render,400); };
   ["cs-club","cs-hubview"].forEach(ev=>document.addEventListener(ev,later));
   window.addEventListener("cs-auth",later); window.addEventListener("hashchange",later);

@@ -973,3 +973,12 @@ if 'id:"2026-1221-tamacolor"' not in s:
   ]},
 ''',1)
     open(p,"w",encoding="utf-8").write(s)
+
+# Dec 21: doodles next to Secret Santa (quiet: no pop-up)
+s=open(p,encoding="utf-8").read()
+if 'id:"2026-1221-doodles"' not in s:
+    s=s.replace(a,a+'''  {id:"2026-1221-doodles", date:"December 21, 2026", aud:"club", title:"Doodles", items:[
+    ["✏️","Margin doodles","On a computer, the Movie Night card is shorter now, and the space under it has a few pencil doodles. Move your mouse over one. 👀",""]
+  ]},
+''',1)
+    open(p,"w",encoding="utf-8").write(s)
