@@ -425,7 +425,7 @@ function escaped(){
   paintBoard();
 }
 function finMsg(){ const el=$("#fin"); if(!el||!S||!S.done) return;
-  const me=total(S), others=TEAMS.filter((t)=>t.start&&t.id!==S.id), outs=others.filter((t)=>t.done).sort((a,b)=>total(a)-total(b)), ahead=outs.filter((t)=>total(t)<me), still=others.length-outs.length;
+  const me=total(S), others=TEAMS.filter((t)=>t.start>resetAt()&&t.id!==S.id), outs=others.filter((t)=>t.done).sort((a,b)=>total(a)-total(b)), ahead=outs.filter((t)=>total(t)<me), still=others.length-outs.length;
   const gap=(sec)=>{ const m=Math.max(1,Math.round(sec/60)); return m+" min"; };
   if(!ahead.length) el.innerHTML=`<b>🥇 You escaped first!</b>${still>0?` ${still} other team${still>1?"s are":" is"} still trying.`:" Wait for the others and cheer them on."}`;
   else el.innerHTML=`<b>🎉 You escaped!</b> ${esc(ahead[0].name)} got out first, ${gap(me-total(ahead[0]))} before you.${still>0?` ${still} team${still>1?"s are":" is"} still trying.`:""}`; }
@@ -434,7 +434,7 @@ function paintBoard(){
   if(HOST) return host();
   finMsg();
   const el=$("#board"); if(!el) return;
-  const list=rank(TEAMS.filter((t)=>t.start));
+  const list=rank(TEAMS.filter((t)=>t.start>resetAt()));
   if(!list.length){ el.innerHTML=`<p class="empty">No teams yet.</p>`; return; }
   el.innerHTML=list.map((t,k)=>{ const me=S&&t.id===S.id, out=!!t.done;
     return `<div class="team${me?" me":""}${out?" out":""}"><div class="tn"><span>${out?["🥇","🥈","🥉"][k]||"🏁":""} ${esc(t.name)}${me?" (you)":""}</span><small>${out?mmss(total(t)):"room "+Math.min(5,t.room+1)+" · "+esc(NAMES[t.room]||"")}</small></div>
@@ -446,6 +446,7 @@ function tick(){ const c=$("#clock"); if(!c||!S) return; const t=total(S); c.fir
 
 /* ---------- Noa's host view (?host=1) ---------- */
 /* Hide a team from Noa's host view only (this device; nothing is deleted, old teams also drop off by themselves after 5 hours) */
+const resetAt=()=>{ try{ return +localStorage.getItem("esc-resetat-"+GAME)||0; }catch(e){ return 0; } };
 const hidList=()=>{ try{ return JSON.parse(localStorage.getItem("esc-hide-"+GAME)||"[]"); }catch(e){ return []; } };
 function host(){
   $("#tag").textContent="Host view · game "+GAME;
@@ -472,7 +473,7 @@ function host(){
     $("#browseb").addEventListener("click",()=>{ const c=$("#browse"); c.classList.toggle("hidden"); $("#browseb").textContent=c.classList.contains("hidden")?"👀 Browse the game":"Close the browser"; if(!c.classList.contains("hidden")){ paintBrowse(); c.scrollIntoView({behavior:"smooth",block:"start"}); } });
     $("#browse").addEventListener("click",(e)=>{ const b=e.target.closest("[data-b]"); if(!b) return; BR.i=+b.dataset.b; paintBrowse(); });
     $("#resetb").addEventListener("click",()=>{ if(!confirm("Reset the escape room for testing? This clears your own progress on this device and hides every team on this board, so all the team links (?team=1, 2, 3…) start fresh. Other people's devices are not touched.")) return;
-      try{ localStorage.removeItem(KEY); localStorage.setItem("esc-hide-"+GAME,JSON.stringify(hidList().concat(TEAMS.map((t)=>t.id)))); }catch(err){}
+      try{ localStorage.removeItem(KEY); localStorage.setItem("esc-hide-"+GAME,JSON.stringify(hidList().concat(TEAMS.map((t)=>t.id)))); localStorage.setItem("esc-resetat-"+GAME,String(nowMs())); }catch(err){}
       host(); });
     $("#cheatb").addEventListener("click",()=>{ const c=$("#cheat"); c.classList.toggle("hidden"); $("#cheatb").textContent=c.classList.contains("hidden")?"Show the answers":"Hide the answers"; });
     const draw=(n)=>{ $("#tlinks").innerHTML=TEAM_NAMES.slice(0,n).map((nm,k)=>{ const u=link+(link.includes("?")?"&":"?")+"team="+(k+1); return `<div class="tl"><span><b>${esc(nm)}</b><br><code>${esc(u.replace(/^https?:\/\//,""))}</code></span><button class="btn ghost" type="button" data-cp="${esc(u)}" style="min-height:38px;font-size:12px;box-shadow:none">Copy</button></div>`; }).join("");
@@ -481,7 +482,7 @@ function host(){
       const b=e.target.closest("[data-nt]"); if(b) draw(+b.dataset.nt); const c=e.target.closest("[data-cp]"); if(c){ try{navigator.clipboard.writeText(c.dataset.cp); c.textContent="Copied ✓"; setTimeout(()=>c.textContent="Copy",1500);}catch(err){ prompt("Copy this link:",c.dataset.cp);} } });
     draw(2);
     el=$("#hostbox"); }
-  const hid=hidList(), list=rank(TEAMS.filter((t)=>t.start&&!hid.includes(t.id))), now=nowMs();
+  const hid=hidList(), list=rank(TEAMS.filter((t)=>t.start>resetAt()&&!hid.includes(t.id))), now=nowMs();
   if(!list.length){ el.innerHTML=`<div class="card" style="margin-top:14px"><p class="empty" style="margin:0">No teams have started yet. When a team types its name and starts the clock, it shows up here.</p></div>`; return; }
   el.innerHTML=`<div class="hgrid">${list.map((t,k)=>{ const out=!!t.done, inRoom=(now-(t.since||t.start))/60000, seen=(now-(+t.at||now))/1000;
     const hs=/^h:(\d+)\|r:(\d+)$/.exec(t.hints||""), hh=hs?hs[1].split("").map(Number):[], rr=hs?hs[2].split("").map(Number):[];
