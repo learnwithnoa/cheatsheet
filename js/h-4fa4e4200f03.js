@@ -7797,6 +7797,9 @@ document.addEventListener("click",e=>{ if(e.target.closest("[data-welcome]")) op
 /* ---------------- what's new (changelog) ---------------- */
 // Add new entries at the TOP. The popup shows the newest entry once to returning students.
 const CHANGELOG=[
+  {id:"2026-1221-duelfold", date:"December 21, 2026", title:"Fold the Duels card", items:[
+    ["⚔️","Hide or show Duels","In the Study Park, the Duels card has a <b>Hide</b> button now, so it takes less room when you don't need it. Challenges waiting for you always stay visible.",""]
+  ]},
   {id:"2026-1220-v31", big:true, date:"December 20, 2026", title:"Hibi 3.1: 3 more grammar modules", items:[
     ["🏗️","The passive","<i>English is spoken here</i>, <i>it was built in 1920</i>, <i>it will be fixed</i>, and when to use it.","quiz"],
     ["🔗","Relative clauses","<b>who, which, that, where, whose</b>: <i>the friend who lives in Canada</i>, <i>the café where we met</i>.","quiz"],

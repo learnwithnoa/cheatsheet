@@ -1957,8 +1957,9 @@ html.cs-calm .bd-z{animation:none;opacity:.8}
     const done = ds.filter(recent).sort((a, b) => b.end - a.end).slice(0, 8);
     const bar = (n, mx) => `<i style="width:${Math.min(100, Math.round(n / Math.max(1, mx) * 100))}%"></i>`;
     const left = d => { const h = Math.max(0, Math.round((d.end - now) / 36e5)); return h > 48 ? Math.round(h / 24) + " days left" : h + " h left"; };
-    box.innerHTML = `<div class="duel-h"><h2>⚔️ Duels</h2><div class="duel-stats"><span><b>${S.dw | 0}</b> ${(S.dw | 0) === 1 ? "win" : "wins"}</span><span><b>${S.dl | 0}</b> ${(S.dl | 0) === 1 ? "loss" : "losses"}</span>${(S.dst | 0) >= 2 ? `<span>🔥 <b>${S.dst}</b> in a row</span>` : ""}</div><button class="bd-b" type="button" data-dhelp="1">❓ How duels work</button></div>
+    box.innerHTML = `<div class="duel-h"><h2>⚔️ Duels</h2><div class="duel-stats"><span><b>${S.dw | 0}</b> ${(S.dw | 0) === 1 ? "win" : "wins"}</span><span><b>${S.dl | 0}</b> ${(S.dl | 0) === 1 ? "loss" : "losses"}</span>${(S.dst | 0) >= 2 ? `<span>🔥 <b>${S.dst}</b> in a row</span>` : ""}</div><button class="bd-b" type="button" data-dhelp="1">❓ How duels work</button><button class="bd-b duel-tog" type="button" data-dtog="1" aria-expanded="${!duelCol()}" aria-controls="duelBody">${duelCol() ? "▸ Show" : "▾ Hide"}</button></div>
       ${inc.map(d => `<div class="duel-card inc"><b>${esc(d.fromName)}</b> challenged you to a <b>${DT[d.ty].ico} ${DT[d.ty].name}</b>. <span class="bd-small" style="margin:0">${esc(DT[d.ty].how)}</span><div class="bd-row" style="margin-top:6px"><button class="bd-b go" type="button" data-dacc="${esc(d.id)}">⚔️ Accept</button><button class="bd-b" type="button" data-ddec="${esc(d.id)}">No thanks</button></div></div>`).join("")}
+      <div id="duelBody"${duelCol() ? " hidden" : ""}>
       ${live.length ? `<h3>Live now</h3>${live.map(d => { const mx = d.ty === "first15" ? 15 : Math.max(d.fs, d.ts, 5); return `<div class="duel-card${d.fromMe || d.toMe ? " mine" : ""}"><div class="duel-t">${DT[d.ty].ico} <b>${DT[d.ty].name}</b> <span class="bd-small" style="margin:0">· ${left(d)}</span></div>
         <div class="duel-row"><span>${esc(d.fromName)}</span><span class="duel-bar">${bar(d.fs, mx)}</span><b>${d.fs}</b></div><div class="duel-row"><span>${esc(d.toName)}</span><span class="duel-bar">${bar(d.ts, mx)}</span><b>${d.ts}</b></div></div>`; }).join("")}` : ""}
       ${ds.filter(d => d.fromMe && d.st === "pending").map(d => `<div class="duel-card"><span class="bd-small" style="margin:0">⏳ Waiting for <b>${esc(d.toName)}</b> to accept your ${DT[d.ty].ico} ${DT[d.ty].name}.</span></div>`).join("")}
@@ -1968,8 +1969,10 @@ html.cs-calm .bd-z{animation:none;opacity:.8}
       ${(() => { const dz = ITEMS.filter(i => i.dw != null || i.ds != null || i.dp != null), tile = i => `<div class="dgt${isOpen(i) ? " on" : ""}"><span class="dgi" aria-hidden="true">${isOpen(i) ? i.ico : "🔒"}</span><b>${esc(i.name)}</b><small>${isOpen(i) ? "Unlocked ✓" : esc(lockTxt(i))}</small></div>`, ord = i => i.dp != null ? 0 : i.ds != null ? i.ds + 0.5 : i.dw, wear = dz.filter(i => i.slot !== "toy").sort((a, b) => ord(a) - ord(b)), room = dz.filter(i => i.slot === "toy").sort((a, b) => ord(a) - ord(b));
         return `<h3 class="duel-gh">Duel prizes <small>${dz.filter(isOpen).length} of ${dz.length} unlocked</small></h3>
         <p class="duel-sub">👕 For your buddy to wear</p><div class="duel-gearg">${wear.map(tile).join("")}</div>
-        <p class="duel-sub">🏠 For your buddy's room</p><div class="duel-gearg">${room.map(tile).join("")}</div>`; })()}`;
+        <p class="duel-sub">🏠 For your buddy's room</p><div class="duel-gearg">${room.map(tile).join("")}</div>`; })()}
+      </div>`;
   }
+  function duelCol() { try { return localStorage.getItem("cs-duel-col") === "1"; } catch (e) { return false; } }
   function duelHelp() {
     if (!window.csDialog) return;
     window.csDialog(`<h3 style="margin-top:0">⚔️ How duels work</h3><p>Challenge anyone on Hibi to a friendly 7-day duel. It starts when they accept.</p><ul>${Object.values(DT).map(t => `<li>${t.ico} <b>${t.name}</b>: ${esc(t.how)}</li>`).join("")}</ul>
@@ -1997,6 +2000,7 @@ html.cs-calm .bd-z{animation:none;opacity:.8}
   }
   document.addEventListener("click", e => {
     if (e.target.closest("[data-dhelp]")) { duelHelp(); return; }
+    if (e.target.closest("[data-dtog]")) { try { localStorage.setItem("cs-duel-col", duelCol() ? "0" : "1"); } catch (er) {} const bx = $("duelBoard"), bd = $("duelBody"), tg = bx && bx.querySelector("[data-dtog]"); if (bd && tg) { bd.hidden = duelCol(); tg.textContent = duelCol() ? "▸ Show" : "▾ Hide"; tg.setAttribute("aria-expanded", String(!duelCol())); } return; }
     const ac = e.target.closest("[data-dacc]"), dc = e.target.closest("[data-ddec]");
     if (ac) { const id = ac.dataset.dacc, d = (duelList ? duelsFrom(duelList) : []).find(x => x.id === id); if (!d) return;
       const open = duelsFrom(duelList).filter(x => (x.fromMe || x.toMe) && x.st === "live");

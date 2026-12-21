@@ -1,7 +1,7 @@
 # after ext patches: buddy.js cache version + What's new entry for the two new modules
 import sys, re
 p=sys.argv[1]; s=open(p,encoding="utf-8").read()
-s=re.sub(r'buddy\.js\?v=\d+','buddy.js?v=99',s)
+s=re.sub(r'buddy\.js\?v=\d+','buddy.js?v=100',s)
 a='const CHANGELOG=[\n'
 assert s.count(a)==1
 if '2026-1113-mods' not in s:
@@ -895,6 +895,15 @@ if 'id:"2026-1220-v31"' not in s:
     ["🔗","Relative clauses","<b>who, which, that, where, whose</b>: <i>the friend who lives in Canada</i>, <i>the café where we met</i>.","quiz"],
     ["💬","Reported speech","<i>She said she was tired</i>, <i>he asked where I lived</i>, <i>she told me to wait</i>.","quiz"],
     ["🧸","New toys","Each one has a toy for your study buddy, and a second one for its ⭐ Advanced stage.",""]
+  ]},
+''',1)
+    open(p,"w",encoding="utf-8").write(s)
+
+# Dec 21: Duels card can be folded (quiet: no pop-up)
+s=open(p,encoding="utf-8").read()
+if 'id:"2026-1221-duelfold"' not in s:
+    s=s.replace(a,a+'''  {id:"2026-1221-duelfold", date:"December 21, 2026", title:"Fold the Duels card", items:[
+    ["⚔️","Hide or show Duels","In the Study Park, the Duels card has a <b>Hide</b> button now, so it takes less room when you don't need it. Challenges waiting for you always stay visible.",""]
   ]},
 ''',1)
     open(p,"w",encoding="utf-8").write(s)

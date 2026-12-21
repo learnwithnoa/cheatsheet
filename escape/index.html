@@ -437,13 +437,24 @@ function host(){
   if(!el){ const link=location.origin+location.pathname+(P.get("g")?"?g="+encodeURIComponent(GAME):"");
     app.innerHTML=`<section><p class="k">Host view · only you need this page</p><h1>Snowed <em>in</em></h1>
     <p class="lede">Every team, live. It updates every few seconds. Teams open <b>${esc(link.replace(/^https?:\/\//,""))}</b> (game <b>${esc(GAME)}</b>). To try it first, use a test game: add <b>?g=test</b> to both links.</p>
-    <div class="row"><button class="btn ghost" id="copy" type="button">Copy the link for teams</button><button class="btn ghost" id="cheatb" type="button">Show the answers</button><button class="btn ghost" id="resetb" type="button">🔄 Reset for testing</button></div>
+    <div class="row"><button class="btn ghost" id="copy" type="button">Copy the link for teams</button><button class="btn ghost" id="cheatb" type="button">Show the answers</button><button class="btn ghost" id="resetb" type="button">🔄 Reset for testing</button><button class="btn ghost" id="browseb" type="button">👀 Browse the game</button></div>
     <div class="card" style="margin-top:16px"><h2>Team links</h2><p class="small muted" style="margin:0 0 10px">3 or 4 people per team works best. How many teams tonight? Each link already has its team name, so you just paste one in each breakout room.</p>
       <div class="seg" role="group" aria-label="Number of teams">${[2,3,4].map((n)=>`<button type="button" data-nt="${n}" aria-pressed="${n===2}">${n}</button>`).join("")}</div>
       <div class="tlinks" id="tlinks"></div></div>
+    <div class="card hidden" id="browse" style="margin-top:16px"></div>
     <div class="card cheat hidden" id="cheat"><h2>Answers</h2><ol>${ROOMS.map((r)=>`<li><b>${esc(r.name)}</b>: ${esc(r.answer)}</li>`).join("")}</ol></div>
     <div id="hostbox"></div></section>`;
     $("#copy").addEventListener("click",()=>{ try{navigator.clipboard.writeText(link); $("#copy").textContent="Copied ✓";}catch(e){ prompt("Copy this link:",link);} });
+    const BR={i:0};
+    const paintBrowse=()=>{ const i=BR.i, R=ROOMS[i];
+      $("#browse").innerHTML=`<div class="row" style="margin:0 0 12px;flex-wrap:wrap">${ROOMS.map((r,j)=>`<button type="button" class="btn ${j===i?"":"ghost"}" data-b="${j}">${j+1} · ${esc(r.name.replace("The ",""))}</button>`).join("")}</div>
+        ${scene(i)}<div class="room-k"><span>Room ${i+1} · ${esc(R.name)}</span><span>browse only: nothing is saved</span></div>
+        <p class="story">${esc(R.story)}</p><div class="puzzle">${R.puzzle}</div>
+        ${R.hints.map((h,k)=>`<p class="hint"><b>Hint ${k+1}</b>${esc(h)}</p>`).join("")}
+        <p class="hint"><b>Answer</b>${esc(R.answer)}</p><div class="solved">✓ ${esc(R.after)}</div>
+        <div class="row" style="margin-top:14px"><button type="button" class="btn ghost" data-b="${(i+4)%5}">← Back</button><button type="button" class="btn" data-b="${(i+1)%5}">Next room →</button></div>`; };
+    $("#browseb").addEventListener("click",()=>{ const c=$("#browse"); c.classList.toggle("hidden"); $("#browseb").textContent=c.classList.contains("hidden")?"👀 Browse the game":"Close the browser"; if(!c.classList.contains("hidden")){ paintBrowse(); c.scrollIntoView({behavior:"smooth",block:"start"}); } });
+    $("#browse").addEventListener("click",(e)=>{ const b=e.target.closest("[data-b]"); if(!b) return; BR.i=+b.dataset.b; paintBrowse(); });
     $("#resetb").addEventListener("click",()=>{ if(!confirm("Reset the escape room for testing? This clears your own progress on this device and hides every team on this board, so all the team links (?team=1, 2, 3…) start fresh. Other people's devices are not touched.")) return;
       try{ localStorage.removeItem(KEY); localStorage.setItem("esc-hide-"+GAME,JSON.stringify(hidList().concat(TEAMS.map((t)=>t.id)))); }catch(err){}
       host(); });
