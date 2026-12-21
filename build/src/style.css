@@ -1687,7 +1687,7 @@ html.cs-simple #smDoors{display:block}
 #smMore,#smLess{display:none}
 #smMore:focus-visible,#smLess:focus-visible{outline:3px solid var(--bright);outline-offset:2px}
 #smMore svg,#smLess svg{width:20px;height:20px;flex:none}
-html.cs-simple:not(.cs-smore) nav.side .navbtn.sm-keep{min-height:54px;font-size:17px!important}
+html.cs-simple:not(.cs-smore) nav.side .navbtn:is(.sm-keep,.t-tab){min-height:54px;font-size:17px!important}
 #smMore{width:100%;min-height:54px;margin-top:6px}
 #smLess{min-height:44px;padding:0 16px;margin-bottom:6px;width:100%}
 @media (max-width:900px){
