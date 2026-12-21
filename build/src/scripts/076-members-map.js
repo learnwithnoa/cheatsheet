@@ -4,6 +4,8 @@
    - Opens on "Our part of the world": a close-up (1° dots, map.json w1) fitted around where most members are, by city; members far away show as chips
      under it. "Chile up close" = cities on the 0.4° grid, "Whole world" = by country. Anyone studying right now (075 presence) pulses green.
    - Members without a place yet (they haven't opened Hibi since the map came out) are counted under the map; their place fills in on their next visit.
+   - Noa can set a member's city in Hibi members (roles/{uid}.loc, everyone signed in can read roles). Order: the member's own pick (loc.src "me") >
+     Noa's city > their device's time zone. "Hide me" publishes loc {off:1}, which hides them even if Noa set a city.
    - Everyone active in the last 30 days counts, minus Noa and hidden accounts. Grids + time zone table load from map.json only when the park opens. */
 (function(){
   const NOA="J8D2tjQmBaaA2QN730tSfSrjfm73", AWAY=30*864e5;
@@ -19,10 +21,11 @@
     if(!z) return null; return {n:name.split("/").pop().replace(/_/g," "),cc:z[0],la:z[1],lo:z[2]}; }
   /* what goes in my park doc: null = not on the map */
   window.__csMapLoc=function(){ const me=get("ncs-mapme",null); if(me&&me.off) return null;
-    if(me&&me.n&&me.cc&&isFinite(me.la)&&isFinite(me.lo)) return {n:String(me.n).slice(0,40),cc:String(me.cc).slice(0,2),la:Math.round(me.la*10)/10,lo:Math.round(me.lo*10)/10};
+    if(me&&me.n&&me.cc&&isFinite(me.la)&&isFinite(me.lo)) return {n:String(me.n).slice(0,40),cc:String(me.cc).slice(0,2),la:Math.round(me.la*10)/10,lo:Math.round(me.lo*10)/10,src:"me"};
     const tz=tzNow(), c=get("cs-maptz",null); if(c&&c.tz===tz) return c.loc||null;
     load().then(()=>{ const loc=fromTz(tz); put("cs-maptz",{tz,loc}); if(loc&&window.__bdPubPark) window.__bdPubPark(); });
     return null; };
+  window.__csMapHidden=()=>{ const me=get("ncs-mapme",null); return !!(me&&me.off); };
   /* cs-maptz is device-only (a time zone belongs to the device) */
 
   const SAMPLE=[["Sam","Santiago","CL",-33.45,-70.67,1],["Alex","Santiago","CL",-33.45,-70.67,0],["Robin","Santiago","CL",-33.45,-70.67,0],["Vale","Valparaíso","CL",-33.05,-71.62,1],["Fer","Concepción","CL",-36.82,-73.05,0],["Dani","Antofagasta","CL",-23.65,-70.4,0],["Julián","Buenos Aires","AR",-34.6,-58.38,0],["Caro","Bogotá","CO",4.71,-74.07,0],["Gio","Madrid","ES",40.42,-3.7,0],["Nico","Berlin","DE",52.52,13.4,1],["Pau","Mexico City","MX",19.43,-99.13,0],["Mar","Lima","PE",-12.05,-77.04,0]]
@@ -31,13 +34,21 @@
   const onlineIds=()=>{ try{ return new Set((window.__csOnline?window.__csOnline.list():[]).map(x=>x.uid)); }catch(e){ return new Set(); } };
   const myUid=()=>{ try{ return window.__csPark&&window.__csPark.uid(); }catch(e){ return ""; } };
   const atMs=x=>x.at&&typeof x.at.toMillis==="function"?x.at.toMillis():(typeof x.at==="number"?x.at:0);
-  function people(){ if(window.__csGuest) return SAMPLE; const L=window.__csParkList||[], ids=onlineIds(), u=myUid(), mine=window.__csMapLoc();
-    const out=L.filter(x=>!x.me&&x.uid!==NOA&&x.loc&&x.loc.cc&&isFinite(x.loc.la)&&!(x.role&&x.role.hidden)&&(!atMs(x)||Date.now()-atMs(x)<AWAY)).map(x=>({uid:x.uid,first:x.first||"Someone",loc:x.loc,on:ids.has(x.uid)}));
+  const okLoc=l=>!!(l&&l.cc&&isFinite(l.la)&&isFinite(l.lo));
+  /* where someone shows: their own pick, else the city Noa set, else their time zone city; nowhere if they hid themselves */
+  const where=(own,role)=>{ if(own&&own.off) return null; if(okLoc(own)&&own.src==="me") return own; if(role&&okLoc(role.loc)) return role.loc; return okLoc(own)?own:null; };
+  const myRole=()=>{ const R=window.__csParkRoles||{}; return R[myUid()]||{}; };
+  const myPlace=()=>window.__csMapHidden()?null:where(window.__csMapLoc(),myRole());
+  function people(){ if(window.__csGuest) return SAMPLE; const L=window.__csParkList||[], R=window.__csParkRoles||{}, ids=onlineIds(), u=myUid(), mine=myPlace(), seen=new Set(L.map(x=>x.uid));
+    const rl=x=>R[x.uid]||x.role||{};
+    const out=L.filter(x=>!x.me&&x.uid!==NOA&&!rl(x).hidden&&(!atMs(x)||Date.now()-atMs(x)<AWAY||okLoc(rl(x).loc))).map(x=>({uid:x.uid,first:x.first||"Someone",loc:where(x.loc,rl(x)),on:ids.has(x.uid)})).filter(x=>x.loc);
+    /* people Noa placed who haven't opened Hibi since the park started */
+    Object.keys(R).forEach(id=>{ const r=R[id]; if(seen.has(id)||id===NOA||id===u||r.hidden||!okLoc(r.loc)) return; out.push({uid:id,first:r.loc.first||"Someone",loc:r.loc,on:ids.has(id)}); });
     if(mine&&u!==NOA) out.push({uid:u,first:"You",loc:mine,on:false,me:true});
     return out; }
   /* active members with no place yet (they get one the next time they open Hibi) */
-  function waiting(){ if(window.__csGuest) return 0; const L=window.__csParkList||[];
-    return L.filter(x=>!x.me&&x.uid!==NOA&&!(x.loc&&x.loc.cc)&&!(x.role&&x.role.hidden)&&(!atMs(x)||Date.now()-atMs(x)<AWAY)).length; }
+  function waiting(){ if(window.__csGuest) return 0; const L=window.__csParkList||[], R=window.__csParkRoles||{};
+    return L.filter(x=>{ const r=R[x.uid]||x.role||{}; return !x.me&&x.uid!==NOA&&!(x.loc&&(x.loc.cc||x.loc.off))&&!r.hidden&&!okLoc(r.loc)&&(!atMs(x)||Date.now()-atMs(x)<AWAY); }).length; }
   /* the region view: 1° land dots, fitted around the biggest group of members */
   let W1=null;
   function w1(){ if(W1) return W1; const d=DATA.w1; W1={rows:d.rows,lat0:d.lat0,bits:d.b64.map(b=>{ const s=atob(b), a=new Uint8Array(s.length); for(let i=0;i<s.length;i++) a[i]=s.charCodeAt(i); return a; })}; return W1; }
@@ -100,10 +111,10 @@
     const side=p?`<p class="mm-k">${esc(p.label)}${mode!=="world"&&!p.far?" · "+esc(country(p.cc)):""}</p><h3>${p.n} ${p.n===1?"person studies":"people study"} here</h3><p class="mm-sub">${p.o?`<b class="mm-g">${p.o} studying right now</b>`:"Nobody studying right now"}</p>`+
       `<ul class="mm-ppl">${shown.map(q=>`<li><span class="mm-av" aria-hidden="true">${esc((q.first||"?").charAt(0).toUpperCase())}</span><span>${esc(q.first)}${q.loc.n&&(mode==="world"||p.far||q.loc.n!==p.name)?` <small>${esc(q.loc.n)}</small>`:""}</span>${q.on?'<i class="mm-dot" title="Studying now"></i>':""}</li>`).join("")}${more>0?`<li class="mm-more">+ ${more} more</li>`:""}</ul>`
       :`<h3>Nobody on the map yet</h3><p class="mm-sub">Members appear the next time they open Hibi.</p>`;
-    const meL=window.__csMapLoc(), me=get("ncs-mapme",null);
+    const meL=myPlace(), me=get("ncs-mapme",null), byNoa=!(me&&me.n)&&okLoc(myRole().loc);
     const mine=window.__csGuest?"":editing?`<form class="mm-form" data-mmform><label for="mmCity">Your city</label><span class="mm-row"><input id="mmCity" type="text" autocomplete="address-level2" placeholder="e.g. Concepción" maxlength="60"><button type="submit" class="mm-btn">Search</button><button type="button" class="mm-btn" data-mmx>Cancel</button></span>${found==="busy"?'<p class="mm-sub">Searching…</p>':Array.isArray(found)?(found.length?`<p class="mm-sub">Which one?</p><span class="mm-res">${found.map((r,i)=>`<button type="button" class="mm-btn" data-mmpick="${i}">${esc(r.name)}${r.admin1&&r.admin1!==r.name?", "+esc(r.admin1):""} · ${esc(r.country||r.country_code)}</button>`).join("")}</span>`:'<p class="mm-sub">No city with that name. Try another spelling.</p>'):""}${me&&me.n?'<button type="button" class="linkish" data-mmtz>Use my time zone instead</button>':""}<p class="mm-sub">Only the city shows, never an address.</p></form>`
       :me&&me.off?`<p class="mm-me">🙈 You're hidden from the map. <button type="button" class="mm-btn" data-mmshow>Show me</button></p>`
-      :`<p class="mm-me"><span>📍 You're on the map in <b>${meL?esc(meL.n)+", "+esc(country(meL.cc)):"your city"}</b>${me&&me.n?".":" <small>(from your time zone).</small>"}</span> <span class="mm-acts"><button type="button" class="mm-btn" data-mmedit>${me&&me.n?"Change city":"Not right? Pick your city"}</button><button type="button" class="mm-btn" data-mmhide>Hide me</button></span></p>`;
+      :`<p class="mm-me"><span>📍 You're on the map in <b>${meL?esc(meL.n)+", "+esc(country(meL.cc)):"your city"}</b>${me&&me.n?".":byNoa?" <small>(Noa added it).</small>":" <small>(from your time zone).</small>"}</span> <span class="mm-acts"><button type="button" class="mm-btn" data-mmedit>${me&&me.n?"Change city":"Not right? Pick your city"}</button><button type="button" class="mm-btn" data-mmhide>Hide me</button></span></p>`;
     const hasCl=ps.some(q=>q.loc.cc==="CL"), wait=waiting();
     const tabs=[["region","📍 Our part of the world"],...(hasCl?[["chile","🔍 Chile up close"]]:[]),["world","🌎 Whole world"]];
     const FIG={region:"Fig. 01 · Our part of the world",chile:"Fig. 02 · Chile up close",world:"Fig. 03 · The whole world"};

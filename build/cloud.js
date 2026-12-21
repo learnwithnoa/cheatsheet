@@ -661,6 +661,7 @@ window.__csPark = {
     const [p, r] = await Promise.all([getDocs(collection(db, "park")), getDocs(collection(db, "roles")).catch(() => null)]);
     const roles = {}; if (r) r.forEach(d => { roles[d.id] = d.data() || {}; });
     const out = []; p.forEach(d => out.push(Object.assign({}, d.data(), { uid: d.id, me: d.id === user.uid, role: roles[d.id] || {} })));
+    window.__csParkRoles = roles;   /* the members map also shows people whose city Noa set (roles/{uid}.loc) before they open Hibi */
     return out;
   },
   /* send love to someone else's buddy: one per person per day (the rules enforce it) */

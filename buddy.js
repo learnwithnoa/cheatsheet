@@ -390,7 +390,7 @@ frog:{name:"Kero",species:"Frog",sub:"ribbit-ready",
     const P = window.__csPark; if (!P || !P.signedIn()) return;
     /* Dec 21 2026 (Noa): the members map in the Buddy park: city or country only, from Settings on the map card or the device's time zone; none when hidden */
     let loc = null; try { loc = window.__csMapLoc ? window.__csMapLoc() : null; } catch (e) {}
-    const L = loc ? { loc } : {};
+    const L = loc ? { loc } : (window.__csMapHidden && window.__csMapHidden() ? { loc: { off: 1 } } : {});   /* off = they chose "Hide me": a city Noa set doesn't show either */
     if (S.on !== true || !S.a) { P.publish({ on: false, ...L }); return; }
     P.publish({ ...L, on: true, a: S.a, c: S.c | 0, n: String(S.n || "").slice(0, 16), head: S.head || null, face: S.face || null, neck: S.neck || null, seas: S.seas !== false, lvl: typeof level === "function" ? level() : 1, cefr: (window.csLevel && window.csLevel().lv) || "", words: counts().words, shiny: !!(S.shiny && S.mw >= 400), ...(typeof duelPub === "function" ? duelPub() : {}) });
   }

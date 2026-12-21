@@ -1152,6 +1152,30 @@ async function saveRole(s, patch) {
   try { await setDoc(doc(db, "roles", s.uid), Object.assign({}, patch, { at: serverTimestamp() }), { merge: true }); s.role = Object.assign({}, s.role, patch); renderList(); renderDetail(s); toast("Saved"); }
   catch (e) { console.warn(e); toast(/permission/i.test(String(e && (e.code || e.message))) ? "Firebase said no: the park rule isn't in the Firestore rules yet." : "Couldn't save. Try again."); }
 }
+/* Dec 21 2026 (Noa): the city a member shows in on the members map under the Buddy park (roles/{uid}.loc {n, cc, la, lo, first}).
+   Their own pick on the map card wins; without either, Hibi uses their device's time zone city. "Hide me" on their card hides them anyway. */
+let mapFound = null, mapFor = "";
+function mapBox(s) {
+  const l = s.role && s.role.loc, ctry = cc => { try { return new Intl.DisplayNames(["en"], { type: "region" }).of(cc) || cc; } catch (e) { return cc; } };
+  const res = mapFor !== s.uid ? "" : mapFound === "busy" ? `<div class="muted small" style="margin-top:6px">Searching…</div>`
+    : Array.isArray(mapFound) ? (mapFound.length ? `<div class="row" style="margin-top:6px;flex-direction:column;align-items:flex-start;gap:6px">${mapFound.map((r, i) => `<button type="button" class="seg" data-mappick="${i}">${esc(r.name)}${r.admin1 && r.admin1 !== r.name ? ", " + esc(r.admin1) : ""} · ${esc(r.country || r.country_code)}</button>`).join("")}</div>` : `<div class="muted small" style="margin-top:6px">No city with that name. Try another spelling.</div>`) : "";
+  return `<div style="margin-top:12px"><b>📍 City on the members map</b> <span class="muted small">${l && l.n ? esc(l.n) + ", " + esc(ctry(l.cc)) + " (you set it)" : "Not set"}</span>
+    <form class="row" id="mapF" style="margin-top:6px;gap:6px" autocomplete="off"><input id="mapQ" placeholder="City, e.g. Concepción" aria-label="City" maxlength="60" style="flex:1 1 180px;font:600 14px var(--body);color:var(--ink);background:var(--surface-2);border:1.5px solid var(--line);border-radius:10px;padding:6px 10px"><button type="submit" class="seg">Search</button>${l && l.n ? `<button type="button" class="seg" data-mapdel>Remove</button>` : ""}</form>${res}
+    <div class="muted small" style="margin-top:4px">Only the city shows. If ${esc(s.name.split(" ")[0])} picks a city on the map card, theirs wins; without either, Hibi uses their device's time zone.</div></div>`;
+}
+document.addEventListener("submit", async e => {
+  if (e.target.id !== "mapF") return; e.preventDefault(); const s = students.find(x => x.uid === current); const q = ($("mapQ").value || "").trim(); if (!s || q.length < 2) return;
+  mapFor = s.uid; mapFound = "busy"; renderDetail(s);
+  try { const g = await (await fetch("https://geocoding-api.open-meteo.com/v1/search?count=5&language=en&name=" + encodeURIComponent(q))).json(); mapFound = (g && g.results || []).filter(r => r.country_code && isFinite(r.latitude)); } catch (er) { mapFound = []; }
+  renderDetail(s); const i = $("mapQ"); if (i) i.value = q;
+});
+document.addEventListener("click", e => {
+  const pk = e.target.closest && e.target.closest("[data-mappick]"), del = e.target.closest && e.target.closest("[data-mapdel]"); if (!pk && !del) return;
+  const s = students.find(x => x.uid === current); if (!s) return;
+  if (del) { mapFound = null; saveRole(s, { loc: null }); return; }
+  const r = Array.isArray(mapFound) && mapFound[+pk.dataset.mappick]; if (!r) return; mapFound = null;
+  saveRole(s, { loc: { n: String(r.name).slice(0, 40), cc: String(r.country_code).toUpperCase().slice(0, 2), la: Math.round(r.latitude * 10) / 10, lo: Math.round(r.longitude * 10) / 10, first: String(s.name || "").trim().split(/\s+/)[0].slice(0, 20) } });
+});
 /* Nov 27 2026: who roams the Buddy park (same rule as inPark() in buddy.js) */
 function parkMode(r) { return r && r.park === "show" ? "show" : (r && (r.park === "hide" || r.hidden)) ? "hide" : "auto"; }
 function inParkAuto(r) { r = r || {}; return r.club === true || (!r.hibiOnly && (r.private === true || !!r.hub)); }
@@ -1249,7 +1273,8 @@ function renderDetail(s) {
       <div class="muted small" style="margin-top:6px">Club members sit in the middle of the park, private students at the edges.</div>
       ${roleType(s.role) !== "club" ? `<div style="margin-top:10px"><b>🎓 Their Coaching page</b><div class="row" style="margin-top:6px"><select id="hubLink" style="font:600 14px var(--body);color:var(--ink);background:var(--surface-2);border:1.5px solid var(--line);border-radius:10px;padding:6px 10px">${hubOpts(s)}</select></div><div class="muted small" style="margin-top:4px">${s.role.hub ? `They see “My coaching” in their Hibi menu: classes, packs, payments and word bank (read-only, no private notes).` : `Pick their profile so they can see “My coaching” in their Hibi.`}</div></div>` : ""}
       <div style="margin-top:10px"><b>Show in the park</b> <span class="muted small">${parkWhy(s.role)}</span><div class="row" style="margin-top:6px">${[["auto", "Automatic"], ["show", "Always show"], ["hide", "Never show"]].map(([k, l]) => `<button type="button" class="seg" data-pk="${k}" aria-pressed="${parkMode(s.role) === k}">${l}</button>`).join("")}</div>
-      <div class="muted small" style="margin-top:4px">Automatic: club members and active private students are in the park; past students, Hibi-only people and people who left the club rest at home.</div></div></div>
+      <div class="muted small" style="margin-top:4px">Automatic: club members and active private students are in the park; past students, Hibi-only people and people who left the club rest at home.</div></div>
+      ${mapBox(s)}</div>
     ${practiceBox(s)}
     ${(() => { const u = usageSum(s.usage, 7), r = USE_L.filter(([k]) => u[k]).map(([k, l]) => l + ": " + u[k]); return `<div class="parkbox"><b>Last 7 days</b><div class="muted" style="margin-top:4px">${r.length ? r.join(" · ") : "No activity yet (counting started Nov 6, 2026)."}</div></div>`; })()}
     <details class="mcol" data-col="w"${COL.w ? " open" : ""}><summary><h2>Words <span class="muted" style="font-size:15px">(${words.length})</span></h2></summary>
@@ -1383,6 +1408,7 @@ async function removeFromHibi(s) {
   const em = (s.email || "").toLowerCase(); if (!em) { toast("This account has no email, so it can't be removed here."); return; }
   try { await deleteDoc(doc(db, "access", em)); } catch (e) { console.warn("remove access", e); toast("Couldn't remove them. Try again."); return; }
   try { await deleteDoc(doc(db, "park", s.uid)); } catch (e) {}
+  try { await setDoc(doc(db, "roles", s.uid), { loc: null }, { merge: true }); } catch (e) {}   /* off the members map too */
   try { const m = await getDoc(doc(db, "users", tUid, "data", "t-hubmeta")); if (m.exists()) hubMeta = JSON.parse(m.data().json || "{}") || {}; } catch (er) {}
   hubMeta = hubMeta || {}; hubMeta.removed = hubMeta.removed || {};
   hubMeta.removed[s.uid] = { email: em, name: s.name, at: Date.now() };
