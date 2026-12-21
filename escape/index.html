@@ -391,7 +391,7 @@ function play(){
       `<div class="ans"><input class="fld" id="ans" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Your answer" aria-label="Your answer"><button class="btn" id="check" type="button">Check</button></div>
       <p class="msg" id="msg"></p>
       <div id="hints">${R.hints.slice(0,S.h[i]).map((h,k)=>`<p class="hint"><b>Hint ${k+1}</b>${esc(h)}</p>`).join("")}${S.r[i]?`<p class="hint"><b>Answer</b>${esc(R.answer)}</p>`:""}</div>
-      <div class="help">${S.h[i]<2&&!S.r[i]?`<button class="btn ghost" id="hint" type="button">💡 Hint ${S.h[i]+1} (+2 min)</button>`:""}${!S.r[i]?`<button class="btn ghost" id="reveal" type="button">🔓 Show the answer (+5 min)</button>`:""}</div>`}
+      <div class="help">${S.h[i]<2&&!S.r[i]?`<button class="btn ghost" id="hint" type="button">💡 Hint ${S.h[i]+1} (+2 min)</button>`:""}${!S.r[i]&&S.h[i]>=2?`<button class="btn ghost" id="reveal" type="button">🔓 Show the answer (+5 min)</button>`:""}</div>`}
     </div></section>
     <aside class="card board"><h2>The race</h2><div id="board"><p class="empty">Loading the other teams…</p></div></aside></div>`;
   tick(); paintBoard();
@@ -402,7 +402,7 @@ function play(){
     sfx("bad"); S.wrong++; S.last=v.trim().slice(0,40); save(); msg.className="msg bad"; msg.textContent="Not quite. Talk it through and try again."; inp.classList.remove("shake"); void inp.offsetWidth; inp.classList.add("shake"); inp.select(); push(); };
   $("#check").addEventListener("click",check); inp.addEventListener("keydown",(e)=>{if(e.key==="Enter")check();});
   const h=$("#hint"); if(h) h.addEventListener("click",()=>{ S.h[i]++; S.pen+=HINT; save(); push(); play(); });
-  const rv=$("#reveal"); if(rv) rv.addEventListener("click",()=>{ if(!confirm("Show the answer? It adds 5 minutes to your time.")) return; S.r[i]=1; S.pen+=REVEAL; save(); push(); play(); });
+  const rv=$("#reveal"); if(rv) rv.addEventListener("click",()=>{ if(S.h[i]<2) return; if(!confirm("Show the answer? It adds 5 minutes to your time.")) return; S.r[i]=1; S.pen+=REVEAL; save(); push(); play(); });
   inp.focus();
 }
 const TALK=["Which room was the hardest? Who saved your team?","Have you ever been stuck somewhere (an elevator, an airport, a traffic jam)? What happened?","If you were snowed in at a hotel for a week, who would you want there with you, and why?","Fancy hotel, cosy cabin or a friend's sofa: where would you rather spend the holidays?","What's the best party you've ever been to? What made it so good?","Real escape rooms: fun or stressful? Would you do one in English?"];
