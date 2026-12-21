@@ -343,11 +343,11 @@ const SCENES=[
 const gl=(x,y,w,c,k)=>`<i class="fx g ${k||"fl"}" style="left:${x}%;top:${y}%;width:${w}%;--c:${c||"255,214,90"}"></i>`;
 const sm=(x,y,n)=>Array.from({length:n||3},(_,k)=>`<i class="fx sm" style="left:${x}%;top:${y}%;animation-delay:${-k*.9}s"></i>`).join("");
 const FX=[
-  gl(8.2,43.7,16)+gl(8.2,43.7,5,"255,240,170","fl fl2"),
+  gl(8.4,44,16)+gl(8.4,44,5,"255,240,170","fl fl2"),
   gl(29.1,13.4,18)+sm(34,41.5,3)+sm(37.9,31.5,3)+gl(36,52,4,"255,230,120","fl fl2"),
   gl(31.5,44.4,22)+gl(31.5,44.4,6,"255,240,170","fl fl2"),
   gl(60.1,7.1,24)+`<i class="fx hunt"></i><i class="fx bk" style="left:81.7%;top:55.2%"></i>`,
-  gl(32.4,38.1,15)+gl(63.4,15.7,12,"170,255,245","fl pulse")+sm(37.4,49,3)
+  gl(32.9,38.7,15)+gl(63.4,15.4,12,"170,255,245","fl pulse")
 ].map((x)=>x);
 function scene(i){
   const art=ESC_IMG[i]?`<img class="sc-img" src="${ESC_IMG[i]}" alt="" decoding="async">`:SCENES[i]();
