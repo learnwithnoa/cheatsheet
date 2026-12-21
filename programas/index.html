@@ -182,7 +182,8 @@ html.dark .nec{mix-blend-mode:normal;background:#fff;padding:6px 10px}
 .faq summary:focus-visible{outline:3px solid var(--hl3);outline-offset:-3px}
 /* Dec 20 2026 (Noa): reviews follow the tab (1:1 or club), same list as the hibi.cl landing (../reviews.json + the pay helper's approved Hibi reviews) */
 .rvsub{margin:-4px 0 10px;font:400 12px var(--mono);color:var(--muted)}
-.rvrow{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(250px,310px);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 14px}
+.rvrow{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(250px,310px);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 6px 12px 0;margin-bottom:10px;scrollbar-width:none}.rvrow::-webkit-scrollbar{display:none}
+.rvmore{justify-content:center;background:transparent!important;border-style:dashed!important;box-shadow:none!important}.rvmore b{font:700 44px/1 var(--mono)}.rvmore small{font:700 12px var(--mono);color:var(--muted)}
 .rvc{scroll-snap-align:start;background:var(--surface);border:1.5px solid var(--ink);box-shadow:4px 5px 0 rgba(26,26,26,.14);padding:14px;display:flex;flex-direction:column;gap:10px}
 .rvc p{margin:0;font-size:15px;line-height:1.5}
 .rvc.rvf{background:#F7E27A;color:#1A1A1A;border-color:#1A1A1A}.rvc.rvf .rvw small{color:#4A473F}
@@ -363,7 +364,7 @@ footer{margin:40px 0 0;padding-top:14px;border-top:1px solid var(--rule);font:40
     <p class="sub">Hora Chile · horarios fijos</p>
     <div class="sched">
       <div class="cls" style="--c:var(--hl3)"><b>Deep Dive Monday</b><span class="when">Lunes · 20:00 · 90 min</span><p>Temas con más profundidad para conversar y dar tu opinión. A veces partimos con un video o una historia corta.</p></div>
-      <div class="cls" style="--c:var(--hl2)"><b>Wildcard Wednesday</b><span class="when">Miércoles · 20:00 · 90 min</span><p>Juegos y actividades para hablar sin darte cuenta: hot takes, rankings, hipotéticos, dos verdades y una mentira.</p></div>
+      <div class="cls" style="--c:var(--hl2)"><b>Wildcard Wednesday</b><span class="when">Miércoles · 20:00 · 90 min</span><p>Cada semana un formato sorpresa para hablar de forma espontánea: vender una idea en dos minutos, contar la historia detrás de una foto de tu celular o inventar entre todos una película de Navidad.</p></div>
       <div class="cls" style="--c:var(--hl1)"><b>Free Talk Friday</b><span class="when">Viernes · 14:30 · 60 min</span><p>Conversación relajada para cerrar la semana, todos juntos, sin plan de clase. La dirige <span style="font-weight:700">Laura</span>, miembro del club desde el primer día.</p></div>
     </div>
     <p class="note">Además, a veces hay <b>clases especiales</b> en otros días, como una <b>Movie Night</b> donde vemos cortometrajes y después conversamos, o una <b>Game Night</b> para jugar en inglés. En feriados y vacaciones el horario puede cambiar: siempre está actualizado en Hibi.</p>
@@ -447,9 +448,9 @@ const rvE=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;"
 let RV=null, rvK="o";
 const rvDate=d=>{ const m=/^(\d{4})-(\d{2})$/.exec(d||""); if(!m) return /^\d{4}$/.test(d||"")?d:""; return new Date(+m[1],+m[2]-1,1).toLocaleDateString("es-CL",{month:"short",year:"numeric"}).replace(".",""); };
 const rvImg=s=>{ s=String(s||""); return /^img\/[\w./-]+$/.test(s)?"../"+s:/^https:\/\/[^"'<>\s]+$/.test(s)?s:""; };
-function rvPaint(){ const row=$("rvRow"); if(!row||!RV) return; const L=RV.list.filter(r=>r.k===rvK);
-  row.innerHTML=L.map((r,i)=>{ const im=rvImg(r.img), bs=RVO.filter(k=>(r.b||[]).includes(k)).slice(0,2);
-    return `<article class="rvc${r.f?" rvf":""}"><div class="rvb">${bs.map(k=>`<span class="rvst">${RVB[k][0]} ${RVB[k][1]}</span>`).join("")}</div><p>“${rvE(r.t)}”</p><div class="rvw"><span class="rva" style="--c:${RVC[i%RVC.length]}">${im?`<img src="${rvE(im)}" alt="" loading="lazy" width="40" height="40">`:rvE(String(r.n).trim().charAt(0).toUpperCase())}</span><span><b>${rvE(r.n)}</b>${rvDate(r.d)?`<small>${rvE(rvDate(r.d))}</small>`:""}</span></div></article>`; }).join("");
+function rvPaint(){ const row=$("rvRow"); if(!row||!RV) return; const L=RV.list.filter(r=>r.k===rvK), S=rvK==="o"?L.filter(r=>!r.d||String(r.d)>="2025"):L, more=L.length-S.length;
+  row.innerHTML=S.map((r,i)=>{ const im=rvImg(r.img), bs=RVO.filter(k=>(r.b||[]).includes(k)).slice(0,2);
+    return `<article class="rvc${r.f?" rvf":""}"><div class="rvb">${bs.map(k=>`<span class="rvst">${RVB[k][0]} ${RVB[k][1]}</span>`).join("")}</div><p>“${rvE(r.t)}”</p><div class="rvw"><span class="rva" style="--c:${RVC[i%RVC.length]}">${im?`<img src="${rvE(im)}" alt="" loading="lazy" width="40" height="40">`:rvE(String(r.n).trim().charAt(0).toUpperCase())}</span><span><b>${rvE(r.n)}</b>${rvDate(r.d)?`<small>${rvE(rvDate(r.d))}</small>`:""}</span></div></article>`; }).join("")+(more?`<article class="rvc rvmore"><b>+${more}</b><p>reseñas más de estudiantes 1:1, de 2020 a 2024</p><small>★★★★★ 5.0</small></article>`:"");
   row.scrollLeft=0; $("rvCnt").textContent=rvK==="o"?L.length+" reseñas de estudiantes 1:1":L.length+" reseñas de miembros del club";
   $("rvSub").textContent=rvK==="o"?"Estudiantes de sesiones 1:1, con sus propias palabras.":"Miembros de Noa's English Club, con sus propias palabras."; }
 function rvSet(k){ rvK=k==="club"?"c":"o"; rvPaint(); }

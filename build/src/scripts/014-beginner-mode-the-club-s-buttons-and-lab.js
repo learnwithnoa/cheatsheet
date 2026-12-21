@@ -107,7 +107,7 @@
   document.addEventListener("click",e=>{ const x=e.target.closest("[data-hctx]"); if(!x) return; const hc=document.getElementById("homeClub"); if(hc) hc.hidden=true;
     if(!window.__csPreview){ try{ localStorage.setItem("cs-hc-tease-hide",String(Date.now()+30*864e5)); }catch(e){} } });
   function lockSched(){ const WDN=["Sundays","Mondays","Tuesdays","Wednesdays","Thursdays","Fridays","Saturdays"];
-    const what={1:"a thought-provoking topic, often with a short video",3:"games and activities, pure speaking",4:"useful expressions, then conversation",5:"relaxed conversation to close the week"};
+    const what={1:"a thought-provoking topic, often with a short video",3:"a surprise format every week, to speak on the spot",4:"useful expressions, then conversation",5:"relaxed conversation to close the week"};
     const def=[{wd:1,ico:"🧠",name:"Deep Dive Monday",time:"20:00",dur:90},{wd:3,ico:"🃏",name:"Wildcard Wednesday",time:"20:00",dur:90},{wd:5,ico:"😎",name:"Free Talk Friday",time:"14:30",dur:60}];
     const list=(PUB&&PUB.info&&PUB.info.schedule&&PUB.info.schedule.length)?PUB.info.schedule:def;
     const t12=t=>{ const [h,m]=String(t||"").split(":").map(Number); if(isNaN(h)) return ""; return ((h%12)||12)+(m?":"+String(m).padStart(2,"0"):"")+(h<12?"am":"pm"); };
