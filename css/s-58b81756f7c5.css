@@ -5556,6 +5556,8 @@ html.rd .dd-tail{position:absolute;overflow:hidden;pointer-events:none;z-index:0
 html.rd .dd-tail[hidden]{display:none}
 html.cs-simple.rd .dd-tail{display:none!important}
 @media print{html.rd .dd-tail{display:none!important}}
+/* Dec 21 2026 (sweep): the top-bar windows keep the same scrollbar room whether they scroll or not, so the × lines up in all of them (the account window is the only tall one) */
+html.rd :is(#authPanel,#csPanel,#musicPanel,#tmPanel,#qa){scrollbar-width:thin;scrollbar-gutter:stable}
 
 
 /* landing light/dark switch: line icons that roll (Nov 27 2026) */
