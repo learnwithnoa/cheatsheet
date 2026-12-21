@@ -146,6 +146,23 @@ h2{font:600 24px/1.15 var(--display);text-transform:uppercase;margin:0 0 10px}
 @keyframes bbob{0%{transform:translateY(0)}50%{transform:translateY(-3%)}}
 html.nosnow .scene .fk{display:none}
 @media (prefers-reduced-motion:reduce){.scene *{animation:none!important}.scene .fk{display:none}.bw{animation:none!important}}
+.scene.pic{background:#10171f}
+.scene.pic::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:5;background:repeating-linear-gradient(0deg,rgba(0,0,0,.14) 0 1px,transparent 1px 3px);mix-blend-mode:multiply}
+.scene .sc-snow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+.scene .fx{position:absolute;pointer-events:none;z-index:3;display:block}
+.scene .fx.g{aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(var(--c),.5),rgba(var(--c),0) 68%);mix-blend-mode:screen}
+.scene .fx.fl2{animation-duration:3.3s;animation-delay:-1.1s}
+.scene .fx.pulse{animation:pls 6s ease-in-out infinite}
+@keyframes pls{0%,100%{opacity:.55}50%{opacity:1}}
+.scene .fx.sm{width:2.4%;aspect-ratio:1;border-radius:50%;background:rgba(235,245,250,.55);filter:blur(2.5px);opacity:0;animation:sm 2.7s ease-out infinite;transform:translate(-50%,0)}
+@keyframes sm{0%{transform:translate(-50%,0) scale(.5);opacity:0}25%{opacity:.7}100%{transform:translate(-30%,-1700%) scale(1.6);opacity:0}}
+.scene .fx.hunt{left:56%;top:22.8%;width:1.7%;height:2.6%;background:#F2D21B;box-shadow:0 0 6px #F2D21B;animation:hunt 2.4s steps(7,end) infinite alternate}
+@keyframes hunt{to{left:69.5%}}
+.scene .fx.bk{width:2.4%;aspect-ratio:1;background:#F2D21B;box-shadow:0 0 8px #F2D21B;transform:translate(-50%,-50%);animation:bl 1.2s steps(1) infinite}
+.scene .fx.gt{left:0;right:0;top:30%;height:3.5%;background:linear-gradient(90deg,rgba(63,208,201,.0),rgba(63,208,201,.28) 30%,rgba(230,70,70,.22) 60%,rgba(63,208,201,0));mix-blend-mode:screen;opacity:0;animation:gt 11s steps(1) infinite}
+@keyframes gt{0%,92%{opacity:0}92.5%{opacity:1;transform:translateX(-3%)}93.5%{opacity:0}95%{opacity:1;top:62%;transform:translateX(4%)}95.8%,100%{opacity:0}}
+.scene .bw{z-index:4}.scene.pic .bb svg{filter:drop-shadow(0 0 1px rgba(255,255,255,.45))}
+@media (prefers-reduced-motion:reduce){.scene .fx{animation:none!important}.scene .fx.sm,.scene .fx.gt{display:none}}
 #snow{position:fixed;inset:0;pointer-events:none;z-index:40}
 .dock{position:fixed;left:14px;bottom:14px;z-index:60;display:flex;align-items:center;gap:8px;background:var(--surface);border:1.5px solid var(--rule);box-shadow:var(--shadow);padding:6px 10px}
 .dock button{width:36px;height:36px;border:1.5px solid var(--rule);background:var(--bg);cursor:pointer;font-size:17px;display:grid;place-items:center;padding:0}
@@ -249,7 +266,7 @@ function pull(){ return fetch(API+"?g="+encodeURIComponent(GAME),{cache:"no-stor
    Art = inline SVG in the Hibi look (paper, ink outlines, pop yellow). To use Gemini pictures instead, put a file path in ESC_IMG (room index -> url):
    the picture replaces the drawing, and the snow, lights and walking buddies stay on top.
    Buddies = the most active club members' real study buddies (animal + colour), shown with no names. Sprites copied from buddy.js. */
-const ESC_IMG={};
+const ESC_IMG={0:"img/lobby.jpg",1:"img/kitchen.jpg",2:"img/library.jpg",3:"img/elevator.jpg",4:"img/rooftop.jpg"};
 const SPR=[{"k":"axolotl2","pal":{"o":"#4E3A7A","b":"#D9C6F7","s":"#C2A8F0","g":"#9B6FE0","k":"#1E1712","w":"#FFFFFF","p":"#F57FA6","l":"#FDE0EA"},"g":["................","g.g..........g.g",".g.oooo..oooo.g.","gggobbbbbbbboggg",".gobbbbbbbbbbog.","ggobbbbbbbbbbogg",".obbkwbbbbwkbbo.","gobbkkbbbbkkbbog",".obpbbbbbbbbpbo.","..obbkbbbbkbbo..","...obbkkkkbbo...","....oooooooo....","...obbbbbbbbo...","..oblbbbbbblbo..","..oblbbbbbblbo..","..oo.oooooo.oo.."]},{"k":"axolotl0","pal":{"o":"#7A3B57","b":"#F9B8CF","s":"#F59AB8","g":"#E8608F","k":"#1E1712","w":"#FFFFFF","p":"#F57FA6","l":"#FDE0EA"},"g":["................","g.g..........g.g",".g.oooo..oooo.g.","gggobbbbbbbboggg",".gobbbbbbbbbbog.","ggobbbbbbbbbbogg",".obbkwbbbbwkbbo.","gobbkkbbbbkkbbog",".obpbbbbbbbbpbo.","..obbkbbbbkbbo..","...obbkkkkbbo...","....oooooooo....","...obbbbbbbbo...","..oblbbbbbblbo..","..oblbbbbbblbo..","..oo.oooooo.oo.."]},{"k":"max4","pal":{"o":"#141418","b":"#3A3A40","d":"#232328","l":"#7A7A82","k":"#1E1712","w":"#FFFFFF","n":"#2B1E16","p":"#F08A9A","t":"#F07D8F"},"g":["......oooo......","....oolllloo....","...ollllllllo...","..oollbbbblloo..",".oddobbbbbboddo.","odddollllllodddo","odddowkbbkwodddo","odddokkbbkkodddo",".oddoblnnlboddo.","..oopllllllpoo..","....ollkkllo....","....ollttllo....","..oooolllloooo..","...obbbbbbbbo...","...obbo..obbo...","...oooo..oooo..."]},{"k":"cat1","pal":{"o":"#4A3528","b":"#A9AEB8","d":"#7E8490","l":"#E4E7EC","k":"#1E1712","w":"#FFFFFF","n":"#E87A8A","p":"#F08A9A","i":"#F4A9B4"},"g":["..o..........o..","..oo........oo..","..oio......oio..","..oiooo..oooio..","..obbbddddbbbo..",".obbbbbbbbbbbbo.",".obbkwbbbbwkbbo.",".obbkkbbbbkkbbo.",".opbbblnnlbbbpo.","..obblkllklbbo..","...obbbllbbbo...","....oooooooo....","...obbbbbbbbo...","..obbbbbbbbbbo..","..oblbbbbbblbo..","..oooooooooooo.."]},{"k":"chicken1","pal":{"o":"#5A4632","b":"#FFE27A","s":"#F5C842","k":"#1E1712","w":"#FFFFFF","c":"#E5533D","y":"#F5A623","p":"#F7A8C4"},"g":["......cccc......",".....cccccc.....","....oooooooo....","...obbbbbbbbo...","..obbbbbbbbbbo..","..obkwbbbbwkbo..","..obkkbyybkkbo..","..opbbyyyybbpo..","..obbbbccbbbbo..","..obbbbbbbbbbo..",".osbbbbbbbbbbso.",".ossbbbbbbbbsso.","..osbbbbbbbbso..","...oobbbbbboo...",".....oooooo.....","....y......y...."]},{"k":"llama0","pal":{"1":"#E5533D","2":"#E5533D","3":"#F5B800","4":"#3BA776","5":"#3BA776","6":"#F5B800","7":"#F5B800","8":"#E5533D","9":"#E5533D","o":"#6B5A48","b":"#F3E6D0","s":"#E4D2B2","l":"#FFF8EC","k":"#1E1712","w":"#FFFFFF","n":"#4A3726","i":"#F4A9B4","p":"#F08A9A","r":"#E5533D","y":"#F5B800","g":"#3BA776"},"g":[".........o...o..","........oio.oio.","........oiollio.","........obbbbbbo","........obbkwbbo","........opbkkbso","........obbbssno",".........obbsko.",".........obboo..",".........obbo...","..oooooooobbo...","oob123456789bo..",".ob123456789bo..",".ooooooooooooo..","..ob......ob....","..oo......oo...."]},{"k":"miki0","pal":{"o":"#5A3418","b":"#CF9050","d":"#9C5A26","l":"#F2C894","k":"#1E1712","w":"#FFFFFF","n":"#2B1E16","p":"#F08A9A","t":"#F07D8F","r":"#F06C9B","R":"#C94A7A"},"g":["................",".....oooooo.....","...oobbbbbboo...","..obbbbbbbbbbo..",".oddbbbbbbbbddo.","odddkbbbbbbkdddo","odddbkwbbwkbdddo","odddbkkbbkkbdddo","odddpbllllbpdddo","odddbllnnllbdddo","odddbkllllkbdddo","odddblkkkklbdddo",".oddooooooooddo.","..oo.obbbbo.oo..","....obo..obo....","....ooo..ooo...."]}];
 const MIKI={"#5A3418": "070608060906100611061206060713071407040815080309160902101710021102121712021302141714021502160617081710171217051807180619", "#886d59": "0507", "#CF9050": "070708070907100711071207050806080708080809081008110812081308140806090709080909091009110912091309071008100910101011101210061109111011131106120912101213120713121306141314061513160918", "#9C5A26": "04090509140915090310041005101410151016100311041105111411151116110312041205121512031304130513141316130314041405141514031504150515141516150316041605160417", "#1E1712": "06101310071112110712081211121212071512150816091610161116", "#FFFFFF": "08111111", "#4f2e15": "17111713171503170717091711170418", "#894f21": "14121612151314141614151514160517", "#F08A9A": "0613", "#F2C894": "0813091310131113071408141114081510150716", "#d37988": "1313", "#2B1E16": "09141014", "#d5b082": "1214091511151216", "#b67f46": "13150616081810180719", "#8c5122": "15161417", "#77441d": "16161517", "#512f16": "1716161715180819072011201320", "#442812": "13171218141811191319062008201220", "#ba8248": "11181219", "#F5C842": "0704090408051005110512050706090611061206", "#f8d777": "1004120407050905", "#E5533D": "0806", "#6FB6F2": "1006"};
 const px=(w,h,parts)=>`<svg viewBox="0 0 ${w} ${h}" shape-rendering="crispEdges" aria-hidden="true">${parts}</svg>`;
@@ -261,11 +278,11 @@ function sprite(k){
 }
 /* who walks where (each room has two; looks are real club buddies: Laura, Belén, Daniela, Marcelo, Daniel, Vale, Dakito, Fer; Miki = the hotel dog) */
 const CAST=[
-  [["axolotl2",6,62,7,27,0],["miki0",50,92,15,33,-9]],
-  [["max4",8,58,6,29,-3],["axolotl0",46,88,14,35,-14]],
-  [["cat1",4,40,8,30,-6],["llama0",52,90,15,36,-18]],
-  [["chicken1",6,42,6,26,-2],["axolotl0",56,90,14,31,-12]],
-  [["axolotl2",10,60,8,33,-8],["max4",54,88,15,28,-20]]
+  [["axolotl2",40,78,9,27,0],["miki0",88,48,17,33,-9]],
+  [["max4",6,56,8,29,-3],["axolotl0",70,22,16,35,-14]],
+  [["cat1",6,46,7,30,-6],["llama0",86,56,15,36,-18]],
+  [["chicken1",10,40,7,26,-2],["axolotl0",84,52,14,31,-12]],
+  [["axolotl2",8,52,9,33,-8],["max4",86,60,15,28,-20]]
 ];
 function walkers(i){ return (CAST[i]||[]).map(([k,a,b,y,d,dl])=>`<div class="bw" style="--a:${a}%;--b:${b}%;--y:${y}%;--d:${d}s;--dl:${dl}s"><div class="bb">${sprite(k)}</div></div>`).join(""); }
 const IK="#1a1a1a";
@@ -318,9 +335,18 @@ const SCENES=[
  ${rc(150,158,104,8,"#A57C52")}${rc(158,166,6,34,"#7A5A38")}${rc(240,166,6,34,"#7A5A38")}${rc(172,140,32,18,"#6F9BD1")}<path d="M184 140 q4 -12 10 -2 q2 -8 8 2" fill="#fff" stroke="${IK}" stroke-width="1.5"/>${rc(220,142,16,16,"#F3F1EA")}${rc(236,146,5,8,"#F3F1EA",1.5)}
  ${[0,.9].map((d)=>`<circle class="st" cx="228" cy="136" r="3.5" fill="#fff" stroke="${IK}" stroke-width="1" style="animation-delay:${d}s"/>`).join("")}<g>${flk(0,0,400,196,34,9)}</g></svg>`; }
 ];
+const gl=(x,y,w,c,k)=>`<i class="fx g ${k||"fl"}" style="left:${x}%;top:${y}%;width:${w}%;--c:${c||"255,214,90"}"></i>`;
+const sm=(x,y,n)=>Array.from({length:n||3},(_,k)=>`<i class="fx sm" style="left:${x}%;top:${y}%;animation-delay:${-k*.9}s"></i>`).join("");
+const FX=[
+  gl(8.2,43.7,16)+gl(8.2,43.7,5,"255,240,170","fl fl2"),
+  gl(29.1,13.4,18)+sm(34,41.5,3)+sm(37.9,31.5,3)+gl(36,52,4,"255,230,120","fl fl2"),
+  gl(31.5,44.4,22)+gl(31.5,44.4,6,"255,240,170","fl fl2"),
+  gl(60.1,7.1,24)+`<i class="fx hunt"></i><i class="fx bk" style="left:81.7%;top:55.2%"></i>`,
+  gl(32.4,38.1,15)+gl(63.4,15.7,12,"170,255,245","fl pulse")+sm(37.4,49,3)
+].map((x)=>x);
 function scene(i){
-  const art=ESC_IMG[i]?`<img class="sc-img" src="${ESC_IMG[i]}" alt="">`:SCENES[i]();
-  return `<div class="scene" aria-hidden="true">${art}${ESC_IMG[i]?`<svg viewBox="0 0 400 260" class="sc-snow">${flk(0,0,400,260,30,4+i)}</svg>`:""}${walkers(i)}</div>`;
+  const art=ESC_IMG[i]?`<img class="sc-img" src="${ESC_IMG[i]}" alt="" decoding="async">`:SCENES[i]();
+  return `<div class="scene${ESC_IMG[i]?" pic":""}" aria-hidden="true">${art}${ESC_IMG[i]?`<svg viewBox="0 0 400 260" class="sc-snow">${flk(0,0,400,260,22,4+i)}</svg>${FX[i]||""}<i class="fx gt"></i>`:""}${walkers(i)}</div>`;
 }
 
 /* ---------- screens ---------- */
