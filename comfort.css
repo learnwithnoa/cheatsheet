@@ -48,6 +48,8 @@ html.cs-space td{padding-top:11px;padding-bottom:11px}
 
 /* --- bionic reading --- */
 .bw b{font-weight:800;display:inline!important;margin:0!important;padding:0!important}
+/* Dec 21 2026 (Noa): never in the Hibi logo (comfort.js skips .brand); a page's own <b> styles (the big date on the Sin Nervios ticket…) must not change the bold letters' size or look */
+.bw>b{font-size:inherit!important;font-family:inherit!important;line-height:inherit!important;letter-spacing:inherit!important;text-transform:inherit!important;color:inherit!important;background:none!important;border:0!important;box-shadow:none!important;vertical-align:baseline!important}
 .bw,.bw-line{font-weight:inherit;display:inline}
 html.cs-bionic .bw b{font-weight:900}
 

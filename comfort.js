@@ -61,7 +61,7 @@
   function boldLen(n) { return n <= 3 ? 1 : n <= 5 ? 2 : Math.ceil(n * 0.45); }
   function skipEl(el) {
     for (let e = el; e && e !== document.body; e = e.parentElement) {
-      if (SKIP.has(e.tagName) || e.isContentEditable || (e.classList && (e.classList.contains("bw") || e.classList.contains("bw-line") || e.classList.contains("no-bio") || e.classList.contains("mono")))) return true;
+      if (SKIP.has(e.tagName) || e.isContentEditable || (e.classList && (e.classList.contains("bw") || e.classList.contains("bw-line") || e.classList.contains("no-bio") || e.classList.contains("brand") || e.classList.contains("mono")))) return true;
     }
     return false;
   }
@@ -87,7 +87,7 @@
      skipped, then picked up when they open. Work is done in small batches so the page never freezes. */
   function rejectEl(el) {
     if (SKIP.has(el.tagName) || el.hidden || el.isContentEditable) return true;
-    const c = el.classList; if (c && (c.contains("bw") || c.contains("bw-line") || c.contains("no-bio") || c.contains("mono"))) return true;
+    const c = el.classList; if (c && (c.contains("bw") || c.contains("bw-line") || c.contains("no-bio") || c.contains("brand") || c.contains("mono"))) return true;
     const p = el.parentElement; if (p && p.tagName === "DETAILS" && !p.open && el.tagName !== "SUMMARY") return true;
     return false;
   }
