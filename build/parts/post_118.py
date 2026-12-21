@@ -946,3 +946,12 @@ if 'id:"2026-1221-flash"' not in s:
   ]},
 ''',1)
     open(p,"w",encoding="utf-8").write(s)
+
+# Dec 21: Home star hint (quiet: no pop-up)
+s=open(p,encoding="utf-8").read()
+if 'id:"2026-1221-star"' not in s:
+    s=s.replace(a,a+'''  {id:"2026-1221-star", date:"December 21, 2026", title:"Did you know?", items:[
+    ["✶","The Home picture changes","The big star at the top of Home is yours to play with: tap it to switch between a star, a sparkle, a sun, a planet and more. Hibi remembers the one you leave.",""]
+  ]},
+''',1)
+    open(p,"w",encoding="utf-8").write(s)

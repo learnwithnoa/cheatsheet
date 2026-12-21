@@ -7858,6 +7858,9 @@ document.addEventListener("click",e=>{ if(e.target.closest("[data-welcome]")) op
 /* ---------------- what's new (changelog) ---------------- */
 // Add new entries at the TOP. The popup shows the newest entry once to returning students.
 const CHANGELOG=[
+  {id:"2026-1221-star", date:"December 21, 2026", title:"Did you know?", items:[
+    ["✶","The Home picture changes","The big star at the top of Home is yours to play with: tap it to switch between a star, a sparkle, a sun, a planet and more. Hibi remembers the one you leave.",""]
+  ]},
   {id:"2026-1221-flash", date:"December 21, 2026", title:"Flashcards, a few minutes a day", items:[
     ["🗂️","A daily session","Flashcards now start with <b>Today</b>: the cards due today plus up to 10 new words, with a bar that shows how much is left. When it's empty, you're done for the day.","quiz/my-words/flashcards"],
     ["🎚️","Four answers","After <b>Show answer</b>, tell Hibi how well you knew it: <b>Missed</b>, <b>Hard</b>, <b>Got it</b> or <b>Easy</b>. Easy words wait longer, hard ones come back sooner.","quiz/my-words/flashcards"],

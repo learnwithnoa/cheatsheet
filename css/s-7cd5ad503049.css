@@ -5366,6 +5366,19 @@ html.rd .fc-how.fc-how-q:not([open])>summary:hover{background:var(--pop);color:v
 html[data-rdt="night"] .fc-answer4 .fc-g1,html.dark .fc-answer4 .fc-g1{color:#f0b55a}
 html.rd .fc-answer4 .fc-g3{background:color-mix(in srgb,#3a6fd8 14%,var(--surface))!important;color:#2a5bc0!important;border-color:color-mix(in srgb,#3a6fd8 50%,transparent)!important}
 html[data-rdt="night"] .fc-answer4 .fc-g3{color:#8fb4ff!important}
+/* "Tap me to change me" pencil note next to the Home star, until someone clicks the star once (Dec 21 2026) */
+.rdh-arthint{display:none}
+html.rd #rdHome .rdh-arthint{all:unset;box-sizing:border-box;position:absolute;z-index:3;display:flex;align-items:flex-start;gap:2px;right:205px;top:34px;cursor:pointer;color:var(--ink);font:400 12px/1.25 var(--mono);text-transform:uppercase;letter-spacing:.04em;transform:rotate(-4deg);opacity:0;animation:rdHintIn .5s ease 1.2s forwards}
+html.rd #rdHome .rdh-arthint span{padding:6px 9px;background:var(--pop);color:var(--pop-ink);box-shadow:3px 3px 0 var(--ink)}
+html.rd #rdHome .rdh-arthint svg{width:46px;height:31px;margin-top:6px;flex:none}
+html.rd #rdHome .rdh-arthint:hover span{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink)}
+html.rd #rdHome .rdh-arthint:focus-visible span{outline:2px solid var(--ink);outline-offset:2px}
+html.rd #rdHome .rdh-arthint.rd-bye{animation:rdHintOut .25s ease forwards}
+@keyframes rdHintIn{0%{opacity:0;transform:rotate(-4deg) translateY(6px) scale(.9)}70%{opacity:1;transform:rotate(-6deg) translateY(-2px) scale(1.04)}100%{opacity:1;transform:rotate(-4deg)}}
+@keyframes rdHintOut{to{opacity:0;transform:rotate(-4deg) scale(.85)}}
+@media (prefers-reduced-motion:reduce){html.rd #rdHome .rdh-arthint{animation:none;opacity:1}}
+html.rd.cs-simple #rdHome .rdh-arthint{display:none}
+@media (max-width:640px){html.rd #rdHome .rdh-arthint{right:14px;top:40px;font-size:10px;flex-direction:column;align-items:flex-end;gap:0}html.rd #rdHome .rdh-arthint svg{width:30px;height:22px;margin:0 14px 0 0;transform:rotate(80deg)}}
 
 
 /* landing light/dark switch: line icons that roll (Nov 27 2026) */
