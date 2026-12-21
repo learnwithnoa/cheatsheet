@@ -185,6 +185,7 @@ html.dark .nec{mix-blend-mode:normal;background:#fff;padding:6px 10px}
 .rvrow{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(250px,310px);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 14px}
 .rvc{scroll-snap-align:start;background:var(--surface);border:1.5px solid var(--ink);box-shadow:4px 5px 0 rgba(26,26,26,.14);padding:14px;display:flex;flex-direction:column;gap:10px}
 .rvc p{margin:0;font-size:15px;line-height:1.5}
+.rvc.rvf{background:#F7E27A;color:#1A1A1A;border-color:#1A1A1A}.rvc.rvf .rvw small{color:#4A473F}
 .rvb{display:flex;flex-wrap:wrap;gap:6px}
 .rvst{display:inline-flex;align-items:center;gap:5px;font:700 11px var(--mono);padding:4px 8px;border:1.5px dashed #1A1A1A;transform:rotate(-1.5deg);background:#FBF3C4;color:#1A1A1A}
 .rvst:nth-child(2){transform:rotate(1deg)}
@@ -448,12 +449,13 @@ const rvDate=d=>{ const m=/^(\d{4})-(\d{2})$/.exec(d||""); if(!m) return /^\d{4}
 const rvImg=s=>{ s=String(s||""); return /^img\/[\w./-]+$/.test(s)?"../"+s:/^https:\/\/[^"'<>\s]+$/.test(s)?s:""; };
 function rvPaint(){ const row=$("rvRow"); if(!row||!RV) return; const L=RV.list.filter(r=>r.k===rvK);
   row.innerHTML=L.map((r,i)=>{ const im=rvImg(r.img), bs=RVO.filter(k=>(r.b||[]).includes(k)).slice(0,2);
-    return `<article class="rvc"><div class="rvb">${bs.map(k=>`<span class="rvst">${RVB[k][0]} ${RVB[k][1]}</span>`).join("")}</div><p>“${rvE(r.t)}”</p><div class="rvw"><span class="rva" style="--c:${RVC[i%RVC.length]}">${im?`<img src="${rvE(im)}" alt="" loading="lazy" width="40" height="40">`:rvE(String(r.n).trim().charAt(0).toUpperCase())}</span><span><b>${rvE(r.n)}</b>${rvDate(r.d)?`<small>${rvE(rvDate(r.d))}</small>`:""}</span></div></article>`; }).join("");
-  row.scrollLeft=0; $("rvCnt").textContent=rvK==="o"?(RV.o?RV.o+" reseñas de estudiantes 1:1":L.length+" reseñas"):L.length+" reseñas de miembros del club";
+    return `<article class="rvc${r.f?" rvf":""}"><div class="rvb">${bs.map(k=>`<span class="rvst">${RVB[k][0]} ${RVB[k][1]}</span>`).join("")}</div><p>“${rvE(r.t)}”</p><div class="rvw"><span class="rva" style="--c:${RVC[i%RVC.length]}">${im?`<img src="${rvE(im)}" alt="" loading="lazy" width="40" height="40">`:rvE(String(r.n).trim().charAt(0).toUpperCase())}</span><span><b>${rvE(r.n)}</b>${rvDate(r.d)?`<small>${rvE(rvDate(r.d))}</small>`:""}</span></div></article>`; }).join("");
+  row.scrollLeft=0; $("rvCnt").textContent=rvK==="o"?L.length+" reseñas de estudiantes 1:1":L.length+" reseñas de miembros del club";
   $("rvSub").textContent=rvK==="o"?"Estudiantes de sesiones 1:1, con sus propias palabras.":"Miembros de Noa's English Club, con sus propias palabras."; }
 function rvSet(k){ rvK=k==="club"?"c":"o"; rvPaint(); }
 Promise.all([fetch("../reviews.json").then(r=>r.json()).catch(()=>({})),Promise.race([fetch("https://hibi-pay.learnwithnoa.workers.dev/api/reviews").then(r=>r.ok?r.json():{}),new Promise(r=>setTimeout(()=>r({}),4000))]).catch(()=>({}))]).then(([s,d])=>{
   const seen=new Set(), list=[]; [...((d&&d.reviews)||[]),...((s&&s.reviews)||[])].forEach(r=>{ if(!r||!r.t||!r.n||(r.k!=="o"&&r.k!=="c")) return; const key=r.k+r.n+String(r.t).slice(0,40); if(seen.has(key)) return; seen.add(key); list.push(r); });
+  list.sort((a,b)=>(b.f?1:0)-(a.f?1:0)||String(b.d||"").localeCompare(String(a.d||"")));
   RV={o:(s&&s.oCount)||"",list}; rvPaint(); });
 document.addEventListener("click",e=>{ const b=e.target.closest("[data-rvs]"); if(!b) return; const row=$("rvRow"), c=row.querySelector(".rvc"); row.scrollBy({left:(+b.dataset.rvs)*((c?c.offsetWidth:280)+14),behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"}); });
 /* tabs: #1a1 / #club in the address, so Noa can send a link straight to one tab */

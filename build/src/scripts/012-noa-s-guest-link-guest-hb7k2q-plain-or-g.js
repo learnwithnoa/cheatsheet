@@ -217,14 +217,15 @@
     const b=Promise.race([fetch("https://hibi-pay.learnwithnoa.workers.dev/api/reviews").then(r=>r.ok?r.json():{}),new Promise(r=>setTimeout(()=>r({}),4000))]).catch(()=>({}));
     Promise.all([a,b]).then(([s,d])=>{ const seen=new Set(), list=[];
       [...((d&&d.reviews)||[]),...((s&&s.reviews)||[])].forEach(r=>{ if(!r||!r.t||!r.n||(r.k!=="o"&&r.k!=="c")) return; const key=r.k+r.n+String(r.t).slice(0,40); if(seen.has(key)) return; seen.add(key); list.push(r); });
+      list.sort((a,b)=>(b.f?1:0)-(a.f?1:0)||String(b.d||"").localeCompare(String(a.d||"")));   /* highlighted first (yellow), then newest first */
       RV={o:(s&&s.oCount)||"",list}; rvPaint(); }); }
   const rvDate=d=>{ const m=/^(\d{4})-(\d{2})$/.exec(d||""); if(!m) return /^\d{4}$/.test(d||"")?d:""; return new Date(+m[1],+m[2]-1,1).toLocaleDateString(L("en-US","es-CL"),{month:"short",year:"numeric"}).replace(".",""); };
   const rvImg=s=>{ s=String(s||""); return /^img\/[\w./-]+$/.test(s)?new URL(s,document.baseURI).href:/^https:\/\/[^"'<>\s]+$/.test(s)?s:""; };
   const RVC=["#C9DAF5","#F2D21B","#FFB3D9","#C6FF00","#F7F6F1"];
   function rvCards(){ if(!RV) return `<p class="lp-rvwait">${L("Loading reviews…","Cargando reseñas…")}</p>`;
     return RV.list.filter(r=>r.k===rvK).map((r,i)=>{ const im=rvImg(r.img), bs=RVO.filter(k=>(r.b||[]).includes(k)).slice(0,2);
-      return `<article class="lp-rvc"><div class="lp-rvb">${bs.map(k=>`<span class="lp-rvst">${RVB[k][0]} ${esc(L(RVB[k][1],RVB[k][2]))}</span>`).join("")}</div><p>“${esc(r.t)}”</p><div class="lp-rvw"><span class="lp-rva" style="--c:${RVC[i%RVC.length]}">${im?`<img src="${esc(im)}" alt="" loading="lazy" width="40" height="40">`:esc(String(r.n).trim().charAt(0).toUpperCase())}</span><span><b>${esc(r.n)}</b>${rvDate(r.d)?`<small>${esc(rvDate(r.d))}</small>`:""}</span></div></article>`; }).join(""); }
-  function rvCount(){ if(!RV) return ""; const n=RV.list.filter(r=>r.k===rvK).length; return rvK==="o"?(RV.o?L(`${RV.o} reviews from 1:1 students`,`${RV.o} reseñas de estudiantes 1:1`):L(`${n} reviews`,`${n} reseñas`)):L(`${n} reviews from club members`,`${n} reseñas de miembros del club`); }
+      return `<article class="lp-rvc${r.f?" lp-rvf":""}"><div class="lp-rvb">${bs.map(k=>`<span class="lp-rvst">${RVB[k][0]} ${esc(L(RVB[k][1],RVB[k][2]))}</span>`).join("")}</div><p>“${esc(r.t)}”</p><div class="lp-rvw"><span class="lp-rva" style="--c:${RVC[i%RVC.length]}">${im?`<img src="${esc(im)}" alt="" loading="lazy" width="40" height="40">`:esc(String(r.n).trim().charAt(0).toUpperCase())}</span><span><b>${esc(r.n)}</b>${rvDate(r.d)?`<small>${esc(rvDate(r.d))}</small>`:""}</span></div></article>`; }).join(""); }
+  function rvCount(){ if(!RV) return ""; const n=RV.list.filter(r=>r.k===rvK).length; return rvK==="o"?L(`${n} reviews from 1:1 students`,`${n} reseñas de estudiantes 1:1`):L(`${n} reviews from club members`,`${n} reseñas de miembros del club`); }
   function rvPaint(){ const row=document.getElementById("lpRvRow"), c=document.getElementById("lpRvCnt"); if(!row) return; row.innerHTML=rvCards(); row.scrollLeft=0; if(c) c.textContent=rvCount();
     document.querySelectorAll("[data-lprv]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.lprv===rvK))); }
   document.addEventListener("click",e=>{ const t=e.target.closest("[data-lprv]"); if(t){ rvK=t.dataset.lprv; rvPaint(); return; }

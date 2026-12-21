@@ -938,6 +938,7 @@ button.lp-scr:hover .lp-miki{transform:scale(1.06)}
 .lp-rvrow:focus-visible,.lp-rvtabs button:focus-visible,.lp-rvnav button:focus-visible{outline:3px solid var(--pop,#F2D21B);outline-offset:2px}
 .lp-rvc{scroll-snap-align:start;background:var(--lp-glass);color:var(--lp-ink);border:1.5px solid var(--lp-ink);box-shadow:4px 5px 0 rgba(26,26,26,.16);padding:16px 16px 14px;display:flex;flex-direction:column;gap:10px}
 .lp-rvc p{margin:0;font-size:15.5px;line-height:1.5}
+.lp-rvc.lp-rvf{background:#F7E27A;color:#1A1A1A;border-color:#1A1A1A}.lp-rvc.lp-rvf .lp-rvw small{color:#4A473F}
 .lp-rvb{display:flex;flex-wrap:wrap;gap:6px}
 .lp-rvst{display:inline-flex;align-items:center;gap:5px;font:700 11.5px var(--mono,monospace);padding:4px 8px;border:1.5px dashed var(--lp-ink);transform:rotate(-1.5deg);background:#FBF3C4;color:#1A1A1A}
 .lp-rvst:nth-child(2){transform:rotate(1deg)}
