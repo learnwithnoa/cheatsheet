@@ -171,7 +171,7 @@ const ROOMS=[
  {name:"The Lobby",
   story:"11:47 pm, December 23rd. A huge snowstorm hits the city during the Hotel Aurora's winter gala. The power goes out, and the hotel's smart doors lock everyone inside. The only way out is the emergency stairs on the roof. The night manager left a note on the reception desk:",
   puzzle:`<p class="q">“I have keys, but I can't open a single door. I have space, but there's no room inside me. You can enter, but you can't go in. What am I?”</p>`,
-  ok:["keyboard","computerkeyboard","laptopkeyboard"], answer:"a keyboard",
+  ok:["keyboard","keyboards","computerkeyboard","laptopkeyboard","keyboardcomputer"], answer:"a keyboard",
   hints:["Look around a reception desk. What has keys, but not the kind you use on doors?","“Space” and “Enter” are the names of two keys. You type on it."],
   after:"You hit the keyboard at reception and the computer screen wakes up: “KITCHEN. Check tonight's dessert orders.”"},
  {name:"The Kitchen",
@@ -179,14 +179,14 @@ const ROOMS=[
   puzzle:`<p>Four guests: <b>Mateo, Sofía, Leo and Valentina</b>. Four desserts: <b>chocolate cake, apple pie, ice cream and cheesecake</b>. Each person ordered a different one.</p>
    <ol><li>The ice cream wasn't for Sofía or Leo.</li><li>Mateo is allergic to chocolate, and he can't stand apples.</li><li>Valentina only eats desserts with fruit in them.</li><li>Leo didn't order the cheesecake.</li></ol>
    <p class="q">Who ordered the cheesecake?</p>`,
-  ok:["sofia"], answer:"Sofía",
+  ok:["sofia","sofiavalentina"], answer:"Sofía",
   hints:["Start with Valentina. Which dessert has fruit in it?","Valentina has the apple pie. So who's left who can have the ice cream? (Not Sofía, not Leo, not Valentina…)"],
   after:"Sofía's coat is hanging by the kitchen door. In the pocket: a key card that says LIBRARY."},
  {name:"The Library",
   story:"The library door has a keypad that only takes letters. On the table there's a guest book with six messages, and every message has ONE mistake.",
   puzzle:`<ol><li>“Who's coat is this? It's been here all night.”</li><li>“She's very interesting in old books.”</li><li>“I've got anything to wear to the gala!”</li><li>“He said me the doors were locked.”</li><li>“We're so exciting about the party tonight!”</li><li>“Can you remember me to call the front desk?”</li></ol>
    <p class="q">Fix the six mistakes. The first letters of the six correct words spell the password.</p>`,
-  ok:["winter"], answer:"WINTER (whose, interested, nothing, told, excited, remind)",
+  ok:["winter","winters"], answer:"WINTER (whose, interested, nothing, told, excited, remind)",
   hints:["Message 4: you “say something”, but you ___ someone something.","The first three letters are W, I, N. It's a season."],
   after:"The keypad beeps. A bookshelf slides open, and behind it there's an old service elevator."},
  {name:"The Elevator",
@@ -200,7 +200,7 @@ const ROOMS=[
  {name:"The Rooftop",
   story:"Snow everywhere. The emergency door to the stairs has one last panel with one last question. Answer it, and you're out.",
   puzzle:`<p class="q">“You can catch me, but you can't throw me. Half the hotel has me after a night in the snow. What am I?”</p>`,
-  ok:["cold","acold","flu","theflu"], answer:"a cold",
+  ok:["cold","colds","acold","flu","theflu","commoncold","thecommoncold","influenza","theinfluenza"], answer:"a cold",
   hints:["It's something you can get in winter if you don't wear a jacket.","Achoo! You “catch a ___”."],
   after:"The door clicks open. You run down the stairs and out into the snow. You're out!"}
 ];
