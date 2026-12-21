@@ -411,13 +411,16 @@ function host(){
   if(!el){ const link=location.origin+location.pathname+(P.get("g")?"?g="+encodeURIComponent(GAME):"");
     app.innerHTML=`<section><p class="k">Host view · only you need this page</p><h1>Snowed <em>in</em></h1>
     <p class="lede">Every team, live. It updates every few seconds. Teams open <b>${esc(link.replace(/^https?:\/\//,""))}</b> (game <b>${esc(GAME)}</b>). To try it first, use a test game: add <b>?g=test</b> to both links.</p>
-    <div class="row"><button class="btn ghost" id="copy" type="button">Copy the link for teams</button><button class="btn ghost" id="cheatb" type="button">Show the answers</button></div>
+    <div class="row"><button class="btn ghost" id="copy" type="button">Copy the link for teams</button><button class="btn ghost" id="cheatb" type="button">Show the answers</button><button class="btn ghost" id="resetb" type="button">🔄 Reset for testing</button></div>
     <div class="card" style="margin-top:16px"><h2>Team links</h2><p class="small muted" style="margin:0 0 10px">3 or 4 people per team works best. How many teams tonight? Each link already has its team name, so you just paste one in each breakout room.</p>
       <div class="seg" role="group" aria-label="Number of teams">${[2,3,4].map((n)=>`<button type="button" data-nt="${n}" aria-pressed="${n===2}">${n}</button>`).join("")}</div>
       <div class="tlinks" id="tlinks"></div></div>
     <div class="card cheat hidden" id="cheat"><h2>Answers</h2><ol>${ROOMS.map((r)=>`<li><b>${esc(r.name)}</b>: ${esc(r.answer)}</li>`).join("")}</ol></div>
     <div id="hostbox"></div></section>`;
     $("#copy").addEventListener("click",()=>{ try{navigator.clipboard.writeText(link); $("#copy").textContent="Copied ✓";}catch(e){ prompt("Copy this link:",link);} });
+    $("#resetb").addEventListener("click",()=>{ if(!confirm("Reset the escape room for testing? This clears your own progress on this device and hides every team on this board, so all the team links (?team=1, 2, 3…) start fresh. Other people's devices are not touched.")) return;
+      try{ localStorage.removeItem(KEY); localStorage.setItem("esc-hide-"+GAME,JSON.stringify(hidList().concat(TEAMS.map((t)=>t.id)))); }catch(err){}
+      host(); });
     $("#cheatb").addEventListener("click",()=>{ const c=$("#cheat"); c.classList.toggle("hidden"); $("#cheatb").textContent=c.classList.contains("hidden")?"Show the answers":"Hide the answers"; });
     const draw=(n)=>{ $("#tlinks").innerHTML=TEAM_NAMES.slice(0,n).map((nm,k)=>{ const u=link+(link.includes("?")?"&":"?")+"team="+(k+1); return `<div class="tl"><span><b>${esc(nm)}</b><br><code>${esc(u.replace(/^https?:\/\//,""))}</code></span><button class="btn ghost" type="button" data-cp="${esc(u)}" style="min-height:38px;font-size:12px;box-shadow:none">Copy</button></div>`; }).join("");
       document.querySelectorAll("[data-nt]").forEach((b)=>b.setAttribute("aria-pressed",String(+b.dataset.nt===n))); };
