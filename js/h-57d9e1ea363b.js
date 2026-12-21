@@ -66,22 +66,24 @@
   /* Dec 21 2026 (Noa: "less is more, more natural, not in a grid"): one big doodle plus one or two small ones, floating at
      different sizes and angles. The picks and spots change every day (same for everyone that day), never on every render. */
   function doodles(){
-    document.querySelectorAll(".ev-pair").forEach(p=>{
-      let d=p.querySelector(":scope>.ev-doodles"); if(!d){ d=document.createElement("div"); d.className="ev-doodles"; d.setAttribute("aria-hidden","true"); p.append(d); }
-      if(!d.offsetParent){ if(d.childElementCount) d.innerHTML=""; return; }
-      const H=d.clientHeight, W=d.clientWidth, key=Math.round(H/40)+"x"+Math.round(W/40); if(d.dataset.k===key) return; d.dataset.k=key;
-      const day=Math.floor((Date.now()-3*36e5)/864e5)+(p.id==="evHome"?7:0); let r=day*9301+49297; const rnd=()=>(r=(r*9301+49297)%233280)/233280;
+    document.querySelectorAll(".ev-pair").forEach(p=>{ if(!p.querySelector(":scope>.ev-doodles")){ const d=document.createElement("div"); d.className="ev-doodles"; d.dataset.ddfill=p.id; d.setAttribute("aria-hidden","true"); p.append(d); } });
+    /* Dec 21 2026 (Noa): doodles go in ANY empty space: a container with data-ddfill="<name>" gets filled (Today.log on Home, the Movie Night gap…) */
+    document.querySelectorAll("[data-ddfill]").forEach(d=>{
+      if(!d.offsetParent||d.clientHeight<64||d.clientWidth<120){ if(d.childElementCount){ d.innerHTML=""; d.dataset.k=""; } return; }
+      const H=d.clientHeight, W=d.clientWidth, key=Math.round(H/40)+"x"+Math.round(W/40); if(d.dataset.k===key&&d.childElementCount) return; d.dataset.k=key;
+      const seed=[...String(d.dataset.ddfill)].reduce((a,c)=>a+c.charCodeAt(0),0);
+      const day=Math.floor((Date.now()-3*36e5)/864e5)+seed; let r=day*9301+49297; const rnd=()=>(r=(r*9301+49297)%233280)/233280;
       const pick=DOODLES.slice().sort(()=>rnd()-.5), out=[];
       /* Dec 21 2026 (Noa: "just randomize it, but make it look good"): each day picks one of several looks (one big doodle, two medium,
          a small scattered few, a big one with a tiny one, one cut off by the edge…), then places them at random spots that don't touch,
          keeping each new one as far as possible from the others so the space stays balanced. Smaller spaces get fewer doodles. */
       const base=Math.min(W,H*.75,340), fit=Math.max(1,Math.min(5,Math.round(W*H/55000)));
       const LOOKS=[[.8],[.5,.42],[.3,.26,.33],[.66,.2],[.24,.21,.27,.19],[.9,.24],[.44,.22,.3],[.58,.3]];
-      let look=LOOKS[Math.floor(rnd()*LOOKS.length)].slice(0,fit); if(H<220) look=[Math.min(.4,look[0])];
+      let look=LOOKS[Math.floor(rnd()*LOOKS.length)].slice(0,fit); if(H<220){ const b2=Math.min(W,H*.95,340); look=W>700?[.7+rnd()*.25,.45+rnd()*.2]:[.75]; look=look.map(f=>f*b2/base); }
       if(H>480&&look.length<2) look.push(.2+rnd()*.12);   /* a tall space never gets just one lonely doodle */
-      const bleed=look[0]>=.85, boxes=[];
-      look.forEach((f,i)=>{ const w=Math.max(70,Math.min(base*f*(.9+rnd()*.2),H-16)); let best=null, bestD=-1;
-        for(let k=0;k<40;k++){ const x=bleed&&i===0?W-w*(.62+rnd()*.15):rnd()*Math.max(1,W-w), y=bleed&&i===0?rnd()*Math.max(1,H-w):8+rnd()*Math.max(1,H-w-16);
+      const bleed=look[0]>=.85&&d.dataset.bleed!=="0", boxes=[];   /* only at a real paper edge, never against another card */
+      look.forEach((f,i)=>{ const w=Math.max(H<140?44:70,Math.min(base*f*(.9+rnd()*.2),H-12)); let best=null, bestD=-1;
+        for(let k=0;k<40;k++){ const x=bleed&&i===0?W-w*(.62+rnd()*.15):rnd()*Math.max(1,W-w-6), y=bleed&&i===0?rnd()*Math.max(1,H-w):8+rnd()*Math.max(1,H-w-16);
           const hit=boxes.some(q=>x<q.x+q.w+14&&x+w+14>q.x&&y<q.y+q.w+14&&y+w+14>q.y); if(hit) continue;
           const dmin=boxes.length?Math.min(...boxes.map(q=>Math.hypot((x+w/2)-(q.x+q.w/2),(y+w/2)-(q.y+q.w/2)))):rnd()*100; if(dmin>bestD){ bestD=dmin; best={x,y,w}; } }
         if(best){ boxes.push(best); out.push(`<span class="ev-dd" style="left:${best.x|0}px;top:${best.y|0}px;--w:${best.w|0}px;--r:${((rnd()*30)-15).toFixed(1)}deg"><canvas data-dd="${pick[i]}"></canvas></span>`); } });

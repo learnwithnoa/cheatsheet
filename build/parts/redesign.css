@@ -1947,3 +1947,10 @@ html.rd #rdHome .rdh-on{display:inline-flex;align-items:center;gap:6px}
 html.cs-simple .on-wrap{display:none!important}
 /* Dec 21 2026 (Noa): the 36px close square sat on top of tip text: tips keep room for it on the right */
 html.rd .dismissible:has(>.tip-x){padding-right:62px!important;min-height:58px;box-sizing:border-box}
+/* Today.log on Home: when the log is short and the "I'm stuck" star makes the row tall, the empty paper under it gets doodles */
+html.rd #rdHome .rdh-bot{align-items:stretch}
+html.rd #rdHome .rdh-bot .rdh-stuck{align-self:flex-start}
+html.rd #rdHome .rdh-logw{display:flex;flex-direction:column}
+html.rd #rdHome .rdh-logfill{flex:1 1 auto;position:relative;overflow:hidden;min-height:0;pointer-events:none}
+@media (max-width:700px){html.rd #rdHome .rdh-logfill{display:none}}
+html.cs-simple.rd #rdHome .rdh-logfill{display:none}
