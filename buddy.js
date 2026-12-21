@@ -1993,7 +1993,7 @@ html.cs-calm .bd-z{animation:none;opacity:.8}
     const done = ds.filter(recent).sort((a, b) => b.end - a.end).slice(0, 8);
     const bar = (n, mx) => `<i style="width:${Math.min(100, Math.round(n / Math.max(1, mx) * 100))}%"></i>`;
     const left = d => { const h = Math.max(0, Math.round((d.end - now) / 36e5)); return h > 48 ? Math.round(h / 24) + " days left" : h + " h left"; };
-    box.innerHTML = `<div class="duel-h"><h2>⚔️ Duels</h2><div class="duel-stats"><span><b>${S.dw | 0}</b> ${(S.dw | 0) === 1 ? "win" : "wins"}</span><span><b>${S.dl | 0}</b> ${(S.dl | 0) === 1 ? "loss" : "losses"}</span>${(S.dst | 0) >= 2 ? `<span>🔥 <b>${S.dst}</b> in a row</span>` : ""}</div><button class="bd-b" type="button" data-dhelp="1">❓ How duels work</button><button class="bd-b duel-tog" type="button" data-dtog="1" aria-expanded="${!duelCol()}" aria-controls="duelBody">${duelCol() ? "▸ Show" : "▾ Hide"}</button></div>
+    box.innerHTML = `<div class="duel-h"><h2>⚔️ Duels</h2><div class="duel-stats"><span><b>${S.dw | 0}</b> ${(S.dw | 0) === 1 ? "win" : "wins"}</span><span><b>${S.dl | 0}</b> ${(S.dl | 0) === 1 ? "loss" : "losses"}</span>${(S.dst | 0) >= 2 ? `<span>🔥 <b>${S.dst}</b> in a row</span>` : ""}</div><button class="bd-b duel-help" type="button" data-dhelp="1">❓ How duels work</button><button class="duel-tog" type="button" data-dtog="1" aria-expanded="${!duelCol()}" aria-controls="duelBody" aria-label="${duelCol() ? "Show duels" : "Hide duels"}"></button></div>
       ${inc.map(d => `<div class="duel-card inc"><b>${esc(d.fromName)}</b> challenged you to a <b>${DT[d.ty].ico} ${DT[d.ty].name}</b>. <span class="bd-small" style="margin:0">${esc(DT[d.ty].how)}</span><div class="bd-row" style="margin-top:6px"><button class="bd-b go" type="button" data-dacc="${esc(d.id)}">⚔️ Accept</button><button class="bd-b" type="button" data-ddec="${esc(d.id)}">No thanks</button></div></div>`).join("")}
       <div id="duelBody"${duelCol() ? " hidden" : ""}>
       ${live.length ? `<h3>Live now</h3>${live.map(d => { const mx = d.ty === "first15" ? 15 : Math.max(d.fs, d.ts, 5); return `<div class="duel-card${d.fromMe || d.toMe ? " mine" : ""}"><div class="duel-t">${DT[d.ty].ico} <b>${DT[d.ty].name}</b> <span class="bd-small" style="margin:0">· ${left(d)}</span></div>
@@ -2036,7 +2036,7 @@ html.cs-calm .bd-z{animation:none;opacity:.8}
   }
   document.addEventListener("click", e => {
     if (e.target.closest("[data-dhelp]")) { duelHelp(); return; }
-    if (e.target.closest("[data-dtog]")) { try { localStorage.setItem("cs-duel-col", duelCol() ? "0" : "1"); } catch (er) {} const bx = $("duelBoard"), bd = $("duelBody"), tg = bx && bx.querySelector("[data-dtog]"); if (bd && tg) { bd.hidden = duelCol(); tg.textContent = duelCol() ? "▸ Show" : "▾ Hide"; tg.setAttribute("aria-expanded", String(!duelCol())); } return; }
+    if (e.target.closest("[data-dtog]")) { try { localStorage.setItem("cs-duel-col", duelCol() ? "0" : "1"); } catch (er) {} const bx = $("duelBoard"), bd = $("duelBody"), tg = bx && bx.querySelector("[data-dtog]"); if (bd && tg) { bd.hidden = duelCol(); tg.setAttribute("aria-label", duelCol() ? "Show duels" : "Hide duels"); tg.setAttribute("aria-expanded", String(!duelCol())); } return; }
     const ac = e.target.closest("[data-dacc]"), dc = e.target.closest("[data-ddec]");
     if (ac) { const id = ac.dataset.dacc, d = (duelList ? duelsFrom(duelList) : []).find(x => x.id === id); if (!d) return;
       const open = duelsFrom(duelList).filter(x => (x.fromMe || x.toMe) && x.st === "live");
