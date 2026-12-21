@@ -72,11 +72,19 @@
       const H=d.clientHeight, W=d.clientWidth, key=Math.round(H/40)+"x"+Math.round(W/40); if(d.dataset.k===key) return; d.dataset.k=key;
       const day=Math.floor((Date.now()-3*36e5)/864e5)+(p.id==="evHome"?7:0); let r=day*9301+49297; const rnd=()=>(r=(r*9301+49297)%233280)/233280;
       const pick=DOODLES.slice().sort(()=>rnd()-.5), out=[];
-      const put=(k,w,x,y)=>{ if(w<70||x<0||y<0||x+w>W+6||y+w>H) return false; out.push(`<span class="ev-dd" style="left:${x|0}px;top:${y|0}px;--w:${w|0}px;--r:${((rnd()*24)-12).toFixed(1)}deg"><canvas data-dd="${k}"></canvas></span>`); return true; };
-      if(H>=230){ const big=Math.min(W*.72,H*.55,320), x=W*(.02+rnd()*.12), y=H*(.03+rnd()*.06); put(pick[0],big,x,y);
-        const s2=Math.min(140,W*.34)*(.7+rnd()*.4), y2=Math.min(H-s2-8,y+big+18+rnd()*40); put(pick[1],s2,W-s2-W*(.04+rnd()*.12),y2);
-        if(H-(y2+s2)>120){ const s3=Math.min(105,W*.26)*(.7+rnd()*.4); put(pick[2],s3,W*(.05+rnd()*.2),Math.min(H-s3-12,y2+s2*.6+40+rnd()*(H-y2-s2-s3))); } }
-      else if(H>=110){ const s1=Math.min(H-16,120); put(pick[0],s1,W*(.1+rnd()*.5),8); }
+      /* Dec 21 2026 (Noa: "just randomize it, but make it look good"): each day picks one of several looks (one big doodle, two medium,
+         a small scattered few, a big one with a tiny one, one cut off by the edge…), then places them at random spots that don't touch,
+         keeping each new one as far as possible from the others so the space stays balanced. Smaller spaces get fewer doodles. */
+      const base=Math.min(W,H*.75,340), fit=Math.max(1,Math.min(5,Math.round(W*H/55000)));
+      const LOOKS=[[.8],[.5,.42],[.3,.26,.33],[.66,.2],[.24,.21,.27,.19],[.9,.24],[.44,.22,.3],[.58,.3]];
+      let look=LOOKS[Math.floor(rnd()*LOOKS.length)].slice(0,fit); if(H<220) look=[Math.min(.4,look[0])];
+      if(H>480&&look.length<2) look.push(.2+rnd()*.12);   /* a tall space never gets just one lonely doodle */
+      const bleed=look[0]>=.85, boxes=[];
+      look.forEach((f,i)=>{ const w=Math.max(70,Math.min(base*f*(.9+rnd()*.2),H-16)); let best=null, bestD=-1;
+        for(let k=0;k<40;k++){ const x=bleed&&i===0?W-w*(.62+rnd()*.15):rnd()*Math.max(1,W-w), y=bleed&&i===0?rnd()*Math.max(1,H-w):8+rnd()*Math.max(1,H-w-16);
+          const hit=boxes.some(q=>x<q.x+q.w+14&&x+w+14>q.x&&y<q.y+q.w+14&&y+w+14>q.y); if(hit) continue;
+          const dmin=boxes.length?Math.min(...boxes.map(q=>Math.hypot((x+w/2)-(q.x+q.w/2),(y+w/2)-(q.y+q.w/2)))):rnd()*100; if(dmin>bestD){ bestD=dmin; best={x,y,w}; } }
+        if(best){ boxes.push(best); out.push(`<span class="ev-dd" style="left:${best.x|0}px;top:${best.y|0}px;--w:${best.w|0}px;--r:${((rnd()*30)-15).toFixed(1)}deg"><canvas data-dd="${pick[i]}"></canvas></span>`); } });
       d.innerHTML=out.join(""); d.querySelectorAll("canvas[data-dd]").forEach(ddDraw);
     }); }
   /* each doodle is drawn on a canvas so the mouse can really smudge it: moving over the lines drags the graphite
