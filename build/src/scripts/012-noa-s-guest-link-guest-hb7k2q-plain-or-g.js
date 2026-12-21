@@ -233,8 +233,17 @@
   document.addEventListener("click",e=>{ const t=e.target.closest("[data-lprv]"); if(t){ rvK=t.dataset.lprv; rvPaint(); return; }
     const s=e.target.closest("[data-lprvs]"); if(s){ const row=document.getElementById("lpRvRow"), card=row&&row.querySelector(".lp-rvc"); if(row) row.scrollBy({left:(+s.dataset.lprvs)*((card?card.offsetWidth:280)+14),behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"}); } });
   document.addEventListener("keydown",e=>{ if(!e.target||e.target.id!=="lpRvRow"||(e.key!=="ArrowRight"&&e.key!=="ArrowLeft")) return; e.preventDefault(); const card=e.target.querySelector(".lp-rvc"); e.target.scrollBy({left:(e.key==="ArrowRight"?1:-1)*((card?card.offsetWidth:280)+14)}); });
+  /* Dec 20 2026 (Noa): the Sin Nervios course as a pink ticket under the hero, with the seats left (pay helper /api/course-seats; a dúo is 2 seats).
+     It disappears once the course starts (Jan 5 2027). Same ticket on hibi.cl/programas. */
+  let SN=null, snAsked=false;
+  function snStub(){ const go=`<span class="lp-snt-go">${L("Message me →","Escríbeme →")}</span>`;
+    if(!SN) return `<span class="lp-snt-n">6</span><span class="lp-snt-u">${L("seats max","cupos máximo")}</span>`+go;
+    const left=Math.max(0,SN.left|0), sq=`<span class="lp-snt-seats" aria-hidden="true">${Array.from({length:SN.max},(_,i)=>`<i${i<SN.max-left?' class="t"':""}></i>`).join("")}</span>`;
+    return (left===0?`<span class="lp-snt-n">0</span><span class="lp-snt-u">${L("course full · message me for the next one","curso lleno · escríbeme para el próximo")}</span>`:left===1?`<span class="lp-snt-n">1</span><span class="lp-snt-u">${L("last seat","último cupo")}</span>`:`<span class="lp-snt-n">${left}<small> / ${SN.max}</small></span><span class="lp-snt-u">${L("seats left","cupos disponibles")}</span>`)+sq+go; }
+  function snLoad(){ if(snAsked) return; snAsked=true;
+    fetch("https://hibi-pay.learnwithnoa.workers.dev/api/course-seats").then(r=>r.ok?r.json():null).then(d=>{ if(!d||!d.max) return; SN=d; const r=document.querySelector("#lpSnt .lp-snt-r"); if(r) r.innerHTML=snStub(); }).catch(()=>{}); }
   function landing(){
-    setTimeout(rvLoad,0);
+    setTimeout(rvLoad,0); if(Date.now()<Date.parse("2027-01-06T00:30:00Z")) setTimeout(snLoad,0);
     const feat=(e,c,t,d)=>`<div class="lp-shot lp-glass" style="--c:${c}">${e.startsWith("<")?`<button type="button" class="lp-scr lp-scr-pet" data-lppet aria-label="${L("Pet Miki","Acariciar a Miki")}">${e}</button>`:`<div class="lp-scr" aria-hidden="true"><span class="lp-emo">${e}</span></div>`}<b>${t}</b><span>${d}</span></div>`;
     const faq=(q,a)=>`<details class="lp-faq lp-glass"><summary>${q}</summary><p>${a}</p></details>`;
     const dark=lpDark(); if(document.documentElement.classList.contains("rd")) document.documentElement.setAttribute("data-rdt",dark?"night":"light");   /* the redesign's landing follows the same light/dark choice */
@@ -258,7 +267,9 @@
       </div>
     </section>
     <div class="lp-stats lp-glass" aria-label="${L("About Noa","Sobre Noa")}"><div><b>12+ ${L("years","años")}</b><span>${L("coaching English, since 2014","como coach de inglés, desde 2014")}</span></div><div><b>TEFL</b><span>${L("certified coach","coach certificado")}</span></div><div><b>AuDHD</b><span>${L("neurodivergent-friendly classes","clases amigables con la neurodivergencia")}</span></div></div>
-    <div class="lp-wins" aria-label="${L("Real results","Resultados reales")}"><span class="lp-win"><b>Melissa</b> A2 → IELTS 6.0</span><span class="lp-win"><b>Laura</b> ${L("from rusty to hosting the club","de oxidada a anfitriona del club")}</span><span class="lp-win"><b>120+</b> ${L("live classes in 2026","clases en vivo en 2026")}</span><span class="lp-win"><b>70+</b> ${L("people from 9 countries","personas de 9 países")}</span></div>
+    <div class="lp-wins" aria-label="${L("Real results","Resultados reales")}"><span class="lp-win"><b>Melissa</b> A2 → IELTS 6.0</span><span class="lp-win"><b>Laura</b> ${L("from rusty to hosting the club","de oxidada a anfitriona del club")}</span><span class="lp-win"><b>500+</b> ${L("students since 2014","estudiantes desde 2014")}</span><span class="lp-win"><b>78</b> ${L("reviews · ★ 5.0","reseñas · ★ 5.0")}</span></div>
+
+    ${Date.now()<Date.parse("2027-01-06T00:30:00Z")?`<a class="lp-snt" id="lpSnt" href="${IG_DM}" target="_blank" rel="noopener"><span class="lp-snt-sp" aria-hidden="true">✦</span><span class="lp-snt-l"><span class="lp-snt-k">${L("Summer course · new","Curso de verano · nuevo")}</span><b>Sin Nervios</b><span class="lp-snt-s">${L("4 Tuesdays in January, 8 pm on Zoom, to speak English without going blank.","4 martes de enero, 20:00 por Zoom, para hablar inglés sin quedarte en blanco.")}${Date.now()<Date.parse("2026-12-29T02:59:00Z")?L(" Early-bird price until December 28."," Preventa hasta el 28 de diciembre."):""}</span></span><span class="lp-snt-r">${snStub()}</span></a>`:""}
 
     <section class="lp-sec"><h2>${L("Sound familiar?","¿Te suena?")}</h2>
       <div class="lp-pains">

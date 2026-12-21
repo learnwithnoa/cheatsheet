@@ -217,11 +217,25 @@ html.dark .cta .send{background:#17171A}
 @media (max-width:620px){.quotes{grid-template-columns:1fr}}
 footer{margin:40px 0 0;padding-top:14px;border-top:1px solid var(--rule);font:400 11px/1.6 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
-.sn-ban{display:grid;gap:2px;margin:22px 0 0;padding:12px 14px;text-decoration:none;color:var(--ink);background:var(--surface);border:1.5px solid var(--ink);border-left:8px solid var(--hl2);box-shadow:var(--shadow)}
-.sn-ban .sn-k{font:700 10.5px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
-.sn-ban b{font:600 19px/1.2 var(--display);text-transform:uppercase}
-.sn-ban span:last-child{font-size:15px}
-@media (hover:hover){.sn-ban:hover{background:var(--pop-wash)}}
+/* Dec 20 2026 (Noa, option B pink): Sin Nervios as a ticket; the stub shows the seats left (pay helper /api/course-seats) */
+.snt{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;margin:22px 0 0;text-decoration:none;color:#fff;background:#FF3EA5;border:2px solid #1A1A1A;box-shadow:var(--shadow);overflow:hidden}
+.snt::before,.snt::after{content:"";position:absolute;width:22px;height:22px;border-radius:50%;background:var(--bg);border:2px solid #1A1A1A;right:146px}
+.snt::before{top:-13px}.snt::after{bottom:-13px}
+.snt-l{padding:16px 18px}
+.snt-k{display:block;font:700 11px var(--mono);text-transform:uppercase;letter-spacing:.08em}
+.snt b{display:block;font:700 30px/1.05 var(--display);text-transform:uppercase;margin:4px 0 6px;text-shadow:2px 2px 0 #1A1A1A}
+.snt-s{display:block;font-size:15.5px;max-width:46ch}
+.snt-r{width:157px;border-left:2px dashed #FFB3D9;display:grid;align-content:center;justify-items:center;gap:3px;padding:12px 10px;background:#1A1A1A;color:#F2D21B;text-align:center}
+.snt-n{font:700 34px/1 var(--mono);white-space:nowrap}.snt-n small{font-size:18px;color:#fff;opacity:.8}
+.snt-u{font:700 10.5px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:#fff}
+.snt-seats{display:flex;gap:4px;margin:4px 0 2px}.snt-seats i{width:12px;height:12px;border:1.5px solid #F2D21B;display:block}.snt-seats i.t{background:#F2D21B}
+.snt-go{font:700 11px var(--mono);text-transform:uppercase;color:#F2D21B;margin-top:6px}
+.snt-sp{position:absolute;top:10px;right:170px;font-size:18px;color:#F2D21B;text-shadow:1px 1px 0 #1A1A1A;animation:sntw 2.4s ease-in-out infinite}
+@keyframes sntw{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.25) rotate(18deg)}}
+@media (prefers-reduced-motion:reduce){.snt-sp{animation:none}}
+@media (hover:hover){.snt:hover{transform:translate(-1px,-2px)}}
+.snt:focus-visible{outline:3px solid #F2D21B;outline-offset:3px}
+@media (max-width:520px){.snt{grid-template-columns:1fr}.snt-r{width:auto;border-left:0;border-top:2px dashed #FFB3D9;display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;text-align:left;padding:12px 16px}.snt-go{margin:0 0 0 auto}.snt::before,.snt::after{display:none}.snt-sp{right:14px}}
 </style>
 </head>
 <body>
@@ -239,7 +253,7 @@ footer{margin:40px 0 0;padding-top:14px;border-top:1px solid var(--rule);font:40
     <div class="by"><img src="../img/lp/noa.jpg" alt="" width="48" height="48"><p><b>Noa</b> · English coach<br>12+ años enseñando · TEFL</p></div>
   </section>
 
-  <a class="sn-ban" href="https://ig.me/m/learnwithnoa" target="_blank" rel="noopener"><span class="sn-k">Nuevo · enero 2027</span><b>Sin Nervios</b><span>Curso grupal de 4 martes para hablar sin quedarte en blanco. Máx. 6 personas. Escríbeme para más info →</span></a>
+  <a class="snt" id="snt" href="https://ig.me/m/learnwithnoa" target="_blank" rel="noopener"><span class="snt-sp" aria-hidden="true">✦</span><span class="snt-l"><span class="snt-k">Curso de verano · nuevo</span><b>Sin Nervios</b><span class="snt-s">4 martes de enero, 20:00 por Zoom, para hablar inglés sin quedarte en blanco.<span data-pre> Preventa hasta el 28 de diciembre.</span></span></span><span class="snt-r"><span class="snt-n">6</span><span class="snt-u">cupos máximo</span><span class="snt-go">Escríbeme →</span></span></a>
   <div class="tabs" role="tablist" aria-label="Programas">
     <button type="button" role="tab" id="t-1a1" aria-controls="p-1a1" aria-selected="true" data-tab="1a1"><span class="tn">01</span>Sesiones 1:1<small>solo tú y yo</small></button>
     <button type="button" role="tab" id="t-club" aria-controls="p-club" aria-selected="false" data-tab="club"><span class="tn">02</span>Noa's English Club<small>clases grupales</small></button>
@@ -442,6 +456,14 @@ const calLook=()=>({ theme:lpDark()?"dark":"light", hideEventTypeDetails:false, 
 document.addEventListener("click",e=>{ const b=e.target.closest("[data-lpcal]"); if(!b||e.metaKey||e.ctrlKey||e.shiftKey) return; if(calFailed) return; e.preventDefault(); calLoad();
   try{ Cal.ns.kickoff("ui",calLook()); Cal.ns.kickoff("modal",{calLink:"learn-with-noa/kickoff",config:{layout:"month_view",useSlotsViewOnSmallScreen:"true",theme:lpDark()?"dark":"light"}}); }catch(er){ location.assign(BOOK_FORM); return; }
   if(!calReady){ const t0=Date.now(), iv=setInterval(()=>{ if(calReady){ clearInterval(iv); return; } if(calFailed||Date.now()-t0>5000){ clearInterval(iv); location.assign(BOOK_FORM); } },250); } });
+/* Sin Nervios ticket: seats left from the pay helper; preventa line until Dec 28; the ticket goes away once the course starts */
+(function(){ const t=$("snt"); if(!t) return; const now=Date.now();
+  if(now>Date.parse("2027-01-06T00:30:00Z")){ t.remove(); return; }
+  if(now>Date.parse("2026-12-29T02:59:00Z")){ const p=t.querySelector("[data-pre]"); if(p) p.remove(); }
+  fetch("https://hibi-pay.learnwithnoa.workers.dev/api/course-seats").then(r=>r.ok?r.json():null).then(d=>{ if(!d||!d.max) return; const r=t.querySelector(".snt-r"), left=Math.max(0,d.left|0);
+    const sq=`<span class="snt-seats" aria-hidden="true">${Array.from({length:d.max},(_,i)=>`<i${i<d.max-left?' class="t"':""}></i>`).join("")}</span>`;
+    r.innerHTML=(left===0?`<span class="snt-n">0</span><span class="snt-u">curso lleno ·<br>escríbeme para el próximo</span>`:left===1?`<span class="snt-n">1</span><span class="snt-u">último cupo</span>`:`<span class="snt-n">${left}<small> / ${d.max}</small></span><span class="snt-u">cupos disponibles</span>`)+sq+`<span class="snt-go">Escríbeme →</span>`;
+    t.setAttribute("aria-label",`Sin Nervios: ${left} de ${d.max} cupos disponibles`); }).catch(()=>{}); })();
 /* reviews wall: the tab decides which ones show */
 const RVB={seg:["💪","Hablo con más seguridad"],nerv:["😌","Menos nervios"],flu:["🗣️","Más fluidez"],meta:["🎯","Logré mi meta"],fun:["😂","Me divertí"],rec:["👍","Lo recomiendo"]}, RVO=Object.keys(RVB), RVC=["#C9DAF5","#F2D21B","#FFB3D9","#C6FF00","#F7F6F1"];
 const rvE=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));

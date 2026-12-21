@@ -266,6 +266,14 @@ async function publicReviews(env, req) {
     b: (Array.isArray(r.b) ? r.b : []).filter((x) => B.includes(x)).slice(0, 2), img: /^https:\/\/[^"'<>\s]+$/.test(r.img || "") ? r.img : "" }));
   const res = json({ reviews: out }, 200, req); try { res.headers.set("Cache-Control", "public, max-age=300"); } catch (e) {} return res;
 }
+/* Dec 20 2026 (Noa): seats left in Sin Nervios for the ticket banner on hibi.cl and hibi.cl/programas. Counts the students Noa added to the course
+   (t-hubmeta.snCourse.members; a dúo is two members). Public: numbers only. */
+async function courseSeats(env, req) {
+  const m = (await getJ(env, TEACHER, "t-hubmeta")) || {}, c = m.snCourse || {};
+  const max = +c.seats || 6, taken = Math.min(max, (Array.isArray(c.members) ? c.members : []).length);
+  const first = ((c.classes || [])[0] || {}).date || "";
+  const res = json({ max, taken, left: max - taken, start: first }, 200, req); try { res.headers.set("Cache-Control", "public, max-age=120"); } catch (e) {} return res;
+}
 async function worldReacts(env, req, url) {
   const day = String(url.searchParams.get("day") || ""); if (!/^\d{4}-\d\d-\d\d$/.test(day)) return json({ error: "day?" }, 400, req);
   const me = await whoIs(env, req); if (!(await hibiMember(env, me))) return json({ error: "Sign in to Hibi first." }, 403, req);
@@ -1594,6 +1602,7 @@ export default {
         case "/api/policies": return await policiesAccept(env, req);   // coaching policies + boleta details (hibi.cl/politicas/)
         case "/api/my-price": return await myPrice(env, req);
         case "/api/reviews": return await publicReviews(env, req);
+        case "/api/course-seats": return await courseSeats(env, req);
         case "/api/world-reacts": return await worldReacts(env, req, url);
         case "/api/world-react": return await worldReact(env, req);
         case "/api/mail-test": {   // one test email, only ever to Noa, at most once an hour (the deploy runs it when the email key is new)
