@@ -126,6 +126,8 @@ Noa (he/him, spelled "Noa") is an English coach in Chile. He isn't a developer: 
   Use them ANYWHERE on Hibi where there's empty space to fill, like real notebook doodles: few (less is more), one can be big, different sizes and angles, never in a grid; decoration only (aria-hidden).
   Each is drawn on a <canvas> so a mouse rubbing over it really smudges the graphite in the direction it moves and the smear stays (soft round "fingertip" copies, 071 ddDraw + pointermove; computers only, off with reduced motion). First use: under the Movie Night card next to Secret Santa (071 doodles(), `.ev-doodles` / `.ev-dd` in redesign.css; picks + spots change daily).
 - Notebook binding (Noa, Dec 21 2026, option A): main::before draws twin-loop wire (two thin loops per hole, light version at night) instead of the chrome rings; block at the end of redesign.css. Prototypes of other bindings: artifact "Hibi ideas" (https://claude.ai/artifact/EafvTnDMv5dGFJi5geeXhw).
+- Who's studying right now (Noa, Dec 21 2026; Hibi 3.2): `src/scripts/075-presence.js`. Each member's device writes presence/{uid} {t ms, w area} every 2 min while Hibi is visible and used in the last 5 min (never Noa, View as, guest, preview; firestore.rules lets only the owner write t + w);
+  every open Hibi runs one runQuery (t ≥ now − 5 min) every 2 min. Shown as the "● N on Hibi" pill before + Word on computers (tap = what they're doing by area + "See them in the Buddy park"), "● N studying now" in the Home header on phones (.rdh-on), and green-glowing buddies in the park (.park-b.pk-on). Hidden when nobody else is on. CSS at the end of redesign.css.
 - Pocket pet Colour screen (Dec 21 2026): Buddy ⚙ Settings → 🌈 Colour screen (`ncs-tama-color`, html[data-tama-color]); the buddy window's stage has a ⤢ normal-size button between ＋ and －.
 - `pod/` — podcast MP3s; `.github/workflows/podcast-audio.yml` converts episodes queued in `pod/queue.txt`.
 
@@ -228,7 +230,7 @@ Pages updates about a minute after the push. End commit messages with the attrib
 - Update **What's new** (the `CHANGELOG` list, added in `build/parts/post_118.py`; newest first, short, plain English, member-facing)
   (club-only news: add `aud:"club"` to the entry, then only club members and trials see it, in the list and the pop-up; Noa, Nov 30 2026)
   and anything else on the site that describes the feature — especially the **"How this page works"** tour. Noa asks for this every time.
-- Version number (Noa, Dec 20 2026: "update it from time to time as Hibi evolves"; now v3.1 = the passive, relative clauses, reported speech + reviews): the footer's `v3.1` button in `build/src/page.html` (text + aria-label).
+- Version number (Noa, Dec 20 2026: "update it from time to time as Hibi evolves"; now v3.2 = who's studying now, daily flashcards, colour pocket pet, twin-loop binding, doodles; 3.1 = the passive, relative clauses, reported speech + reviews): the footer's `v3.1` button in `build/src/page.html` (text + aria-label).
   Small fixes: no change. A batch of new features / modules: next minor (3.0 → 3.1, 3.2…), with a What's new entry titled "Hibi 3.1: …". A big change (new look, the club moving, a new product): next major (4.0). Tell Noa when you bump it.
 - Check the design on a phone: spacing, text size, nothing cut off, works in light and dark mode.
 - Spanish on Hibi may use ¿ and ¡ (Noa's other Spanish copy never does).

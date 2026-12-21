@@ -5429,6 +5429,28 @@ html.rd #buddy .bd-bub .bd-b.bd-tuck:hover{background:var(--pop)!important;color
 html.rd:not(.cs-simple):not(.tb-mode) main:not(.lp-main)::before{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='46' height='54'%3E%3Crect x='33' y='19' width='7' height='16' rx='2' fill='%232a2a2a' opacity='.6'/%3E%3Cg fill='none' stroke-linecap='round'%3E%3Cpath d='M37 18H9.5a4 4 0 0 0 0 8H37' stroke='%232b2b2b' stroke-width='2'/%3E%3Cpath d='M37 28H9.5a4 4 0 0 0 0 8H37' stroke='%232b2b2b' stroke-width='2'/%3E%3Cpath d='M34 18.9H10a3 3 0 0 0-2.6 1.7M34 28.9H10a3 3 0 0 0-2.6 1.7' stroke='%23bdbdbd' stroke-width='.8' opacity='.8'/%3E%3C/g%3E%3C/svg%3E") repeat-y 0 0/46px 54px}
 html.rd[data-rdt="night"]:not(.cs-simple):not(.tb-mode) main:not(.lp-main)::before{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='46' height='54'%3E%3Crect x='33' y='19' width='7' height='16' rx='2' fill='%23000000' opacity='.6'/%3E%3Cg fill='none' stroke-linecap='round'%3E%3Cpath d='M37 18H9.5a4 4 0 0 0 0 8H37' stroke='%23cfcfc8' stroke-width='2'/%3E%3Cpath d='M37 28H9.5a4 4 0 0 0 0 8H37' stroke='%23cfcfc8' stroke-width='2'/%3E%3Cpath d='M34 18.9H10a3 3 0 0 0-2.6 1.7M34 28.9H10a3 3 0 0 0-2.6 1.7' stroke='%23ffffff' stroke-width='.8' opacity='.8'/%3E%3C/g%3E%3C/svg%3E") repeat-y 0 0/46px 54px}
 @media (max-width:900px){html.rd:not(.cs-simple):not(.tb-mode) main:not(.lp-main)::before{background-size:34px 40px!important}}
+/* Who's studying right now (Noa, Dec 21 2026; 075-presence.js): pill in the top bar on computers, a line in the Home header on phones, glowing buddies in the park */
+.on-wrap{position:relative;display:flex;align-items:center}
+.on-wrap[hidden]{display:none!important}
+.on-dot{display:inline-block;width:8px;height:8px;background:#2FA84F;box-shadow:0 0 0 3px rgba(47,168,79,.22);flex:none;animation:onPulse 2.4s ease-in-out infinite}
+@keyframes onPulse{0%,100%{box-shadow:0 0 0 2px rgba(47,168,79,.28)}50%{box-shadow:0 0 0 5px rgba(47,168,79,.08)}}
+@media (prefers-reduced-motion:reduce){.on-dot{animation:none}}
+html.rd .on-pill{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 12px;margin-right:2px;border:1px dashed var(--rule);background:var(--surface);color:var(--ink);font:700 12px var(--mono);text-transform:uppercase;letter-spacing:.03em;white-space:nowrap}
+html.rd .on-pill:hover,html.rd .on-pill[aria-expanded="true"]{background:var(--pop);color:var(--pop-ink);border-style:solid}
+html.rd .on-pill:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+html.rd .on-pop{position:absolute;right:0;top:calc(100% + 10px);width:270px;z-index:60;background:var(--surface);color:var(--ink);border:1px solid var(--rule);box-shadow:5px 5px 0 var(--rule);padding:14px 16px;text-align:left}
+html.rd .on-pop .on-k{display:flex;align-items:center;gap:8px;margin:0 0 6px;font:700 11px var(--mono);text-transform:uppercase;letter-spacing:.05em}
+html.rd .on-pop .on-t{margin:0 0 8px;font:500 15px/1.35 var(--body)}
+html.rd .on-pop .on-l{list-style:none;margin:0 0 12px;padding:0;font:400 14px/1.5 var(--body)}
+html.rd .on-pop .on-l b{font-family:var(--mono)}
+html.rd .on-pop .on-go{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%;text-align:center;padding:9px 10px;border:1px solid var(--rule);font:700 12px var(--mono);text-transform:uppercase}
+html.rd .on-pop .on-go:hover{background:var(--pop);color:var(--pop-ink)}
+@media (max-width:900px){.on-wrap{display:none!important}}
+html.rd #rdHome .rdh-on{display:inline-flex;align-items:center;gap:6px}
+@media (min-width:901px){html.rd #rdHome .rdh-on{display:none}}
+.park-b.pk-on svg{filter:drop-shadow(0 3px 0 rgba(0,0,0,.15)) drop-shadow(0 0 7px rgba(47,168,79,.9))}
+.park-b.pk-on .po::before{content:"";display:inline-block;width:7px;height:7px;background:#2FA84F;margin-right:5px;vertical-align:1px}
+html.cs-simple .on-wrap{display:none!important}
 
 
 /* landing light/dark switch: line icons that roll (Nov 27 2026) */

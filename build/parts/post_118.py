@@ -1001,3 +1001,14 @@ if 'id:"2026-1221-binding"' not in s:
   ]},
 ''',1)
     open(p,"w",encoding="utf-8").write(s)
+
+# Dec 21: Hibi 3.2 — who's studying right now (quiet: no pop-up)
+s=open(p,encoding="utf-8").read()
+if 'id:"2026-1221-online"' not in s:
+    s=s.replace(a,a+'''  {id:"2026-1221-online", date:"December 21, 2026", title:"Hibi 3.2: studying together", items:[
+    ["🟢","Who's here now","See how many people are studying on Hibi right now: on a computer it's the <b>● on Hibi</b> button at the top (tap it to see what they're doing), on a phone it's on Home, under the date.",""],
+    ["🐾","Glowing buddies","In the <b>Buddy park</b>, the buddies of people who are on Hibi right now glow green.","park"],
+    ["🗂️","Also new today","Daily flashcards with four answers, a colour screen for your pocket pet, a new notebook binding and a few pencil doodles.",""]
+  ]},
+''',1)
+    open(p,"w",encoding="utf-8").write(s)

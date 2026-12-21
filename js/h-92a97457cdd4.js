@@ -7858,6 +7858,11 @@ document.addEventListener("click",e=>{ if(e.target.closest("[data-welcome]")) op
 /* ---------------- what's new (changelog) ---------------- */
 // Add new entries at the TOP. The popup shows the newest entry once to returning students.
 const CHANGELOG=[
+  {id:"2026-1221-online", date:"December 21, 2026", title:"Hibi 3.2: studying together", items:[
+    ["🟢","Who's here now","See how many people are studying on Hibi right now: on a computer it's the <b>● on Hibi</b> button at the top (tap it to see what they're doing), on a phone it's on Home, under the date.",""],
+    ["🐾","Glowing buddies","In the <b>Buddy park</b>, the buddies of people who are on Hibi right now glow green.","park"],
+    ["🗂️","Also new today","Daily flashcards with four answers, a colour screen for your pocket pet, a new notebook binding and a few pencil doodles.",""]
+  ]},
   {id:"2026-1221-binding", date:"December 21, 2026", title:"A new binding", items:[
     ["📓","Twin-loop wire","Hibi's notebook page now has thin twin-loop wire instead of the big rings, like a planner.",""]
   ]},
