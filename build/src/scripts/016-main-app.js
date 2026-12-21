@@ -1297,6 +1297,11 @@ function todays5(){
 ⟦include:parts/intbank.js⟧
 ⟦include:parts/prepbank.js⟧
 ⟦include:parts/cwbank.js⟧
+⟦include:parts/prcbank.js⟧
+⟦include:parts/modbank.js⟧
+⟦include:parts/cmpbank.js⟧
+⟦include:parts/qtybank.js⟧
+⟦include:parts/pfbank.js⟧
 /* ---------- Practice home page, grammar modules, My mistakes, weekly goal ---------- */
 (function(){
   const view=document.getElementById("v-quiz"), hub=document.getElementById("prHub"); if(!view||!hub) return;
@@ -1320,6 +1325,11 @@ function todays5(){
     art:{id:"art",name:"Articles: a, an, the",lname:"articles",the:"",stages:ART_STAGES,test:ART_TEST,toy:"🧸 Teddy bear",toyName:"Teddy bear",ico:"🅰️"},
     cond:{id:"cond",name:"Conditionals",lname:"conditionals",the:"",stages:COND_STAGES,test:COND_TEST,toy:"🪄 Magic wand",toyName:"Magic wand",ico:"🔀"},
     pspp:{id:"pspp",name:"Past simple vs present perfect",lname:"past simple vs present perfect",the:"",stages:PSPP_STAGES,test:PSPP_TEST,toy:"📔 Photo album",toyName:"Photo album",ico:"🔁"},
+    prc:{id:"prc",name:"Present continuous",lname:"present continuous",the:"the ",stages:PRC_STAGES,test:PRC_TEST,toy:"🛼 Roller skates",toyName:"Roller skates",ico:"🎬"},
+    mod:{id:"mod",name:"Modal verbs",lname:"modal verbs",the:"",stages:MOD_STAGES,test:MOD_TEST,toy:"🚦 Traffic light",toyName:"Traffic light",ico:"🚦"},
+    cmp:{id:"cmp",name:"Comparatives and superlatives",lname:"comparatives and superlatives",the:"",stages:CMP_STAGES,test:CMP_TEST,toy:"📏 Ruler",toyName:"Ruler",ico:"📏"},
+    qty:{id:"qty",name:"Some, any, much, many",lname:"some, any, much, many",the:"",stages:QTY_STAGES,test:QTY_TEST,toy:"🫙 Cookie jar",toyName:"Cookie jar",ico:"🫙"},
+    pf:{id:"pf",name:"Past perfect and telling stories",lname:"past perfect and telling stories",the:"",stages:PF_STAGES,test:PF_TEST,toy:"📜 Old scroll",toyName:"Old scroll",ico:"📜"},
     prep:{id:"prep",name:"Prepositions",lname:"prepositions",the:"",stages:PREP_STAGES,test:PREP_TEST,toy:"🧳 Travel suitcase",toyName:"Travel suitcase",ico:"📍"},
     cw:{id:"cw",name:"Confused words",lname:"confused words",the:"",stages:CW_STAGES,test:CW_TEST,toy:"🪞 Hand mirror",toyName:"Hand mirror",ico:"⚖️"},
     ed:{id:"ed",name:"-ed endings",lname:"-ed endings",stages:ED_STAGES,test:ED_TEST,toy:"🔔 Little bell",toyName:"Little bell",ico:"🔊"},

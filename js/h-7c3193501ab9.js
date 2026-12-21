@@ -3711,7 +3711,22 @@ const SA_STAGES=[
 "Has the class started?" "No, it ___."|hasn't/has not|didn't,isn't,doesn't|Has…? → No, it hasn't.|Has…? → No, it hasn't.
 "Were you nervous?" "A little. Yes, I ___."|was|were,did,am|Were you…? → Yes, I was.|Were you…? → Yes, I was.
 `},
- {n:6, adv:true, t:"Advanced: So do I, Neither can I, I think so", sub:"So do I · Neither have I · I hope not", why:"B1–B2: agree with So + verb + I (positive) or Neither + verb + I (negative), using the same verb as the other person. I think so / I hope not = creo que sí / espero que no.", es:"B1–B2: para decir “yo también” usa So + verbo + I (positivo) o Neither + verbo + I (negativo), con el mismo verbo que la otra persona. I think so / I hope not = creo que sí / espero que no.", q:`
+ /* Dec 20 2026 (Noa, CEFR review): question tags are core B1 and the natural next step after short answers. The Advanced stage moved from 6 to 7. */
+ {n:6, t:"Question tags: It's cold, isn't it?", sub:"isn't it? · don't you? · didn't she? · can you?", why:"A question tag checks or invites agreement. Use the same first verb as the sentence: positive sentence → negative tag (It's cold, isn't it?), negative sentence → positive tag (You aren't tired, are you?). No extra verb? Use do / does / did.", es:"La question tag es como “¿cierto?” o “¿no?”. Usa el mismo verbo del principio: oración positiva → tag negativa (It's cold, isn't it?), oración negativa → tag positiva (You aren't tired, are you?). Sin verbo auxiliar → do / does / did.", q:`
+It's really cold today, ___ it?|isn't/is not|doesn't,is,wasn't|be (is) → isn't it?|is → isn't it? = ¿cierto?
+You live in Santiago, ___ you?|don't/do not|aren't,do,didn't|Present with no auxiliary → don't you?|Presente sin auxiliar → don't you?
+She called you yesterday, ___ she?|didn't/did not|doesn't,wasn't,did|Past with no auxiliary → didn't she?|Pasado sin auxiliar → didn't she?
+You aren't tired, ___ you?|are|aren't,do,don't|Negative sentence → positive tag.|Oración negativa → tag positiva.
+He can't swim, ___ he?|can|can't,does,is|can't → can he?|can't → can he?
+They've finished, ___ they?|haven't/have not|didn't,don't,have|have → haven't they?|have → haven't they?
+You'll help me, ___ you?|won't/will not|will,don't,aren't|will → won't you?|will → won't you?
+Laura doesn't work on Fridays, ___ she?|does|doesn't,is,did|doesn't → does she?|doesn't → does she?
+It wasn't expensive, ___ it?|was|wasn't,did,is|wasn't → was it?|wasn't → was it?
+We should go now, ___ we?|shouldn't/should not|should,don't,won't|should → shouldn't we?|should → shouldn't we?
+Your brother plays the guitar, ___ he?|doesn't/does not|isn't,don't,didn't|plays (he) → doesn't he?|plays (he) → doesn't he?
+You didn't see the email, ___ you?|did|didn't,do,were|didn't → did you?|didn't → did you?
+`},
+ {n:7, adv:true, t:"Advanced: So do I, Neither can I, I think so", sub:"So do I · Neither have I · I hope not", why:"B1–B2: agree with So + verb + I (positive) or Neither + verb + I (negative), using the same verb as the other person. I think so / I hope not = creo que sí / espero que no.", es:"B1–B2: para decir “yo también” usa So + verbo + I (positivo) o Neither + verbo + I (negativo), con el mismo verbo que la otra persona. I think so / I hope not = creo que sí / espero que no.", q:`
 "I love coffee." "So ___ I!"|do|am,love,have|Present → So do I (yo también).|Presente → So do I (yo también).
 "I'm tired." "So ___ I."|am|do,'m,have|Be → So am I.|Be → So am I.
 "I don't like horror movies." "Neither ___ I."|do|don't,am,like|Neither + do (positive form!).|Neither + do (¡forma positiva!) = yo tampoco.
@@ -4916,6 +4931,588 @@ Someone ___ my bike.|stole|steal a thing.
 I ___ the meeting yesterday. (asistí)|attended|attend = go to an event.
 `.trim().split("\n").map((l,i)=>{ const p=l.split("|").map(x=>x.trim()); return {id:"cwt-"+i, st:0, q:p[0], a:p[1].split("/").map(x=>x.trim()), o:[], why:p[2], es:""}; });
 
+/* ---------- Present continuous question bank (A1–B1) · Noa, Dec 20 2026 (CEFR review: the biggest gap, core A1–A2) ----------
+   same format as the other banks: sentence with ___ (hint) | right answer(s) / ... | 3 wrong options | why | Spanish hint
+   ~ = also correct English, but not the form this stage practices (never marked wrong) */
+const PRC_STAGES=[
+ {n:1, t:"am / is / are + -ing", sub:"I'm working · she's cooking · they're talking", why:"Present continuous = am / is / are + verb-ing, for things happening right now: I'm working, she's cooking, they're talking.", es:"Present continuous = am / is / are + verbo-ing, para lo que pasa ahora: I'm working (estoy trabajando).", q:`
+I ___ right now. Can I call you later? (work)|am working/'m working|work,working,am work|I + am + working.|Estoy trabajando = I'm working.
+Listen! Somebody ___ at the door. (knock)|is knocking/'s knocking|knocks,knocking,are knocking|Somebody + is + -ing.|Alguien está golpeando = Somebody is knocking.
+My parents ___ TV in the living room. (watch)|are watching/'re watching|is watching,watching,watch|they + are + -ing.|Están viendo tele = They're watching TV.
+Shh! The baby ___. (sleep)|is sleeping/'s sleeping|sleeps,sleeping,are sleeping|The baby (it) + is + -ing.|La guagua está durmiendo = The baby is sleeping.
+We ___ dinner. Come and join us! (have)|are having/'re having|have,having,is having|we + are + -ing.|Estamos comiendo = We're having dinner.
+Look, it ___! Take an umbrella. (rain)|is raining/'s raining|rains,raining,are raining|it + is + -ing.|Está lloviendo = It's raining.
+I can't talk. I ___. (drive)|am driving/'m driving|drive,driving,is driving|I + am + -ing.|Estoy manejando = I'm driving.
+Why are you ___ at me? (laugh)|laughing|laugh,laughs,to laugh|are you + -ing.|¿Por qué te ríes? = Why are you laughing?
+Ana ___ for her exam this week. (study)|is studying/'s studying|studies,studying,are studying|Ana (she) + is + -ing.|Ana está estudiando = Ana is studying.
+The kids ___ in the garden. (play)|are playing/'re playing|is playing,play,playing|The kids (they) + are + -ing.|Los niños están jugando = The kids are playing.
+I ___ to music while I clean. (listen)|am listening/'m listening|listen,listening,am listen|I + am + -ing.|Escucho música (ahora) = I'm listening to music.
+What ___ you doing?|are|do,is,does|What are you doing? = ¿Qué estás haciendo?|¿Qué haces (ahora)? = What are you doing?
+`},
+ {n:2, t:"Spelling: -ing", sub:"making · running · studying · lying", why:"Most verbs: + ing (work → working). Silent -e: drop it (make → making). One vowel + one consonant at the end of a short verb: double it (run → running, sit → sitting). -ie → -ying (lie → lying, die → dying). -y stays (study → studying).", es:"La mayoría: + ing. Termina en -e muda: se va (make → making). Verbo corto con vocal + consonante: se dobla (run → running). -ie → -ying (lie → lying). La -y se queda (study → studying).", q:`
+She's ___ a cake. (make)|making|makeing,makking,maked|Silent -e: drop it → making.|La -e se va: making.
+Why are you ___? (run)|running|runing,runnning,runs|run: one vowel + one consonant → double the n.|run → running (se dobla la n).
+I'm ___ for my exam. (study)|studying|studing,studiing,studyng|-y stays: studying.|La -y se queda: studying.
+He's ___ on the sofa. (lie)|lying|lieing,liing,lyeing|-ie → -ying: lying.|-ie → -ying: lying.
+We're ___ near the window. (sit)|sitting|siting,sitteng,seating|sit → sitting (double the t).|sit → sitting (doble t).
+I'm ___ a letter to my grandma. (write)|writing|writting,writeing,wrting|write → writing (drop the -e, one t).|write → writing (sin -e, una t).
+They're ___ in the pool. (swim)|swimming|swiming,swimmming,swimmng|swim → swimming (double the m).|swim → swimming (doble m).
+She's ___ to the radio. (listen)|listening|listenning,listning,listenig|listen: the stress isn't at the end, so no double n.|listen → listening (una n).
+Are you ___ the bus? (take)|taking|takeing,takking,taked|take → taking.|take → taking.
+The music is ___ me crazy. (drive)|driving|driveing,drivving,droving|drive → driving.|drive → driving.
+He's ___ his bike to work. (ride)|riding|rideing,ridding,rodding|ride → riding (riding ≠ ridding).|ride → riding.
+I'm ___ for the bus. (wait)|waiting|waitting,waitng,wating|wait: two vowels before the t → no double.|wait → waiting (dos vocales, no se dobla).
+`},
+ {n:3, t:"Negatives and questions", sub:"I'm not working · Are you coming? · What is she doing?", why:"Negative: am not / isn't / aren't + -ing. Question: Am / Is / Are + person + -ing? Wh- question: What are you doing?", es:"Negativo: am not / isn't / aren't + -ing. Pregunta: Am / Is / Are + persona + -ing? Con Wh-: What are you doing?", q:`
+I ___ today. It's Sunday! (not work)|'m not working/am not working|don't working,not working,isn't working|I + am not + -ing.|No estoy trabajando = I'm not working.
+She ___ to you. She's on the phone. (not listen)|isn't listening/is not listening/'s not listening|doesn't listening,not listening,aren't listening|she + isn't + -ing.|No te está escuchando = She isn't listening.
+___ you coming to the party tonight?|Are|Do,Is,Does|Are you + -ing?|¿Vienes a la fiesta? = Are you coming…?
+___ it raining outside?|Is|Does,Are,Do|Is it + -ing?|¿Está lloviendo? = Is it raining?
+They ___ the game. They're just talking. (not watch)|aren't watching/are not watching/'re not watching|don't watching,isn't watching,not watch|they + aren't + -ing.|No están viendo el partido = They aren't watching.
+What ___ he doing now?|is|does,are,do|What is he doing?|¿Qué está haciendo? = What is he doing?
+Where ___ you going?|are|do,is,does|Where are you going?|¿Adónde vas? = Where are you going?
+"Are you working?" "No, I ___."|'m not/am not|don't,'m not working,amn't|Short answer: No, I'm not.|Respuesta corta: No, I'm not.
+"Is she coming?" "Yes, she ___."|is|does,'s,coming|Short answer: Yes, she is (never "Yes, she's").|Respuesta corta: Yes, she is.
+Why ___ you wearing your coat? It's hot!|are|do,is,does|Why are you wearing…?|¿Por qué llevas abrigo? = Why are you wearing…?
+The bus ___. Let's walk. (not come)|isn't coming/is not coming/'s not coming|doesn't coming,not coming,aren't coming|The bus (it) + isn't + -ing.|El bus no viene = The bus isn't coming.
+Who ___ you talking to?|are|do,is,does|Who are you talking to?|¿Con quién hablas? = Who are you talking to?
+`},
+ {n:4, t:"Now or usually?", sub:"I usually walk, but today I'm taking the bus", why:"Present simple = habits and things that are generally true (I usually walk, she works in a bank). Present continuous = what's happening now or around now (today I'm taking the bus, she's working from home this week).", es:"Present simple = hábitos y verdades generales (I usually walk). Present continuous = lo que pasa ahora o en estos días (Today I'm taking the bus).", q:`
+I usually ___ to work, but today I'm taking the bus. (walk)|walk|am walking,walks,walking|usually → present simple.|usually (normalmente) → present simple.
+Look! Your dog ___ my sandwich! (eat)|is eating/'s eating|eats,eat,eating|Look! → happening now.|Look! → está pasando ahora.
+She ___ in a bank. (work, her job)|works|is working,work,working|Her job (always true) → present simple.|Su trabajo (siempre) → present simple.
+Shh! I ___ to the news. (listen)|'m listening/am listening|listen,listens,listening|Shh! → right now.|Shh! → ahora mismo.
+We ___ to the beach every summer. (go)|go|are going,goes,going|every summer → habit → present simple.|every summer → hábito → present simple.
+Why ___ you crying? Are you OK?|are|do,is,does|Right now → are you + -ing.|Ahora → present continuous.
+He ___ coffee. He prefers tea. (not drink)|doesn't drink/does not drink|isn't drinking,don't drink,not drink|A general fact → present simple.|Algo general → present simple.
+Can you call back later? We ___ lunch. (have)|'re having/are having|have,has,having|Right now → present continuous.|Ahora → present continuous.
+How often ___ you visit your parents?|do|are,does,is|How often…? → habit → do.|How often…? → hábito → do.
+The water ___ at 100 degrees. (boil)|boils|is boiling,boil,boiling|A fact of nature → present simple.|Un hecho → present simple.
+Turn it off! The water ___! (boil)|'s boiling/is boiling|boils,boil,boiling|Happening now → present continuous.|Está pasando ahora → present continuous.
+I ___ my brother this week while he's on vacation. (help)|'m helping/am helping|help,helps,helping|this week (temporary) → present continuous.|this week (temporal) → present continuous.
+`},
+ {n:5, t:"These days: temporary and changing", sub:"I'm living with my parents for now · Prices are going up", why:"The present continuous also describes temporary situations (this month, these days, for now) and things that are changing (getting better, going up).", es:"El present continuous también sirve para situaciones temporales (este mes, estos días, por ahora) y cosas que están cambiando (getting better, going up).", q:`
+I ___ with my parents for now, until I find an apartment. (live)|'m living/am living|live,lives,living|for now → temporary → continuous.|por ahora → temporal.
+Prices ___ up every month. (go)|are going/'re going|goes,go,is going|A change in progress → continuous.|Algo que va cambiando → continuous.
+Your English ___ better and better! (get)|is getting/'s getting|gets,get,are getting|Changing → is getting better.|Está mejorando = is getting better.
+She ___ from home this month. (work)|'s working/is working|works,work,are working|this month → temporary.|este mes → temporal.
+These days I ___ a lot of podcasts. (listen to)|'m listening to/am listening to|listen to,listens to,listening to|These days → around now.|Estos días → continuous.
+The weather ___ colder. Winter is coming. (get)|is getting/'s getting|gets,get,getting|Changing → getting colder.|Cambiando → getting colder.
+I ___ a really good book at the moment. (read)|'m reading/am reading|read,reads,reading|at the moment (not necessarily this second).|en este momento (estos días).
+More and more people ___ English online. (learn)|are learning/'re learning|learns,learn,is learning|A trend → continuous.|Una tendencia → continuous.
+He usually works in Santiago, but this year he ___ in Lima. (work)|'s working/is working|works,work,working|this year → temporary → continuous.|este año → temporal → continuous.
+My son ___ so fast! (grow)|is growing/'s growing|grows,grow,growing|Changing → continuous.|Cambiando → continuous.
+We ___ a new kitchen, so the house is a mess. (build)|'re building/are building|build,builds,building|Temporary, in progress.|Temporal, en progreso.
+I ___ to drink less coffee this week. (try)|'m trying/am trying|try,tries,trying|this week → temporary.|esta semana → temporal.
+`},
+ {n:6, t:"Verbs that don't like -ing", sub:"I know · I want · I like · It costs", why:"State verbs describe how things are, not actions: know, understand, want, need, like, love, hate, believe, remember, mean, belong, cost, seem. Use them in the simple: I know (not I'm knowing).", es:"Los verbos de estado describen cómo son las cosas, no acciones: know, understand, want, need, like, love, believe, remember, mean, cost… Van en simple: I know (no “I'm knowing”).", q:`
+I ___ what you mean. (understand)|understand|'m understanding,understanding,am understand|understand is a state verb → simple.|understand → simple (nunca -ing).
+She ___ a new phone. (want)|wants|is wanting,want,wanting|want → simple.|want → simple.
+I ___ the answer. (not know)|don't know/do not know|'m not knowing,not know,doesn't know|know → simple.|know → simple: I don't know.
+This bag ___ to Maria. (belong)|belongs|is belonging,belong,belonging|belong → simple.|belong → simple.
+How much ___ it cost?|does|is,do,are|cost → simple: How much does it cost?|cost → simple.
+Do you ___ him? (remember)|remember|remembering,remembers,are remembering|remember → simple.|remember → simple.
+I ___ you're right. (think = believe)|think|'m thinking,thinks,am think|think = opinion → simple.|think (opinar) → simple.
+I ___ about moving to Spain. (think = consider)|'m thinking/am thinking|think,thinks,thinking|think about = consider → continuous is fine.|think about (pensando en) → continuous.
+We ___ more chairs for the party. (need)|need|are needing,needs,needing|need → simple.|need → simple.
+I ___ this song! (love)|love|'m loving,loves,am love|love → simple (I'm loving it is a slogan).|love → simple.
+What does this word ___? (mean)|mean|meaning,means,meant|mean → simple.|mean → simple.
+He ___ tired today. (seem)|seems|is seeming,seem,seeming|seem → simple.|seem → simple.
+`},
+ {n:7, t:"Real life mix", sub:"messages, calls, work and home", why:"Happening now or temporary → am / is / are + -ing. Habits and facts → present simple. State verbs (know, want, like) → simple.", es:"Ahora o temporal → am / is / are + -ing. Hábitos y hechos → present simple. Verbos de estado → simple.", q:`
+"Where are you?" "I ___ for the bus." (wait)|'m waiting/am waiting|wait,waiting,waits|Right now.|Ahora mismo.
+Sorry, I can't hear you. The kids ___ really loud. (be)|are being/'re being/~are|is being,be,being|are being loud = right now (behaving).|Están siendo ruidosos ahora.
+I work in marketing, but this month I ___ in sales. (help)|'m helping/am helping|help,helps,helping|this month → temporary → continuous.|este mes → temporal.
+"___ you speak Spanish?" "Yes, a little."|Do|Are,Does,Is|Ability (general) → simple.|Habilidad general → simple.
+She can't come to the phone. She ___ a shower. (take)|'s taking/is taking|takes,take,taking|Right now.|Ahora mismo.
+I ___ this movie. It's boring. (not like)|don't like/do not like|'m not liking,not like,doesn't like|like → simple.|like → simple.
+Hurry up! Everybody ___ for you. (wait)|is waiting/'s waiting|waits,are waiting,wait|Everybody + is (singular!).|Everybody + is (singular).
+Laura ___ the club on Fridays. (host)|hosts|is hosting,host,hosting|Every Friday → habit.|Todos los viernes → hábito.
+Turn on the TV! Chile ___! (play)|is playing/'s playing|plays,play,are play|Right now.|Ahora mismo.
+Sorry, I ___ you. The connection is bad. (not · can · hear)|can't hear/cannot hear|'m not hearing,don't hearing,not hear|can't hear (not I'm not hearing).|No te escucho = I can't hear you.
+These days I ___ to bed really late. (go)|'m going/am going|go,goes,going|These days → temporary.|Estos días → temporal.
+What time ___ the store open?|does|is,do,are|Timetable → simple.|Horario → simple.
+`},
+ {n:8, adv:true, t:"Advanced: always, being and having", sub:"She's always losing her keys · He's being rude · I'm having lunch", why:"B1–B2: always + continuous = something annoying that happens a lot (She's always losing her keys!). be + being = behaviour right now (He's being rude today). Some state verbs have an action meaning: I have a car (own) / I'm having lunch (eating); I see (understand) / I'm seeing the doctor (meeting); it tastes good / she's tasting the soup.", es:"B1–B2: always + continuous = algo molesto que pasa mucho (¡Siempre pierde las llaves!). be + being = comportamiento ahora (Está siendo pesado hoy). Algunos verbos cambian: I have a car (tener) / I'm having lunch (comer); I'm seeing the doctor (ver, reunirse).", q:`
+My brother ___ my clothes without asking! (always · borrow)|is always borrowing/'s always borrowing|always borrows,always is borrowing,is borrowing always|always + continuous = annoying habit.|Siempre + continuous = hábito molesto.
+You ___ really quiet today. Are you OK? (be)|'re being/are being|are,is being,be|be + being = behaviour right now.|Estás muy callado hoy = You're being quiet.
+I ___ a car, but I take the bus to work. (have = own)|have|'m having,has,having|have = own → simple.|have (tener) → simple.
+We ___ a great time! Thanks for inviting us. (have)|'re having/are having|have,has,having|have a good time = experience → continuous.|Lo estamos pasando bien = We're having a great time.
+I ___ the dentist tomorrow at 10. (see = meet)|'m seeing/am seeing|see,sees,seeing|see = meet (arrangement) → continuous.|Voy al dentista (cita) = I'm seeing the dentist.
+"The meeting is cancelled." "Oh, I ___." (see = understand)|see|'m seeing,saw,seeing|I see = I understand.|I see = entiendo.
+This soup ___ amazing! (taste)|tastes|is tasting,taste,tasting|It tastes = it has that flavor → simple.|Sabe = tastes (simple).
+The chef ___ the sauce right now. (taste)|is tasting/'s tasting|tastes,taste,tasting|tasting = the action of trying it.|Está probando = is tasting.
+He ___ late for class! (always · arrive)|'s always arriving/is always arriving|always arrives,always is arriving,is arriving always|always + continuous = complaint.|Queja: siempre llega tarde.
+I ___ of you right now! (think)|'m thinking/am thinking|think,thinks,thinking|think of / about = the action → continuous.|Estoy pensando en ti = I'm thinking of you.
+`}
+];
+PRC_STAGES.forEach(st=>{
+  st.items=st.q.trim().split("\n").filter(l=>l.trim()).map((l,i)=>{ const p=l.split("|").map(x=>x.trim()); return {id:"prc"+st.n+"-"+i, st:st.n, q:p[0], a:p[1].split("/").map(x=>x.trim()), o:(p[2]||"").split(",").map(x=>x.trim()).filter(Boolean), why:p[3]||st.why, es:p[4]||st.es}; });
+  delete st.q;
+});
+const PRC_TEST=`
+Look! It ___. (snow)|'s snowing/is snowing|Look! → happening now.
+She ___ in a hospital. (work, her job)|works|Her job → present simple.
+I ___ for my keys. Have you seen them? (look)|'m looking/am looking|Right now → continuous.
+They ___ TV right now. (not watch)|aren't watching/are not watching/'re not watching|Negative: aren't + -ing.
+___ you listening to me?|Are|Question: Are you + -ing?
+I ___ what you mean. (understand)|understand|State verb → simple.
+She's ___ a cake. (make)|making|make → making.
+He's ___ to the gym. (run)|running|run → running.
+We usually ___ at home, but tonight we're eating out. (eat)|eat|usually → simple.
+Your English ___ better! (get)|'s getting/is getting|Changing → continuous.
+How much ___ this cost?|does|cost → simple.
+I ___ with a friend this month. (stay)|'m staying/am staying|this month → temporary.
+`.trim().split("\n").map((l,i)=>{ const p=l.split("|").map(x=>x.trim()); return {id:"prct-"+i, st:0, q:p[0], a:p[1].split("/").map(x=>x.trim()), o:[], why:p[2], es:""}; });
+
+/* ---------- Modal verbs question bank (A1–B2) · Noa, Dec 20 2026 (CEFR review: can, have to, must, should, might are core A2–B1) ----------
+   same format as the other banks: sentence with ___ (hint) | right answer(s) / ... | 3 wrong options | why | Spanish hint
+   ~ = also correct English, but not the form this stage practices (never marked wrong) */
+const MOD_STAGES=[
+ {n:1, t:"can / can't", sub:"I can swim · Can I sit here? · You can't park here", why:"can + verb (no to, no -s) for ability (I can swim), permission (Can I sit here?) and what's possible. Negative: can't. Never \"can to\" or \"cans\".", es:"can + verbo (sin to, sin -s) para habilidad (puedo nadar), permiso (¿puedo sentarme?) y posibilidad. Negativo: can't. Nunca “can to” ni “cans”.", q:`
+She ___ three languages. (speak)|can speak|cans speak,can speaks,can to speak|can + base verb (no -s, no to).|Puede hablar = can speak.
+I ___ swim. I never learned. (not)|can't/cannot|don't can,not can,can't to|can't + verb.|No sé nadar = I can't swim.
+___ I sit here?|Can/~May/~Could|Do,Am,Have|Asking for permission: Can I…?|¿Puedo sentarme? = Can I sit here?
+You ___ park here. It's for buses only.|can't/cannot/~mustn't|don't can,not can,haven't|Not allowed → can't.|No está permitido → can't.
+___ you help me with this box?|Can/~Could|Do,Are,Should|Asking for help: Can you…?|¿Me puedes ayudar? = Can you help me?
+My grandma ___ use WhatsApp now!|can|cans,can to,is can|can (same for everyone).|can es igual para todos.
+I'm sorry, I ___ hear you. The connection is bad.|can't/cannot|don't,not,haven't|can't hear (not I don't hear).|No te escucho = I can't hear you.
+"Can you drive?" "Yes, I ___."|can|do,am,drive|Short answer: Yes, I can.|Respuesta corta: Yes, I can.
+We ___ go to the beach tomorrow if it's sunny.|can|cans,can to,are can|can = it's possible.|Podemos ir = We can go.
+He ___ come to the party. He's working.|can't/cannot|doesn't can,not can,can't to|can't + verb.|No puede venir = He can't come.
+`},
+ {n:2, t:"have to / don't have to", sub:"I have to work · She has to wake up early · You don't have to pay", why:"have to = it's necessary (a rule or a situation): I have to work tomorrow. he/she/it → has to. don't have to = it's NOT necessary (but you can): You don't have to pay, it's free.", es:"have to = tener que (es necesario). he/she/it → has to. don't have to = no es necesario (pero puedes): No tienes que pagar.", q:`
+I ___ work tomorrow, so I can't come. (necessary)|have to/~must|has to,having to,must to|I + have to + verb.|Tengo que trabajar = I have to work.
+She ___ wake up at 5 for her new job.|has to/~must|have to,haves to,has|she + has to.|Ella tiene que = She has to.
+You ___ pay. The museum is free on Sundays.|don't have to/do not have to|mustn't,haven't to,doesn't have to|Not necessary → don't have to.|No es necesario = don't have to.
+He ___ wear a suit. His office is casual.|doesn't have to/does not have to|don't have to,mustn't,hasn't to|he + doesn't have to.|No tiene que = doesn't have to.
+___ you have to work on Saturdays?|Do|Must,Are,Does|Question: Do you have to…?|¿Tienes que trabajar los sábados? = Do you have to…?
+We ___ hurry. We have plenty of time.|don't have to/do not have to|mustn't,haven't to,don't must|Not necessary → don't have to.|No hay que apurarse = We don't have to hurry.
+Yesterday I ___ stay late at the office. (past)|had to|have to,must,has to|Past of have to → had to.|Pasado: tuve que = had to.
+Kids in Chile ___ wear a uniform at school.|have to|has to,must to,having to|they + have to.|Tienen que usar uniforme = have to wear.
+Does she ___ take the bus?|have to|has to,must,having to|Does she have to…? (not has).|Does she + have to.
+I didn't ___ cook last night. We ordered pizza.|have to|had to,must,has to|didn't + have to.|No tuve que cocinar = I didn't have to cook.
+`},
+ {n:3, t:"must / mustn't", sub:"You must wear a seatbelt · You mustn't smoke here", why:"must = it's very important or a strong rule (often written rules, or what you feel is necessary): You must wear a seatbelt. mustn't = it's not allowed: You mustn't smoke here. Careful: mustn't (prohibido) ≠ don't have to (no es necesario).", es:"must = es muy importante o una regla fuerte. mustn't = está prohibido. Ojo: mustn't (prohibido) ≠ don't have to (no hace falta).", q:`
+You ___ wear a seatbelt in the car. It's the law.|must/~have to|mustn't,don't have to,must to|must = a strong rule.|Hay que usar cinturón = You must wear…
+You ___ smoke in the hospital.|mustn't/must not/~can't|don't have to,mustn't to,not must|Not allowed → mustn't.|Prohibido fumar = You mustn't smoke.
+It's a secret. You ___ tell anyone!|mustn't/must not/~can't|don't have to,haven't to,not must|Not allowed → mustn't.|No se lo puedes contar a nadie = You mustn't tell.
+You ___ bring food. There's lunch for everyone.|don't have to/do not have to|mustn't,must,haven't|Not necessary (but OK) → don't have to.|No hace falta traer comida = don't have to.
+I ___ remember to call my mom tonight.|must/~have to|mustn't,must to,musts|must = I feel it's important.|Tengo que acordarme = I must remember.
+Students ___ use their phones during the exam.|mustn't/must not/~can't|don't have to,doesn't have to,not must|Not allowed → mustn't.|Prohibido usar el celular = mustn't.
+You ___ come to the meeting if you're busy. It's optional.|don't have to/do not have to|mustn't,must,not have to|Optional → don't have to.|Es opcional = don't have to.
+She ___ be at the airport two hours before her flight.|must/has to|must to,musts,have to|must (same for everyone, no -s).|must es igual para todos.
+You ___ touch that. It's hot!|mustn't/must not/~can't|don't have to,haven't to,not must|Danger / not allowed → mustn't.|¡No lo toques! = You mustn't touch it.
+Tomorrow is a holiday, so we ___ go to work.|don't have to/do not have to|mustn't,haven't,must not to|Not necessary → don't have to.|No tenemos que ir = don't have to.
+`},
+ {n:4, t:"should / shouldn't", sub:"You should rest · You shouldn't eat so late", why:"should + verb = advice, what's a good idea: You should rest. shouldn't = not a good idea: You shouldn't drink so much coffee. Asking for advice: Should I…?", es:"should + verbo = consejo, lo recomendable: Deberías descansar. shouldn't = no es buena idea. Pedir consejo: Should I…?", q:`
+You look tired. You ___ go to bed early.|should|should to,shoulds,must to|Advice → should + verb.|Deberías acostarte temprano = You should go to bed.
+You ___ drink so much coffee. It's bad for you.|shouldn't/should not|don't should,shouldn't to,not should|Not a good idea → shouldn't.|No deberías tomar tanto café = shouldn't.
+___ I bring something to the party?|Should|Do,Must,Am|Asking for advice: Should I…?|¿Debería llevar algo? = Should I bring…?
+I think you ___ talk to your boss about it.|should|should to,shoulds,are should|I think you should… = advice.|Creo que deberías = I think you should.
+He ___ drive. He's had two beers.|shouldn't/should not/~mustn't/~can't|doesn't should,shouldn't to,not should|Not a good idea → shouldn't.|No debería manejar = shouldn't drive.
+What ___ I wear to the interview?|should|am,shoulds,must to|What should I…? = asking for advice.|¿Qué debería ponerme? = What should I wear?
+You ___ watch that movie. It's amazing!|should/~must|shouldn't,should to,are should|Recommendation → should.|Deberías verla = You should watch it.
+We ___ leave now or we'll be late.|should/~must/~have to|shouldn't,should to,are should|Good idea → should.|Deberíamos irnos = We should leave.
+Kids ___ spend so many hours on their phones.|shouldn't/should not|don't should,shouldn't to,not should|Not a good idea → shouldn't.|No deberían = shouldn't.
+"Should I call her?" "Yes, I think you ___."|should|do,are,shall|Short answer: Yes, you should.|Respuesta corta: you should.
+`},
+ {n:5, t:"might, may, could: maybe", sub:"It might rain · I may be late · It could be true", why:"might / may / could + verb = maybe (perhaps it will happen, perhaps it's true): It might rain later. Negative: might not / may not (NOT could not, which means it's impossible).", es:"might / may / could + verbo = quizás: It might rain (puede que llueva). Negativo: might not / may not (could not significa que es imposible).", q:`
+Take an umbrella. It ___ rain later.|might/may/could|mights,might to,will can|Maybe → might + verb.|Puede que llueva = It might rain.
+I ___ be a little late. There's a lot of traffic.|might/may|mights,might to,am might|Maybe → might / may.|Puede que llegue tarde = I might be late.
+She ___ come to the party. She isn't sure.|might not/may not/might/may|mightn't to,doesn't might,not might|Maybe not → might not.|Quizás no venga = She might not come.
+"Where's Juan?" "I don't know. He ___ be at the gym."|might/may/could|must to,mights,might to|A guess → might / may / could.|Quizás está en el gym = He might be at the gym.
+We ___ go to Valparaíso this weekend. We haven't decided.|might/may|might to,mights,are might|Not decided → might.|Quizás vayamos = We might go.
+I ___ need your help tomorrow. I'll let you know.|might/may|might to,mights,am may|Maybe → might.|Puede que necesite = I might need.
+Don't wait for me. I ___ finish late.|might/may/could|might to,mights,may to|Maybe → might.|Puede que termine tarde = I might finish late.
+That ___ be a good idea. Let's think about it.|could/might/may|could to,coulds,can to|Possible → could / might.|Podría ser buena idea = That could be a good idea.
+They ___ have time to visit us. They're very busy. (maybe not)|might not/may not|could not to,mightn't to,don't might|Maybe not → might not / may not.|Quizás no tengan tiempo = might not have.
+It ___ snow in the mountains tonight.|might/may/could|mights,might to,will might|Maybe → might.|Puede que nieve = It might snow.
+`},
+ {n:6, t:"Polite requests and offers", sub:"Could you…? · Can I…? · Would you like…? · Shall I…?", why:"Asking: Can you…? (friendly) / Could you…? (more polite). Asking for permission: Can I…? / Could I…? / May I…? Offering: Would you like…? / Shall I…? / I'll…", es:"Pedir: Can you…? / Could you…? (más amable). Permiso: Can I…? / Could I…? / May I…? Ofrecer: Would you like…? / Shall I…? / I'll…", q:`
+___ you pass me the salt, please? (polite)|Could/~Can/~Would|Should,Must,Shall|Polite request: Could you…?|¿Me pasas la sal? = Could you pass me…?
+___ you like a coffee?|Would|Do,Could,Shall|Offer: Would you like…?|¿Quieres un café? = Would you like a coffee?
+___ I open the window? It's hot in here.|Shall/~Can/~Could/~Should|Would,Do,Am|Offer: Shall I…?|¿Abro la ventana? = Shall I open the window?
+___ I use your bathroom? (polite)|Could/May/~Can|Would,Shall,Should|Permission: Could I / May I…?|¿Puedo usar el baño? = Could I use…?
+"I'm cold." "___ I close the door?"|Shall/~Should/~Can|Would,Must,Do|Offer: Shall I…?|¿Cierro la puerta? = Shall I close the door?
+___ you mind waiting a minute?|Would/~Do|Could,Shall,Are|Would you mind + -ing? (very polite).|¿Te importaría esperar? = Would you mind waiting?
+"The phone is ringing!" "I ___ get it."|'ll/will|would,shall,am|Quick offer → I'll…|¡Yo contesto! = I'll get it.
+___ you help me with my homework, please?|Could/Can/Would|Should,Must,Shall|Request: Could / Can you…?|¿Me ayudas? = Could you help me?
+___ you like to come to dinner on Friday?|Would|Do,Could,Will|Invitation: Would you like to…?|¿Te gustaría venir? = Would you like to come?
+___ we start? Everybody is here.|Shall/~Can/~Should|Would,Do,Are|Suggestion: Shall we…?|¿Empezamos? = Shall we start?
+`},
+ {n:7, t:"Real life mix", sub:"at work, traveling, with friends", why:"can = ability / permission · have to = necessary · don't have to = not necessary · must = strong rule · mustn't = not allowed · should = advice · might = maybe · Could you / Would you like / Shall I = polite.", es:"can = poder · have to = tener que · don't have to = no hace falta · must = obligación fuerte · mustn't = prohibido · should = consejo · might = quizás · Could you / Would you like / Shall I = amable.", q:`
+You ___ bring a passport to fly to Peru. Your Chilean ID is enough.|don't have to/do not have to|mustn't,must,can't to|Not necessary → don't have to.|No hace falta pasaporte = don't have to.
+Passengers ___ leave bags unattended.|mustn't/must not/~can't|don't have to,doesn't have to,not must|Not allowed → mustn't.|Prohibido = mustn't.
+I ___ go to the club tonight. I'm not sure yet.|might/may|might to,mights,must|Maybe → might.|Quizás vaya = I might go.
+You have a bad cough. You ___ see a doctor.|should/~must|should to,shoulds,shouldn't|Advice → should.|Deberías ir al médico = You should see a doctor.
+___ I help you with your bags?|Shall/Can/~Could/~May|Would,Do,Am|Offer: Shall I / Can I…?|¿Te ayudo? = Shall I help you?
+I ___ finish this report by Friday. My boss said so.|have to/must|has to,must to,should to|Necessary (a rule from your boss) → have to.|Tengo que terminar = I have to finish.
+Sorry, I ___ come on Monday. I have a doctor's appointment.|can't/cannot|don't can,not can,mustn't to|Not possible → can't.|No puedo ir = I can't come.
+___ you like some more cake?|Would|Do,Could,Shall|Offer: Would you like…?|¿Quieres más torta? = Would you like…?
+She ___ work on weekends. She has the weekends free.|doesn't have to/does not have to|mustn't,don't have to,hasn't to|Not necessary → doesn't have to.|No tiene que trabajar = doesn't have to.
+We ___ forget Laura's birthday!|mustn't/must not|don't have to,shouldn't to,not must|Very important not to → mustn't.|¡No nos olvidemos! = We mustn't forget.
+`},
+ {n:8, adv:true, t:"Advanced: must be, can't be, should have", sub:"She must be tired · That can't be true · You should have told me", why:"B1–B2 guesses: must be = I'm almost sure it's true (She must be tired). can't be = I'm sure it's not true (That can't be Juan, he's in Spain). might be = maybe. About the past: should have + participle = a regret or criticism (You should have told me); must have / can't have / might have + participle = guesses about the past.", es:"B1–B2 suposiciones: must be = seguro que sí (Debe estar cansada). can't be = seguro que no (No puede ser Juan). might be = quizás. Pasado: should have + participio = debiste (You should have told me); must have / can't have / might have + participio = suposiciones sobre el pasado.", q:`
+She's been working for 12 hours. She ___ be exhausted.|must|can't,should,mustn't|Almost sure it's true → must be.|Debe estar agotada = She must be exhausted.
+That ___ be Juan. He's in Spain this week.|can't/cannot|mustn't,shouldn't,don't|Sure it's not true → can't be.|No puede ser Juan = That can't be Juan.
+"Whose phone is this?" "It ___ be Ana's. She has a red one."|might/could/may/must|can't,can to,mustn't|A guess → might / could (or must if you're sure).|Puede ser de Ana = It might be Ana's.
+You ___ told me! I would have helped. (tell)|should have|should,must have,should had|Regret / criticism → should have + participle.|Me lo hubieras dicho = You should have told me.
+I ___ my keys at the office. They're not in my bag. (leave)|must have left/~might have left/~have left/~left|must leave,must had left,should leave|Almost sure about the past → must have + participle.|Debo haberlas dejado = I must have left them.
+He ___ the email. He never answered. (not get)|can't have got/can't have gotten/might not have got/might not have gotten/~didn't get|mustn't have got,can't get,shouldn't got|Sure it didn't happen → can't have + participle.|No puede haberlo recibido = He can't have got it.
+I ___ studied more for the exam. I failed. (should)|should have|should,must have,should had|Regret → should have + participle.|Debí haber estudiado más = I should have studied more.
+They're not answering. They ___ asleep. (might)|might be/may be/could be/must be|might are,mights be,can be|A guess now → might be.|Quizás están durmiendo = They might be asleep.
+You ___ worried. Everything went fine. (need)|didn't need to be/needn't have been/~didn't have to be|mustn't be,shouldn't been,needn't be|Not necessary (in the past) → didn't need to / needn't have.|No tenías que preocuparte = You didn't need to be worried.
+It ___ been easy for you to move to another country. (can't)|can't have|can't,mustn't have,can't had|Sure it wasn't easy → can't have been.|No puede haber sido fácil = It can't have been easy.
+`}
+];
+MOD_STAGES.forEach(st=>{
+  st.items=st.q.trim().split("\n").filter(l=>l.trim()).map((l,i)=>{ const p=l.split("|").map(x=>x.trim()); return {id:"mod"+st.n+"-"+i, st:st.n, q:p[0], a:p[1].split("/").map(x=>x.trim()), o:(p[2]||"").split(",").map(x=>x.trim()).filter(Boolean), why:p[3]||st.why, es:p[4]||st.es}; });
+  delete st.q;
+});
+const MOD_TEST=`
+She ___ play the piano. (ability)|can|can + verb.
+You ___ pay. It's free.|don't have to/do not have to|Not necessary → don't have to.
+You ___ smoke here. It's not allowed.|mustn't/must not/can't/cannot|Not allowed → mustn't.
+I ___ work late yesterday.|had to|Past of have to → had to.
+You look sick. You ___ stay home.|should|Advice → should.
+It ___ rain this afternoon. Take an umbrella.|might/may/could|Maybe → might.
+___ you like a glass of water?|Would|Offer: Would you like…?
+___ you open the door for me, please?|Could/Can/Would|Request: Could you…?
+He ___ wear a tie at work. It's casual.|doesn't have to/does not have to|Not necessary → doesn't have to.
+Does she ___ work on Sundays?|have to|Does she have to…?
+`.trim().split("\n").map((l,i)=>{ const p=l.split("|").map(x=>x.trim()); return {id:"modt-"+i, st:0, q:p[0], a:p[1].split("/").map(x=>x.trim()), o:[], why:p[2], es:""}; });
+
+/* ---------- Comparatives and superlatives question bank (A2–B1) · Noa, Dec 20 2026 (CEFR review: core A2) ----------
+   same format as the other banks: sentence with ___ (hint) | right answer(s) / ... | 3 wrong options | why | Spanish hint
+   ~ = also correct English, but not the form this stage practices (never marked wrong) */
+const CMP_STAGES=[
+ {n:1, t:"-er or more?", sub:"taller · cheaper · more expensive · more interesting", why:"Short adjectives (one syllable) + -er: tall → taller, cheap → cheaper. Long adjectives (two or more syllables, except -y): more + adjective: more expensive, more interesting. Never both: not \"more taller\".", es:"Adjetivos cortos (una sílaba) + -er: tall → taller. Largos: more + adjetivo: more expensive. Nunca los dos juntos: no “more taller”.", q:`
+My brother is ___ than me. (tall)|taller|more tall,more taller,tallest|Short adjective → -er.|Más alto = taller.
+Santiago is ___ than Valdivia. (big)|bigger|more big,biger,more bigger|Short → -er (big → bigger).|Más grande = bigger.
+This phone is ___ than that one. (expensive)|more expensive|expensiver,most expensive,more expensiver|Long adjective → more + adjective.|Más caro = more expensive.
+English is ___ than Japanese for me. (easy)|easier|more easy,easyer,more easier|-y → -ier.|Más fácil = easier.
+The book was ___ than the movie. (interesting)|more interesting|interestinger,most interesting,more interestinger|Long → more.|Más interesante = more interesting.
+Today is ___ than yesterday. (cold)|colder|more cold,coldest,more colder|Short → -er.|Más frío = colder.
+The bus is ___ than the metro. (slow)|slower|more slow,slowest,more slower|Short → -er.|Más lento = slower.
+This exercise is ___ than the last one. (difficult)|more difficult|difficulter,most difficult,more difficulter|Long → more.|Más difícil = more difficult.
+My new apartment is ___ than my old one. (quiet)|quieter/~more quiet|quietest,quieer,more quieter|quiet → quieter.|Más tranquilo = quieter.
+Learning online is ___ for me. (comfortable)|more comfortable|comfortabler,most comfortable,more comfortabler|Long → more.|Más cómodo = more comfortable.
+`},
+ {n:2, t:"Spelling and the irregular ones", sub:"bigger · happier · better · worse · further", why:"One vowel + one consonant: double it (big → bigger, hot → hotter). -y → -ier (happy → happier). Silent -e → just -r (nice → nicer). Irregular: good → better, bad → worse, far → further / farther.", es:"Vocal + consonante: se dobla (big → bigger). -y → -ier (happy → happier). -e → -r (nice → nicer). Irregulares: good → better, bad → worse, far → further.", q:`
+Your English is getting ___! (good)|better|gooder,more good,best|good → better (irregular).|Mejor = better.
+The traffic is ___ today than yesterday. (bad)|worse|badder,more bad,worst|bad → worse (irregular).|Peor = worse.
+It's ___ in the north of Chile. (hot)|hotter|hoter,more hot,hottest|hot → hotter (double t).|Más caluroso = hotter.
+I'm ___ now than last year. (happy)|happier|happyer,more happy,happiest|-y → -ier.|Más feliz = happier.
+Puerto Montt is ___ from here than Concepción. (far)|further/farther|farer,more far,furthest|far → further / farther.|Más lejos = further.
+This café is ___ than the one next door. (nice)|nicer|nicier,more nice,nicest|-e → just add -r.|Más bonito = nicer.
+My cat is ___ than my dog. (fat)|fatter|fater,more fat,fattest|fat → fatter (double t).|Más gordo = fatter.
+Ana is ___ than her sister. (funny)|funnier|funnyer,more funny,funniest|-y → -ier.|Más divertida = funnier.
+I feel ___ today. Thanks for asking! (good)|better|gooder,more good,well|good → better.|Me siento mejor = I feel better.
+The weather is getting ___. Bring a coat. (bad)|worse|badder,worst,more bad|bad → worse.|Empeora = gets worse.
+`},
+ {n:3, t:"than, as … as, not as … as", sub:"taller than me · as tall as you · not as expensive as", why:"Comparing two things: comparative + than (bigger than). The same: as + adjective + as (as tall as). Less: not as + adjective + as (not as expensive as). After than / as, use me, him, her… in conversation: taller than me.", es:"Comparar: comparativo + than (bigger than). Igual: as + adjetivo + as (tan alto como). Menos: not as + adjetivo + as (no tan caro como).", q:`
+My sister is taller ___ me.|than|that,as,then|comparative + than.|Más alta que = taller than.
+I'm as tall ___ my dad.|as|than,like,that|as … as = the same.|Tan alto como = as tall as.
+This hotel isn't ___ expensive as the other one.|as|so than,more,than|not as … as.|No tan caro como = not as expensive as.
+Pizza is cheaper ___ sushi here.|than|that,as,then|cheaper than.|Más barato que = cheaper than.
+She's ___ old as me. We were born the same year.|as|so,than,more|as old as.|Tiene la misma edad = as old as.
+Your phone is newer than ___. (mi teléfono)|mine/~my phone|my,me,I|Phone vs phone → than mine.|Que el mío = than mine.
+Today isn't as hot ___ yesterday.|as|than,like,that|not as … as.|No tan caluroso como = not as hot as.
+He runs faster ___ I do.|than|that,as,then|faster than.|Más rápido que = faster than.
+The movie wasn't as good ___ the book.|as|than,like,that|not as good as.|No tan buena como = not as good as.
+My English is ___ than it was a year ago. (good)|better|best,more good,gooder|good → better than.|Mejor que = better than.
+`},
+ {n:4, t:"Superlatives: the biggest, the most…", sub:"the tallest · the most expensive · the best", why:"The superlative compares one thing with the whole group: the + -est (the tallest) or the most + long adjective (the most expensive). Irregular: the best, the worst, the furthest. Often with in or of: the best in Chile, the happiest day of my life.", es:"El superlativo compara con todo el grupo: the + -est (the tallest) o the most + adjetivo largo (the most expensive). Irregulares: the best, the worst. Con in / of: the best in Chile.", q:`
+Mount Everest is the ___ mountain in the world. (high)|highest|higher,most high,more highest|the + -est.|La más alta = the highest.
+This is the ___ restaurant in town. (expensive)|most expensive|expensivest,more expensive,mostest expensive|Long → the most.|El más caro = the most expensive.
+She's the ___ teacher I've ever had. (good)|best|goodest,better,most good|good → the best.|La mejor = the best.
+That was the ___ day of my life! (happy)|happiest|happyest,most happy,happier|-y → -iest.|El más feliz = the happiest.
+It's the ___ movie I've ever seen. (bad)|worst|baddest,worse,most bad|bad → the worst.|La peor = the worst.
+Who's the ___ person in your family? (old)|oldest/~eldest|older,most old,oldes|the oldest.|El mayor = the oldest.
+This is the ___ question in the exam. (difficult)|most difficult|difficultest,more difficult,difficulter|Long → the most.|La más difícil = the most difficult.
+Antofagasta is one of the ___ cities in Chile. (dry)|driest|dryest,most dry,drier|-y → -iest.|Una de las más secas = one of the driest.
+He's the ___ person in the office. (funny)|funniest|funnyest,most funny,funnier|-y → -iest.|El más divertido = the funniest.
+It's the ___ beach I know. (beautiful)|most beautiful|beautifulest,more beautiful,beautifullest|Long → the most.|La más linda = the most beautiful.
+`},
+ {n:5, t:"How much bigger?", sub:"much bigger · a bit cheaper · one of the best · in / of", why:"To say how big the difference is: much / a lot / far + comparative (much bigger), a bit / a little + comparative (a bit cheaper). After a superlative: in + a place or group (the best in Chile), of + a period or number (the best day of my life, the best of the three).", es:"Para decir cuánta diferencia: much / a lot + comparativo (mucho más grande), a bit + comparativo (un poco más barato). Después del superlativo: in + lugar (in Chile), of + periodo / grupo (of my life).", q:`
+The new phone is ___ better than the old one. (mucho)|much/a lot/far|very,more,most|much / a lot + comparative.|Mucho mejor = much better.
+This jacket is ___ cheaper. Let's buy it. (un poco)|a bit/a little/slightly|very,a few,little bit|a bit / a little + comparative.|Un poco más barato = a bit cheaper.
+It's the best pizza ___ Santiago.|in|of,on,at|Superlative + in + a place.|La mejor de Santiago = the best in Santiago.
+That was the worst day ___ my life.|of|in,on,from|Superlative + of + a period.|El peor día de mi vida = of my life.
+She's ___ of the best students in the class.|one|the one,a,some|one of the best + plural.|Una de las mejores = one of the best.
+He's much ___ than his brother. (tall)|taller|tall,more tall,tallest|much + comparative.|Mucho más alto = much taller.
+My commute is ___ longer now that I moved. (a lot)|a lot/much/far/~lots|very,many,more|a lot + comparative.|Mucho más largo = a lot longer.
+It's one of the most beautiful ___ in the world.|places|place,place's,placed|one of the + plural noun.|Uno de los lugares = one of the places.
+He's the youngest ___ the three brothers.|of|in,from,between|of + a number / group.|El menor de los tres = of the three.
+The test was ___ easier than I expected. (mucho)|much/a lot/far|very,so,too|much + comparative (not very).|Mucho más fácil = much easier.
+`},
+ {n:6, t:"Real life mix", sub:"shopping, travel, talking about people", why:"Short → -er / the -est · long → more / the most · good → better / the best · bad → worse / the worst · comparative + than · as … as · much / a bit + comparative.", es:"Corto → -er / the -est · largo → more / the most · good → better / the best · bad → worse / the worst · + than · as … as · much / a bit.", q:`
+Which is ___, the metro or the bus? (fast)|faster|fastest,more fast,fastter|Two things → comparative.|Más rápido = faster.
+Which is the ___ way to get to the airport? (cheap)|cheapest|cheaper,most cheap,more cheapest|The whole group → superlative.|La más barata = the cheapest.
+This laptop is good, but that one is even ___. (good)|better|best,gooder,more good|even + comparative.|Aún mejor = even better.
+I'm not as organized ___ my sister.|as|than,like,that|not as … as.|No tan ordenado como = not as … as.
+Laura is the ___ person in the club. (friendly)|friendliest/most friendly|friendlier,friendlyest,more friendly|friendly → friendliest (or most friendly).|La más simpática = the friendliest.
+My new job is ___ stressful than my old one. (less = menos)|less|least,fewer,lower|less + adjective = menos.|Menos estresante = less stressful.
+Your idea is ___ than mine. (interesting)|more interesting|interestinger,most interesting,interestinger than|Long → more.|Más interesante = more interesting.
+This winter is ___ than last winter. (cold)|colder|more cold,coldest,coldder|Short → -er.|Más frío = colder.
+It's the ___ hotel we've ever stayed in. (comfortable)|most comfortable|comfortablest,more comfortable,comfortabler|Long → the most.|El más cómodo = the most comfortable.
+Prices are ___ than last year. (high)|higher|more high,highest,highier|Short → -er.|Más altos = higher.
+`},
+ {n:7, adv:true, t:"Advanced: the more…, the better · bigger and bigger", sub:"The more you practice, the better you get · It's getting colder and colder", why:"B1–B2: the + comparative…, the + comparative = when one thing changes, the other changes too (The more you practice, the better you get). comparative + and + comparative = it keeps changing (colder and colder, more and more expensive). by far + superlative = clearly the most (by far the best). as … as possible.", es:"B1–B2: the more…, the better = mientras más…, mejor. colder and colder = cada vez más frío. by far the best = por lejos el mejor. as soon as possible = lo antes posible.", q:`
+The more you practice, ___ you get.|the better|better,the best,more better|the + comparative…, the + comparative.|Mientras más practicas, mejor = the better.
+It's getting ___. Winter is here. (colder / colder)|colder and colder|more and more cold,coldest and coldest,more colder|comparative + and + comparative.|Cada vez más frío = colder and colder.
+Rent in Santiago is getting ___. (more / expensive)|more and more expensive|expensiver and expensiver,more expensive and expensive,most and most expensive|Long → more and more + adjective.|Cada vez más caro = more and more expensive.
+She's ___ the best player on the team. (por lejos)|by far|very,far from,much more|by far + superlative.|Por lejos la mejor = by far the best.
+Please answer as soon ___ possible.|as|than,like,that|as … as possible.|Lo antes posible = as soon as possible.
+The ___ I sleep, the more tired I feel! (less)|less|least,fewer,lesser|the less…, the more…|Mientras menos duermo = the less I sleep.
+The sooner we leave, ___ traffic we'll find. (less)|the less|less,the least,the fewer|the sooner…, the less…|Mientras antes, menos tráfico = the less traffic.
+This is the ___ expensive option. (least)|least|less,lowest,fewest|the least + adjective = the opposite of the most.|La opción menos cara = the least expensive.
+Her English is getting ___. (better / better)|better and better|more and more good,best and best,gooder and gooder|good → better and better.|Cada vez mejor = better and better.
+He's ___ taller than his dad now. (mucho)|much/a lot/far|very,many,more|much + comparative.|Mucho más alto = much taller.
+`}
+];
+CMP_STAGES.forEach(st=>{
+  st.items=st.q.trim().split("\n").filter(l=>l.trim()).map((l,i)=>{ const p=l.split("|").map(x=>x.trim()); return {id:"cmp"+st.n+"-"+i, st:st.n, q:p[0], a:p[1].split("/").map(x=>x.trim()), o:(p[2]||"").split(",").map(x=>x.trim()).filter(Boolean), why:p[3]||st.why, es:p[4]||st.es}; });
+  delete st.q;
+});
+const CMP_TEST=`
+My brother is ___ than me. (old)|older|Short → -er.
+This bag is ___ than that one. (expensive)|more expensive|Long → more.
+Your English is getting ___. (good)|better|good → better.
+The traffic is ___ today. (bad)|worse|bad → worse.
+She's the ___ in the class. (tall)|tallest|the + -est.
+It's the ___ restaurant in town. (good)|best|good → the best.
+I'm as tall ___ you.|as|as … as.
+It's ___ than yesterday. (hot)|hotter|hot → hotter.
+That was the happiest day ___ my life.|of|of + a period.
+This is much ___ than I thought. (easy)|easier|-y → -ier.
+`.trim().split("\n").map((l,i)=>{ const p=l.split("|").map(x=>x.trim()); return {id:"cmpt-"+i, st:0, q:p[0], a:p[1].split("/").map(x=>x.trim()), o:[], why:p[2], es:""}; });
+
+/* ---------- Quantity question bank: some/any, much/many, a few/a little (A1–B1) · Noa, Dec 20 2026 (CEFR review: core A1–A2) ----------
+   same format as the other banks: sentence with ___ (hint) | right answer(s) / ... | 3 wrong options | why | Spanish hint
+   ~ = also correct English, but not the form this stage practices (never marked wrong) */
+const QTY_STAGES=[
+ {n:1, t:"Can you count it?", sub:"an apple, two apples · water, money, advice", why:"Countable nouns have a plural (a chair, two chairs). Uncountable nouns don't: water, money, time, advice, information, furniture, news, homework, luggage. No a/an and no -s with them: some advice (not an advice, not advices).", es:"Contables: tienen plural (a chair, two chairs). Incontables: no tienen plural: water, money, advice, information, furniture, news, homework, luggage. Sin a/an y sin -s: some advice (no “an advice”, no “advices”).", q:`
+Can I give you some ___? (consejo)|advice|advices,an advice,advises|advice is uncountable (no -s, no an).|Un consejo = some advice / a piece of advice.
+We need more ___ for the new apartment. (muebles)|furniture|furnitures,a furniture,furnitur|furniture is uncountable.|Muebles = furniture (sin -s).
+I have a lot of ___ today. (tareas del colegio)|homework|homeworks,a homework,home works|homework is uncountable.|Tareas = homework (sin -s).
+Do you have any ___ about the course? (información)|information|informations,an information,informes|information is uncountable.|Información = information (sin -s).
+I bought three ___ at the market. (manzanas)|apples|apple,an apples,apple's|apple is countable → apples.|Manzanas = apples.
+The ___ is good today: we won! (noticias)|news|new,a news,newses|news is uncountable and takes is.|Las noticias = the news (singular).
+How much ___ do you have? (equipaje)|luggage/baggage|luggages,a luggage,baggages|luggage is uncountable.|Equipaje = luggage.
+I don't have ___ time right now.|much/~any|many,a,few|time (uncountable) → much.|No tengo mucho tiempo = much time.
+She has two ___. (hijos)|children/kids|childs,child,childrens|child → children (irregular plural).|Hijos = children.
+There's ___ water in the fridge.|some|a,an,many|water (uncountable) → some.|Hay agua = some water.
+`},
+ {n:2, t:"some or any?", sub:"I have some · Do you have any? · I don't have any", why:"some in positive sentences (I have some ideas) and in offers and requests (Would you like some tea? Can I have some water?). any in negatives (I don't have any money) and most questions (Do you have any questions?).", es:"some en positivo (I have some ideas) y al ofrecer o pedir (Would you like some tea?). any en negativo (I don't have any money) y en preguntas (Do you have any questions?).", q:`
+I have ___ good news!|some|any,a,many|Positive → some.|Tengo buenas noticias = I have some good news.
+Do you have ___ questions?|any/~some|a,many of,much|Question → any.|¿Tienen preguntas? = any questions?
+I don't have ___ money with me.|any|some,no,a|Negative → any.|No tengo plata = I don't have any money.
+Would you like ___ coffee?|some|any,a,many|Offer → some.|¿Quieres café? = some coffee?
+There aren't ___ chairs in the room.|any|some,no,a|Negative → any.|No hay sillas = There aren't any chairs.
+Can I have ___ water, please?|some|any,a,many|Request → some.|¿Me das agua? = some water?
+We need ___ eggs for the cake.|some|any,a,much|Positive → some.|Necesitamos huevos = some eggs.
+Is there ___ milk left?|any/~some|a,many,few|Question → any.|¿Queda leche? = any milk?
+She didn't buy ___ bread.|any|some,a,no|Negative → any.|No compró pan = any bread.
+I made ___ new friends at the club.|some|any,a,much|Positive → some.|Hice amigos nuevos = some new friends.
+`},
+ {n:3, t:"much, many, a lot of", sub:"many people · much time · a lot of everything", why:"many + plural countable (many people). much + uncountable (much time), mostly in negatives and questions. a lot of (lots of) works with both, especially in positive sentences: a lot of people, a lot of money.", es:"many + contable plural (many people). much + incontable (much time), sobre todo en negativo y preguntas. a lot of sirve para los dos, sobre todo en positivo.", q:`
+There were ___ people at the party. (positive)|a lot of/lots of/~many|much,a lot,many of|Positive → a lot of.|Había mucha gente = a lot of people.
+I don't have ___ time.|much/a lot of|many,a lot,lot of|time (uncountable), negative → much.|No tengo mucho tiempo = much time.
+Are there ___ students in your class?|many/a lot of|much,a lot,lots|students (countable) → many.|¿Hay muchos estudiantes? = many students?
+She drinks ___ coffee. (positive)|a lot of/lots of|many,much of,a lot|Positive → a lot of.|Toma mucho café = a lot of coffee.
+We didn't see ___ animals at the zoo.|many/a lot of|much,a lot,lot of|animals (countable) → many.|No vimos muchos animales = many animals.
+Is there ___ traffic today?|much/a lot of|many,a lot,lots|traffic (uncountable) → much.|¿Hay mucho tráfico? = much traffic?
+I have ___ friends in Valparaíso.|a lot of/lots of/many|much,a lot,many of|friends → a lot of / many.|Tengo muchos amigos = a lot of friends.
+He doesn't earn ___ money.|much/a lot of|many,a lot,lot of|money (uncountable) → much.|No gana mucha plata = much money.
+There aren't ___ good restaurants near here.|many/a lot of|much,a lot,lots|restaurants → many.|No hay muchos = many.
+Thanks ___! (muchas gracias)|a lot/very much/so much|lot,a lot of,many|Thanks a lot / Thank you very much.|Muchas gracias = thanks a lot.
+`},
+ {n:4, t:"How much? How many?", sub:"How many people? · How much money? · How much is it?", why:"How many + plural countable (How many people?). How much + uncountable (How much water?). How much is it? / How much does it cost? = the price.", es:"How many + contable plural (¿cuántas personas?). How much + incontable (¿cuánta agua?). How much is it? = ¿cuánto cuesta?", q:`
+How ___ brothers and sisters do you have?|many|much,lot,more|brothers (countable) → many.|¿Cuántos hermanos? = How many…?
+How ___ sugar do you want in your coffee?|much|many,lot,lots|sugar (uncountable) → much.|¿Cuánta azúcar? = How much sugar?
+How ___ is this shirt?|much|many,cost,price|Price → How much is it?|¿Cuánto cuesta? = How much is it?
+How ___ hours do you work a day?|many|much,long,lot|hours → many.|¿Cuántas horas? = How many hours?
+How ___ time do we have?|much|many,long of,lot|time → much.|¿Cuánto tiempo? = How much time?
+How ___ people came to the class?|many|much,lot,more of|people (plural) → many.|¿Cuánta gente? = How many people?
+How much ___ the tickets cost?|do|does,are,is|tickets (plural) → do.|¿Cuánto cuestan? = How much do they cost?
+How ___ money did you spend?|much|many,lot,lots|money → much.|¿Cuánta plata? = How much money?
+How ___ languages do you speak?|many|much,lot,more|languages → many.|¿Cuántos idiomas? = How many languages?
+How ___ luggage can I take on the plane?|much|many,lot,lots|luggage (uncountable) → much.|¿Cuánto equipaje? = How much luggage?
+`},
+ {n:5, t:"a few, a little", sub:"a few friends · a little time", why:"a few + plural countable = some, a small number (a few friends). a little + uncountable = some, a small amount (a little time). Both sound positive: enough.", es:"a few + contable plural = algunos, unos pocos (a few friends). a little + incontable = un poco (a little time). Los dos suenan positivos.", q:`
+I have ___ friends in Peru.|a few|a little,few of,a bit|friends (countable) → a few.|Unos pocos amigos = a few friends.
+Can I have ___ milk in my tea?|a little/a bit of/some|a few,few,little of|milk (uncountable) → a little.|Un poco de leche = a little milk.
+We stayed in Cusco for ___ days.|a few|a little,few of,a bit|days → a few.|Unos días = a few days.
+I speak ___ French.|a little/a bit of|a few,few,little of|French (uncountable) → a little.|Hablo un poco de francés = a little French.
+There are ___ cookies left. Do you want one?|a few|a little,a bit,little|cookies → a few.|Quedan unas galletas = a few cookies.
+I need ___ help with this.|a little/a bit of/some|a few,few,a bit|help (uncountable) → a little.|Necesito un poco de ayuda = a little help.
+She made ___ mistakes, but it was great.|a few|a little,a bit,little|mistakes → a few.|Unos errores = a few mistakes.
+Add ___ salt.|a little/a bit of/some|a few,few,a couple|salt → a little.|Un poco de sal = a little salt.
+I'll be ready in ___ minutes.|a few|a little,a bit,few of|minutes → a few.|En unos minutos = in a few minutes.
+We have ___ time before the class starts.|a little/a bit of/some|a few,few,a couple|time → a little.|Tenemos un poco de tiempo = a little time.
+`},
+ {n:6, t:"too much, too many, enough", sub:"too much sugar · too many people · enough chairs · old enough", why:"too much + uncountable / too many + countable = more than you want (too much sugar, too many people). enough + noun = the right amount (enough chairs). adjective + enough (old enough). not enough = less than you need.", es:"too much + incontable / too many + contable = demasiado (too much sugar, too many people). enough + sustantivo = suficiente (enough chairs). adjetivo + enough (old enough).", q:`
+There were ___ people. We couldn't move!|too many|too much,too,enough|people → too many.|Demasiada gente = too many people.
+This coffee has ___ sugar.|too much|too many,too,enough of|sugar → too much.|Demasiada azúcar = too much sugar.
+We don't have ___ chairs for everyone.|enough|too,many enough,too much|enough + noun.|No hay suficientes sillas = enough chairs.
+He isn't old ___ to drive.|enough|too,enough old,much|adjective + enough.|No tiene edad suficiente = old enough.
+I spend ___ time on my phone.|too much|too many,too,enough of|time → too much.|Demasiado tiempo = too much time.
+You've made ___ mistakes. Check it again.|too many|too much,too,enough of|mistakes → too many.|Demasiados errores = too many mistakes.
+Is there ___ food for everyone?|enough|too,enough of,many|enough + noun.|¿Alcanza la comida? = enough food?
+It's ___ hot to go running.|too|too much,too many,enough|too + adjective.|Hace demasiado calor = too hot.
+Do you have ___ money for the ticket?|enough|too,enough of,much enough|enough + noun.|¿Tienes suficiente plata? = enough money?
+There are ___ cars in Santiago.|too many|too much,too,enough of|cars → too many.|Demasiados autos = too many cars.
+`},
+ {n:7, t:"Real life mix", sub:"shopping, cooking, at work", why:"some (positive, offers) / any (negative, questions) · many + plural / much + uncountable / a lot of (both) · a few + plural / a little + uncountable · too much / too many / enough.", es:"some / any · many / much / a lot of · a few / a little · too much / too many / enough.", q:`
+Do we need ___ eggs?|any/~some|a,much,a little|Question → any.|¿Necesitamos huevos? = any eggs?
+I don't have ___ experience with Excel.|much/a lot of/any|many,a few,a lot|experience (uncountable) → much.|No tengo mucha experiencia = much experience.
+How ___ do you charge per class?|much|many,cost,lot|Price → How much?|¿Cuánto cobras? = How much?
+There's ___ cheese left. Just a small piece.|a little/a bit of/some|a few,few,many|cheese → a little.|Queda un poco de queso = a little cheese.
+I had ___ emails to answer this morning. Like 80!|a lot of/lots of/so many/too many|much,a little,a lot|emails → a lot of.|Muchos correos = a lot of emails.
+Can you give me ___ information about the course?|some/more/~any|any of,an,a few|Request → some.|¿Me das información? = some information?
+We have ___ minutes before the meeting.|a few|a little,a bit,few of|minutes → a few.|Unos minutos = a few minutes.
+I can't sleep. I drank ___ coffee.|too much|too many,too,enough|coffee → too much.|Tomé demasiado café = too much coffee.
+How ___ students are in the group?|many|much,lot,more of|students → many.|¿Cuántos estudiantes? = How many students?
+There isn't ___ space in my suitcase.|enough/much/any|too many,a few,many|space (uncountable) → enough / much.|No hay suficiente espacio = enough space.
+`},
+ {n:8, adv:true, t:"Advanced: few vs a few, plenty, none", sub:"a few vs few · plenty of · none · hardly any", why:"B1–B2: few / little (without a) = not enough, a negative idea (Few people came = almost nobody). a few / a little = some, positive. plenty of = more than enough. none (of) = not one, not any. hardly any = almost none.", es:"B1–B2: few / little (sin a) = poco, casi nada (idea negativa). a few / a little = algunos, positivo. plenty of = de sobra. none = ninguno. hardly any = casi nada.", q:`
+Sadly, ___ people came to the event. It was almost empty.|few/very few|a few,a little,little|few (no a) = almost nobody.|Vino poca gente = few people.
+Don't worry, we have ___ time. The train leaves at 9. (de sobra)|plenty of/lots of/a lot of|plenty,many,few|plenty of = more than enough.|Tiempo de sobra = plenty of time.
+I invited ten friends, but ___ of them came.|none|no,any,nothing|none of = not one of them.|Ninguno vino = none of them came.
+There's ___ milk left. We need to buy more. (casi nada)|hardly any|hardly some,any hardly,no any|hardly any = almost none.|Casi no queda leche = hardly any milk.
+He has ___ patience with slow internet.|little/very little|a little,few,a few|little (no a) = not much (negative).|Tiene poca paciencia = little patience.
+I have ___ good friends, and they're always there for me.|a few|few,a little,little|a few = some (positive).|Tengo algunos buenos amigos = a few.
+___ of the students passed the exam. It was very hard.|Few/Very few/None/Hardly any|A little,Little,No|Few = almost no one.|Pocos aprobaron = Few of the students.
+"How much money do you have?" "___. I spent it all."|None/Nothing/~Zero|No,Any,Not|None = not any.|Nada = None.
+There are ___ of chairs. Sit wherever you want.|plenty/lots|plenty of,many,much|There are plenty (of chairs).|Hay sillas de sobra = plenty of chairs.
+I have ___ idea what he's talking about. (ninguna)|no|none,any,not|no + noun = not any.|No tengo idea = I have no idea.
+`}
+];
+QTY_STAGES.forEach(st=>{
+  st.items=st.q.trim().split("\n").filter(l=>l.trim()).map((l,i)=>{ const p=l.split("|").map(x=>x.trim()); return {id:"qty"+st.n+"-"+i, st:st.n, q:p[0], a:p[1].split("/").map(x=>x.trim()), o:(p[2]||"").split(",").map(x=>x.trim()).filter(Boolean), why:p[3]||st.why, es:p[4]||st.es}; });
+  delete st.q;
+});
+const QTY_TEST=`
+Can I give you some ___? (consejo)|advice|advice is uncountable.
+I don't have ___ money.|any|Negative → any.
+Would you like ___ tea?|some|Offer → some.
+How ___ people were there?|many|people → many.
+How ___ water do you drink a day?|much|water → much.
+I have ___ friends in Lima.|a few|friends → a few.
+Can I have ___ sugar?|a little/some|sugar → a little.
+There are ___ cars here.|too many|cars → too many.
+We don't have ___ chairs.|enough|enough + noun.
+There were ___ people at the concert. (positive)|a lot of/lots of|Positive → a lot of.
+`.trim().split("\n").map((l,i)=>{ const p=l.split("|").map(x=>x.trim()); return {id:"qtyt-"+i, st:0, q:p[0], a:p[1].split("/").map(x=>x.trim()), o:[], why:p[2], es:""}; });
+
+/* ---------- Past perfect and storytelling tenses question bank (B1) · Noa, Dec 20 2026 (CEFR review: core B1 narrative tenses) ----------
+   same format as the other banks: sentence with ___ (hint) | right answer(s) / ... | 3 wrong options | why | Spanish hint
+   ~ = also correct English, but not the form this stage practices (never marked wrong) */
+const PF_STAGES=[
+ {n:1, t:"had + participle", sub:"I had eaten · she'd left · they had already gone", why:"Past perfect = had + past participle (eaten, gone, seen, finished). The same for everyone: I had, she had, they had. Short form: I'd, she'd, they'd.", es:"Past perfect = had + participio (eaten, gone, seen). Igual para todos. Forma corta: I'd, she'd. Es el “había comido” del español.", q:`
+When I got home, my family ___ dinner. (eat)|had eaten/'d eaten/had already eaten|had ate,have eaten,has eaten|had + participle (eat → eaten).|Ya habían comido = had eaten.
+She ___ the house when I called. (leave)|had left/'d left/had already left|had leaved,has left,had leave|leave → left.|Ya había salido = had left.
+I ___ that movie before, so I knew the ending. (see)|had seen/'d seen|had saw,have seen,had see|see → seen.|Ya la había visto = had seen.
+They ___ to Chile before 2020. (never · be)|had never been|had never be,have never been,had never was|be → been.|Nunca habían estado = had never been.
+By 9 a.m. he ___ three cups of coffee. (drink)|had drunk/'d drunk/~had had|had drank,has drunk,had drink|drink → drunk.|Ya se había tomado = had drunk.
+We ___ for two hours when the bus finally came. (wait)|had waited/'d waited/~had been waiting|had wait,have waited,had waiting|Regular verb → had + -ed.|Habíamos esperado = had waited.
+I was nervous because I ___ in English before. (never · speak)|had never spoken/'d never spoken|had never spoke,have never spoken,had never speak|speak → spoken.|Nunca había hablado = had never spoken.
+The class ___ when we arrived. (already · start)|had already started/'d already started|had already start,has already started,had already starting|had + already + participle.|Ya había empezado = had already started.
+She was happy because she ___ the exam. (pass)|had passed/'d passed|had pass,has passed,had passing|had + -ed.|Había aprobado = had passed.
+He ___ his keys, so he couldn't get in. (lose)|had lost/'d lost|had losed,has lost,had lose|lose → lost.|Había perdido = had lost.
+`},
+ {n:2, t:"Which happened first?", sub:"When I arrived, the class had started · When I arrived, the class started", why:"Past perfect = the action that happened BEFORE another past action. Compare: When I arrived, the class started (I arrived, then it started). When I arrived, the class had started (it started first, then I arrived — I was late).", es:"Past perfect = lo que pasó ANTES de otra acción pasada. When I arrived, the class started (llegué y empezó). When I arrived, the class had started (ya había empezado: llegué tarde).", q:`
+I got to the station at 8:05, but the train ___ at 8:00. (leave, first)|had left/'d left/had already left|left,has left,was leaving|It left before I arrived → had left.|Ya había partido = had left.
+When the guests arrived, we ___ dinner. They helped us cook! (start, after they arrived)|started|had started,have started,start|They arrived, then we started → past simple.|Llegaron y empezamos = started.
+She didn't come to the movie because she ___ it already. (see)|had seen/'d seen/~saw|had saw,has seen,was seeing|She saw it before → had seen.|Ya la había visto = had seen.
+I ___ my homework, so I went out with my friends. (finish)|had finished/'d finished/~finished|have finished,was finishing,has finished|First the homework → had finished.|Había terminado = had finished.
+When I opened the fridge, I realized someone ___ my yogurt! (eat)|had eaten/'d eaten/~ate|had ate,has eaten,was eating|Someone ate it before → had eaten.|Alguien se había comido = had eaten.
+After she ___ the email, she felt better. (send)|had sent/'d sent/~sent|has sent,was sending,sends|after + had sent (first).|Después de haber enviado = had sent.
+We were late, so when we got there, the concert ___. (already · finish)|had already finished/'d already finished|already finished,has already finished,was already finishing|It ended before we arrived.|Ya había terminado = had already finished.
+I recognized him because we ___ before. (meet)|had met/'d met|met before,have met,were meeting|We met first, then I recognized him.|Nos habíamos conocido = had met.
+The streets were wet because it ___ all night. (rain)|had rained/'d rained/had been raining|rained all,has rained,was rain|It rained before → had rained.|Había llovido = had rained.
+When I called her, she ___ to bed. (already · go)|had already gone/'d already gone|already went,has already gone,was already go|She went before I called.|Ya se había acostado = had already gone.
+`},
+ {n:3, t:"Negatives and questions", sub:"I hadn't seen it · Had you been there before?", why:"Negative: hadn't + participle (I hadn't seen it). Question: Had + person + participle? (Had you met her before?). Short answers: Yes, I had. / No, I hadn't.", es:"Negativo: hadn't + participio. Pregunta: Had + persona + participio? Respuesta corta: Yes, I had / No, I hadn't.", q:`
+I was hungry because I ___ breakfast. (not eat)|hadn't eaten/had not eaten|didn't eaten,haven't eaten,hadn't ate|hadn't + participle.|No había desayunado = hadn't eaten.
+___ you ever been to Peru before that trip?|Had|Have,Did,Were|Question: Had you…?|¿Habías estado antes? = Had you been…?
+She ___ the news yet, so we told her. (not hear)|hadn't heard/had not heard|didn't heard,hasn't heard,hadn't hear|hadn't + participle.|No se había enterado = hadn't heard.
+"Had they finished?" "No, they ___."|hadn't/had not|didn't,haven't,weren't|Short answer: No, they hadn't.|Respuesta corta: No, they hadn't.
+We ___ each other for years, so it was a big hug. (not see)|hadn't seen/had not seen|didn't see,haven't seen,hadn't saw|hadn't + participle.|No nos habíamos visto = hadn't seen.
+Why ___ she called you before? (not)|hadn't|didn't,haven't,wasn't|Why hadn't she…?|¿Por qué no te había llamado? = Why hadn't she called?
+"Had you met Noa before the club?" "Yes, I ___."|had|did,have,met|Short answer: Yes, I had.|Respuesta corta: Yes, I had.
+He failed because he ___ enough. (not study)|hadn't studied/had not studied|didn't studied,hasn't studied,hadn't study|hadn't + -ed.|No había estudiado = hadn't studied.
+What ___ you done before you started this job?|had|have,did,were|What had you done…?|¿Qué habías hecho? = What had you done?
+I ___ a plane before I was 20. (never · take)|had never taken/'d never taken|never took before,have never taken,had never took|had never + participle.|Nunca había tomado = had never taken.
+`},
+ {n:4, t:"already, just, by the time", sub:"had already left · had just arrived · by the time I got there", why:"already (ya), just (recién), never…before (nunca antes) go between had and the participle: had already left, had just arrived. by the time + past simple → past perfect in the other part: By the time I got there, they had left.", es:"already (ya), just (recién), never…before van entre had y el participio. by the time (para cuando) + pasado simple → past perfect en la otra parte.", q:`
+By the time I got there, everyone ___. (leave)|had left/'d left/had already left|left,has left,was leaving|by the time → had + participle.|Para cuando llegué, se habían ido = had left.
+She ___ arrived when the phone rang. (recién)|had just|just had,has just,was just|had + just + participle.|Recién había llegado = had just arrived.
+I ___ eaten, so I wasn't hungry. (ya)|had already|already had,have already,was already|had + already + participle.|Ya había comido = had already eaten.
+It was the first time I ___ snow. (see)|had seen/'d seen/~saw|have seen,was seeing,had saw|the first time + had + participle.|La primera vez que veía nieve = had seen.
+By the time the doctor came, the baby ___. (already · be born)|had already been born/'d already been born|already was born,has already been born,had already born|had + been born.|Ya había nacido = had already been born.
+We ___ sat down when the fire alarm went off. (recién)|had just|just have,have just,had already just|had just + participle.|Recién nos habíamos sentado = had just sat down.
+I'd never ___ sushi before I moved to Santiago. (try)|tried|try,tryed,trying|had never + participle (tried).|Nunca había probado = had never tried.
+By the time we found the restaurant, it ___. (close)|had closed/'d closed/had already closed|closed,has closed,was closing|by the time → had closed.|Ya había cerrado = had closed.
+He told me he had already ___ the report. (send)|sent|send,sended,sending|had already sent.|Ya había enviado = had already sent.
+She had ___ finished her coffee when the meeting started. (recién)|just|already just,yet,still|had just + participle.|Recién había terminado = had just finished.
+`},
+ {n:5, t:"Telling a story", sub:"I was walking… · suddenly I saw… · I had forgotten…", why:"Stories use three past tenses: past continuous for the background (I was walking home), past simple for the main events (suddenly I saw a dog), past perfect for things that happened before (I had forgotten my keys).", es:"Las historias usan tres pasados: past continuous para el fondo (I was walking home), past simple para los hechos (I saw a dog), past perfect para lo que pasó antes (I had forgotten my keys).", q:`
+It ___ and I was walking home. (rain, background)|was raining|rained,had rained,rains|Background → past continuous.|Estaba lloviendo = was raining.
+Suddenly, a dog ___ out of a bush. (jump, main event)|jumped|was jumping,had jumped,jumps|Main event → past simple.|De repente saltó = jumped.
+I got to my door, but I couldn't open it. I ___ my keys at the office. (leave, before)|had left/'d left/~left|was leaving,have left,had leave|Before → past perfect.|Había dejado = had left.
+While I ___ for my neighbor, my phone died. (wait)|was waiting|waited,had waited,am waiting|while + past continuous.|Mientras esperaba = was waiting.
+My neighbor ___ and helped me. (come, main event)|came|was coming,had come,comes|Main event → past simple.|Llegó = came.
+I realized I ___ to charge my phone that morning. (forget)|had forgotten/'d forgotten/~forgot|was forgetting,have forgotten,had forgot|Before → past perfect.|Se me había olvidado = had forgotten.
+We ___ dinner when the lights went out. (have)|were having/~had|have had,was having,having|Background → past continuous.|Estábamos cenando = were having.
+The lights ___ out at exactly 9 p.m. (go)|went|were going,had gone,goes|Main event → past simple.|Se cortó la luz = went out.
+Nobody ___ candles, so we sat in the dark. (buy, before)|had bought/'d bought/~bought|buyed,was buying,has bought|Before → past perfect.|Nadie había comprado = had bought.
+In the end, we ___ a lot. It was a great night! (laugh)|laughed|were laughing,had laughed,laugh|Main event → past simple.|Nos reímos mucho = laughed.
+`},
+ {n:6, t:"Real life mix", sub:"at work, trips, stories with friends", why:"had + participle = before another past moment · past simple = what happened next · past continuous = what was happening at that moment.", es:"had + participio = antes de otro momento pasado · past simple = lo que pasó · past continuous = lo que estaba pasando.", q:`
+When I joined the company, they ___ the project already. (start)|had started/'d started/~started|had start,have started,were starting|Before I joined → had started.|Ya habían empezado = had started.
+I ___ in Santiago for two years when I met my partner. (live)|had lived/'d lived/had been living|lived,have lived,was live|Before that moment → had lived.|Llevaba dos años viviendo = had lived.
+She ___ to Europe before, so she was very excited. (never · travel)|had never traveled/had never travelled/'d never traveled/'d never travelled|never traveled,has never traveled,had never travel|had never + participle.|Nunca había viajado = had never traveled.
+I ___ a shower when you called. (take)|was taking|had taken,took,take|At that moment → past continuous.|Me estaba duchando = was taking a shower.
+After we ___ the tickets, we went for lunch. (buy)|had bought/'d bought/~bought|have bought,were buying,buy|after + had bought.|Después de comprar = had bought.
+I didn't recognize her. She ___ her hair. (cut)|had cut/'d cut/~cut|had cutted,has cut,was cutting|She cut it before → had cut.|Se había cortado el pelo = had cut.
+When I ___ home, my dog was waiting at the door. (get)|got|had got,was getting,get|Main event → past simple.|Cuando llegué = got home.
+The meeting ___ when I logged in, so I missed the beginning. (already · begin)|had already begun/'d already begun|already began,has already begun,had already began|begin → begun.|Ya había empezado = had already begun.
+He ___ me that he had a new job. (tell)|told|had told,was telling,tells|Main event → past simple.|Me contó = told.
+I was so tired because I ___ well the night before. (not sleep)|hadn't slept/had not slept/~didn't sleep|didn't slept,haven't slept,hadn't sleep|hadn't + participle.|No había dormido bien = hadn't slept.
+`},
+ {n:7, adv:true, t:"Advanced: it was the first time, I wish I had…", sub:"It was the first time I'd flown · I wish I had known · She said she had…", why:"B1–B2: It was the first / best time + past perfect (It was the first time I'd flown). I wish + past perfect = a regret about the past (I wish I had known). Reported speech moves the past back: \"I saw it\" → She said she had seen it.", es:"B1–B2: It was the first time + past perfect (Era la primera vez que volaba). I wish + past perfect = arrepentimiento (Ojalá hubiera sabido). En estilo indirecto: “I saw it” → She said she had seen it.", q:`
+It was the first time I ___ on a plane. (be)|had been/'d been|was,have been,had be|the first time + past perfect.|Era la primera vez que = had been.
+I wish I ___ about the party. I would have gone! (know)|had known/'d known|knew,have known,would know|wish + past perfect = regret.|Ojalá hubiera sabido = had known.
+"I saw the movie." → She said she ___ the movie.|had seen/'d seen/~saw|has seen,have seen,was seeing|Reported speech: saw → had seen.|Dijo que la había visto = had seen.
+It was the best meal I ___ in years. (have)|had had/'d had|had,have had,was having|the best… + past perfect.|La mejor comida = had had.
+If only I ___ my phone at home! (not leave)|hadn't left/had not left|didn't leave,haven't left,wouldn't leave|If only + past perfect = regret.|Ojalá no hubiera dejado = hadn't left.
+"We've finished." → They told me they ___.|had finished/'d finished|have finished,finished had,were finished|Reported: have finished → had finished.|Dijeron que habían terminado = had finished.
+I wish you ___ me the truth from the start. (tell)|had told/'d told|told,have told,would told|wish + past perfect.|Ojalá me hubieras dicho = had told.
+No sooner ___ I sat down than the phone rang.|had|did,have,was|No sooner had I… than… (formal).|Apenas me senté = No sooner had I sat down.
+Hardly ___ we started when it began to rain.|had|did,have,were|Hardly had we… when… (formal).|Apenas habíamos empezado = Hardly had we started.
+It was the third time she ___ late that week. (arrive)|had arrived/'d arrived|arrived,has arrived,was arriving|the third time + past perfect.|Era la tercera vez que llegaba tarde = had arrived.
+`}
+];
+PF_STAGES.forEach(st=>{
+  st.items=st.q.trim().split("\n").filter(l=>l.trim()).map((l,i)=>{ const p=l.split("|").map(x=>x.trim()); return {id:"pf"+st.n+"-"+i, st:st.n, q:p[0], a:p[1].split("/").map(x=>x.trim()), o:(p[2]||"").split(",").map(x=>x.trim()).filter(Boolean), why:p[3]||st.why, es:p[4]||st.es}; });
+  delete st.q;
+});
+const PF_TEST=`
+When I arrived, the movie had already ___. (start)|started|had + participle.
+She ___ the news, so we told her. (not hear)|hadn't heard/had not heard|hadn't + participle.
+I ___ sushi before last year. (never · eat)|had never eaten/'d never eaten|had never + participle.
+By the time we got there, they ___. (leave)|had left/'d left/had already left|by the time → had left.
+___ you met before the party?|Had|Question: Had you…?
+It ___ when I woke up. (snow, background)|was snowing|Background → past continuous.
+Suddenly, the lights ___ out. (go)|went|Main event → past simple.
+It was the first time I ___ in English. (speak)|had spoken/'d spoken|the first time + past perfect.
+I wish I ___ harder. (study)|had studied/'d studied|wish + past perfect.
+She was happy because she ___ the job. (get)|had got/had gotten/'d got/'d gotten|Before → had got.
+`.trim().split("\n").map((l,i)=>{ const p=l.split("|").map(x=>x.trim()); return {id:"pft-"+i, st:0, q:p[0], a:p[1].split("/").map(x=>x.trim()), o:[], why:p[2], es:""}; });
+
 /* ---------- Practice home page, grammar modules, My mistakes, weekly goal ---------- */
 (function(){
   const view=document.getElementById("v-quiz"), hub=document.getElementById("prHub"); if(!view||!hub) return;
@@ -4939,6 +5536,11 @@ I ___ the meeting yesterday. (asistí)|attended|attend = go to an event.
     art:{id:"art",name:"Articles: a, an, the",lname:"articles",the:"",stages:ART_STAGES,test:ART_TEST,toy:"🧸 Teddy bear",toyName:"Teddy bear",ico:"🅰️"},
     cond:{id:"cond",name:"Conditionals",lname:"conditionals",the:"",stages:COND_STAGES,test:COND_TEST,toy:"🪄 Magic wand",toyName:"Magic wand",ico:"🔀"},
     pspp:{id:"pspp",name:"Past simple vs present perfect",lname:"past simple vs present perfect",the:"",stages:PSPP_STAGES,test:PSPP_TEST,toy:"📔 Photo album",toyName:"Photo album",ico:"🔁"},
+    prc:{id:"prc",name:"Present continuous",lname:"present continuous",the:"the ",stages:PRC_STAGES,test:PRC_TEST,toy:"🛼 Roller skates",toyName:"Roller skates",ico:"🎬"},
+    mod:{id:"mod",name:"Modal verbs",lname:"modal verbs",the:"",stages:MOD_STAGES,test:MOD_TEST,toy:"🚦 Traffic light",toyName:"Traffic light",ico:"🚦"},
+    cmp:{id:"cmp",name:"Comparatives and superlatives",lname:"comparatives and superlatives",the:"",stages:CMP_STAGES,test:CMP_TEST,toy:"📏 Ruler",toyName:"Ruler",ico:"📏"},
+    qty:{id:"qty",name:"Some, any, much, many",lname:"some, any, much, many",the:"",stages:QTY_STAGES,test:QTY_TEST,toy:"🫙 Cookie jar",toyName:"Cookie jar",ico:"🫙"},
+    pf:{id:"pf",name:"Past perfect and telling stories",lname:"past perfect and telling stories",the:"",stages:PF_STAGES,test:PF_TEST,toy:"📜 Old scroll",toyName:"Old scroll",ico:"📜"},
     prep:{id:"prep",name:"Prepositions",lname:"prepositions",the:"",stages:PREP_STAGES,test:PREP_TEST,toy:"🧳 Travel suitcase",toyName:"Travel suitcase",ico:"📍"},
     cw:{id:"cw",name:"Confused words",lname:"confused words",the:"",stages:CW_STAGES,test:CW_TEST,toy:"🪞 Hand mirror",toyName:"Hand mirror",ico:"⚖️"},
     ed:{id:"ed",name:"-ed endings",lname:"-ed endings",stages:ED_STAGES,test:ED_TEST,toy:"🔔 Little bell",toyName:"Little bell",ico:"🔊"},
@@ -6874,6 +7476,14 @@ document.addEventListener("click",e=>{ if(e.target.closest("[data-welcome]")) op
 /* ---------------- what's new (changelog) ---------------- */
 // Add new entries at the TOP. The popup shows the newest entry once to returning students.
 const CHANGELOG=[
+  {id:"2026-1220-cefr", big:true, date:"December 20, 2026", title:"🎬 5 new grammar modules", items:[
+    ["🎬","Present continuous","<i>I'm working</i>, <i>are you coming?</i>, and when to use it instead of the present simple. In Practice → Grammar → Verb tenses.","quiz"],
+    ["🚦","Modal verbs","<b>can, have to, must, should, might</b> and polite requests like <i>Could you…?</i>","quiz"],
+    ["📏","Comparatives and superlatives","<i>bigger, more expensive, the best</i>, and <i>the more you practice, the better</i>.","quiz"],
+    ["🫙","Some, any, much, many","<i>some / any</i>, <i>much / many</i>, <i>a few / a little</i>, <i>too many</i> and <i>enough</i>.","quiz"],
+    ["📜","Past perfect and telling stories","<i>When I arrived, the class had started</i>: tell a story with the right past tenses. In Verb tenses.","quiz"],
+    ["🙋","Plus: question tags","Short answers has a new stage: <i>It's cold, isn't it?</i>",""]
+  ]},
   {id:"2026-1220-tidy", date:"December 20, 2026", title:"Easier to read and tap", items:[
     ["📖","Easier to read","The short explanation at the top of each page is now normal text, bigger and easier to read.",""],
     ["👆","Easier to tap","The buttons at the top and the links at the bottom are easier to hit on a phone, and your study buddy steps aside while you type.",""],

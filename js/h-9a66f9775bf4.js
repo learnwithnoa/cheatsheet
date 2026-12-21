@@ -965,5 +965,190 @@ cw: {
       p: { en: "<b>actually</b> = en realidad (actualmente = <b>currently</b>) · <b>attend</b> = asistir (assist = ayudar) · <b>sensitive</b> = sensible (sensible = sensato) · <b>I agree</b> (never “I am agree”).", es: "<b>actually</b> = en realidad (actualmente = <b>currently</b>) · <b>attend</b> = asistir (assist = ayudar) · <b>sensitive</b> = sensible (sensible = sensato) · <b>I agree</b> (nunca “I am agree”)." } }
   ]
 }
+,
+prc: {
+  name: { en: "Present continuous", es: "Present continuous" },
+  basics: [
+    { h: { en: "What it is", es: "Qué es" },
+      p: { en: "The present continuous is for what's happening <b>right now</b> or <b>around now</b>: <i>I'm working</i>, <i>she's studying this week</i>. It's the English “estoy + -ando / -iendo”.",
+           es: "El present continuous es para lo que está pasando <b>ahora</b> o <b>en estos días</b>: <i>I'm working</i>, <i>she's studying this week</i>. Es el “estoy + -ando / -iendo” del inglés." } },
+    { h: { en: "1. How to make it", es: "1. Cómo se forma" }, stage: 1, key: true,
+      table: [
+        [{ en: "I", es: "I" }, "I'm working", "am"],
+        [{ en: "he, she, it", es: "he, she, it" }, "She's cooking", "is"],
+        [{ en: "you, we, they", es: "you, we, they" }, "They're talking", "are"]
+      ] },
+    { h: { en: "2. Spelling", es: "2. Ortografía" }, stage: 2, key: true,
+      ex: [["make → making · write → writing", "la -e se va"], ["run → running · sit → sitting · swim → swimming", "se dobla la consonante"], ["lie → lying · study → studying", "-ie → -ying, la -y se queda"]] },
+    { h: { en: "3. Negatives and questions", es: "3. Negativo y preguntas" }, stage: 3, key: true,
+      ex: [["I'm not working. She isn't listening.", "No estoy trabajando. No está escuchando."], ["Are you coming? What are you doing?", "¿Vienes? ¿Qué estás haciendo?"]] },
+    { h: { en: "4. Now or usually?", es: "4. ¿Ahora o normalmente?" }, stage: 4, key: true,
+      table: [
+        [{ en: "habit / fact → simple", es: "hábito / hecho → simple" }, "I usually walk to work.", "usually, every day"],
+        [{ en: "now / these days → continuous", es: "ahora / estos días → continuous" }, "Today I'm taking the bus.", "now, today, this week"]
+      ] },
+    { h: { en: "6. Verbs that don't like -ing", es: "6. Verbos que no van con -ing" }, stage: 6, key: true,
+      p: { en: "<b>know, understand, want, need, like, love, believe, remember, mean, cost, belong</b> describe states, not actions: <i>I know</i> (not I'm knowing).", es: "<b>know, understand, want, need, like, love, believe, remember, mean, cost, belong</b> son estados, no acciones: <i>I know</i> (no “I'm knowing”)." } },
+    { h: { en: "Common mistakes", es: "Errores comunes" },
+      mis: [
+        ["I working now.", "I'm working now.", { en: "Don't forget am / is / are.", es: "No olvides am / is / are." }],
+        ["I'm knowing the answer.", "I know the answer.", { en: "know → simple.", es: "know → simple." }],
+        ["Where you are going?", "Where are you going?", { en: "Question: are + you + -ing.", es: "Pregunta: are + you + -ing." }],
+        ["I'm go to the gym every day.", "I go to the gym every day.", { en: "Habit → present simple.", es: "Hábito → present simple." }]
+      ] },
+    { h: { en: "Quick check", es: "Prueba rápida" }, quiz: [
+        ["Shh! The baby ___. (sleep)", "is sleeping", { en: "Right now → continuous.", es: "Ahora → continuous." }],
+        ["I ___ what you mean. (understand)", "understand", { en: "State verb → simple.", es: "Verbo de estado → simple." }],
+        ["She usually ___ tea. (drink)", "drinks", { en: "usually → simple.", es: "usually → simple." }]
+      ] }
+  ],
+  adv: [
+    { h: { en: "always + continuous = annoying habit", es: "always + continuous = hábito molesto" },
+      ex: [["She's always losing her keys!", "¡Siempre pierde las llaves!"]] },
+    { h: { en: "be being = behaviour right now", es: "be being = cómo se comporta ahora" },
+      ex: [["You're being really quiet today.", "Estás muy callado hoy."]] },
+    { h: { en: "Verbs with two meanings", es: "Verbos con dos significados" },
+      ex: [["I have a car. / I'm having lunch.", "Tengo auto. / Estoy almorzando."], ["I see. / I'm seeing the dentist tomorrow.", "Entiendo. / Voy al dentista mañana."]] }
+  ]
+}
+,
+mod: {
+  name: { en: "Modal verbs", es: "Verbos modales" },
+  basics: [
+    { h: { en: "What it is", es: "Qué es" },
+      p: { en: "Modal verbs (<b>can, must, should, might</b>…) go before another verb, with no <b>to</b> and no <b>-s</b>: <i>she can swim</i>. <b>have to</b> works like a normal verb: <i>she has to work</i>.", es: "Los modales (<b>can, must, should, might</b>…) van antes de otro verbo, sin <b>to</b> y sin <b>-s</b>: <i>she can swim</i>. <b>have to</b> funciona como verbo normal: <i>she has to work</i>." } },
+    { h: { en: "1. can", es: "1. can" }, stage: 1, key: true,
+      ex: [["I can swim. Can I sit here?", "Sé nadar. ¿Puedo sentarme?"]] },
+    { h: { en: "2. have to / don't have to", es: "2. have to / don't have to" }, stage: 2, key: true,
+      ex: [["I have to work. You don't have to pay.", "Tengo que trabajar. No tienes que pagar."]] },
+    { h: { en: "3. mustn't ≠ don't have to", es: "3. mustn't ≠ don't have to" }, stage: 3, key: true,
+      ex: [["You mustn't smoke here.", "Prohibido fumar."], ["You don't have to come.", "No hace falta que vengas."]] },
+    { h: { en: "4. should = advice", es: "4. should = consejo" }, stage: 4, key: true,
+      ex: [["You should rest.", "Deberías descansar."]] },
+    { h: { en: "5. might = maybe", es: "5. might = quizás" }, stage: 5, key: true,
+      ex: [["It might rain later.", "Puede que llueva."]] },
+    { h: { en: "6. Polite", es: "6. Amable" }, stage: 6, key: true,
+      ex: [["Could you help me? Would you like a coffee? Shall I open the window?", "¿Me ayudas? ¿Quieres un café? ¿Abro la ventana?"]] },
+    { h: { en: "Common mistakes", es: "Errores comunes" },
+      mis: [
+        ["She cans swim.", "She can swim.", { en: "No -s after can.", es: "Sin -s después de can." }],
+        ["I must to go.", "I must go.", { en: "No to after must.", es: "Sin to después de must." }],
+        ["You mustn't pay, it's free.", "You don't have to pay, it's free.", { en: "Not necessary → don't have to.", es: "No es necesario → don't have to." }]
+      ] },
+    { h: { en: "Quick check", es: "Prueba rápida" }, quiz: [
+        ["You look tired. You ___ rest.", "should", { en: "Advice → should.", es: "Consejo → should." }],
+        ["It's free. You ___ pay.", "don't have to", { en: "Not necessary.", es: "No es necesario." }],
+        ["It ___ rain. Take an umbrella.", "might", { en: "Maybe → might.", es: "Quizás → might." }]
+      ] }
+  ],
+  adv: [
+    { h: { en: "must be / can't be", es: "must be / can't be" },
+      ex: [["She must be tired.", "Debe estar cansada."], ["That can't be true.", "No puede ser cierto."]] },
+    { h: { en: "should have", es: "should have" },
+      ex: [["You should have told me.", "Me lo hubieras dicho."]] }
+  ]
+}
+
+,
+cmp: {
+  name: { en: "Comparatives and superlatives", es: "Comparativos y superlativos" },
+  basics: [
+    { h: { en: "What it is", es: "Qué es" },
+      p: { en: "To compare two things: <b>-er</b> or <b>more</b> + <b>than</b> (<i>cheaper than, more expensive than</i>). To say it's number one: <b>the -est</b> or <b>the most</b> (<i>the cheapest, the most expensive</i>).", es: "Para comparar dos cosas: <b>-er</b> o <b>more</b> + <b>than</b>. Para decir que es el número uno: <b>the -est</b> o <b>the most</b>." } },
+    { h: { en: "1. -er or more?", es: "1. ¿-er o more?" }, stage: 1, key: true,
+      ex: [["tall → taller · cheap → cheaper", "adjetivo corto → -er"], ["expensive → more expensive", "adjetivo largo → more"]] },
+    { h: { en: "2. Spelling and irregular", es: "2. Ortografía e irregulares" }, stage: 2, key: true,
+      ex: [["big → bigger · happy → happier", "doble consonante · -y → -ier"], ["good → better · bad → worse", "irregulares"]] },
+    { h: { en: "3. than, as … as", es: "3. than, as … as" }, stage: 3, key: true,
+      ex: [["She's taller than me. I'm as tall as my dad.", "Es más alta que yo. Soy tan alto como mi papá."]] },
+    { h: { en: "4. Superlatives", es: "4. Superlativos" }, stage: 4, key: true,
+      ex: [["the tallest · the most expensive · the best", "el más alto · el más caro · el mejor"]] },
+    { h: { en: "Common mistakes", es: "Errores comunes" },
+      mis: [
+        ["more taller", "taller", { en: "Never more + -er.", es: "Nunca more + -er." }],
+        ["better that", "better than", { en: "than, not that.", es: "than, no that." }],
+        ["the more good", "the best", { en: "good → the best.", es: "good → the best." }]
+      ] },
+    { h: { en: "Quick check", es: "Prueba rápida" }, quiz: [
+        ["This is ___ than that. (cheap)", "cheaper", { en: "Short → -er.", es: "Corto → -er." }],
+        ["It's the ___ in the world. (big)", "biggest", { en: "the + -est.", es: "the + -est." }],
+        ["Your English is ___. (good)", "better", { en: "good → better.", es: "good → better." }]
+      ] }
+  ],
+  adv: [
+    { h: { en: "the more…, the better", es: "mientras más…, mejor" },
+      ex: [["The more you practice, the better you get.", "Mientras más practicas, mejor te pones."]] },
+    { h: { en: "colder and colder", es: "cada vez más frío" },
+      ex: [["It's getting colder and colder.", "Está cada vez más frío."]] }
+  ]
+}
+
+,
+qty: {
+  name: { en: "Some, any, much, many", es: "Some, any, much, many" },
+  basics: [
+    { h: { en: "What it is", es: "Qué es" },
+      p: { en: "Some nouns can be counted (<i>two apples</i>), others can't (<i>water, money, advice</i>). That decides if you say <b>many</b> or <b>much</b>, <b>a few</b> or <b>a little</b>.", es: "Algunos sustantivos se cuentan (<i>two apples</i>), otros no (<i>water, money, advice</i>). Eso decide si usas <b>many</b> o <b>much</b>, <b>a few</b> o <b>a little</b>." } },
+    { h: { en: "1. Can you count it?", es: "1. ¿Se puede contar?" }, stage: 1, key: true,
+      ex: [["an apple, two apples", "contable"], ["water, money, advice, information, furniture", "incontable: sin -s, sin a/an"]] },
+    { h: { en: "2. some / any", es: "2. some / any" }, stage: 2, key: true,
+      ex: [["I have some ideas. Would you like some tea?", "positivo, ofrecer"], ["I don't have any money. Do you have any questions?", "negativo, preguntas"]] },
+    { h: { en: "3. much / many / a lot of", es: "3. much / many / a lot of" }, stage: 3, key: true,
+      ex: [["many people · much time · a lot of both", "contable · incontable · los dos"]] },
+    { h: { en: "5. a few / a little", es: "5. a few / a little" }, stage: 5, key: true,
+      ex: [["a few friends · a little time", "unos pocos · un poco"]] },
+    { h: { en: "Common mistakes", es: "Errores comunes" },
+      mis: [
+        ["an advice", "some advice / a piece of advice", { en: "advice is uncountable.", es: "advice es incontable." }],
+        ["informations", "information", { en: "No -s.", es: "Sin -s." }],
+        ["How much people?", "How many people?", { en: "people → many.", es: "people → many." }]
+      ] },
+    { h: { en: "Quick check", es: "Prueba rápida" }, quiz: [
+        ["I don't have ___ money.", "any", { en: "Negative → any.", es: "Negativo → any." }],
+        ["How ___ people?", "many", { en: "Countable → many.", es: "Contable → many." }],
+        ["Can I have ___ sugar?", "a little", { en: "Uncountable → a little.", es: "Incontable → a little." }]
+      ] }
+  ],
+  adv: [
+    { h: { en: "few vs a few", es: "few (casi nadie) vs a few (algunos)" },
+      ex: [["Few people came. / A few people came.", "Vino poca gente. / Vino algo de gente."]] },
+    { h: { en: "plenty of, none", es: "de sobra, ninguno" },
+      ex: [["We have plenty of time. None of them came.", "Tenemos tiempo de sobra. Ninguno vino."]] }
+  ]
+}
+
+,
+pf: {
+  name: { en: "Past perfect and telling stories", es: "Past perfect y contar historias" },
+  basics: [
+    { h: { en: "What it is", es: "Qué es" },
+      p: { en: "The past perfect (<b>had + participle</b>) is for something that happened <b>before</b> another moment in the past: <i>When I arrived, the class had started</i>. Stories mix it with the past simple and the past continuous.", es: "El past perfect (<b>had + participio</b>) es para algo que pasó <b>antes</b> de otro momento del pasado: <i>Cuando llegué, la clase había empezado</i>. Las historias lo mezclan con past simple y past continuous." } },
+    { h: { en: "1. had + participle", es: "1. had + participio" }, stage: 1, key: true,
+      ex: [["I had eaten. She'd left. They had never been there.", "Había comido. Se había ido. Nunca habían estado."]] },
+    { h: { en: "2. Which happened first?", es: "2. ¿Qué pasó primero?" }, stage: 2, key: true,
+      ex: [["When I arrived, the class started.", "Llegué y empezó."], ["When I arrived, the class had started.", "Ya había empezado cuando llegué."]] },
+    { h: { en: "4. by the time, already, just", es: "4. by the time, already, just" }, stage: 4, key: true,
+      ex: [["By the time I got there, they had left.", "Para cuando llegué, ya se habían ido."]] },
+    { h: { en: "5. Telling a story", es: "5. Contar una historia" }, stage: 5, key: true,
+      ex: [["I was walking home (background). Suddenly I saw a dog (event). I had forgotten my keys (before).", "Fondo · hecho · antes"]] },
+    { h: { en: "Common mistakes", es: "Errores comunes" },
+      mis: [
+        ["I had went", "I had gone", { en: "had + participle (gone).", es: "had + participio (gone)." }],
+        ["When I arrived, the train already left.", "When I arrived, the train had already left.", { en: "It left before → had left.", es: "Se fue antes → had left." }],
+        ["I hadn't saw it.", "I hadn't seen it.", { en: "hadn't + participle.", es: "hadn't + participio." }]
+      ] },
+    { h: { en: "Quick check", es: "Prueba rápida" }, quiz: [
+        ["When we got there, the movie had ___. (start)", "started", { en: "had + participle.", es: "had + participio." }],
+        ["I ___ never flown before. (had)", "had", { en: "had never + participle.", es: "had never + participio." }],
+        ["It ___ when I left. (rain, background)", "was raining", { en: "Background → continuous.", es: "Fondo → continuous." }]
+      ] }
+  ],
+  adv: [
+    { h: { en: "It was the first time I had…", es: "Era la primera vez que…" },
+      ex: [["It was the first time I'd flown.", "Era la primera vez que volaba."]] },
+    { h: { en: "I wish I had…", es: "Ojalá hubiera…" },
+      ex: [["I wish I had known.", "Ojalá hubiera sabido."]] }
+  ]
+}
 });
 

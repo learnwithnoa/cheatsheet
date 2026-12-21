@@ -73,7 +73,22 @@ const SA_STAGES=[
 "Has the class started?" "No, it ___."|hasn't/has not|didn't,isn't,doesn't|Has…? → No, it hasn't.|Has…? → No, it hasn't.
 "Were you nervous?" "A little. Yes, I ___."|was|were,did,am|Were you…? → Yes, I was.|Were you…? → Yes, I was.
 `},
- {n:6, adv:true, t:"Advanced: So do I, Neither can I, I think so", sub:"So do I · Neither have I · I hope not", why:"B1–B2: agree with So + verb + I (positive) or Neither + verb + I (negative), using the same verb as the other person. I think so / I hope not = creo que sí / espero que no.", es:"B1–B2: para decir “yo también” usa So + verbo + I (positivo) o Neither + verbo + I (negativo), con el mismo verbo que la otra persona. I think so / I hope not = creo que sí / espero que no.", q:`
+ /* Dec 20 2026 (Noa, CEFR review): question tags are core B1 and the natural next step after short answers. The Advanced stage moved from 6 to 7. */
+ {n:6, t:"Question tags: It's cold, isn't it?", sub:"isn't it? · don't you? · didn't she? · can you?", why:"A question tag checks or invites agreement. Use the same first verb as the sentence: positive sentence → negative tag (It's cold, isn't it?), negative sentence → positive tag (You aren't tired, are you?). No extra verb? Use do / does / did.", es:"La question tag es como “¿cierto?” o “¿no?”. Usa el mismo verbo del principio: oración positiva → tag negativa (It's cold, isn't it?), oración negativa → tag positiva (You aren't tired, are you?). Sin verbo auxiliar → do / does / did.", q:`
+It's really cold today, ___ it?|isn't/is not|doesn't,is,wasn't|be (is) → isn't it?|is → isn't it? = ¿cierto?
+You live in Santiago, ___ you?|don't/do not|aren't,do,didn't|Present with no auxiliary → don't you?|Presente sin auxiliar → don't you?
+She called you yesterday, ___ she?|didn't/did not|doesn't,wasn't,did|Past with no auxiliary → didn't she?|Pasado sin auxiliar → didn't she?
+You aren't tired, ___ you?|are|aren't,do,don't|Negative sentence → positive tag.|Oración negativa → tag positiva.
+He can't swim, ___ he?|can|can't,does,is|can't → can he?|can't → can he?
+They've finished, ___ they?|haven't/have not|didn't,don't,have|have → haven't they?|have → haven't they?
+You'll help me, ___ you?|won't/will not|will,don't,aren't|will → won't you?|will → won't you?
+Laura doesn't work on Fridays, ___ she?|does|doesn't,is,did|doesn't → does she?|doesn't → does she?
+It wasn't expensive, ___ it?|was|wasn't,did,is|wasn't → was it?|wasn't → was it?
+We should go now, ___ we?|shouldn't/should not|should,don't,won't|should → shouldn't we?|should → shouldn't we?
+Your brother plays the guitar, ___ he?|doesn't/does not|isn't,don't,didn't|plays (he) → doesn't he?|plays (he) → doesn't he?
+You didn't see the email, ___ you?|did|didn't,do,were|didn't → did you?|didn't → did you?
+`},
+ {n:7, adv:true, t:"Advanced: So do I, Neither can I, I think so", sub:"So do I · Neither have I · I hope not", why:"B1–B2: agree with So + verb + I (positive) or Neither + verb + I (negative), using the same verb as the other person. I think so / I hope not = creo que sí / espero que no.", es:"B1–B2: para decir “yo también” usa So + verbo + I (positivo) o Neither + verbo + I (negativo), con el mismo verbo que la otra persona. I think so / I hope not = creo que sí / espero que no.", q:`
 "I love coffee." "So ___ I!"|do|am,love,have|Present → So do I (yo también).|Presente → So do I (yo también).
 "I'm tired." "So ___ I."|am|do,'m,have|Be → So am I.|Be → So am I.
 "I don't like horror movies." "Neither ___ I."|do|don't,am,like|Neither + do (positive form!).|Neither + do (¡forma positiva!) = yo tampoco.

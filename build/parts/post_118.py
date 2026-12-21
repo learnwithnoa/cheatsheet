@@ -1,7 +1,7 @@
 # after ext patches: buddy.js cache version + What's new entry for the two new modules
 import sys, re
 p=sys.argv[1]; s=open(p,encoding="utf-8").read()
-s=re.sub(r'buddy\.js\?v=\d+','buddy.js?v=96',s)
+s=re.sub(r'buddy\.js\?v=\d+','buddy.js?v=98',s)
 a='const CHANGELOG=[\n'
 assert s.count(a)==1
 if '2026-1113-mods' not in s:
@@ -863,6 +863,19 @@ if 'id:"2026-1220-tidy"' not in s:
     ["📖","Easier to read","The short explanation at the top of each page is now normal text, bigger and easier to read.",""],
     ["👆","Easier to tap","The buttons at the top and the links at the bottom are easier to hit on a phone, and your study buddy steps aside while you type.",""],
     ["⬛","Tidier settings","Settings switches and colour picks are square like the rest of Hibi.",""]
+  ]},
+''',1)
+    open(p,"w",encoding="utf-8").write(s)
+# Dec 20: five more Practice modules from the CEFR review (big: pop-up)
+s=open(p,encoding="utf-8").read()
+if 'id:"2026-1220-cefr"' not in s:
+    s=s.replace(a,a+'''  {id:"2026-1220-cefr", big:true, date:"December 20, 2026", title:"🎬 5 new grammar modules", items:[
+    ["🎬","Present continuous","<i>I'm working</i>, <i>are you coming?</i>, and when to use it instead of the present simple. In Practice → Grammar → Verb tenses.","quiz"],
+    ["🚦","Modal verbs","<b>can, have to, must, should, might</b> and polite requests like <i>Could you…?</i>","quiz"],
+    ["📏","Comparatives and superlatives","<i>bigger, more expensive, the best</i>, and <i>the more you practice, the better</i>.","quiz"],
+    ["🫙","Some, any, much, many","<i>some / any</i>, <i>much / many</i>, <i>a few / a little</i>, <i>too many</i> and <i>enough</i>.","quiz"],
+    ["📜","Past perfect and telling stories","<i>When I arrived, the class had started</i>: tell a story with the right past tenses. In Verb tenses.","quiz"],
+    ["🙋","Plus: question tags","Short answers has a new stage: <i>It's cold, isn't it?</i>",""]
   ]},
 ''',1)
     open(p,"w",encoding="utf-8").write(s)

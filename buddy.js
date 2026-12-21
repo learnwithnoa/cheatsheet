@@ -297,6 +297,11 @@ frog:{name:"Kero",species:"Frog",sub:"ribbit-ready",
     { id: "album", name: "Photo album", ico: "📔", slot: "toy", m: "pspp", mt: "Past simple vs present perfect" },
     { id: "suitcase", name: "Travel suitcase", ico: "🧳", slot: "toy", m: "prep", mt: "Prepositions" },
     { id: "mirror", name: "Hand mirror", ico: "🪞", slot: "toy", m: "cw", mt: "Confused words" },
+    { id: "traffic", name: "Traffic light", ico: "🚦", slot: "toy", m: "mod", mt: "Modal verbs" },
+    { id: "ruler", name: "Ruler", ico: "📏", slot: "toy", m: "cmp", mt: "Comparatives and superlatives" },
+    { id: "jar", name: "Cookie jar", ico: "🫙", slot: "toy", m: "qty", mt: "Some, any, much, many" },
+    { id: "scroll", name: "Old scroll", ico: "📜", slot: "toy", m: "pf", mt: "Past perfect and telling stories" },
+    { id: "skates", name: "Roller skates", ico: "🛼", slot: "toy", m: "prc", mt: "Present continuous" },
     /* Practice → Pronunciation → Sound natural: every card in a part learned (Dec 19 2026) */
     { id: "mic", name: "Microphone", ico: "🎤", slot: "toy", nt: 0, mt: "Part 1 of Sound natural (Everyday shortcuts)" },
     { id: "radio", name: "Retro radio", ico: "📻", slot: "toy", nt: 1, mt: "Part 2 of Sound natural (Sound smooth)" },
@@ -322,6 +327,11 @@ frog:{name:"Kero",species:"Frog",sub:"ribbit-ready",
     { id: "pframe", name: "Picture frame", ico: "🖼️", slot: "toy", ma: "pspp", mt: "Past simple vs present perfect" },
     { id: "sailboat", name: "Sailboat", ico: "⛵", slot: "toy", ma: "prep", mt: "Prepositions" },
     { id: "tophat", name: "Magician's top hat", ico: "🎩", slot: "toy", ma: "cw", mt: "Confused words" },
+    { id: "dart", name: "Dartboard", ico: "🎯", slot: "toy", ma: "mod", mt: "Modal verbs" },
+    { id: "ladder", name: "Ladder", ico: "🪜", slot: "toy", ma: "cmp", mt: "Comparatives and superlatives" },
+    { id: "abacus", name: "Abacus", ico: "🧮", slot: "toy", ma: "qty", mt: "Some, any, much, many" },
+    { id: "paper", name: "Old newspaper", ico: "🗞️", slot: "toy", ma: "pf", mt: "Past perfect and telling stories" },
+    { id: "clapper", name: "Clapperboard", ico: "🎬", slot: "toy", ma: "prc", mt: "Present continuous" },
     /* duels (any Hibi member): fighting gear */
     { id: "dbanner", name: "Duel banner", ico: "🚩", slot: "toy", dp: 1 },
     { id: "sword", name: "Wooden sword", ico: "🗡️", slot: "toy", dw: 1 },
@@ -526,6 +536,16 @@ frog:{name:"Kero",species:"Frog",sub:"ribbit-ready",
       kite: [8, -6, ["..r..", ".ryr.", "ryyyr", ".ryr.", "..r..", "..k..", "...k."], { r: "#E5533D", y: "#F5C842", k: "#5A4632" }],
       clover: [44, 22, ["g.g", "ggg", "g.g", ".k."], { g: "#3BA776", k: "#5A4632" }],
       album: [4, 22, ["rrrrr", "rwbwr", "rwwwr", "rrrrr"], { r: "#B5483A", w: "#F4F1EA", b: "#6FB6F2" }],
+      traffic: [34, 12, ["..k..", ".kkk.", ".krk.", ".kyk.", ".kgk.", ".kkk.", "..k.."], { k: "#2E2E3A", r: "#E5533D", y: "#F5C842", g: "#58C26B" }],
+      dart: [2, -2, [".rrr.", "rwwwr", "rwrwr", "rwwwr", ".rrr."], { r: "#E5533D", w: "#F4F1EA" }],
+      ruler: [16, 26, ["yyyyyyy", "y.y.y.y"], { y: "#F5C842" }],
+      ladder: [44, 4, ["k...k", "kkkkk", "k...k", "kkkkk", "k...k", "kkkkk"], { k: "#A0703C" }],
+      jar: [28, 16, [".kkk.", "bbbbb", "bwbwb", "bbbbb", ".bbb."], { k: "#A0703C", b: "#9CC9E8", w: "#C9A26B" }],
+      abacus: [10, 20, ["kkkkk", "kryrk", "kyrrk", "kkkkk"], { k: "#A0703C", r: "#E5533D", y: "#F5C842" }],
+      scroll: [20, 14, ["ww...", "wwwww", ".wkw.", ".wkw.", "wwwww", "...ww"], { w: "#E8D9B5", k: "#7A5A3A" }],
+      paper: [36, 24, ["wwwww", "wkkkw", "wwwww", "wkwkw", "wwwww"], { w: "#E4E0D6", k: "#55524A" }],
+      skates: [8, 24, ["r....r", "rr..rr", "kk..kk"], { r: "#E85D9C", k: "#2E2E3A" }],
+      clapper: [26, 6, ["kwkwk", "kkkkk", "wwwww", "wkkkw", "wwwww"], { k: "#2E2E3A", w: "#F4F1EA" }],
       suitcase: [30, 20, [".kk.", "rrrr", "ryrr", "rrrr", "k..k"], { r: "#C25A3A", y: "#F5C842", k: "#5A4632" }],
       mirror: [6, 12, [".yy.", "ycwy", "ywcy", ".yy.", "..k.", "..k."], { y: "#C9A26B", c: "#CDEFFF", w: "#FFFFFF", k: "#5A4632" }],
       sailboat: [40, 14, ["..w..", "..ww.", "..www", "..k..", "bbbbb", ".bbb."], { w: "#FFFFFF", k: "#5A4632", b: "#3B6FD9" }],
@@ -938,7 +958,7 @@ html.cs-calm .bd-z{animation:none;opacity:.8}
     return pick(opts)();
   }
   /* ---------- greetings: different every visit and a bit smart (welcome back, club days, Noa's recommendation, weekly goal…) ---------- */
-  const MODN = { prep: "Prepositions", cw: "Confused words", ps: "Past simple", pp: "Present perfect", prs: "Present simple", ing: "Verb + -ing", th: "There is / there are", cou: "Could vs was able to", iq: "Indirect questions", fut: "Talking about the future", pcc: "Past continuous vs present perfect continuous", get: "The verb get", wo: "Word order and object pronouns", ed: "-ed endings", int: "Job interviews", sa: "Short answers", art: "Articles: a, an, the", cond: "Conditionals", pspp: "Past simple vs present perfect" };
+  const MODN = { prep: "Prepositions", cw: "Confused words", prc: "Present continuous", mod: "Modal verbs", cmp: "Comparatives and superlatives", qty: "Some, any, much, many", pf: "Past perfect and telling stories", ps: "Past simple", pp: "Present perfect", prs: "Present simple", ing: "Verb + -ing", th: "There is / there are", cou: "Could vs was able to", iq: "Indirect questions", fut: "Talking about the future", pcc: "Past continuous vs present perfect continuous", get: "The verb get", wo: "Word order and object pronouns", ed: "-ed endings", int: "Job interviews", sa: "Short answers", art: "Articles: a, an, the", cond: "Conditionals", pspp: "Past simple vs present perfect" };
   const lsj = k => { try { return JSON.parse(localStorage.getItem(k) || "null"); } catch (e) { return null; } };
   function greetLine(gapDays) {
     const fn = friendName(), N = fn ? " " + esc(fn) : "", pick = a => a[Math.floor(Math.random() * a.length)];
