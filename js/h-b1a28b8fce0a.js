@@ -108,9 +108,14 @@
   }
   /* ---------- party mode: one gift per screen, then reveal the Santa ---------- */
   function party(){ const A=ADMIN||{}, P=(A.pairs||[]), G=A.gifts||{}, B=A.backup||{};
-    const items=P.map(p=>{ const g=G[p.uid]||B[p.to]; return g?{to:p.toName,from:G[p.uid]?p.name:"Noa (backup Santa)",g}:null; }).filter(Boolean);
+    let items=P.map(p=>{ const g=G[p.uid]||B[p.to]; return g?{to:p.toName,from:G[p.uid]?p.name:"Noa (backup Santa)",g}:null; }).filter(Boolean);
+    /* random order (Noa, Dec 21 2026), kept on this device so closing and reopening Party mode doesn't reshuffle */
+    let ord=null; try{ ord=JSON.parse(localStorage.getItem("sn-order")||"null"); }catch(e){}
+    const names=items.map(x=>x.to);
+    if(!Array.isArray(ord)||ord.length!==names.length||names.some(n=>!ord.includes(n))){ ord=names.slice(); for(let k=ord.length-1;k>0;k--){ const j=Math.floor(Math.random()*(k+1)); [ord[k],ord[j]]=[ord[j],ord[k]]; } try{ localStorage.setItem("sn-order",JSON.stringify(ord)); }catch(e){} }
+    items=ord.map(n=>items.find(x=>x.to===n));
     if(!items.length){ say("No gifts yet."); return; }
-    let i=0, shown=false; const ov=document.createElement("div"); ov.className="sn-ov"; ov.setAttribute("role","dialog"); ov.setAttribute("aria-label","Secret Santa party");
+    let i=0, shown=false; try{ i=Math.min(items.length-1,Math.max(0,+(localStorage.getItem("sn-pos")||0)||0)); }catch(e){} const keep=()=>{ try{ localStorage.setItem("sn-pos",String(i)); }catch(e){} }; const ov=document.createElement("div"); ov.className="sn-ov"; ov.setAttribute("role","dialog"); ov.setAttribute("aria-label","Secret Santa party");
     const draw=()=>{ const x=items[i], g=x.g; ov.innerHTML=`<div class="sn-pbox"><div class="sn-lights"></div><button type="button" class="sn-x" data-snpx="1" aria-label="Close">✕</button>
       <div class="sn-pn">🎁 ${i+1} / ${items.length}</div><div class="sn-pfor">For <b>${esc(x.to)}</b></div>${g.poem?`<blockquote class="sn-poem big">${nl(g.poem)}</blockquote>`:""}
       ${g.title?`<div class="sn-rec big"><b>${esc({series:"📺 Series",book:"📖 Book",podcast:"🎧 Podcast"}[g.kind]||"🎧")}: ${esc(g.title)}</b>${g.why?`<span>${esc(g.why)}</span>`:""}</div>`:""}
@@ -118,7 +123,7 @@
       <div class="sn-pnav"><button type="button" class="sn-btn ghost" data-snprev="1"${i?"":" disabled"}>← Back</button><button type="button" class="sn-btn ghost" data-snnext="1"${i<items.length-1?"":" disabled"}>Next gift →</button></div></div>`;
       paintLights(ov); };
     ov.addEventListener("click",e=>{ const t=e.target; if(t===ov||t.closest("[data-snpx]")){ ov.remove(); return; } if(t.closest("[data-snrev]")){ shown=true; draw(); }
-      if(t.closest("[data-snnext]")&&i<items.length-1){ i++; shown=false; draw(); } if(t.closest("[data-snprev]")&&i){ i--; shown=false; draw(); } });
+      if(t.closest("[data-snnext]")&&i<items.length-1){ i++; shown=false; keep(); draw(); } if(t.closest("[data-snprev]")&&i){ i--; shown=false; keep(); draw(); } });
     document.body.appendChild(ov); draw(); }
   /* ---------- backup gift (Noa writes it for someone whose Santa didn't send one) ---------- */
   function backup(to,toName){ const ov=document.createElement("div"); ov.className="sn-ov"; ov.innerHTML=`<div class="sn-pbox small"><button type="button" class="sn-x" data-snpx="1" aria-label="Close">✕</button><h3 class="sn-t">Backup gift for ${esc(toName)}</h3>${giftForm((ADMIN.backup||{})[to],toName).replace('data-snform="1"','data-snbform="'+esc(to)+'"')}</div>`;
