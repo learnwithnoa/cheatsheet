@@ -59,8 +59,8 @@ h2{font:600 24px/1.15 var(--display);text-transform:uppercase;margin:0 0 10px}
 .game{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px;align-items:start}
 @media (max-width:860px){.game{grid-template-columns:1fr}}
 .hud{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin:0 0 14px}
-.clock{font:700 34px/1 var(--mono);background:var(--ink);color:var(--pop);padding:10px 14px;min-width:150px;text-align:center}
-.clock small{display:block;font:400 11px/1.2 var(--mono);color:var(--bg);letter-spacing:.06em;margin-top:4px;text-transform:uppercase}
+.clock{font:700 34px/1 var(--mono);background:#1A1A1A;color:var(--pop);border:1.5px solid var(--rule);padding:10px 14px;min-width:150px;text-align:center}
+.clock small{display:block;font:400 11px/1.2 var(--mono);color:#E8E6DF;letter-spacing:.06em;margin-top:4px;text-transform:uppercase}
 .steps{display:flex;gap:6px}
 .steps i{width:36px;height:12px;border:1.5px solid var(--rule);display:block}
 .steps i.on{background:var(--pop)}
@@ -120,6 +120,21 @@ h2{font:600 24px/1.15 var(--display);text-transform:uppercase;margin:0 0 10px}
 .cheat{margin-top:16px}
 .cheat li{margin:4px 0}
 .hidden{display:none!important}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:40}
+.dock{position:fixed;left:14px;bottom:14px;z-index:60;display:flex;align-items:center;gap:8px;background:var(--surface);border:1.5px solid var(--rule);box-shadow:var(--shadow);padding:6px 10px}
+.dock button{width:36px;height:36px;border:1.5px solid var(--rule);background:var(--bg);cursor:pointer;font-size:17px;display:grid;place-items:center;padding:0}
+.dock button[aria-pressed="true"]{background:var(--pop);color:var(--pop-ink)}
+.dock input[type=range]{width:110px;accent-color:var(--ink)}
+.dock label{font:400 11px/1 var(--mono);text-transform:uppercase;color:var(--muted)}
+@media (max-width:520px){.dock input[type=range]{width:80px}.dock label{display:none}}
+.wrap{padding-bottom:90px}
+.tlinks{display:grid;gap:8px;margin-top:12px}
+.tl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;border:1px dashed var(--rule);padding:8px 10px;background:var(--surface-2)}
+.tl code{font:400 14px/1.3 var(--mono);word-break:break-all}
+.seg{display:inline-flex;border:1.5px solid var(--rule)}
+.seg button{min-width:44px;min-height:40px;border:0;border-right:1.5px solid var(--rule);background:var(--surface);font:700 15px/1 var(--mono);cursor:pointer}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed="true"]{background:var(--pop);color:var(--pop-ink)}
 </style>
 </head>
 <body>
@@ -130,6 +145,12 @@ h2{font:600 24px/1.15 var(--display);text-transform:uppercase;margin:0 0 10px}
   </header>
   <main id="app" aria-live="polite"></main>
 </div>
+<canvas id="snow" aria-hidden="true"></canvas>
+<div class="dock" role="group" aria-label="Music and snow">
+  <button type="button" id="mute" aria-pressed="false" aria-label="Music on or off" title="Music on / off">🎵</button>
+  <label for="vol">Volume</label><input type="range" id="vol" min="0" max="100" value="45" aria-label="Music volume">
+  <button type="button" id="snowb" aria-pressed="true" aria-label="Snow on or off" title="Snow on / off">❄️</button>
+</div>
 <script>
 (function(){
 "use strict";
@@ -138,6 +159,8 @@ const P=new URLSearchParams(location.search);
 const chileDay=()=>new Intl.DateTimeFormat("en-CA",{timeZone:"America/Santiago",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
 const GAME=((P.get("g")||"").toLowerCase().replace(/[^a-z0-9-]/g,"").slice(0,24))||chileDay();
 const HOST=P.has("host");
+const TEAM_NAMES=["Team Blizzard","Team Aurora","Team Icicle","Team Polar"];
+const TEAMNAME=TEAM_NAMES[(+P.get("team")||0)-1]||"";
 const HINT=120, REVEAL=300;   /* seconds added: each hint +2 min, showing the answer +5 min */
 const $=(s,r)=>(r||document).querySelector(s);
 const esc=(s)=>String(s==null?"":s).replace(/[&<>"']/g,(c)=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -204,14 +227,14 @@ function startScreen(){
     <h1>Snowed <em>in</em></h1>
     <p class="lede">A snowstorm, a winter gala and a hotel with smart doors that just locked everyone inside. Your team has to get through five rooms of English puzzles and out onto the roof, before the other teams do.</p>
     <div class="rules">
-      <div class="rule"><b>🖥️ One screen</b><span>One person opens this page and shares their screen. Everyone else talks.</span></div>
+      <div class="rule"><b>🖥️ One screen</b><span>One person opens this page and shares their screen (tick “Share sound” in Zoom for the music). Everyone else talks.</span></div>
       <div class="rule"><b>🗣️ In English</b><span>Read the clues out loud and figure them out together. Every room has one answer.</span></div>
       <div class="rule"><b>💡 Hints</b><span>Each hint adds <b>2 minutes</b> to your time. Showing the answer adds <b>5 minutes</b>.</span></div>
       <div class="rule"><b>🏁 The race</b><span>The fastest team wins: real time + hint minutes. You can see the other teams live.</span></div>
     </div>
     <div class="card" style="max-width:560px">
       <label class="k" for="tname">Your team name</label>
-      <div class="ans"><input class="fld" id="tname" maxlength="24" autocomplete="off" placeholder="e.g. The Snow Leopards"><button class="btn" id="go" type="button">Start the clock</button></div>
+      <div class="ans"><input class="fld" id="tname" maxlength="24" autocomplete="off" placeholder="e.g. The Snow Leopards" value="${esc(TEAMNAME)}"><button class="btn" id="go" type="button">Start the clock</button></div>
       <p class="msg bad" id="smsg"></p>
     </div>
     <div class="card board" style="margin-top:20px;max-width:560px"><h2>Teams in this game</h2><div id="board"><p class="empty">No teams yet.</p></div></div>
@@ -219,7 +242,7 @@ function startScreen(){
   const go=()=>{ const n=$("#tname").value.trim().replace(/\s+/g," ").slice(0,24); if(n.length<2){$("#smsg").textContent="Type a team name first.";$("#tname").focus();return;}
     if(TEAMS.some((t)=>t.name.toLowerCase()===n.toLowerCase())){$("#smsg").textContent="Another team already has that name. Choose a different one.";return;}
     const t=nowMs(); S={id:Math.random().toString(36).slice(2,10)+t.toString(36).slice(-4),name:n,room:0,start:t,since:t,pen:0,h:[0,0,0,0,0],r:[0,0,0,0,0],wrong:0,last:"",done:0,solved:false};
-    save(); push(); play(); };
+    save(); push(); music(true); play(); };
   $("#go").addEventListener("click",go); $("#tname").addEventListener("keydown",(e)=>{if(e.key==="Enter")go();});
   paintBoard();
 }
@@ -244,8 +267,8 @@ function play(){
   const nx=$("#next"); if(nx){ nx.addEventListener("click",()=>{ S.solved=false; if(S.room>=4){S.room=5;S.done=nowMs();} else {S.room++;S.since=nowMs();} save(); push(); play(); window.scrollTo({top:0,behavior:"smooth"}); }); nx.focus(); return; }
   const inp=$("#ans"), msg=$("#msg");
   const check=()=>{ const v=inp.value; if(!v.trim()) return; 
-    if(R.ok.includes(norm(v))){ S.solved=true; save(); push(); play(); return; }
-    S.wrong++; S.last=v.trim().slice(0,40); save(); msg.className="msg bad"; msg.textContent="Not quite. Talk it through and try again."; inp.classList.remove("shake"); void inp.offsetWidth; inp.classList.add("shake"); inp.select(); push(); };
+    if(R.ok.includes(norm(v))){ sfx("good"); S.solved=true; save(); push(); play(); return; }
+    sfx("bad"); S.wrong++; S.last=v.trim().slice(0,40); save(); msg.className="msg bad"; msg.textContent="Not quite. Talk it through and try again."; inp.classList.remove("shake"); void inp.offsetWidth; inp.classList.add("shake"); inp.select(); push(); };
   $("#check").addEventListener("click",check); inp.addEventListener("keydown",(e)=>{if(e.key==="Enter")check();});
   const h=$("#hint"); if(h) h.addEventListener("click",()=>{ S.h[i]++; S.pen+=HINT; save(); push(); play(); });
   const rv=$("#reveal"); if(rv) rv.addEventListener("click",()=>{ if(!confirm("Show the answer? It adds 5 minutes to your time.")) return; S.r[i]=1; S.pen+=REVEAL; save(); push(); play(); });
@@ -282,10 +305,17 @@ function host(){
     app.innerHTML=`<section><p class="k">Host view · only you need this page</p><h1>Snowed <em>in</em></h1>
     <p class="lede">Every team, live. It updates every few seconds. Teams open <b>${esc(link.replace(/^https?:\/\//,""))}</b> (game <b>${esc(GAME)}</b>). To try it first, use a test game: add <b>?g=test</b> to both links.</p>
     <div class="row"><button class="btn ghost" id="copy" type="button">Copy the link for teams</button><button class="btn ghost" id="cheatb" type="button">Show the answers</button></div>
+    <div class="card" style="margin-top:16px"><h2>Team links</h2><p class="small muted" style="margin:0 0 10px">3 or 4 people per team works best. How many teams tonight? Each link already has its team name, so you just paste one in each breakout room.</p>
+      <div class="seg" role="group" aria-label="Number of teams">${[2,3,4].map((n)=>`<button type="button" data-nt="${n}" aria-pressed="${n===2}">${n}</button>`).join("")}</div>
+      <div class="tlinks" id="tlinks"></div></div>
     <div class="card cheat hidden" id="cheat"><h2>Answers</h2><ol>${ROOMS.map((r)=>`<li><b>${esc(r.name)}</b>: ${esc(r.answer)}</li>`).join("")}</ol></div>
     <div id="hostbox"></div></section>`;
     $("#copy").addEventListener("click",()=>{ try{navigator.clipboard.writeText(link); $("#copy").textContent="Copied ✓";}catch(e){ prompt("Copy this link:",link);} });
     $("#cheatb").addEventListener("click",()=>{ const c=$("#cheat"); c.classList.toggle("hidden"); $("#cheatb").textContent=c.classList.contains("hidden")?"Show the answers":"Hide the answers"; });
+    const draw=(n)=>{ $("#tlinks").innerHTML=TEAM_NAMES.slice(0,n).map((nm,k)=>{ const u=link+(link.includes("?")?"&":"?")+"team="+(k+1); return `<div class="tl"><span><b>${esc(nm)}</b><br><code>${esc(u.replace(/^https?:\/\//,""))}</code></span><button class="btn ghost" type="button" data-cp="${esc(u)}" style="min-height:38px;font-size:12px;box-shadow:none">Copy</button></div>`; }).join("");
+      document.querySelectorAll("[data-nt]").forEach((b)=>b.setAttribute("aria-pressed",String(+b.dataset.nt===n))); };
+    app.addEventListener("click",(e)=>{ const b=e.target.closest("[data-nt]"); if(b) draw(+b.dataset.nt); const c=e.target.closest("[data-cp]"); if(c){ try{navigator.clipboard.writeText(c.dataset.cp); c.textContent="Copied ✓"; setTimeout(()=>c.textContent="Copy",1500);}catch(err){ prompt("Copy this link:",c.dataset.cp);} } });
+    draw(2);
     el=$("#hostbox"); }
   const list=rank(TEAMS.filter((t)=>t.start)), now=nowMs();
   if(!list.length){ el.innerHTML=`<div class="card" style="margin-top:14px"><p class="empty" style="margin:0">No teams have started yet. When a team types its name and starts the clock, it shows up here.</p></div>`; return; }
@@ -300,6 +330,47 @@ function host(){
       <dt>Wrong</dt><dd>${t.wrong||0}${t.last?` · last: “${esc(t.last)}”`:""}</dd>
       <dt>Seen</dt><dd>${seen<60?"just now":Math.floor(seen/60)+" min ago"}</dd></dl></article>`; }).join("")}</div>`;
 }
+
+/* ---------- music: a soft music-box loop made in the browser (no files); starts with the clock, saved per device ---------- */
+let AC=null, MASTER=null, LOOP=null, step=0;
+const pref=(k,d)=>{try{const v=localStorage.getItem(k);return v===null?d:v}catch(e){return d}};
+const setPref=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+let MUTED=pref("esc-mute",HOST?"1":"0")==="1", VOL=+pref("esc-vol","45");
+const CHORDS=[[57,60,64,69],[53,57,60,65],[50,53,57,62],[52,56,59,64]];   /* Am, F, Dm, E: a little mysterious, a little festive */
+const hz=(m)=>440*Math.pow(2,(m-69)/12);
+function ensureAudio(){ if(AC) return true; try{ AC=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){ return false; }
+  MASTER=AC.createGain(); MASTER.gain.value=MUTED?0:VOL/100*0.5;
+  const dl=AC.createDelay(); dl.delayTime.value=0.33; const fb=AC.createGain(); fb.gain.value=0.32; const wet=AC.createGain(); wet.gain.value=0.35;
+  MASTER.connect(AC.destination); MASTER._in=AC.createGain(); MASTER._in.connect(MASTER); MASTER._in.connect(dl); dl.connect(fb); fb.connect(dl); dl.connect(wet); wet.connect(MASTER); return true; }
+function note(m,t,dur,type,vol){ const o=AC.createOscillator(), g=AC.createGain(); o.type=type; o.frequency.value=hz(m); g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(vol,t+0.01); g.gain.exponentialRampToValueAtTime(0.0001,t+dur); o.connect(g); g.connect(MASTER._in); o.start(t); o.stop(t+dur+0.05); }
+function pad(ch,t,dur){ ch.slice(0,3).forEach((m)=>{ const o=AC.createOscillator(), f=AC.createBiquadFilter(), g=AC.createGain(); o.type="sawtooth"; o.frequency.value=hz(m-12); o.detune.value=(Math.random()-.5)*14; f.type="lowpass"; f.frequency.value=700;
+  g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(0.035,t+0.8); g.gain.linearRampToValueAtTime(0,t+dur); o.connect(f); f.connect(g); g.connect(MASTER._in); o.start(t); o.stop(t+dur+0.1); }); }
+const BEAT=0.36;   /* about 83 bpm, eighth notes */
+function bar(){ if(!AC) return; const t0=AC.currentTime+0.05, ch=CHORDS[step%4], pat=[0,1,2,3,2,1,3,2];
+  pad(ch,t0,BEAT*8); note(ch[0]-24,t0,BEAT*3,"sine",0.12); note(ch[0]-24,t0+BEAT*4,BEAT*3,"sine",0.09);
+  pat.forEach((k,j)=>{ if(step%8===7&&j>5) return; note(ch[k]+12,t0+j*BEAT,1.1,"triangle",0.07); if(j%2===0) note(ch[k]+24,t0+j*BEAT,0.5,"sine",0.025); });
+  if(step%2===1) [0,2,4,6].forEach((j)=>{ const n=AC.createBufferSource(), b=AC.createBuffer(1,AC.sampleRate*0.05,AC.sampleRate), d=b.getChannelData(0); for(let i=0;i<d.length;i++) d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,3);
+    n.buffer=b; const hp=AC.createBiquadFilter(); hp.type="highpass"; hp.frequency.value=7000; const g=AC.createGain(); g.gain.value=0.05; n.connect(hp); hp.connect(g); g.connect(MASTER._in); n.start(t0+j*BEAT+BEAT/2); });   /* soft sleigh-bell shake */
+  step++; }
+function music(on){ if(!ensureAudio()) return; if(AC.state==="suspended") AC.resume(); if(on&&!LOOP){ bar(); LOOP=setInterval(bar,BEAT*8*1000); } }
+function sfx(kind){ if(!AC||MUTED) return; const t=AC.currentTime+0.02; if(kind==="good") [76,79,84,88].forEach((m,i)=>note(m,t+i*0.09,0.9,"triangle",0.12)); else { note(45,t,0.35,"square",0.05); note(44,t+0.12,0.4,"square",0.04); } }
+function applyVol(){ if(MASTER) MASTER.gain.setTargetAtTime(MUTED?0:VOL/100*0.5,AC.currentTime,0.05); $("#mute").setAttribute("aria-pressed",String(!MUTED)); $("#mute").textContent=MUTED?"🔇":"🎵"; $("#vol").value=VOL; }
+$("#mute").addEventListener("click",()=>{ MUTED=!MUTED; setPref("esc-mute",MUTED?"1":"0"); music(!MUTED&&!!(S&&S.start)||!MUTED); applyVol(); });
+$("#vol").addEventListener("input",(e)=>{ VOL=+e.target.value; setPref("esc-vol",String(VOL)); if(VOL>0&&MUTED){ MUTED=false; setPref("esc-mute","0"); } music(true); applyVol(); });
+applyVol();
+/* a page reload in the middle of the game: the browser needs one click before sound can play */
+document.addEventListener("pointerdown",()=>{ if(!HOST&&S&&S.start&&!S.done&&!MUTED) music(true); },{once:true});
+
+/* ---------- snow (off when the device asks for less motion, unless they switch it on) ---------- */
+const cv=$("#snow"), cx=cv.getContext("2d"); let FL=[], SNOW=pref("esc-snow",matchMedia("(prefers-reduced-motion: reduce)").matches?"0":"1")==="1", raf=0;
+function size(){ cv.width=innerWidth*devicePixelRatio; cv.height=innerHeight*devicePixelRatio; }
+function flakes(){ const n=Math.round(Math.min(90,innerWidth/14)); FL=Array.from({length:n},()=>({x:Math.random()*cv.width,y:Math.random()*cv.height,r:(Math.random()*2.2+0.8)*devicePixelRatio,s:(Math.random()*0.5+0.35)*devicePixelRatio,w:Math.random()*6.28})); }
+function frame(){ cx.clearRect(0,0,cv.width,cv.height); const dark=document.documentElement.classList.contains("dark");
+  cx.fillStyle=dark?"rgba(255,255,255,.85)":"rgba(255,255,255,.95)"; cx.shadowColor=dark?"transparent":"rgba(26,26,26,.25)"; cx.shadowBlur=dark?0:2*devicePixelRatio;
+  for(const f of FL){ f.y+=f.s; f.w+=0.01; f.x+=Math.sin(f.w)*0.35*devicePixelRatio; if(f.y>cv.height+5){ f.y=-5; f.x=Math.random()*cv.width; } cx.beginPath(); cx.arc(f.x,f.y,f.r,0,6.283); cx.fill(); }
+  raf=requestAnimationFrame(frame); }
+function snow(on){ SNOW=on; setPref("esc-snow",on?"1":"0"); $("#snowb").setAttribute("aria-pressed",String(on)); cancelAnimationFrame(raf); if(on){ size(); flakes(); cv.style.display=""; frame(); } else { cx.clearRect(0,0,cv.width,cv.height); cv.style.display="none"; } }
+$("#snowb").addEventListener("click",()=>snow(!SNOW)); addEventListener("resize",()=>{ if(SNOW){ size(); flakes(); } }); snow(SNOW);
 
 /* ---------- light / dark ---------- */
 $("#mode").addEventListener("click",()=>{ const h=document.documentElement, d=!h.classList.contains("dark"); h.classList.toggle("dark",d); try{localStorage.setItem("ncs-theme",d?"dark":"light")}catch(e){} });
