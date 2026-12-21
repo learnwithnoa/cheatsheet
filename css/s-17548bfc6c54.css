@@ -5397,6 +5397,15 @@ html.rd #v-club .cl-towall .cs-act:hover{background:var(--pop)!important;color:v
 html.rd #v-club .cl-past>summary{display:grid!important;grid-template-columns:minmax(0,1fr) 210px 18px;align-items:center;column-gap:18px}
 html.rd #v-club .cl-past>summary>span{margin-left:0!important;text-align:left}
 @media (max-width:640px){html.rd #v-club .cl-past>summary{grid-template-columns:minmax(0,1fr) 18px;row-gap:4px}html.rd #v-club .cl-past>summary>span{grid-column:1;grid-row:2}}
+/* Colour screen for the pocket pet (Buddy settings → Colour screen, ncs-tama-color; Noa Dec 21 2026): the real buddy colours,
+   still a pixel screen: backlit glass, a fine dot-matrix grid, a little dither and grain, slightly crushed colours */
+html.rd[data-tama-color] .rdtm-scr{position:relative;background:radial-gradient(120% 90% at 30% 25%,#F4F1E4 0%,#DCE3D0 60%,#C4CFB7 100%)}
+html.rd[data-tama-color] .rd-tama #bdPet{filter:saturate(1.35) contrast(1.15) brightness(1.02);mix-blend-mode:normal}
+html.rd[data-tama-color] .rdtm-scr::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:2;
+  background:repeating-linear-gradient(0deg,rgba(0,0,0,.10) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,rgba(0,0,0,.07) 0 1px,transparent 1px 3px),
+  conic-gradient(rgba(0,0,0,.06) 25%,transparent 0 50%,rgba(0,0,0,.06) 0 75%,transparent 0) 0 0/2px 2px;
+  box-shadow:inset 0 0 10px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.5)}
+html.rd[data-tama-color][data-rdt="night"] .rdtm-scr{background:radial-gradient(120% 90% at 30% 25%,#2E3B33 0%,#1E2622 70%,#141A17 100%)}
 
 
 /* landing light/dark switch: line icons that roll (Nov 27 2026) */

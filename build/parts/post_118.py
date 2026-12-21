@@ -1,7 +1,7 @@
 # after ext patches: buddy.js cache version + What's new entry for the two new modules
 import sys, re
 p=sys.argv[1]; s=open(p,encoding="utf-8").read()
-s=re.sub(r'buddy\.js\?v=\d+','buddy.js?v=101',s)
+s=re.sub(r'buddy\.js\?v=\d+','buddy.js?v=102',s)
 a='const CHANGELOG=[\n'
 assert s.count(a)==1
 if '2026-1113-mods' not in s:
@@ -961,6 +961,15 @@ s=open(p,encoding="utf-8").read()
 if 'id:"2026-1221-clubtidy"' not in s:
     s=s.replace(a,a+'''  {id:"2026-1221-clubtidy", date:"December 21, 2026", aud:"club", title:"Club page, tidier", items:[
     ["🧽","Small fixes","Every class card on <b>This week</b> has its own colour now (Wildcard Wednesday was missing one), the <b>🧩 Live board</b> button always sits at the bottom of the card, the small → buttons are easier to tap, and the dates in <b>Past weeks</b> line up.","club"]
+  ]},
+''',1)
+    open(p,"w",encoding="utf-8").write(s)
+
+# Dec 21: pocket pet colour screen (quiet: no pop-up)
+s=open(p,encoding="utf-8").read()
+if 'id:"2026-1221-tamacolor"' not in s:
+    s=s.replace(a,a+'''  {id:"2026-1221-tamacolor", date:"December 21, 2026", title:"Your buddy, in colour", items:[
+    ["🌈","Colour screen","The little pocket pet that holds your study buddy can now show it in its real colours, outfit and all, on a pixel screen. Turn it on in your buddy's <b>⚙ Settings → Colour screen</b>.",""]
   ]},
 ''',1)
     open(p,"w",encoding="utf-8").write(s)

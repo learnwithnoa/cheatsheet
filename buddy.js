@@ -1328,7 +1328,8 @@ html.cs-calm .bd-z{animation:none;opacity:.8}
         const C = [["", "Classic", ""], ["pink", "Pink", "#FF6FB5"], ["lime", "Lime", "#B8E62E"], ["yellow", "Yellow", "#F2D21B"], ["orange", "Orange", "#FF8A3D"], ["mint", "Mint", "#5CE0B0"], ["purple", "Purple", "#A98BFF"], ["black", "Black", "#2A2A2E"], ["white", "White", "#F2F0E8"]];
         let clr = false; try { clr = /1/.test(localStorage.getItem("ncs-tama-clear") || ""); } catch (e) {}
         return `<div class="bd-row bd-set bd-tamac"><span>🥚 Pocket pet color</span><span class="bd-tamasw">${C.map(([k, n, c]) => `<button type="button" data-tamac="${k}" aria-pressed="${cur === k}" title="${n}" aria-label="${n}" style="--c:${c || "var(--hl3)"}"></button>`).join("")}</span></div>
-        <label class="bd-row bd-set bd-tamaclr"><span>🫧 See-through shell <small>(like the clear Game Boys)</small></span><input type="checkbox" data-tamaclear ${clr ? "checked" : ""}></label>`; })() : ""}
+        <label class="bd-row bd-set bd-tamaclr"><span>🫧 See-through shell <small>(like the clear Game Boys)</small></span><input type="checkbox" data-tamaclear ${clr ? "checked" : ""}></label>
+        <label class="bd-row bd-set bd-tamaclr"><span>🌈 Colour screen <small>(see your buddy in its real colours)</small></span><input type="checkbox" data-tamacolor ${(() => { try { return /1/.test(localStorage.getItem("ncs-tama-color") || ""); } catch (e) { return false; } })() ? "checked" : ""}></label>`; })() : ""}
       <p class="bd-small">Tip: you can drag your buddy to another spot on the screen.</p>
       <button class="bd-link" type="button" data-m="hide" style="margin-top:6px">Hide my buddy</button>`;
     }
