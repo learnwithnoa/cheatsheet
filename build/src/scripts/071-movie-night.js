@@ -72,13 +72,35 @@
       const H=d.clientHeight, W=d.clientWidth, key=Math.round(H/40)+"x"+Math.round(W/40); if(d.dataset.k===key) return; d.dataset.k=key;
       const day=Math.floor((Date.now()-3*36e5)/864e5)+(p.id==="evHome"?7:0); let r=day*9301+49297; const rnd=()=>(r=(r*9301+49297)%233280)/233280;
       const pick=DOODLES.slice().sort(()=>rnd()-.5), out=[];
-      const put=(k,w,x,y)=>{ if(w<70||x<0||y<0||x+w>W+6||y+w>H) return false; out.push(`<span class="ev-dd" style="left:${x|0}px;top:${y|0}px;--w:${w|0}px;--r:${((rnd()*24)-12).toFixed(1)}deg"><img src="img/doodle/${k}.png" alt="" loading="lazy" decoding="async" draggable="false"></span>`); return true; };
+      const put=(k,w,x,y)=>{ if(w<70||x<0||y<0||x+w>W+6||y+w>H) return false; out.push(`<span class="ev-dd" style="left:${x|0}px;top:${y|0}px;--w:${w|0}px;--r:${((rnd()*24)-12).toFixed(1)}deg"><canvas data-dd="${k}"></canvas></span>`); return true; };
       if(H>=230){ const big=Math.min(W*.72,H*.55,320), x=W*(.02+rnd()*.12), y=H*(.03+rnd()*.06); put(pick[0],big,x,y);
         const s2=Math.min(140,W*.34)*(.7+rnd()*.4), y2=Math.min(H-s2-8,y+big+18+rnd()*40); put(pick[1],s2,W-s2-W*(.04+rnd()*.12),y2);
         if(H-(y2+s2)>120){ const s3=Math.min(105,W*.26)*(.7+rnd()*.4); put(pick[2],s3,W*(.05+rnd()*.2),Math.min(H-s3-12,y2+s2*.6+40+rnd()*(H-y2-s2-s3))); } }
       else if(H>=110){ const s1=Math.min(H-16,120); put(pick[0],s1,W*(.1+rnd()*.5),8); }
-      d.innerHTML=out.join("");
+      d.innerHTML=out.join(""); d.querySelectorAll("canvas[data-dd]").forEach(ddDraw);
     }); }
+  /* each doodle is drawn on a canvas so the mouse can really smudge it: moving over the lines drags the graphite
+     in the direction of the movement and leaves the smear there (until the page reloads), like a hand on pencil */
+  function ddDraw(cv){ const im=new Image(); im.decoding="async"; im.onload=()=>{ const w=parseFloat(getComputedStyle(cv.parentElement).getPropertyValue("--w"))||110, pr=Math.min(devicePixelRatio||1,2);
+      cv.width=Math.round(w*pr); cv.height=Math.round(w*pr*im.naturalHeight/im.naturalWidth); cv.style.width=w+"px"; cv.style.height=(w*im.naturalHeight/im.naturalWidth)+"px";
+      const cx=cv.getContext("2d"); cx.drawImage(im,0,0,cv.width,cv.height); };
+    im.src="img/doodle/"+cv.dataset.dd+".webp"; }
+  if(matchMedia("(hover:hover)").matches&&!matchMedia("(prefers-reduced-motion:reduce)").matches){ let last=null, lastCv=null, tip=null;
+    const local=(cv,e)=>{ const r=cv.getBoundingClientRect(), ang=(parseFloat(getComputedStyle(cv.parentElement).getPropertyValue("--r"))||0)*Math.PI/180;
+      const dx=e.clientX-(r.left+r.width/2), dy=e.clientY-(r.top+r.height/2), c=Math.cos(-ang), sn=Math.sin(-ang), k=cv.width/cv.offsetWidth;
+      return [(dx*c-dy*sn+cv.offsetWidth/2)*k,(dx*sn+dy*c+cv.offsetHeight/2)*k]; };
+    document.addEventListener("pointermove",e=>{ if(e.pointerType!=="mouse"&&e.pointerType!=="pen") return; const cv=e.target.closest&&e.target.closest(".ev-dd canvas");
+      if(!cv||!cv.width){ last=null; lastCv=null; return; } const pt=local(cv,e); if(cv!==lastCv||!last){ last=pt; lastCv=cv; return; }
+      const cx=cv.getContext("2d"), R=Math.round(11*(cv.width/cv.offsetWidth)), dist=Math.hypot(pt[0]-last[0],pt[1]-last[1]); if(dist<1) return;
+      const n=Math.min(40,Math.ceil(dist/1.5)), D=Math.ceil(2*R);
+      if(!tip||tip.width!==D){ tip=document.createElement("canvas"); tip.width=tip.height=D; }   /* a soft round "fingertip" */
+      const tx=tip.getContext("2d");
+      for(let i=0;i<n;i++){ const a=[last[0]+(pt[0]-last[0])*i/n,last[1]+(pt[1]-last[1])*i/n], b=[last[0]+(pt[0]-last[0])*(i+1)/n,last[1]+(pt[1]-last[1])*(i+1)/n];
+        tx.globalCompositeOperation="copy"; tx.drawImage(cv,a[0]-R,a[1]-R,D,D,0,0,D,D);
+        tx.globalCompositeOperation="destination-in"; const g=tx.createRadialGradient(R,R,0,R,R,R); g.addColorStop(0,"rgba(0,0,0,1)"); g.addColorStop(1,"rgba(0,0,0,0)"); tx.fillStyle=g; tx.fillRect(0,0,D,D);
+        cx.globalAlpha=.28; cx.drawImage(tip,b[0]-R,b[1]-R); }
+      cx.globalAlpha=1; last=pt; },{passive:true}); }
+
   { let dt=0; const dl=()=>{ clearTimeout(dt); dt=setTimeout(doodles,120); }; addEventListener("resize",dl); setInterval(dl,3000);
     if(window.ResizeObserver){ const ro=new ResizeObserver(dl); const watch=()=>document.querySelectorAll(".ev-pair>.sn-card").forEach(c=>{ if(!c.dataset.ro){ c.dataset.ro="1"; ro.observe(c); } }); setInterval(watch,2000); watch(); } }
   let tm=0; const later=()=>{ clearTimeout(tm); tm=setTimeout(render,400); };

@@ -7858,12 +7858,15 @@ document.addEventListener("click",e=>{ if(e.target.closest("[data-welcome]")) op
 /* ---------------- what's new (changelog) ---------------- */
 // Add new entries at the TOP. The popup shows the newest entry once to returning students.
 const CHANGELOG=[
+  {id:"2026-1221-binding", date:"December 21, 2026", title:"A new binding", items:[
+    ["📓","Twin-loop wire","Hibi's notebook page now has thin twin-loop wire instead of the big rings, like a planner.",""]
+  ]},
   {id:"2026-1221-bdtouch", date:"December 21, 2026", title:"Little buddy touches", items:[
     ["⤢","Normal size again","In your buddy's window, the new <b>⤢</b> button between <b>＋</b> and <b>－</b> puts the zoom back to normal.",""],
     ["❄️","Softer snow switch","Turning the snow off now lets it fade away, and the flakes are easier to see on light pages.",""]
   ]},
   {id:"2026-1221-doodles", date:"December 21, 2026", aud:"club", title:"Doodles", items:[
-    ["✏️","Margin doodles","On a computer, the Movie Night card is shorter now, and the space under it has a few pencil doodles. Move your mouse over one. 👀",""]
+    ["✏️","Margin doodles","On a computer, the Movie Night card is shorter now, and the space under it has a few pencil doodles. Rub your mouse over one and the pencil smudges. 👀",""]
   ]},
   {id:"2026-1221-tamacolor", date:"December 21, 2026", title:"Your buddy, in colour", items:[
     ["🌈","Colour screen","The little pocket pet that holds your study buddy can now show it in its real colours, outfit and all, on a pixel screen. Turn it on in your buddy's <b>⚙ Settings → Colour screen</b>.",""]

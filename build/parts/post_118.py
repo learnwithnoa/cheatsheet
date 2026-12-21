@@ -978,7 +978,7 @@ if 'id:"2026-1221-tamacolor"' not in s:
 s=open(p,encoding="utf-8").read()
 if 'id:"2026-1221-doodles"' not in s:
     s=s.replace(a,a+'''  {id:"2026-1221-doodles", date:"December 21, 2026", aud:"club", title:"Doodles", items:[
-    ["✏️","Margin doodles","On a computer, the Movie Night card is shorter now, and the space under it has a few pencil doodles. Move your mouse over one. 👀",""]
+    ["✏️","Margin doodles","On a computer, the Movie Night card is shorter now, and the space under it has a few pencil doodles. Rub your mouse over one and the pencil smudges. 👀",""]
   ]},
 ''',1)
     open(p,"w",encoding="utf-8").write(s)
@@ -989,6 +989,15 @@ if 'id:"2026-1221-bdtouch"' not in s:
     s=s.replace(a,a+'''  {id:"2026-1221-bdtouch", date:"December 21, 2026", title:"Little buddy touches", items:[
     ["⤢","Normal size again","In your buddy's window, the new <b>⤢</b> button between <b>＋</b> and <b>－</b> puts the zoom back to normal.",""],
     ["❄️","Softer snow switch","Turning the snow off now lets it fade away, and the flakes are easier to see on light pages.",""]
+  ]},
+''',1)
+    open(p,"w",encoding="utf-8").write(s)
+
+# Dec 21: twin-loop binding (quiet: no pop-up)
+s=open(p,encoding="utf-8").read()
+if 'id:"2026-1221-binding"' not in s:
+    s=s.replace(a,a+'''  {id:"2026-1221-binding", date:"December 21, 2026", title:"A new binding", items:[
+    ["📓","Twin-loop wire","Hibi's notebook page now has thin twin-loop wire instead of the big rings, like a planner.",""]
   ]},
 ''',1)
     open(p,"w",encoding="utf-8").write(s)
