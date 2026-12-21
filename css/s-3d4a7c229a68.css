@@ -930,6 +930,37 @@ button.lp-scr:hover .lp-miki{transform:scale(1.06)}
 .lp-q blockquote{margin:0;font-size:16px;line-height:1.45;font-weight:600}
 .lp-q blockquote::before{content:"“";display:block;font:800 44px/.6 var(--display);color:var(--c);margin:10px 0 2px}
 .lp-story{margin:0;font-size:13.5px;line-height:1.45;color:var(--lp-muted)}
+/* Dec 21 2026 (Noa): real class clip in the club card (YouTube loads only on tap) + "Find your fit" quiz under the two program cards (012 fitDraw) */
+.lp-yt{all:unset;box-sizing:border-box;position:relative;display:block;width:100%;aspect-ratio:16/9;margin:12px 0 4px;background:#000;border:1.5px solid #1A1A1A;cursor:pointer;overflow:hidden}
+.lp-yt img{width:100%;height:100%;object-fit:cover;display:block;opacity:.88}
+.lp-yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.lp-ytp{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:62px;height:62px;display:grid;place-items:center;background:#F2D21B;color:#1A1A1A;border:2px solid #1A1A1A;box-shadow:4px 4px 0 #1A1A1A;transition:transform .15s}
+.lp-ytt{position:absolute;left:0;right:0;bottom:0;padding:8px 10px;background:rgba(10,10,10,.78);color:#fff;font:700 12px/1.3 "Space Mono",ui-monospace,monospace}
+@media (hover:hover){.lp-yt:hover .lp-ytp{transform:translate(-50%,-50%) scale(1.07)}}
+.lp-yt:focus-visible{outline:3px solid #4F73FF;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.lp-ytp{transition:none}}
+.lp-fit{margin-top:24px}
+.lp-fitc{background:#F3F1EA;color:#1A1A1A;border:1.5px solid #1A1A1A;box-shadow:4px 5px 0 rgba(26,26,26,.16);padding:20px 22px;max-width:720px;margin:0 auto;text-align:left}
+.lp-fitk{display:inline-block;font:700 12px/1 "Space Mono",ui-monospace,monospace;letter-spacing:.06em;border:1.5px solid currentColor;padding:5px 7px;margin-bottom:10px}
+.lp-fitc h3{font:600 22px/1.25 "Saira",system-ui,sans-serif;margin:0 0 8px;color:inherit}
+.lp-fitc p{margin:0 0 12px}
+.lp-fitc .lp-fitgo,.lp-fitb .lp-btn{width:auto;display:inline-flex;padding:12px 28px}
+.lp-fito{display:grid;gap:8px}
+.lp-fito button{all:unset;box-sizing:border-box;cursor:pointer;min-height:48px;padding:10px 14px;border:1.5px solid #1A1A1A;background:#E8E6DF;font:500 16px/1.3 "Saira",system-ui,sans-serif;color:#1A1A1A}
+@media (hover:hover){.lp-fito button:hover{background:#FBF1B0}}
+.lp-fito button:focus-visible,.lp-fitagain:focus-visible{outline:3px solid #4F73FF;outline-offset:2px}
+.lp-fitbar{display:flex;gap:5px;margin-bottom:14px}.lp-fitbar i{flex:1;height:8px;border:1.5px solid #1A1A1A}.lp-fitbar i.on{background:#F2D21B}
+.lp-fitr{border-left:5px solid #F2D21B;background:#FBF1B0;color:#1A1A1A;padding:12px 14px;margin:4px 0 14px}
+.lp-fitr b{display:block;font:600 20px/1.25 "Saira",system-ui,sans-serif;margin-bottom:4px}
+.lp-fitb{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.lp-fitagain{all:unset;box-sizing:border-box;cursor:pointer;min-height:44px;padding:10px 16px;border:1.5px solid currentColor;font:700 13px/1.4 "Space Mono",ui-monospace,monospace}
+.lp-fitn{font:400 13px/1.4 "Space Mono",ui-monospace,monospace;opacity:.75;margin:12px 0 0!important}
+html[data-rdt="night"] .lp-fitc{background:#212125;color:#ECECE4;border-color:#ECECE4;box-shadow:4px 5px 0 rgba(0,0,0,.5)}
+html[data-rdt="night"] .lp-fito button{background:#17171A;color:#ECECE4;border-color:#ECECE4}
+html[data-rdt="night"] .lp-fitbar i{border-color:#ECECE4}
+html[data-rdt="night"] .lp-yt{border-color:#ECECE4}
+html.rd .lp .lp-fitc h3{text-transform:none;font:600 21px/1.3 "Saira",system-ui,sans-serif;letter-spacing:0}
+html.rd .lp .lp-fito button[data-fit]{font:500 16px/1.3 "Saira",system-ui,sans-serif;text-transform:none;letter-spacing:0}
 /* Dec 20 2026 (Noa, option B pink): the Sin Nervios ticket under the hero (012 snStub); hides itself once the course starts */
 .lp-snt{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;margin:18px 0 6px;text-decoration:none;color:#fff;background:#FF3EA5;border:2px solid #1A1A1A;box-shadow:4px 5px 0 rgba(26,26,26,.22);overflow:hidden}
 .lp-snt::before,.lp-snt::after{content:"";position:absolute;width:20px;height:20px;border-radius:50%;background:var(--lp-bg);border:2px solid #1A1A1A;right:136px}

@@ -242,8 +242,39 @@
     return (left===0?`<span class="lp-snt-n">0</span><span class="lp-snt-u">${L("course full · message me for the next one","curso lleno · escríbeme para el próximo")}</span>`:left===1?`<span class="lp-snt-n">1</span><span class="lp-snt-u">${L("last seat","último cupo")}</span>`:`<span class="lp-snt-n">${left}<small> / ${SN.max}</small></span><span class="lp-snt-u">${L("seats left","cupos disponibles")}</span>`)+sq+go; }
   function snLoad(){ if(snAsked) return; snAsked=true;
     fetch("https://hibi-pay.learnwithnoa.workers.dev/api/course-seats").then(r=>r.ok?r.json():null).then(d=>{ if(!d||!d.max) return; SN=d; const r=document.querySelector("#lpSnt .lp-snt-r"); if(r) r.innerHTML=snStub(); }).catch(()=>{}); }
+  /* Dec 21 2026 (Noa): "Find your fit": 3 quick English questions (A2, B1, B2) + 2 about them -> 1:1, the club or both.
+     Never says a CEFR level (5 questions can't know it); answers are not saved anywhere. The club video in the card loads YouTube only when tapped. */
+  const FIT=()=>[
+    {t:L("Complete: “Yesterday I ___ to the supermarket.”","Completa: “Yesterday I ___ to the supermarket.”"),o:[["go",0],["went",1],["gone",0]]},
+    {t:L("Complete: “I’ve lived here ___ 2019.”","Completa: “I’ve lived here ___ 2019.”"),o:[["since",1],["for",0],["from",0]]},
+    {t:L("Complete: “If I ___ more time, I’d travel more.”","Completa: “If I ___ more time, I’d travel more.”"),o:[["have",0],["will have",0],["had",1]]},
+    {t:L("What do you want English for?","Para qué quieres el inglés?"),o:[[L("A specific goal: a job interview, an exam, moving abroad","Una meta concreta: una entrevista, un examen, irme a otro país"),"goal"],[L("To speak more and lose the fear","Hablar más y perderle el miedo"),"talk"],[L("Both","Las dos cosas"),"both"]]},
+    {t:L("What do you prefer?","Qué prefieres?"),o:[[L("Sessions just for me","Sesiones solo para mí"),"solo"],[L("Practising with a group","Practicar con un grupo"),"group"],[L("I don’t mind","Me da lo mismo"),"any"]]}];
+  let fitI=-1, fitScore=0, fitAns={};
+  function fitDraw(){
+    const el=document.getElementById("lpFit"); if(!el) return; const Q=FIT();
+    const bar=(n)=>`<div class="lp-fitbar" aria-hidden="true">${Q.map((_,k)=>`<i class="${k<n?"on":""}"></i>`).join("")}</div>`;
+    if(fitI<0){ el.innerHTML=`<div class="lp-fitc"><span class="lp-fitk">${L("NOT SURE WHICH ONE?","NO SABES CUÁL ELEGIR?")}</span><h3>${L("Find your fit in 1 minute","Descubre cuál es para ti en 1 minuto")}</h3><p>${L("5 quick questions: 3 about your English and 2 about you.","5 preguntas rápidas: 3 sobre tu inglés y 2 sobre ti.")}</p><button type="button" class="lp-btn lp-amber lp-fitgo" data-fit="start">${L("Start","Empezar")}</button></div>`; return; }
+    if(fitI<Q.length){ const q=Q[fitI]; el.innerHTML=`<div class="lp-fitc">${bar(fitI)}<span class="lp-fitk">${L("QUESTION","PREGUNTA")} ${fitI+1} ${L("OF","DE")} ${Q.length}</span><h3>${q.t}</h3><div class="lp-fito">${q.o.map((o,k)=>`<button type="button" data-fit="${k}">${o[0]}</button>`).join("")}</div></div>`; return; }
+    const ready=fitScore>=2, goal=fitAns[3], pref=fitAns[4];
+    let r;
+    if(!ready) r=[L("1:1 is your best start","1:1 es tu mejor comienzo"),L("We go at your pace, and I get you ready for the club when it’s time. The club is for B1 and up.","Así avanzamos a tu ritmo y te preparo para el club cuando llegue el momento. El club es para B1 en adelante."),"cal"];
+    else if(goal==="goal"&&pref!=="group") r=[L("Your best option: 1:1 sessions","Tu mejor opción: sesiones 1:1"),L("You have a specific goal, and in 1:1 we build everything around it. With your level you can join the club too.","Tienes una meta concreta, y en 1:1 armamos todo en torno a ella. Con tu nivel también puedes sumarte al club."),"cal"];
+    else if(goal==="both"||pref==="any") r=[L("Both work for you","Las dos te sirven"),L("Your level already fits the club. If you also have a specific goal, 1:1 gets you there faster. Lots of people do both.","Con tu nivel ya puedes estar en el club. Si además tienes una meta concreta, el 1:1 te lleva más rápido. Muchos hacen las dos cosas."),"cal"];
+    else r=[L("You look ready for the club","Parece que estás listo o lista para el club"),L("Your level looks right for the club’s classes. Message me and I’ll set up your 2 free weeks.","Tu nivel se ve bien para las clases del club. Escríbeme y activo tus 2 semanas gratis."),"ig"];
+    el.innerHTML=`<div class="lp-fitc">${bar(Q.length)}<span class="lp-fitk">${L("YOUR RESULT","TU RESULTADO")}</span><div class="lp-fitr"><b>${r[0]}</b>${r[1]}</div><div class="lp-fitb">${r[2]==="ig"?`<a class="lp-btn lp-green" href="${IG_DM}" target="_blank" rel="noopener">${L("Want to try it? Write to me","Quieres probarlo? Escríbeme")}</a>`:`<a class="lp-btn lp-amber" href="${BOOK_FORM}" target="_blank" rel="noopener" data-lpcal>${L("Book a free kickoff","Agenda tu kickoff gratis")}</a>`}<button type="button" class="lp-fitagain" data-fit="again">${L("Try again","Otra vez")}</button></div><p class="lp-fitn">${L("A quick guide, not a level test.","Es una guía rápida, no un test de nivel.")} (${fitScore} ${L("of 3 right","de 3 correctas")})</p></div>`;
+  }
+  document.addEventListener("click",(e)=>{
+    const y=e.target.closest&&e.target.closest("[data-lpyt]");
+    if(y&&!y.querySelector("iframe")){ const f=document.createElement("iframe"); f.src="https://www.youtube-nocookie.com/embed/"+y.dataset.lpyt+"?autoplay=1&rel=0"; f.title="Noa's English Club · The Pitch"; f.allow="autoplay; encrypted-media; picture-in-picture; fullscreen"; f.allowFullscreen=true; y.innerHTML=""; y.appendChild(f); y.style.cursor="default"; return; }
+    const b=e.target.closest&&e.target.closest("[data-fit]"); if(!b) return;
+    const v=b.dataset.fit, Q=FIT();
+    if(v==="start"||v==="again"){ fitI=0; fitScore=0; fitAns={}; }
+    else { const o=Q[fitI].o[+v][1]; if(fitI<3) fitScore+=o; else fitAns[fitI]=o; fitI++; }
+    fitDraw();
+  });
   function landing(){
-    setTimeout(rvLoad,0); if(Date.now()<Date.parse("2027-01-06T00:30:00Z")) setTimeout(snLoad,0);
+    setTimeout(rvLoad,0); setTimeout(()=>{ fitI=-1; fitDraw(); },0); if(Date.now()<Date.parse("2027-01-06T00:30:00Z")) setTimeout(snLoad,0);
     const feat=(e,c,t,d)=>`<div class="lp-shot lp-glass" style="--c:${c}">${e.startsWith("<")?`<button type="button" class="lp-scr lp-scr-pet" data-lppet aria-label="${L("Pet Miki","Acariciar a Miki")}">${e}</button>`:`<div class="lp-scr" aria-hidden="true"><span class="lp-emo">${e}</span></div>`}<b>${t}</b><span>${d}</span></div>`;
     const faq=(q,a)=>`<details class="lp-faq lp-glass"><summary>${q}</summary><p>${a}</p></details>`;
     const dark=lpDark(); if(document.documentElement.classList.contains("rd")) document.documentElement.setAttribute("data-rdt",dark?"night":"light");   /* the redesign's landing follows the same light/dark choice */
@@ -299,6 +330,7 @@
         <p class="lp-more"><a href="programas/#1a1">${L("Full details: plans, prices and FAQ","Ver planes, precios y preguntas en detalle")} →</a></p></div>
       <div class="lp-prog lp-glass" style="--c:var(--lp-teal);--g:linear-gradient(90deg,#34D399,#0D9488)"><span class="lp-tag">NOA’S ENGLISH CLUB</span><h3>${L("Speak more, every week","Habla más, cada semana")}</h3>
         <p class="lp-for">${L("Live conversation classes on Zoom with people at your level (B1 to C1). Chile time.","Clases de conversación en vivo por Zoom con gente de tu nivel (B1 a C1). Hora de Chile.")}</p>
+        <button type="button" class="lp-yt" data-lpyt="ZAtNHjRtLvI" aria-label="${L("Watch a real club class: The Pitch","Mira una clase real del club: The Pitch")}"><img src="https://i.ytimg.com/vi/ZAtNHjRtLvI/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="lp-ytp" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span><span class="lp-ytt">${L("▶ Watch a real class · Wildcard Wednesday: The Pitch","▶ Mira una clase real · Wildcard Wednesday: The Pitch")}</span></button>
         <ul><li>${L("3 live classes a week, built so everyone talks","3 clases en vivo por semana, pensadas para que todos hablen")}</li><li>${L("Every class recorded, in the club Library on Hibi","Cada clase grabada, en la Biblioteca del club en Hibi")}</li><li>${L("The new words from each class, ready to save in your notebook","Las palabras nuevas de cada clase, listas para guardar en tu cuaderno")}</li><li>${L("A weekly podcast that recaps the club’s classes","Un podcast semanal que resume las clases del club")}</li></ul>
         <div class="lp-wk lp-wk4"><span class="d">${L("MON","LUN")}</span><span>🧠 Deep Dive</span><span class="t">8:00 pm</span><span class="m">90 min</span><span class="d">${L("WED","MIÉ")}</span><span>🃏 Wildcard</span><span class="t">8:00 pm</span><span class="m">90 min</span><span class="d">${L("FRI","VIE")}</span><span>😎 Free Talk</span><span class="t">2:30 pm</span><span class="m">60 min</span></div>
         <a class="lp-btn lp-green" href="${IG_DM}" target="_blank" rel="noopener">${L("Want to try it? Write to me","Quieres probarlo? Escríbeme")}</a>
@@ -306,6 +338,7 @@
         <p class="lp-price">${L("Then $35.000 CLP / US$35 a month, or $210.000 CLP / US$210 a year · cancel anytime","Después $35.000 CLP / US$35 al mes, o $210.000 CLP / US$210 al año · cancelas cuando quieras")}</p>
         <p class="lp-more"><a href="programas/#club">${L("Full details: schedule, prices and FAQ","Ver horarios, precios y preguntas en detalle")} →</a></p></div>
       </div>
+      <div class="lp-fit" id="lpFit"></div>
     </section>
 
     <section class="lp-sec"><h2>${L("And between classes: Hibi","Y entre clases: Hibi")}</h2><p class="lp-sub">${L("Included for every student and club member.","Incluido para cada estudiante y miembro del club.")}</p>
