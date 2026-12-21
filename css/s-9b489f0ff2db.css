@@ -5460,6 +5460,58 @@ html.rd #rdHome .rdh-logw{display:flex;flex-direction:column}
 html.rd #rdHome .rdh-logfill{flex:1 1 auto;position:relative;overflow:hidden;min-height:0;pointer-events:none}
 @media (max-width:700px){html.rd #rdHome .rdh-logfill{display:none}}
 html.cs-simple.rd #rdHome .rdh-logfill{display:none}
+/* Members map in the Buddy park (Noa, Dec 21 2026; 076-members-map.js) */
+.mm-card{margin:26px 0 0}
+.mm-card h2{margin:0 0 4px;font:700 22px/1.2 var(--display,inherit)}
+.mm-lede{margin:0 0 10px;color:var(--muted);font-size:15px;max-width:70ch}
+.mm-bar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.mm-btn{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:6px 12px;border:1px solid var(--rule,#1A1A1A);background:var(--surface,#fff);color:var(--ink,#1A1A1A);font:700 12px var(--mono,monospace);text-transform:uppercase;letter-spacing:.03em}
+.mm-btn:hover,.mm-btn[aria-pressed="true"]{background:var(--pop,#F2D21B);color:var(--pop-ink,#1A1A1A)}
+.mm-btn:focus-visible,.mm-pin:focus-visible{outline:2px solid var(--ink,#1A1A1A);outline-offset:2px}
+.mm-cols{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:820px){.mm-cols{grid-template-columns:1fr}}
+.mm-sheet,.mm-side{background:var(--surface,#fff);border:1px solid var(--rule,#1A1A1A);box-shadow:5px 5px 0 var(--rule,#1A1A1A);padding:14px}
+.mm-fig{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin:0 0 8px;font:700 11px var(--mono,monospace);text-transform:uppercase;letter-spacing:.05em}
+.mm-fig span:last-child{color:var(--muted);font-weight:400}
+.mm-svg{display:block;width:100%;height:auto;touch-action:manipulation}
+.mm-land{fill:#8E897C}
+.mm-sea{fill:rgba(26,26,26,.09)}
+html.dark .mm-land,html[data-rdt="night"] .mm-land{fill:#6F6B62}
+html.dark .mm-sea,html[data-rdt="night"] .mm-sea{fill:rgba(255,255,255,.07)}
+.mm-pin{cursor:pointer;outline:none}
+.mm-pin .mm-b{fill:var(--pop,#F2D21B);stroke:#1A1A1A;stroke-width:.35}
+.mm-pin.sel .mm-b{fill:#FF6FB5}
+.mm-pin text{font-family:var(--mono,monospace);font-weight:700;fill:var(--ink,#1A1A1A);paint-order:stroke;stroke:var(--surface,#fff);stroke-width:.5px;text-transform:uppercase}
+.mm-on{fill:none;stroke:#2FA84F;stroke-width:.5;animation:mmPulse 2.2s ease-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes mmPulse{0%{opacity:.95;transform:scale(1)}100%{opacity:0;transform:scale(2.4)}}
+@media (prefers-reduced-motion:reduce){.mm-on{animation:none}}
+.mm-leg{display:flex;flex-wrap:wrap;gap:14px;margin:8px 0 0;font:400 12px var(--mono,monospace);color:var(--muted)}
+.mm-li{display:inline-block;width:10px;height:10px;margin-right:6px;vertical-align:-1px;border:1px solid #1A1A1A;background:var(--pop,#F2D21B)}
+.mm-li.mm-lg{background:#2FA84F;border-color:#2FA84F}
+.mm-k{margin:0 0 4px;font:700 11px var(--mono,monospace);text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.mm-side h3{margin:0 0 4px;font:700 19px/1.2 var(--display,inherit)}
+.mm-sub{margin:0;color:var(--muted);font-size:14.5px}
+.mm-g{color:#2FA84F}
+.mm-ppl{list-style:none;margin:10px 0 0;padding:0}
+.mm-ppl li{display:flex;align-items:center;gap:10px;padding:6px 0;border-top:1px dashed var(--rule,#ccc);font-size:15px}
+.mm-ppl li small{color:var(--muted);font-size:12.5px}
+.mm-ppl .mm-more{color:var(--muted);font-size:14px}
+.mm-av{width:26px;height:26px;flex:none;display:grid;place-items:center;border:1.5px solid #1A1A1A;background:var(--pop,#F2D21B);color:#1A1A1A;font:700 11px var(--mono,monospace)}
+.mm-dot{width:8px;height:8px;margin-left:auto;flex:none;background:#2FA84F;box-shadow:0 0 0 3px rgba(47,168,79,.25)}
+.mm-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+.mm-stats div{border:1px solid var(--rule,#ccc);padding:7px 8px;background:var(--bg,#eee)}
+.mm-stats b{display:block;font:300 24px/1 var(--display,inherit);margin-bottom:3px}
+.mm-stats span{display:block;font:400 11px/1.25 var(--mono,monospace);color:var(--muted)}
+.mm-me{margin:14px 0 0;font-size:15px;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.mm-me small{color:var(--muted)}
+.mm-acts{display:inline-flex;flex-wrap:wrap;gap:8px}
+.mm-form{margin:14px 0 0;padding:12px;border:1px dashed var(--rule,#1A1A1A);display:grid;gap:8px;max-width:560px}
+.mm-form label{font:700 12px var(--mono,monospace);text-transform:uppercase;letter-spacing:.04em}
+.mm-row{display:flex;flex-wrap:wrap;gap:8px}
+.mm-row input{flex:1 1 180px;min-height:36px;padding:6px 10px;border:1px solid var(--rule,#1A1A1A);background:var(--surface,#fff);color:var(--ink,#1A1A1A);font:inherit;border-radius:0}
+.mm-res{display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.mm-res .mm-btn{text-transform:none;font:500 14px var(--body,inherit);letter-spacing:0}
+html.cs-simple .mm-card{display:none}
 
 
 /* landing light/dark switch: line icons that roll (Nov 27 2026) */

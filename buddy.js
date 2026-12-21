@@ -370,10 +370,14 @@ frog:{name:"Kero",species:"Frog",sub:"ribbit-ready",
   /* once a day, say "still here" to the park, so active people never look away (the park hides buddies quiet for 30 days) */
   const parkHello = () => { try { const d = new Date().toDateString(); if (localStorage.getItem("cs-park-day") !== d && window.__csPark && window.__csPark.signedIn() && !window.__csViewAsMode && !window.__csPreview) { localStorage.setItem("cs-park-day", d); publishPark(); } } catch (e) {} };
   setTimeout(parkHello, 8000); setInterval(parkHello, 600000);
+  window.__bdPubPark = () => { try { publishPark(); } catch (e) {} };
   function publishPark() {
     const P = window.__csPark; if (!P || !P.signedIn()) return;
-    if (S.on !== true || !S.a) { P.publish({ on: false }); return; }
-    P.publish({ on: true, a: S.a, c: S.c | 0, n: String(S.n || "").slice(0, 16), head: S.head || null, face: S.face || null, neck: S.neck || null, seas: S.seas !== false, lvl: typeof level === "function" ? level() : 1, cefr: (window.csLevel && window.csLevel().lv) || "", words: counts().words, shiny: !!(S.shiny && S.mw >= 400), ...(typeof duelPub === "function" ? duelPub() : {}) });
+    /* Dec 21 2026 (Noa): the members map in the Buddy park: city or country only, from Settings on the map card or the device's time zone; none when hidden */
+    let loc = null; try { loc = window.__csMapLoc ? window.__csMapLoc() : null; } catch (e) {}
+    const L = loc ? { loc } : {};
+    if (S.on !== true || !S.a) { P.publish({ on: false, ...L }); return; }
+    P.publish({ ...L, on: true, a: S.a, c: S.c | 0, n: String(S.n || "").slice(0, 16), head: S.head || null, face: S.face || null, neck: S.neck || null, seas: S.seas !== false, lvl: typeof level === "function" ? level() : 1, cefr: (window.csLevel && window.csLevel().lv) || "", words: counts().words, shiny: !!(S.shiny && S.mw >= 400), ...(typeof duelPub === "function" ? duelPub() : {}) });
   }
   function counts() {
     let words = 0, learned = 0;
@@ -1666,6 +1670,7 @@ html.cs-calm .bd-z{animation:none;opacity:.8}
     catch (e) { parkBusy = false; msg(/permission/i.test(String(e && (e.code || e.message))) ? "The park isn't open yet. Check back soon! 🌳" : `Couldn't load the park. <button class="bd-b" type="button" data-park="retry">Try again</button>`); return; }
     parkBusy = false;
     const listAll = list.slice();
+    window.__csParkList = listAll; document.dispatchEvent(new CustomEvent("cs-parklist"));
     const mine = list.find(x => x.me);
     /* Nov 23 2026: buddies of people who haven't used Hibi in 30 days rest at home (past students, people on a break); they come back the day their owner does */
     const AWAY = 30 * 864e5, atMs = x => x.at && typeof x.at.toMillis === "function" ? x.at.toMillis() : (typeof x.at === "number" ? x.at : 0);

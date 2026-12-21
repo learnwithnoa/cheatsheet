@@ -7858,6 +7858,10 @@ document.addEventListener("click",e=>{ if(e.target.closest("[data-welcome]")) op
 /* ---------------- what's new (changelog) ---------------- */
 // Add new entries at the TOP. The popup shows the newest entry once to returning students.
 const CHANGELOG=[
+  {id:"2026-1221-map", date:"December 21, 2026", title:"A map of where we study from", items:[
+    ["🗺️","Members map","Under the <b>Buddy park</b> there's now a map of where everyone on Hibi studies from. Tap a square to see who's there, or zoom in to Chile to see the cities. Green squares have someone studying right now.","park"],
+    ["📍","Your spot","You start in your time zone's city. Pick your real city or hide yourself from the map right under it. Only the city shows, never an address.","park"]
+  ]},
   {id:"2026-1221-online", date:"December 21, 2026", title:"Hibi 3.2: studying together", items:[
     ["🟢","Who's here now","See how many people are studying on Hibi right now: on a computer it's the <b>● on Hibi</b> button at the top (tap it to see what they're doing), on a phone it's on Home, under the date.",""],
     ["🐾","Glowing buddies","In the <b>Buddy park</b>, the buddies of people who are on Hibi right now glow green.","park"],

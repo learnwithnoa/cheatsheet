@@ -1,7 +1,7 @@
 # after ext patches: buddy.js cache version + What's new entry for the two new modules
 import sys, re
 p=sys.argv[1]; s=open(p,encoding="utf-8").read()
-s=re.sub(r'buddy\.js\?v=\d+','buddy.js?v=103',s)
+s=re.sub(r'buddy\.js\?v=\d+','buddy.js?v=104',s)
 a='const CHANGELOG=[\n'
 assert s.count(a)==1
 if '2026-1113-mods' not in s:
@@ -1009,6 +1009,16 @@ if 'id:"2026-1221-online"' not in s:
     ["🟢","Who's here now","See how many people are studying on Hibi right now: on a computer it's the <b>● on Hibi</b> button at the top (tap it to see what they're doing), on a phone it's on Home, under the date.",""],
     ["🐾","Glowing buddies","In the <b>Buddy park</b>, the buddies of people who are on Hibi right now glow green.","park"],
     ["🗂️","Also new today","Daily flashcards with four answers, a colour screen for your pocket pet, a new notebook binding and a few pencil doodles.",""]
+  ]},
+''',1)
+    open(p,"w",encoding="utf-8").write(s)
+
+# Dec 21: members map in the Buddy park (quiet)
+s=open(p,encoding="utf-8").read()
+if 'id:"2026-1221-map"' not in s:
+    s=s.replace(a,a+'''  {id:"2026-1221-map", date:"December 21, 2026", title:"A map of where we study from", items:[
+    ["🗺️","Members map","Under the <b>Buddy park</b> there's now a map of where everyone on Hibi studies from. Tap a square to see who's there, or zoom in to Chile to see the cities. Green squares have someone studying right now.","park"],
+    ["📍","Your spot","You start in your time zone's city. Pick your real city or hide yourself from the map right under it. Only the city shows, never an address.","park"]
   ]},
 ''',1)
     open(p,"w",encoding="utf-8").write(s)
