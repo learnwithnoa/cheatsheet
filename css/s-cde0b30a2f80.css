@@ -5334,6 +5334,11 @@ html[data-theme=dark] .rvf-err,html[data-rdt=night] .rvf-err{color:#FF8A80}
 #v-sinnervios .snv-pr{padding-left:2px}
 
 
+/* Music icon bars: three shades of the member's pop color (Noa, Dec 21 2026) */
+html.rd #musicBtn .eq i:nth-child(1){background:color-mix(in srgb,var(--pop) 72%,#fff)}
+html.rd #musicBtn .eq i:nth-child(2){background:var(--pop)}
+html.rd #musicBtn .eq i:nth-child(3){background:color-mix(in srgb,var(--pop) 68%,#000)}
+
 
 /* landing light/dark switch: line icons that roll (Nov 27 2026) */
 .lp-mode{position:relative;overflow:hidden;color:var(--lp-ink,currentColor)}
