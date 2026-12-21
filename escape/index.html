@@ -414,7 +414,7 @@ function play(){
   const check=()=>{ const v=inp.value; if(!v.trim()) return; 
     if(R.ok.includes(norm(v))){ sfx("good"); S.solved=true; save(); push(); play(); return; }
     sfx("bad"); S.wrong++; S.last=v.trim().slice(0,40); save(); msg.className="msg bad"; msg.textContent="Not quite. Talk it through and try again."; inp.classList.remove("shake"); void inp.offsetWidth; inp.classList.add("shake"); inp.select(); push(); };
-  $("#check").addEventListener("click",check); inp.addEventListener("keydown",(e)=>{if(e.key==="Enter")check();});
+  $("#check").addEventListener("click",check); inp.addEventListener("keydown",(e)=>{ if(e.key==="Enter"){ e.preventDefault(); if(!e.repeat) check(); } });   /* preventDefault: the same Enter used to press the "next room" button too (Dec 21 2026) */
   const h=$("#hint"); if(h) h.addEventListener("click",(e)=>{ const r=h.getBoundingClientRect(), x=e.clientX||r.left+r.width/2, y=e.clientY||r.top; S.h[i]++; S.pen+=HINT; save(); push(); play(); penPop(x,y,HINT/60); });
   const rv=$("#reveal"); if(rv) rv.addEventListener("click",(e)=>{ const cx0=e.clientX||innerWidth/2, cy0=e.clientY||innerHeight/2; if(S.h[i]<2) return; if(!confirm("Show the answer? It adds 5 minutes to your time.")) return; S.r[i]=1; S.pen+=REVEAL; save(); push(); play(); penPop(cx0,cy0,REVEAL/60); });
   inp.focus();
