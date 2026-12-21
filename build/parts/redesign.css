@@ -2052,3 +2052,8 @@ html.cs-simple.rd .dd-tail{display:none!important}
 @media print{html.rd .dd-tail{display:none!important}}
 /* Dec 21 2026 (sweep): the top-bar windows keep the same scrollbar room whether they scroll or not, so the × lines up in all of them (the account window is the only tall one) */
 html.rd :is(#authPanel,#csPanel,#musicPanel,#tmPanel,#qa){scrollbar-width:thin;scrollbar-gutter:stable}
+
+/* members map (Noa, Dec 21 2026, option C): on computers the side card stops at the map's height and the people list scrolls inside it */
+#mmCard .mm-side{display:flex;flex-direction:column;max-height:var(--mmh,none);box-sizing:border-box}
+#mmCard .mm-side>*{flex-shrink:0}
+#mmCard .mm-side>.mm-ppl{flex:1 1 auto;min-height:60px;overflow-y:auto;padding-right:6px;scrollbar-width:thin;overscroll-behavior:contain}

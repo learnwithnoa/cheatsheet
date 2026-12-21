@@ -112,7 +112,7 @@
         `<text x="${tx}" y="${o.y+h*.8}" text-anchor="${o.a}" style="font-size:${fs}px">${esc(p.label)} ${p.n}</text></g>`; });
     const tot=ps.length, on=ps.filter(p=>p.on).length, p=all.find(x=>x.id===sel);
     const ppl=p?p.ppl.slice().sort((a,b)=>(b.me-a.me)||(b.on-a.on)||a.first.localeCompare(b.first)):[];
-    const shown=ppl.slice(0,12), more=ppl.length-shown.length;
+    const shown=ppl.slice(0,60), more=ppl.length-shown.length;   /* the list scrolls inside the side card on computers (Noa, Dec 21 2026: option C) */
     const side=p?`<p class="mm-k">${esc(p.label)}${mode!=="world"&&!p.far?" · "+esc(country(p.cc)):p.cty?" · city not set yet":""}</p><h3>${p.n} ${p.n===1?"person studies":"people study"} here</h3><p class="mm-sub">${p.o?`<b class="mm-g">${p.o} studying right now</b>`:"Nobody studying right now"}</p>`+
       `<ul class="mm-ppl">${shown.map(q=>`<li><span class="mm-av" aria-hidden="true">${esc((q.first||"?").charAt(0).toUpperCase())}</span><span>${esc(q.first)}${q.loc.n&&!q.loc.c&&(mode==="world"||p.far||q.loc.n!==p.name)?` <small>${esc(q.loc.n)}</small>`:""}</span>${q.on?'<i class="mm-dot" title="Studying now"></i>':""}</li>`).join("")}${more>0?`<li class="mm-more">+ ${more} more</li>`:""}</ul>`
       :`<h3>Nobody on the map yet</h3><p class="mm-sub">Members appear the next time they open Hibi.</p>`;
@@ -130,8 +130,13 @@
       <svg class="mm-svg" viewBox="0 0 ${g.cols} ${g.rows}" role="img" aria-label="Map of where Hibi members study from">${grid()}${pins}</svg>
       ${chips}<p class="mm-leg"><span><i class="mm-li"></i>people in a ${zoomed?"city":"country"} (bigger = more)</span><span><i class="mm-li mm-lg"></i>studying right now</span></p>${wait?`<p class="mm-wait">🕓 <b>${wait}</b> more ${wait===1?"member isn't":"members aren't"} on the map yet: ${wait===1?"they show":"they'll show"} up the next time they open Hibi.</p>`:""}</div>
       <aside class="mm-side" aria-live="polite">${side}<div class="mm-stats"><div><b>${tot}</b><span>on the map</span></div><div><b>${new Set(ps.map(q=>q.loc.cc)).size}</b><span>countries</span></div><div><b class="mm-g">${on}</b><span>studying now</span></div></div></aside></div>${mine}`;
+    fit();
     if(editing){ const i=document.getElementById("mmCity"); if(i&&document.activeElement!==i&&!Array.isArray(found)) i.focus(); }
   }
+  /* computers: the side card is never taller than the map next to it; its people list scrolls instead */
+  function fit(){ const c=document.getElementById("mmCard"); if(!c) return; const sh=c.querySelector(".mm-sheet"), sd=c.querySelector(".mm-side"); if(!sh||!sd) return;
+    const side=sd.getBoundingClientRect().left>sh.getBoundingClientRect().right-4; c.style.setProperty("--mmh",side?Math.round(sh.getBoundingClientRect().height)+"px":"none"); }
+  addEventListener("resize",()=>{ clearTimeout(fit.t); fit.t=setTimeout(fit,150); });
   let t=0; const redraw=()=>{ clearTimeout(t); t=setTimeout(()=>{ const v=document.getElementById("v-park"); if(!v||v.hidden) return; load().then(d=>{ if(d) draw(); }); },120); };
   document.addEventListener("cs-parklist",redraw);
   document.addEventListener("cs-online",()=>{ if(document.getElementById("mmCard")&&!editing) redraw(); });
