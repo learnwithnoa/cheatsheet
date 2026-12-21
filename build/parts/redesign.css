@@ -1832,3 +1832,12 @@ html[data-theme=dark] .rvf-err,html[data-rdt=night] .rvf-err{color:#FF8A80}
 html.rd #musicBtn .eq i:nth-child(1){background:color-mix(in srgb,var(--pop) 72%,#fff)}
 html.rd #musicBtn .eq i:nth-child(2){background:var(--pop)}
 html.rd #musicBtn .eq i:nth-child(3){background:color-mix(in srgb,var(--pop) 68%,#000)}
+
+/* Study buddy gadget 1.3x bigger on computers (Noa, Dec 21 2026, option A) */
+@media (min-width:901px){
+html.rd .rd-tama{transform-origin:bottom right}
+html.rd .bd:not(.rd-peek) .rd-tama,html.rd .bd.rd-out .rd-tama{transform:scale(1.3)}
+html.rd .bd.rd-peek:not(.rd-out) .rd-tama{transform:rotate(-10deg) scale(1.3)}
+html.rd .bd.rd-peek.rd-peek-l:not(.rd-out) .rd-tama{transform:rotate(10deg) scale(1.3);transform-origin:bottom left}
+html.rd .bd.rd-peek:not(.rd-out) .rd-tama:hover{transform:rotate(-4deg) scale(1.3)}
+}
