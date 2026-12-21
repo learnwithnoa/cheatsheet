@@ -1355,6 +1355,13 @@ function todays5(){
 ⟦include:parts/intbank.js⟧
 ⟦include:parts/prepbank.js⟧
 ⟦include:parts/cwbank.js⟧
+⟦include:parts/vexbank.js⟧
+⟦include:parts/vphbank.js⟧
+⟦include:parts/vtrbank.js⟧
+⟦include:parts/vwkbank.js⟧
+⟦include:parts/vprbank.js⟧
+⟦include:parts/vptbank.js⟧
+⟦include:parts/vmtbank.js⟧
 ⟦include:parts/prcbank.js⟧
 ⟦include:parts/modbank.js⟧
 ⟦include:parts/cmpbank.js⟧
@@ -1395,7 +1402,15 @@ function todays5(){
     rel:{id:"rel",name:"Relative clauses",lname:"relative clauses",the:"",stages:REL_STAGES,test:REL_TEST,toy:"🧶 Ball of yarn",toyName:"Ball of yarn",ico:"🔗"},
     rep:{id:"rep",name:"Reported speech",lname:"reported speech",the:"",stages:REP_STAGES,test:REP_TEST,toy:"☎️ Old telephone",toyName:"Old telephone",ico:"💬"},
     prep:{id:"prep",name:"Prepositions",lname:"prepositions",the:"",stages:PREP_STAGES,test:PREP_TEST,toy:"🧳 Travel suitcase",toyName:"Travel suitcase",ico:"📍"},
-    cw:{id:"cw",name:"Confused words",lname:"confused words",the:"",stages:CW_STAGES,test:CW_TEST,toy:"🪞 Hand mirror",toyName:"Hand mirror",ico:"⚖️"},
+    cw:{id:"cw",name:"Confused words",lname:"confused words",the:"",stages:CW_STAGES,test:CW_TEST,toy:"🪞 Hand mirror",toyName:"Hand mirror",ico:"⚖️",vp:true},
+    /* word packs as stage modules (Noa, Dec 21 2026); their tiles sit with Confused words in Practice → Word packs */
+    vex:{id:"vex",name:"Everyday expressions",lname:"everyday expressions",the:"",stages:VEX_STAGES,test:VEX_TEST,toy:"🗨️ Speech bubble",toyName:"Speech bubble",ico:"💬",vp:true},
+    vph:{id:"vph",name:"Everyday phrasal verbs",lname:"everyday phrasal verbs",the:"",stages:VPH_STAGES,test:VPH_TEST,toy:"🧲 Magnet",toyName:"Magnet",ico:"🏃",vp:true},
+    vtr:{id:"vtr",name:"Travel",lname:"travel English",the:"",stages:VTR_STAGES,test:VTR_TEST,toy:"🎒 Backpack",toyName:"Backpack",ico:"✈️",vp:true},
+    vwk:{id:"vwk",name:"English at work",lname:"English at work",the:"",stages:VWK_STAGES,test:VWK_TEST,toy:"💼 Briefcase",toyName:"Briefcase",ico:"💼",vp:true},
+    vpr:{id:"vpr",name:"More word pairs",lname:"more word pairs",the:"",stages:VPR_STAGES,test:VPR_TEST,toy:"🧦 Pair of socks",toyName:"Pair of socks",ico:"🔀",vp:true},
+    vpt:{id:"vpt",name:"Pets and animals",lname:"pets and animals",the:"",stages:VPT_STAGES,test:VPT_TEST,toy:"🦴 Dog bone",toyName:"Dog bone",ico:"🐶",vp:true},
+    vmt:{id:"vmt",name:"Meetings and workshops",lname:"meeting English",the:"",stages:VMT_STAGES,test:VMT_TEST,toy:"📋 Clipboard",toyName:"Clipboard",ico:"📋",vp:true},
     ed:{id:"ed",name:"-ed endings",lname:"-ed endings",stages:ED_STAGES,test:ED_TEST,toy:"🔔 Little bell",toyName:"Little bell",ico:"🔊"},
     /* English for Specific Purposes (Nov 21 2026): same stages engine, no buddy toy, lives in its own Practice section */
     int:{id:"int",name:"Job interviews",lname:"job interview English",the:"",stages:INT_STAGES,test:INT_TEST,esp:true,noToy:true,ico:"👔"}
@@ -1495,7 +1510,7 @@ function todays5(){
   function setMod(id){ if(!MODS[id]) return; M=id; const h=$("psTitle"); if(h) h.innerHTML="<em>"+esc(MODS[id].name)+"</em>"; try{ sessionStorage.setItem("cs-mod",id); }catch(e){} }
   try{ const sm=sessionStorage.getItem("cs-mod"); if(MODS[sm]) M=sm; }catch(e){}
   const PARENT={ps:"gram",mis:"gram",irr:"gram",flash:"words",sent:"words",say:"words",vset:"vocab",intv:"esp"};
-  const par=c=>c==="ps"&&M==="ed"?"pron":c==="ps"&&MODS[M]&&MODS[M].esp?"esp":PARENT[c];
+  const par=c=>c==="ps"&&M==="ed"?"pron":c==="ps"&&MODS[M]&&MODS[M].esp?"esp":c==="ps"&&MODS[M]&&MODS[M].vp?"vocab":PARENT[c];
   const PNAME={gram:"Grammar",words:"Your words",vocab:"Word packs",pron:"Pronunciation",esp:"Specific purposes"};
   const PSLUG={gram:"grammar",words:"my-words",vocab:"word-packs",pron:"pronunciation",mis:"my-mistakes",irr:"irregular-verbs",flash:"flashcards",sent:"sentences",say:"say-it",level:"level-check",esp:"specific-purposes",intv:"practice-interview"};
   const mslug=id=>String(MODS[id].name).toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"");
@@ -1705,7 +1720,8 @@ function todays5(){
   const haveW=()=>{ try{ return new Set((LS.get("ncs-words",[])||[]).map(x=>String(x.w||"").toLowerCase().trim())); }catch(e){ return new Set(); } };
   function renderVocab(){
     const box=$("vocArea"); if(!box) return; const vp=vprog();
-    box.innerHTML='<div class="pr-tiles">'+VOC_SETS.map(v=>{ const o=vp[v.id]||{}; return '<button class="pr-tile" type="button" data-vset="'+v.id+'"><span class="pr-ico" aria-hidden="true">'+v.ico+'</span><b>'+esc(v.t)+'</b><span class="pr-sub">'+esc(v.sub)+'</span><span class="pr-sub">'+v.items.length+' words · '+stars(o.s|0)+'</span></button>'; }).join("")+'</div>'+'<p class="vp-irr">Looking for irregular verbs? <button type="button" class="linkish" onclick="window.__irrGo&&window.__irrGo(\'cards\')">They\'re in Grammar → 🔁 Irregular verbs</button></p>';
+    /* Dec 21 2026: the packs are stage modules now (tiles above); the plain word lists with flashcards stay here, folded */
+    box.innerHTML='<details class="vp-lists"'+(vsCur?" open":"")+'><summary>📋 Just the word lists, with flashcards</summary><p class="muted">The same words as the packs above, as a simple list you can read, hear and save to My notebook.</p><div class="pr-tiles">'+VOC_SETS.map(v=>{ const o=vp[v.id]||{}; return '<button class="pr-tile" type="button" data-vset="'+v.id+'"><span class="pr-ico" aria-hidden="true">'+v.ico+'</span><b>'+esc(v.t)+'</b><span class="pr-sub">'+esc(v.sub)+'</span><span class="pr-sub">'+v.items.length+' words · '+stars(o.s|0)+'</span></button>'; }).join("")+'</div></details>'+'<p class="vp-irr">Looking for irregular verbs? <button type="button" class="linkish" onclick="window.__irrGo&&window.__irrGo(\'cards\')">They\'re in Grammar → 🔁 Irregular verbs</button></p>';
   }
   function renderSet(){
     const box=$("vsetArea"), v=VSET[vsCur]; if(!box||!v) return; const o=vprog()[v.id]||{}, have=haveW();

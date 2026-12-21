@@ -1,7 +1,7 @@
 # after ext patches: buddy.js cache version + What's new entry for the two new modules
 import sys, re
 p=sys.argv[1]; s=open(p,encoding="utf-8").read()
-s=re.sub(r'buddy\.js\?v=\d+','buddy.js?v=104',s)
+s=re.sub(r'buddy\.js\?v=\d+','buddy.js?v=105',s)
 a='const CHANGELOG=[\n'
 assert s.count(a)==1
 if '2026-1113-mods' not in s:
@@ -1019,6 +1019,17 @@ if 'id:"2026-1221-map"' not in s:
     s=s.replace(a,a+'''  {id:"2026-1221-map", date:"December 21, 2026", title:"A map of where we study from", items:[
     ["🗺️","Members map","Under the <b>Buddy park</b> there's now a map of where everyone on Hibi studies from. Tap a square to see who's there, or zoom in to Chile to see the cities. Green squares have someone studying right now.","park"],
     ["📍","Your spot","You start in your time zone's city. Pick your real city or hide yourself from the map right under it. Only the city shows, never an address.","park"]
+  ]},
+''',1)
+    open(p,"w",encoding="utf-8").write(s)
+
+# Dec 21: Hibi 3.3 — word packs become stage modules (quiet: no pop-up)
+s=open(p,encoding="utf-8").read()
+if 'id:"2026-1221-packs"' not in s:
+    s=s.replace(a,a+'''  {id:"2026-1221-packs", date:"December 21, 2026", title:"Hibi 3.3: word packs with real exercises", items:[
+    ["📦","Seven new practice packs","Everyday expressions, Everyday phrasal verbs, More word pairs, Travel, English at work, Meetings and workshops, and Pets and animals now work like Grammar: a short lesson to read first, stages with exercises, a test and a ⭐ Advanced stage. Find them in <b>Practice → Word packs</b>.",""],
+    ["🧸","Fourteen new toys","Finish a pack to get a toy for your study buddy, and pass its ⭐ Advanced stage for a second one.",""],
+    ["📋","Word lists","The plain word lists with flashcards are still there, under the packs.",""]
   ]},
 ''',1)
     open(p,"w",encoding="utf-8").write(s)

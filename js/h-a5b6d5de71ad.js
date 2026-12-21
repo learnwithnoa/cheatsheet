@@ -4989,6 +4989,582 @@ Someone ___ my bike.|stole|steal a thing.
 I ___ the meeting yesterday. (asistí)|attended|attend = go to an event.
 `.trim().split("\n").map((l,i)=>{ const p=l.split("|").map(x=>x.trim()); return {id:"cwt-"+i, st:0, q:p[0], a:p[1].split("/").map(x=>x.trim()), o:[], why:p[2], es:""}; });
 
+/* ---------- Word packs as stage modules (Noa, Dec 21 2026: "turn all 7 into stages like Confused words") ----------
+   Same format as the grammar banks: sentence with ___ (hint) | right answer(s) / ... | 3 wrong options | why | Spanish
+   ~ = also correct English, not the word this stage practices (never marked wrong). The (hint) in Spanish pins the meaning,
+   because half of every round is typed. VP_MK turns a bank into stage items + the test (ids: <module><stage>-<n>, <module>t-<n>; never change them). */
+const VP_MK=(pre,stages,test)=>{
+  stages.forEach(st=>{ st.items=st.q.trim().split("\n").filter(l=>l.trim()).map((l,i)=>{ const p=l.split("|").map(x=>x.trim()); return {id:pre+st.n+"-"+i, st:st.n, q:p[0], a:p[1].split("/").map(x=>x.trim()), o:(p[2]||"").split(",").map(x=>x.trim()).filter(Boolean), why:p[3]||st.why, es:p[4]||st.es}; }); delete st.q; });
+  return test.trim().split("\n").filter(l=>l.trim()).map((l,i)=>{ const p=l.split("|").map(x=>x.trim()); return {id:pre+"t-"+i, st:0, q:p[0], a:p[1].split("/").map(x=>x.trim()), o:[], why:p[2], es:""}; });
+};
+/* Everyday expressions (was the "expr" word pack) */
+const VEX_STAGES=[
+ {n:1, t:"Making plans", sub:"feel like, I'm in, sounds good, hang out, catch up…", why:"Plans with friends: feel like + -ing (want to now) · I'm in (I'll join) · sounds good (I agree) · hang out (spend time together) · catch up (talk after a long time) · on my way · take your time · how about + -ing? · count me out · let's + verb.", es:"Planes: feel like (tener ganas) · I'm in (me apunto) · sounds good (me parece bien) · hang out (juntarse) · catch up (ponerse al día).", q:`
+I don't ___ cooking tonight. Let's order pizza. (tener ganas de)|feel like|feel,want,like to|feel like + -ing = want to do something now.|tener ganas de = feel like (+ -ing).
+"Pizza and a movie on Friday?" "___! What time?" (me apunto)|I'm in/I am in/~Count me in/~Sounds good|I'm into,I'm at,I'm for|I'm in = I want to join.|me apunto = I'm in.
+"Let's meet at 7." "___." (me parece bien)|Sounds good/~Sounds great/~Sounds perfect/~Good idea|Sounds well,Sound good,It sounds well|Sounds good = I agree with the plan (never "sounds well").|me parece bien = sounds good.
+Do you want to ___ this weekend? (juntarnos a pasar el rato)|hang out/~meet up/~get together|hang on,hang up,hang around with|hang out = spend free time together.|juntarse a pasar el rato = hang out.
+We haven't talked in months! Let's get coffee and ___. (ponernos al día)|catch up|catch on,catch out,get up|catch up = talk about what's new after a long time.|ponerse al día = catch up.
+I'm ___. See you in ten minutes! (voy en camino)|on my way/~on the way|in my way,on the way of,in the road|on my way = going there now ("in my way" = blocking me).|voy en camino = I'm on my way.
+No rush. ___. (tómate tu tiempo)|Take your time|Take your times,Take the time,Have your time|take your time = there's no hurry.|tómate tu tiempo = take your time.
+___ going to the beach on Saturday? (¿qué tal si…?)|How about/What about|How if,What if we,Why not|How about / What about + -ing = a suggestion.|¿qué tal si…? = How about + -ing?
+"Karaoke tonight?" "Not for me. Count me ___." (no cuenten conmigo)|out|off,in,away|count me out = I don't want to join.|no cuenten conmigo = count me out.
+___ go for a walk. It's a beautiful day! (vamos a…)|Let's/Let us|Let,Lets,Let's to|Let's + verb (no "to").|vamos a + verbo = let's + verb.
+`},
+ {n:2, t:"Reacting in a conversation", sub:"no big deal, makes sense, it depends, by the way, never mind…", why:"Short reactions: no big deal (not important) · make sense · it depends (on) · by the way (new topic) · make up your mind (decide) · never mind (forget it) · fair enough (that's reasonable) · it's up to you (you decide) · I'm not sure · go for it.", es:"Reacciones: no big deal (no es para tanto) · make sense (tener sentido) · it depends (depende) · by the way (por cierto) · never mind (olvídalo) · fair enough (es razonable) · it's up to you (tú decides).", q:`
+Don't worry about the coffee on your shirt. It's ___. (no es para tanto)|no big deal/not a big deal|no big problem,nothing big,a no deal|no big deal = not important.|no es para tanto = it's no big deal.
+Does this explanation ___? (tiene sentido)|make sense|have sense,make a sense,do sense|make sense (never "have sense").|tener sentido = make sense.
+"Do you like spicy food?" "___. Sometimes yes, sometimes no." (depende)|It depends|It depend,Depends of,It's depending|It depends (on…).|depende = it depends.
+___, did you see the game last night? (por cierto)|By the way/btw|In the way,On the way,By the road|by the way = to add a new topic.|por cierto = by the way.
+Chocolate or vanilla? You need to ___! (decidirte)|make up your mind/~decide|make your mind,do up your mind,make up your head|make up your mind = decide.|decidirse = make up your mind.
+"Sorry, what did you say?" "Oh, ___. It's not important." (olvídalo)|never mind/~forget it|don't mind,never minds,no mind|never mind = forget it, it's not important.|olvídalo, no importa = never mind (no "don't mind").
+"I can't come because I have to work." "___. Maybe next time." (es razonable, vale)|Fair enough|Fair enough of,Enough fair,Fairly enough|fair enough = OK, that's reasonable.|vale, es razonable = fair enough.
+"Italian or Mexican food?" "I don't mind. ___." (tú decides)|It's up to you/It is up to you/~You decide/~You choose|It's on you,It's up for you,It's in you|it's up to you = you decide.|tú decides = it's up to you.
+"Is the museum open on Mondays?" "___. Let me check." (no estoy seguro)|I'm not sure/I am not sure/~I don't know/~I do not know|I'm not secure,I don't sure,I'm no sure|not sure (never "not secure").|no estoy seguro = I'm not sure (secure = protegido).
+"Should I apply for the job?" "Yes! ___!" (¡anímate, hazlo!)|Go for it|Go by it,Go off it,Make it for|go for it = do it, try it.|¡anímate! = go for it.
+`},
+ {n:3, t:"Friendly and polite", sub:"no worries, my bad, how's it going, take care, keep in touch…", why:"Small polite phrases: no worries (you're welcome) · my bad (my mistake) · how's it going? · take care · keep in touch · I'll let you know · nice to meet you · excuse me · I'm sorry to hear that · see you later.", es:"Frases amables: no worries (de nada) · my bad (culpa mía) · take care (cuídate) · keep in touch (sigamos en contacto) · I'll let you know (te aviso).", q:`
+"Thank you so much!" "___!" (de nada)|No worries/You're welcome/You are welcome/No problem|No worry,Of nothing,For nothing|no worries / you're welcome (never "of nothing").|de nada = you're welcome / no worries.
+"You took my coffee." "Oh, ___! Here's yours." (culpa mía)|my bad/~sorry/~my mistake|my wrong,my fault of,bad mine|my bad = my mistake (informal).|culpa mía = my bad.
+"Hey Ana, how's it ___?" "Good, thanks!" (¿cómo va todo?)|going|go,doing,went|How's it going? = How are you?|¿cómo va? = how's it going?
+"Bye! ___!" (cuídate)|Take care|Take caring,Care you,Take a care|take care = goodbye, look after yourself.|cuídate = take care.
+I'm moving to Spain, but let's keep ___ touch! (sigamos en contacto)|in|on,at,with|keep in touch = stay in contact.|seguir en contacto = keep in touch.
+I'm not sure if I can come. I'll ___ you know tomorrow. (te aviso)|let|make,tell,say|let someone know = tell them later.|te aviso = I'll let you know.
+"Hi, I'm Carla." "Hi Carla, nice to ___ you!" (conocerte)|meet|know,see,knowing|nice to meet you = the first time ("nice to see you" = people you already know).|un gusto conocerte = nice to meet you (no "know you").
+___ me, is this seat free? (disculpe, para preguntar)|Excuse|Sorry,Apologize,Excuses|excuse me = before you ask something or interrupt.|disculpe (para preguntar) = excuse me.
+"My dog is sick." "Oh no, I'm sorry to ___ that." (lamento escuchar eso)|hear|listen,know,heard|I'm sorry to hear that.|lo lamento = I'm sorry to hear that.
+See you ___! (¡nos vemos!)|later/soon/around/~tomorrow|after,lately,then later|see you later / soon / around.|nos vemos = see you later.
+`},
+ {n:4, t:"Real life mix", sub:"all the expressions together", why:"All the everyday expressions together: plans, reactions and polite phrases.", es:"Todas las expresiones juntas: planes, reacciones y frases amables.", q:`
+"Do you ___ going for a run?" "Not today, I'm tired." (tienes ganas de)|feel like|feel,like to,want|feel like + -ing.|¿tienes ganas de…? = do you feel like…?
+"I'm really sorry I'm late." "It's no big ___." (no es para tanto)|deal|deals,dealing,deel|no big deal.|no es para tanto = it's no big deal.
+"Do you want tea or coffee?" "Hmm, ___ on the time. Is it late?" (depende)|it depends/that depends|it's depend,depends of,it depending|it depends on.|depende de = it depends on.
+We should ___ more often. I miss you! (juntarnos)|hang out/get together/~meet up|hang up,hang on,hang in|hang out = spend time together.|juntarnos = hang out.
+"Where are you?" "I'm ___ way. Five minutes!" (en camino)|on my|in my,by my,at my|on my way.|en camino = on my way.
+"Thanks for helping me move!" "No ___!" (de nada)|worries/problem|worry,matter,mind|no worries / no problem.|de nada = no worries.
+"I can't decide which phone to buy." "Well, ___ your mind soon. The sale ends today!" (decídete)|make up|make,do up,take up|make up your mind = decide.|decídete = make up your mind.
+"That's too expensive for me." "___. Let's find a cheaper place." (es razonable)|Fair enough|Enough fair,Fair enough of,Fairly enough|fair enough = OK, that's reasonable.|vale = fair enough.
+"I need a few minutes to finish." "Sure, take your ___." (tómate tu tiempo)|time|times,hour,moment|take your time.|tómate tu tiempo = take your time.
+"Thanks for the party! Bye!" "Bye! Take ___!" (cuídate)|care|caring,cares,careful|take care.|cuídate = take care.
+`},
+ {n:5, adv:true, t:"Advanced: sound more natural", sub:"I'm up for it, not my cup of tea, I'll pass, it slipped my mind, it's on me…", why:"B2 expressions natives use every day: be up for (happy to do) · not my cup of tea · I'll pass · call it a day · to be honest · it slipped my mind · I can't make it · play it by ear · it's on me · the thing is.", es:"Expresiones B2: I'm up for it (me apunto) · not my cup of tea (no es lo mío) · I'll pass (paso) · it slipped my mind (se me pasó) · it's on me (yo invito).", q:`
+"Want to try the new climbing gym?" "Sure, I'm up ___ it!" (me apunto)|for|to,on,with|be up for something = be happy to do it.|me apunto = I'm up for it.
+Horror movies aren't my cup of ___. (no son lo mío)|tea|coffee,cake,glass|not my cup of tea = not something I like.|no es lo mío = it's not my cup of tea.
+"Do you want dessert?" "I'll ___, thanks. I'm full." (paso)|pass|past,jump,miss|I'll pass = no, thank you.|paso = I'll pass.
+We've worked for ten hours. Let's call it a ___. (demos por terminado el día)|day/~night|end,finish,time|call it a day = stop working for today.|demos por terminado = let's call it a day.
+To be ___, I didn't like the movie. (para ser honesto)|honest/frank|honesty,honestly,true|to be honest.|para ser honesto = to be honest.
+Sorry I didn't call you. It completely ___ my mind. (se me olvidó)|slipped|slip,went,fell|it slipped my mind = I forgot.|se me pasó = it slipped my mind.
+I'm sorry, I can't ___ it to your party. I'm working. (no puedo ir)|make|do,go,get|can't make it = can't come.|no alcanzo a ir = I can't make it.
+"What time should we leave?" "Let's play it by ___. We'll see how we feel." (ver sobre la marcha)|ear|eye,hand,heart|play it by ear = decide later, improvise.|ver sobre la marcha = play it by ear.
+Put your wallet away. Dinner's ___ me tonight! (yo invito)|on|for,by,to|it's on me = I'm paying.|yo invito = it's on me.
+I'd love to come. The ___ is, I have an exam tomorrow. (lo que pasa es que)|thing/~problem/~fact|think,stuff,affair|the thing is… = the problem is…|lo que pasa es que = the thing is.
+`}
+];
+const VEX_TEST=VP_MK("vex",VEX_STAGES,`
+I don't ___ going out tonight. (tener ganas)|feel like|feel like + -ing.
+"Dinner at 8?" "Sounds ___!"|good/great/perfect|sounds good.
+Let's grab a coffee and ___ up. I haven't seen you in ages!|catch|catch up.
+I'm on my ___. See you soon!|way|on my way.
+Does that make ___?|sense|make sense.
+"Is it expensive?" "It ___ on the season."|depends|it depends on.
+By the ___, Ana called you.|way|by the way.
+Oh, never ___. I found my keys.|mind|never mind.
+"Pizza or sushi?" "It's up to ___."|you|it's up to you.
+"Thanks a lot!" "No ___!"|worries/problem|no worries.
+I'll let you ___ tomorrow.|know|let someone know.
+Nice to ___ you, Pablo!|meet|nice to meet you.
+Let's keep in ___!|touch|keep in touch.
+It's late. Let's call it a ___.|day/night|call it a day.
+Sorry, I can't ___ it on Friday. (no puedo ir)|make|can't make it.
+`);
+
+/* Everyday phrasal verbs (was the "phrasal" word pack). Format and ~ as in vexbank.js (VP_MK lives there). */
+const VPH_STAGES=[
+ {n:1, t:"From morning to night", sub:"wake up, get up, turn on, put on, take off, go out…", why:"Daily routine: wake up (stop sleeping) · get up (leave the bed) · turn on / off (machines, lights) · put on / take off (clothes) · go out · come back · sit down · stay up (not go to bed).", es:"Rutina: wake up (despertarse) · get up (levantarse) · turn on/off (prender/apagar) · put on/take off (ponerse/sacarse) · go out (salir) · come back (volver) · stay up (quedarse despierto).", q:`
+I ___ at 6:30 every day, but I stay in bed for ten more minutes. (despertarse)|wake up|get up,wake on,stand up|wake up = stop sleeping (you can still be in bed).|despertarse = wake up.
+On Sundays I ___ late and have a big breakfast. (levantarse)|get up/~wake up|get on,wake on,go up|get up = get out of bed.|levantarse = get up.
+It's dark in here. Can you ___ the light? (prender)|turn on/switch on|turn in,open on,make on|turn on / switch on a light or a machine.|prender la luz = turn on the light.
+Please ___ your phones before the movie starts. (apagar)|turn off/switch off|turn of,close off,shut on|turn off = stop a machine.|apagar = turn off.
+It's cold outside. ___ a jacket. (ponerse ropa)|Put on|Put in,Take on,Wear on|put on = start wearing.|ponerse = put on.
+Please ___ your shoes at the door. (sacarse)|take off/~remove|take out,put off,get off|take off = remove clothes or shoes.|sacarse = take off.
+Are you going to ___ tonight or stay at home? (salir)|go out|go off,get away,come in|go out = leave home for fun.|salir = go out.
+I'm going to the store. I'll ___ in twenty minutes. (volver)|come back/be back/get back/~go back|come out,go away,turn back|come back = return here.|volver = come back.
+Please ___. The doctor will see you soon. (siéntese)|sit down/take a seat/have a seat|sit up,seat down,sit on|sit down.|siéntese = sit down.
+I ___ late last night, so I'm tired today. (me quedé despierto)|stayed up|stood up,stayed in,went up|stay up = not go to bed.|quedarse despierto = stay up.
+`},
+ {n:2, t:"Solving everyday problems", sub:"look for, find out, give up, pick up, run out of, figure out…", why:"look for (search) · find out (discover information) · give up (stop trying) · pick up (go and get someone) · run out of (have no more) · figure out / work out (understand, solve) · look after (take care of) · give back (return) · look up (search for information) · work out (end well).", es:"look for (buscar) · find out (averiguar) · give up (rendirse) · pick up (ir a buscar) · run out of (acabarse) · figure out (resolver) · look after (cuidar) · give back (devolver) · look up (buscar info).", q:`
+I'm ___ my keys. Have you seen them? (buscando)|looking for|looking at,looking after,finding|look for = try to find.|buscar = look for.
+I want to ___ what time the store opens. (averiguar)|find out/~check|find,know out,figure up|find out = discover information.|averiguar = find out.
+Don't ___! You're almost there. (rendirte)|give up/~quit|give out,give off,get up|give up = stop trying.|rendirse = give up.
+Can you ___ the kids from school today? (ir a buscar)|pick up/~get/~collect|pick out,take up,pick on|pick up = go and get someone.|ir a buscar = pick up.
+We ___ milk. Can you buy some? (se nos acabó)|ran out of/have run out of/'ve run out of/are out of|ran off,ran out,run away of|run out of = have no more.|se nos acabó = we ran out of.
+I can't ___ this math problem. Can you help? (resolver)|figure out/work out/~solve|figure up,find up,think out|figure out = understand or solve.|resolver = figure out.
+Who's going to ___ the dog while we're on vacation? (cuidar)|look after/take care of|look for,look at,look up|look after = take care of.|cuidar = look after.
+Can I borrow your book? I'll give it ___ tomorrow. (devolver)|back|up,out,away|give something back = return it.|devolver = give back.
+If you don't know a word, look it ___ in the dictionary. (buscar)|up|for,after,on|look something up = search for information.|buscar en el diccionario = look it up.
+Don't worry, everything will ___ fine. (salir bien)|work out/turn out|work up,make out,come in|work out / turn out fine = end well.|salir bien = work out.
+`},
+ {n:3, t:"Where does it go? turn it on", sub:"turn it off, pick her up, try them on… but look for them", why:"With a pronoun (it, them, her, him), most phrasal verbs split: turn it off, pick her up, try them on. But some never split: look after him, look for them.", es:"Con un pronombre (it, them, her, him) la mayoría se separa: turn it off, pick her up. Pero algunos nunca se separan: look after him, look for them.", q:`
+The TV is on, but nobody's watching. Can you ___? (apágala)|turn it off/switch it off|turn off it,turn it of,off turn it|pronoun in the middle: turn it off.|apágala = turn it off (no "turn off it").
+Your jacket is on the floor. ___! (recógela)|Pick it up|Pick up it,Pick it,Up pick it|pick it up.|recógela = pick it up.
+These shoes look nice. Can I ___? (probármelos)|try them on|try on them,try them,try in them|try something on = test clothes.|probárselos = try them on.
+I don't know her number. I'll ___. (lo busco)|look it up|look up it,look for it up,look it|look it up.|lo busco = I'll look it up.
+My sister is at the airport. I have to ___ at 6. (ir a buscarla)|pick her up|pick up her,pick she up,pick up she|pick her up.|ir a buscarla = pick her up.
+Here's your scarf. ___, it's cold! (póntela)|Put it on|Put on it,Put it in,Wear it on|put it on.|póntela = put it on.
+This form is important. Please ___ carefully. (llénalo)|fill it in/fill it out|fill in it,fill out it,fill it|fill in / fill out a form → fill it in.|llénalo = fill it in.
+This is my favorite song. ___! (súbele el volumen)|Turn it up|Turn up it,Turn it on up,Up turn it|turn it up = make it louder.|súbele = turn it up.
+"Where's the dog?" "My mom is ___ today." (cuidándolo)|looking after him/looking after it/looking after her|looking him after,looking it after,looking after|look after never splits: look after him.|cuidarlo = look after him.
+I lost my glasses. Can you help me ___? (buscarlos)|look for them|look them for,look after them,look for|look for never splits: look for them.|buscarlos = look for them.
+`},
+ {n:4, t:"Real life mix", sub:"all the phrasal verbs together", why:"All the everyday phrasal verbs together.", es:"Todos los phrasal verbs juntos.", q:`
+I usually ___ at 7, take a shower and have breakfast. (levantarse)|get up|get on,get off,wake on|get up = get out of bed.|levantarse = get up.
+Can you ___ the heating? I'm freezing. (prender)|turn on/switch on/turn up|turn off,turn in,put down|turn on the heating.|prender la calefacción = turn on the heating.
+I'm ___ a new apartment near the metro. (buscando)|looking for|looking up,looking after,searching|look for.|buscar = look for.
+We've ___ of bread. Can you buy some on your way home? (se nos acabó)|run out|ran out,run off,got out|have run out of.|se nos acabó = we've run out of.
+It took me an hour to ___ how the new coffee machine works. (entender)|figure out/work out/find out|figure up,make up,look out|figure out = understand.|entender cómo = figure out how.
+Your flight's at 8, so I'll pick you ___ at 5. (te paso a buscar)|up|on,out,at|pick someone up.|te paso a buscar = I'll pick you up.
+It's hot in here. You can ___ your sweater. (sacarte)|take off|take out,put off,turn off|take off clothes.|sacarse = take off.
+I wanted to learn guitar, but I ___ after two weeks. (me rendí)|gave up/~quit|gave out,gave away,got up|give up = stop trying.|me rendí = I gave up.
+My grandma ___ my brother when my parents work. (cuida)|looks after/takes care of|looks for,looks at,looks out|look after = take care of.|cuidar = look after.
+Could you turn the music ___? I'm on the phone. (bájale)|down/~off|out,low,under|turn down = make quieter.|bájale = turn it down.
+`},
+ {n:5, adv:true, t:"Advanced: B2 phrasal verbs", sub:"put off, get over, come up with, turn down, put up with…", why:"B2 phrasal verbs: put off (postpone) · get over (recover from) · come up with (think of) · bring up (mention) · turn down (say no to) · carry on (continue) · set up (start, organize) · put up with (tolerate) · get along with · break down (stop working).", es:"put off (posponer) · get over (superar) · come up with (ocurrírsele) · bring up (sacar un tema) · turn down (rechazar) · carry on (seguir) · set up (montar) · put up with (aguantar) · get along with (llevarse bien) · break down (echarse a perder).", q:`
+We had to ___ the meeting until next week. (posponer)|put off/postpone/push back|put out,put up,take off|put off = postpone.|posponer = put off.
+It took her months to ___ the breakup. (superar)|get over|get off,get by,go over|get over = recover from.|superar = get over.
+We need to ___ a new idea for the campaign. (que se nos ocurra)|come up with/think of|come up to,come with,come along with|come up with = think of an idea.|ocurrírsele = come up with.
+Please don't ___ politics at dinner. (sacar el tema)|bring up/mention/raise|bring out,bring about,bring over|bring up a topic = start talking about it.|sacar un tema = bring up.
+They offered him the job, but he turned it ___. (lo rechazó)|down|off,out,over|turn something down = say no to an offer.|rechazar = turn down.
+Sorry for interrupting. Please ___. (sigue)|carry on/go on/continue/keep going|carry out,go off,come on|carry on = continue.|sigue = carry on.
+We ___ a new office in Lima last year. (montamos)|set up/opened|set off,set in,set out|set up = start a business or an office.|montar = set up.
+I can't ___ this noise anymore! (aguantar)|put up with/stand/tolerate/bear|put up,put on with,put down with|put up with = tolerate.|aguantar = put up with.
+Do you ___ your coworkers? (llevarte bien con)|get along with/get on with|get along,get with,get on to|get along with someone.|llevarse bien con = get along with.
+Our car ___ on the highway. (se echó a perder)|broke down|broke up,broke out,broke off|break down = stop working (cars, machines).|se echó a perder = broke down.
+`}
+];
+const VPH_TEST=VP_MK("vph",VPH_STAGES,`
+I ___ up at 6 every day.|wake/get|wake up / get up.
+Can you turn ___ the light? It's dark.|on|turn on.
+Please turn ___ your phones.|off|turn off.
+I'm looking ___ my glasses. Have you seen them?|for|look for.
+I want to find ___ what happened.|out|find out.
+Don't give ___! You can do it.|up|give up.
+We've run out ___ coffee.|of|run out of.
+Can you pick me ___ at the station?|up|pick someone up.
+Who looks ___ your cat when you travel?|after|look after.
+Take ___ your shoes, please.|off|take off.
+It's cold, so put ___ a sweater.|on|put on.
+I can't figure ___ this password.|out|figure out.
+Look it ___ in the dictionary.|up|look it up.
+They had to put ___ the meeting until Monday.|off|put off = postpone.
+I get ___ well with my sister.|along/on|get along with.
+`);
+
+/* Travel (was the "travel" word pack). Format and ~ as in vexbank.js. */
+const VTR_STAGES=[
+ {n:1, t:"Before the trip", sub:"book, round trip, one-way, luggage, carry-on, pack…", why:"Planning a trip: book (reserve) · round trip / one-way · passport · luggage (uncountable) · carry-on bag · pack (hacer la maleta) · travel insurance · itinerary · leave for a place.", es:"Antes del viaje: book (reservar) · round trip (ida y vuelta) · one-way (solo ida) · luggage (equipaje) · carry-on (de mano) · pack (hacer la maleta) · insurance (seguro).", q:`
+I want to ___ a hotel near the beach. (reservar)|book/reserve|do,make,take|book a hotel = reserve it.|reservar = book.
+A ___ ticket is usually cheaper than two one-way tickets. (ida y vuelta)|round-trip/round trip/return|back-and-forth,double,go-back|round-trip (US) / return (UK).|ida y vuelta = round trip.
+I'm not coming back. I only need a ___ ticket. (solo ida)|one-way/one way/single|only-go,one-time,alone|one-way (US) / single (UK).|solo ida = one-way.
+Don't forget your ___! You can't leave the country without it. (pasaporte)|passport|pass,carnet,passage|passport.|pasaporte = passport.
+My ___ was too heavy, so I paid extra. (equipaje)|luggage/baggage/suitcase/bag|luggages,equipment,baggages|luggage is uncountable: no "luggages".|equipaje = luggage.
+You can take one ___ bag on the plane. (de mano)|carry-on/carry on/~cabin|hand-on,carry-in,take-on|carry-on bag (US) / hand luggage (UK).|maleta de mano = carry-on bag.
+I always ___ my suitcase the night before. (hacer la maleta)|pack|do,make,arm|pack = put your things in a suitcase.|hacer la maleta = pack (no "make").
+Buy travel ___ in case you get sick abroad. (seguro)|insurance|assurance,secure,security|travel insurance.|seguro de viaje = travel insurance.
+Here's our ___ for Peru: Lima, then Cusco, then Machu Picchu. (itinerario)|itinerary/plan/route|itinerario,itinerare,iterary|itinerary = the plan of a trip.|itinerario = itinerary.
+We ___ for Lima at 8 a.m. tomorrow. (salimos rumbo a)|leave/depart/~fly|leave to,go out,exit|leave for a place.|salir rumbo a = leave for.
+`},
+ {n:2, t:"At the airport", sub:"check in, boarding pass, gate, layover, delayed, customs…", why:"At the airport: check in · boarding pass · gate · board (get on the plane) · layover (escala) · delayed · cancelled · customs (aduana) · security · aisle / window seat.", es:"Aeropuerto: check in · boarding pass (tarjeta de embarque) · gate (puerta) · layover (escala) · delayed (retrasado) · customs (aduana) · aisle seat (pasillo).", q:`
+You need to ___ two hours before the flight. (hacer el check-in)|check in|check out,check up,sign in|check in at the airport or a hotel.|hacer el check-in = check in.
+Please show your ___ pass at the gate. (tarjeta de embarque)|boarding|board,embark,boarded|boarding pass.|tarjeta de embarque = boarding pass.
+Our flight leaves from ___ 23. (puerta)|gate|door,port,exit|gate = the door to the plane at the airport.|puerta de embarque = gate.
+Passengers can now ___ the plane. (embarcar)|board/get on|embark on,climb,go up|board / get on a plane.|embarcar = board.
+We had a three-hour ___ in Lima before our flight to Madrid. (escala)|layover/stopover|scale,stop-in,lay-off|layover = a stop between two flights.|escala = layover (no "scale").
+Our flight was ___ two hours because of the weather. (retrasado)|delayed|late,retarded,delated|delayed (by) two hours.|retrasado = delayed.
+The flight was ___, so we stayed one more night. (cancelado)|cancelled/canceled|cancel,canceling,annulled|cancelled (UK) / canceled (US).|cancelado = cancelled.
+At ___, they asked if I had any food in my bag. (aduana)|customs|custom,costumes,aduana|customs (always with s).|aduana = customs.
+Take your laptop out of your bag at ___. (control de seguridad)|security/the security check|safety,secure,securities|security.|control de seguridad = security.
+I'd like an ___ seat, please. I like to stretch my legs. (pasillo)|aisle|corridor,isle,hall|aisle seat (pronounced "ail").|asiento de pasillo = aisle seat.
+`},
+ {n:3, t:"At the hotel and in town", sub:"check out, reservation, double room, sightseeing, souvenir…", why:"At the hotel and in town: check out · reservation · double room · sightseeing · souvenir · tour guide · get lost · directions · ATM · fully booked.", es:"Hotel y ciudad: check out · reservation (reserva) · double room (matrimonial) · sightseeing (turismo) · souvenir (recuerdo) · get lost (perderse) · directions (indicaciones) · ATM (cajero).", q:`
+What time do we have to ___ of the room? (dejar la habitación)|check out|check in,check off,leave out|check out of a hotel.|dejar la habitación = check out.
+I have a ___ for two nights under the name Rojas. (reserva)|reservation/booking|reserve,book,reservate|a reservation / a booking.|reserva = reservation.
+A ___ room has one big bed for two people. (matrimonial)|double|twin,married,couple|double room (twin = two beds).|habitación matrimonial = double room.
+We spent the whole day ___ in Rome. (haciendo turismo)|sightseeing|turism,sightsee,sight-seen|go sightseeing = visit famous places.|hacer turismo = go sightseeing.
+I bought a fridge magnet as a ___. (recuerdo)|souvenir|memory,remember,record|souvenir = something to remember a place.|recuerdo (objeto) = souvenir.
+Our tour ___ told us the history of the city. (guía)|guide|guy,guider,guidance|tour guide.|guía turístico = tour guide.
+I ___ lost in the old town for an hour. (me perdí)|got|did,stayed,made|get lost.|perderse = get lost.
+Excuse me, can you give me ___ to the station? (indicaciones)|directions|addresses,indications,directing|directions = how to get somewhere.|indicaciones = directions.
+Is there an ___ near here? I need cash. (cajero)|ATM/cash machine|cashier,ATN,bank box|ATM (cashier = a person).|cajero automático = ATM.
+The hotel was ___ booked, so we found an Airbnb. (completo)|fully|full,complete,fullest|fully booked = no free rooms.|completo = fully booked.
+`},
+ {n:4, t:"Trip, travel or journey?", sub:"How was your trip? · I love to travel · arrive in / at · miss a flight", why:"trip = a noun (How was your trip?) · travel = usually the verb (I love to travel) · journey = the time going from one place to another · arrive in a city / at a place · go on vacation · miss a flight.", es:"trip = el viaje (sustantivo) · travel = viajar (verbo) · journey = el trayecto · arrive in (ciudad) / at (lugar) · go on vacation · miss a flight (perder el vuelo).", q:`
+How was your ___ to Brazil? (viaje)|trip/~journey|travel,travels,travelling|trip = a noun: How was your trip?|el viaje = trip.
+I love to ___. I've been to 20 countries. (viajar)|travel|trip,journey,voyage|travel is the verb.|viajar = travel.
+We ___ in Cusco at midnight. (llegamos)|arrived|arrived to,came to,reached to|arrive in a city (never "arrive to").|llegar a una ciudad = arrive in.
+We arrived ___ the airport two hours early. (al aeropuerto)|at|to,in,on|arrive at a place (a building), arrive in a city.|llegar al aeropuerto = arrive at the airport.
+Are you going ___ vacation this summer? (de vacaciones)|on|of,in,for|go on vacation.|ir de vacaciones = go on vacation.
+It's a long ___ from Santiago to Punta Arenas by bus. (trayecto)|trip/journey/ride/drive|travel,voyage,travels|journey / trip = going from one place to another.|trayecto = journey.
+I ___ my flight because of the traffic. (perdí)|missed|lost,lose,missing|miss a flight.|perder el vuelo = miss the flight.
+Let's take a ___ to the airport. It's faster than the bus. (taxi)|taxi/cab|driving,carry,taxis|take a taxi.|tomar un taxi = take a taxi.
+Have a good ___! (¡buen viaje!)|trip/flight/journey|travel,travels,voyages|Have a good trip!|¡buen viaje! = have a good trip!
+We're ___ for Europe next week! (partimos rumbo a)|leaving/departing/~flying|going out,exiting,departing to|leave for a place.|partir rumbo a = leave for.
+`},
+ {n:5, adv:true, t:"Advanced: travel like a pro", sub:"jet lag, off the beaten track, budget, upgrade, refund, ripped off…", why:"B2 travel words: jet lag · off the beaten track (not touristy) · on a tight budget · upgrade · refund · get ripped off · hostel · leave a bag (store it) · backpack (travel with a backpack) · valid passport.", es:"jet lag (desfase horario) · off the beaten track (lejos de lo turístico) · budget (presupuesto) · upgrade · refund (reembolso) · ripped off (estafado) · hostel (hostal) · valid (vigente).", q:`
+I always get ___ lag after flying to Europe. (desfase horario)|jet|plane,flight,air|jet lag.|desfase horario = jet lag.
+We like to go ___ the beaten track and avoid tourist places. (lejos de lo turístico)|off|out,away,of|off the beaten track = places few tourists go.|lejos de lo turístico = off the beaten track.
+We're traveling on a tight ___, so we stay in hostels. (presupuesto)|budget|presupuest,money,cost|on a tight budget.|presupuesto ajustado = a tight budget.
+The flight was overbooked, so they ___ us to business class! (nos subieron de categoría)|upgraded/moved|upgrade,raised,promoted|upgrade = a better seat or room for free.|subir de categoría = upgrade.
+The airline cancelled our flight and gave us a full ___. (reembolso)|refund|devolution,return,repay|refund = money back.|reembolso = refund.
+That taxi charged us $80 for a 10-minute ride. We got ___ off! (nos estafaron)|ripped|torn,taken,robbed|get ripped off = pay too much.|nos estafaron = we got ripped off.
+We stayed in a cheap ___ with shared rooms. (hostal)|hostel|hostal,hospital,host|hostel.|hostal = hostel.
+Can I ___ my bag here until check-in? (dejar guardado)|leave/store|let,stay,save|leave your bag = store it.|dejar la maleta = leave your bag.
+We ___ around Southeast Asia for three months with just a backpack. (viajamos de mochileros)|backpacked/traveled/travelled/went|backpacking,backpack,packed|go backpacking / backpack around.|viajar de mochilero = backpack.
+Make sure your passport is ___ for six more months. (vigente)|valid|vigent,actual,validated|valid = not expired.|vigente = valid.
+`}
+];
+const VTR_TEST=VP_MK("vtr",VTR_STAGES,`
+I'd like to ___ a table for two. (reservar)|book/reserve|book = reserve.
+A round-___ ticket, please.|trip|round-trip ticket.
+My ___ is too heavy. (equipaje)|luggage/baggage/suitcase/bag|luggage.
+We have to check ___ two hours before the flight.|in|check in.
+Please show your ___ pass.|boarding|boarding pass.
+Our flight was ___ by three hours. (retrasado)|delayed|delayed.
+We had a long ___ in Panama. (escala)|layover/stopover|layover.
+They opened my bag at ___. (aduana)|customs|customs.
+What time do we check ___ of the hotel?|out|check out.
+We spent the morning ___ in Madrid. (haciendo turismo)|sightseeing|go sightseeing.
+How was your ___ to Peru? (viaje)|trip/journey|trip.
+We arrived ___ Lima at night.|in|arrive in a city.
+I ___ the bus and had to wait an hour. (perdí)|missed|miss a bus.
+I have terrible jet ___.|lag|jet lag.
+They gave us a full ___. (reembolso)|refund|refund.
+`);
+
+/* English at work (was the "work" word pack). Format and ~ as in vexbank.js. */
+const VWK_STAGES=[
+ {n:1, t:"Everyday office words", sub:"deadline, feedback, schedule, task, coworker, salary…", why:"Office nouns: deadline · feedback (uncountable) · schedule · task · coworker / colleague · boss / manager · salary · skill · day off · work from home.", es:"deadline (fecha límite) · feedback (comentarios) · schedule (agenda) · task (tarea) · coworker (compañero) · salary (sueldo) · skill (habilidad) · day off (día libre).", q:`
+The ___ for the report is Friday at 5 p.m. (fecha límite)|deadline|dead line,limit date,dateline|deadline = the last day or time to finish something.|fecha límite = deadline.
+Thanks for your ___ on my presentation. It really helped. (comentarios)|feedback/comments|feedbacks,feed,returns|feedback is uncountable: no "feedbacks".|comentarios = feedback.
+My ___ is full this week, so let's meet next Monday. (agenda, calendario)|schedule/calendar/diary|scheduling,schedulle,dates|schedule = when things will happen.|agenda = schedule ("agenda" = list of topics for a meeting).
+I have a lot of ___ to do today: emails, a report and two calls. (tareas)|tasks/work/things|homeworks,chores of,works|tasks = pieces of work.|tareas = tasks.
+My ___ and I have lunch together every Friday. (compañeros de trabajo)|coworkers/colleagues/co-workers/workmates|partners of work,companions,compañeros|coworkers / colleagues.|compañeros de trabajo = coworkers.
+I asked my ___ for a day off. (jefe)|boss/manager/supervisor|chief,jefe,head|boss / manager.|jefe = boss.
+He earns a good ___. (sueldo)|salary/wage/income/living|sold,payment,sueldo|salary = the money you earn every month.|sueldo = salary.
+Communication is an important ___ in any job. (habilidad)|skill|hability,skil,abilities|skill = something you're good at because you practiced.|habilidad = skill.
+Tomorrow is my day ___, so I'm going to the beach. (día libre)|off|free,out,of|a day off.|día libre = day off.
+I work from ___ three days a week. (desde la casa)|home|house,casa,homes|work from home.|trabajar desde la casa = work from home.
+`},
+ {n:2, t:"Getting things done", sub:"follow up, reach out, set up a meeting, handle, running late, get back to…", why:"Work verbs: follow up (check again) · reach out (contact) · set up / schedule a meeting · handle / deal with (take care of) · I'm running late · catch up on · get back to someone · update · make a decision.", es:"follow up (hacer seguimiento) · reach out (contactar) · set up (agendar) · handle (encargarse) · running late (atrasado) · get back to (responder) · update (novedades).", q:`
+I sent the email on Monday, but no answer. I'll ___ tomorrow. (hacer seguimiento)|follow up|follow on,follow out,go after|follow up = contact someone again about something.|hacer seguimiento = follow up.
+If you have any questions, feel free to ___ out. (contactarme)|reach|arrive,get,touch|reach out = contact someone.|contactar = reach out.
+Can we ___ a meeting for Thursday? (agendar)|set up/schedule/book/arrange/organize|put up,make up,do|set up / schedule a meeting.|agendar = set up / schedule.
+Don't worry, I'll ___ it. (me encargo)|handle/take care of/deal with/sort out|manage of,charge,take care|handle / take care of.|me encargo = I'll handle it.
+I'm ___ late. I'll be there in ten minutes. (voy atrasado)|running|going,walking,being|I'm running late.|voy atrasado = I'm running late.
+I need to ___ up on my emails after the holiday. (ponerme al día)|catch|take,make,get|catch up on work.|ponerse al día = catch up on.
+Let me check and I'll get back ___ you this afternoon. (te respondo)|to|at,for,with|get back to someone = answer them later.|te respondo = I'll get back to you.
+My boss asked me to ___ the client about the delay. (informar)|inform/tell/update/notify|say,explain,communicate|inform / tell someone (explain something TO someone).|informar al cliente = inform the client.
+Can you give me an ___ on the project? (novedades)|update|actualization,news,novelty|an update = new information.|novedades = an update.
+We need to ___ a decision by Friday. (tomar)|make/~take|do,give,have|make a decision.|tomar una decisión = make a decision.
+`},
+ {n:3, t:"Polite emails", sub:"I hope this email finds you well, please find attached, let me know…", why:"Email phrases: I hope this email finds you well · Please find attached · Let me know if… · I'm looking forward to hearing from you · Sorry for the late reply · As discussed · Just a quick reminder · Could you…? · Thank you in advance · Best regards.", es:"Frases para correos: Please find attached (adjunto) · Let me know (avísame) · looking forward to hearing (espero tu respuesta) · Sorry for the late reply · Thank you in advance (de antemano).", q:`
+I hope this email ___ you well. (espero que estés bien)|finds|founds,find,meets|I hope this email finds you well.|espero que estés bien = I hope this email finds you well.
+Please find ___ the report. (adjunto)|attached|attach,adjunt,attaching|Please find attached…|adjunto = please find attached.
+___ me know if you have any questions. (avísame)|Let|Make,Leave,Allow|Let me know.|avísame = let me know.
+I'm looking forward to ___ from you. (saber de ti)|hearing|hear,heard,listen|look forward to + -ing.|espero tu respuesta = I'm looking forward to hearing from you.
+Sorry for the ___ reply. (respuesta tardía)|late/delayed|delay,later,retarded|sorry for the late reply.|perdón por la demora = sorry for the late reply.
+As ___ in the meeting, here are the next steps. (como lo conversamos)|discussed/agreed/mentioned|discussing,discuss,spoken|As discussed…|como lo conversamos = as discussed.
+Just a quick ___: the meeting is at 3 p.m. (recordatorio)|reminder|remember,remind,memory|a quick reminder.|recordatorio = reminder.
+Best ___, Carolina (saludos)|regards/wishes|regard,greetings,saludos|Best regards / Best wishes.|saludos = best regards.
+___ you send me the file by tomorrow? (¿podrías…?)|Could/Can/Would|Do,Will you to,May|Could you…? = a polite request.|¿podrías…? = could you…?
+Thank you in ___ for your help. (de antemano)|advance|before,forward,previous|thank you in advance.|de antemano = in advance.
+`},
+ {n:4, t:"Work or job?", sub:"I have a new job · a lot of work · apply for · hire, fire, quit · attend a meeting", why:"job = countable (a job, my job) · work = uncountable (a lot of work) · apply for a job · hire / fire · quit · a promotion · a raise · attend a meeting (assist = help) · What do you do for a living?", es:"job = un trabajo, un puesto · work = trabajo (sin \"a\") · apply for (postular) · hire (contratar) · fire (despedir) · quit (renunciar) · raise (aumento) · attend (asistir).", q:`
+I have a new ___ at a bank. (un trabajo, un puesto)|job/position|work,works,labor|job is countable: a job; work is not: "a work" is wrong.|un trabajo = a job.
+I have a lot of ___ this week. (trabajo — sin "a")|work|job,jobs of,works|work is uncountable: a lot of work.|mucho trabajo = a lot of work.
+I want to ___ for that job. (postular)|apply|postulate,applicate,candidate|apply for a job.|postular = apply for.
+They're going to ___ two new designers. (contratar)|hire/employ/recruit|contract,hired,contracting|hire people (contract = a document).|contratar = hire.
+She got a ___ and now she's the team leader. (ascenso)|promotion|ascension,ascent,promote|a promotion.|ascenso = promotion.
+I asked my boss for a ___ because I work more hours now. (aumento de sueldo)|raise/pay raise/rise/pay rise|rise up,augment,increase of|a raise (US) / a pay rise (UK).|aumento de sueldo = a raise.
+He ___ his job to start his own business. (renunció a)|quit/left|renounced,dimitted,quitting|quit / leave a job.|renunciar = quit.
+They ___ him because he was always late. (lo despidieron)|fired/dismissed/sacked|fire,threw,launched|fire someone.|despedir = fire.
+I'm going to ___ a meeting with the new client. (asistir a)|attend/have/go to|assist,assist to,attend to|attend a meeting (assist = ayudar).|asistir a = attend.
+What do you do for a ___? (¿en qué trabajas?)|living|work,job,life|What do you do for a living?|¿en qué trabajas? = what do you do for a living?
+`},
+ {n:5, adv:true, t:"Advanced: office talk", sub:"touch base, on the same page, heads-up, workload, on track, ASAP…", why:"B2 office expressions: touch base (talk briefly) · on the same page (agree) · a heads-up (a warning) · workload · burned out · on track · out of the office · ASAP · prioritize · reschedule.", es:"touch base (hablar brevemente) · on the same page (pensar igual) · heads-up (aviso) · workload (carga de trabajo) · burned out (agotado) · on track (según lo planeado) · reschedule (reprogramar).", q:`
+Let's ___ base next week to see how the project is going. (hablar brevemente)|touch|catch,hit,take|touch base = talk briefly to check in.|conversar brevemente = touch base.
+Before we start, let's make sure we're all on the same ___. (pensamos igual)|page|sheet,line,book|on the same page = we agree, we understand the same.|estar en la misma = be on the same page.
+Thanks for the ___-up about the meeting change. (aviso)|heads|head,face,hand|a heads-up = a warning in advance.|aviso = heads-up.
+My ___ is crazy this month: three projects at the same time. (carga de trabajo)|workload|work charge,charge,workcharge|workload.|carga de trabajo = workload.
+She worked 70 hours a week and got ___ out. (agotada, quemada)|burned/burnt|burning,fired,broken|burned out = exhausted from too much work.|quemada = burned out.
+Don't worry, the project is on ___. We'll finish on time. (va según lo planeado)|track/~schedule|road,way,line|on track = going as planned.|va bien encaminado = on track.
+I'm out of the ___ until Monday. (fuera de la oficina)|office|work,job,desk|out of the office ("out of work" = without a job).|fuera de la oficina = out of the office.
+Please send it ___. It's urgent. (lo antes posible)|ASAP/as soon as possible/right away|soonly,as soon possible,fastly|ASAP = as soon as possible.|lo antes posible = ASAP.
+Let's ___ the most urgent tasks first. (priorizar)|prioritize/prioritise/do/focus on|priorice,priority,prior|prioritize.|priorizar = prioritize.
+Can we ___ the call to 4 p.m.? (cambiar la hora)|move/reschedule/push/change|replan,remake,displace|reschedule = change the time.|reprogramar = reschedule.
+`}
+];
+const VWK_TEST=VP_MK("vwk",VWK_STAGES,`
+The ___ is Friday. We have to finish by then. (fecha límite)|deadline|deadline.
+Thanks for the great ___ on my report. (comentarios)|feedback/comments|feedback (uncountable).
+I'll follow ___ with the client tomorrow.|up|follow up.
+Feel free to reach ___ if you need anything.|out|reach out.
+Sorry, I'm ___ late. (voy atrasado)|running|I'm running late.
+I'll get back ___ you this afternoon.|to|get back to someone.
+Please find ___ the invoice. (adjunto)|attached|please find attached.
+I look forward to ___ from you.|hearing|look forward to + -ing.
+Let me ___ if you have any questions.|know|let me know.
+I want to apply ___ the marketing job.|for|apply for a job.
+I have so much ___ this week. (trabajo)|work|work is uncountable.
+They ___ ten new people last month. (contrataron)|hired/employed/recruited|hire.
+I'm going to ___ the conference in May. (asistir a)|attend|attend (not assist).
+Can you give me a heads-___ before you call?|up|a heads-up.
+My ___ is too big. I need help. (carga de trabajo)|workload|workload.
+`);
+
+/* More word pairs (was the "pairs" word pack). The pairs already in Confused words (make/do, say/tell, borrow/lend,
+   remember/remind, lose/miss, hear/listen) stay there; this module takes the other ones. Format and ~ as in vexbank.js. */
+const VPR_STAGES=[
+ {n:1, t:"fun or funny? bored or boring?", sub:"fun / funny · -ed (how you feel) / -ing (the thing)", why:"fun = a good time · funny = it makes you laugh. -ed adjectives = how a person feels (bored, interested, tired, excited) · -ing adjectives = the thing that causes it (boring, interesting, tiring, exciting).", es:"fun = divertido (lo pasé bien) · funny = gracioso (da risa). -ed = cómo te sientes (bored = aburrido tú) · -ing = la cosa (boring = aburrida la película).", q:`
+The party was so much ___! I danced all night. (diversión)|fun|funny,funnily,fan|fun = a good time.|lo pasamos bien = it was fun.
+Why are you laughing? What's so ___? (gracioso)|funny|fun,funnily,fan|funny = it makes you laugh.|gracioso = funny.
+This movie is so ___. I'm falling asleep. (aburrida — la película)|boring|bored,bore,boredom|-ing = the thing: a boring movie.|la película es aburrida = it's boring.
+I'm ___. Let's do something! (aburrido — cómo me siento)|bored|boring,bore,boredom|-ed = how you feel: I'm bored.|estoy aburrido = I'm bored.
+I'm very ___ in history. (interesado)|interested|interesting,interest,interests|interested in = how you feel.|me interesa = I'm interested in.
+That was a really ___ book. (interesante)|interesting|interested,interest,interests|-ing = the thing: an interesting book.|interesante = interesting.
+I worked twelve hours. I'm so ___. (cansado)|tired/exhausted|tiring,tire,tiredness|tired = how you feel.|cansado = tired.
+Moving house is really ___. (agotador)|tiring/exhausting|tired,tire,exhausted|-ing = the thing that makes you feel it.|agotador = tiring.
+We're so ___ about our trip to Japan! (emocionados)|excited|exciting,excite,excitement|excited = how you feel.|emocionados = excited.
+The game was really ___. Chile won in the last minute! (emocionante)|exciting|excited,excite,exiting|exciting = the thing.|emocionante = exciting.
+`},
+ {n:2, t:"Wait, hope or expect? Finish or end?", sub:"esperar = wait / hope / expect · terminar = finish / end", why:"esperar: wait (for) = time passes until something happens · hope = you want something good to happen · expect = you think it will happen. terminar: finish = complete something you're doing · end = the last part, or when something stops.", es:"esperar: wait = esperar (tiempo) · hope = ojalá, desear · expect = creer que pasará. terminar: finish = completar · end = el final, cuando algo acaba.", q:`
+Can you ___ for me? I'll be ready in five minutes. (esperar — tiempo)|wait|hope,expect,attend|wait for someone = time passes.|esperar a alguien = wait for.
+I ___ you feel better soon. (ojalá, deseo que)|hope|wait,expect,wish|hope = want something good to happen.|espero que te mejores = I hope you feel better.
+We ___ about 50 people at the party. (calculamos que vendrán)|expect/are expecting|wait,hope,attend|expect = think it will happen.|esperar (calcular) = expect.
+I ___ to see you again soon! (ojalá)|hope/~expect|wait,attend,waiting|hope to + verb.|espero verte = I hope to see you.
+I'm ___ the bus. It's late again. (esperando)|waiting for|waiting,hoping,attending|wait for something.|esperar el bus = wait for the bus.
+I need to ___ my homework before dinner. (terminar)|finish/do/complete|end,final,ending|finish = complete something you're doing.|terminar la tarea = finish my homework.
+The movie ___ at 11 p.m. (termina)|ends/finishes|finishs,ended up,terminates|end / finish = stop.|la película termina = the movie ends.
+I cried at the ___ of the movie. (final)|end/~ending|finish,final,finals|the end of a movie, a year, a street.|el final = the end.
+Let's ___ the meeting. Everyone's here. (empezar)|start/begin|init,comence,empiece|start / begin.|empezar = start.
+Have you ___ the report yet? (terminado)|finished/done/completed|ended,end,finish|finish a task.|¿terminaste? = have you finished?
+`},
+ {n:3, t:"Grow, increase, raise, rise · bet or gamble", sub:"my daughter grows · prices increase · they raise prices · the sun rises · I bet…", why:"grow = get bigger (people, plants, sales) · grow up = spend your childhood · increase / rise / go up = numbers go up by themselves · raise = someone makes something go up (raise prices, raise your hand), and raise children (criar) · bet = risk money on a result, and I bet… = I'm sure · gamble = play for money (casinos).", es:"grow = crecer · grow up = criarse · increase / rise = subir solo · raise = subir algo, criar · bet = apostar, \"I bet\" = seguro que · gamble = apostar en juegos de azar.", q:`
+My daughter is ___ so fast! (creciendo)|growing|increasing,raising,rising|grow = get bigger (people, plants).|crecer = grow.
+I ___ up in Valparaíso. (crecí)|grew|growed,raised,rose|grow up (past: grew up).|me crié = I grew up.
+Prices ___ by 10% last year. (subieron)|increased/rose/went up/~grew|raised,growed,increasing|increase / rise / go up = go up by themselves.|subieron los precios = prices increased.
+The company ___ salaries by 5%. (subió)|raised/increased|rose,grew,risen|raise something (someone makes it go up).|subir los sueldos = raise salaries.
+My grandparents ___ me. (me criaron)|raised/brought up|grew,rised,rose|raise / bring up children.|criar = raise.
+Our sales ___ a lot this year. (aumentaron)|increased/grew/went up/rose|raised,growed,increase|sales increase / grow.|aumentar = increase.
+I ___ you can't eat ten tacos! (te apuesto)|bet|gamble,bets,betting|bet = risk something on what will happen.|te apuesto = I bet.
+He lost all his money because he loved to ___. (apostar en casinos)|gamble/~bet|gambling,gambles,gambled|gamble = play games for money.|apostar en juegos de azar = gamble.
+"Will it rain tomorrow?" "I ___ it will. Look at those clouds." (seguro que)|bet|gamble,bets,betting|I bet = I'm sure.|seguro que = I bet.
+The sun ___ at 7 a.m. (sale)|rises/comes up|raises,grows,rise|rise = go up by itself.|el sol sale = the sun rises.
+`},
+ {n:4, t:"Real life mix", sub:"all the pairs together", why:"All the word pairs together: fun/funny, -ed/-ing, wait/hope/expect, finish/end, grow/increase/raise/rise, bet/gamble.", es:"Todas las parejas juntas.", q:`
+That comedian is so ___! (gracioso)|funny|fun,funnily,fan|funny = makes you laugh.|gracioso = funny.
+I was so ___ during the meeting. It lasted three hours! (aburrido — yo)|bored|boring,bore,boredom|-ed = how you feel.|estaba aburrido = I was bored.
+Please ___ a minute. I'm almost ready. (espera)|wait|hope,expect,waiting|wait = time passes until something happens.|espera un minuto = wait a minute.
+I ___ it doesn't rain on Saturday. (ojalá)|hope|wait,waiting,wish|hope = want something good.|ojalá no llueva = I hope it doesn't rain.
+What time does the concert ___? (termina)|end/finish|ends,final,finishes|does + base form: does it end?|¿a qué hora termina? = what time does it end?
+The number of students ___ every year. (crece)|grows/increases/rises/goes up|raises,grow,growing|numbers grow / increase.|crece = grows.
+Can you ___ the volume? I can't hear. (subir)|turn up/raise/increase|rise,grow,increase of|raise / turn up the volume.|subir el volumen = turn up the volume.
+We had so much ___ at the beach. (diversión)|fun|funny,funnily,fan|have fun.|lo pasamos bien = we had fun.
+That's ___! Tell me more. (interesante)|interesting|interested,interest,interests|-ing = the thing.|interesante = interesting.
+I ___ he forgot again. (apuesto a que)|bet|gamble,bets,betting|I bet = I'm sure.|apuesto a que = I bet.
+`},
+ {n:5, adv:true, t:"Advanced: false friends", sub:"affect / effect · folder / carpet · library / bookstore · exit / success · degree / career", why:"Look-alikes and false friends: affect (verb) / effect (noun) · folder = carpeta, carpet = alfombra · library = biblioteca, bookstore = librería · exit = salida, success = éxito · degree = título, carrera universitaria (career = vida profesional) · discuss (no \"about\").", es:"affect (verbo) / effect (sustantivo) · folder = carpeta · carpet = alfombra · library = biblioteca · bookstore = librería · exit = salida · success = éxito · degree = título · discuss sin \"about\".", q:`
+The weather can ___ your mood. (afectar — verbo)|affect/change|effect,affection,effects|affect = the verb; effect = the noun.|afectar = affect.
+The medicine had a strong ___ on me. (efecto)|effect|affect,affection,efect|effect = the noun.|efecto = effect.
+I keep my documents in a blue ___. (carpeta)|folder/file/binder|carpet,carpeta,folded|folder = carpeta (carpet = alfombra).|carpeta = folder.
+There's a beautiful ___ on the living room floor. (alfombra)|carpet/rug|folder,alfombra,carpeta|carpet = alfombra.|alfombra = carpet.
+I borrowed this book from the ___. (biblioteca)|library|bookstore,librery,bookshop|library = biblioteca (you borrow books).|biblioteca = library.
+I bought this book at a ___. (librería)|bookstore/bookshop|library,librery,librarian|bookstore = librería (you buy books).|librería = bookstore.
+The ___ is on the left. (salida)|exit/way out|success,exito,out|exit = salida; success = éxito.|salida = exit.
+The launch was a huge ___. (éxito)|success/hit|exit,exito,succeed|success = éxito.|éxito = success.
+He has a ___ in economics from the University of Chile. (título)|degree|career,title,race|degree = título universitario (career = vida profesional).|título = degree.
+We need to ___ the budget in the meeting. (conversar, analizar)|discuss/talk about/go over/review|discuss about,discute,talk|discuss something (no "about").|conversar el presupuesto = discuss the budget.
+`}
+];
+const VPR_TEST=VP_MK("vpr",VPR_STAGES,`
+We had a lot of ___ at the party. (diversión)|fun|fun = a good time.
+He tells really ___ jokes. (graciosos)|funny|funny = makes you laugh.
+This class is so ___. (aburrida)|boring|-ing = the thing.
+I'm ___. There's nothing to do. (aburrido — yo)|bored|-ed = how you feel.
+Are you ___ in art? (interesado)|interested|interested in.
+We're ___ about the concert! (emocionados)|excited|excited = how you feel.
+Please ___ here. I'll be back in a minute. (espera)|wait|wait = time passes.
+I ___ you have a great trip! (ojalá)|hope|hope = want something good.
+I didn't ___ so many people to come. (no esperaba)|expect|expect = think it will happen.
+I have to ___ this report today. (terminar)|finish/complete/do|finish a task.
+The kids are ___ so fast! (creciendo)|growing|grow.
+Prices always ___ in December. (suben)|rise/increase/go up|prices rise.
+If you know the answer, ___ your hand. (levanta)|raise|raise something.
+I ___ she'll say yes. (apuesto a que)|bet|I bet = I'm sure.
+I borrowed a book from the ___. (biblioteca)|library|library = biblioteca.
+`);
+
+/* Pets and animals (was the "pets" word pack). Format and ~ as in vexbank.js. */
+const VPT_STAGES=[
+ {n:1, t:"Pets and their bodies", sub:"pet, puppy, kitten, fur, paw, tail, whiskers…", why:"pet (not mascot) · puppy / kitten (babies) · fur · paw · tail · whiskers · feathers · claws · beak.", es:"pet (mascota; mascot = símbolo de un equipo) · puppy (cachorro) · kitten (gatito) · fur (pelaje) · paw (pata) · tail (cola) · whiskers (bigotes) · claws (garras) · beak (pico).", q:`
+We can't have a ___ in our apartment. It's not allowed. (mascota)|pet/~dog/~cat|mascot,pets,animal of home|pet (a mascot = a team's symbol).|mascota = pet.
+Our dog had six ___ last week! (cachorros)|puppies/pups|puppys,kittens,dog babies|puppy → puppies.|cachorros = puppies.
+My cat had four ___. (gatitos)|kittens/kitties|puppies,kitten,cattys|kitten = a baby cat.|gatitos = kittens.
+Our dog's ___ is so soft and fluffy. (pelaje)|fur/coat/~hair|feathers,skin,wool|fur = an animal's soft hair.|pelaje = fur.
+"Good boy! Give me your ___!" (pata)|paw|tail,ear,nose|paw = an animal's foot.|pata = paw.
+My dog wags his ___ when he's happy. (cola)|tail|tale,paw,cola|tail.|cola = tail.
+Cats have long ___ on their faces. (bigotes)|whiskers|mustaches,moustache,beards|whiskers.|bigotes del gato = whiskers.
+Parrots have colorful ___. (plumas)|feathers|furs,plums,feather|feathers.|plumas = feathers.
+Don't touch the cat! She has sharp ___. (garras, uñas)|claws/nails|fingers,paws,clows|claws.|garras = claws.
+The bird broke the seed with its ___. (pico)|beak/bill|mouth,nose,peak|beak.|pico = beak.
+`},
+ {n:2, t:"Taking care of a pet", sub:"feed, walk, leash, collar, vet, groomer, bowl, treats…", why:"feed (give food) · walk the dog · leash · collar · muzzle · vet · groomer · bowl · litter box · treats.", es:"feed (alimentar) · walk (pasear) · leash (correa) · collar · muzzle (bozal) · vet (veterinario) · groomer (peluquería canina) · bowl (plato) · litter box (caja de arena) · treats (premios).", q:`
+Can you ___ the cat while I'm on vacation? (dar comida)|feed|food,fed,feeding|feed = give food to an animal.|dar de comer = feed.
+I ___ my dog twice a day, morning and night. (pasear)|walk/take out|ride,go,pass|walk the dog.|pasear al perro = walk the dog.
+In the park, dogs must be on a ___. (correa)|leash/lead|collar,belt,string|leash (US) / lead (UK).|correa = leash.
+My dog wears a red ___ with his name on it. (collar)|collar|necklace,leash,neckband|collar = the band around an animal's neck.|collar (de perro) = collar.
+He bites, so he has to wear a ___. (bozal)|muzzle|mask,muzzel,mouthguard|muzzle.|bozal = muzzle.
+My dog is sick, so I'm taking him to the ___. (veterinario)|vet/vet's/veterinarian|veterinary,vetery,clinician|vet = an animal doctor.|veterinario = vet.
+Every month I take my dog to the ___ for a bath and a haircut. (peluquería canina)|groomer/groomer's/dog groomer|hairdresser,barber,grooming|groomer = washes pets and cuts their fur.|peluquería canina = groomer.
+Fill the dog's water ___, please. (plato)|bowl/dish|plate,glass,cup|bowl.|plato del perro = bowl.
+Cats use a ___ box as a toilet. (caja de arena)|litter|sand,arena,trash|litter box (US) / litter tray (UK).|caja de arena = litter box.
+I give my dog ___ when he behaves well. (premios)|treats/snacks|prizes,awards,gifts|treats = small snacks as a reward.|premios = treats.
+`},
+ {n:3, t:"Sounds and actions", sub:"bark, purr, meow, wag, bite, scratch, fetch, lick…", why:"Sounds: bark (dog) · purr (happy cat) · meow. Actions: wag its tail · bite · scratch · chew · fetch (bring back) · sit · lick.", es:"bark (ladrar) · purr (ronronear) · meow (maullar) · wag (mover la cola) · bite (morder) · scratch (rasguñar) · chew (masticar) · fetch (traer) · lick (lamer).", q:`
+Our neighbor's dog ___ all night. (ladra)|barks|meows,purrs,barking|bark = the sound a dog makes.|ladrar = bark.
+My cat ___ when I pet her. (ronronea)|purrs|barks,purr,purring|purr = the soft sound of a happy cat.|ronronear = purr.
+The cat ___ at the door because it wants to go out. (maúlla)|meows/miaows|barks,purrs,meowing|meow.|maullar = meow.
+The dog ___ its tail when it's happy. (mueve)|wags|wagging,wag,wigs|wag its tail.|mover la cola = wag its tail.
+Be careful, that dog ___. (muerde)|bites|bits,bite,biting|bite (he bites).|morder = bite.
+My cat ___ the sofa with her claws. (rasguña)|scratches|scratchs,scratching,cuts|scratch.|rasguñar = scratch.
+Puppies love to ___ shoes. (morder, masticar)|chew/chew on|chow,chewing,chews|chew = bite again and again.|masticar = chew.
+Throw the ball and my dog will ___ it. (traer)|fetch/get|fetching,fetchs,fetches|fetch = go and bring back.|ir a buscar y traer = fetch.
+___! Good dog. (siéntate)|Sit/Sit down|Seat,Sat,Sitting|Sit!|¡siéntate! = sit!
+My dog ___ my face every morning. (lame)|licks|lick,licking,lics|lick.|lamer = lick.
+`},
+ {n:4, t:"Adopting and health", sub:"adopt, shelter, neuter, spay, vaccinate, stray, breed, mutt…", why:"adopt · shelter · neuter / spay (sterilize) · vaccinate · microchip · stray (no home) · breed (raza) · mutt / mixed breed (quiltro) · foster (care for until adopted).", es:"adopt (adoptar) · shelter (refugio) · neuter/spay (esterilizar) · vaccinate (vacunar) · stray (callejero) · breed (raza) · mutt (quiltro) · foster (hogar temporal).", q:`
+We ___ our cat from an animal shelter. (adoptamos)|adopted/got/rescued|adapted,adopt,adoption|adopt.|adoptar = adopt.
+There are many dogs at the ___ waiting for a family. (refugio)|shelter/rescue center|shelf,refugio,house of dogs|animal shelter.|refugio = shelter.
+The vet ___ our male cat last week. (castró)|neutered/castrated/fixed|spayed,neutral,neutering|neuter = sterilize a male.|castrar = neuter.
+We had our female dog ___. (esterilizar)|spayed/fixed/neutered|sprayed,spay,spaying|spay = sterilize a female.|esterilizar a una hembra = spay.
+Puppies need to be ___ against rabies. (vacunados)|vaccinated|vacuned,vaccine,vacunated|vaccinate.|vacunar = vaccinate.
+Our dog has a ___ with our phone number in case he gets lost. (chip)|microchip/chip|micro,ship,chips|microchip.|chip = microchip.
+There are many ___ dogs in the streets of Santiago. (callejeros)|stray/~street|callejero,strayed,streeting|stray = with no home.|callejero = stray.
+What ___ is your dog? A golden retriever. (raza)|breed|race,raza,bread|breed (race = carrera).|raza = breed.
+My dog isn't a pure breed. He's a ___. (quiltro)|mutt/mixed breed/mixed-breed|quiltro,mut,mixing|mutt = a dog of mixed breeds.|quiltro = mutt.
+We ___ kittens until they find a home. (cuidamos temporalmente)|foster|fostering,fosters,forster|foster = care for an animal until it's adopted.|hogar temporal = foster.
+`},
+ {n:5, adv:true, t:"Advanced: animal idioms", sub:"raining cats and dogs, let the cat out of the bag, the elephant in the room…", why:"Animal idioms: raining cats and dogs · let the cat out of the bag (tell a secret) · the elephant in the room · butterflies in my stomach · a little bird told me · kill two birds with one stone · the black sheep · curiosity killed the cat · as busy as a bee · hold your horses.", es:"Modismos con animales: llover a cántaros · soltar la lengua · el tema que nadie menciona · nervios · me lo contó un pajarito · matar dos pájaros de un tiro · la oveja negra.", q:`
+Take an umbrella. It's raining cats and ___! (llueve a cántaros)|dogs|cats,birds,mice|raining cats and dogs = raining a lot.|llueve a cántaros = it's raining cats and dogs.
+It was a surprise party, but my brother let the cat out of the ___. (se le salió el secreto)|bag|box,house,room|let the cat out of the bag = tell a secret by mistake.|soltar la lengua = let the cat out of the bag.
+Nobody wants to talk about the money problem. It's the ___ in the room. (el tema que nadie menciona)|elephant|tiger,dog,lion|the elephant in the room = a big problem nobody talks about.|el tema que nadie quiere tocar = the elephant in the room.
+I have ___ in my stomach before every presentation. (nervios)|butterflies|bees,birds,frogs|butterflies in my stomach = nervous.|nervios = butterflies.
+"How did you know?" "A little ___ told me." (me lo contó un pajarito)|bird|cat,mouse,fish|a little bird told me.|me lo contó un pajarito = a little bird told me.
+I'll visit my mom and buy groceries on the same trip: kill two birds with one ___. (de un tiro)|stone|shot,bullet,rock|kill two birds with one stone.|matar dos pájaros de un tiro.
+My uncle is the black ___ of the family. (oveja negra)|sheep|dog,cat,goat|the black sheep.|oveja negra = black sheep.
+Don't ask so many questions! Curiosity killed the ___. (la curiosidad mató al gato)|cat|dog,mouse,bird|curiosity killed the cat.|la curiosidad mató al gato.
+She works all day. She's as busy as a ___. (muy ocupada)|bee|ant,bird,horse|as busy as a bee.|muy ocupada = as busy as a bee.
+Hold your ___! Let's think before we decide. (calma, espera)|horses|dogs,cats,cows|hold your horses = wait, don't hurry.|calma = hold your horses.
+`}
+];
+const VPT_TEST=VP_MK("vpt",VPT_STAGES,`
+We have three ___: two cats and a dog. (mascotas)|pets|pet (not mascot).
+Our dog just had five ___. (cachorros)|puppies/pups|puppies.
+The cat has soft white ___. (pelaje)|fur|fur.
+My dog gave me his ___. (pata)|paw|paw.
+Don't forget to ___ the fish. (alimentar)|feed|feed.
+Put the dog on his ___. (correa)|leash/lead|leash.
+We took the cat to the ___. (veterinario)|vet/vet's/veterinarian|vet.
+The dog ___ when someone knocks on the door. (ladra)|barks|bark.
+My cat ___ on my lap. (ronronea)|purrs|purr.
+He ___ his tail when he sees me. (mueve)|wags|wag.
+We ___ a dog from the shelter. (adoptamos)|adopted|adopt.
+There are many ___ cats near my house. (callejeros)|stray|stray.
+What ___ is your cat? (raza)|breed|breed.
+It's raining cats and ___.|dogs|raining cats and dogs.
+She let the cat out of the ___.|bag|let the cat out of the bag.
+`);
+
+/* Meetings and workshops (was the "meet" word pack). Format and ~ as in vexbank.js. */
+const VMT_STAGES=[
+ {n:1, t:"Running a meeting", sub:"agenda, let's get started, jump in, go ahead, move on, off topic…", why:"agenda · let's get started · jump in (start speaking) · go ahead (you can speak) · move on (next topic) · off topic · get back to · keep it short · running out of time · take notes.", es:"agenda (temario) · let's get started (empecemos) · jump in (intervenir) · go ahead (adelante) · move on (pasar al siguiente) · off topic (fuera de tema) · running out of time (se acaba el tiempo).", q:`
+The first item on the ___ is the budget. (temario)|agenda|agent,agency,agended|agenda = the list of topics for a meeting.|temario = agenda.
+OK, everyone's here. Let's get ___. (empecemos)|started|starting,start,begun|Let's get started.|empecemos = let's get started.
+Can I just ___ in here for a second? (intervenir)|jump|jumping,jumped,go|jump in = start speaking in a conversation.|intervenir = jump in.
+Sure, go ___, Maria. We're listening. (adelante)|ahead/on|head,before,front|go ahead = you can speak.|adelante = go ahead.
+Great, let's ___ on to the next item. (pasar)|move/go|moves,moving,step|move on = go to the next topic.|pasemos al siguiente = let's move on.
+I think we're going ___ topic. Let's talk about the budget. (desviándonos)|off|out of,of,away of|off topic = not about the subject.|fuera de tema = off topic.
+OK, let's get ___ to the main point. (volver)|back|backed,behind,return|get back to a topic.|volvamos a = let's get back to.
+We only have five minutes, so please ___ it short. (sé breve)|keep|do,be,stay|keep it short = speak for only a little time.|sé breve = keep it short.
+We're running ___ of time, so let's be quick. (se nos acaba)|out|off,away,low|running out of time.|se nos acaba el tiempo = we're running out of time.
+Who's taking ___ today? (tomar apuntes, el acta)|notes/the minutes/minutes|note,apuntes,a note|take notes / take the minutes.|tomar apuntes = take notes.
+`},
+ {n:2, t:"Online meetings", sub:"on mute, share your screen, you're breaking up, breakout rooms, frozen…", why:"Online meetings: on mute · share your screen · you're breaking up (bad connection) · can you hear me? · turn on your camera · the link · breakout rooms · hybrid · frozen · the chat.", es:"on mute (silenciado) · share your screen (compartir pantalla) · you're breaking up (se te corta) · turn on your camera · breakout rooms (salas) · hybrid (híbrida) · frozen (congelado).", q:`
+Sorry, I was on ___! Can you hear me now? (silenciado)|mute|muted,silence,mutes|on mute = your microphone is off.|silenciado = on mute.
+Can you ___ your screen so we can see the slides? (compartir)|share|shared,divide,sharing|share your screen.|compartir pantalla = share your screen.
+Sorry, you're breaking ___. Can you say that again? (se te corta)|up|down,off,out|you're breaking up = your voice keeps cutting out.|se te corta = you're breaking up.
+Can you ___ me? (¿me oyes?)|hear|listen,listen to,heard|Can you hear me? (your ears notice).|¿me escuchas? = can you hear me?
+Can you turn ___ your camera? We can't see you. (encender)|on|in,up,at|turn on your camera.|encender la cámara = turn on your camera.
+I'll send you the ___ for the meeting by email. (enlace)|link|enlace,lynk,linking|link.|enlace = link.
+Now we'll split into breakout ___ for ten minutes. (salas)|rooms|room,salas,halls|breakout rooms.|salas = breakout rooms.
+It's a ___ meeting: half of us are in the office and half are at home. (híbrida)|hybrid|hibrid,hybride,hybridly|hybrid.|híbrida = hybrid.
+Your video ___. Can you turn your camera off and on again? (se congeló)|froze/is frozen/has frozen|freezed,frozed,freeze|freeze → froze, frozen.|se congeló = it froze.
+Please write your questions in the ___. (chat)|chat|chats,shat,chit|the chat.|el chat = the chat.
+`},
+ {n:3, t:"Giving your opinion politely", sub:"in my opinion, I agree, I see your point, sorry to interrupt, what do you mean…", why:"In my opinion · I agree (never \"I am agree\") · I see your point, but… · I'm not sure about that · Sorry to interrupt · Could you repeat that? · What do you mean by…? · Can I just finish? · That's a good point · To be honest.", es:"In my opinion · I agree (nunca \"I am agree\") · I see your point (entiendo) · Sorry to interrupt (perdón por interrumpir) · What do you mean? (¿qué quieres decir?).", q:`
+___ my opinion, we need more time. (en mi opinión)|In|On,For,At|In my opinion.|en mi opinión = in my opinion.
+I ___ with you. (estoy de acuerdo)|agree|am agree,am agreed,according|agree is a verb: I agree (never "I am agree").|estoy de acuerdo = I agree.
+I see your ___, but I think it's too expensive. (entiendo lo que dices)|point|punto,pointed,pointing|I see your point.|entiendo tu punto = I see your point.
+I'm not ___ about that. (no estoy seguro)|sure|secure,safe,sured|I'm not sure about that.|no estoy seguro = I'm not sure.
+Sorry to ___, but can I add something? (interrumpir)|interrupt|interrupting,interrupted,interruption|Sorry to interrupt.|perdón por interrumpir = sorry to interrupt.
+Could you ___ that, please? I didn't catch it. (repetir)|repeat/say|repit,return,replay|Could you repeat that?|¿puedes repetir? = could you repeat that?
+What do you ___ by "soon"? Next week? (quieres decir)|mean|say,want say,meaning|What do you mean by…?|¿qué quieres decir? = what do you mean?
+Sorry, can I just ___? I haven't finished my idea. (terminar)|finish|ending,finishing,terminate|Can I just finish?|¿puedo terminar? = can I just finish?
+That's a good ___. I hadn't thought of that. (buen punto)|point|punto,pointed,dot|That's a good point.|buen punto = good point.
+___ honest, I don't think it will work. (para ser honesto)|To be|For be,To being,For being|To be honest.|para ser honesto = to be honest.
+`},
+ {n:4, t:"Wrapping up", sub:"sum up, action items, Q&A, hand over to, wrap up, next steps…", why:"Ending a meeting or a talk: sum up · action items · Q&A · take questions · hand over to · wrap up · follow-up email · next steps · any other business · thank you for coming.", es:"sum up (resumir) · action items (tareas pendientes) · Q&A (preguntas) · hand over to (pasar la palabra) · wrap up (terminar) · next steps (próximos pasos).", q:`
+To ___ up, we need more time and more money. (resumir)|sum|some,summary,resume|sum up = say the main points again.|resumiendo = to sum up.
+Before we finish, let's go over the action ___. (tareas pendientes)|items/~points|itemes,things,actions|action items = the tasks after a meeting.|tareas pendientes = action items.
+We'll have a short ___ after the presentation. (preguntas y respuestas)|Q&A|QA,Q&Q,A&Q|Q&A = questions and answers.|ronda de preguntas = Q&A.
+I'll ___ questions at the end of the talk. (responder)|take/answer|make,do,give|take questions.|responder preguntas = take questions.
+Now I'll hand ___ to Pablo for the next part. (le paso la palabra)|over|on,off,out|hand over to someone.|le paso la palabra = I'll hand over to.
+Let's ___ up here. Thanks, everyone! (terminar)|wrap|warp,rap,end|wrap up = finish a meeting.|terminemos = let's wrap up.
+I'll send a ___ email with the next steps. (de seguimiento)|follow-up/follow up|following,follower,continue|a follow-up email.|correo de seguimiento = follow-up email.
+What are the next ___? (próximos pasos)|steps|stairs,passes,paces|next steps.|próximos pasos = next steps.
+Does anyone have any other ___? (puntos varios)|business|businesses,bussiness,trades|any other business (AOB).|puntos varios = any other business.
+Thank you all for ___. (venir)|coming|come,came,to come|thank you for + -ing.|gracias por venir = thank you for coming.
+`},
+ {n:5, adv:true, t:"Advanced: meeting diplomacy", sub:"I take your point, can I come in here?, let's park that, circle back…", why:"B2 meeting phrases: I take your point, but… · Can I just come in here? · Let's park that · circle back · to build on what X said · with all due respect · take it offline · for the record · play devil's advocate · reach a consensus.", es:"I take your point (entiendo, pero) · come in (intervenir) · park that (dejarlo para después) · circle back (retomar) · with all due respect (con todo respeto) · take it offline (fuera de la reunión).", q:`
+I take your ___, but I still think it's risky. (entiendo tu punto)|point|idea,view,opinion|I take your point, but…|entiendo tu punto = I take your point.
+Can I just come ___ here? (intervenir)|in|on,into,at|come in = join the conversation.|¿puedo intervenir? = can I just come in?
+Good idea, but let's ___ that for now and talk about it later. (dejar aparcado)|park|parking,parked,garage|park an idea = leave it for later.|dejarlo para después = park it.
+I don't have the numbers now. Can I circle ___ to you tomorrow? (volver a contactarte)|back|around,again,return|circle back = come back to a topic later.|retomar = circle back.
+To ___ on what Ana said, I think we should also ask the clients. (sumándome a lo que dijo)|build|built,construct,building|build on what someone said.|sumándome a = to build on.
+With all due ___, I don't agree. (con todo respeto)|respect|respects,regard,respecting|with all due respect.|con todo respeto = with all due respect.
+This is a long discussion. Let's take it ___ and talk after the meeting. (fuera de la reunión)|offline|online,outline,outside|take it offline = discuss it later, not in the meeting.|conversarlo aparte = take it offline.
+Just for the ___, I said this would happen. (que quede claro)|record|registry,recording,register|for the record.|que quede claro = for the record.
+Let me play devil's ___: what if the client says no? (abogado del diablo)|advocate|lawyer,attorney,defender|play devil's advocate.|abogado del diablo = devil's advocate.
+We need to reach a ___ before Friday. (acuerdo de todos)|consensus/decision/conclusion/compromise|consense,acuerdo,consent|reach a consensus.|consenso = consensus.
+`}
+];
+const VMT_TEST=VP_MK("vmt",VMT_STAGES,`
+The first item on the ___ is the budget.|agenda|agenda.
+Let's get ___. Everyone's here.|started|let's get started.
+Sure, go ___. We're listening.|ahead/on|go ahead.
+Let's move ___ to the next item.|on|move on.
+We're going off ___.|topic|off topic.
+Sorry, I was on ___.|mute|on mute.
+Can you share your ___?|screen|share your screen.
+You're breaking ___. Can you repeat that?|up|you're breaking up.
+I ___ with you.|agree|I agree.
+Sorry to ___, but I have a question.|interrupt|sorry to interrupt.
+What do you ___ by that?|mean|what do you mean?
+To sum ___, we need more time.|up|sum up.
+Let's go over the action ___.|items/points|action items.
+Let's wrap ___ here. Thanks, everyone!|up|wrap up.
+With all due ___, I disagree.|respect|with all due respect.
+`);
+
 /* ---------- Present continuous question bank (A1–B1) · Noa, Dec 20 2026 (CEFR review: the biggest gap, core A1–A2) ----------
    same format as the other banks: sentence with ___ (hint) | right answer(s) / ... | 3 wrong options | why | Spanish hint
    ~ = also correct English, but not the form this stage practices (never marked wrong) */
@@ -5921,7 +6497,15 @@ He ___ that he was tired.|said|say, no person.
     rel:{id:"rel",name:"Relative clauses",lname:"relative clauses",the:"",stages:REL_STAGES,test:REL_TEST,toy:"🧶 Ball of yarn",toyName:"Ball of yarn",ico:"🔗"},
     rep:{id:"rep",name:"Reported speech",lname:"reported speech",the:"",stages:REP_STAGES,test:REP_TEST,toy:"☎️ Old telephone",toyName:"Old telephone",ico:"💬"},
     prep:{id:"prep",name:"Prepositions",lname:"prepositions",the:"",stages:PREP_STAGES,test:PREP_TEST,toy:"🧳 Travel suitcase",toyName:"Travel suitcase",ico:"📍"},
-    cw:{id:"cw",name:"Confused words",lname:"confused words",the:"",stages:CW_STAGES,test:CW_TEST,toy:"🪞 Hand mirror",toyName:"Hand mirror",ico:"⚖️"},
+    cw:{id:"cw",name:"Confused words",lname:"confused words",the:"",stages:CW_STAGES,test:CW_TEST,toy:"🪞 Hand mirror",toyName:"Hand mirror",ico:"⚖️",vp:true},
+    /* word packs as stage modules (Noa, Dec 21 2026); their tiles sit with Confused words in Practice → Word packs */
+    vex:{id:"vex",name:"Everyday expressions",lname:"everyday expressions",the:"",stages:VEX_STAGES,test:VEX_TEST,toy:"🗨️ Speech bubble",toyName:"Speech bubble",ico:"💬",vp:true},
+    vph:{id:"vph",name:"Everyday phrasal verbs",lname:"everyday phrasal verbs",the:"",stages:VPH_STAGES,test:VPH_TEST,toy:"🧲 Magnet",toyName:"Magnet",ico:"🏃",vp:true},
+    vtr:{id:"vtr",name:"Travel",lname:"travel English",the:"",stages:VTR_STAGES,test:VTR_TEST,toy:"🎒 Backpack",toyName:"Backpack",ico:"✈️",vp:true},
+    vwk:{id:"vwk",name:"English at work",lname:"English at work",the:"",stages:VWK_STAGES,test:VWK_TEST,toy:"💼 Briefcase",toyName:"Briefcase",ico:"💼",vp:true},
+    vpr:{id:"vpr",name:"More word pairs",lname:"more word pairs",the:"",stages:VPR_STAGES,test:VPR_TEST,toy:"🧦 Pair of socks",toyName:"Pair of socks",ico:"🔀",vp:true},
+    vpt:{id:"vpt",name:"Pets and animals",lname:"pets and animals",the:"",stages:VPT_STAGES,test:VPT_TEST,toy:"🦴 Dog bone",toyName:"Dog bone",ico:"🐶",vp:true},
+    vmt:{id:"vmt",name:"Meetings and workshops",lname:"meeting English",the:"",stages:VMT_STAGES,test:VMT_TEST,toy:"📋 Clipboard",toyName:"Clipboard",ico:"📋",vp:true},
     ed:{id:"ed",name:"-ed endings",lname:"-ed endings",stages:ED_STAGES,test:ED_TEST,toy:"🔔 Little bell",toyName:"Little bell",ico:"🔊"},
     /* English for Specific Purposes (Nov 21 2026): same stages engine, no buddy toy, lives in its own Practice section */
     int:{id:"int",name:"Job interviews",lname:"job interview English",the:"",stages:INT_STAGES,test:INT_TEST,esp:true,noToy:true,ico:"👔"}
@@ -6021,7 +6605,7 @@ He ___ that he was tired.|said|say, no person.
   function setMod(id){ if(!MODS[id]) return; M=id; const h=$("psTitle"); if(h) h.innerHTML="<em>"+esc(MODS[id].name)+"</em>"; try{ sessionStorage.setItem("cs-mod",id); }catch(e){} }
   try{ const sm=sessionStorage.getItem("cs-mod"); if(MODS[sm]) M=sm; }catch(e){}
   const PARENT={ps:"gram",mis:"gram",irr:"gram",flash:"words",sent:"words",say:"words",vset:"vocab",intv:"esp"};
-  const par=c=>c==="ps"&&M==="ed"?"pron":c==="ps"&&MODS[M]&&MODS[M].esp?"esp":PARENT[c];
+  const par=c=>c==="ps"&&M==="ed"?"pron":c==="ps"&&MODS[M]&&MODS[M].esp?"esp":c==="ps"&&MODS[M]&&MODS[M].vp?"vocab":PARENT[c];
   const PNAME={gram:"Grammar",words:"Your words",vocab:"Word packs",pron:"Pronunciation",esp:"Specific purposes"};
   const PSLUG={gram:"grammar",words:"my-words",vocab:"word-packs",pron:"pronunciation",mis:"my-mistakes",irr:"irregular-verbs",flash:"flashcards",sent:"sentences",say:"say-it",level:"level-check",esp:"specific-purposes",intv:"practice-interview"};
   const mslug=id=>String(MODS[id].name).toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"");
@@ -6231,7 +6815,8 @@ He ___ that he was tired.|said|say, no person.
   const haveW=()=>{ try{ return new Set((LS.get("ncs-words",[])||[]).map(x=>String(x.w||"").toLowerCase().trim())); }catch(e){ return new Set(); } };
   function renderVocab(){
     const box=$("vocArea"); if(!box) return; const vp=vprog();
-    box.innerHTML='<div class="pr-tiles">'+VOC_SETS.map(v=>{ const o=vp[v.id]||{}; return '<button class="pr-tile" type="button" data-vset="'+v.id+'"><span class="pr-ico" aria-hidden="true">'+v.ico+'</span><b>'+esc(v.t)+'</b><span class="pr-sub">'+esc(v.sub)+'</span><span class="pr-sub">'+v.items.length+' words · '+stars(o.s|0)+'</span></button>'; }).join("")+'</div>'+'<p class="vp-irr">Looking for irregular verbs? <button type="button" class="linkish" onclick="window.__irrGo&&window.__irrGo(\'cards\')">They\'re in Grammar → 🔁 Irregular verbs</button></p>';
+    /* Dec 21 2026: the packs are stage modules now (tiles above); the plain word lists with flashcards stay here, folded */
+    box.innerHTML='<details class="vp-lists"'+(vsCur?" open":"")+'><summary>📋 Just the word lists, with flashcards</summary><p class="muted">The same words as the packs above, as a simple list you can read, hear and save to My notebook.</p><div class="pr-tiles">'+VOC_SETS.map(v=>{ const o=vp[v.id]||{}; return '<button class="pr-tile" type="button" data-vset="'+v.id+'"><span class="pr-ico" aria-hidden="true">'+v.ico+'</span><b>'+esc(v.t)+'</b><span class="pr-sub">'+esc(v.sub)+'</span><span class="pr-sub">'+v.items.length+' words · '+stars(o.s|0)+'</span></button>'; }).join("")+'</div></details>'+'<p class="vp-irr">Looking for irregular verbs? <button type="button" class="linkish" onclick="window.__irrGo&&window.__irrGo(\'cards\')">They\'re in Grammar → 🔁 Irregular verbs</button></p>';
   }
   function renderSet(){
     const box=$("vsetArea"), v=VSET[vsCur]; if(!box||!v) return; const o=vprog()[v.id]||{}, have=haveW();
@@ -7858,6 +8443,11 @@ document.addEventListener("click",e=>{ if(e.target.closest("[data-welcome]")) op
 /* ---------------- what's new (changelog) ---------------- */
 // Add new entries at the TOP. The popup shows the newest entry once to returning students.
 const CHANGELOG=[
+  {id:"2026-1221-packs", date:"December 21, 2026", title:"Hibi 3.3: word packs with real exercises", items:[
+    ["📦","Seven new practice packs","Everyday expressions, Everyday phrasal verbs, More word pairs, Travel, English at work, Meetings and workshops, and Pets and animals now work like Grammar: a short lesson to read first, stages with exercises, a test and a ⭐ Advanced stage. Find them in <b>Practice → Word packs</b>.",""],
+    ["🧸","Fourteen new toys","Finish a pack to get a toy for your study buddy, and pass its ⭐ Advanced stage for a second one.",""],
+    ["📋","Word lists","The plain word lists with flashcards are still there, under the packs.",""]
+  ]},
   {id:"2026-1221-map", date:"December 21, 2026", title:"A map of where we study from", items:[
     ["🗺️","Members map","Under the <b>Buddy park</b> there's now a map of where everyone on Hibi studies from. Tap a square to see who's there, or zoom in to Chile to see the cities. Green squares have someone studying right now.","park"],
     ["📍","Your spot","You start in your time zone's city. Pick your real city or hide yourself from the map right under it. Only the city shows, never an address.","park"]

@@ -1554,5 +1554,358 @@ rep: {
       ex: [["I apologized for being late.", "Pedí disculpas por llegar tarde."], ["She thanked me for helping.", "Me agradeció por ayudar."]] }
   ]
 }
+,
+vex: {
+  name: { en: "Everyday expressions", es: "Expresiones del día a día" },
+  basics: [
+    { h: { en: "What it is", es: "Qué es" },
+      p: { en: "These are the short, fixed phrases people use all the time with friends and coworkers. You can’t translate them word by word: <i>me apunto</i> isn’t “I point myself”, it’s <b>I’m in</b>. Learn each one as a block, with the situation where you use it, and they’ll come out naturally when you speak.",
+           es: "Son las frases cortas y fijas que la gente usa todo el tiempo con amigos y compañeros. No se pueden traducir palabra por palabra: <i>me apunto</i> no es “I point myself”, es <b>I’m in</b>. Apréndelas como un bloque, junto con la situación en que se usan, y te van a salir solas al hablar." } },
+    { h: { en: "1. Making plans", es: "1. Hacer planes" }, stage: 1, key: true,
+      p: { en: "When you make plans, you suggest, accept or say no. To suggest: <b>Let’s</b> + verb (no <i>to</i>), or <b>How about</b> + -ing? To say what you want right now: <b>feel like</b> + -ing (<i>I don’t feel like cooking</i>). To accept: <b>I’m in</b> or <b>Sounds good</b> (never <i>sounds well</i>). To say no kindly: <b>Count me out</b>. And for seeing friends: <b>hang out</b> (spend time together) and <b>catch up</b> (talk after a long time).",
+           es: "Al hacer planes, propones, aceptas o dices que no. Para proponer: <b>Let’s</b> + verbo (sin <i>to</i>), o <b>How about</b> + -ing? Para decir lo que quieres ahora: <b>feel like</b> + -ing (<i>no tengo ganas de cocinar</i>). Para aceptar: <b>I’m in</b> o <b>Sounds good</b> (nunca <i>sounds well</i>). Para decir que no con buena onda: <b>Count me out</b>. Y para ver a los amigos: <b>hang out</b> (juntarse) y <b>catch up</b> (ponerse al día)." },
+      table: [
+        [{ en: "suggest", es: "proponer" }, "Let’s go to the beach! · How about going to the beach?", "Let’s"],
+        [{ en: "want now", es: "tener ganas" }, "I don’t feel like cooking tonight.", "feel like"],
+        [{ en: "accept", es: "aceptar" }, "I’m in! · Sounds good!", "I’m in"],
+        [{ en: "say no", es: "decir que no" }, "Not for me, count me out.", "count me out"],
+        [{ en: "friends", es: "amigos" }, "Let’s hang out and catch up.", "hang out"]
+      ],
+      note: { en: "<b>on my way</b> = going there now. <b>in my way</b> = blocking me. <b>Take your time</b> = there’s no hurry.",
+              es: "<b>on my way</b> = voy en camino. <b>in my way</b> = me estorba. <b>Take your time</b> = tómate tu tiempo." } },
+    { h: { en: "2. Reacting in a conversation", es: "2. Reaccionar en una conversación" }, stage: 2, key: true,
+      p: { en: "Good conversations need short reactions. When something isn’t important: <b>no big deal</b>. When you understand: <b>that makes sense</b> (never <i>have sense</i>). When the answer changes: <b>it depends (on…)</b>, never <i>depends of</i>. To change the topic: <b>by the way</b>. When you accept someone’s reason: <b>fair enough</b>. When the other person can choose: <b>it’s up to you</b>. And <b>never mind</b> = forget it (not <i>don’t mind</i>, which means <i>no me molesta</i>).",
+           es: "Una buena conversación necesita reacciones cortas. Cuando algo no importa: <b>no big deal</b>. Cuando entiendes: <b>that makes sense</b> (nunca <i>have sense</i>). Cuando la respuesta cambia: <b>it depends (on…)</b>, nunca <i>depends of</i>. Para cambiar de tema: <b>by the way</b>. Cuando aceptas la razón de alguien: <b>fair enough</b>. Cuando el otro decide: <b>it’s up to you</b>. Y <b>never mind</b> = olvídalo (no <i>don’t mind</i>, que es <i>no me molesta</i>)." },
+      ex: [["“Sorry about your shirt!” “It’s no big deal.”", "“¡Perdón por tu camisa!” “No es para tanto.”"], ["“Pizza or sushi?” “It’s up to you.”", "“¿Pizza o sushi?” “Tú decides.”"], ["“I can’t, I’m working.” “Fair enough.”", "“No puedo, estoy trabajando.” “Vale, entiendo.”"], ["“Should I apply?” “Go for it!”", "“¿Postulo?” “¡Anímate!”"]] },
+    { h: { en: "3. Friendly and polite", es: "3. Amable y educado" }, stage: 3, key: true,
+      p: { en: "These small phrases make you sound friendly. <b>de nada</b> is <b>you’re welcome</b> or, more relaxed, <b>no worries</b> (never <i>of nothing</i>). <b>Nice to meet you</b> is only for the first time; after that it’s <b>nice to see you</b>. <b>Excuse me</b> goes <b>before</b> you ask or interrupt; <b>sorry</b> goes <b>after</b> you make a mistake (or <b>my bad</b>, informal). When someone tells you bad news: <b>I’m sorry to hear that</b>. And to end: <b>take care</b>, <b>keep in touch</b>, <b>see you later</b>.",
+           es: "Estas frases cortas te hacen sonar amable. <b>de nada</b> es <b>you’re welcome</b> o, más relajado, <b>no worries</b> (nunca <i>of nothing</i>). <b>Nice to meet you</b> es solo la primera vez; después es <b>nice to see you</b>. <b>Excuse me</b> va <b>antes</b> de preguntar o interrumpir; <b>sorry</b> va <b>después</b> de equivocarte (o <b>my bad</b>, informal). Cuando alguien te cuenta algo malo: <b>I’m sorry to hear that</b>. Y para despedirse: <b>take care</b>, <b>keep in touch</b>, <b>see you later</b>." },
+      ex: [["“Thanks!” “No worries!”", "“¡Gracias!” “¡De nada!”"], ["Excuse me, is this seat free?", "Disculpe, ¿está libre este asiento?"], ["I’ll let you know tomorrow.", "Te aviso mañana."], ["Bye! Take care!", "¡Chao! ¡Cuídate!"]] },
+    { h: { en: "Common mistakes", es: "Errores comunes" },
+      mis: [
+        ["It sounds well.", "Sounds good.", { en: "sounds good (good, not well).", es: "sounds good (good, no well)." }],
+        ["It doesn’t have sense.", "It doesn’t make sense.", { en: "make sense.", es: "make sense." }],
+        ["It depends of the weather.", "It depends on the weather.", { en: "depend on.", es: "depend on (no of)." }],
+        ["Let’s to go!", "Let’s go!", { en: "let’s + verb, no to.", es: "let’s + verbo, sin to." }],
+        ["Of nothing!", "You’re welcome! / No worries!", { en: "de nada = you’re welcome.", es: "de nada = you’re welcome." }]
+      ] },
+    { h: { en: "Quick check", es: "Prueba rápida" }, quiz: [
+        ["I don’t ___ like going out tonight.", "feel", { en: "feel like + -ing.", es: "feel like = tener ganas." }],
+        ["“Dinner at 8?” “Sounds ___!”", "good", { en: "sounds good.", es: "me parece bien = sounds good." }],
+        ["Does that make ___?", "sense", { en: "make sense.", es: "tener sentido = make sense." }],
+        ["Nice to ___ you!", "meet", { en: "nice to meet you.", es: "un gusto conocerte." }]
+      ] }
+  ],
+  adv: [
+    { h: { en: "Sound more natural (B2)", es: "Sonar más natural (B2)" },
+      p: { en: "These expressions are what make English sound relaxed. <b>I’m up for it</b> = I’d like to join. <b>It’s not my cup of tea</b> = I don’t really like it (a soft way to say no). <b>I’ll pass</b> = no, thanks. <b>It slipped my mind</b> = I forgot (it sounds less guilty). <b>I can’t make it</b> = I can’t come. <b>Let’s play it by ear</b> = let’s decide later. <b>It’s on me</b> = I’m paying. <b>The thing is…</b> = the problem is… (to give a reason).",
+           es: "Estas expresiones hacen que el inglés suene relajado. <b>I’m up for it</b> = me apunto. <b>It’s not my cup of tea</b> = no es lo mío (una forma suave de decir que no). <b>I’ll pass</b> = paso, gracias. <b>It slipped my mind</b> = se me pasó (suena menos culpable). <b>I can’t make it</b> = no alcanzo a ir. <b>Let’s play it by ear</b> = veamos sobre la marcha. <b>It’s on me</b> = yo invito. <b>The thing is…</b> = lo que pasa es que… (para dar una razón)." },
+      ex: [["Karaoke? Sorry, it’s not my cup of tea.", "¿Karaoke? Perdón, no es lo mío."], ["Sorry, it slipped my mind!", "¡Perdón, se me pasó!"], ["Put your wallet away. It’s on me.", "Guarda la billetera. Yo invito."], ["I’d love to. The thing is, I have an exam.", "Me encantaría. Lo que pasa es que tengo prueba."]] }
+  ]
+}
+,
+vph: {
+  name: { en: "Everyday phrasal verbs", es: "Phrasal verbs del día a día" },
+  basics: [
+    { h: { en: "What it is", es: "Qué es" },
+      p: { en: "A phrasal verb is a verb + a small word (<b>up, on, off, out, for, after…</b>) that together have a new meaning: <b>give</b> = dar, but <b>give up</b> = rendirse. English speakers use them much more than the formal verbs (<i>find out</i> instead of <i>discover</i>), so they’re key to sounding natural. Learn them as one block, with an example.",
+           es: "Un phrasal verb es un verbo + una palabra chica (<b>up, on, off, out, for, after…</b>) que juntos tienen un significado nuevo: <b>give</b> = dar, pero <b>give up</b> = rendirse. En inglés se usan mucho más que los verbos formales (<i>find out</i> en vez de <i>discover</i>), así que son clave para sonar natural. Apréndelos como un bloque, con un ejemplo." } },
+    { h: { en: "1. From morning to night", es: "1. De la mañana a la noche" }, stage: 1, key: true,
+      p: { en: "Your daily routine is full of phrasal verbs. Notice the difference: <b>wake up</b> = open your eyes (you can still be in bed); <b>get up</b> = leave the bed. <b>On / off</b> show the two directions: <b>turn on / turn off</b> a light or a machine, <b>put on / take off</b> clothes. <b>Go out</b> = leave home for fun; <b>come back</b> = return; <b>stay up</b> = not go to bed.",
+           es: "Tu rutina está llena de phrasal verbs. Fíjate en la diferencia: <b>wake up</b> = despertarte (puedes seguir en la cama); <b>get up</b> = levantarte. <b>On / off</b> muestran las dos direcciones: <b>turn on / turn off</b> una luz o una máquina (prender/apagar), <b>put on / take off</b> la ropa (ponerse/sacarse). <b>Go out</b> = salir a pasarlo bien; <b>come back</b> = volver; <b>stay up</b> = quedarse despierto." },
+      table: [
+        [{ en: "wake up / get up", es: "despertarse / levantarse" }, "I wake up at 7 but I get up at 7:15.", "get up"],
+        [{ en: "turn on / off", es: "prender / apagar" }, "Turn off the TV, please.", "turn off"],
+        [{ en: "put on / take off", es: "ponerse / sacarse" }, "Put on a jacket. · Take off your shoes.", "put on"],
+        [{ en: "go out / come back", es: "salir / volver" }, "We went out and came back at 2.", "go out"],
+        [{ en: "stay up", es: "quedarse despierto" }, "I stayed up until 3 a.m.", "stay up"]
+      ] },
+    { h: { en: "2. Solving everyday problems", es: "2. Resolver problemas del día a día" }, stage: 2, key: true,
+      p: { en: "<b>look for</b> = try to find (you don’t have it yet); <b>find out</b> = discover information; <b>look up</b> = search for information in a dictionary or online. <b>figure out / work out</b> = understand or solve. <b>run out of</b> = have no more (<i>we ran out of milk</i>). <b>give up</b> = stop trying; <b>give back</b> = return. <b>pick up</b> = go and get someone; <b>look after</b> = take care of.",
+           es: "<b>look for</b> = buscar (todavía no lo tienes); <b>find out</b> = averiguar; <b>look up</b> = buscar información en un diccionario o en internet. <b>figure out / work out</b> = entender o resolver. <b>run out of</b> = quedarse sin (<i>se nos acabó la leche</i>). <b>give up</b> = rendirse; <b>give back</b> = devolver. <b>pick up</b> = ir a buscar a alguien; <b>look after</b> = cuidar." },
+      ex: [["I’m looking for my keys.", "Estoy buscando mis llaves."], ["I want to find out what happened.", "Quiero averiguar qué pasó."], ["We ran out of coffee.", "Se nos acabó el café."], ["Can you pick up the kids?", "¿Puedes ir a buscar a los niños?"]] },
+    { h: { en: "3. Where does it go? turn it on", es: "3. ¿Dónde va? turn it on" }, stage: 3, key: true,
+      p: { en: "With a noun, most phrasal verbs can go either way: <i>turn off the TV</i> or <i>turn the TV off</i>. But with a pronoun (<b>it, them, her, him, me</b>) the pronoun must go <b>in the middle</b>: <b>turn it off</b>, never <i>turn off it</i>. Some phrasal verbs never split, so the pronoun goes at the end: <b>look for them</b>, <b>look after him</b>.",
+           es: "Con un sustantivo, la mayoría de los phrasal verbs se pueden usar de las dos formas: <i>turn off the TV</i> o <i>turn the TV off</i>. Pero con un pronombre (<b>it, them, her, him, me</b>) el pronombre va <b>al medio</b>: <b>turn it off</b>, nunca <i>turn off it</i>. Algunos nunca se separan, así que el pronombre va al final: <b>look for them</b>, <b>look after him</b>." },
+      table: [
+        [{ en: "split: pronoun in the middle", es: "se separan: pronombre al medio" }, "turn it off · pick her up · try them on · look it up", "it"],
+        [{ en: "don’t split", es: "no se separan" }, "look for them · look after him", "look for"]
+      ] },
+    { h: { en: "Common mistakes", es: "Errores comunes" },
+      mis: [
+        ["Turn off it, please.", "Turn it off, please.", { en: "pronoun in the middle.", es: "pronombre al medio." }],
+        ["I’m looking my keys.", "I’m looking for my keys.", { en: "look for something.", es: "look for = buscar." }],
+        ["We ran out milk.", "We ran out of milk.", { en: "run out of.", es: "run out of (con of)." }],
+        ["Can you look him after?", "Can you look after him?", { en: "look after doesn’t split.", es: "look after no se separa." }]
+      ] },
+    { h: { en: "Quick check", es: "Prueba rápida" }, quiz: [
+        ["Please turn ___ your phones.", "off", { en: "turn off = apagar.", es: "apagar = turn off." }],
+        ["I’m looking ___ my glasses.", "for", { en: "look for = buscar.", es: "buscar = look for." }],
+        ["Don’t give ___!", "up", { en: "give up = rendirse.", es: "rendirse = give up." }],
+        ["The radio is loud. Turn it ___.", "down", { en: "turn down = bajar el volumen.", es: "bajar = turn down." }]
+      ] }
+  ],
+  adv: [
+    { h: { en: "B2 phrasal verbs", es: "Phrasal verbs B2" },
+      p: { en: "At B2, phrasal verbs replace many formal verbs. <b>put off</b> = postpone. <b>get over</b> = recover from something sad. <b>come up with</b> = think of an idea. <b>bring up</b> = start talking about a topic. <b>turn down</b> = say no to an offer. <b>carry on</b> = continue. <b>set up</b> = start a business, organize a meeting. <b>put up with</b> = tolerate. <b>get along with</b> = have a good relationship. <b>break down</b> = stop working (a car, a machine).",
+           es: "En B2, los phrasal verbs reemplazan muchos verbos formales. <b>put off</b> = posponer. <b>get over</b> = superar algo triste. <b>come up with</b> = ocurrírsele una idea. <b>bring up</b> = sacar un tema. <b>turn down</b> = rechazar una oferta. <b>carry on</b> = seguir. <b>set up</b> = montar un negocio, organizar una reunión. <b>put up with</b> = aguantar. <b>get along with</b> = llevarse bien con. <b>break down</b> = echarse a perder (un auto, una máquina)." },
+      ex: [["We put off the meeting until Monday.", "Pospusimos la reunión para el lunes."], ["She turned down the job.", "Rechazó el trabajo."], ["I can’t put up with this noise!", "¡No aguanto este ruido!"], ["My car broke down.", "Se me echó a perder el auto."]] }
+  ]
+}
+,
+vtr: {
+  name: { en: "Travel", es: "Viajes" },
+  basics: [
+    { h: { en: "What it is", es: "Qué es" },
+      p: { en: "The words you need from planning a trip to coming home: booking, the airport, the hotel and the city. Many of them are traps for Spanish speakers (<i>escala</i> is not <i>scale</i>, <i>aduana</i> is <b>customs</b>), so each stage shows the word next to the situation where you’ll need it.",
+           es: "Las palabras que necesitas desde que planeas un viaje hasta que vuelves: reservar, el aeropuerto, el hotel y la ciudad. Muchas son trampas para hispanohablantes (<i>escala</i> no es <i>scale</i>, <i>aduana</i> es <b>customs</b>), así que cada etapa muestra la palabra junto a la situación en que la vas a usar." } },
+    { h: { en: "1. Before the trip", es: "1. Antes del viaje" }, stage: 1, key: true,
+      p: { en: "To reserve is usually <b>book</b> (<i>book a hotel, a flight, a table</i>). A ticket is <b>round-trip</b> (ida y vuelta) or <b>one-way</b> (solo ida); in the UK they say <i>return</i> and <i>single</i>. <b>luggage</b> is uncountable: <i>my luggage is heavy</i>, never <i>luggages</i> (count <i>bags</i> or <i>suitcases</i> instead). The night before, you <b>pack</b> (hacer la maleta). And you <b>leave for</b> a place: <i>we leave for Lima at 8</i>.",
+           es: "Reservar casi siempre es <b>book</b> (<i>book a hotel, a flight, a table</i>). Un pasaje es <b>round-trip</b> (ida y vuelta) o <b>one-way</b> (solo ida); en Inglaterra dicen <i>return</i> y <i>single</i>. <b>luggage</b> es incontable: <i>my luggage is heavy</i>, nunca <i>luggages</i> (cuenta <i>bags</i> o <i>suitcases</i>). La noche antes haces la maleta: <b>pack</b>. Y sales rumbo a un lugar con <b>leave for</b>: <i>we leave for Lima at 8</i>." },
+      table: [
+        [{ en: "reservar", es: "reservar" }, "I booked a hotel near the beach.", "booked"],
+        [{ en: "pasajes", es: "pasajes" }, "a round-trip ticket · a one-way ticket", "round-trip"],
+        [{ en: "equipaje", es: "equipaje" }, "My luggage is too heavy. · a carry-on bag", "luggage"],
+        [{ en: "hacer la maleta", es: "hacer la maleta" }, "I always pack the night before.", "pack"]
+      ] },
+    { h: { en: "2. At the airport", es: "2. En el aeropuerto" }, stage: 2, key: true,
+      p: { en: "First you <b>check in</b> and get your <b>boarding pass</b>. Then you go through <b>security</b> and walk to your <b>gate</b> (not <i>door</i>). When it’s time, passengers <b>board</b> the plane. A stop between two flights is a <b>layover</b> (never <i>scale</i>). If the flight leaves late, it’s <b>delayed</b>; if it doesn’t leave at all, it’s <b>cancelled</b>. When you arrive in another country, you go through <b>customs</b> (always with s).",
+           es: "Primero haces el <b>check in</b> y te dan la <b>boarding pass</b> (tarjeta de embarque). Después pasas por <b>security</b> y caminas a tu <b>gate</b> (puerta de embarque, no <i>door</i>). Cuando es la hora, los pasajeros <b>board</b> (embarcan). Una parada entre dos vuelos es un <b>layover</b> (nunca <i>scale</i>). Si el vuelo sale tarde, está <b>delayed</b>; si no sale, está <b>cancelled</b>. Al llegar a otro país pasas por <b>customs</b> (aduana, siempre con s)." },
+      ex: [["Our flight was delayed by two hours.", "Nuestro vuelo se retrasó dos horas."], ["We had a layover in Lima.", "Hicimos escala en Lima."], ["I’d like an aisle seat, please.", "Quiero un asiento de pasillo, por favor."]] },
+    { h: { en: "3. At the hotel and in town", es: "3. En el hotel y en la ciudad" }, stage: 3, key: true,
+      p: { en: "At the hotel you have a <b>reservation</b> (or a <i>booking</i>), you check in when you arrive and <b>check out</b> when you leave. A <b>double room</b> has one big bed; a <b>twin room</b> has two. In town you go <b>sightseeing</b>, buy a <b>souvenir</b>, and if you <b>get lost</b> you ask for <b>directions</b> (not <i>indications</i>). Need cash? Look for an <b>ATM</b>.",
+           es: "En el hotel tienes una <b>reservation</b> (o <i>booking</i>), haces check in al llegar y <b>check out</b> al irte. Una <b>double room</b> tiene una cama grande (matrimonial); una <b>twin room</b> tiene dos. En la ciudad haces turismo: <b>go sightseeing</b>, compras un <b>souvenir</b> (recuerdo), y si te pierdes (<b>get lost</b>) pides <b>directions</b> (indicaciones, no <i>indications</i>). ¿Necesitas plata? Busca un <b>ATM</b> (cajero)." },
+      ex: [["What time is check-out?", "¿A qué hora hay que dejar la habitación?"], ["We went sightseeing all day.", "Hicimos turismo todo el día."], ["Excuse me, can you give me directions to the station?", "Disculpe, ¿me puede indicar cómo llegar a la estación?"]] },
+    { h: { en: "4. Trip, travel or journey?", es: "4. ¿Trip, travel o journey?" }, stage: 4, key: true,
+      p: { en: "<i>Viaje</i> as a noun is usually <b>trip</b>: <i>How was your trip?</i> <b>travel</b> is mostly the verb: <i>I love to travel</i> (<i>a travel</i> is wrong). <b>journey</b> is the time you spend going from one place to another: <i>a long bus journey</i>. With <i>llegar</i>, English never uses <i>to</i>: <b>arrive in</b> a city or country, <b>arrive at</b> a building (the airport, the hotel). And you <b>miss</b> a flight or a bus (not <i>lose</i>).",
+           es: "<i>Viaje</i> como sustantivo casi siempre es <b>trip</b>: <i>How was your trip?</i> <b>travel</b> es más que nada el verbo: <i>I love to travel</i> (<i>a travel</i> está mal). <b>journey</b> es el trayecto de un lugar a otro: <i>a long bus journey</i>. Con <i>llegar</i>, el inglés nunca usa <i>to</i>: <b>arrive in</b> una ciudad o país, <b>arrive at</b> un edificio (el aeropuerto, el hotel). Y un vuelo o un bus se pierde con <b>miss</b> (no <i>lose</i>)." },
+      table: [
+        [{ en: "noun", es: "sustantivo" }, "How was your trip? · Have a good trip!", "trip"],
+        [{ en: "verb", es: "verbo" }, "I love to travel.", "travel"],
+        [{ en: "llegar", es: "llegar" }, "We arrived in Lima. · We arrived at the hotel.", "arrived"]
+      ] },
+    { h: { en: "Common mistakes", es: "Errores comunes" },
+      mis: [
+        ["How was your travel?", "How was your trip?", { en: "trip = the noun.", es: "trip = el viaje." }],
+        ["We arrived to Lima.", "We arrived in Lima.", { en: "arrive in a city.", es: "arrive in (no to)." }],
+        ["I have two luggages.", "I have two bags.", { en: "luggage is uncountable.", es: "luggage es incontable." }],
+        ["We had a scale in Panama.", "We had a layover in Panama.", { en: "escala = layover.", es: "escala = layover." }],
+        ["I lost my flight.", "I missed my flight.", { en: "miss a flight.", es: "perder el vuelo = miss." }]
+      ] },
+    { h: { en: "Quick check", es: "Prueba rápida" }, quiz: [
+        ["I’d like to ___ a room for two nights.", "book", { en: "book = reservar.", es: "reservar = book." }],
+        ["Our flight was ___. We waited 3 hours.", "delayed", { en: "delayed = retrasado.", es: "retrasado = delayed." }],
+        ["How was your ___?", "trip", { en: "trip = el viaje.", es: "el viaje = trip." }],
+        ["We arrived ___ Santiago at night.", "in", { en: "arrive in a city.", es: "arrive in + ciudad." }]
+      ] }
+  ],
+  adv: [
+    { h: { en: "Travel like a pro (B2)", es: "Viajar como experto (B2)" },
+      p: { en: "<b>jet lag</b> = feeling tired and confused after a long flight across time zones. <b>off the beaten track</b> = places few tourists go. <b>on a tight budget</b> = with little money. <b>an upgrade</b> = a better seat or room for free. <b>a refund</b> = your money back. <b>get ripped off</b> = pay much more than you should. <b>a hostel</b> = a cheap place with shared rooms. A passport that hasn’t expired is <b>valid</b> (<i>vigente</i>).",
+           es: "<b>jet lag</b> = el cansancio después de un vuelo largo con cambio de hora. <b>off the beaten track</b> = lugares donde van pocos turistas. <b>on a tight budget</b> = con poca plata. <b>an upgrade</b> = un asiento o una pieza mejor, gratis. <b>a refund</b> = te devuelven la plata. <b>get ripped off</b> = que te cobren de más. <b>a hostel</b> = un lugar barato con piezas compartidas. Un pasaporte que no ha vencido está <b>valid</b> (vigente)." },
+      ex: [["We got an upgrade to business class!", "¡Nos subieron a clase ejecutiva!"], ["That taxi ripped us off.", "Ese taxi nos estafó."], ["Is your passport still valid?", "¿Tu pasaporte sigue vigente?"]] }
+  ]
+}
+,
+vwk: {
+  name: { en: "English at work", es: "Inglés en el trabajo" },
+  basics: [
+    { h: { en: "What it is", es: "Qué es" },
+      p: { en: "The words and phrases you use every day at work: in the office, in emails and when you talk about your job. Work English is mostly short, polite and practical, so a few fixed phrases (<i>I’ll get back to you</i>, <i>please find attached</i>) cover a lot of situations.",
+           es: "Las palabras y frases que usas todos los días en el trabajo: en la oficina, en los correos y cuando hablas de tu pega. El inglés del trabajo es casi siempre corto, amable y práctico, así que unas pocas frases fijas (<i>I’ll get back to you</i>, <i>please find attached</i>) sirven para muchas situaciones." } },
+    { h: { en: "1. Everyday office words", es: "1. Palabras de oficina" }, stage: 1, key: true,
+      p: { en: "<b>deadline</b> = the last day to finish something. <b>feedback</b> = comments about your work; it’s uncountable (<i>some feedback</i>, never <i>feedbacks</i>). Your <b>schedule</b> is when you do things; an <b>agenda</b> is the list of topics for a meeting, not your calendar. The people you work with are <b>coworkers</b> or <b>colleagues</b>. Your <b>salary</b> is your monthly pay, and a free day is a <b>day off</b>.",
+           es: "<b>deadline</b> = la fecha límite. <b>feedback</b> = comentarios sobre tu trabajo; es incontable (<i>some feedback</i>, nunca <i>feedbacks</i>). Tu <b>schedule</b> es tu agenda (cuándo haces las cosas); un <b>agenda</b> en inglés es la lista de temas de una reunión, no tu calendario. Las personas con que trabajas son <b>coworkers</b> o <b>colleagues</b>. Tu <b>salary</b> es tu sueldo, y un día libre es un <b>day off</b>." },
+      table: [
+        [{ en: "fecha límite", es: "fecha límite" }, "The deadline is Friday.", "deadline"],
+        [{ en: "comentarios", es: "comentarios" }, "Thanks for your feedback.", "feedback"],
+        [{ en: "agenda", es: "agenda" }, "My schedule is full this week.", "schedule"],
+        [{ en: "compañeros", es: "compañeros" }, "I have lunch with my coworkers.", "coworkers"],
+        [{ en: "día libre", es: "día libre" }, "Tomorrow is my day off.", "day off"]
+      ] },
+    { h: { en: "2. Getting things done", es: "2. Sacar las cosas adelante" }, stage: 2, key: true,
+      p: { en: "Work verbs are often phrasal verbs. <b>follow up</b> = contact someone again about something. <b>reach out</b> = contact someone. <b>set up</b> or <b>schedule</b> a meeting. <b>handle</b> / <b>deal with</b> / <b>take care of</b> = be in charge of solving it. <b>I’m running late</b> = I’ll arrive late. <b>I’ll get back to you</b> = I’ll answer you later. And decisions are <b>made</b>: <i>make a decision</i>.",
+           es: "Los verbos del trabajo muchas veces son phrasal verbs. <b>follow up</b> = hacer seguimiento. <b>reach out</b> = contactar. <b>set up</b> o <b>schedule</b> una reunión = agendar. <b>handle</b> / <b>deal with</b> / <b>take care of</b> = encargarse. <b>I’m running late</b> = voy atrasado. <b>I’ll get back to you</b> = te respondo después. Y las decisiones se toman con <b>make</b>: <i>make a decision</i>." },
+      ex: [["I’ll follow up with the client tomorrow.", "Mañana hago seguimiento con el cliente."], ["Can we set up a call for Thursday?", "¿Podemos agendar una llamada el jueves?"], ["Don’t worry, I’ll handle it.", "No te preocupes, yo me encargo."], ["Let me check and I’ll get back to you.", "Déjame revisar y te respondo."]] },
+    { h: { en: "3. Polite emails", es: "3. Correos amables" }, stage: 3, key: true,
+      p: { en: "Work emails follow a pattern. Start: <b>I hope this email finds you well</b>. Send files: <b>Please find attached…</b>. Ask politely: <b>Could you…?</b> Answer late: <b>Sorry for the late reply</b>. Remind: <b>Just a quick reminder…</b>. Close: <b>Let me know if you have any questions</b>, <b>I’m looking forward to hearing from you</b> (look forward to + <b>-ing</b>), <b>Thank you in advance</b>, <b>Best regards</b>.",
+           es: "Los correos de trabajo siguen un patrón. Para empezar: <b>I hope this email finds you well</b>. Para mandar archivos: <b>Please find attached…</b> (adjunto…). Para pedir algo amable: <b>Could you…?</b> Si respondes tarde: <b>Sorry for the late reply</b>. Para recordar: <b>Just a quick reminder…</b>. Para cerrar: <b>Let me know if you have any questions</b>, <b>I’m looking forward to hearing from you</b> (look forward to + <b>-ing</b>), <b>Thank you in advance</b> (de antemano), <b>Best regards</b>." },
+      ex: [["Please find attached the report.", "Adjunto el informe."], ["Could you send me the file by Friday?", "¿Podrías mandarme el archivo antes del viernes?"], ["I look forward to hearing from you.", "Quedo atento a tu respuesta."]] },
+    { h: { en: "4. Work or job?", es: "4. ¿Work o job?" }, stage: 4, key: true,
+      p: { en: "<b>job</b> is countable: <i>a job</i>, <i>two jobs</i>, <i>my new job</i>. <b>work</b> is uncountable: <i>a lot of work</i>, never <i>a work</i>. You <b>apply for</b> a job (never <i>postulate</i>), a company <b>hires</b> people (never <i>contracts</i>) and can <b>fire</b> them; if you leave, you <b>quit</b>. Moving up is a <b>promotion</b>; more money is a <b>raise</b>. You <b>attend</b> a meeting (<i>assist</i> = help). And to ask about someone’s job: <b>What do you do (for a living)?</b>",
+           es: "<b>job</b> es contable: <i>a job</i>, <i>two jobs</i>, <i>my new job</i>. <b>work</b> es incontable: <i>a lot of work</i>, nunca <i>a work</i>. Postulas con <b>apply for</b> (nunca <i>postulate</i>), una empresa <b>hires</b> (contrata, nunca <i>contracts</i>) y puede <b>fire</b> (despedir); si te vas tú, <b>quit</b> (renunciar). Subir de puesto es una <b>promotion</b>; ganar más es un <b>raise</b>. A una reunión se <b>attend</b> (<i>assist</i> = ayudar). Y para preguntar en qué trabaja alguien: <b>What do you do (for a living)?</b>" },
+      table: [
+        [{ en: "countable", es: "contable" }, "I have a new job.", "job"],
+        [{ en: "uncountable", es: "incontable" }, "I have a lot of work.", "work"],
+        [{ en: "postular", es: "postular" }, "I applied for the job.", "applied for"],
+        [{ en: "asistir", es: "asistir" }, "I attended the meeting.", "attended"]
+      ] },
+    { h: { en: "Common mistakes", es: "Errores comunes" },
+      mis: [
+        ["I have a new work.", "I have a new job.", { en: "job is countable.", es: "job es contable." }],
+        ["Thanks for the feedbacks.", "Thanks for the feedback.", { en: "feedback is uncountable.", es: "feedback es incontable." }],
+        ["I postulated to the job.", "I applied for the job.", { en: "apply for.", es: "postular = apply for." }],
+        ["I assisted the meeting.", "I attended the meeting.", { en: "attend = asistir.", es: "asistir = attend." }],
+        ["I look forward to hear from you.", "I look forward to hearing from you.", { en: "look forward to + -ing.", es: "look forward to + -ing." }]
+      ] },
+    { h: { en: "Quick check", es: "Prueba rápida" }, quiz: [
+        ["The ___ for the project is Monday.", "deadline", { en: "deadline = fecha límite.", es: "fecha límite = deadline." }],
+        ["Please find ___ the file.", "attached", { en: "please find attached.", es: "adjunto = please find attached." }],
+        ["I have a lot of ___ today.", "work", { en: "work is uncountable.", es: "work es incontable." }],
+        ["I want to apply ___ that job.", "for", { en: "apply for.", es: "postular = apply for." }]
+      ] }
+  ],
+  adv: [
+    { h: { en: "Office talk (B2)", es: "Lenguaje de oficina (B2)" },
+      p: { en: "<b>touch base</b> = talk briefly to see how things are going. <b>be on the same page</b> = understand things the same way. <b>a heads-up</b> = a warning in advance. Your <b>workload</b> is how much work you have; too much for too long and you get <b>burned out</b>. A project going as planned is <b>on track</b>. <b>ASAP</b> = as soon as possible. <b>prioritize</b> = do the important things first. <b>reschedule</b> = change the time.",
+           es: "<b>touch base</b> = conversar brevemente para ver cómo va todo. <b>be on the same page</b> = entender las cosas igual. <b>a heads-up</b> = un aviso por adelantado. Tu <b>workload</b> es tu carga de trabajo; mucha por mucho tiempo y terminas <b>burned out</b> (quemado). Un proyecto que va según lo planeado está <b>on track</b>. <b>ASAP</b> = lo antes posible. <b>prioritize</b> = priorizar. <b>reschedule</b> = reprogramar." },
+      ex: [["Let’s touch base on Friday.", "Conversemos brevemente el viernes."], ["Thanks for the heads-up!", "¡Gracias por el aviso!"], ["The project is on track.", "El proyecto va bien encaminado."]] }
+  ]
+}
+,
+vpr: {
+  name: { en: "More word pairs", es: "Más parejas de palabras" },
+  basics: [
+    { h: { en: "What it is", es: "Qué es" },
+      p: { en: "More pairs of English words that Spanish speakers mix up, because in Spanish one word covers both, or because the two words look alike. (Make/do, say/tell, borrow/lend and other classics are in <b>Confused words</b>.) For each pair there’s one question you can ask yourself to choose.",
+           es: "Más parejas de palabras en inglés que los hispanohablantes confunden, porque en español una sola palabra sirve para las dos, o porque se parecen. (Make/do, say/tell, borrow/lend y otros clásicos están en <b>Confused words</b>.) Para cada pareja hay una pregunta que te puedes hacer para elegir." } },
+    { h: { en: "1. fun or funny? bored or boring?", es: "1. ¿fun o funny? ¿bored o boring?" }, stage: 1, key: true,
+      p: { en: "<b>fun</b> = enjoyable, a good time (<i>the party was fun</i>). <b>funny</b> = it makes you laugh (<i>a funny joke</i>). For feelings, ask: <b>is it the person or the thing?</b> The person’s feeling ends in <b>-ed</b>: <i>I’m bored, interested, tired, excited</i>. The thing that causes it ends in <b>-ing</b>: <i>the movie is boring, interesting, tiring, exciting</i>. Careful: <i>I’m boring</i> means other people find you boring!",
+           es: "<b>fun</b> = divertido, lo pasaste bien (<i>la fiesta estuvo entretenida</i>). <b>funny</b> = da risa (<i>un chiste gracioso</i>). Para los sentimientos, pregúntate: <b>¿es la persona o la cosa?</b> Lo que siente la persona termina en <b>-ed</b>: <i>I’m bored, interested, tired, excited</i>. La cosa que lo provoca termina en <b>-ing</b>: <i>the movie is boring, interesting, tiring, exciting</i>. Ojo: <i>I’m boring</i> significa que eres una persona fome." },
+      table: [
+        [{ en: "the person (-ed)", es: "la persona (-ed)" }, "I’m bored. · She’s interested in art.", "bored"],
+        [{ en: "the thing (-ing)", es: "la cosa (-ing)" }, "This class is boring. · An interesting book.", "boring"],
+        [{ en: "fun / funny", es: "fun / funny" }, "We had fun. · He’s so funny!", "fun"]
+      ] },
+    { h: { en: "2. Wait, hope or expect? Finish or end?", es: "2. ¿Wait, hope o expect? ¿Finish o end?" }, stage: 2, key: true,
+      p: { en: "<i>Esperar</i> has three meanings in English. <b>wait (for)</b> = time passes until something happens (<i>wait for the bus</i>). <b>hope</b> = you want something good to happen (<i>I hope you feel better</i>). <b>expect</b> = you think something will happen (<i>we expect 50 people</i>). <i>Terminar</i>: <b>finish</b> = complete something you’re doing (<i>finish your homework</i>); <b>end</b> = stop, or the last part (<i>the movie ends at 11</i>, <i>the end of the year</i>).",
+           es: "<i>Esperar</i> tiene tres significados en inglés. <b>wait (for)</b> = pasa el tiempo hasta que algo ocurre (<i>esperar el bus</i>). <b>hope</b> = quieres que pase algo bueno (<i>espero que te mejores</i>). <b>expect</b> = crees que algo va a pasar (<i>esperamos 50 personas</i>). <i>Terminar</i>: <b>finish</b> = completar algo que estás haciendo (<i>terminar la tarea</i>); <b>end</b> = acabarse, o el final (<i>la película termina a las 11</i>, <i>el fin de año</i>)." },
+      ex: [["I’m waiting for the bus.", "Estoy esperando el bus."], ["I hope it doesn’t rain.", "Ojalá no llueva."], ["We expect about 50 people.", "Calculamos unas 50 personas."], ["I finished my homework. / The movie ended late.", "Terminé la tarea. / La película terminó tarde."]] },
+    { h: { en: "3. Grow, increase, raise, rise · bet or gamble", es: "3. Grow, increase, raise, rise · bet o gamble" }, stage: 3, key: true,
+      p: { en: "Ask: <b>does it go up by itself, or does someone make it go up?</b> By itself: <b>rise</b>, <b>increase</b>, <b>go up</b> (<i>prices rise</i>, <i>the sun rises</i>); people and plants <b>grow</b>, and <b>grow up</b> = spend your childhood. Someone makes it go up: <b>raise</b> (<i>raise prices</i>, <i>raise your hand</i>), and <b>raise</b> children = criar. <i>Apostar</i>: <b>bet</b> on a result (<i>I bet $10</i>), and <b>I bet…</b> = I’m sure; <b>gamble</b> = play games for money in a casino.",
+           es: "Pregúntate: <b>¿sube solo, o alguien lo sube?</b> Solo: <b>rise</b>, <b>increase</b>, <b>go up</b> (<i>los precios suben</i>, <i>el sol sale</i>); las personas y plantas <b>grow</b> (crecen), y <b>grow up</b> = criarse. Alguien lo sube: <b>raise</b> (<i>subir los precios</i>, <i>levantar la mano</i>), y <b>raise</b> a los hijos = criar. <i>Apostar</i>: <b>bet</b> a un resultado (<i>apuesto $10</i>), y <b>I bet…</b> = seguro que; <b>gamble</b> = jugar por plata en un casino." },
+      table: [
+        [{ en: "goes up by itself", es: "sube solo" }, "Prices rose. · Sales increased. · The kids grow fast.", "rose"],
+        [{ en: "someone raises it", es: "alguien lo sube" }, "They raised prices. · Raise your hand.", "raised"],
+        [{ en: "apostar", es: "apostar" }, "I bet you can’t do it! · He loves to gamble.", "bet"]
+      ] },
+    { h: { en: "Common mistakes", es: "Errores comunes" },
+      mis: [
+        ["The party was very funny.", "The party was a lot of fun.", { en: "fun = a good time.", es: "fun = lo pasamos bien." }],
+        ["I’m very boring today.", "I’m very bored today.", { en: "-ed = how you feel.", es: "-ed = cómo te sientes." }],
+        ["I’m waiting you.", "I’m waiting for you.", { en: "wait for.", es: "wait for (con for)." }],
+        ["Prices raised.", "Prices rose.", { en: "rise = by itself.", es: "rise = sube solo." }]
+      ] },
+    { h: { en: "Quick check", es: "Prueba rápida" }, quiz: [
+        ["That joke is so ___!", "funny", { en: "funny = makes you laugh.", es: "gracioso = funny." }],
+        ["I’m ___. Let’s go out!", "bored", { en: "-ed = how you feel.", es: "aburrido (yo) = bored." }],
+        ["I ___ you have a great time!", "hope", { en: "hope = want something good.", es: "ojalá = hope." }],
+        ["The sun ___ at 7.", "rises", { en: "rise = by itself.", es: "sale = rises." }]
+      ] }
+  ],
+  adv: [
+    { h: { en: "False friends", es: "Falsos amigos" },
+      p: { en: "These look like Spanish words but mean something else. <b>folder</b> = carpeta; <b>carpet</b> = alfombra. <b>library</b> = biblioteca (you borrow books); <b>bookstore</b> = librería (you buy them). <b>exit</b> = salida; <b>success</b> = éxito. <i>Carrera universitaria</i> is a <b>degree</b>; a <b>career</b> is your whole working life. And two look-alikes: <b>affect</b> is the verb, <b>effect</b> is the noun. <b>discuss</b> never takes <i>about</i>: <i>discuss the budget</i>.",
+           es: "Se parecen a palabras en español pero significan otra cosa. <b>folder</b> = carpeta; <b>carpet</b> = alfombra. <b>library</b> = biblioteca (pides libros); <b>bookstore</b> = librería (compras libros). <b>exit</b> = salida; <b>success</b> = éxito. La <i>carrera universitaria</i> es un <b>degree</b>; una <b>career</b> es tu vida profesional completa. Y dos que se parecen: <b>affect</b> es el verbo, <b>effect</b> el sustantivo. <b>discuss</b> nunca lleva <i>about</i>: <i>discuss the budget</i>." },
+      ex: [["The stress affects my sleep. / It has a bad effect.", "El estrés afecta mi sueño. / Tiene un mal efecto."], ["I borrowed it from the library.", "Lo saqué de la biblioteca."], ["She has a degree in law.", "Es abogada (tiene el título)."]] }
+  ]
+}
+,
+vpt: {
+  name: { en: "Pets and animals", es: "Mascotas y animales" },
+  basics: [
+    { h: { en: "What it is", es: "Qué es" },
+      p: { en: "Everything you need to talk about your pets: their bodies, how to take care of them, the sounds they make, adopting and the vet. People love talking about their pets, so these words are great for small talk and for the club.",
+           es: "Todo lo que necesitas para hablar de tus mascotas: su cuerpo, cómo cuidarlas, los sonidos que hacen, adoptar y el veterinario. A la gente le encanta hablar de sus mascotas, así que estas palabras son ideales para conversar y para el club." } },
+    { h: { en: "1. Pets and their bodies", es: "1. Las mascotas y su cuerpo" }, stage: 1, key: true,
+      p: { en: "A <b>pet</b> is an animal you keep at home (a <i>mascot</i> is a team’s symbol). Baby dogs are <b>puppies</b>, baby cats <b>kittens</b>. Animals don’t have <i>hair</i> on their whole body in English, they have <b>fur</b> (birds have <b>feathers</b>). Their feet are <b>paws</b>, they have a <b>tail</b>, cats have <b>whiskers</b> and sharp <b>claws</b>, and birds have a <b>beak</b>.",
+           es: "Una <b>pet</b> es un animal que tienes en la casa (una <i>mascot</i> es el símbolo de un equipo). Los cachorros son <b>puppies</b>, los gatitos <b>kittens</b>. En inglés, el pelo del cuerpo de un animal es <b>fur</b> (las aves tienen <b>feathers</b>, plumas). Sus patas son <b>paws</b>, tienen <b>tail</b> (cola), los gatos tienen <b>whiskers</b> (bigotes) y <b>claws</b> (garras), y las aves un <b>beak</b> (pico)." },
+      table: [
+        [{ en: "babies", es: "crías" }, "a puppy · a kitten", "puppy"],
+        [{ en: "body", es: "cuerpo" }, "soft fur · a paw · a long tail", "fur"],
+        [{ en: "cats and birds", es: "gatos y aves" }, "whiskers · claws · feathers · a beak", "whiskers"]
+      ] },
+    { h: { en: "2. Taking care of a pet", es: "2. Cuidar una mascota" }, stage: 2, key: true,
+      p: { en: "You <b>feed</b> a pet (give it food) and you <b>walk</b> a dog (take it for a walk). On walks, the dog wears a <b>collar</b> around its neck and you hold the <b>leash</b> (correa). A dog that bites wears a <b>muzzle</b>. The animal doctor is the <b>vet</b>; the person who bathes it and cuts its fur is the <b>groomer</b>. Water goes in a <b>bowl</b>, cats use a <b>litter box</b>, and good behavior gets <b>treats</b>.",
+           es: "A una mascota la <b>feed</b> (le das comida) y al perro lo <b>walk</b> (lo sacas a pasear). En el paseo, el perro lleva un <b>collar</b> en el cuello y tú tomas la <b>leash</b> (correa). Un perro que muerde usa <b>muzzle</b> (bozal). El doctor de animales es el <b>vet</b>; quien lo baña y le corta el pelo es el <b>groomer</b>. El agua va en un <b>bowl</b>, los gatos usan una <b>litter box</b>, y el buen comportamiento se premia con <b>treats</b>." },
+      ex: [["Can you feed the cat?", "¿Le puedes dar comida al gato?"], ["I walk my dog twice a day.", "Saco a pasear a mi perro dos veces al día."], ["Dogs must be on a leash.", "Los perros deben andar con correa."]] },
+    { h: { en: "3. Sounds and actions", es: "3. Sonidos y acciones" }, stage: 3, key: true,
+      p: { en: "Dogs <b>bark</b>, cats <b>meow</b> and, when they’re happy, <b>purr</b>. A happy dog <b>wags</b> its tail. Animals can <b>bite</b>, <b>scratch</b> (with claws) and <b>lick</b>, and puppies <b>chew</b> everything. When you throw a ball, the dog <b>fetches</b> it (goes and brings it back). Remember the <b>-s</b> with he/she/it: <i>my dog barks</i>.",
+           es: "Los perros <b>bark</b> (ladran), los gatos <b>meow</b> (maúllan) y, cuando están contentos, <b>purr</b> (ronronean). Un perro feliz <b>wags</b> la cola (la mueve). Los animales pueden <b>bite</b> (morder), <b>scratch</b> (rasguñar) y <b>lick</b> (lamer), y los cachorros <b>chew</b> (muerden) todo. Cuando tiras una pelota, el perro la <b>fetches</b> (la va a buscar y la trae). Ojo con la <b>-s</b>: <i>my dog barks</i>." },
+      ex: [["My dog barks at the mailman.", "Mi perro le ladra al cartero."], ["My cat purrs when I pet her.", "Mi gata ronronea cuando la acaricio."], ["He wags his tail when I come home.", "Mueve la cola cuando llego."]] },
+    { h: { en: "4. Adopting and health", es: "4. Adoptar y salud" }, stage: 4, key: true,
+      p: { en: "You <b>adopt</b> a pet from a <b>shelter</b> (refugio). Some families <b>foster</b> animals: they take care of them until they’re adopted. Dogs without a home are <b>stray</b> dogs (callejeros). A dog’s type is its <b>breed</b> (not <i>race</i>); a dog of mixed breeds is a <b>mutt</b> (quiltro). At the vet, pets are <b>vaccinated</b>, get a <b>microchip</b>, and are <b>neutered</b> (males) or <b>spayed</b> (females) so they can’t have babies.",
+           es: "Una mascota se <b>adopt</b> en un <b>shelter</b> (refugio). Algunas familias son <b>foster</b> (hogar temporal): cuidan a los animales hasta que los adoptan. Los perros sin casa son <b>stray</b> (callejeros). El tipo de perro es su <b>breed</b> (raza, no <i>race</i>); un perro mezcla es un <b>mutt</b> (quiltro). En el veterinario los <b>vaccinate</b> (vacunan), les ponen <b>microchip</b>, y los <b>neuter</b> (machos) o <b>spay</b> (hembras) para que no tengan crías." },
+      ex: [["We adopted her from a shelter.", "La adoptamos en un refugio."], ["What breed is he? He’s a mutt!", "¿De qué raza es? ¡Es quiltro!"], ["There are many stray dogs here.", "Aquí hay muchos perros callejeros."]] },
+    { h: { en: "Common mistakes", es: "Errores comunes" },
+      mis: [
+        ["My mascot is a dog.", "My pet is a dog.", { en: "pet = mascota.", es: "mascota = pet." }],
+        ["What race is your dog?", "What breed is your dog?", { en: "breed = raza.", es: "raza = breed." }],
+        ["My cat has soft hair.", "My cat has soft fur.", { en: "fur = an animal’s hair.", es: "pelaje = fur." }],
+        ["My dog moves the tail.", "My dog wags his tail.", { en: "wag its tail.", es: "mover la cola = wag." }]
+      ] },
+    { h: { en: "Quick check", es: "Prueba rápida" }, quiz: [
+        ["A baby dog is a ___.", "puppy", { en: "puppy.", es: "cachorro = puppy." }],
+        ["Can you ___ the cat?", "feed", { en: "feed = dar de comer.", es: "dar de comer = feed." }],
+        ["Dogs ___, cats meow.", "bark", { en: "bark = ladrar.", es: "ladrar = bark." }],
+        ["What ___ is your dog?", "breed", { en: "breed = raza.", es: "raza = breed." }]
+      ] }
+  ],
+  adv: [
+    { h: { en: "Animal idioms", es: "Modismos con animales" },
+      p: { en: "English is full of animal idioms, and they never mean the words one by one. <b>It’s raining cats and dogs</b> = it’s raining a lot. <b>Let the cat out of the bag</b> = tell a secret by accident. <b>The elephant in the room</b> = the big problem nobody talks about. <b>Butterflies in my stomach</b> = nervous. <b>A little bird told me</b> = I won’t say who told me. <b>Kill two birds with one stone</b>. <b>The black sheep</b> of the family. <b>As busy as a bee</b>. <b>Hold your horses!</b> = wait.",
+           es: "El inglés está lleno de modismos con animales, y nunca significan las palabras una por una. <b>It’s raining cats and dogs</b> = llueve a cántaros. <b>Let the cat out of the bag</b> = contar un secreto sin querer. <b>The elephant in the room</b> = el problema que nadie menciona. <b>Butterflies in my stomach</b> = nervios. <b>A little bird told me</b> = me lo contó un pajarito. <b>Kill two birds with one stone</b> = matar dos pájaros de un tiro. <b>The black sheep</b> = la oveja negra. <b>Hold your horses!</b> = ¡calma!" },
+      ex: [["Take an umbrella, it’s raining cats and dogs.", "Lleva paraguas, llueve a cántaros."], ["He let the cat out of the bag.", "Se le salió el secreto."], ["I have butterflies in my stomach.", "Estoy nervioso."]] }
+  ]
+}
+,
+vmt: {
+  name: { en: "Meetings and workshops", es: "Reuniones y talleres" },
+  basics: [
+    { h: { en: "What it is", es: "Qué es" },
+      p: { en: "The phrases that help you take part in a meeting, a class or a workshop in English, in person or online: starting, giving your opinion, interrupting politely, fixing connection problems and finishing. Meetings move fast, so having these phrases ready helps you speak up instead of staying quiet.",
+           es: "Las frases que te ayudan a participar en una reunión, una clase o un taller en inglés, en persona u online: empezar, dar tu opinión, interrumpir con educación, resolver problemas de conexión y terminar. Las reuniones van rápido, así que tener estas frases listas te ayuda a hablar en vez de quedarte callado." } },
+    { h: { en: "1. Running a meeting", es: "1. Llevar una reunión" }, stage: 1, key: true,
+      p: { en: "The list of topics is the <b>agenda</b>. To start: <b>Let’s get started</b>. To let someone speak: <b>Go ahead</b>; to start speaking yourself: <b>Can I jump in?</b> To change topic: <b>Let’s move on</b>. When the talk drifts, you’re going <b>off topic</b>, so <b>let’s get back to</b> the main point. Short on time? <b>We’re running out of time, so please keep it short.</b>",
+           es: "La lista de temas es el <b>agenda</b>. Para empezar: <b>Let’s get started</b>. Para darle la palabra a alguien: <b>Go ahead</b>; para hablar tú: <b>Can I jump in?</b> Para pasar al siguiente tema: <b>Let’s move on</b>. Si la conversación se desvía, están <b>off topic</b>, así que <b>let’s get back to</b> lo importante. ¿Poco tiempo? <b>We’re running out of time, so please keep it short.</b>" },
+      ex: [["OK, let’s get started.", "Ya, empecemos."], ["Great, let’s move on to the next item.", "Bien, pasemos al siguiente punto."], ["I think we’re going off topic.", "Creo que nos estamos desviando del tema."]] },
+    { h: { en: "2. Online meetings", es: "2. Reuniones online" }, stage: 2, key: true,
+      p: { en: "If your microphone is off, you’re <b>on mute</b>. To show your slides: <b>share your screen</b>. Bad connection? <b>You’re breaking up</b> (your voice cuts out) or <b>your video froze</b>. Always <b>Can you hear me?</b> (your ears notice), not <i>listen me</i>. You <b>turn on</b> your camera, click the <b>link</b>, go into <b>breakout rooms</b>, and write questions in the <b>chat</b>. A <b>hybrid</b> meeting is part in the room, part online.",
+           es: "Si tu micrófono está apagado, estás <b>on mute</b>. Para mostrar las diapositivas: <b>share your screen</b>. ¿Mala conexión? <b>You’re breaking up</b> (se te corta la voz) o <b>your video froze</b> (se congeló). Siempre <b>Can you hear me?</b> (¿me escuchas?), no <i>listen me</i>. La cámara se <b>turn on</b>, se hace clic en el <b>link</b>, se entra a las <b>breakout rooms</b> (salas) y se escribe en el <b>chat</b>. Una reunión <b>hybrid</b> es parte presencial, parte online." },
+      ex: [["Sorry, I was on mute!", "¡Perdón, estaba silenciado!"], ["You’re breaking up. Can you say that again?", "Se te corta. ¿Puedes repetir?"], ["Can you share your screen?", "¿Puedes compartir pantalla?"]] },
+    { h: { en: "3. Giving your opinion politely", es: "3. Dar tu opinión con educación" }, stage: 3, key: true,
+      p: { en: "To give your opinion: <b>In my opinion…</b> or <b>To be honest…</b>. To agree: <b>I agree</b> (agree is a verb: never <i>I am agree</i>). To disagree softly: <b>I see your point, but…</b> or <b>I’m not sure about that</b>. To interrupt: <b>Sorry to interrupt, but…</b>. If someone interrupts you: <b>Sorry, can I just finish?</b> If you didn’t understand: <b>Could you repeat that?</b> or <b>What do you mean by…?</b>",
+           es: "Para dar tu opinión: <b>In my opinion…</b> o <b>To be honest…</b>. Para estar de acuerdo: <b>I agree</b> (agree es verbo: nunca <i>I am agree</i>). Para no estar de acuerdo con suavidad: <b>I see your point, but…</b> o <b>I’m not sure about that</b>. Para interrumpir: <b>Sorry to interrupt, but…</b>. Si te interrumpen: <b>Sorry, can I just finish?</b> Si no entendiste: <b>Could you repeat that?</b> o <b>What do you mean by…?</b>" },
+      table: [
+        [{ en: "agree", es: "acuerdo" }, "I agree. · That’s a good point.", "agree"],
+        [{ en: "disagree softly", es: "desacuerdo suave" }, "I see your point, but… · I’m not sure about that.", "I see your point"],
+        [{ en: "interrupt", es: "interrumpir" }, "Sorry to interrupt, but… · Can I just finish?", "Sorry to interrupt"],
+        [{ en: "check", es: "aclarar" }, "Could you repeat that? · What do you mean by…?", "repeat"]
+      ] },
+    { h: { en: "4. Wrapping up", es: "4. Cerrar" }, stage: 4, key: true,
+      p: { en: "To finish a meeting or a talk: <b>To sum up…</b> (say the main points again), go over the <b>action items</b> and the <b>next steps</b> (who does what), have a <b>Q&A</b> where you <b>take questions</b>, and then <b>Let’s wrap up here</b>. If someone else speaks next: <b>I’ll hand over to Pablo</b>. After the meeting, you send a <b>follow-up email</b>. And always: <b>Thank you all for coming</b>.",
+           es: "Para terminar una reunión o una charla: <b>To sum up…</b> (resumir lo principal), revisar los <b>action items</b> y los <b>next steps</b> (quién hace qué), una ronda de <b>Q&A</b> donde <b>take questions</b> (respondes preguntas), y después <b>Let’s wrap up here</b> (terminemos aquí). Si habla otra persona después: <b>I’ll hand over to Pablo</b> (le paso la palabra). Después de la reunión mandas un <b>follow-up email</b>. Y siempre: <b>Thank you all for coming</b>." },
+      ex: [["To sum up, we need more time.", "En resumen, necesitamos más tiempo."], ["Let’s go over the action items.", "Revisemos las tareas pendientes."], ["Let’s wrap up here. Thanks, everyone!", "Terminemos aquí. ¡Gracias a todos!"]] },
+    { h: { en: "Common mistakes", es: "Errores comunes" },
+      mis: [
+        ["I am agree with you.", "I agree with you.", { en: "agree is a verb.", es: "agree es verbo." }],
+        ["Can you listen me?", "Can you hear me?", { en: "hear = your ears notice.", es: "¿me escuchas? = can you hear me?" }],
+        ["Sorry for interrupt.", "Sorry to interrupt.", { en: "sorry to + verb.", es: "sorry to interrupt." }],
+        ["I was in mute.", "I was on mute.", { en: "on mute.", es: "on mute (con on)." }]
+      ] },
+    { h: { en: "Quick check", es: "Prueba rápida" }, quiz: [
+        ["Let’s get ___.", "started", { en: "let’s get started.", es: "empecemos = let’s get started." }],
+        ["Sorry, I was on ___!", "mute", { en: "on mute.", es: "silenciado = on mute." }],
+        ["I ___ with you.", "agree", { en: "I agree.", es: "estoy de acuerdo = I agree." }],
+        ["Let’s wrap ___ here.", "up", { en: "wrap up = terminar.", es: "terminemos = let’s wrap up." }]
+      ] }
+  ],
+  adv: [
+    { h: { en: "Meeting diplomacy (B2)", es: "Diplomacia en reuniones (B2)" },
+      p: { en: "These phrases help you disagree, interrupt and redirect without sounding rude. <b>I take your point, but…</b> = I understand, but. <b>Can I just come in here?</b> = can I say something? <b>Let’s park that</b> = let’s leave it for later. <b>Can I circle back to you?</b> = I’ll come back to this. <b>To build on what Ana said…</b> = to add to her idea. <b>With all due respect…</b> = before you disagree with someone senior. <b>Let’s take this offline</b> = let’s talk about it after the meeting. <b>For the record</b> = so everyone knows. <b>Let me play devil’s advocate</b> = let me argue the other side.",
+           es: "Estas frases te ayudan a discrepar, interrumpir y reorientar sin sonar brusco. <b>I take your point, but…</b> = entiendo, pero. <b>Can I just come in here?</b> = ¿puedo agregar algo? <b>Let’s park that</b> = dejemos eso para después. <b>Can I circle back to you?</b> = te vuelvo a contactar. <b>To build on what Ana said…</b> = sumándome a lo que dijo Ana. <b>With all due respect…</b> = con todo respeto. <b>Let’s take this offline</b> = conversémoslo aparte. <b>For the record</b> = que quede claro. <b>Let me play devil’s advocate</b> = voy a hacer de abogado del diablo." },
+      ex: [["I take your point, but it’s too expensive.", "Entiendo tu punto, pero es muy caro."], ["Good idea. Let’s park that for now.", "Buena idea. Dejémosla para después."], ["Let’s take this offline.", "Conversémoslo después de la reunión."]] }
+  ]
+}
 });
 

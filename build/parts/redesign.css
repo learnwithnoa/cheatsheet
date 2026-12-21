@@ -2006,3 +2006,9 @@ html.dark .mm-sea,html[data-rdt="night"] .mm-sea{fill:rgba(255,255,255,.07)}
 .mm-res{display:flex;flex-direction:column;gap:6px;align-items:flex-start}
 .mm-res .mm-btn{text-transform:none;font:500 14px var(--body,inherit);letter-spacing:0}
 html.cs-simple .mm-card{display:none}
+/* Word packs: the plain lists fold under the pack modules (Dec 21 2026) */
+.vp-lists{margin:18px 0 0;border:1px dashed var(--rule,#1A1A1A);padding:10px 14px;background:var(--surface,transparent)}
+.vp-lists>summary{cursor:pointer;font:700 13px var(--mono,monospace);text-transform:uppercase;letter-spacing:.03em;padding:4px 0;list-style-position:inside}
+.vp-lists>summary:hover{color:var(--ink)}
+.vp-lists[open]>summary{margin-bottom:8px}
+.vp-lists .pr-tiles{margin-top:10px}

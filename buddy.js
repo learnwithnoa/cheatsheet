@@ -305,6 +305,14 @@ frog:{name:"Kero",species:"Frog",sub:"ribbit-ready",
     { id: "hammer", name: "Little hammer", ico: "🔨", slot: "toy", m: "pas", mt: "The passive" },
     { id: "yarn", name: "Ball of yarn", ico: "🧶", slot: "toy", m: "rel", mt: "Relative clauses" },
     { id: "oldphone", name: "Old telephone", ico: "☎️", slot: "toy", m: "rep", mt: "Reported speech" },
+    /* word packs as stage modules (Dec 21 2026) */
+    { id: "speech", name: "Speech bubble", ico: "🗨️", slot: "toy", m: "vex", mt: "Everyday expressions" },
+    { id: "magnet", name: "Magnet", ico: "🧲", slot: "toy", m: "vph", mt: "Everyday phrasal verbs" },
+    { id: "backpack", name: "Backpack", ico: "🎒", slot: "toy", m: "vtr", mt: "Travel" },
+    { id: "briefcase", name: "Briefcase", ico: "💼", slot: "toy", m: "vwk", mt: "English at work" },
+    { id: "socks", name: "Pair of socks", ico: "🧦", slot: "toy", m: "vpr", mt: "More word pairs" },
+    { id: "bone", name: "Dog bone", ico: "🦴", slot: "toy", m: "vpt", mt: "Pets and animals" },
+    { id: "clipboard", name: "Clipboard", ico: "📋", slot: "toy", m: "vmt", mt: "Meetings and workshops" },
     /* Practice → Pronunciation → Sound natural: every card in a part learned (Dec 19 2026) */
     { id: "mic", name: "Microphone", ico: "🎤", slot: "toy", nt: 0, mt: "Part 1 of Sound natural (Everyday shortcuts)" },
     { id: "radio", name: "Retro radio", ico: "📻", slot: "toy", nt: 1, mt: "Part 2 of Sound natural (Sound smooth)" },
@@ -338,6 +346,13 @@ frog:{name:"Kero",species:"Frog",sub:"ribbit-ready",
     { id: "toolbox", name: "Toolbox", ico: "🧰", slot: "toy", ma: "pas", mt: "The passive" },
     { id: "knot", name: "Sailor's knot", ico: "🪢", slot: "toy", ma: "rel", mt: "Relative clauses" },
     { id: "mailbox", name: "Mailbox", ico: "📮", slot: "toy", ma: "rep", mt: "Reported speech" },
+    { id: "masks", name: "Theater masks", ico: "🎭", slot: "toy", ma: "vex", mt: "Everyday expressions" },
+    { id: "boomerang", name: "Boomerang", ico: "🪃", slot: "toy", ma: "vph", mt: "Everyday phrasal verbs" },
+    { id: "tent", name: "Little tent", ico: "⛺", slot: "toy", ma: "vtr", mt: "Travel" },
+    { id: "fpen", name: "Fountain pen", ico: "🖋️", slot: "toy", ma: "vwk", mt: "English at work" },
+    { id: "cards", name: "Playing cards", ico: "🃏", slot: "toy", ma: "vpr", mt: "More word pairs" },
+    { id: "fishbowl", name: "Fishbowl", ico: "🐠", slot: "toy", ma: "vpt", mt: "Pets and animals" },
+    { id: "clip", name: "Giant paperclip", ico: "📎", slot: "toy", ma: "vmt", mt: "Meetings and workshops" },
     /* duels (any Hibi member): fighting gear */
     { id: "dbanner", name: "Duel banner", ico: "🚩", slot: "toy", dp: 1 },
     { id: "sword", name: "Wooden sword", ico: "🗡️", slot: "toy", dw: 1 },
@@ -568,6 +583,20 @@ frog:{name:"Kero",species:"Frog",sub:"ribbit-ready",
       tophat: [20, 4, [".kkk.", ".kkk.", ".rrr.", "kkkkk"], { k: "#2E2E3A", r: "#E5533D" }],
       pframe: [17, -3, ["yyyyy", "ybbby", "ygbgy", "ygggy", "yyyyy"], { y: "#C9A26B", b: "#6FB6F2", g: "#58C26B" }],
       rocket: [42, -6, [".w.", "www", "wbw", "www", "rwr", ".o."], { w: "#F4F1EA", b: "#6FB6F2", r: "#E5533D", o: "#F5C842" }],
+      speech: [14, -4, [".wwwww.", "wwwwwww", "wkwkwkw", "wwwwwww", ".wwwww.", ".ww....", "w......"], { w: "#F4F1EA", k: "#2E2E3A" }],
+      masks: [32, -4, ["yyy.bbb", "kyk.kbk", "yyy.bbb", "kyk.bkb", ".k...b."], { y: "#F5C842", b: "#6FB6F2", k: "#2E2E3A" }],
+      magnet: [22, 22, ["s...s", "r...r", "r...r", "rr.rr", ".rrr."], { r: "#E5533D", s: "#C3CCD6" }],
+      boomerang: [38, 26, ["k.....", "kk....", ".kk...", "..kkkk", "...kkk"], { k: "#A0703C" }],
+      backpack: [2, 14, [".kkk.", "ggggg", "gkkkg", "gkkkg", "ggggg"], { g: "#3BA776", k: "#2E2E3A" }],
+      tent: [12, 8, ["...o...", "..ooo..", ".ooko..", "ookkkoo"], { o: "#E8A05C", k: "#5A4632" }],
+      briefcase: [46, 24, ["..kk..", "bbbbbb", "bbyybb", "bbbbbb"], { b: "#7A5A3A", k: "#2E2E3A", y: "#F5C842" }],
+      fpen: [30, 10, ["....g", "...kk", "..kk.", ".kk..", "yk..."], { k: "#2E2E3A", g: "#C9A26B", y: "#C9A26B" }],
+      socks: [18, 20, ["rr..bb.", "rr..bb.", "rr..bb.", "rrr.bbb"], { r: "#E85D9C", b: "#6FB6F2" }],
+      cards: [6, 26, ["www..", "wrwww", "wwwrw", ".wwww"], { w: "#F4F1EA", r: "#E5533D" }],
+      bone: [32, 28, ["w...w", "wwwww", "w...w"], { w: "#F4F1EA" }],
+      fishbowl: [24, 10, [".bbb.", "bbobb", "bbbbb", ".bbb."], { b: "#9CC9E8", o: "#E8A05C" }],
+      clipboard: [38, 4, ["..kk..", "bwwwwb", "bwkkwb", "bwwwwb", "bwkkwb", "bbbbbb"], { b: "#A0703C", w: "#F4F1EA", k: "#55524A" }],
+      clip: [14, 12, [".sss", "s..s", "s.ss", "s..s", ".ss."], { s: "#8A94A6" }],
       armour: [36, 15, [".sss.", "sSsSs", ".sss.", "sssss", ".s.s.", ".s.s.", "kkkkk"], { s: "#C3CCD6", S: "#7D8894", k: "#5A4632" }] };
     /* redesign: the room gets the same dithered shading as the buddies (checkered shadow on the floor and low on the walls) */
     if (RD()) r += `<defs><pattern id="rdDith" width="2" height="2" patternUnits="userSpaceOnUse"><rect width="1" height="1" fill="#000" opacity=".2"/><rect x="1" y="1" width="1" height="1" fill="#000" opacity=".2"/></pattern><pattern id="rdDith2" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="1" height="1" fill="#000" opacity=".14"/><rect x="2" y="2" width="1" height="1" fill="#000" opacity=".14"/></pattern><pattern id="rdLite" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="1" height="1" fill="#fff" opacity=".35"/><rect x="2" y="2" width="1" height="1" fill="#fff" opacity=".35"/></pattern></defs><rect x="${X0}" y="21" width="${RW}" height="5" fill="url(#rdDith)"/><rect x="${X0}" y="15" width="${RW}" height="4" fill="url(#rdDith2)"/>`;
@@ -974,7 +1003,7 @@ html.cs-calm .bd-z{animation:none;opacity:.8}
     return pick(opts)();
   }
   /* ---------- greetings: different every visit and a bit smart (welcome back, club days, Noa's recommendation, weekly goal…) ---------- */
-  const MODN = { prep: "Prepositions", cw: "Confused words", prc: "Present continuous", mod: "Modal verbs", cmp: "Comparatives and superlatives", qty: "Some, any, much, many", pf: "Past perfect and telling stories", pas: "The passive", rel: "Relative clauses", rep: "Reported speech", ps: "Past simple", pp: "Present perfect", prs: "Present simple", ing: "Verb + -ing", th: "There is / there are", cou: "Could vs was able to", iq: "Indirect questions", fut: "Talking about the future", pcc: "Past continuous vs present perfect continuous", get: "The verb get", wo: "Word order and object pronouns", ed: "-ed endings", int: "Job interviews", sa: "Short answers", art: "Articles: a, an, the", cond: "Conditionals", pspp: "Past simple vs present perfect" };
+  const MODN = { vex: "Everyday expressions", vph: "Everyday phrasal verbs", vtr: "Travel", vwk: "English at work", vpr: "More word pairs", vpt: "Pets and animals", vmt: "Meetings and workshops", prep: "Prepositions", cw: "Confused words", prc: "Present continuous", mod: "Modal verbs", cmp: "Comparatives and superlatives", qty: "Some, any, much, many", pf: "Past perfect and telling stories", pas: "The passive", rel: "Relative clauses", rep: "Reported speech", ps: "Past simple", pp: "Present perfect", prs: "Present simple", ing: "Verb + -ing", th: "There is / there are", cou: "Could vs was able to", iq: "Indirect questions", fut: "Talking about the future", pcc: "Past continuous vs present perfect continuous", get: "The verb get", wo: "Word order and object pronouns", ed: "-ed endings", int: "Job interviews", sa: "Short answers", art: "Articles: a, an, the", cond: "Conditionals", pspp: "Past simple vs present perfect" };
   const lsj = k => { try { return JSON.parse(localStorage.getItem(k) || "null"); } catch (e) { return null; } };
   function greetLine(gapDays) {
     const fn = friendName(), N = fn ? " " + esc(fn) : "", pick = a => a[Math.floor(Math.random() * a.length)];
