@@ -92,6 +92,15 @@ h2{font:600 24px/1.15 var(--display);text-transform:uppercase;margin:0 0 10px}
 .help .btn{min-height:40px;font-size:12px;padding:8px 12px;box-shadow:none}
 .hint{margin:10px 0 0;padding:10px 12px;border:1px dashed var(--rule);background:var(--surface-2);font-size:16px}
 .hint b{font:700 12px/1 var(--mono);text-transform:uppercase;margin-right:6px}
+.stamp{display:inline-block;font:700 clamp(26px,4.4vw,38px)/1 var(--mono);text-transform:uppercase;letter-spacing:.02em;color:#fff;background:#2F7D32;border:2px solid #1A1A1A;padding:9px 14px 11px;transform:rotate(-2deg);animation:stp .34s cubic-bezier(.3,1.5,.5,1) both}
+@keyframes stp{0%{opacity:0;transform:rotate(-7deg) scale(1.7)}100%{opacity:1;transform:rotate(-2deg) scale(1)}}
+.ok-a{font:600 clamp(30px,5vw,44px)/1.05 var(--display);margin:18px 0 6px}.ok-w{font-size:18px;margin:0 0 16px}
+.ok-n{border-left:5px solid var(--pop);background:var(--pop-wash);padding:12px 16px;font-size:18px;margin:0 0 18px}.ok-n b{display:block;font:700 13px/1.4 var(--mono);margin-bottom:3px}
+.ok-f{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}.ok-f span{font:400 14px/1.4 var(--mono);color:var(--muted)}
+.okc-g{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px;align-items:center}.okc-p .scene{max-width:none;margin:0}.okc-g .card{padding:26px}
+@media (max-width:860px){.okc-g{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:560px){.ok-f .btn{width:100%}.okc-g .card{padding:18px}}
+@media (prefers-reduced-motion:reduce){.stamp{animation:none}}
 .solved{margin:14px 0 0;padding:12px 14px;background:var(--ink);color:var(--bg);font-size:16px}
 
 /* scoreboard */
@@ -260,6 +269,8 @@ const ROOMS=[
   hints:["It's something you can get in winter if you don't wear a jacket.","Achoo! You “catch a ___”."],
   after:"The door clicks open. You run down the stairs and out into the snow. You're out!"}
 ];
+/* the "Correct!" screen after each room: the answer and why (a new escape room needs its own) */
+const SHORT=["A keyboard", "Sofía", "WINTER", "7 4 1 8", "A cold"], WHY=["A keyboard has <b>keys</b>, a <b>space</b> bar and an <b>Enter</b> key.", "Valentina has the apple pie, Mateo has the ice cream and Leo has the chocolate cake. That leaves the cheesecake for Sofía.", "<b>W</b>hose · <b>I</b>nterested · <b>N</b>othing · <b>T</b>old · <b>E</b>xcited · <b>R</b>emind", "<b>7</b> break the ice · <b>4</b> cost an arm and a leg · <b>1</b> spill the beans · <b>8</b> hit the hay", "You can <b>catch</b> a cold, but nobody can throw one."];
 const NAMES=ROOMS.map((r)=>r.name.replace("The ","")).concat("Escaped");
 
 /* ---------- state ---------- */
@@ -268,7 +279,7 @@ let S=null; try{S=JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 let TEAMS=[], sending=null;
 const nowMs=()=>Date.now();
-const total=(t)=>Math.max(0,((t.done||nowMs())-t.start)/1000)+(+t.pen||0);
+const total=(t)=>Math.max(0,((t.done||t.stop||nowMs())-t.start)/1000)+(+t.pen||0);
 const mmss=(s)=>{s=Math.max(0,Math.floor(s));const h=Math.floor(s/3600),m=Math.floor(s/60)%60,x=s%60;return (h?h+":"+String(m).padStart(2,"0"):m)+":"+String(x).padStart(2,"0")};
 const hintStr=()=>"h:"+S.h.join("")+"|r:"+S.r.join("");
 function push(){ if(!S||HOST) return; const b={g:GAME,id:S.id,name:S.name,room:S.room,pen:S.pen,hints:hintStr(),wrong:S.wrong,last:S.last||"",start:S.start,since:S.since,done:S.done||0};
@@ -391,8 +402,18 @@ function startScreen(){
   $("#go").addEventListener("click",go); $("#tname").addEventListener("keydown",(e)=>{if(e.key==="Enter")go();});
   paintBoard();
 }
+/* Dec 21 2026 (Noa, option C): a right answer opens its own full screen; the team's clock is paused until they press the button */
+function solvedScreen(){ const i=S.room, last=i===4;
+  app.innerHTML=`<section class="okc"><div class="hud"><p class="k" style="margin:0">${esc(S.name)} · room ${i+1} of 5 solved</p><div class="steps" aria-label="Progress: ${i+1} of 5 rooms solved">${ROOMS.map((_,j)=>`<i class="${j<=i?"on":""}"></i>`).join("")}</div></div>
+    <div class="okc-g"><div class="okc-p">${scene(i)}</div><div class="card"><span class="stamp">✓ Correct!</span><p class="ok-a">${esc(SHORT[i])}</p><p class="ok-w">${WHY[i]}</p>
+      <div class="ok-n"><b>${last?"The way out":"Your next clue"}</b>${esc(ROOMS[i].after)}</div>
+      <div class="ok-f"><button class="btn" id="next" type="button">${last?"Get out! 🏁":"Go to "+esc(ROOMS[i+1].name)+" →"}</button><span>⏸ Clock paused at ${mmss(total(S))}</span></div></div></div>
+    <aside class="card board" style="margin-top:20px"><h2>The race</h2><div id="board"></div></aside></section>`;
+  paintBoard(); window.scrollTo({top:0});
+  const nx=$("#next"); nx.addEventListener("click",()=>{ const t=nowMs(); S.start+=t-(S.stop||t); S.stop=0; S.solved=false; if(S.room>=4){S.room=5;S.done=t;} else {S.room++;S.since=t;} save(); push(); play(); window.scrollTo({top:0,behavior:"smooth"}); }); nx.focus({preventScroll:true}); }
 function play(){
   if(S.done) return escaped();
+  if(S.solved) return solvedScreen();
   const i=S.room, R=ROOMS[i];
   app.innerHTML=`<div class="game"><section>
     <div class="hud"><div><p class="k" style="margin:0 0 6px">${esc(S.name)} · room ${i+1} of 5</p><div class="steps" aria-label="Progress: room ${i+1} of 5">${ROOMS.map((_,j)=>`<i class="${j<i?"on":j===i?"now":""}"></i>`).join("")}</div></div>
@@ -401,18 +422,16 @@ function play(){
       <div class="room-k"><span>Room ${i+1} · ${esc(R.name)}</span><span>${S.h[i]?S.h[i]+" hint"+(S.h[i]>1?"s":""):""}</span></div>
       ${scene(i)}<p class="story">${esc(R.story)}</p>
       <div class="puzzle">${R.puzzle}</div>
-      ${S.solved?`<div class="solved">✓ ${esc(R.after)}</div><div class="row" style="margin-top:14px"><button class="btn" id="next" type="button">${i===4?"Get out! 🏁":"Go to "+esc(ROOMS[i+1].name)+" →"}</button></div>`:
-      `<div class="ans"><input class="fld" id="ans" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Your answer" aria-label="Your answer"><button class="btn" id="check" type="button">Check</button></div>
+      <div class="ans"><input class="fld" id="ans" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Your answer" aria-label="Your answer"><button class="btn" id="check" type="button">Check</button></div>
       <p class="msg" id="msg"></p>
       <div id="hints">${R.hints.slice(0,S.h[i]).map((h,k)=>`<p class="hint"><b>Hint ${k+1}</b>${esc(h)}</p>`).join("")}${S.r[i]?`<p class="hint"><b>Answer</b>${esc(R.answer)}</p>`:""}</div>
-      <div class="help">${S.h[i]<2&&!S.r[i]?`<button class="btn ghost" id="hint" type="button">💡 Hint ${S.h[i]+1} (+2 min)</button>`:""}${!S.r[i]&&S.h[i]>=2?`<button class="btn ghost" id="reveal" type="button">🔓 Show the answer (+5 min)</button>`:""}</div>`}
+      <div class="help">${S.h[i]<2&&!S.r[i]?`<button class="btn ghost" id="hint" type="button">💡 Hint ${S.h[i]+1} (+2 min)</button>`:""}${!S.r[i]&&S.h[i]>=2?`<button class="btn ghost" id="reveal" type="button">🔓 Show the answer (+5 min)</button>`:""}</div>
     </div></section>
     <aside class="card board"><h2>The race</h2><div id="board"><p class="empty">Loading the other teams…</p></div></aside></div>`;
   tick(); paintBoard();
-  const nx=$("#next"); if(nx){ nx.addEventListener("click",()=>{ S.solved=false; if(S.room>=4){S.room=5;S.done=nowMs();} else {S.room++;S.since=nowMs();} save(); push(); play(); window.scrollTo({top:0,behavior:"smooth"}); }); nx.focus(); return; }
   const inp=$("#ans"), msg=$("#msg");
   const check=()=>{ const v=inp.value; if(!v.trim()) return; 
-    if(R.ok.includes(norm(v))){ sfx("good"); S.solved=true; save(); push(); play(); return; }
+    if(R.ok.includes(norm(v))){ sfx("good"); S.solved=true; S.stop=nowMs(); save(); push(); play(); return; }
     sfx("bad"); S.wrong++; S.last=v.trim().slice(0,40); save(); msg.className="msg bad"; msg.textContent="Not quite. Talk it through and try again."; inp.classList.remove("shake"); void inp.offsetWidth; inp.classList.add("shake"); inp.select(); push(); };
   $("#check").addEventListener("click",check); inp.addEventListener("keydown",(e)=>{ if(e.key==="Enter"){ e.preventDefault(); if(!e.repeat) check(); } });   /* preventDefault: the same Enter used to press the "next room" button too (Dec 21 2026) */
   const h=$("#hint"); if(h) h.addEventListener("click",(e)=>{ const r=h.getBoundingClientRect(), x=e.clientX||r.left+r.width/2, y=e.clientY||r.top; S.h[i]++; S.pen+=HINT; save(); push(); play(); penPop(x,y,HINT/60); });
