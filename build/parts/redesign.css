@@ -747,6 +747,9 @@ html.rd .lp-hero .lp-btn:first-of-type,html.rd .lp-end .lp-btn:first-of-type{pos
 html.rd .lp-hero .lp-btn:first-of-type::before,html.rd .lp-hero .lp-btn:first-of-type::after,html.rd .lp-end .lp-btn:first-of-type::before,html.rd .lp-end .lp-btn:first-of-type::after{content:"";position:absolute;top:50%;margin-top:-8px;width:16px;height:16px;border-radius:50%;background:var(--bg)}
 html.rd .lp-hero .lp-btn:first-of-type::before,html.rd .lp-end .lp-btn:first-of-type::before{left:-8px}
 html.rd .lp-hero .lp-btn:first-of-type::after,html.rd .lp-end .lp-btn:first-of-type::after{right:-8px}
+/* Dec 21 2026 (Noa): the tilted kickoff buttons (hero + end) had no hover; they lift, darken their shadow and brighten a little */
+html.rd .lp-hero .lp-btn:first-of-type:hover,html.rd .lp-end .lp-btn:first-of-type:hover,html.rd .lp-hero .lp-btn:first-of-type:focus-visible,html.rd .lp-end .lp-btn:first-of-type:focus-visible{transform:rotate(-1.2deg) translate(-2px,-3px);box-shadow:6px 8px 0 rgba(26,26,26,.32);filter:brightness(1.06)}
+@media (prefers-reduced-motion:reduce){html.rd .lp-hero .lp-btn:first-of-type:hover,html.rd .lp-end .lp-btn:first-of-type:hover{transform:rotate(-1.2deg)}}
 html.rd .lp-fix{transform:rotate(-.8deg);position:relative;background:#C9DBF4!important;color:#1A1A1A!important;border:0!important;box-shadow:4px 6px 0 rgba(0,0,0,.18)!important;border-radius:0!important}
 html.rd .lp-fix::before{content:"";position:absolute;top:-10px;left:42%;width:90px;height:20px;background:rgba(229,83,61,.55);transform:rotate(-3deg)}
 html.rd .lp-fix *{color:#1A1A1A!important}
