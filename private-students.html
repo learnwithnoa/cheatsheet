@@ -769,9 +769,9 @@ function expected() {
     const st = packStats(s, p), g = gap(s), nx = nextGuess(s), price = packPrice(p);
     /* Dec 5 2026 (Noa): an unpaid Intermedio/Intensivo pack is usually paid in 2 installments: the 1st half now, the 2nd at its installment class */
     if (p.paid === "pending") { const at = p.size >= 36 ? instAt(p, st) : null;
-      if (at) { out.push({ d: today(), s, t: "Pack payment · 1st half", v: Math.round(price / 2) }); out.push({ d: addDays(nx, Math.max(0, at - 1 - st.done) * g), s, t: "2nd installment (class #" + at + ")", v: Math.round(price / 2), guess: true }); }
+      if (at) { out.push({ d: today(), s, t: "Pack payment · 1st half", v: Math.round(price / 2) }); out.push({ d: addDays(nx, Math.max(0, at - 1 - st.done) * g), s, t: "2nd installment (class #" + at + ")", v: Math.round(price / 2), dg: true }); }
       else out.push({ d: today(), s, t: "Pack payment", v: price }); }
-    if (p.paid === "half") { const at = instAt(p, st); if (at) out.push({ d: addDays(nx, Math.max(0, at - 1 - st.done) * g), s, t: "2nd installment", v: Math.round(price / 2) }); }
+    if (p.paid === "half") { const at = instAt(p, st); if (at) out.push({ d: addDays(nx, Math.max(0, at - 1 - st.done) * g), s, t: "2nd installment", v: Math.round(price / 2), dg: true }); }
     const left = Math.max(0, st.classesLeft || 0); out.push({ d: addDays(nx, Math.max(0, left) * g - 2), s, t: "Renewal" + (left ? ` (after ${pl(left, "class")})` : ""), v: STD_PRICE[p.size] || price, guess: true });
   });
   out.forEach(x => { if (x.d < today()) x.d = today(); });
@@ -809,11 +809,11 @@ function renderSummary() {
 function renderKpis() {
   const cal = calDoneThisWeek(), tw = weekStats(0) + cal, lw = weekStats(1), ms = monthStats(), e = earned(), mo = today().slice(0, 7);
   const diff = tw - lw, arrow = diff > 0 ? `<span class="up">▲ ${diff}</span>` : diff < 0 ? `<span class="down">▼ ${-diff}</span>` : "same as";
-  const exp30 = expected().filter(x => x.d <= addDays(today(), 30)).reduce((n, x) => n + x.v, 0);
+  const e30 = expected().filter(x => x.d <= addDays(today(), 30)), exp30 = e30.filter(x => !x.guess).reduce((n, x) => n + x.v, 0), expG = e30.filter(x => x.guess).reduce((n, x) => n + x.v, 0);
   $("kpis").innerHTML = `
     <div class="kpi tint k-sky"><div class="kl">This week</div><div class="kv">${pl(tw, "class")}</div><div class="ks">≈ ${(tw * 0.75).toFixed(1).replace(".0", "")} h taught · ${arrow} ${diff ? "vs" : ""} last week (${lw})${cal ? `<br><span title="Classes from your calendar that already happened today or this week. They get logged in the nightly wrap-up.">incl. ${cal} from your calendar, logged tonight</span>` : ""}</div></div>
     <div class="kpi tint k-green"><div class="kl">Paid this month</div><div class="kv">${clp(e.by[mo] || 0)}</div><div class="ks">${e.usd ? "incl. US$" + e.usd + " · " : ""}${clp(Object.entries(e.by).filter(([k]) => k.startsWith(mo.slice(0, 4))).reduce((n, [, v]) => n + v, 0))} this year</div></div>
-    <div class="kpi tint k-violet"><div class="kl">Expected · next 30 days</div><div class="kv">${clp(exp30)}</div><div class="ks">installments + likely renewals</div></div>
+    <div class="kpi tint k-violet"><div class="kl">Confirmed · next 30 days</div><div class="kv">${clp(exp30)}</div><div class="ks">confirmed: packs and installments owed${expG ? ` · + ≈${clp(expG)} likely renewals (a guess)` : ""}</div></div>
     <div class="kpi tint k-coral"><div class="kl">This month</div><div class="kv">${pl(ms.n - ms.abs - ms.late - ms.ontime, "class")}</div><div class="ks">${ms.late} late cancel · ${ms.abs} no-show · ${ms.ontime} on-time cancel</div></div>`;
 }
 let nextDay = null; /* "YYYY-MM-DD" shown in Coming up (today by default) */
@@ -889,8 +889,8 @@ function renderMoney() {
     ${e.usdY ? `<p class="muted small" style="margin:8px 0 0">Includes US$${e.usdY} this year, converted at the dollar rate of each payment day (today: 1 USD ≈ ${clp(usdRate)}).</p>` : ""}`;
   clubMoney(e.by[now] || 0);
   const ex = expected();
-  $("expBox").innerHTML = `<h2>📆 Coming in</h2><div class="muted small">Second installments and likely renewals, guessed from each student's pace</div>
-    <ul class="exp" style="margin-top:8px">${ex.slice(0, 10).map(x => `<li><span class="when">${fmtShort(x.d)}</span><span><b>${esc(x.s.name)}</b> <span class="muted">· ${esc(x.t)}</span></span><span class="amt">${x.guess ? "≈" : ""}${clp(x.v)}</span></li>`).join("") || `<li class="muted">Nothing expected in the next 45 days.</li>`}</ul>`;
+  $("expBox").innerHTML = `<h2>📆 Coming in</h2><div class="muted small">Money already agreed (packs and installments) first; renewals are only a guess from each student's pace</div>
+    <ul class="exp" style="margin-top:8px">${ex.slice().sort((a, b) => (a.guess ? 1 : 0) - (b.guess ? 1 : 0) || a.d.localeCompare(b.d)).slice(0, 10).map(x => `<li${x.guess ? ' style="opacity:.62"' : ""}><span class="when">${x.dg || x.guess ? "~" : ""}${fmtShort(x.d)}</span><span><b>${esc(x.s.name)}</b> <span class="muted">· ${esc(x.t)}${x.guess ? " · guess" : ""}</span></span><span class="amt">${x.guess ? "≈" : ""}${clp(x.v)}</span></li>`).join("") || `<li class="muted">Nothing expected in the next 45 days.</li>`}</ul>`;
 }
 /* ---------- club money on Hibi (Mercado Pago in pesos, PayPal in dollars), from each member's users/{uid}/data/membership (written by the pay helper) ---------- */
 let clubMem = null, clubMemBusy = false;
