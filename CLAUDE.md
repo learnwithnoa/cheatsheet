@@ -101,7 +101,8 @@ Noa (he/him, spelled "Noa") is an English coach in Chile. He isn't a developer: 
 - Prepositions (`prep`, `build/parts/prepbank.js`, 9 stages + ⭐) and Confused words (`cw`, `build/parts/cwbank.js`, 7 stages + ⭐; make/do, say/tell, borrow/lend, remember/remind, see/look/watch, win/earn/lose/miss) (Noa, Dec 20 2026): sized by content using the CEFR Core Inventory, not by the other modules.
   prep's tile is in Grammar (ORDER after art); cw's tile sits above the word packs (`#cwTiles` in v-quiz.html's vocab panel) but runs on the grammar stages engine. Lessons in lessons_more.js; notes time/place/tofor → prep, domake/saytell → cw (070). Toys: 🧳 suitcase / ⛵ sailboat, 🪞 mirror / 🎩 top hat.
 - CEFR review modules (Noa, Dec 20 2026): Present continuous (`prc`, prcbank.js, in the Verb tenses folder), Modal verbs (`mod`), Comparatives and superlatives (`cmp`), Some/any/much/many (`qty`), Past perfect and telling stories (`pf`, Verb tenses folder). Short answers got stage 6 "Question tags" (its ⭐ Advanced moved from 6 to 7).
-  Grammar tile ORDER is easiest → hardest by CEFR level. A question has ONE ___ only (the engine fills just the first). Still to build (Noa said yes): passive, relative clauses, reported speech.
+  Grammar tile ORDER is easiest → hardest by CEFR level. A question has ONE ___ only (the engine fills just the first).
+  Batch 2 (Hibi 3.1, Dec 20 2026): The passive (`pas`, pasbank.js), Relative clauses (`rel`, relbank.js), Reported speech (`rep`, repbank.js), 6 stages + ⭐ each; notes passive / relative / reported link to them (070). Toys 🔨/🧰, 🧶/🪢, ☎️/📮.
 - Sin Nervios course page on Hibi (Noa, Dec 20 2026): menu item #navSinNervios + view v-sinnervios (`src/scripts/073-sin-nervios.js`, styles `#v-sinnervios .snv-*` in redesign.css). Read-only for everyone.
   Master copy = Noa's t-hubmeta.snCourse {name, zoom, time, clubWeeks, classes[{n,date,title,topic,rec,recap}], members[{email,name,uid}], notes{uid:[{date,text}]}}; each student gets users/{uid}/data/sn-view (course + classes + ONLY their own notes; firestore.rules lets the helper write it).
   Everything goes through hubsync: `course`, `course-add '<email>'`, `course-set '{"zoom":…}'`, `course-class N '{"rec","recap"}'`, `course-note '<email>' '<text>'`, `course-sync` (run it after a student signs in for the first time, so their page appears). The page shows to course students and to Noa (with "Who's in" + all notes).
@@ -211,7 +212,7 @@ Pages updates about a minute after the push. End commit messages with the attrib
 - Update **What's new** (the `CHANGELOG` list, added in `build/parts/post_118.py`; newest first, short, plain English, member-facing)
   (club-only news: add `aud:"club"` to the entry, then only club members and trials see it, in the list and the pop-up; Noa, Nov 30 2026)
   and anything else on the site that describes the feature — especially the **"How this page works"** tour. Noa asks for this every time.
-- Version number (Noa, Dec 20 2026: "update it from time to time as Hibi evolves"): the footer's `v3.0` button in `build/src/page.html` (text + aria-label).
+- Version number (Noa, Dec 20 2026: "update it from time to time as Hibi evolves"; now v3.1 = the passive, relative clauses, reported speech + reviews): the footer's `v3.1` button in `build/src/page.html` (text + aria-label).
   Small fixes: no change. A batch of new features / modules: next minor (3.0 → 3.1, 3.2…), with a What's new entry titled "Hibi 3.1: …". A big change (new look, the club moving, a new product): next major (4.0). Tell Noa when you bump it.
 - Check the design on a phone: spacing, text size, nothing cut off, works in light and dark mode.
 - Spanish on Hibi may use ¿ and ¡ (Noa's other Spanish copy never does).

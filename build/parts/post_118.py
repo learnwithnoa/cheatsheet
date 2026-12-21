@@ -1,7 +1,7 @@
 # after ext patches: buddy.js cache version + What's new entry for the two new modules
 import sys, re
 p=sys.argv[1]; s=open(p,encoding="utf-8").read()
-s=re.sub(r'buddy\.js\?v=\d+','buddy.js?v=98',s)
+s=re.sub(r'buddy\.js\?v=\d+','buddy.js?v=99',s)
 a='const CHANGELOG=[\n'
 assert s.count(a)==1
 if '2026-1113-mods' not in s:
@@ -884,6 +884,17 @@ s=open(p,encoding="utf-8").read()
 if 'id:"2026-1220-review"' not in s:
     s=s.replace(a,a+'''  {id:"2026-1220-review", date:"December 20, 2026", title:"Tell other people how it's going", items:[
     ["⭐","Write a review","After a couple of weeks, My coaching and the Club page ask you for a short review: three quick questions and up to two badges. Noa reads every review before it goes on hibi.cl, and you choose the name it shows.",""]
+  ]},
+''',1)
+    open(p,"w",encoding="utf-8").write(s)
+# Dec 20: Hibi 3.1 = batch 2 of the CEFR review (big: pop-up)
+s=open(p,encoding="utf-8").read()
+if 'id:"2026-1220-v31"' not in s:
+    s=s.replace(a,a+'''  {id:"2026-1220-v31", big:true, date:"December 20, 2026", title:"Hibi 3.1: 3 more grammar modules", items:[
+    ["🏗️","The passive","<i>English is spoken here</i>, <i>it was built in 1920</i>, <i>it will be fixed</i>, and when to use it.","quiz"],
+    ["🔗","Relative clauses","<b>who, which, that, where, whose</b>: <i>the friend who lives in Canada</i>, <i>the café where we met</i>.","quiz"],
+    ["💬","Reported speech","<i>She said she was tired</i>, <i>he asked where I lived</i>, <i>she told me to wait</i>.","quiz"],
+    ["🧸","New toys","Each one has a toy for your study buddy, and a second one for its ⭐ Advanced stage.",""]
   ]},
 ''',1)
     open(p,"w",encoding="utf-8").write(s)

@@ -5486,7 +5486,7 @@ I was so tired because I ___ well the night before. (not sleep)|hadn't slept/had
  {n:7, adv:true, t:"Advanced: it was the first time, I wish I had…", sub:"It was the first time I'd flown · I wish I had known · She said she had…", why:"B1–B2: It was the first / best time + past perfect (It was the first time I'd flown). I wish + past perfect = a regret about the past (I wish I had known). Reported speech moves the past back: \"I saw it\" → She said she had seen it.", es:"B1–B2: It was the first time + past perfect (Era la primera vez que volaba). I wish + past perfect = arrepentimiento (Ojalá hubiera sabido). En estilo indirecto: “I saw it” → She said she had seen it.", q:`
 It was the first time I ___ on a plane. (be)|had been/'d been|was,have been,had be|the first time + past perfect.|Era la primera vez que = had been.
 I wish I ___ about the party. I would have gone! (know)|had known/'d known|knew,have known,would know|wish + past perfect = regret.|Ojalá hubiera sabido = had known.
-"I saw the movie." → She said she ___ the movie.|had seen/'d seen/~saw|has seen,have seen,was seeing|Reported speech: saw → had seen.|Dijo que la había visto = had seen.
+"I saw the movie." → She said she ___ the movie.|had seen/'d seen/~saw/~has seen|have seen,had saw,was seen|Reported speech: saw → had seen.|Dijo que la había visto = had seen.
 It was the best meal I ___ in years. (have)|had had/'d had|had,have had,was having|the best… + past perfect.|La mejor comida = had had.
 If only I ___ my phone at home! (not leave)|hadn't left/had not left|didn't leave,haven't left,wouldn't leave|If only + past perfect = regret.|Ojalá no hubiera dejado = hadn't left.
 "We've finished." → They told me they ___.|had finished/'d finished|have finished,finished had,were finished|Reported: have finished → had finished.|Dijeron que habían terminado = had finished.
@@ -5512,6 +5512,324 @@ It was the first time I ___ in English. (speak)|had spoken/'d spoken|the first t
 I wish I ___ harder. (study)|had studied/'d studied|wish + past perfect.
 She was happy because she ___ the job. (get)|had got/had gotten/'d got/'d gotten|Before → had got.
 `.trim().split("\n").map((l,i)=>{ const p=l.split("|").map(x=>x.trim()); return {id:"pft-"+i, st:0, q:p[0], a:p[1].split("/").map(x=>x.trim()), o:[], why:p[2], es:""}; });
+
+/* ---------- The passive question bank (B1–B2) · Noa, Dec 20 2026 (CEFR review batch 2) ----------
+   same format as the other banks: sentence with ___ (hint) | right answer(s) / ... | 3 wrong options | why | Spanish hint
+   ~ = also correct English, but not the form this stage practices (never marked wrong) */
+const PAS_STAGES=[
+ {n:1, t:"is / are + participle", sub:"English is spoken here · The rooms are cleaned every day", why:"Present passive = am / is / are + past participle (spoken, made, cleaned). We use it when the action matters more than who does it.", es:"Pasiva en presente = is / are + participio. Es el “se habla inglés” o “es hecho” del español.", q:`
+English ___ in many countries. (speak)|is spoken|is speak,speaks,are spoken|English (singular) → is + spoken.|Se habla = is spoken.
+These shoes ___ in Italy. (make)|are made|is made,are make,make|Shoes (plural) → are + made.|Se hacen = are made.
+The office ___ every night. (clean)|is cleaned|is clean,cleans,are cleaned|is + -ed participle.|Se limpia = is cleaned.
+Coffee ___ in Colombia and Brazil. (grow)|is grown|is grew,grows,are grown|grow → grown.|Se cultiva = is grown.
+The emails ___ automatically. (send)|are sent|are send,is sent,sends|send → sent.|Se envían = are sent.
+This song ___ at every wedding. (play)|is played|is play,plays,are played|is + played.|Se toca = is played.
+Breakfast ___ from 7 to 10. (serve)|is served|is serve,serves,are served|is + served.|Se sirve = is served.
+Our classes ___ on Zoom. (record)|are recorded|are record,is recorded,records|Classes (plural) → are recorded.|Se graban = are recorded.
+The museum ___ on Mondays. (close)|is closed|is close,closing,are closed|is + closed.|Está cerrado = is closed.
+I ___ to every meeting, but I never go. (invite)|am invited/'m invited|am invite,invite,is invited|I → am + invited.|Me invitan = I'm invited.
+`},
+ {n:2, t:"was / were + participle", sub:"It was built in 1990 · We were told to wait", why:"Past passive = was / were + past participle. Was for one thing or person, were for more than one (and for you).", es:"Pasiva en pasado = was / were + participio. Fue construido = was built.", q:`
+This house ___ in 1920. (build)|was built|was build,built,were built|was + built.|Fue construida = was built.
+The pyramids ___ thousands of years ago. (build)|were built|was built,were build,built|Pyramids (plural) → were built.|Fueron construidas = were built.
+My phone ___ on the bus. (steal)|was stolen|was stole,stole,were stolen|steal → stolen.|Me robaron el teléfono = My phone was stolen.
+We ___ to wait outside. (tell)|were told|was told,were tell,told|We → were + told.|Nos dijeron = We were told.
+The meeting ___ because of the rain. (cancel)|was cancelled/was canceled|was cancel,cancelled,were cancelled|was + -ed.|Se canceló = was cancelled.
+Harry Potter ___ by J.K. Rowling. (write)|was written|was wrote,wrote,were written|write → written.|Fue escrito = was written.
+The winners ___ last night. (announce)|were announced|was announced,were announce,announced|Winners (plural) → were.|Se anunciaron = were announced.
+I ___ in Santiago, but I grew up in Valparaíso. (bear)|was born|was bear,born,were born|be born: I was born.|Nací = I was born.
+The letters ___ by hand. (deliver)|were delivered|was delivered,were deliver,delivered|were + delivered.|Se entregaron = were delivered.
+Nobody ___ in the accident. (hurt)|was hurt|were hurt,hurt,was hurted|hurt → hurt (same form). Nobody → was.|Nadie resultó herido = Nobody was hurt.
+`},
+ {n:3, t:"Active or passive?", sub:"Someone stole my bike → My bike was stolen", why:"Active: the subject DOES the action (Noa teaches the class). Passive: the subject RECEIVES the action (The class is taught by Noa). Ask yourself: is the subject doing it, or is it being done to the subject?", es:"Activa: el sujeto hace la acción. Pasiva: al sujeto le hacen la acción. Pregunta: ¿el sujeto lo hace o se lo hacen?", q:`
+My bike ___ last night. Someone took it! (steal)|was stolen|stole,was stealing,has stole|The bike didn't steal → passive.|Me robaron la bici = was stolen.
+Noa ___ the club classes every week. (teach)|teaches|is taught,is teaching it,teach|Noa does the action → active.|Noa enseña = teaches.
+The club classes ___ by Noa. (teach)|are taught|teach,are teaching,taught|The classes receive the action → passive.|Las clases las da Noa = are taught by Noa.
+The police ___ the thief yesterday. (catch)|caught|were caught,was caught,catched|The police did it → active past.|La policía atrapó = caught.
+The thief ___ yesterday. (catch)|was caught|caught,catched,were caught|The thief received the action → passive.|Atraparon al ladrón = was caught.
+Millions of people ___ this app every day. (use)|use|are used,is used,uses|People do the action → active.|Millones de personas usan = use.
+This app ___ by millions of people. (use)|is used|uses,use,are used|The app receives the action → passive.|La usan millones = is used.
+I ___ my wallet in the taxi. (leave)|left|was left,leaved,was leaving it|I did it → active.|Dejé = left.
+My wallet ___ in the taxi. Someone found it there. (leave)|was left|left,leaved,has left|The wallet didn't leave → passive.|Quedó en el taxi = was left.
+The new rules ___ next week. (announce)|will be announced/are going to be announced|will announce,announce,are announcing|The rules receive the action → passive.|Se anunciarán = will be announced.
+`},
+ {n:4, t:"by, negatives and questions", sub:"It was painted by Frida · It wasn't finished · Was it made by hand?", why:"Use by + person only when it's important WHO did it. Negatives: isn't / aren't / wasn't / weren't + participle. Questions: Is it…? Was it…? + participle.", es:"by = por (solo si importa quién). Negativo: wasn't + participio. Pregunta: Was it made…?", q:`
+This painting was painted ___ Frida Kahlo.|by|for,from,of|by + who did it.|Pintado por = painted by.
+The report ___ yet. (not finish)|isn't finished/is not finished/hasn't been finished/has not been finished|didn't finish,isn't finish,not finished|Negative passive: isn't / hasn't been + participle.|No está terminado = isn't finished.
+___ this cake made by hand? (present)|Is|Does,Are,Did|Question: Is it + participle?|¿Está hecho a mano? = Is it made by hand?
+___ you invited to the party? (past)|Were|Did,Was,Do|You → Were you invited?|¿Te invitaron? = Were you invited?
+The windows ___ last month. They're dirty. (not clean)|weren't cleaned/were not cleaned|didn't clean,wasn't cleaned,weren't clean|Windows (plural) → weren't + cleaned.|No las limpiaron = weren't cleaned.
+When ___ the Eiffel Tower built?|was|did,is,were|Past passive question: When was it built?|¿Cuándo se construyó? = When was it built?
+The song was sung ___ a famous Chilean singer.|by|from,for,with|by + who did it.|Cantada por = sung by.
+Where ___ these glasses made? (present)|are|do,is,did|Glasses (plural) → are.|¿Dónde se hacen? = Where are they made?
+The package ___ yet. (not deliver)|hasn't been delivered/has not been delivered/~wasn't delivered|didn't deliver,hasn't delivered,isn't deliver|Not yet → hasn't been + participle.|Aún no lo entregan = hasn't been delivered.
+Was the email ___ to everyone? (send)|sent|send,sended,sending|was + sent.|¿Se envió? = Was it sent?
+`},
+ {n:5, t:"Other tenses: has been, will be, can be", sub:"It has been sold · It will be fixed · It can be done", why:"The passive works in every tense: be in the right tense + participle. has / have been + participle (present perfect), will be + participle (future), can / must / should be + participle (modals), is being + participle (right now).", es:"Cualquier tiempo: el verbo be cambia, el participio se queda. has been sold, will be fixed, can be done, is being repaired.", q:`
+The house ___. There's a new family there now. (sell)|has been sold/'s been sold|has sold,has been sell,is sold it|has been + participle.|Ya la vendieron = has been sold.
+Your order ___ tomorrow. (deliver)|will be delivered/is going to be delivered|will deliver,will delivered,is deliver|will be + participle.|Será entregado = will be delivered.
+This problem ___ easily. (can · solve)|can be solved|can solved,can be solve,can solve it|can be + participle.|Se puede resolver = can be solved.
+The road ___ right now, so take another way. (repair)|is being repaired|is repairing,is been repaired,being repaired|Right now → is being + participle.|La están reparando = is being repaired.
+Phones ___ during the exam. (must · not · use)|must not be used/mustn't be used|must not use,mustn't used,must not be use|must not be + participle.|No se deben usar = must not be used.
+Three new students ___ to the club this month. (add)|have been added|has been added,have added,have been add|Plural → have been + participle.|Se han sumado = have been added.
+The results ___ next Friday. (announce)|will be announced/are going to be announced|will announce,will announced,are announce|will be + participle.|Se anunciarán = will be announced.
+This form ___ in English. (should · write)|should be written|should written,should write,should be wrote|should be + participle.|Debería escribirse = should be written.
+I can't use my laptop. It ___ at the moment. (fix)|is being fixed|is fixing,is fixed now,being fixed|At the moment → is being fixed.|Lo están arreglando = is being fixed.
+All the tickets ___ already. (sell)|have been sold|has been sold,have sold,have been sell|Tickets (plural) → have been sold.|Ya se vendieron = have been sold.
+`},
+ {n:6, t:"Real life mix", sub:"at work, the news, how things are made", why:"be (in the right tense) + past participle. The news, work emails and instructions use the passive a lot.", es:"be + participio. Las noticias, los correos de trabajo y las instrucciones usan mucho la pasiva.", q:`
+Your application ___. We'll contact you soon. (receive)|has been received/was received|has received,is receive,received|The application receives the action → passive.|Recibimos tu postulación = has been received.
+Two people ___ in the fire last night. (injure)|were injured|was injured,injured,were injure|Past, plural → were injured.|Dos personas resultaron heridas = were injured.
+The meeting ___ to Thursday. (move)|has been moved/was moved/will be moved/~has moved|has move,is move,moved to|The meeting doesn't move itself → passive.|La reunión se cambió = has been moved.
+First, the grapes ___ by hand. (pick)|are picked|pick,are pick,is picked|Process → present passive.|Las uvas se cosechan = are picked.
+Wine ___ in Chile for centuries. (make)|has been made|has made,is made it,have been made|For centuries → has been made.|Se hace vino = has been made.
+You ___ to bring your passport. (require)|are required/will be required|require,are require,required|be required to = tener que (formal).|Se requiere que traigas = You are required to.
+The flight ___ because of the weather. (delay)|has been delayed/was delayed/is delayed|has delayed,delayed,is delaying|The flight receives the action → passive.|Se atrasó = has been delayed.
+Smoking ___ inside the building. (not allow)|isn't allowed/is not allowed|doesn't allow,isn't allow,not allowed|isn't + allowed.|No se permite fumar = isn't allowed.
+The recording ___ on Hibi after class. (upload)|will be uploaded/is uploaded/gets uploaded|will upload,upload,is upload|The recording receives the action → passive.|Se sube = will be uploaded.
+I ___ a promotion last week! (offer)|was offered|have offered,was offer,were offered|I received the offer → was offered.|Me ofrecieron = I was offered.
+`},
+ {n:7, adv:true, t:"Advanced: It is said that…, have it done", sub:"It is said that… · I had my hair cut · He's believed to be…", why:"It is said / believed / known that… = what people in general say. Have / get something done = someone does it for you (I had my car fixed). be supposed to = it's expected.", es:"It is said that… = se dice que. I had my hair cut = me corté el pelo (me lo cortaron). be supposed to = se supone que.", q:`
+It ___ that the old house is haunted. (say)|is said|says,is say,said|It is said that… = se dice que.|Se dice que = It is said that.
+I ___ my hair cut yesterday. (have)|had/got|did,made,was|had + thing + participle = someone did it for you.|Me corté el pelo (en la peluquería) = I had my hair cut.
+She's getting her car ___ tomorrow. (fix)|fixed|fix,fixing,to fix|get + thing + participle.|Le van a arreglar el auto = getting her car fixed.
+He is believed ___ the richest man in town. (be)|to be|being,that he is,be|be believed + to + verb.|Se cree que es = is believed to be.
+You're ___ to arrive 10 minutes early. (suppose)|supposed|suppose,supposing,support|be supposed to = se supone que.|Se supone que = You're supposed to.
+I don't like ___ what to do. (tell)|being told|be told,to tell,telling|like + being + participle.|No me gusta que me digan = being told.
+The bridge is reported ___ last night. (collapse)|to have collapsed|to collapse,collapsing,that collapsed|reported + to have + participle (past).|Se informa que colapsó = is reported to have collapsed.
+We need to have the windows ___. (clean)|cleaned|clean,cleaning,to clean|have + thing + participle.|Hay que mandar a limpiar las ventanas = have them cleaned.
+It ___ that the economy will grow next year. (expect)|is expected|expects,is expect,expected|It is expected that… = se espera que.|Se espera que = It is expected that.
+She hates ___ in public. (criticize)|being criticized/being criticised|be criticized,criticize,to criticizing|hate + being + participle.|Odia que la critiquen = being criticized.
+`}
+];
+PAS_STAGES.forEach(st=>{
+  st.items=st.q.trim().split("\n").filter(l=>l.trim()).map((l,i)=>{ const p=l.split("|").map(x=>x.trim()); return {id:"pas"+st.n+"-"+i, st:st.n, q:p[0], a:p[1].split("/").map(x=>x.trim()), o:(p[2]||"").split(",").map(x=>x.trim()).filter(Boolean), why:p[3]||st.why, es:p[4]||st.es}; });
+  delete st.q;
+});
+const PAS_TEST=`
+Spanish ___ in most of South America. (speak)|is spoken|Present passive: is + participle.
+This bridge ___ in 1890. (build)|was built|Past passive: was + participle.
+The keys ___ under the sofa yesterday. (find)|were found|Plural past → were + participle.
+The movie was directed ___ a Chilean woman.|by|by + who did it.
+___ the windows cleaned last week?|Were|Plural past question → Were…?
+The package ___ yet. (not deliver)|hasn't been delivered/has not been delivered/wasn't delivered|Not yet → hasn't been + participle.
+Your order ___ tomorrow. (send)|will be sent/is going to be sent|will be + participle.
+This can ___ easily. (fix)|be fixed|can be + participle.
+The road is ___ right now. (repair)|being repaired|is being + participle.
+Noa ___ the class every Tuesday. (teach)|teaches|Noa does the action → active.
+`.trim().split("\n").map((l,i)=>{ const p=l.split("|").map(x=>x.trim()); return {id:"past-"+i, st:0, q:p[0], a:p[1].split("/").map(x=>x.trim()), o:[], why:p[2], es:""}; });
+
+/* ---------- Relative clauses question bank (B1–B2) · Noa, Dec 20 2026 (CEFR review batch 2) ----------
+   same format as the other banks: sentence with ___ (hint) | right answer(s) / ... | 3 wrong options | why | Spanish hint
+   ~ = also correct English, but not the form this stage practices (never marked wrong) */
+const REL_STAGES=[
+ {n:1, t:"who and which", sub:"the woman who lives next door · the bus which goes downtown", why:"who = for people. which = for things and animals. They join two ideas: I have a friend. She lives in Canada. → I have a friend who lives in Canada.", es:"who = personas (que, quien). which = cosas y animales (que, el cual). En español los dos son “que”.", q:`
+I have a friend ___ lives in Canada.|who/that|which,what,where|A friend is a person → who.|Un amigo que vive = a friend who lives.
+This is the bus ___ goes downtown.|which/that|who,what,where|A bus is a thing → which.|El bus que va = the bus which goes.
+The woman ___ called you is my boss.|who/that|which,what,whose|A woman → who.|La mujer que te llamó = the woman who called.
+I lost the keys ___ you gave me.|which/that|who,what,where|Keys are things → which.|Las llaves que me diste = the keys which.
+Do you know anyone ___ speaks Japanese?|who/that|which,what,whose|anyone (a person) → who.|¿Conoces a alguien que hable…? = anyone who speaks.
+We stayed at a hotel ___ had a great view.|which/that|who,what,where|A hotel (a thing) → which.|Un hotel que tenía = a hotel which had.
+The students ___ came to class got a prize.|who/that|which,what,whom they|Students → who.|Los estudiantes que vinieron = the students who came.
+I want a job ___ lets me work from home.|which/that|who,what,where|A job (a thing) → which.|Un trabajo que me deje = a job which lets me.
+She has a dog ___ hates the rain.|which/that|what,whose,where|Animals → which (or that).|Un perro que odia = a dog which hates.
+The man ___ fixed my car was very kind.|who/that|which,what,whose|The man → who.|El hombre que arregló = the man who fixed.
+`},
+ {n:2, t:"that", sub:"the movie that we saw · the people that work here", why:"that can replace who or which in most sentences: the movie that we saw, the people that work here. It's very common in everyday English.", es:"that sirve para personas y cosas (como “que”) y es muy común al hablar.", q:`
+This is the movie ___ I told you about.|that/which|what,who,where|A movie (thing) → that / which.|La película de la que te hablé = the movie that I told you about.
+Is this the phone ___ you bought yesterday?|that/which|what,who,whose|A phone → that / which.|El teléfono que compraste = the phone that you bought.
+The people ___ work here are really friendly.|that/who|which,what,whose|People → that / who.|La gente que trabaja aquí = the people that work here.
+Everything ___ she said was true.|that|what,which it,who|After everything / nothing / all → that.|Todo lo que dijo = everything that she said.
+It's the best book ___ I've ever read.|that/which|what,who,where|After a superlative (the best) → that.|El mejor libro que he leído = the best book that I've read.
+The car ___ hit me didn't stop.|that/which|who,what,whose|A car → that / which.|El auto que me chocó = the car that hit me.
+I need someone ___ can help me with Excel.|that/who|which,what,whose|someone (a person) → that / who.|Alguien que me ayude = someone that can help.
+There's nothing ___ we can do now.|that|what,which it,who|After nothing → that.|No hay nada que podamos hacer = nothing that we can do.
+The song ___ they played at the end was beautiful.|that/which|who,what,whose|A song → that / which.|La canción que tocaron = the song that they played.
+Is that the guy ___ won the lottery?|that/who|which,what,whose|A guy (a person) → that / who.|¿Es el tipo que ganó? = the guy that won.
+`},
+ {n:3, t:"where, when, whose", sub:"the café where we met · the day when · the girl whose dad is…", why:"where = a place (the café where we met). when = a time (the day when I arrived). whose = possession, like “cuyo” (the girl whose dad is a pilot).", es:"where = donde (lugar). when = cuando (tiempo). whose = cuyo / cuya (de quién es).", q:`
+That's the café ___ we first met.|where/in which|which,who,when|A place + action there → where.|El café donde nos conocimos = where.
+I'll never forget the day ___ I arrived in Chile.|when/that/on which|where,which,who|A time → when.|El día en que llegué = the day when.
+I have a friend ___ dad is a pilot.|whose|who,who's,that his|Possession → whose.|Un amigo cuyo papá = whose dad.
+This is the town ___ I grew up.|where/in which|which,that,when|A place → where.|El pueblo donde crecí = where I grew up.
+Do you remember the year ___ we went to Brazil?|when/that/in which|where,which,who|A time → when.|El año en que fuimos = when.
+The woman ___ car was stolen called the police.|whose|who,who's,which|Her car → whose car.|La mujer a quien le robaron el auto = whose car.
+That's the hospital ___ I was born.|where/in which|which,that,who|A place → where.|El hospital donde nací = where I was born.
+Summer is the time ___ everyone goes to the beach.|when/that|where,which,who|A time → when.|La época en que todos van = when.
+He's the student ___ English is the best in the class.|whose|who,who's,that his|His English → whose English.|El estudiante cuyo inglés = whose English.
+I want to live in a place ___ it never snows.|where|which,when,whose|A place → where.|Un lugar donde nunca nieva = where.
+`},
+ {n:4, t:"Extra information: commas", sub:"My brother, who lives in Spain, … · Santiago, which is the capital, …", why:"With commas, the clause just adds extra information (you could remove it). Use who or which, NEVER that. No commas = the information tells us WHICH one: the brother who lives in Spain (I have more brothers).", es:"Con comas = información extra (se puede quitar). Solo who o which, nunca that.", q:`
+My mother, ___ is a teacher, speaks four languages.|who|that,which,whose|Commas + a person → who (never that).|Mi mamá, que es profesora = , who is a teacher,
+Santiago, ___ is the capital of Chile, has about 7 million people.|which|that,who,where|Commas + a thing → which (never that).|Santiago, que es la capital = , which is the capital,
+Messi, ___ was born in Rosario, is my favorite player.|who|that,which,whose|Commas + a person → who.|Messi, que nació en Rosario = , who was born,
+My phone, ___ I bought last year, already broke.|which|that,who,what|Commas + a thing → which.|Mi teléfono, que compré = , which I bought,
+Ana, ___ sister you met yesterday, is coming tonight.|whose|who,that,which|Her sister → whose (with commas too).|Ana, cuya hermana = , whose sister,
+We went to Valparaíso, ___ we ate the best empanadas.|where|which,that,when|Commas + a place → where.|Valparaíso, donde comimos = , where we ate,
+He didn't call me, ___ made me really sad.|which|that,what,who|which = “lo que” for the whole idea before.|lo cual me puso triste = , which made me sad.
+My boss, ___ is usually calm, got really angry today.|who|that,which,whom he|Commas + a person → who.|Mi jefe, que normalmente es tranquilo = , who is usually calm,
+Our English club, ___ meets three times a week, is on Zoom.|which|that,who,where|Commas + a thing → which.|Nuestro club, que se reúne = , which meets,
+I passed the exam, ___ surprised everyone.|which|that,what,who|which = “lo cual” (the whole idea).|lo cual sorprendió a todos = , which surprised everyone.
+`},
+ {n:5, t:"Prepositions at the end", sub:"the person I talked to · the house I grew up in", why:"In everyday English the preposition goes at the END: the person (that) I talked to, the house (that) I grew up in. You can also leave out who / which / that when it's the object: the movie (that) I saw.", es:"En inglés hablado la preposición va al final: the house I grew up in (la casa en la que crecí).", q:`
+That's the guy I was talking ___.|to/about/with|for it,at him,on|talk to someone → the guy I was talking to.|El tipo con el que hablaba = the guy I was talking to.
+This is the house I grew up ___.|in|where,on it,at it|grow up in a house → the house I grew up in.|La casa en la que crecí = the house I grew up in.
+Who's the friend you went to the concert ___?|with|by,to,for him|go with a friend → the friend you went with.|El amigo con el que fuiste = the friend you went with.
+The job I applied ___ was in Canada.|for|to it,at,on|apply for a job → the job I applied for.|El trabajo al que postulé = the job I applied for.
+Is this the song you were looking ___?|for|at it,after,to|look for something → the song you were looking for.|La canción que buscabas = the song you were looking for.
+She's the person I depend ___ the most.|on|of,in,from|depend on someone → the person I depend on.|La persona de la que dependo = the person I depend on.
+That's the chair I always sit ___.|on/in|at it,where,for|sit on a chair → the chair I sit on.|La silla en la que me siento = the chair I sit on.
+The topic we talked ___ was really interesting.|about|of it,at,for|talk about a topic → the topic we talked about.|El tema del que hablamos = the topic we talked about.
+He's the teacher I learned the most ___.|from|of,by,with him|learn from someone → the teacher I learned from.|El profe del que más aprendí = the teacher I learned from.
+The city we're flying ___ has a huge airport.|to|in it,at,where|fly to a city → the city we're flying to.|La ciudad a la que volamos = the city we're flying to.
+`},
+ {n:6, t:"Real life mix", sub:"describing people, places, things at work", why:"who / that for people, which / that for things, where for places, when for times, whose for possession. Commas → who / which only.", es:"who personas · which cosas · that ambos · where lugar · when tiempo · whose cuyo.", q:`
+We're looking for someone ___ has experience with sales.|who/that|which,whose,what|someone (a person) → who / that.|Alguien que tenga experiencia = someone who has.
+Can you send me the file ___ you showed in the meeting?|that/which|who,what,whose|A file → that / which.|El archivo que mostraste = the file that you showed.
+This is the app ___ I use to learn new words.|that/which|who,where,what|An app → that / which.|La app que uso = the app that I use.
+Do you know a restaurant ___ we can get good sushi?|where|which,that,who|A place → where.|Un restaurante donde = where we can get.
+The client ___ order was late called again.|whose|who,who's,which|Their order → whose order.|El cliente cuyo pedido = whose order.
+The last time ___ I saw her was in 2019.|that/when|where,which,who|A time → when / that.|La última vez que la vi = the last time that I saw her.
+My manager, ___ is from Peru, speaks perfect English.|who|that,which,whose|Commas + a person → who.|Mi jefe, que es de Perú = , who is from Peru,
+I don't understand ___ he's saying.|what|which,that,who|what = “lo que” (no noun before it).|No entiendo lo que dice = what he's saying.
+The flight ___ leaves at 6 a.m. is the cheapest.|that/which|who,where,what|A flight → that / which.|El vuelo que sale = the flight that leaves.
+She's one of the people ___ made this club special.|who/that|which,whose,what|People → who / that.|Una de las personas que hicieron = who made.
+`},
+ {n:7, adv:true, t:"Advanced: whom, what, all of which", sub:"to whom it may concern · what I need is… · most of whom", why:"whom = formal who after a preposition (to whom, with whom). what = the thing that (What I need is a break). Commas + quantity: most of whom, all of which, some of which.", es:"whom = a quien (formal). what = lo que. most of whom = la mayoría de los cuales.", q:`
+To ___ it may concern,|whom|who,which,that|After a preposition (formal) → whom.|A quien corresponda = To whom it may concern.
+___ I really need is a long holiday.|What|That,Which,The thing what|What = the thing that.|Lo que necesito = What I need.
+I invited 20 people, most of ___ came.|whom|who,them,which|Commas + most of + people → whom.|la mayoría de los cuales = most of whom.
+She gave me three books, all of ___ were great.|which|them,that,what|Commas + all of + things → which.|todos los cuales = all of which.
+The man with ___ I spoke was very helpful.|whom|who,that,which|with + person (formal) → with whom.|El hombre con quien hablé = with whom.
+He said he was sorry, ___ I didn't believe.|which|what,that,who|which = “lo cual” (the whole idea).|lo cual no le creí = , which I didn't believe.
+The reason ___ I called is to say thank you.|why/that|which,where,because|the reason why = la razón por la que.|La razón por la que llamé = the reason why.
+I have two brothers, both of ___ live abroad.|whom|who,them,which|both of + people (after commas) → whom.|ambos viven afuera = both of whom.
+That's exactly ___ I was going to say.|what|which,that,how what|what = lo que.|Eso es justo lo que iba a decir = what.
+There are many reasons, the most important of ___ is money.|which|whom,that,what|the most important of + things → which.|la más importante de las cuales = of which.
+`}
+];
+REL_STAGES.forEach(st=>{
+  st.items=st.q.trim().split("\n").filter(l=>l.trim()).map((l,i)=>{ const p=l.split("|").map(x=>x.trim()); return {id:"rel"+st.n+"-"+i, st:st.n, q:p[0], a:p[1].split("/").map(x=>x.trim()), o:(p[2]||"").split(",").map(x=>x.trim()).filter(Boolean), why:p[3]||st.why, es:p[4]||st.es}; });
+  delete st.q;
+});
+const REL_TEST=`
+The woman ___ lives next door is a doctor.|who/that|A person → who / that.
+I lost the umbrella ___ you lent me.|which/that|A thing → which / that.
+That's the restaurant ___ we had our first date.|where/in which|A place → where.
+I met a guy ___ brother plays for Colo-Colo.|whose|Possession → whose.
+My sister, ___ lives in Madrid, is visiting next week.|who|Commas + person → who (never that).
+It's the best movie ___ I've ever seen.|that/which|After a superlative → that.
+The house I grew up ___ is near the beach.|in|grow up in → the house I grew up in.
+I don't know ___ you mean.|what|what = lo que.
+He forgot my birthday, ___ made me sad.|which|which = lo cual.
+To ___ it may concern,|whom|After a preposition (formal) → whom.
+`.trim().split("\n").map((l,i)=>{ const p=l.split("|").map(x=>x.trim()); return {id:"relt-"+i, st:0, q:p[0], a:p[1].split("/").map(x=>x.trim()), o:[], why:p[2], es:""}; });
+
+/* ---------- Reported speech question bank (B1–B2) · Noa, Dec 20 2026 (CEFR review batch 2) ----------
+   same format as the other banks: sentence with ___ (hint) | right answer(s) / ... | 3 wrong options | why | Spanish hint
+   ~ = also correct English, but not the form this stage practices (never marked wrong) */
+const REP_STAGES=[
+ {n:1, t:"say and tell", sub:"She said (that)… · She told me (that)…", why:"say + what (She said that she was tired). tell + WHO + what (She told me that she was tired). Never “said me” or “told that” without a person.", es:"say = decir (sin persona). tell = decirle a alguien (con persona): She told me… Nunca “said me”.", q:`
+She ___ that she was tired.|said|told,told that,said me|No person after it → said.|Dijo que estaba cansada = She said.
+She ___ me that she was tired.|told|said,said to,told to|A person after it (me) → told.|Me dijo = She told me.
+He ___ us the class was cancelled.|told|said,said to,talked|told + us.|Nos dijo = He told us.
+What did the doctor ___?|say|tell,told,said|No person → say.|¿Qué dijo el doctor? = What did the doctor say?
+Can you ___ me the time, please?|tell|say,say to,talk|tell + person.|¿Me puedes decir la hora? = tell me.
+They ___ they would be late.|said|told,said us,told that|No person → said.|Dijeron que llegarían tarde = They said.
+I ___ him to call me back.|told|said,said to him,talked|tell someone to do something.|Le dije que me llamara = I told him to.
+She ___ goodbye and left.|said|told,talked,spoke|say goodbye / hello / sorry.|Se despidió = said goodbye.
+Don't ___ anyone, it's a secret!|tell|say,say to,talk|tell + person.|No le digas a nadie = Don't tell anyone.
+He always ___ the truth.|tells|says,tell,talks|tell the truth / a lie / a story.|Siempre dice la verdad = tells the truth.
+`},
+ {n:2, t:"Present → past", sub:"“I'm tired” → She said she was tired", why:"When you report something someone said before, the verb usually moves one step back: am / is → was, are → were, do / does → did, I'm working → she was working. Pronouns change too: I → she, my → her.", es:"Al reportar, el verbo retrocede: is → was, like → liked, I'm working → she was working. Y los pronombres cambian: I → she.", q:`
+“I'm tired.” → She said she ___ tired.|was/~is|is being,were,has|am → was.|Dijo que estaba cansada = she was tired.
+“I like sushi.” → He said he ___ sushi.|liked/~likes|like,was like,has liked|like → liked.|Dijo que le gustaba = he liked.
+“We live in Viña.” → They said they ___ in Viña.|lived/~live|was living there,lives,were live|live → lived.|Dijeron que vivían = they lived.
+“I'm working from home.” → She said she ___ from home.|was working/~is working|is work,were working,worked at|am working → was working.|Dijo que estaba trabajando = she was working.
+“I don't have time.” → He said he ___ time.|didn't have/did not have/~doesn't have|don't have,hasn't,didn't had|don't have → didn't have.|Dijo que no tenía tiempo = he didn't have.
+“It's raining.” → She said it ___.|was raining/~is raining|is rain,were raining,rained it|is raining → was raining.|Dijo que estaba lloviendo = it was raining.
+“My English is getting better.” → He said ___ English was getting better.|his|he's,him,he|my → his.|Dijo que su inglés = his English.
+“We're ready.” → They said ___ were ready.|they|them,their,there|we → they.|Dijeron que estaban listos = they were ready.
+“I need help.” → She said she ___ help.|needed/~needs|need,was need,has needed|need → needed.|Dijo que necesitaba = she needed.
+“The class starts at 8.” → He said the class ___ at 8.|started/~starts|start,was start,has started|starts → started.|Dijo que la clase empezaba = started.
+`},
+ {n:3, t:"will, can, past → one step back", sub:"will → would · can → could · went → had gone", why:"will → would, can → could, is going to → was going to. Past simple → past perfect (or stays the same): “I saw it” → she said she had seen it. have done → had done.", es:"will → would, can → could, went → had gone, have done → had done.", q:`
+“I'll call you.” → He said he ___ call me.|would/~will|will be,would to,wills|will → would.|Dijo que me llamaría = he would call.
+“I can swim.” → She said she ___ swim.|could/~can|can to,could to,was can|can → could.|Dijo que sabía nadar = she could swim.
+“I'm going to quit.” → He said he ___ going to quit.|was/~is|is being,were,has|am going to → was going to.|Dijo que iba a renunciar = he was going to.
+“I saw the movie.” → She said she ___ the movie.|had seen/'d seen/~saw/~has seen|have seen,had saw,was seen|saw → had seen.|Dijo que había visto = she had seen.
+“We've finished.” → They said they ___.|had finished/'d finished|has finished,finished had,was finished|have finished → had finished.|Dijeron que habían terminado = had finished.
+“I won't be late.” → He promised he ___ be late.|wouldn't/would not/~won't/~will not|didn't,doesn't,wasn't|won't → wouldn't.|Prometió que no llegaría tarde = wouldn't.
+“I can't come.” → She said she ___ come.|couldn't/could not/~can't|can not to,didn't can,wasn't can|can't → couldn't.|Dijo que no podía venir = couldn't.
+“I lost my keys.” → He told me he ___ his keys.|had lost/'d lost/~lost/~has lost|have lost,had lose,was lost|lost → had lost.|Me dijo que había perdido = had lost.
+“I've never been to Peru.” → She said she ___ been to Peru.|had never/'d never/~has never|have never,never had,was never|have never been → had never been.|Dijo que nunca había ido = had never been.
+“It will be fun.” → They said it ___ be fun.|would/~will|will to,would to,wills|will → would.|Dijeron que sería divertido = would be.
+`},
+ {n:4, t:"Reported questions", sub:"She asked where I lived · He asked if I was OK", why:"Reported questions use NORMAL word order (subject + verb), no do / does / did, and no question mark: “Where do you live?” → She asked where I lived. Yes / no questions use if or whether: “Are you OK?” → He asked if I was OK.", es:"Pregunta reportada = orden normal (sujeto + verbo), sin do / did y sin signo de pregunta. Sí/no → if / whether.", q:`
+“Where do you live?” → She asked me where I ___.|lived/~live|did live,do live,was live|Normal order, no did: where I lived.|Me preguntó dónde vivía = where I lived.
+“Are you OK?” → He asked ___ I was OK.|if/whether|that,what,do|Yes / no question → if / whether.|Me preguntó si estaba bien = if I was OK.
+“What time is it?” → She asked what time ___.|it was|was it,is it,it is it|Normal order: it was.|Preguntó qué hora era = what time it was.
+“Do you like spicy food?” → He asked if I ___ spicy food.|liked/~like|did like,do like,was like|No did: if I liked.|Me preguntó si me gustaba = if I liked.
+“Can you help me?” → She asked ___ I could help her.|if/whether|that,can,what|Yes / no → if.|Me preguntó si podía ayudarla = if I could help.
+“Why are you late?” → My boss asked me why I ___ late.|was|am I,was I,were|Normal order: why I was late.|Me preguntó por qué llegué tarde = why I was late.
+“Have you finished?” → The teacher asked if we ___.|had finished/'d finished|have we finished,did finish,had we finished|Normal order + back-shift: if we had finished.|Preguntó si habíamos terminado = if we had finished.
+“Where is the station?” → I asked where the station ___.|was|is it,was it,did be|Normal order: where the station was.|Pregunté dónde estaba la estación = where the station was.
+“How old are you?” → She asked how old ___.|I was|was I,am I,I am I|Normal order: how old I was.|Me preguntó cuántos años tenía = how old I was.
+“Did you call Ana?” → He asked me ___ I had called Ana.|if/whether|did,that,what|Yes / no → if.|Me preguntó si había llamado = if I had called.
+`},
+ {n:5, t:"Asking and telling people to do things", sub:"She told me to wait · He asked me not to call", why:"Orders and requests: tell / ask + person + to + verb (She told me to wait). Negative: not to + verb (He asked me not to call). No “that”, no -ing.", es:"tell / ask + persona + to + verbo: She told me to wait (me dijo que esperara). Negativo: not to.", q:`
+“Wait here.” → She told me ___ here.|to wait|wait,waiting,that I wait|tell someone to + verb.|Me dijo que esperara = told me to wait.
+“Please call me back.” → He asked me ___ him back.|to call|call,calling,for call|ask someone to + verb.|Me pidió que lo llamara = asked me to call.
+“Don't be late.” → My boss told me ___ late.|not to be|to not be late,don't be,not be|not to + verb.|Me dijo que no llegara tarde = not to be late.
+“Can you close the window?” → She asked me ___ the window.|to close|close,closing,that I close|ask someone to + verb.|Me pidió que cerrara = asked me to close.
+“Don't touch it!” → He told the kids ___ it.|not to touch|don't touch,to not touching,not touch|not to + verb.|Les dijo que no lo tocaran = not to touch.
+“Send me the report.” → My manager told me ___ him the report.|to send|send,sending,sent|tell someone to + verb.|Me dijo que le mandara = to send.
+“Please don't tell anyone.” → She asked me ___ anyone.|not to tell|don't tell,to not telling,not tell|not to + verb.|Me pidió que no le dijera a nadie = not to tell.
+“Speak more slowly, please.” → I asked him ___ more slowly.|to speak|speak,speaking,that speak|ask someone to + verb.|Le pedí que hablara más lento = to speak.
+“Turn off your cameras.” → The teacher told us ___ off our cameras.|to turn|turn,turning,turned|tell someone to + verb.|Nos dijo que apagáramos = to turn off.
+“Don't worry.” → She told me ___.|not to worry|don't worry,to not worrying,not worry|not to + verb.|Me dijo que no me preocupara = not to worry.
+`},
+ {n:6, t:"Real life mix", sub:"tomorrow → the next day · here → there · messages from work", why:"Time and place words change when you report later: today → that day, tomorrow → the next day, yesterday → the day before, here → there, this → that. And the verb moves one step back.", es:"today → that day, tomorrow → the next day, yesterday → the day before, here → there.", q:`
+“I'll see you tomorrow.” → He said he would see me the ___ day.|next/following|after,tomorrow,other|tomorrow → the next day.|al día siguiente = the next day.
+“I called you yesterday.” → She said she had called me the day ___.|before|after,ago,yesterday|yesterday → the day before.|el día anterior = the day before.
+“I'm busy today.” → He said he was busy ___ day.|that|this,today,the|today → that day.|ese día = that day.
+“Meet me here.” → She told me to meet her ___.|there|where,this,their|here → there.|Me dijo que nos juntáramos ahí = there.
+“The client wants a discount.” → My boss said the client ___ a discount.|wanted/~wants|want,was want,wanting|wants → wanted.|Dijo que el cliente quería = wanted.
+“Are you coming tonight?” → They asked me if I ___ coming that night.|was|am I,were,did|Normal order + back-shift: if I was coming.|Me preguntaron si iba = if I was coming.
+“I'll finish it this week.” → He promised he would finish it ___ week.|that|the,those,these|this week → that week.|esa semana = that week.
+“Don't forget your passport.” → My mom told me ___ my passport.|not to forget|don't forget,to not forgetting,not forget|not to + verb.|Me dijo que no olvidara = not to forget.
+“Where did you buy it?” → She asked me where I ___ it.|had bought/'d bought/~bought|did buy,have bought,had buy|Normal order + past perfect.|Me preguntó dónde lo había comprado = where I had bought it.
+“I can't hear you.” → He said he ___ hear me.|couldn't/could not/~can't|can not to,didn't can,wasn't can|can't → couldn't.|Dijo que no me escuchaba = couldn't hear me.
+`},
+ {n:7, adv:true, t:"Advanced: suggest, promise, apologize…", sub:"She suggested going · He promised to call · I apologized for being late", why:"Reporting verbs give the meaning in one word: suggest + -ing (She suggested going out), promise / agree / refuse + to (He promised to call), apologize for + -ing, admit + -ing, deny + -ing, warn someone not to.", es:"suggest + -ing · promise / agree / refuse + to · apologize for + -ing · admit / deny + -ing · warn someone not to.", q:`
+“Let's go to the beach.” → She suggested ___ to the beach.|going/~that we go/~that we went|to go,go,we go|suggest + -ing.|Sugirió ir a la playa = suggested going.
+“I'll call you, I promise.” → He promised ___ me.|to call|calling,call,that call|promise + to.|Prometió llamarme = promised to call.
+“Sorry I'm late.” → She apologized for ___ late.|being|to be,be,was|apologize for + -ing.|Se disculpó por llegar tarde = for being late.
+“Yes, I broke the vase.” → He admitted ___ the vase.|breaking/having broken/~that he had broken|to break,break,broke|admit + -ing.|Admitió haber roto = admitted breaking.
+“No, I didn't take the money!” → She denied ___ the money.|taking/having taken/~that she had taken|to take,take,took|deny + -ing.|Negó haber tomado = denied taking.
+“I won't do it.” → He refused ___ it.|to do|doing,do,that do|refuse + to.|Se negó a hacerlo = refused to do it.
+“Don't swim there, it's dangerous.” → The guide warned us ___ there.|not to swim|to not swimming,don't swim,not swimming|warn someone not to + verb.|Nos advirtió que no nadáramos = warned us not to swim.
+“OK, I'll help you.” → She agreed ___ me.|to help|helping,help,that help|agree + to.|Aceptó ayudarme = agreed to help.
+“You should see a doctor.” → My friend advised me ___ a doctor.|to see|seeing,see,that see|advise someone to + verb.|Me aconsejó ir al médico = advised me to see.
+“Congratulations on your new job!” → They congratulated me ___ my new job.|on|with,about,to|congratulate someone on something.|Me felicitaron por = congratulated me on.
+`}
+];
+REP_STAGES.forEach(st=>{
+  st.items=st.q.trim().split("\n").filter(l=>l.trim()).map((l,i)=>{ const p=l.split("|").map(x=>x.trim()); return {id:"rep"+st.n+"-"+i, st:st.n, q:p[0], a:p[1].split("/").map(x=>x.trim()), o:(p[2]||"").split(",").map(x=>x.trim()).filter(Boolean), why:p[3]||st.why, es:p[4]||st.es}; });
+  delete st.q;
+});
+const REP_TEST=`
+She ___ me she was busy.|told|tell + person.
+He ___ that he was tired.|said|say, no person.
+“I'm hungry.” → She said she ___ hungry.|was/is|am → was.
+“I'll help you.” → He said he ___ help me.|would/will|will → would.
+“I saw it.” → She said she ___ it.|had seen/'d seen/saw|saw → had seen.
+“Where do you work?” → He asked me where I ___.|worked/work|Normal order, no do.
+“Are you tired?” → She asked ___ I was tired.|if/whether|Yes / no question → if.
+“Sit down.” → The teacher told us ___ down.|to sit|tell someone to + verb.
+“Don't call me.” → He asked me ___ him.|not to call|not to + verb.
+“Let's eat out.” → She suggested ___ out.|eating|suggest + -ing.
+`.trim().split("\n").map((l,i)=>{ const p=l.split("|").map(x=>x.trim()); return {id:"rept-"+i, st:0, q:p[0], a:p[1].split("/").map(x=>x.trim()), o:[], why:p[2], es:""}; });
 
 /* ---------- Practice home page, grammar modules, My mistakes, weekly goal ---------- */
 (function(){
@@ -5541,6 +5859,9 @@ She was happy because she ___ the job. (get)|had got/had gotten/'d got/'d gotten
     cmp:{id:"cmp",name:"Comparatives and superlatives",lname:"comparatives and superlatives",the:"",stages:CMP_STAGES,test:CMP_TEST,toy:"📏 Ruler",toyName:"Ruler",ico:"📏"},
     qty:{id:"qty",name:"Some, any, much, many",lname:"some, any, much, many",the:"",stages:QTY_STAGES,test:QTY_TEST,toy:"🫙 Cookie jar",toyName:"Cookie jar",ico:"🫙"},
     pf:{id:"pf",name:"Past perfect and telling stories",lname:"past perfect and telling stories",the:"",stages:PF_STAGES,test:PF_TEST,toy:"📜 Old scroll",toyName:"Old scroll",ico:"📜"},
+    pas:{id:"pas",name:"The passive",lname:"the passive",the:"",stages:PAS_STAGES,test:PAS_TEST,toy:"🔨 Little hammer",toyName:"Little hammer",ico:"🏗️"},
+    rel:{id:"rel",name:"Relative clauses",lname:"relative clauses",the:"",stages:REL_STAGES,test:REL_TEST,toy:"🧶 Ball of yarn",toyName:"Ball of yarn",ico:"🔗"},
+    rep:{id:"rep",name:"Reported speech",lname:"reported speech",the:"",stages:REP_STAGES,test:REP_TEST,toy:"☎️ Old telephone",toyName:"Old telephone",ico:"💬"},
     prep:{id:"prep",name:"Prepositions",lname:"prepositions",the:"",stages:PREP_STAGES,test:PREP_TEST,toy:"🧳 Travel suitcase",toyName:"Travel suitcase",ico:"📍"},
     cw:{id:"cw",name:"Confused words",lname:"confused words",the:"",stages:CW_STAGES,test:CW_TEST,toy:"🪞 Hand mirror",toyName:"Hand mirror",ico:"⚖️"},
     ed:{id:"ed",name:"-ed endings",lname:"-ed endings",stages:ED_STAGES,test:ED_TEST,toy:"🔔 Little bell",toyName:"Little bell",ico:"🔊"},
@@ -7476,6 +7797,12 @@ document.addEventListener("click",e=>{ if(e.target.closest("[data-welcome]")) op
 /* ---------------- what's new (changelog) ---------------- */
 // Add new entries at the TOP. The popup shows the newest entry once to returning students.
 const CHANGELOG=[
+  {id:"2026-1220-v31", big:true, date:"December 20, 2026", title:"Hibi 3.1: 3 more grammar modules", items:[
+    ["🏗️","The passive","<i>English is spoken here</i>, <i>it was built in 1920</i>, <i>it will be fixed</i>, and when to use it.","quiz"],
+    ["🔗","Relative clauses","<b>who, which, that, where, whose</b>: <i>the friend who lives in Canada</i>, <i>the café where we met</i>.","quiz"],
+    ["💬","Reported speech","<i>She said she was tired</i>, <i>he asked where I lived</i>, <i>she told me to wait</i>.","quiz"],
+    ["🧸","New toys","Each one has a toy for your study buddy, and a second one for its ⭐ Advanced stage.",""]
+  ]},
   {id:"2026-1220-review", date:"December 20, 2026", title:"Tell other people how it's going", items:[
     ["⭐","Write a review","After a couple of weeks, My coaching and the Club page ask you for a short review: three quick questions and up to two badges. Noa reads every review before it goes on hibi.cl, and you choose the name it shows.",""]
   ]},

@@ -302,6 +302,9 @@ frog:{name:"Kero",species:"Frog",sub:"ribbit-ready",
     { id: "jar", name: "Cookie jar", ico: "🫙", slot: "toy", m: "qty", mt: "Some, any, much, many" },
     { id: "scroll", name: "Old scroll", ico: "📜", slot: "toy", m: "pf", mt: "Past perfect and telling stories" },
     { id: "skates", name: "Roller skates", ico: "🛼", slot: "toy", m: "prc", mt: "Present continuous" },
+    { id: "hammer", name: "Little hammer", ico: "🔨", slot: "toy", m: "pas", mt: "The passive" },
+    { id: "yarn", name: "Ball of yarn", ico: "🧶", slot: "toy", m: "rel", mt: "Relative clauses" },
+    { id: "oldphone", name: "Old telephone", ico: "☎️", slot: "toy", m: "rep", mt: "Reported speech" },
     /* Practice → Pronunciation → Sound natural: every card in a part learned (Dec 19 2026) */
     { id: "mic", name: "Microphone", ico: "🎤", slot: "toy", nt: 0, mt: "Part 1 of Sound natural (Everyday shortcuts)" },
     { id: "radio", name: "Retro radio", ico: "📻", slot: "toy", nt: 1, mt: "Part 2 of Sound natural (Sound smooth)" },
@@ -332,6 +335,9 @@ frog:{name:"Kero",species:"Frog",sub:"ribbit-ready",
     { id: "abacus", name: "Abacus", ico: "🧮", slot: "toy", ma: "qty", mt: "Some, any, much, many" },
     { id: "paper", name: "Old newspaper", ico: "🗞️", slot: "toy", ma: "pf", mt: "Past perfect and telling stories" },
     { id: "clapper", name: "Clapperboard", ico: "🎬", slot: "toy", ma: "prc", mt: "Present continuous" },
+    { id: "toolbox", name: "Toolbox", ico: "🧰", slot: "toy", ma: "pas", mt: "The passive" },
+    { id: "knot", name: "Sailor's knot", ico: "🪢", slot: "toy", ma: "rel", mt: "Relative clauses" },
+    { id: "mailbox", name: "Mailbox", ico: "📮", slot: "toy", ma: "rep", mt: "Reported speech" },
     /* duels (any Hibi member): fighting gear */
     { id: "dbanner", name: "Duel banner", ico: "🚩", slot: "toy", dp: 1 },
     { id: "sword", name: "Wooden sword", ico: "🗡️", slot: "toy", dw: 1 },
@@ -546,6 +552,12 @@ frog:{name:"Kero",species:"Frog",sub:"ribbit-ready",
       paper: [36, 24, ["wwwww", "wkkkw", "wwwww", "wkwkw", "wwwww"], { w: "#E4E0D6", k: "#55524A" }],
       skates: [8, 24, ["r....r", "rr..rr", "kk..kk"], { r: "#E85D9C", k: "#2E2E3A" }],
       clapper: [26, 6, ["kwkwk", "kkkkk", "wwwww", "wkkkw", "wwwww"], { k: "#2E2E3A", w: "#F4F1EA" }],
+      hammer: [12, 18, ["ggggg", "ggggg", "..k..", "..k..", "..k..", "..k.."], { g: "#8A94A6", k: "#A0703C" }],
+      yarn: [34, 22, [".rrr.", "rwrrr", "rrwrr", "rrrwr", ".rrr.", "....r"], { r: "#E85D9C", w: "#F7A8CF" }],
+      oldphone: [4, 20, [".kkkkk.", "kk...kk", ".rrrrr.", "rrwwwrr", "rrwkwrr", "rrrrrrr"], { k: "#2E2E3A", r: "#D9534F", w: "#F4F1EA" }],
+      toolbox: [24, 22, ["..kk..", ".k..k.", "rrrrrr", "rryyrr", "rrrrrr"], { k: "#5A4632", r: "#D9534F", y: "#F5C842" }],
+      knot: [40, 12, [".www.", "w...w", "w.www", ".ww.w", "..www"], { w: "#C9A26B" }],
+      mailbox: [44, 18, [".rrrr", "rrrrr", "rwwwr", "rrrrr", "..k..", "..k..", "..k.."], { r: "#D9534F", w: "#F4F1EA", k: "#5A4632" }],
       suitcase: [30, 20, [".kk.", "rrrr", "ryrr", "rrrr", "k..k"], { r: "#C25A3A", y: "#F5C842", k: "#5A4632" }],
       mirror: [6, 12, [".yy.", "ycwy", "ywcy", ".yy.", "..k.", "..k."], { y: "#C9A26B", c: "#CDEFFF", w: "#FFFFFF", k: "#5A4632" }],
       sailboat: [40, 14, ["..w..", "..ww.", "..www", "..k..", "bbbbb", ".bbb."], { w: "#FFFFFF", k: "#5A4632", b: "#3B6FD9" }],
@@ -958,7 +970,7 @@ html.cs-calm .bd-z{animation:none;opacity:.8}
     return pick(opts)();
   }
   /* ---------- greetings: different every visit and a bit smart (welcome back, club days, Noa's recommendation, weekly goal…) ---------- */
-  const MODN = { prep: "Prepositions", cw: "Confused words", prc: "Present continuous", mod: "Modal verbs", cmp: "Comparatives and superlatives", qty: "Some, any, much, many", pf: "Past perfect and telling stories", ps: "Past simple", pp: "Present perfect", prs: "Present simple", ing: "Verb + -ing", th: "There is / there are", cou: "Could vs was able to", iq: "Indirect questions", fut: "Talking about the future", pcc: "Past continuous vs present perfect continuous", get: "The verb get", wo: "Word order and object pronouns", ed: "-ed endings", int: "Job interviews", sa: "Short answers", art: "Articles: a, an, the", cond: "Conditionals", pspp: "Past simple vs present perfect" };
+  const MODN = { prep: "Prepositions", cw: "Confused words", prc: "Present continuous", mod: "Modal verbs", cmp: "Comparatives and superlatives", qty: "Some, any, much, many", pf: "Past perfect and telling stories", pas: "The passive", rel: "Relative clauses", rep: "Reported speech", ps: "Past simple", pp: "Present perfect", prs: "Present simple", ing: "Verb + -ing", th: "There is / there are", cou: "Could vs was able to", iq: "Indirect questions", fut: "Talking about the future", pcc: "Past continuous vs present perfect continuous", get: "The verb get", wo: "Word order and object pronouns", ed: "-ed endings", int: "Job interviews", sa: "Short answers", art: "Articles: a, an, the", cond: "Conditionals", pspp: "Past simple vs present perfect" };
   const lsj = k => { try { return JSON.parse(localStorage.getItem(k) || "null"); } catch (e) { return null; } };
   function greetLine(gapDays) {
     const fn = friendName(), N = fn ? " " + esc(fn) : "", pick = a => a[Math.floor(Math.random() * a.length)];

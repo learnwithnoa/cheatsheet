@@ -1149,4 +1149,106 @@ pf: {
       ex: [["I wish I had known.", "Ojalá hubiera sabido."]] }
   ]
 }
+
+,
+pas: {
+  name: { en: "The passive", es: "La voz pasiva" },
+  basics: [
+    { h: { en: "What it is", es: "Qué es" },
+      p: { en: "The passive is <b>be + past participle</b>. Use it when the action or the thing matters more than who did it: <i>English is spoken here</i>, <i>My phone was stolen</i>. Add <b>by</b> only if who did it is important.", es: "La pasiva es <b>be + participio</b>. Se usa cuando importa más la acción o la cosa que quién lo hizo: <i>English is spoken here</i> (se habla inglés), <i>My phone was stolen</i> (me robaron el teléfono). Usa <b>by</b> solo si importa quién." } },
+    { h: { en: "1. Present: is / are + participle", es: "1. Presente: is / are + participio" }, stage: 1, key: true,
+      ex: [["Coffee is grown in Colombia.", "El café se cultiva en Colombia."], ["The classes are recorded.", "Las clases se graban."]] },
+    { h: { en: "2. Past: was / were + participle", es: "2. Pasado: was / were + participio" }, stage: 2, key: true,
+      ex: [["This house was built in 1920.", "Esta casa fue construida en 1920."], ["We were told to wait.", "Nos dijeron que esperáramos."]] },
+    { h: { en: "3. Active or passive?", es: "3. ¿Activa o pasiva?" }, stage: 3, key: true,
+      ex: [["Noa teaches the class. (active)", "Noa da la clase."], ["The class is taught by Noa. (passive)", "La clase la da Noa."]] },
+    { h: { en: "5. Every tense works", es: "5. Funciona en todos los tiempos" }, stage: 5, key: true,
+      ex: [["It has been sold. It will be fixed. It can be done. It's being repaired.", "Ya se vendió. Se va a arreglar. Se puede hacer. Lo están reparando."]] },
+    { h: { en: "Common mistakes", es: "Errores comunes" },
+      mis: [
+        ["English is speak here.", "English is spoken here.", { en: "be + participle (spoken).", es: "be + participio (spoken)." }],
+        ["I born in Santiago.", "I was born in Santiago.", { en: "be born is always passive.", es: "nacer = be born (siempre pasiva)." }],
+        ["The meeting was cancel.", "The meeting was cancelled.", { en: "Don't forget the -ed.", es: "No olvides el -ed." }]
+      ] },
+    { h: { en: "Quick check", es: "Prueba rápida" }, quiz: [
+        ["Spanish ___ in Chile. (speak)", "is spoken", { en: "is + participle.", es: "is + participio." }],
+        ["My bike ___ last night. (steal)", "was stolen", { en: "was + participle.", es: "was + participio." }],
+        ["It was painted ___ Frida Kahlo.", "by", { en: "by + who did it.", es: "by = por." }]
+      ] }
+  ],
+  adv: [
+    { h: { en: "It is said that…", es: "Se dice que…" },
+      ex: [["It is said that the house is haunted.", "Se dice que la casa está embrujada."]] },
+    { h: { en: "Have something done", es: "Mandar a hacer algo" },
+      ex: [["I had my hair cut.", "Me corté el pelo (en la peluquería)."]] }
+  ]
+}
+
+,
+rel: {
+  name: { en: "Relative clauses", es: "Oraciones relativas" },
+  basics: [
+    { h: { en: "What they are", es: "Qué son" },
+      p: { en: "Relative clauses join two ideas and say <b>which person, thing or place</b> you mean: <i>I have a friend <b>who</b> lives in Canada</i>. In Spanish it's almost always <i>que</i>; in English it depends on what you're talking about.", es: "Las oraciones relativas unen dos ideas y dicen <b>qué persona, cosa o lugar</b>: <i>I have a friend <b>who</b> lives in Canada</i>. En español casi siempre es <i>que</i>; en inglés depende de qué hablas." } },
+    { h: { en: "1. who (people) · which (things)", es: "1. who (personas) · which (cosas)" }, stage: 1, key: true,
+      ex: [["The woman who called you is my boss.", "La mujer que te llamó es mi jefa."], ["The bus which goes downtown.", "El bus que va al centro."]] },
+    { h: { en: "2. that (people or things)", es: "2. that (personas o cosas)" }, stage: 2, key: true,
+      ex: [["The movie that we saw. The people that work here.", "La película que vimos. La gente que trabaja aquí."]] },
+    { h: { en: "3. where · when · whose", es: "3. where · when · whose" }, stage: 3, key: true,
+      ex: [["The café where we met. The day when I arrived. A friend whose dad is a pilot.", "El café donde nos conocimos. El día en que llegué. Un amigo cuyo papá es piloto."]] },
+    { h: { en: "4. Commas = extra information", es: "4. Comas = información extra" }, stage: 4, key: true,
+      ex: [["My mother, who is a teacher, speaks four languages.", "Con comas: who o which, nunca that."]] },
+    { h: { en: "Common mistakes", es: "Errores comunes" },
+      mis: [
+        ["The man which called you.", "The man who called you.", { en: "People → who.", es: "Personas → who." }],
+        ["The house where I grew up in.", "The house where I grew up. / The house I grew up in.", { en: "where already includes “in”.", es: "where ya incluye el “in”." }],
+        ["Santiago, that is the capital, …", "Santiago, which is the capital, …", { en: "With commas → which, never that.", es: "Con comas → which, nunca that." }]
+      ] },
+    { h: { en: "Quick check", es: "Prueba rápida" }, quiz: [
+        ["The friend ___ helped me is from Peru.", "who", { en: "A person → who / that.", es: "Persona → who / that." }],
+        ["That's the restaurant ___ we met.", "where", { en: "A place → where.", es: "Lugar → where." }],
+        ["I know a guy ___ sister is a pilot.", "whose", { en: "Possession → whose.", es: "Posesión → whose." }]
+      ] }
+  ],
+  adv: [
+    { h: { en: "whom (formal)", es: "whom (formal)" },
+      ex: [["To whom it may concern. The man with whom I spoke.", "A quien corresponda. El hombre con quien hablé."]] },
+    { h: { en: "what = the thing that", es: "what = lo que" },
+      ex: [["What I need is a holiday.", "Lo que necesito son vacaciones."]] }
+  ]
+}
+
+,
+rep: {
+  name: { en: "Reported speech", es: "Estilo indirecto" },
+  basics: [
+    { h: { en: "What it is", es: "Qué es" },
+      p: { en: "Reported speech is telling someone what another person said: <i>“I'm tired.” → She said she <b>was</b> tired</i>. The verb usually moves one step back in time, and the pronouns change.", es: "El estilo indirecto es contar lo que otra persona dijo: <i>“I'm tired.” → She said she <b>was</b> tired</i> (dijo que estaba cansada). El verbo suele retroceder un paso y cambian los pronombres." } },
+    { h: { en: "1. say and tell", es: "1. say y tell" }, stage: 1, key: true,
+      ex: [["She said (that) she was tired. She told me (that) she was tired.", "say sin persona · tell + persona."]] },
+    { h: { en: "2–3. One step back", es: "2–3. Un paso atrás" }, stage: 2, key: true,
+      ex: [["is → was · like → liked · will → would · can → could · saw → had seen", "El verbo retrocede un paso."]] },
+    { h: { en: "4. Reported questions", es: "4. Preguntas reportadas" }, stage: 4, key: true,
+      ex: [["“Where do you live?” → She asked where I lived.", "Orden normal, sin do / did."], ["“Are you OK?” → He asked if I was OK.", "Sí / no → if."]] },
+    { h: { en: "5. Asking and telling people to do things", es: "5. Pedir y ordenar" }, stage: 5, key: true,
+      ex: [["She told me to wait. He asked me not to call.", "Me dijo que esperara. Me pidió que no llamara."]] },
+    { h: { en: "Common mistakes", es: "Errores comunes" },
+      mis: [
+        ["She said me that…", "She told me that… / She said that…", { en: "tell + person; say without a person.", es: "tell + persona; say sin persona." }],
+        ["He asked me where did I live.", "He asked me where I lived.", { en: "Normal word order, no did.", es: "Orden normal, sin did." }],
+        ["She told me that I wait.", "She told me to wait.", { en: "tell someone to + verb.", es: "tell + persona + to + verbo." }]
+      ] },
+    { h: { en: "Quick check", es: "Prueba rápida" }, quiz: [
+        ["She ___ me she was busy.", "told", { en: "tell + person.", es: "tell + persona." }],
+        ["“I'll help.” → He said he ___ help.", "would", { en: "will → would.", es: "will → would." }],
+        ["“Sit down.” → She told us ___ down.", "to sit", { en: "tell someone to + verb.", es: "tell + persona + to + verbo." }]
+      ] }
+  ],
+  adv: [
+    { h: { en: "suggest + -ing", es: "suggest + -ing" },
+      ex: [["She suggested going to the beach.", "Sugirió ir a la playa."]] },
+    { h: { en: "promise / agree / refuse + to", es: "promise / agree / refuse + to" },
+      ex: [["He promised to call. She refused to pay.", "Prometió llamar. Se negó a pagar."]] }
+  ]
+}
 });
