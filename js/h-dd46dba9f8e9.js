@@ -7858,16 +7858,14 @@ document.addEventListener("click",e=>{ if(e.target.closest("[data-welcome]")) op
 /* ---------------- what's new (changelog) ---------------- */
 // Add new entries at the TOP. The popup shows the newest entry once to returning students.
 const CHANGELOG=[
-<<<<<<<< HEAD:js/h-5ca6b5d083ff.js
-  {id:"2026-1221-tidy", date:"December 21, 2026", title:"Tidying up", items:[
-    ["🧹","Fewer boxes","The one-line “In short” boxes and their switch in Settings are gone. They still show in Spanish if you use beginner mode.",""],
-    ["🎵","Music icon","When music plays, its little bars now use three shades of your pop color.",""]
-========
   {id:"2026-1221-flash", date:"December 21, 2026", title:"Flashcards, a few minutes a day", items:[
     ["🗂️","A daily session","Flashcards now start with <b>Today</b>: the cards due today plus up to 10 new words, with a bar that shows how much is left. When it's empty, you're done for the day.","quiz/my-words/flashcards"],
     ["🎚️","Four answers","After <b>Show answer</b>, tell Hibi how well you knew it: <b>Missed</b>, <b>Hard</b>, <b>Got it</b> or <b>Easy</b>. Easy words wait longer, hard ones come back sooner.","quiz/my-words/flashcards"],
     ["🔊","Hear it, switch it","Tap 🔊 to hear the English word, and tap <b>English → Español ⇄</b> to practice the other way. On a computer, Space flips and 1–4 answer.",""]
->>>>>>>> 866986b (Flashcards: a daily session (due + 10 new a day), Show answer, four answers (Missed/Hard/Got it/Easy), ⇄ direction tag, 🔊 on the English side, ⋯ menu for reset, ? help, keyboard keys):js/h-71be89ba45a8.js
+  ]},
+  {id:"2026-1221-tidy", date:"December 21, 2026", title:"Tidying up", items:[
+    ["🧹","Fewer boxes","The one-line “In short” boxes and their switch in Settings are gone. They still show in Spanish if you use beginner mode.",""],
+    ["🎵","Music icon","When music plays, its little bars now use three shades of your pop color.",""]
   ]},
   {id:"2026-1221-snow", date:"December 21, 2026", title:"Let it snow", items:[
     ["❄️","Snow on Hibi","Until January 6, a little snow falls over Hibi. Don't want it? Turn it off with <b>❄ Snow</b> at the bottom of any page. It stays off if your device asks for less motion or you use Simple mode.",""]

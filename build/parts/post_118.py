@@ -926,14 +926,16 @@ if 'id:"2026-1221-snow"' not in s:
 ''',1)
     open(p,"w",encoding="utf-8").write(s)
 
-<<<<<<< HEAD
 # Dec 21: "In short" boxes retired (quiet: no pop-up); music bars follow the pop color
 s=open(p,encoding="utf-8").read()
 if 'id:"2026-1221-tidy"' not in s:
     s=s.replace(a,a+'''  {id:"2026-1221-tidy", date:"December 21, 2026", title:"Tidying up", items:[
     ["🧹","Fewer boxes","The one-line “In short” boxes and their switch in Settings are gone. They still show in Spanish if you use beginner mode.",""],
     ["🎵","Music icon","When music plays, its little bars now use three shades of your pop color.",""]
-=======
+  ]},
+''',1)
+    open(p,"w",encoding="utf-8").write(s)
+
 # Dec 21: flashcards redesign (quiet: no pop-up)
 s=open(p,encoding="utf-8").read()
 if 'id:"2026-1221-flash"' not in s:
@@ -941,7 +943,6 @@ if 'id:"2026-1221-flash"' not in s:
     ["🗂️","A daily session","Flashcards now start with <b>Today</b>: the cards due today plus up to 10 new words, with a bar that shows how much is left. When it's empty, you're done for the day.","quiz/my-words/flashcards"],
     ["🎚️","Four answers","After <b>Show answer</b>, tell Hibi how well you knew it: <b>Missed</b>, <b>Hard</b>, <b>Got it</b> or <b>Easy</b>. Easy words wait longer, hard ones come back sooner.","quiz/my-words/flashcards"],
     ["🔊","Hear it, switch it","Tap 🔊 to hear the English word, and tap <b>English → Español ⇄</b> to practice the other way. On a computer, Space flips and 1–4 answer.",""]
->>>>>>> 866986b (Flashcards: a daily session (due + 10 new a day), Show answer, four answers (Missed/Hard/Got it/Easy), ⇄ direction tag, 🔊 on the English side, ⋯ menu for reset, ? help, keyboard keys)
   ]},
 ''',1)
     open(p,"w",encoding="utf-8").write(s)
