@@ -14,7 +14,7 @@
     "html.emb,html.emb body{background:transparent!important;min-height:0!important;height:auto!important;overflow:hidden!important}",
     "html.emb header{position:fixed;top:6px;right:10px;left:auto;background:none!important;border:0!important;box-shadow:none!important;z-index:60;pointer-events:none}",
     "html.emb header .top>*:not(#saving){display:none!important}",
-    "html.emb main{max-width:none!important;margin:0!important;padding:0 0 32px!important}",
+    "html.emb main{max-width:none!important;margin:0!important;padding:0 0 2px!important}",   /* Dec 21 2026 (Noa): the space before Home's footer is Home's own, the same as every other page */
     "html.emb #vMain>h1{display:none!important}",
     "html.emb .dh{align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}",
     "html.emb footer,html.emb .site-foot,html.emb .foot{display:none!important}",
@@ -40,7 +40,8 @@
   P.addEventListener("scroll", vis, { passive: true }); P.addEventListener("resize", vis); vis();
   /* tell Home how tall the page is, so the frame grows with it (one scrollbar: Home's) */
   let lastH = 0;
-  function report() { const m = document.querySelector("main"); const h = Math.ceil(Math.max(m ? m.getBoundingClientRect().bottom + 8 : 0, 400));
+  function report() { const m = document.querySelector("main"); const kids = m ? [...m.children].filter(e => e.getClientRects().length && getComputedStyle(e).position !== "fixed") : [];   /* the last visible block's own bottom, not its margin */
+    const bot = kids.length ? Math.max(...kids.map(e => e.getBoundingClientRect().bottom)) : (m ? m.getBoundingClientRect().bottom : 0); const h = Math.ceil(Math.max(bot + 2, 240));
     if (Math.abs(h - lastH) < 2) return; lastH = h; try { P.postMessage({ embH: h, emb: ID }, location.origin); } catch (e) {} vis(); }
   const go = () => { try { new ResizeObserver(report).observe(document.body); } catch (e) {} new MutationObserver(() => requestAnimationFrame(report)).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["hidden", "open", "class"] }); report(); };
   if (document.body) go(); else document.addEventListener("DOMContentLoaded", go);
