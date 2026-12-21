@@ -7476,6 +7476,9 @@ document.addEventListener("click",e=>{ if(e.target.closest("[data-welcome]")) op
 /* ---------------- what's new (changelog) ---------------- */
 // Add new entries at the TOP. The popup shows the newest entry once to returning students.
 const CHANGELOG=[
+  {id:"2026-1220-review", date:"December 20, 2026", title:"Tell other people how it's going", items:[
+    ["⭐","Write a review","After a couple of weeks, My coaching and the Club page ask you for a short review: three quick questions and up to two badges. Noa reads every review before it goes on hibi.cl, and you choose the name it shows.",""]
+  ]},
   {id:"2026-1220-cefr", big:true, date:"December 20, 2026", title:"🎬 5 new grammar modules", items:[
     ["🎬","Present continuous","<i>I'm working</i>, <i>are you coming?</i>, and when to use it instead of the present simple. In Practice → Grammar → Verb tenses.","quiz"],
     ["🚦","Modal verbs","<b>can, have to, must, should, might</b> and polite requests like <i>Could you…?</i>","quiz"],

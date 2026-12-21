@@ -229,6 +229,8 @@ footer{margin:40px 0 0;padding-top:14px;border-top:1px solid var(--rule);font:40
     <div class="f">
       <div class="fld"><label for="name">Nombre y apellido</label><input type="text" id="name" autocomplete="name" required></div>
       <div class="fld"><label for="email">Email</label><p class="hint">Acá te llega tu acceso a Hibi y el link de Zoom.</p><input type="email" id="email" autocomplete="email" inputmode="email" required></div>
+      <div class="fld"><label for="rut">RUT</label><p class="hint">Para tu boleta de honorarios.</p><input type="text" id="rut" autocomplete="off" inputmode="text" placeholder="12.345.678-9" required></div>
+      <div class="fld"><label for="addr">Dirección y comuna</label><p class="hint">También para la boleta.</p><input type="text" id="addr" autocomplete="street-address" placeholder="Calle 123, depto 4, Providencia" required></div>
       <div class="fld"><label for="ig">Tu usuario de Instagram</label><input type="text" id="ig" autocomplete="off" autocapitalize="none" placeholder="@"></div>
       <div class="fld"><span class="lbl" id="lvlL">Cuál crees que es tu nivel?</span>
         <div class="chips" role="radiogroup" aria-labelledby="lvlL">
@@ -327,12 +329,17 @@ async function shrink(f){ /* photos are made smaller (max 1600px JPEG) so they u
     const b=await new Promise(r=>c.toBlob(r,"image/jpeg",.85));if(b)return {blob:b,type:"image/jpeg"};}catch(e){}
   return {blob:f,type:t};}
 const b64=blob=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(",")[1]);r.onerror=no;r.readAsDataURL(blob)});
+/* Chilean RUT check (módulo 11), so a typo is caught before Noa makes the boleta */
+function rutOk(s){const c=String(s).replace(/[.\s-]/g,"").toUpperCase();if(!/^\d{7,8}[\dK]$/.test(c))return false;let sum=0,m=2;for(let i=c.length-2;i>=0;i--){sum+=(+c[i])*m;m=m===7?2:m+1}const d=11-sum%11;return c.slice(-1)===(d===11?"0":d===10?"K":String(d))}
 function oops(m,el){const e=$("err");e.textContent=m;e.style.display="block";if(el){el.focus({preventScroll:false});el.scrollIntoView({block:"center",behavior:"smooth"})}else e.scrollIntoView({block:"center"})}
 $("form").addEventListener("submit",async ev=>{
   ev.preventDefault();$("err").style.display="none";
   const name=$("name").value.trim(),email=$("email").value.trim(),paid=mpPay?"Mercado Pago":val("paid"),friendPays=!mpPay&&duoOn()&&$("friendPays").checked;
   if(!name)return oops("Falta tu nombre.",$("name"));
   if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))return oops("Revisa tu email, parece que le falta algo.",$("email"));
+  const rut=$("rut").value.trim(),addr=$("addr").value.trim();
+  if(!rutOk(rut))return oops("Revisa tu RUT (por ejemplo 12.345.678-9).",$("rut"));
+  if(addr.length<6)return oops("Falta tu dirección y comuna, para la boleta.",$("addr"));
   if(!paid)return oops("Elige cuánto transferiste.",document.querySelector('input[name="paid"]'));
   if(duoOn()&&!$("friend").value.trim())return oops("Escribe con quién te inscribes.",$("friend"));
   if(!mpPay&&!friendPays&&!picked)return oops("Sube el comprobante de la transferencia.",$("file"));
@@ -343,7 +350,7 @@ $("form").addEventListener("submit",async ev=>{
     let file=null;
     if(picked&&!friendPays&&!mpPay){const s=await shrink(picked);if(s.blob.size>5.5e6){btn.disabled=false;btn.textContent="Enviar inscripción";return oops("El archivo es muy grande. Prueba con un pantallazo.",$("file"))}
       file={type:s.type,data:await b64(s.blob)};}
-    const r=await fetch(API,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({course:"sinnervios-2027-01",name,email,ig:$("ig").value.trim(),level:val("level"),blocker:$("blocker").value.trim(),paid,friend:duoOn()?$("friend").value.trim():"",friendPays,accepted:true,file,mpPay,hp:$("hp").value})});
+    const r=await fetch(API,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({course:"sinnervios-2027-01",name,email,rut,addr,ig:$("ig").value.trim(),level:val("level"),blocker:$("blocker").value.trim(),paid,friend:duoOn()?$("friend").value.trim():"",friendPays,accepted:true,file,mpPay,hp:$("hp").value})});
     const j=await r.json().catch(()=>({}));
     if(!r.ok||!j.ok)throw new Error(j.error||r.status);
     try{sessionStorage.removeItem("sn-mp")}catch(e){}$("mpOk").style.display="none";$("form").style.display="none";const d=$("done");d.style.display="block";d.focus();d.scrollIntoView({block:"start",behavior:"smooth"});

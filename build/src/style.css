@@ -930,6 +930,26 @@ button.lp-scr:hover .lp-miki{transform:scale(1.06)}
 .lp-q blockquote{margin:0;font-size:16px;line-height:1.45;font-weight:600}
 .lp-q blockquote::before{content:"“";display:block;font:800 44px/.6 var(--display);color:var(--c);margin:10px 0 2px}
 .lp-story{margin:0;font-size:13.5px;line-height:1.45;color:var(--lp-muted)}
+/* Dec 20 2026 (Noa, option A): the reviews wall: two tabs, cards you swipe, badges instead of stars */
+.lp-rvtabs{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 12px}
+.lp-rvtabs button{font:700 13px var(--mono,monospace);min-height:44px;padding:0 16px;border:1.5px solid var(--lp-ink);background:transparent;color:var(--lp-ink);cursor:pointer;border-radius:0}
+.lp-rvtabs button[aria-pressed=true]{background:var(--lp-ink);color:var(--lp-bg)}
+.lp-rvrow{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(260px,320px);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 16px;margin:0 -16px;padding:6px 16px 16px;scrollbar-width:thin}
+.lp-rvrow:focus-visible,.lp-rvtabs button:focus-visible,.lp-rvnav button:focus-visible{outline:3px solid var(--pop,#F2D21B);outline-offset:2px}
+.lp-rvc{scroll-snap-align:start;background:var(--lp-glass);color:var(--lp-ink);border:1.5px solid var(--lp-ink);box-shadow:4px 5px 0 rgba(26,26,26,.16);padding:16px 16px 14px;display:flex;flex-direction:column;gap:10px}
+.lp-rvc p{margin:0;font-size:15.5px;line-height:1.5}
+.lp-rvb{display:flex;flex-wrap:wrap;gap:6px}
+.lp-rvst{display:inline-flex;align-items:center;gap:5px;font:700 11.5px var(--mono,monospace);padding:4px 8px;border:1.5px dashed var(--lp-ink);transform:rotate(-1.5deg);background:#FBF3C4;color:#1A1A1A}
+.lp-rvst:nth-child(2){transform:rotate(1deg)}
+.lp-rvw{display:flex;align-items:center;gap:10px;margin-top:auto}
+.lp-rva{flex:none;width:40px;height:40px;display:grid;place-items:center;overflow:hidden;font:700 16px var(--mono,monospace);border:1.5px solid var(--lp-ink);background:var(--c,#F2D21B);color:#1A1A1A}
+.lp-rva img{width:100%;height:100%;object-fit:cover;display:block}
+.lp-rvw b{display:block;font-size:15px;line-height:1.2}.lp-rvw small{display:block;font:400 11.5px var(--mono,monospace);color:var(--lp-muted)}
+.lp-rvnav{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.lp-rvnav button{width:44px;height:44px;border:1.5px solid var(--lp-ink);background:var(--lp-glass);color:var(--lp-ink);font:700 18px var(--mono,monospace);cursor:pointer;border-radius:0}
+.lp-rvcnt{font:700 13px var(--mono,monospace);margin-left:auto;color:var(--lp-ink)}
+.lp-rvwait{font:400 13px var(--mono,monospace);color:var(--lp-muted);padding:20px 0}
+@media (prefers-reduced-motion:reduce){.lp-rvrow{scroll-behavior:auto}}
 .lp-q blockquote{font-size:15px}
 .lp-faq p b{color:var(--lp-ink)}
 .lp-faq{border-radius:16px;padding:0 14px;margin-top:8px}

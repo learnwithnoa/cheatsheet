@@ -106,6 +106,11 @@ Noa (he/him, spelled "Noa") is an English coach in Chile. He isn't a developer: 
   Master copy = Noa's t-hubmeta.snCourse {name, zoom, time, clubWeeks, classes[{n,date,title,topic,rec,recap}], members[{email,name,uid}], notes{uid:[{date,text}]}}; each student gets users/{uid}/data/sn-view (course + classes + ONLY their own notes; firestore.rules lets the helper write it).
   Everything goes through hubsync: `course`, `course-add '<email>'`, `course-set '{"zoom":…}'`, `course-class N '{"rec","recap"}'`, `course-note '<email>' '<text>'`, `course-sync` (run it after a student signs in for the first time, so their page appears). The page shows to course students and to Noa (with "Who's in" + all notes).
   Sin Nervios card payments: hibi.cl/sinnervios "o con tarjeta" → pay helper /api/course-mp makes a Mercado Pago Checkout Pro link (COURSE_MP in worker.js: $78.000 preventa until Dec 28 23:59, $88.500, $156.000 dúo); the form then sends mpPay (payment_id), checked with MP before it's accepted.
+- Reviews (Noa, Dec 20 2026, option A): one wall with two tabs (Coaching 1:1 / the club), swipe cards, up to 2 badges instead of stars (order 💪 seg, 😌 nerv, 🗣️ flu, 🎯 meta, 😂 fun, 👍 rec: "Lo recomiendo" never first).
+  On the landing (012 rvLoad/rvCards, CSS `.lp-rv*` in style.css) and on programas/ (follows the tab). Data: `reviews.json` (curated, students' own words, first name + initial, photos in img/lp/ + img/rv/; photo order: Skool, Hibi Google photo, else initials)
+  + the pay helper's public `/api/reviews` (approved Hibi reviews from users/{Noa}/data/t-reviews, shown first). Members write one on Hibi: `074-reviews.js` card on My coaching (1:1) / Club (members, window.__csClub) after 14 days,
+  Later = 2 weeks, No thanks = never (`ncs-rvask`); the review is their own `ncs-review`; ?review=1 or #review opens the form. Noa approves/edits/hides in Hibi members → ⭐ Reviews (members.html renderReviews).
+- Sin Nervios sign-up form asks RUT (checked with módulo 11) + dirección y comuna, required (Noa, Dec 20 2026, for his boleta de honorarios; the SII form needs the recipient's RUT). Only in Noa's email + courseSignups.
 - New-section spotlight (Dec 20 2026, 067-tour.js): when My coaching, the Club or Sin Nervios appears for someone who already did the welcome tour, its menu item lights up once ("New for you"); cs-navseen on the device. The tour's Club step has different words for members and non-members.
 - `pod/` — podcast MP3s; `.github/workflows/podcast-audio.yml` converts episodes queued in `pod/queue.txt`.
 
@@ -206,6 +211,8 @@ Pages updates about a minute after the push. End commit messages with the attrib
 - Update **What's new** (the `CHANGELOG` list, added in `build/parts/post_118.py`; newest first, short, plain English, member-facing)
   (club-only news: add `aud:"club"` to the entry, then only club members and trials see it, in the list and the pop-up; Noa, Nov 30 2026)
   and anything else on the site that describes the feature — especially the **"How this page works"** tour. Noa asks for this every time.
+- Version number (Noa, Dec 20 2026: "update it from time to time as Hibi evolves"): the footer's `v3.0` button in `build/src/page.html` (text + aria-label).
+  Small fixes: no change. A batch of new features / modules: next minor (3.0 → 3.1, 3.2…), with a What's new entry titled "Hibi 3.1: …". A big change (new look, the club moving, a new product): next major (4.0). Tell Noa when you bump it.
 - Check the design on a phone: spacing, text size, nothing cut off, works in light and dark mode.
 - Spanish on Hibi may use ¿ and ¡ (Noa's other Spanish copy never does).
 

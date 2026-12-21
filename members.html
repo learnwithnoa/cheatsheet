@@ -246,7 +246,7 @@ details[open]>summary::after{transform:rotate(180deg)}
 <script src="tbar.js?v=3" defer></script>
 <script>/* Tech Grunge redesign on this device (Noa's 🧪 switch on Home, cs-rd=1): same look here (rd-teacher.css) */
 try{if(!/[?&]rd=0(&|$)/.test(location.search)){var R=document.documentElement;R.classList.add("rd");var rt=localStorage.getItem("cs-rd-theme")||(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"night":"light");R.setAttribute("data-rdt",rt);var pp=localStorage.getItem("ncs-pop")||"";try{pp=JSON.parse(pp)}catch(e){}var PC={yellow:"#F2D21B",fuchsia:"#FF3EA5",lime:"#C6FF00",blue:"#7D96FF",orange:"#FF7A2F",mint:"#5CE0B0"};R.style.setProperty("--pop",PC[pp]||PC.yellow);
-document.write('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira:wght@300;400;500;600;700;800&display=swap"><link rel="stylesheet" href="rd-teacher.css?v=13">');
+document.write('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira:wght@300;400;500;600;700;800&display=swap"><link rel="stylesheet" href="rd-teacher.css?v=14">');
 addEventListener("DOMContentLoaded",function(){var h=document.querySelector("header");if(!h)return;var f=function(){R.style.setProperty("--rdt-hdr",Math.round(h.getBoundingClientRect().height)+"px")};f();try{new ResizeObserver(f).observe(h)}catch(e){}});}}catch(e){}</script>
 </head>
 <body>
@@ -280,6 +280,7 @@ addEventListener("DOMContentLoaded",function(){var h=document.querySelector("hea
     <div data-pane="club" hidden><div class="news" id="clubBox" hidden></div></div>
     <div data-pane="recs" hidden><div class="news" id="recsBox" hidden></div></div>
     <div data-pane="ideas" hidden><div class="news" id="ideas" hidden></div></div>
+    <div data-pane="reviews" hidden><div class="news" id="rvBox" hidden></div></div>
     <div data-pane="usage" hidden><div class="news" id="usage" hidden></div><div class="news" id="podBox" hidden></div></div>
     <div class="layout" data-pane="students" hidden>
       <div>
@@ -471,7 +472,7 @@ async function load() {
         loveLog: parse(data["ncs-ttlove-log"], []),
         level: parse(data["ncs-level"], "normal"), simple: parse(data["ncs-simple"], null),
         mem: parse(data["membership"], null), mods: parse(data["ncs-mods"], {}) || {}, vocab: parse(data["ncs-vocab"], {}) || {}, usage: parse(data["ncs-usage"], {}) || {}, pod: parse(data["ncs-podlog"], {}) || {}, mymis: parse(data["ncs-mymis"], {}) || {}, wk: parse(data["ncs-wk"], null), wkgoal: parse(data["ncs-wkgoal"], 3), modrec: parse(data["ncs-modrec"], {}) || {}, recDocAt,
-        loveLast: parse(data["ncs-ttlove"], ""), mylevel: parse(data["ncs-mylevel"], null),
+        loveLast: parse(data["ncs-ttlove"], ""), mylevel: parse(data["ncs-mylevel"], null), review: parse(data["ncs-review"], null),
         role: roles[d.id] || {}
       });
     }));
@@ -488,7 +489,7 @@ async function load() {
     const totalW = students.reduce((n, s) => n + s.words.length, 0), totalN = students.reduce((n, s) => n + s.notes.length, 0);
     $("summary").textContent = students.length + (students.length === 1 ? " member has" : " members have") + " signed in · " + totalW + " words · " + totalN + " class notes saved.";
     $("loadedAt").textContent = "Updated " + new Date().toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
-    renderList(); renderLinks(); renderClub(); renderRecs(); renderNews(); renderTips(); renderIdeas(); renderUsage(); renderPod(); syncPark(); renderTabs();
+    renderList(); renderLinks(); renderClub(); renderRecs(); renderNews(); renderTips(); renderIdeas(); renderUsage(); renderPod(); syncPark(); await rvLoadT(); renderReviews(); renderTabs();
     if (current) { const s = students.find(x => x.uid === current); if (s) renderDetail(s); else renderOverview(); } else renderOverview();
   } catch (e) {
     console.warn(e);
@@ -862,13 +863,46 @@ function renderRecs() {
 document.addEventListener("input", e => { if (e.target.id !== "rcQ") return; rcQ = e.target.value; const pos = e.target.selectionStart; renderRecs(); const i = $("rcQ"); if (i) { i.focus(); try { i.setSelectionRange(pos, pos); } catch (er) {} } });
 document.addEventListener("change", e => { if (e.target.id === "rcMod") { rcMod = e.target.value; renderRecs(); } else if (e.target.id === "rcSt") { rcSt = e.target.value; renderRecs(); } });
 document.addEventListener("click", e => { const b = e.target.closest("[data-rcuid]"); if (!b) return; e.preventDefault(); openMember(b.dataset.rcuid); });
+/* ⭐ Reviews (Dec 20 2026, Noa): members write a review on Hibi (their own ncs-review: {k "o"|"c", q1 before, q2 what changed, q3 who for, b badges, name, img, ok, at}).
+   Nothing shows anywhere until Noa approves it here: approved ones go to users/{Noa}/data/t-reviews [{id uid, k, n, t, b, d, img, st "ok"|"no", at}]
+   and the pay helper's /api/reviews puts them first on the reviews wall (hibi.cl + hibi.cl/programas). */
+let TREV = [];
+async function rvLoadT() { if (!tUid) return; try { const d = await getDoc(doc(db, "users", tUid, "data", "t-reviews")); const v = d.exists() && !d.data().deleted ? JSON.parse(d.data().json || "[]") : []; TREV = Array.isArray(v) ? v : []; } catch (e) { console.warn("t-reviews", e); } }
+const rvDone = uid => TREV.find(r => r.id === uid);
+const rvPending = () => students.filter(s => s.review && s.review.ok && s.review.at && !(rvDone(s.uid) && rvDone(s.uid).src === s.review.at));
+const RVBADGE = { seg: "💪 Hablo con más seguridad", nerv: "😌 Menos nervios", flu: "🗣️ Más fluidez", meta: "🎯 Logré mi meta", fun: "😂 Me divertí", rec: "👍 Lo recomiendo" };
+const rvJoin = r => [r.q1, r.q2, r.q3].map(x => String(x || "").trim()).filter(Boolean).map(x => /[.!?…)]$/.test(x) ? x : x + ".").join(" ");
+function renderReviews() {
+  const box = $("rvBox"); if (!box) return; const pend = rvPending(), done = TREV.slice().sort((a, b) => (b.at || 0) - (a.at || 0));
+  box.hidden = !pend.length && !done.length; if (box.hidden) { box.innerHTML = ""; return; }
+  const kind = k => k === "c" ? "🌼 Club" : "🎓 1:1";
+  const pendRow = s => { const r = s.review; return `<div class="rv-t" data-rvuid="${esc(s.uid)}"><div class="rv-h"><b>${esc(s.name)}</b><span class="muted small">${kind(r.k)} · ${new Date(r.at).toLocaleDateString("en-GB", { day: "numeric", month: "short" })}${r.img ? " · 📷 wants their photo" : ""}</span></div>
+    <p class="small"><b>Before:</b> ${esc(r.q1 || "—")}<br><b>What changed:</b> ${esc(r.q2 || "—")}<br><b>Who for:</b> ${esc(r.q3 || "—")}</p>
+    <label class="small">Shown as <input type="text" data-rvn value="${esc(r.name || "")}" maxlength="40"></label>
+    <label class="small" style="display:block;margin-top:6px">Text on the page (edit freely: shorten, fix typos)<textarea data-rvt rows="4" style="width:100%">${esc(rvJoin(r))}</textarea></label>
+    <p class="small">${(r.b || []).map(b => `<span class="rv-b">${esc(RVBADGE[b] || b)}</span>`).join(" ") || "No badges"}</p>
+    <div class="kd-row"><button type="button" class="kd-btn" data-rvok="${esc(s.uid)}">✓ Show it on hibi.cl</button><button type="button" class="kd-btn" data-rvno="${esc(s.uid)}">Don't show it</button></div></div>`; };
+  const doneRow = r => `<div class="rv-t"><div class="rv-h"><b>${esc(r.n)}</b><span class="muted small">${kind(r.k)} · ${r.st === "ok" ? "✓ on hibi.cl" : "hidden"}</span></div><p class="small">${esc(r.t)}</p><div class="kd-row"><button type="button" class="kd-btn" data-rvflip="${esc(r.id)}">${r.st === "ok" ? "Hide it" : "Show it"}</button></div></div>`;
+  box.innerHTML = `<div class="news-top"><h2 style="margin:0">⭐ Reviews ${pend.length ? `<span class="news-n">${pend.length} new</span>` : ""}</h2></div>
+    <p class="muted small" style="margin:4px 0 10px">Reviews members wrote on Hibi. Nothing is public until you tap ✓. Approved ones show first on the reviews wall on hibi.cl and hibi.cl/programas (within about 5 minutes). Everyone here ticked "Noa can show my review".</p>
+    ${pend.map(pendRow).join("")}${done.length ? `<h3 class="rc-mod">Already answered</h3>${done.map(doneRow).join("")}` : ""}`;
+}
+document.addEventListener("click", e => {
+  const ok = e.target.closest("[data-rvok]"), no = e.target.closest("[data-rvno]"), fl = e.target.closest("[data-rvflip]");
+  if (fl) { const r = TREV.find(x => x.id === fl.dataset.rvflip); if (!r) return; r.st = r.st === "ok" ? "no" : "ok"; saveTPref("t-reviews", TREV); renderReviews(); renderTabs(); toast(r.st === "ok" ? "Shown on hibi.cl" : "Hidden from hibi.cl"); return; }
+  if (!ok && !no) return; const uid = (ok || no).dataset[ok ? "rvok" : "rvno"], s = students.find(x => x.uid === uid); if (!s || !s.review) return;
+  const card = (ok || no).closest(".rv-t"), r = s.review, n = (card.querySelector("[data-rvn]").value || "").trim() || String(s.name).split(" ")[0], t = (card.querySelector("[data-rvt]").value || "").trim();
+  if (ok && !t) { toast("Write the text first."); return; }
+  const d = new Date(r.at), rec = { id: uid, src: r.at, k: r.k === "c" ? "c" : "o", n, t, b: (r.b || []).slice(0, 2), d: d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0"), img: /^https:\/\//.test(r.img || "") ? r.img : "", st: ok ? "ok" : "no", at: Date.now() };
+  TREV = TREV.filter(x => x.id !== uid).concat([rec]); saveTPref("t-reviews", TREV); renderReviews(); renderTabs(); toast(ok ? "✓ It's on hibi.cl in a few minutes" : "Not shown");
+});
 /* sections as tabs, so the page isn't one long scroll */
 let mTab = null; try { mTab = sessionStorage.getItem("cs-m-tab"); } catch (e) {}
 /* from the 🔔 on Home ("Assign them →"): open Hibi members, showing only the ones not assigned yet */
 if (location.hash === "#unassigned") { mTab = "students"; try { $("tKind").value = "none"; localStorage.setItem("cs-t-kind", "none"); history.replaceState(null, "", location.pathname); } catch (e) {} }
 const cntOf = id => { const b = $(id); if (!b || b.hidden) return 0; const n = b.querySelector(".news-n"); return n ? (parseInt(n.textContent, 10) || 0) : 0; };
 function renderTabs() {
-  const todo = cntOf("news") + cntOf("tips") + cntOf("linkBox"), T = [["todo", "📥 To do", todo], ["students", "👥 Hibi members", students.length, 1], ["club", "🌼 Club members", cntOf("clubBox"), 1], ["recs", "💡 Recommended", recCount(), 1], ["usage", "📊 Usage", 0]];   /* Dec 16 2026 (Noa): no "Ideas to build" tab: new ideas are asked on the Hibi roadmap */
+  const todo = cntOf("news") + cntOf("tips") + cntOf("linkBox"), T = [["todo", "📥 To do", todo], ["students", "👥 Hibi members", students.length, 1], ["club", "🌼 Club members", cntOf("clubBox"), 1], ["recs", "💡 Recommended", recCount(), 1], ["reviews", "⭐ Reviews", rvPending().length], ["usage", "📊 Usage", 0]];   /* Dec 16 2026 (Noa): no "Ideas to build" tab: new ideas are asked on the Hibi roadmap */
   if (mTab === "ideas") mTab = "";
   if (!mTab) mTab = todo ? "todo" : "students";
   $("mTabs").innerHTML = T.map(([k, l, n, plain]) => `<button type="button" class="seg" data-mtab="${k}" aria-pressed="${mTab === k}">${l}${n ? ` <span class="mt-n${plain ? " cnt" : ""}">${n}</span>` : ""}</button>`).join("");

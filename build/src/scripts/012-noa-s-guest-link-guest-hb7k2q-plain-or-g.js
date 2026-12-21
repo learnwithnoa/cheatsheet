@@ -206,8 +206,32 @@
       <p class="pkx-ctas">${L("No commitment · we talk about your goals and your plan","Sin compromiso · conversamos sobre tus metas y tu plan")}</p>
     </div>`;
   }
+  /* Dec 20 2026 (Noa, option A): the reviews as one wall with two tabs (1:1 coaching / the club). Badges instead of stars, up to 2 each.
+     Reviews come from reviews.json (curated, the students' own words) + the pay helper's /api/reviews (written on Hibi and approved by Noa; shown first).
+     Photos: the student's own (Skool, Hibi) or initials. The same list is on hibi.cl/programas. */
+  const RVB={seg:["💪","I speak with more confidence","Hablo con más seguridad"],nerv:["😌","Less nervous","Menos nervios"],flu:["🗣️","More fluent","Más fluidez"],meta:["🎯","I reached my goal","Logré mi meta"],fun:["😂","I had fun","Me divertí"],rec:["👍","I recommend it","Lo recomiendo"]};
+  const RVO=Object.keys(RVB);   /* badge order on the cards ("Lo recomiendo" last, Noa) */
+  let RV=null, rvK="o", rvAsked=false;
+  function rvLoad(){ if(rvAsked) return; rvAsked=true;
+    const a=fetch(new URL("reviews.json",document.baseURI).href).then(r=>r.json()).catch(()=>({}));
+    const b=Promise.race([fetch("https://hibi-pay.learnwithnoa.workers.dev/api/reviews").then(r=>r.ok?r.json():{}),new Promise(r=>setTimeout(()=>r({}),4000))]).catch(()=>({}));
+    Promise.all([a,b]).then(([s,d])=>{ const seen=new Set(), list=[];
+      [...((d&&d.reviews)||[]),...((s&&s.reviews)||[])].forEach(r=>{ if(!r||!r.t||!r.n||(r.k!=="o"&&r.k!=="c")) return; const key=r.k+r.n+String(r.t).slice(0,40); if(seen.has(key)) return; seen.add(key); list.push(r); });
+      RV={o:(s&&s.oCount)||"",list}; rvPaint(); }); }
+  const rvDate=d=>{ const m=/^(\d{4})-(\d{2})$/.exec(d||""); if(!m) return /^\d{4}$/.test(d||"")?d:""; return new Date(+m[1],+m[2]-1,1).toLocaleDateString(L("en-US","es-CL"),{month:"short",year:"numeric"}).replace(".",""); };
+  const rvImg=s=>{ s=String(s||""); return /^img\/[\w./-]+$/.test(s)?new URL(s,document.baseURI).href:/^https:\/\/[^"'<>\s]+$/.test(s)?s:""; };
+  const RVC=["#C9DAF5","#F2D21B","#FFB3D9","#C6FF00","#F7F6F1"];
+  function rvCards(){ if(!RV) return `<p class="lp-rvwait">${L("Loading reviews…","Cargando reseñas…")}</p>`;
+    return RV.list.filter(r=>r.k===rvK).map((r,i)=>{ const im=rvImg(r.img), bs=RVO.filter(k=>(r.b||[]).includes(k)).slice(0,2);
+      return `<article class="lp-rvc"><div class="lp-rvb">${bs.map(k=>`<span class="lp-rvst">${RVB[k][0]} ${esc(L(RVB[k][1],RVB[k][2]))}</span>`).join("")}</div><p>“${esc(r.t)}”</p><div class="lp-rvw"><span class="lp-rva" style="--c:${RVC[i%RVC.length]}">${im?`<img src="${esc(im)}" alt="" loading="lazy" width="40" height="40">`:esc(String(r.n).trim().charAt(0).toUpperCase())}</span><span><b>${esc(r.n)}</b>${rvDate(r.d)?`<small>${esc(rvDate(r.d))}</small>`:""}</span></div></article>`; }).join(""); }
+  function rvCount(){ if(!RV) return ""; const n=RV.list.filter(r=>r.k===rvK).length; return rvK==="o"?(RV.o?L(`${RV.o} reviews from 1:1 students`,`${RV.o} reseñas de estudiantes 1:1`):L(`${n} reviews`,`${n} reseñas`)):L(`${n} reviews from club members`,`${n} reseñas de miembros del club`); }
+  function rvPaint(){ const row=document.getElementById("lpRvRow"), c=document.getElementById("lpRvCnt"); if(!row) return; row.innerHTML=rvCards(); row.scrollLeft=0; if(c) c.textContent=rvCount();
+    document.querySelectorAll("[data-lprv]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.lprv===rvK))); }
+  document.addEventListener("click",e=>{ const t=e.target.closest("[data-lprv]"); if(t){ rvK=t.dataset.lprv; rvPaint(); return; }
+    const s=e.target.closest("[data-lprvs]"); if(s){ const row=document.getElementById("lpRvRow"), card=row&&row.querySelector(".lp-rvc"); if(row) row.scrollBy({left:(+s.dataset.lprvs)*((card?card.offsetWidth:280)+14),behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"}); } });
+  document.addEventListener("keydown",e=>{ if(!e.target||e.target.id!=="lpRvRow"||(e.key!=="ArrowRight"&&e.key!=="ArrowLeft")) return; e.preventDefault(); const card=e.target.querySelector(".lp-rvc"); e.target.scrollBy({left:(e.key==="ArrowRight"?1:-1)*((card?card.offsetWidth:280)+14)}); });
   function landing(){
-    const quote=(img,name,sub,story,q,c)=>`<figure class="lp-q lp-glass" style="--c:${c}"><figcaption class="lp-who"><img src="${IMG(img)}" alt="" loading="lazy" width="56" height="56"><span><b>${name}</b><small>${sub}</small></span></figcaption><p class="lp-story">${story}</p><blockquote>${q}</blockquote></figure>`;
+    setTimeout(rvLoad,0);
     const feat=(e,c,t,d)=>`<div class="lp-shot lp-glass" style="--c:${c}">${e.startsWith("<")?`<button type="button" class="lp-scr lp-scr-pet" data-lppet aria-label="${L("Pet Miki","Acariciar a Miki")}">${e}</button>`:`<div class="lp-scr" aria-hidden="true"><span class="lp-emo">${e}</span></div>`}<b>${t}</b><span>${d}</span></div>`;
     const faq=(q,a)=>`<details class="lp-faq lp-glass"><summary>${q}</summary><p>${a}</p></details>`;
     const dark=lpDark(); if(document.documentElement.classList.contains("rd")) document.documentElement.setAttribute("data-rdt",dark?"night":"light");   /* the redesign's landing follows the same light/dark choice */
@@ -280,21 +304,10 @@
       <p class="lp-demo"><a class="lp-btn lp-ghost" href="${DEMO}" target="_blank" rel="noopener">👀 ${L("See Hibi inside","Mira Hibi por dentro")}</a><small>${L("A sample student with 1:1 classes and the club. No sign-in, nothing is saved.","Un estudiante de ejemplo con clases 1:1 y el club. Sin registrarte, nada se guarda.")}</small></p>
     </section>
 
-    <section class="lp-sec"><h2>${L("Don’t take my word for it","No me creas a mí")}</h2>
-      <div class="lp-quotes">
-        ${quote("mel","Melissa",L("1:1 classes + the club","Clases 1:1 + el club"),
-          L("Came in at an A2 level needing a 4.5 on the IELTS to move abroad. Eight 1:1 classes and a lot of club practice later, she got a 6.0.","Llegó con nivel A2 y necesitaba un 4.5 en el IELTS para irse a vivir afuera. Ocho clases 1:1 y mucha práctica en el club después, sacó un 6.0."),
-          L("Thank you for everything! I haven’t stopped crying, I’m so, so happy. All those classes and all that practice in the club really paid off.","Gracias por tanto, no he parado de llorar, estoy más feliz que la cresta. Todas esas clases y la práctica en el club valieron la pena."),"var(--lp-orange)")}
-        ${quote("kiki","Kiki",L("1:1 classes","Clases 1:1"),
-          L("Takes 1:1 classes around a busy work schedule.","Toma clases 1:1 a pesar de tener mucha pega."),
-          L("What I value most is Noa’s patience. When work gets in the way of homework, he always says: “No problem, today we can do something else.” He explains everything so clearly. I’ve had soooo many English teachers, but Noa is the best!","Lo que más valoro de Noa es su paciencia. Cuando por la pega no alcanzo a hacer las tareas, siempre me dice: “No hay problema, hoy podemos hacer otra cosa”. Tiene una forma muy clara de explicar. He tenido muuuchos profes de inglés, ¡pero Noa es el mejor!"),"var(--lp-pink)")}
-        ${quote("gia","Giacomo","Noa’s English Club",
-          L("Joined the club to speak more, and has even guest-hosted a Deep Dive Monday.","Se unió al club para hablar más, y hasta ha sido anfitrión invitado de un Deep Dive Monday."),
-          L("I’ve been able to improve my fluency and have long conversations. It’s a welcoming space where you keep learning, even when you’re nervous.","He podido mejorar mi fluidez y tener conversaciones largas. Es un espacio acogedor donde sigues aprendiendo, aunque te den nervios."),"var(--lp-royal)")}
-        ${quote("lau","Laura",L("1:1 classes + the club","Clases 1:1 + el club"),
-          L("Hadn’t spoken English in years. Today she hosts Free Talk Friday for the club.","No hablaba inglés hace años. Hoy dirige Free Talk Friday en el club."),
-          L("I felt kind of rusty. One day, I made up my mind… I think that I pushed the on button. Nowadays I feel confident.","Me sentía un poco oxidada. Un día me decidí… creo que apreté el botón de encendido. Hoy me siento segura."),"var(--lp-teal)")}
-      </div>
+    <section class="lp-sec lp-rv" id="lpRv"><h2>${L("Don’t take my word for it","No me creas a mí")}</h2>
+      <div class="lp-rvtabs" role="group" aria-label="${L("Reviews","Reseñas")}"><button type="button" data-lprv="o" aria-pressed="${rvK==="o"}">${L("1:1 coaching","Coaching 1:1")}</button><button type="button" data-lprv="c" aria-pressed="${rvK==="c"}">Noa’s English Club</button></div>
+      <div class="lp-rvrow" id="lpRvRow" tabindex="0" aria-label="${L("Reviews","Reseñas")}">${rvCards()}</div>
+      <div class="lp-rvnav"><button type="button" data-lprvs="-1" aria-label="${L("Previous","Anterior")}">←</button><button type="button" data-lprvs="1" aria-label="${L("Next","Siguiente")}">→</button><span class="lp-rvcnt" id="lpRvCnt">${rvCount()}</span></div>
     </section>
 
     <section class="lp-sec lp-faqs"><h2>${L("Questions","Preguntas")}</h2>

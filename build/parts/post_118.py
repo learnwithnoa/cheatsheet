@@ -879,3 +879,11 @@ if 'id:"2026-1220-cefr"' not in s:
   ]},
 ''',1)
     open(p,"w",encoding="utf-8").write(s)
+# Dec 20: write a review (quiet: no pop-up)
+s=open(p,encoding="utf-8").read()
+if 'id:"2026-1220-review"' not in s:
+    s=s.replace(a,a+'''  {id:"2026-1220-review", date:"December 20, 2026", title:"Tell other people how it's going", items:[
+    ["⭐","Write a review","After a couple of weeks, My coaching and the Club page ask you for a short review: three quick questions and up to two badges. Noa reads every review before it goes on hibi.cl, and you choose the name it shows.",""]
+  ]},
+''',1)
+    open(p,"w",encoding="utf-8").write(s)

@@ -256,6 +256,16 @@ async function hibiMember(env, me) {
 }
 async function worldDoc(env, day) { const d = plain(await fs(env, "GET", `worldReacts/${day}`)) || {}; let rx = {}, hidden = []; try { rx = JSON.parse(d.json || "{}") || {}; } catch (e) {} try { hidden = JSON.parse(d.hidden || "[]") || []; } catch (e) {} return { rx, hidden }; }
 const worldOut = (w, me) => ({ hidden: w.hidden, rx: Object.fromEntries(Object.entries(w.rx).map(([i, m]) => [i, Object.entries(m).map(([u, v]) => ({ e: v.e, n: v.n, me: !!me && u === me.uid }))])) });
+/* Dec 20 2026 (Noa): reviews written on Hibi and approved by Noa (users/{Noa}/data/t-reviews, only status "ok"), for the public reviews wall
+   on hibi.cl and hibi.cl/programas. Public: only first name + initial, the text, badges, month and an optional photo; no uid or email. */
+async function publicReviews(env, req) {
+  const all = (await getJ(env, TEACHER, "t-reviews")) || [];
+  const B = ["seg", "nerv", "flu", "meta", "fun", "rec"];
+  const out = (Array.isArray(all) ? all : []).filter((r) => r && r.st === "ok" && r.t && r.n && (r.k === "o" || r.k === "c")).slice(0, 60).map((r) => ({
+    k: r.k, n: String(r.n).slice(0, 40), t: String(r.t).slice(0, 700), d: /^\d{4}(-\d\d)?$/.test(r.d || "") ? r.d : "",
+    b: (Array.isArray(r.b) ? r.b : []).filter((x) => B.includes(x)).slice(0, 2), img: /^https:\/\/[^"'<>\s]+$/.test(r.img || "") ? r.img : "" }));
+  const res = json({ reviews: out }, 200, req); try { res.headers.set("Cache-Control", "public, max-age=300"); } catch (e) {} return res;
+}
 async function worldReacts(env, req, url) {
   const day = String(url.searchParams.get("day") || ""); if (!/^\d{4}-\d\d-\d\d$/.test(day)) return json({ error: "day?" }, 400, req);
   const me = await whoIs(env, req); if (!(await hibiMember(env, me))) return json({ error: "Sign in to Hibi first." }, 403, req);
@@ -1488,6 +1498,7 @@ async function courseSignup(env, req) {
   if (b.hp) return json({ ok: true }, 200, req);   // hidden field only bots fill in
   const s = (v, n) => String(v || "").replace(/\s+/g, " ").trim().slice(0, n);
   const d = { course: s(b.course, 40) || "sinnervios-2027-01", name: s(b.name, 120), email: normEmail(b.email).slice(0, 160), ig: s(b.ig, 60).replace(/^@+/, ""),
+    rut: s(b.rut, 20), addr: s(b.addr, 200),   // for Noa's boleta de honorarios (Dec 20 2026); only in Noa's email + courseSignups
     level: s(b.level, 30), blocker: String(b.blocker || "").trim().slice(0, 1500), paid: s(b.paid, 40), friend: s(b.friend, 120), friendPays: !!b.friendPays, accepted: !!b.accepted };
   const mpPaid = b.mpPay ? await courseMpPaid(env, b.mpPay) : null;
   if (b.mpPay && !mpPaid) return json({ error: "mp" }, 400, req);
@@ -1504,7 +1515,7 @@ async function courseSignup(env, req) {
   let mailed = false;
   if (env.RESEND_API_KEY) {
     const nd = plain(await fs(env, "GET", `users/${TEACHER}`)) || {}, to = nd.email || "learnwithnoa@gmail.com";
-    const rows = [["Nombre", d.name], ["Email", d.email], ["Instagram", d.ig ? "@" + d.ig : "—"], ["Nivel", d.level || "—"], ["Pagó", d.paid],
+    const rows = [["Nombre", d.name], ["Email", d.email], ["RUT (boleta)", d.rut || "—"], ["Dirección (boleta)", d.addr || "—"], ["Instagram", d.ig ? "@" + d.ig : "—"], ["Nivel", d.level || "—"], ["Pagó", d.paid],
       ["Dúo", d.friend ? d.friend + (d.friendPays ? " (el comprobante lo sube la otra persona)" : "") : "—"], ["Se bloquea cuando…", d.blocker || "—"], ["Políticas", "aceptadas ✓"], ["Comprobante", mpPaid ? "pago Mercado Pago N° " + mpPaid.id + " (aprobado, ya revisado por Hibi)" : fileOk ? "adjunto" : "lo sube la otra persona"]];
     const html = `<div style="font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.5;color:#1A1A1A;max-width:560px"><p style="font-size:18px"><b>🎟️ Nueva inscripción · Sin Nervios</b></p><table style="border-collapse:collapse;width:100%">${rows.map(([k, v]) => `<tr><td style="padding:6px 10px 6px 0;color:#55524A;vertical-align:top;white-space:nowrap">${escH(k)}</td><td style="padding:6px 0;border-bottom:1px solid #E8E6DF">${escH(v).replace(/\n/g, "<br>")}</td></tr>`).join("")}</table><p style="color:#55524A;font-size:13px">Responder a este correo le escribe a ${escH(d.name)}. Siguiente paso: revisar la transferencia y darle acceso en Hibi.</p></div>`;
     const text = "Nueva inscripción · Sin Nervios\n\n" + rows.map(([k, v]) => k + ": " + v).join("\n");
@@ -1582,6 +1593,7 @@ export default {
         case "/api/course-mp-check": { try { const p = await courseMpPref(env, "normal", ""); return json({ ok: !!p.init_point, host: p.init_point ? new URL(p.init_point).host : "" }, 200, req); } catch (e) { return json({ ok: false, error: e.message }, 200, req); } }   // deploy check: can we make a payment link?
         case "/api/policies": return await policiesAccept(env, req);   // coaching policies + boleta details (hibi.cl/politicas/)
         case "/api/my-price": return await myPrice(env, req);
+        case "/api/reviews": return await publicReviews(env, req);
         case "/api/world-reacts": return await worldReacts(env, req, url);
         case "/api/world-react": return await worldReact(env, req);
         case "/api/mail-test": {   // one test email, only ever to Noa, at most once an hour (the deploy runs it when the email key is new)

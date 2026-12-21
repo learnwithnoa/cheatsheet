@@ -196,3 +196,9 @@ html.rd:not(#_rd):not([data-rdt]),html.rd:not(#_rd)[data-rdt="light"]{--muted:#4
   html.rd .club-t :is(input,select){min-height:40px;width:100%;box-sizing:border-box}
 }
 @media (max-width:560px){html.rd .hubbar .hubtabs{display:flex!important;flex-wrap:wrap!important}html.rd .hubbar .hubtabs [role="tab"]{flex:1 1 auto;justify-content:center}}
+
+/* Dec 20 2026: ⭐ Reviews tab in Hibi members */
+.rv-t{border:1.5px solid var(--ink,#1A1A1A);padding:12px 14px;margin:10px 0;background:var(--surface,#F3F1EA)}
+.rv-h{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.rv-t textarea,.rv-t input[type=text]{font:15px Saira,system-ui,sans-serif;padding:8px;border:1.5px solid var(--ink,#1A1A1A);background:var(--bg,#fff);color:inherit;border-radius:0}
+.rv-b{display:inline-block;font:700 11.5px "Space Mono",monospace;padding:3px 7px;border:1.5px dashed currentColor;margin:2px 4px 2px 0}

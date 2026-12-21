@@ -180,6 +180,23 @@ html.dark .nec{mix-blend-mode:normal;background:#fff;padding:6px 10px}
 .faq details p{margin:0;padding:12px 14px 0;font-size:15.5px}
 .faq details p:last-child{padding-bottom:14px}
 .faq summary:focus-visible{outline:3px solid var(--hl3);outline-offset:-3px}
+/* Dec 20 2026 (Noa): reviews follow the tab (1:1 or club), same list as the hibi.cl landing (../reviews.json + the pay helper's approved Hibi reviews) */
+.rvsub{margin:-4px 0 10px;font:400 12px var(--mono);color:var(--muted)}
+.rvrow{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(250px,310px);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 14px}
+.rvc{scroll-snap-align:start;background:var(--surface);border:1.5px solid var(--ink);box-shadow:4px 5px 0 rgba(26,26,26,.14);padding:14px;display:flex;flex-direction:column;gap:10px}
+.rvc p{margin:0;font-size:15px;line-height:1.5}
+.rvb{display:flex;flex-wrap:wrap;gap:6px}
+.rvst{display:inline-flex;align-items:center;gap:5px;font:700 11px var(--mono);padding:4px 8px;border:1.5px dashed #1A1A1A;transform:rotate(-1.5deg);background:#FBF3C4;color:#1A1A1A}
+.rvst:nth-child(2){transform:rotate(1deg)}
+.rvw{display:flex;align-items:center;gap:10px;margin-top:auto}
+.rva{flex:none;width:40px;height:40px;display:grid;place-items:center;overflow:hidden;font:700 16px var(--mono);border:1.5px solid var(--ink);background:var(--c,#F2D21B);color:#1A1A1A}
+.rva img{width:100%;height:100%;object-fit:cover;display:block}
+.rvw b{display:block;font-size:15px;line-height:1.2}.rvw small{display:block;font:400 11px var(--mono);color:var(--muted)}
+.rvnav{display:flex;gap:8px;align-items:center;margin-bottom:28px}
+.rvnav button{width:44px;height:44px;border:1.5px solid var(--ink);background:var(--surface);color:var(--ink);font:700 18px var(--mono);cursor:pointer}
+.rvnav span{margin-left:auto;font:700 12px var(--mono)}
+.rvwait{font:400 13px var(--mono);color:var(--muted)}
+.rvrow:focus-visible,.rvnav button:focus-visible{outline:3px solid #F2D21B;outline-offset:2px}
 /* cta + quotes */
 .cta{margin:34px 0 0;background:var(--pop);color:var(--pop-ink);border:2px solid var(--ink);box-shadow:5px 5px 0 var(--ink);padding:22px 18px;text-align:center}
 .cta h3{font:600 26px/1.1 var(--display);text-transform:uppercase;margin:0 0 6px}
@@ -390,13 +407,10 @@ footer{margin:40px 0 0;padding-top:14px;border-top:1px solid var(--rule);font:40
     </div>
   </section>
 
-  <h2 style="--c:var(--hl1)">Lo que dicen</h2>
-  <div class="quotes">
-    <figure><img src="../img/lp/mel.jpg" alt="" width="44" height="44"><blockquote>Gracias por tanto, no he parado de llorar, estoy más feliz que la cresta. Todas esas clases y la práctica en el club valieron la pena.</blockquote><figcaption><b>Melissa</b> · de A2 a IELTS 6.0 · 1:1 + club</figcaption></figure>
-    <figure><img src="../img/lp/kiki.jpg" alt="" width="44" height="44"><blockquote>Lo que más valoro de Noa es su paciencia. Cuando por la pega no alcanzo a hacer las tareas, siempre me dice: "No hay problema, hoy podemos hacer otra cosa".</blockquote><figcaption><b>Kiki</b> · sesiones 1:1</figcaption></figure>
-    <figure><img src="../img/lp/gia.jpg" alt="" width="44" height="44"><blockquote>He podido mejorar mi fluidez y tener conversaciones largas. Es un espacio acogedor donde sigues aprendiendo, aunque te den nervios.</blockquote><figcaption><b>Giacomo</b> · Noa's English Club</figcaption></figure>
-    <figure><img src="../img/lp/lau.jpg" alt="" width="44" height="44"><blockquote>Me sentía un poco oxidada. Un día me decidí… creo que apreté el botón de encendido. Hoy me siento segura.</blockquote><figcaption><b>Laura</b> · hoy dirige Free Talk Friday · 1:1 + club</figcaption></figure>
-  </div>
+  <h2 style="--c:var(--hl1)" id="rvH">Lo que dicen</h2>
+  <p class="rvsub" id="rvSub"></p>
+  <div class="rvrow" id="rvRow" tabindex="0" aria-label="Reseñas"><p class="rvwait">Cargando reseñas…</p></div>
+  <div class="rvnav"><button type="button" data-rvs="-1" aria-label="Anterior">←</button><button type="button" data-rvs="1" aria-label="Siguiente">→</button><span id="rvCnt"></span></div>
 
   <footer><span>Hibi 日々 · Learn with Noa</span><span><a href="https://ig.me/m/learnwithnoa">Dudas? Escríbeme por Instagram</a></span></footer>
 </div>
@@ -426,11 +440,27 @@ const calLook=()=>({ theme:lpDark()?"dark":"light", hideEventTypeDetails:false, 
 document.addEventListener("click",e=>{ const b=e.target.closest("[data-lpcal]"); if(!b||e.metaKey||e.ctrlKey||e.shiftKey) return; if(calFailed) return; e.preventDefault(); calLoad();
   try{ Cal.ns.kickoff("ui",calLook()); Cal.ns.kickoff("modal",{calLink:"learn-with-noa/kickoff",config:{layout:"month_view",useSlotsViewOnSmallScreen:"true",theme:lpDark()?"dark":"light"}}); }catch(er){ location.assign(BOOK_FORM); return; }
   if(!calReady){ const t0=Date.now(), iv=setInterval(()=>{ if(calReady){ clearInterval(iv); return; } if(calFailed||Date.now()-t0>5000){ clearInterval(iv); location.assign(BOOK_FORM); } },250); } });
+/* reviews wall: the tab decides which ones show */
+const RVB={seg:["💪","Hablo con más seguridad"],nerv:["😌","Menos nervios"],flu:["🗣️","Más fluidez"],meta:["🎯","Logré mi meta"],fun:["😂","Me divertí"],rec:["👍","Lo recomiendo"]}, RVO=Object.keys(RVB), RVC=["#C9DAF5","#F2D21B","#FFB3D9","#C6FF00","#F7F6F1"];
+const rvE=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let RV=null, rvK="o";
+const rvDate=d=>{ const m=/^(\d{4})-(\d{2})$/.exec(d||""); if(!m) return /^\d{4}$/.test(d||"")?d:""; return new Date(+m[1],+m[2]-1,1).toLocaleDateString("es-CL",{month:"short",year:"numeric"}).replace(".",""); };
+const rvImg=s=>{ s=String(s||""); return /^img\/[\w./-]+$/.test(s)?"../"+s:/^https:\/\/[^"'<>\s]+$/.test(s)?s:""; };
+function rvPaint(){ const row=$("rvRow"); if(!row||!RV) return; const L=RV.list.filter(r=>r.k===rvK);
+  row.innerHTML=L.map((r,i)=>{ const im=rvImg(r.img), bs=RVO.filter(k=>(r.b||[]).includes(k)).slice(0,2);
+    return `<article class="rvc"><div class="rvb">${bs.map(k=>`<span class="rvst">${RVB[k][0]} ${RVB[k][1]}</span>`).join("")}</div><p>“${rvE(r.t)}”</p><div class="rvw"><span class="rva" style="--c:${RVC[i%RVC.length]}">${im?`<img src="${rvE(im)}" alt="" loading="lazy" width="40" height="40">`:rvE(String(r.n).trim().charAt(0).toUpperCase())}</span><span><b>${rvE(r.n)}</b>${rvDate(r.d)?`<small>${rvE(rvDate(r.d))}</small>`:""}</span></div></article>`; }).join("");
+  row.scrollLeft=0; $("rvCnt").textContent=rvK==="o"?(RV.o?RV.o+" reseñas de estudiantes 1:1":L.length+" reseñas"):L.length+" reseñas de miembros del club";
+  $("rvSub").textContent=rvK==="o"?"Estudiantes de sesiones 1:1, con sus propias palabras.":"Miembros de Noa's English Club, con sus propias palabras."; }
+function rvSet(k){ rvK=k==="club"?"c":"o"; rvPaint(); }
+Promise.all([fetch("../reviews.json").then(r=>r.json()).catch(()=>({})),Promise.race([fetch("https://hibi-pay.learnwithnoa.workers.dev/api/reviews").then(r=>r.ok?r.json():{}),new Promise(r=>setTimeout(()=>r({}),4000))]).catch(()=>({}))]).then(([s,d])=>{
+  const seen=new Set(), list=[]; [...((d&&d.reviews)||[]),...((s&&s.reviews)||[])].forEach(r=>{ if(!r||!r.t||!r.n||(r.k!=="o"&&r.k!=="c")) return; const key=r.k+r.n+String(r.t).slice(0,40); if(seen.has(key)) return; seen.add(key); list.push(r); });
+  RV={o:(s&&s.oCount)||"",list}; rvPaint(); });
+document.addEventListener("click",e=>{ const b=e.target.closest("[data-rvs]"); if(!b) return; const row=$("rvRow"), c=row.querySelector(".rvc"); row.scrollBy({left:(+b.dataset.rvs)*((c?c.offsetWidth:280)+14),behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"}); });
 /* tabs: #1a1 / #club in the address, so Noa can send a link straight to one tab */
 const tabs=[...document.querySelectorAll("[data-tab]")];
 function show(k,push){ if(k!=="club") k="1a1";
   tabs.forEach(b=>{ const on=b.dataset.tab===k; b.setAttribute("aria-selected",String(on)); b.tabIndex=on?0:-1; document.getElementById("p-"+b.dataset.tab).hidden=!on; });
-  if(push){ try{ history.replaceState(null,"","#"+k); }catch(e){} } }
+  if(push){ try{ history.replaceState(null,"","#"+k); }catch(e){} } rvSet(k); }
 document.addEventListener("click",e=>{ const a=e.target.closest("[data-totab]"); if(!a) return; e.preventDefault(); show(a.dataset.totab,true); const t=document.querySelector(".tabs"); window.scrollTo({top:t.offsetTop,behavior:"smooth"}); });
 tabs.forEach(b=>{ b.addEventListener("click",()=>{ show(b.dataset.tab,true); const t=document.querySelector(".tabs"); if(t.getBoundingClientRect().top<-2||window.scrollY>t.offsetTop) window.scrollTo({top:t.offsetTop,behavior:"smooth"}); });
   b.addEventListener("keydown",e=>{ if(e.key==="ArrowRight"||e.key==="ArrowLeft"){ const o=tabs.find(x=>x!==b); o.focus(); o.click(); } }); });
