@@ -298,6 +298,8 @@ function paintBoard(){
 function tick(){ const c=$("#clock"); if(!c||!S) return; const t=total(S); c.firstChild.nodeValue=mmss(t); const p=$("#pen"); if(p) p.textContent=S.pen?"incl. +"+Math.round(S.pen/60)+" min hints":"clock running"; }
 
 /* ---------- Noa's host view (?host=1) ---------- */
+/* Hide a team from Noa's host view only (this device; nothing is deleted, old teams also drop off by themselves after 5 hours) */
+const hidList=()=>{ try{ return JSON.parse(localStorage.getItem("esc-hide-"+GAME)||"[]"); }catch(e){ return []; } };
 function host(){
   $("#tag").textContent="Host view · game "+GAME;
   let el=$("#hostbox");
@@ -314,15 +316,16 @@ function host(){
     $("#cheatb").addEventListener("click",()=>{ const c=$("#cheat"); c.classList.toggle("hidden"); $("#cheatb").textContent=c.classList.contains("hidden")?"Show the answers":"Hide the answers"; });
     const draw=(n)=>{ $("#tlinks").innerHTML=TEAM_NAMES.slice(0,n).map((nm,k)=>{ const u=link+(link.includes("?")?"&":"?")+"team="+(k+1); return `<div class="tl"><span><b>${esc(nm)}</b><br><code>${esc(u.replace(/^https?:\/\//,""))}</code></span><button class="btn ghost" type="button" data-cp="${esc(u)}" style="min-height:38px;font-size:12px;box-shadow:none">Copy</button></div>`; }).join("");
       document.querySelectorAll("[data-nt]").forEach((b)=>b.setAttribute("aria-pressed",String(+b.dataset.nt===n))); };
-    app.addEventListener("click",(e)=>{ const b=e.target.closest("[data-nt]"); if(b) draw(+b.dataset.nt); const c=e.target.closest("[data-cp]"); if(c){ try{navigator.clipboard.writeText(c.dataset.cp); c.textContent="Copied ✓"; setTimeout(()=>c.textContent="Copy",1500);}catch(err){ prompt("Copy this link:",c.dataset.cp);} } });
+    app.addEventListener("click",(e)=>{ const hb=e.target.closest("[data-hide]"); if(hb){ try{ localStorage.setItem("esc-hide-"+GAME,JSON.stringify(hidList().concat(hb.dataset.hide))); }catch(err){} host(); return; }
+      const b=e.target.closest("[data-nt]"); if(b) draw(+b.dataset.nt); const c=e.target.closest("[data-cp]"); if(c){ try{navigator.clipboard.writeText(c.dataset.cp); c.textContent="Copied ✓"; setTimeout(()=>c.textContent="Copy",1500);}catch(err){ prompt("Copy this link:",c.dataset.cp);} } });
     draw(2);
     el=$("#hostbox"); }
-  const list=rank(TEAMS.filter((t)=>t.start)), now=nowMs();
+  const hid=hidList(), list=rank(TEAMS.filter((t)=>t.start&&!hid.includes(t.id))), now=nowMs();
   if(!list.length){ el.innerHTML=`<div class="card" style="margin-top:14px"><p class="empty" style="margin:0">No teams have started yet. When a team types its name and starts the clock, it shows up here.</p></div>`; return; }
   el.innerHTML=`<div class="hgrid">${list.map((t,k)=>{ const out=!!t.done, inRoom=(now-(t.since||t.start))/60000, seen=(now-(+t.at||now))/1000;
     const hs=/^h:(\d+)\|r:(\d+)$/.exec(t.hints||""), hh=hs?hs[1].split("").map(Number):[], rr=hs?hs[2].split("").map(Number):[];
     const used=ROOMS.map((r,j)=>(hh[j]||rr[j])?`${r.name.replace("The ","")}: ${hh[j]||0} hint${hh[j]===1?"":"s"}${rr[j]?" + answer":""}`:"").filter(Boolean).join(" · ")||"none";
-    return `<article class="ht${out?" out":""}"><h3><span>${out?["🥇","🥈","🥉"][k]||"🏁":"#"+(k+1)} ${esc(t.name)}</span><small>${mmss(total(t))}</small></h3>
+    return `<article class="ht${out?" out":""}"><h3><span>${out?["🥇","🥈","🥉"][k]||"🏁":"#"+(k+1)} ${esc(t.name)}</span><small>${mmss(total(t))} <button type="button" data-hide="${esc(t.id)}" class="btn ghost" style="min-height:28px;padding:0 8px;font-size:11px;box-shadow:none;margin-left:6px" aria-label="Hide ${esc(t.name)} from this view">Hide</button></small></h3>
       <div class="bar"><i style="width:${Math.min(100,(t.room/5)*100)}%"></i></div>
       <dl><dt>Now</dt><dd>${out?"<b>Escaped</b>":`Room ${t.room+1} · ${esc(ROOMS[t.room]?ROOMS[t.room].name:"")} <span class="${inRoom>10?"alarm":inRoom>6?"warn":""}">${Math.floor(inRoom)} min here</span>`}</dd>
       <dt>Penalty</dt><dd>${t.pen?"+"+Math.round(t.pen/60)+" min":"none"}</dd>
