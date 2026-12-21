@@ -70,7 +70,7 @@
     tail(); head();
     /* Dec 21 2026 (Noa): doodles go in ANY empty space: a container with data-ddfill="<name>" gets filled (Today.log on Home, the Movie Night gap…) */
     document.querySelectorAll("[data-ddfill]").forEach(d=>{
-      if(!d.offsetParent||d.clientHeight<64||d.clientWidth<120){ if(d.childElementCount){ d.innerHTML=""; d.dataset.k=""; } return; }
+      if(!d.offsetParent||d.clientHeight<64||d.clientWidth<120||(d.clientHeight<84&&d.clientWidth>d.clientHeight*1.9)){ if(d.childElementCount){ d.innerHTML=""; d.dataset.k=""; } return; }
       const H=d.clientHeight, W=d.clientWidth, key=Math.round(H/40)+"x"+Math.round(W/40); if(d.dataset.k===key&&d.childElementCount) return; d.dataset.k=key;
       const seed=[...String(d.dataset.ddfill)].reduce((a,c)=>a+c.charCodeAt(0),0);
       const day=Math.floor((Date.now()-3*36e5)/864e5)+seed; let r=day*9301+49297; const rnd=()=>(r=(r*9301+49297)%233280)/233280;
@@ -89,6 +89,13 @@
       /* a roomy space always gets one really big doodle (placed first, so it gets the room) and often a second large one */
       if(W*H>90000){ look[0]=Math.max(look[0],.62+rnd()*.33); if(look.length>3&&rnd()<.6) look[1]=Math.max(look[1],.45+rnd()*.2); }
       const bleed=look[0]>=.85&&d.dataset.bleed!=="0", boxes=[];   /* only at a real paper edge, never against another card */
+      /* Dec 21 2026 (Noa: "one single doodle looks ugly in that white space"): a wide, short strip can't hold one big doodle, so it gets
+         a row that fills its height: different sizes, tilts and heights, spread over the whole width. Never one small lonely one. */
+      if(W/H>1.9){ const n=Math.max(2,Math.min(6,Math.round(W/(H*1.65)))), slot=W/n, bigAt=Math.floor(rnd()*n);
+        for(let i=0;i<n;i++){ const w=Math.min(slot-10,H-8,440)*(i===bigAt?1:.62+rnd()*.34), x=i*slot+(slot-w)*(.12+rnd()*.76), y=4+rnd()*Math.max(0,H-8-w);
+          out.push(`<span class="ev-dd" style="left:${x|0}px;top:${y|0}px;--w:${w|0}px;--r:${((rnd()*36)-18).toFixed(1)}deg"><canvas data-dd="${pick[i%pick.length]}"></canvas></span>`); }
+        look=[]; }
+      else if(look.length===1) look[0]=Math.max(look[0],1);
       look.forEach((f,i)=>{ const grow=f>=.4?.9+rnd()*.55:.85+rnd()*.5;   /* big and medium ones swing much more, upwards */
         const w=Math.max(H<140?44:58,Math.min(base*f*grow,H-12,W-12)); let best=null, bestD=-1;
         for(let k=0;k<60;k++){ const x=bleed&&i===0?W-w*(.62+rnd()*.15):rnd()*Math.max(1,W-w-6), y=bleed&&i===0?rnd()*Math.max(1,H-w):8+rnd()*Math.max(1,H-w-16);
