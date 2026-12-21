@@ -78,15 +78,19 @@
       /* Dec 21 2026 (Noa: "just randomize it, but make it look good"): each day picks one of several looks (one big doodle, two medium,
          a small scattered few, a big one with a tiny one, one cut off by the edge…), then places them at random spots that don't touch,
          keeping each new one as far as possible from the others so the space stays balanced. Smaller spaces get fewer doodles. */
-      const base=Math.min(W,H*.75,340), fit=Math.max(1,Math.min(8,Math.round(W*H/30000)));
+      /* Dec 21 2026 (Noa: "go wilder with the sizes, much bigger"): the biggest can nearly fill the space; the smallest stay as they were */
+      const base=Math.min(W*.92,H*.92,600), fit=Math.max(1,Math.min(8,Math.round(W*H/30000)));
       const LOOKS=[[.8],[.5,.42],[.3,.26,.33],[.66,.2],[.24,.21,.27,.19],[.9,.24],[.44,.22,.3],[.58,.3]];
       let look=LOOKS[Math.floor(rnd()*LOOKS.length)].slice(0,fit); if(H<220){ const b2=Math.min(W,H*.95,340); look=W>700?[.7+rnd()*.25,.45+rnd()*.2]:[.75]; look=look.map(f=>f*b2/base); }
       if(H>480&&look.length<2) look.push(.2+rnd()*.12);   /* a tall space never gets just one lonely doodle */
       /* Dec 21 2026 (Noa: "it still looks pretty empty"): bigger spaces get extra small and medium doodles, up to 8, still scattered and never touching */
       const want=Math.max(look.length,Math.min(8,Math.round(W*H/(H<220?38000:42000))));
       while(look.length<want) look.push(rnd()<.35?.34+rnd()*.14:.16+rnd()*.12);
+      /* a roomy space always gets one really big doodle (placed first, so it gets the room) and often a second large one */
+      if(W*H>90000){ look[0]=Math.max(look[0],.62+rnd()*.33); if(look.length>3&&rnd()<.6) look[1]=Math.max(look[1],.45+rnd()*.2); }
       const bleed=look[0]>=.85&&d.dataset.bleed!=="0", boxes=[];   /* only at a real paper edge, never against another card */
-      look.forEach((f,i)=>{ const w=Math.max(H<140?44:58,Math.min(base*f*(.9+rnd()*.2),H-12)); let best=null, bestD=-1;
+      look.forEach((f,i)=>{ const grow=f>=.4?.9+rnd()*.55:.85+rnd()*.5;   /* big and medium ones swing much more, upwards */
+        const w=Math.max(H<140?44:58,Math.min(base*f*grow,H-12,W-12)); let best=null, bestD=-1;
         for(let k=0;k<60;k++){ const x=bleed&&i===0?W-w*(.62+rnd()*.15):rnd()*Math.max(1,W-w-6), y=bleed&&i===0?rnd()*Math.max(1,H-w):8+rnd()*Math.max(1,H-w-16);
           const hit=boxes.some(q=>x<q.x+q.w+14&&x+w+14>q.x&&y<q.y+q.w+14&&y+w+14>q.y); if(hit) continue;
           const dmin=boxes.length?Math.min(...boxes.map(q=>Math.hypot((x+w/2)-(q.x+q.w/2),(y+w/2)-(q.y+q.w/2)))):rnd()*100; if(dmin>bestD){ bestD=dmin; best={x,y,w}; } }
