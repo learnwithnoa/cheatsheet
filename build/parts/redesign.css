@@ -1945,3 +1945,5 @@ html.rd #rdHome .rdh-on{display:inline-flex;align-items:center;gap:6px}
 .park-b.pk-on svg{filter:drop-shadow(0 3px 0 rgba(0,0,0,.15)) drop-shadow(0 0 7px rgba(47,168,79,.9))}
 .park-b.pk-on .po::before{content:"";display:inline-block;width:7px;height:7px;background:#2FA84F;margin-right:5px;vertical-align:1px}
 html.cs-simple .on-wrap{display:none!important}
+/* Dec 21 2026 (Noa): the 36px close square sat on top of tip text: tips keep room for it on the right */
+html.rd .dismissible:has(>.tip-x){padding-right:62px!important;min-height:58px;box-sizing:border-box}
