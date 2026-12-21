@@ -955,3 +955,12 @@ if 'id:"2026-1221-star"' not in s:
   ]},
 ''',1)
     open(p,"w",encoding="utf-8").write(s)
+
+# Dec 21: club polish (quiet: no pop-up)
+s=open(p,encoding="utf-8").read()
+if 'id:"2026-1221-clubtidy"' not in s:
+    s=s.replace(a,a+'''  {id:"2026-1221-clubtidy", date:"December 21, 2026", aud:"club", title:"Club page, tidier", items:[
+    ["🧽","Small fixes","Every class card on <b>This week</b> has its own colour now (Wildcard Wednesday was missing one), the <b>🧩 Live board</b> button always sits at the bottom of the card, the small → buttons are easier to tap, and the dates in <b>Past weeks</b> line up.","club"]
+  ]},
+''',1)
+    open(p,"w",encoding="utf-8").write(s)

@@ -1873,3 +1873,21 @@ html.rd #rdHome .rdh-arthint.rd-bye{animation:rdHintOut .25s ease forwards}
 @media (prefers-reduced-motion:reduce){html.rd #rdHome .rdh-arthint{animation:none;opacity:1}}
 html.rd.cs-simple #rdHome .rdh-arthint{display:none}
 @media (max-width:640px){html.rd #rdHome .rdh-arthint{right:14px;top:40px;font-size:10px;flex-direction:column;align-items:flex-end;gap:0}html.rd #rdHome .rdh-arthint svg{width:30px;height:22px;margin:0 14px 0 0;transform:rotate(80deg)}}
+/* Club polish (Noa, Dec 21 2026): roomier small buttons, Wildcard Wednesday gets its colour, live board button always at the bottom,
+   the "Questions or something to share?" strip, and the "Week of…" dates in Past weeks lined up in one column */
+html.rd #v-club .cl-mego{display:inline-flex!important;align-items:center;justify-content:center;gap:6px;padding:8px 14px!important;min-height:36px;line-height:1!important;box-sizing:border-box;white-space:nowrap;flex:none;margin-left:auto}
+html.rd #v-club .cl-catch .cl-mego{min-width:42px;padding:8px 12px!important;font-size:15px!important}
+html.rd #v-club :is(.cl-catch,.cl-mestrip):hover .cl-mego{background:var(--pop)!important;color:var(--pop-ink)!important}
+html.rd #v-club .cl-cls.k2{border-top:5px solid #19A88A!important}
+html.rd[data-rdt="sepia"] #v-club .cl-cls.k2{border-top-color:#6E8B5A!important}
+html.rd[data-rdt="night"] #v-club .cl-cls.k2{border-top-color:#3FD6B0!important}
+html.rd[data-rdt="unicorn"] #v-club .cl-cls.k2{border-top-color:#B8F5A0!important}
+html.rd #v-club .cl-cls>.cl-cact{margin-top:auto;padding-top:8px}
+html.rd #v-club .cl-cls>.cl-cact:empty{display:none}
+html.rd #v-club .cl-towall{display:flex!important;align-items:center;gap:14px;flex-wrap:wrap;padding:10px 12px 10px 16px!important;min-height:58px;box-sizing:border-box;margin:16px 0 0!important}
+html.rd #v-club .cl-towall:hover{background:var(--surface)!important;color:var(--ink)!important}
+html.rd #v-club .cl-towall .cs-act{padding:9px 14px!important;margin:0!important;line-height:1.15!important;min-height:38px;box-sizing:border-box}
+html.rd #v-club .cl-towall .cs-act:hover{background:var(--pop)!important;color:var(--pop-ink)!important}
+html.rd #v-club .cl-past>summary{display:grid!important;grid-template-columns:minmax(0,1fr) 210px 18px;align-items:center;column-gap:18px}
+html.rd #v-club .cl-past>summary>span{margin-left:0!important;text-align:left}
+@media (max-width:640px){html.rd #v-club .cl-past>summary{grid-template-columns:minmax(0,1fr) 18px;row-gap:4px}html.rd #v-club .cl-past>summary>span{grid-column:1;grid-row:2}}
