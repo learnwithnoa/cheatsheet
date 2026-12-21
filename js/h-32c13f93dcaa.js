@@ -104,7 +104,7 @@ pp: {
     stage: { en: "Practice: Stage", es: "Practica: etapa" },
     wrong: { en: "Not", es: "No" }, right: { en: "Say", es: "Mejor" },
     show: { en: "Show answer", es: "Ver respuesta" },
-    advNote: { en: "For B2–C1. You don’t need it for stages 1–7, but it helps you sound natural. Stage 8 (Advanced) practices it once you pass stage 7 or test out.", es: "Para nivel B2–C1. No lo necesitas para las etapas 1–7, pero te ayuda a sonar natural. La etapa 8 (Avanzado) lo practica cuando apruebes la etapa 7 o des el examen para eximirte." },
+    advNote: { en: "For B2–C1. You don’t need it for the main stages, but it helps you sound natural. The ⭐ Advanced stage (the last one) practices it once you pass the stage before it or test out.", es: "Para nivel B2–C1. No lo necesitas para las etapas principales, pero te ayuda a sonar natural. La etapa ⭐ Avanzado (la última) lo practica cuando pasas la etapa anterior o haces el test."},
     listen: { en: "Listen", es: "Escuchar" }
   };
   function block(b) {

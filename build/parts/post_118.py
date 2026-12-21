@@ -907,3 +907,12 @@ if 'id:"2026-1221-duelfold"' not in s:
   ]},
 ''',1)
     open(p,"w",encoding="utf-8").write(s)
+
+# Dec 21: "Learn it first" explains every rule (quiet: no pop-up)
+s=open(p,encoding="utf-8").read()
+if 'id:"2026-1221-learn"' not in s:
+    s=s.replace(a,a+'''  {id:"2026-1221-learn", date:"December 21, 2026", title:"Learn it first, explained", items:[
+    ["📖","Clearer lessons","Every grammar module's <b>Learn it first</b> now explains each point: what it means, when to use it and how to choose, with more examples. Big changes in Prepositions, Confused words, Present continuous, Modal verbs, Comparatives, Some/any, Past perfect, the Passive, Relative clauses and Reported speech.","quiz"]
+  ]},
+''',1)
+    open(p,"w",encoding="utf-8").write(s)

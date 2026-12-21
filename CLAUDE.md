@@ -198,6 +198,8 @@ New grammar module: any number of core stages (about 4–8) plus an `adv:true` s
 
 ## Practice questions (build/parts/*bank.js)
 
+- "Learn it first" lessons (`build/parts/lessons_more.js`, `lesson_pp.js`; Noa, Dec 21 2026): every section must TEACH, not just list. Each one needs a `p` that explains what it means, when / why you use it and how to choose (plus Spanish comparison where it helps), then examples with Spanish; a table or a list of examples alone is never enough. Every stage of the bank needs a section that teaches what that stage practices. Check new modules with a quick scan for sections with no `p`.
+
 - Line format: `sentence with ___ (hint) | right answers separated by / | 3 wrong options | why | Spanish`.
 - Every correct answer must be accepted, and no "wrong" option may be correct English (Noa checked this, Nov 2026).
   If another answer is correct but isn't what the stage practices, add it with `~` (e.g. `has lost/~lost`): it's never marked wrong,
