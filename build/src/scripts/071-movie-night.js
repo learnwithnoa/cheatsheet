@@ -62,15 +62,22 @@
   /* Dec 21 2026 (Noa): on computers the Movie Night card ends where its content ends; the space under it (next to the taller
      Secret Santa card) gets pencil doodles from the Hibi Tech Grunge kit (img/doodle/), as many as fit. Decoration only;
      a mouse over one smudges it a little, like a thumb on graphite. */
-  const DOODLES=["scribble","contours","orbit","globe","wavegrid","torus","spiky","star"];
+  const DOODLES=["globe","torus","contours","scribble","orbit","wavegrid","spiky","star"];
+  /* Dec 21 2026 (Noa: "less is more, more natural, not in a grid"): one big doodle plus one or two small ones, floating at
+     different sizes and angles. The picks and spots change every day (same for everyone that day), never on every render. */
   function doodles(){
     document.querySelectorAll(".ev-pair").forEach(p=>{
       let d=p.querySelector(":scope>.ev-doodles"); if(!d){ d=document.createElement("div"); d.className="ev-doodles"; d.setAttribute("aria-hidden","true"); p.append(d); }
       if(!d.offsetParent){ if(d.childElementCount) d.innerHTML=""; return; }
-      const H=d.clientHeight, W=d.clientWidth, cols=W>420?3:2, rows=Math.floor((H-10)/150), n=Math.max(0,Math.min(DOODLES.length,rows*cols));
-      if(+d.dataset.n===n&&+d.dataset.c===cols) return; d.dataset.n=n; d.dataset.c=cols; d.style.setProperty("--cols",cols);
-      const seed=p.id==="evHome"?3:0, R=[-8,6,-3,10,-6,4,-11,7];
-      d.innerHTML=Array.from({length:n},(_,i)=>{ const k=DOODLES[(i+seed)%DOODLES.length]; return `<span class="ev-dd" style="--r:${R[i%R.length]}deg;--x:${(i*37%41)-20}px;--y:${(i*53%31)-15}px;--w:${[118,92,128,100,84,122,96,110][i%8]}px"><img src="img/doodle/${k}.png" alt="" loading="lazy" decoding="async" draggable="false"></span>`; }).join("");
+      const H=d.clientHeight, W=d.clientWidth, key=Math.round(H/40)+"x"+Math.round(W/40); if(d.dataset.k===key) return; d.dataset.k=key;
+      const day=Math.floor((Date.now()-3*36e5)/864e5)+(p.id==="evHome"?7:0); let r=day*9301+49297; const rnd=()=>(r=(r*9301+49297)%233280)/233280;
+      const pick=DOODLES.slice().sort(()=>rnd()-.5), out=[];
+      const put=(k,w,x,y)=>{ if(w<70||x<0||y<0||x+w>W+6||y+w>H) return false; out.push(`<span class="ev-dd" style="left:${x|0}px;top:${y|0}px;--w:${w|0}px;--r:${((rnd()*24)-12).toFixed(1)}deg"><img src="img/doodle/${k}.png" alt="" loading="lazy" decoding="async" draggable="false"></span>`); return true; };
+      if(H>=230){ const big=Math.min(W*.72,H*.55,320), x=W*(.02+rnd()*.12), y=H*(.03+rnd()*.06); put(pick[0],big,x,y);
+        const s2=Math.min(140,W*.34)*(.7+rnd()*.4), y2=Math.min(H-s2-8,y+big+18+rnd()*40); put(pick[1],s2,W-s2-W*(.04+rnd()*.12),y2);
+        if(H-(y2+s2)>120){ const s3=Math.min(105,W*.26)*(.7+rnd()*.4); put(pick[2],s3,W*(.05+rnd()*.2),Math.min(H-s3-12,y2+s2*.6+40+rnd()*(H-y2-s2-s3))); } }
+      else if(H>=110){ const s1=Math.min(H-16,120); put(pick[0],s1,W*(.1+rnd()*.5),8); }
+      d.innerHTML=out.join("");
     }); }
   { let dt=0; const dl=()=>{ clearTimeout(dt); dt=setTimeout(doodles,120); }; addEventListener("resize",dl); setInterval(dl,3000);
     if(window.ResizeObserver){ const ro=new ResizeObserver(dl); const watch=()=>document.querySelectorAll(".ev-pair>.sn-card").forEach(c=>{ if(!c.dataset.ro){ c.dataset.ro="1"; ro.observe(c); } }); setInterval(watch,2000); watch(); } }
