@@ -8,6 +8,8 @@ Sin Nervios course page (Dec 20 2026):
   course-set '{"zoom":"https://…"}'        change name / zoom / time ["20:00","21:30"] / clubWeeks / hide
   course-class N '{"rec":"…","recap":"…"}' add a class's recording link and recap (also title, topic, date)
   course-note '<email or full name>' '<text>' [YYYY-MM-DD]   a private note for one student (only they and Noa see it)
+  course-pay '<email or full name>' '{"amount":78000,"date":"YYYY-MM-DD","method":"Mercado Pago","ref":"<operation id>","fee":2777,"cur":"CLP","note":"…"}'   log a course payment (same ref twice = ignored); counts in Earnings → Money in
+  course-boleta '<email or full name>' '<number|issued|off>'   mark the boleta for their payment (private to Noa)
   course-sync                              rewrite everyone's page (e.g. after they sign in for the first time)
 
 Signs in as the nightly helper account (password from the HUB_PASSWORD env var)
@@ -926,7 +928,7 @@ def course_cmd(tok, tu, a):
     if cmd == "course":
         out = {k: c.get(k) for k in ("name", "zoom", "time", "clubWeeks")}
         out["classes"] = [{"n": x["n"], "date": x["date"], "title": x.get("title"), "rec": bool(x.get("rec")), "recap": bool(x.get("recap"))} for x in c.get("classes", [])]
-        out["members"] = [{"name": x.get("name"), "email": x.get("email"), "onHibi": bool(x.get("uid")), "notes": len((c.get("notes") or {}).get(x.get("uid") or "-", []))} for x in c.get("members", [])]
+        out["members"] = [{"name": x.get("name"), "email": x.get("email"), "onHibi": bool(x.get("uid")), "notes": len((c.get("notes") or {}).get(x.get("uid") or "-", [])), "paid": sum(float(p.get("amount") or 0) for p in x.get("pay", [])), "boleta": x.get("boleta", False)} for x in c.get("members", [])]
         out["saved"] = bool(m.get("snCourse"))
         print(json.dumps(out, ensure_ascii=False, indent=1)); return
     if cmd == "course-add":       # course-add '<email>' ['<name>']
@@ -952,6 +954,17 @@ def course_cmd(tok, tu, a):
         x = sn_find(c, a[1])
         if not x.get("uid"): raise SystemExit("They haven't signed in to Hibi yet, so the note has nowhere to go. Add it after they sign in.")
         c.setdefault("notes", {}).setdefault(x["uid"], []).append({"date": a[3] if len(a) > 3 else datetime.date.today().isoformat(), "text": a[2]})
+    elif cmd == "course-pay":     # course-pay '<who>' '{"amount":78000,"date":"2026-12-20","method":"Mercado Pago","ref":"195401891647","fee":2777}'
+        x = sn_find(c, a[1]); o = json.loads(a[2])
+        if not o.get("amount") or not o.get("date"): raise SystemExit("course-pay needs amount and date.")
+        pay = x.setdefault("pay", [])
+        if o.get("ref") and any(str(p.get("ref")) == str(o["ref"]) for p in pay):
+            print(json.dumps({"ok": True, "note": "already logged"})); return
+        pay.append({k: o[k] for k in ("amount", "date", "cur", "method", "ref", "fee", "note") if k in o})
+    elif cmd == "course-boleta":  # course-boleta '<who>' '<number|issued|off>'
+        x = sn_find(c, a[1]); v = (a[2] if len(a) > 2 else "issued").strip()
+        if v.lower() in ("off", "no", "-"): x.pop("boleta", None)
+        else: x["boleta"] = True if v.lower() == "issued" else v
     elif cmd == "course-sync":
         pass
     else:

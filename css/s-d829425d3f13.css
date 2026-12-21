@@ -5286,6 +5286,15 @@ html.rd .va-banner button:hover{background:var(--pop,#F2D21B)!important;color:#1
 .rvf-send{min-height:48px;border:2px solid #1A1A1A;background:var(--pop,#F2D21B);color:#1A1A1A;font:700 14px var(--mono,"Space Mono"),monospace;box-shadow:3px 3px 0 #1A1A1A;cursor:pointer;border-radius:0}
 .rvf :focus-visible,.rvn :focus-visible{outline:3px solid var(--pop,#F2D21B);outline-offset:2px}
 html[data-theme=dark] .rvf-err,html[data-rdt=night] .rvf-err{color:#FF8A80}
+/* Sin Nervios payment tracker (Noa only, Dec 20 2026) */
+#v-sinnervios .snv-sum{margin:0 0 10px;font:400 14px var(--mono)}
+#v-sinnervios .snv-pay{margin:0 0 8px;font:400 13px var(--mono);display:grid;gap:3px}
+#v-sinnervios .snv-tag{display:inline-block;justify-self:start;padding:2px 8px;border:1.5px solid var(--rule);font:500 12px var(--mono)}
+#v-sinnervios .snv-pay.is-paid .snv-tag{background:var(--pop,#F5D90A);color:#1c1c1a}
+#v-sinnervios .snv-pay.is-pend .snv-tag{background:var(--bg);color:var(--muted)}
+#v-sinnervios .snv-boleta{color:var(--muted)}
+#v-sinnervios .snv-pr{padding-left:2px}
+
 
 
 /* landing light/dark switch: line icons that roll (Nov 27 2026) */

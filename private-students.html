@@ -755,7 +755,11 @@ function monthStats() {
 function earned() {
   const by = {}; let usd = 0, usdY = 0; const y = today().slice(0, 4);
   S.forEach(s => s.payments.forEach(p => { if (!p.date) return; const mo = p.date.slice(0, 7); if (p.cur === "USD") { const u = +p.clp || money(p.amount); if (mo === today().slice(0, 7)) usd += u; if (p.date.startsWith(y)) usdY += u; by[mo] = (by[mo] || 0) + Math.round(u * (p.rate || usdRate)); return; } const v = money(p.clp ?? p.amount); if (v) by[mo] = (by[mo] || 0) + v; }));
-  return { by, usd, usdY };
+  /* Sin Nervios course payments (Noa, Dec 20 2026): t-hubmeta.snCourse.members[].pay, pesos by payment month */
+  let sn = 0, snY = 0, snN = 0;
+  (((meta && meta.snCourse && meta.snCourse.members) || [])).forEach(m => (m.pay || []).forEach(p => { if (!p.date) return; const mo = p.date.slice(0, 7), v = Math.round((+p.amount || 0) * (p.cur === "USD" ? usdRate : 1)); if (!v) return;
+    by[mo] = (by[mo] || 0) + v; snN++; if (p.date.startsWith(y)) snY += v; if (mo === today().slice(0, 7)) sn += v; }));
+  return { by, usd, usdY, sn, snY, snN };
 }
 function expected() {
   const out = [];
@@ -881,6 +885,7 @@ function renderMoney() {
   const mx = Math.max(1, ...ms.map(m => e.by[m] || 0)), now = today().slice(0, 7);
   $("moneyBox").innerHTML = `<h2>💰 Money in</h2><div class="muted small">Pesos received per month (payments with an amount; ≈ = estimated from the pack price)</div>
     <div class="mbars">${ms.map(m => `<div class="${m === now ? "now" : ""}" title="${clp(e.by[m] || 0)}"><span>${(e.by[m] || 0) ? Math.round((e.by[m] || 0) / 1000) + "k" : ""}</span><i style="height:${Math.round((e.by[m] || 0) / mx * 80)}px"></i>${new Date(m + "-15").toLocaleDateString("en-US", { month: "short" })}</div>`).join("")}</div>
+    ${e.snN ? `<p class="muted small" style="margin:8px 0 0">Includes the Sin Nervios course: ${clp(e.snY)} this year (${e.snN} payment${e.snN === 1 ? "" : "s"}).</p>` : ""}
     ${e.usdY ? `<p class="muted small" style="margin:8px 0 0">Includes US$${e.usdY} this year, converted at the dollar rate of each payment day (today: 1 USD ≈ ${clp(usdRate)}).</p>` : ""}`;
   clubMoney(e.by[now] || 0);
   const ex = expected();
