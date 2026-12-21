@@ -120,6 +120,24 @@ hybrid|some people are in the room and some are online|It's a [hybrid] meeting: 
 breakout room|a small group inside a bigger online meeting|Now we'll split into [breakout rooms] for ten minutes.|breakouts room,breaking rooms,broke out rooms
 action items|the tasks people must do after a meeting|Before we finish, let's go over the [action items/~next steps].|actions items,acting items,action itemes
 wrap up|to finish a meeting or a talk|Let's [wrap up/~finish/~stop/~end] here. Thanks, everyone!|wrap off,wrap down,wrapping up
+`},
+ {id:"health", ico:"🩺", t:"Health and medical words", sub:"appointment, sore throat, prescription, ultrasound…", w:`
+make an appointment|to book a time to see a doctor or dentist|I need to [make an appointment] with the dentist.|make an hour,do an appointment,take an hour
+see a doctor|to go to the doctor|You should [see a doctor/~go to the doctor] about that cough.|visit a doctor,watch a doctor,look a doctor
+check-up|a general medical exam|I go for a [check-up/checkup] once a year.|check-in,revision,checking
+sick leave|time off work because you are sick|I'm on [sick leave] this week.|sick license,sick permission,sickness leave
+headache|a pain in your head|I have a terrible [headache].|head pain,headhurt,head ache's
+sore throat|a pain in your throat|I can't talk much, I have a [sore throat].|pain throat,sick throat,hurt throat
+fever|a high body temperature|My son has a [fever/~temperature].|fiebre,hot,heat
+dizzy|feeling that everything is spinning|I feel [dizzy] when I stand up.|mared,dizzied,seasick
+take (medicine)|to swallow or use medicine|I'm [taking] cough syrup three times a day.|drinking,eating,doing
+prescription|a doctor's paper that lets you buy a medicine|You need a [prescription] to buy this.|recipe,receipt,recept
+over the counter|without a prescription|You can buy it [over the counter].|over the table,on the counter,over the desk
+side effects|bad things a medicine can cause|This medicine can have [side effects].|side affects,side results,effects side
+ultrasound|a medical exam with sound waves (ecografía)|I had an [ultrasound] yesterday.|ecography,ecografy,ultrasonic
+blood test|an exam of your blood|I have a [blood test] on Monday.|blood exam's,sangre test,bloody test
+stitches|thread to close a cut (puntos)|The cut needed five [stitches].|points,dots,sticks
+under the weather|a little sick|I'm feeling a bit [under the weather].|under the rain,below the weather,under weather
 `}
 ];
 VOC_SETS.forEach(set=>{

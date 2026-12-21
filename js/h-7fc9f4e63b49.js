@@ -1994,6 +1994,24 @@ hybrid|some people are in the room and some are online|It's a [hybrid] meeting: 
 breakout room|a small group inside a bigger online meeting|Now we'll split into [breakout rooms] for ten minutes.|breakouts room,breaking rooms,broke out rooms
 action items|the tasks people must do after a meeting|Before we finish, let's go over the [action items/~next steps].|actions items,acting items,action itemes
 wrap up|to finish a meeting or a talk|Let's [wrap up/~finish/~stop/~end] here. Thanks, everyone!|wrap off,wrap down,wrapping up
+`},
+ {id:"health", ico:"🩺", t:"Health and medical words", sub:"appointment, sore throat, prescription, ultrasound…", w:`
+make an appointment|to book a time to see a doctor or dentist|I need to [make an appointment] with the dentist.|make an hour,do an appointment,take an hour
+see a doctor|to go to the doctor|You should [see a doctor/~go to the doctor] about that cough.|visit a doctor,watch a doctor,look a doctor
+check-up|a general medical exam|I go for a [check-up/checkup] once a year.|check-in,revision,checking
+sick leave|time off work because you are sick|I'm on [sick leave] this week.|sick license,sick permission,sickness leave
+headache|a pain in your head|I have a terrible [headache].|head pain,headhurt,head ache's
+sore throat|a pain in your throat|I can't talk much, I have a [sore throat].|pain throat,sick throat,hurt throat
+fever|a high body temperature|My son has a [fever/~temperature].|fiebre,hot,heat
+dizzy|feeling that everything is spinning|I feel [dizzy] when I stand up.|mared,dizzied,seasick
+take (medicine)|to swallow or use medicine|I'm [taking] cough syrup three times a day.|drinking,eating,doing
+prescription|a doctor's paper that lets you buy a medicine|You need a [prescription] to buy this.|recipe,receipt,recept
+over the counter|without a prescription|You can buy it [over the counter].|over the table,on the counter,over the desk
+side effects|bad things a medicine can cause|This medicine can have [side effects].|side affects,side results,effects side
+ultrasound|a medical exam with sound waves (ecografía)|I had an [ultrasound] yesterday.|ecography,ecografy,ultrasonic
+blood test|an exam of your blood|I have a [blood test] on Monday.|blood exam's,sangre test,bloody test
+stitches|thread to close a cut (puntos)|The cut needed five [stitches].|points,dots,sticks
+under the weather|a little sick|I'm feeling a bit [under the weather].|under the rain,below the weather,under weather
 `}
 ];
 VOC_SETS.forEach(set=>{
@@ -5565,6 +5583,87 @@ Let's wrap ___ here. Thanks, everyone!|up|wrap up.
 With all due ___, I disagree.|respect|with all due respect.
 `);
 
+/* Health and medical words (Noa, Dec 21 2026: idea from classes with Francisco, Felipe Toledo and Eydan — "ecografía?", "I am drinking syrup"). Format and ~ as in vexbank.js. */
+const VHL_STAGES=[
+ {n:1, t:"At the doctor's", sub:"make an appointment, see a doctor, check-up, waiting room, sick leave…", why:"Going to the doctor: make an appointment · see a doctor (no \"visit\") · a check-up · a GP / a specialist · the waiting room · sick leave (licencia médica) · a medical certificate · health insurance.", es:"En el médico: make an appointment (pedir hora) · see a doctor (ir al médico) · check-up (chequeo) · waiting room (sala de espera) · sick leave (licencia médica) · health insurance (previsión, seguro).", q:`
+I need to make an ___ with the dentist. (hora)|appointment|hour,date,cite|make an appointment = pedir hora.|pedir hora = make an appointment.
+Yesterday I ___ a doctor because my back hurt. (fui al médico)|saw/went to/~visited|watched,looked,attended|see a doctor = go to the doctor ("visit" sounds like a social visit).|fui al médico = I saw a doctor.
+I go for a ___ once a year, even if I feel fine. (chequeo)|check-up/checkup|check-in,checking,revision|a check-up = a general exam.|chequeo = check-up.
+We waited for an hour in the ___ room. (sala de espera)|waiting|wait,expecting,hope|the waiting room.|sala de espera = waiting room.
+My doctor sent me to a ___ for my knee. (especialista)|specialist|especialist,special,expert doctor|a specialist (no "e" at the start).|especialista = specialist.
+I'm on sick ___ this week, so I'm not working. (licencia médica)|leave|license,licence,permission|sick leave = time off work because you're sick.|licencia médica = sick leave.
+My boss asked me for a medical ___. (certificado)|certificate/note|certify,paper,receipt|a medical certificate / a doctor's note.|certificado médico = medical certificate.
+Does your health ___ cover this? (seguro / previsión)|insurance/plan|assurance,secure,prevision|health insurance.|previsión / seguro de salud = health insurance.
+The doctor asked about my medical ___: old illnesses and operations. (historial)|history/record/records|historial,story,past|medical history = your past illnesses.|historial médico = medical history.
+"What seems to be the ___?" "I've had a cough for a week." (problema)|problem/matter/trouble/~issue|wrong,happen,pass|What seems to be the problem? = ¿Qué le pasa?|¿Qué le pasa? = What seems to be the problem?
+`},
+ {n:2, t:"How do you feel? Symptoms", sub:"headache, sore throat, fever, cough, dizzy, I feel sick…", why:"Symptoms: I have a headache / a sore throat / a fever / a cough / a runny nose / a stomachache · I feel dizzy (mareado) · I feel sick (náuseas) · It hurts · I caught a cold / the flu.", es:"Síntomas: dolor de cabeza = headache · dolor de garganta = sore throat · fiebre = fever · tos = cough · nariz que gotea = runny nose · mareado = dizzy · náuseas = I feel sick · resfrío = a cold.", q:`
+I have a terrible ___. Can you turn off the music? (dolor de cabeza)|headache/head ache|head pain,headpain,headhurt|a headache.|dolor de cabeza = headache.
+I can't talk much, I have a ___ throat. (dolor de garganta)|sore|pain,hurt,sick|a sore throat.|dolor de garganta = sore throat.
+My son has a ___ of 39 degrees. (fiebre)|fever/temperature/~high temperature|fiebre,hot,calor|a fever / a temperature.|fiebre = fever.
+I've had a bad ___ all week. I can't stop coughing. (tos)|cough|tos,cought,coffee|a cough (pronounced "coff").|tos = cough.
+I have a ___ nose. I need tissues. (nariz que gotea)|runny|running,flowing,wet|a runny nose.|nariz que gotea = runny nose.
+When I stood up, I felt ___ and had to sit down. (mareado)|dizzy|seasick,mared,drunk|dizzy = mareado (the room spins).|mareado = dizzy.
+I think I ate something bad. I feel ___. (con náuseas)|sick/nauseous/~ill|sicky,sickness,nausea|I feel sick (UK/US) = I want to vomit.|tengo náuseas = I feel sick.
+My knee ___ when I go up the stairs. (duele)|hurts/aches/~is killing me|hurting,pains,dolors|it hurts (he/she/it + s).|me duele = it hurts.
+I ___ a cold last weekend. (me resfrié)|caught/got/had|took,grabbed,stayed|catch a cold (caught).|me resfrié = I caught a cold.
+I can't come to class, I have the ___. (gripe)|flu|grip,gripe,flue|the flu.|gripe = the flu.
+`},
+ {n:3, t:"Medicine and the pharmacy", sub:"take (not drink), pills, syrup, prescription, side effects, twice a day…", why:"Medicine: you TAKE medicine (pills, syrup, drops), you don't drink it · a prescription (receta) · over the counter (sin receta) · a painkiller · side effects · twice a day · the pharmacy / drugstore.", es:"Remedios: se dice TAKE (take a pill, take syrup), no drink · receta = prescription · sin receta = over the counter · analgésico = painkiller · efectos secundarios = side effects · dos veces al día = twice a day.", q:`
+I'm ___ cough syrup three times a day. (tomando)|taking|drinking,eating,doing|You TAKE medicine, even liquid medicine.|tomar un remedio = take medicine.
+Take one ___ after breakfast with water. (pastilla)|pill/tablet/~capsule|pildor,pastill,capsul|a pill / a tablet.|pastilla = pill / tablet.
+You can't buy this without a ___. (receta)|prescription|recipe,receipt,recept|a prescription (recipe = receta de cocina!).|receta médica = prescription.
+You can buy paracetamol over the ___, no prescription needed. (sin receta)|counter|table,desk,shelf|over the counter = without a prescription.|sin receta = over the counter.
+I took a ___ for my headache. (analgésico)|painkiller/pain killer/~pain reliever|killpain,pain-kill,dolor killer|a painkiller.|analgésico = painkiller.
+This medicine can have side ___, like feeling sleepy. (efectos)|effects|affects,results,efects|side effects.|efectos secundarios = side effects.
+Take it ___ a day: morning and night. (dos veces)|twice/two times|two time,double,twicely|twice = two times.|dos veces = twice.
+I'm ___ to penicillin, so I can't take it. (alérgico)|allergic|allergy,alergic,allergical|allergic to something.|alérgico a = allergic to.
+Can you buy some medicine at the ___ on your way home? (farmacia)|pharmacy/drugstore/chemist's/~chemist|farmacy,drugs store,apothecary|pharmacy / drugstore (US) / chemist's (UK).|farmacia = pharmacy / drugstore.
+The doctor says I have to finish the ___ of antibiotics. (tratamiento)|course/treatment|cure,tratament,turn|finish the course of antibiotics.|terminar el tratamiento = finish the course.
+`},
+ {n:4, t:"Tests and the hospital", sub:"ultrasound, blood test, X-ray, emergency room, stitches, surgery…", why:"Exams and the hospital: an ultrasound (ecografía) · a blood test (examen de sangre) · an X-ray (radiografía) · a scan · the emergency room (urgencias) · stitches (puntos) · surgery / an operation · a shot / an injection · results.", es:"Exámenes y hospital: ecografía = ultrasound · examen de sangre = blood test · radiografía = X-ray · urgencias = emergency room (ER) · puntos = stitches · operación = surgery / an operation · inyección = a shot.", q:`
+Yesterday I had an ___ to check my stomach. (ecografía)|ultrasound/~scan|ecografy,ecografic,ultrasonic|ultrasound = ecografía.|ecografía = ultrasound.
+I have to go without breakfast for my ___ test tomorrow. (examen de sangre)|blood|sangre,blooding,bloody|a blood test.|examen de sangre = blood test.
+They took an ___ of my wrist, and it wasn't broken. (radiografía)|X-ray/x-ray/xray|radiography,radio,x-rays photo|an X-ray.|radiografía = X-ray.
+He cut his hand, so we took him to the emergency ___. (urgencias)|room/department|service,urgency,place|the emergency room (ER) / A&E (UK).|urgencias = emergency room.
+The cut was deep, so I needed five ___. (puntos)|stitches|points,dots,sutures points|stitches = puntos.|puntos = stitches.
+My dad had ___ on his knee last month. (una operación)|surgery/an operation|a cirugy,an operate,a operation|have surgery / have an operation.|operarse = have surgery.
+The nurse gave me a ___ in my arm. (inyección / vacuna)|shot/jab/~vaccine|punch,inyection,sting|a shot (US) / a jab (UK) / an injection.|inyección = a shot / an injection.
+The doctor will call you when the test ___ are ready. (resultados)|results|resolts,answers,resultants|test results.|resultados = results.
+After the accident, she was ___ to hospital for two nights. (internada)|admitted|internated,entered,hospitalised in|be admitted to hospital = quedar internado.|quedar internado = be admitted.
+The ___ took my blood pressure before the doctor came in. (enfermera)|nurse|infirmary,nursery,enfermer|a nurse.|enfermera = nurse.
+`},
+ {n:5, adv:true, t:"Advanced: talking about your health", sub:"under the weather, on the mend, get over, run down, sprain, flare-up…", why:"B2 health language: under the weather (a bit sick) · on the mend (getting better) · get over a cold · feel run down (tired, weak) · sprain your ankle · a flare-up · a splitting headache · come down with something · be back on your feet.", es:"under the weather (medio enfermo) · on the mend (mejorándose) · get over (recuperarse de) · run down (agotado) · sprain (torcerse) · come down with (enfermarse de) · back on your feet (recuperado).", q:`
+I'm feeling a bit under the ___ today. I think I'll stay home. (medio enfermo)|weather|rain,clouds,climate|under the weather = a little sick.|medio enfermo = under the weather.
+I was really sick last week, but I'm on the ___ now. (mejorándome)|mend|fix,repair,road|on the mend = getting better.|me estoy mejorando = I'm on the mend.
+It took me two weeks to get ___ the flu. (recuperarme de)|over|out,off,on|get over an illness = recover from it.|recuperarse de = get over.
+I've been working so much that I feel completely run ___. (agotado)|down|out,off,over|run down = tired and weak.|agotado = run down.
+I ___ my ankle playing football. (me torcí)|sprained/twisted/~hurt|torced,torsed,broked|sprain your ankle = torcerse el tobillo.|me torcí el tobillo = I sprained my ankle.
+I think I'm coming ___ with something. My throat is starting to hurt. (enfermándome de algo)|down|up,in,over|come down with = start to get sick.|me estoy enfermando = I'm coming down with something.
+I have a ___ headache. Please talk quietly. (terrible, partida)|splitting/pounding/~terrible|breaking,cutting,splitted|a splitting headache = a very bad one.|un dolor de cabeza terrible = a splitting headache.
+My allergies always flare ___ in spring. (empeoran de repente)|up|out,on,off|flare up = suddenly get worse.|empeorar de repente = flare up.
+After the operation, he was back on his ___ in a month. (recuperado)|feet|legs,foot,toes|back on your feet = recovered.|recuperado = back on your feet.
+Lie down and get some rest. Doctor's ___! (orden médica)|orders|order,rules,commands|Doctor's orders! = do what the doctor says (often a joke).|orden médica = doctor's orders.
+`}
+];
+const VHL_TEST=VP_MK("vhl",VHL_STAGES,`
+I need to make an ___ with the doctor. (hora)|appointment|make an appointment.
+I ___ a doctor yesterday. (fui al médico)|saw/went to/~visited|see a doctor.
+I'm on sick ___ until Friday.|leave|sick leave.
+I have a ___ throat.|sore|a sore throat.
+I feel ___. The room is spinning. (mareado)|dizzy|dizzy.
+I ___ a cold at the weekend. (me resfrié)|caught/got/had|catch a cold.
+I'm ___ cough syrup. (tomando)|taking|take medicine.
+You need a ___ to buy this. (receta)|prescription|prescription.
+Take it ___ a day. (dos veces)|twice/two times|twice.
+I had an ___ yesterday. (ecografía)|ultrasound/~scan|ultrasound.
+I have a blood ___ on Monday.|test|a blood test.
+He needed six ___. (puntos)|stitches|stitches.
+We went to the emergency ___.|room/department|the emergency room.
+I'm feeling a bit under the ___.|weather|under the weather.
+It took me a week to get ___ it. (recuperarme)|over|get over.
+`);
+
 /* ---------- Present continuous question bank (A1–B1) · Noa, Dec 20 2026 (CEFR review: the biggest gap, core A1–A2) ----------
    same format as the other banks: sentence with ___ (hint) | right answer(s) / ... | 3 wrong options | why | Spanish hint
    ~ = also correct English, but not the form this stage practices (never marked wrong) */
@@ -6506,6 +6605,7 @@ He ___ that he was tired.|said|say, no person.
     vpr:{id:"vpr",name:"More word pairs",lname:"more word pairs",the:"",stages:VPR_STAGES,test:VPR_TEST,toy:"🧦 Pair of socks",toyName:"Pair of socks",ico:"🔀",vp:true},
     vpt:{id:"vpt",name:"Pets and animals",lname:"pets and animals",the:"",stages:VPT_STAGES,test:VPT_TEST,toy:"🦴 Dog bone",toyName:"Dog bone",ico:"🐶",vp:true},
     vmt:{id:"vmt",name:"Meetings and workshops",lname:"meeting English",the:"",stages:VMT_STAGES,test:VMT_TEST,toy:"📋 Clipboard",toyName:"Clipboard",ico:"📋",vp:true},
+    vhl:{id:"vhl",name:"Health and medical words",lname:"health English",the:"",stages:VHL_STAGES,test:VHL_TEST,toy:"🩹 First-aid kit",toyName:"First-aid kit",ico:"🩺",vp:true},
     ed:{id:"ed",name:"-ed endings",lname:"-ed endings",stages:ED_STAGES,test:ED_TEST,toy:"🔔 Little bell",toyName:"Little bell",ico:"🔊"},
     /* English for Specific Purposes (Nov 21 2026): same stages engine, no buddy toy, lives in its own Practice section */
     int:{id:"int",name:"Job interviews",lname:"job interview English",the:"",stages:INT_STAGES,test:INT_TEST,esp:true,noToy:true,ico:"👔"}
@@ -8443,6 +8543,10 @@ document.addEventListener("click",e=>{ if(e.target.closest("[data-welcome]")) op
 /* ---------------- what's new (changelog) ---------------- */
 // Add new entries at the TOP. The popup shows the newest entry once to returning students.
 const CHANGELOG=[
+  {id:"2026-1221-health", date:"December 21, 2026", title:"New word pack: Health and medical words", items:[
+    ["🩺","Health and medical words","A new pack for the doctor's, the pharmacy and the hospital: make an appointment, explain your symptoms, take (not drink!) your medicine, and understand tests like an ultrasound or a blood test. It's in Practice → Word packs.","quiz/word-packs/health-and-medical-words"],
+    ["🩹","Two more toys","Finish it to get a first-aid kit for your study buddy, and pass its ⭐ Advanced stage for a stethoscope.",""]
+  ]},
   {id:"2026-1221-packs", date:"December 21, 2026", title:"Hibi 3.3: word packs with real exercises", items:[
     ["📦","Seven new practice packs","Everyday expressions, Everyday phrasal verbs, More word pairs, Travel, English at work, Meetings and workshops, and Pets and animals now work like Grammar: a short lesson to read first, stages with exercises, a test and a ⭐ Advanced stage. Find them in <b>Practice → Word packs</b>.",""],
     ["🧸","Fourteen new toys","Finish a pack to get a toy for your study buddy, and pass its ⭐ Advanced stage for a second one.",""],

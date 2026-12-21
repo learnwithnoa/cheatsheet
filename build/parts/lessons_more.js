@@ -1906,4 +1906,59 @@ vmt: {
       ex: [["I take your point, but it’s too expensive.", "Entiendo tu punto, pero es muy caro."], ["Good idea. Let’s park that for now.", "Buena idea. Dejémosla para después."], ["Let’s take this offline.", "Conversémoslo después de la reunión."]] }
   ]
 }
+,
+vhl: {
+  name: { en: "Health and medical words", es: "Salud y palabras médicas" },
+  basics: [
+    { h: { en: "What it is", es: "Qué es" },
+      p: { en: "The English you need when you get sick: making an appointment, explaining what hurts, buying medicine and understanding tests at the hospital. Many words are traps for Spanish speakers (<i>receta</i> is a <b>prescription</b>, not a <i>recipe</i>; <i>ecografía</i> is an <b>ultrasound</b>), and we use different verbs (<b>take</b> medicine, never <i>drink</i> it).",
+           es: "El inglés que necesitas cuando te enfermas: pedir hora, explicar qué te duele, comprar remedios y entender los exámenes en el hospital. Muchas palabras son trampas para hispanohablantes (<i>receta</i> es <b>prescription</b>, no <i>recipe</i>; <i>ecografía</i> es <b>ultrasound</b>), y usamos otros verbos (<b>take</b> medicine, nunca <i>drink</i>)." } },
+    { h: { en: "1. At the doctor's", es: "1. En el médico" }, stage: 1, key: true,
+      p: { en: "To book a time with a doctor, you <b>make an appointment</b> (not <i>an hour</i>). Going to the doctor is <b>see a doctor</b> or <b>go to the doctor</b>: <i>visit a doctor</i> sounds like a social visit. A yearly general exam is a <b>check-up</b>. You wait in the <b>waiting room</b>, and if you can't work, you're <b>on sick leave</b> (licencia médica) and your boss may ask for a <b>medical certificate</b> or a <b>doctor's note</b>. The doctor usually starts with <i>What seems to be the problem?</i>",
+           es: "Para pedir hora se dice <b>make an appointment</b> (no <i>an hour</i>). Ir al médico es <b>see a doctor</b> o <b>go to the doctor</b>: <i>visit a doctor</i> suena a visita social. El chequeo anual es un <b>check-up</b>. Esperas en la <b>waiting room</b>, y si no puedes trabajar estás <b>on sick leave</b> (con licencia médica); tu jefe te puede pedir un <b>medical certificate</b> o <b>doctor's note</b>. El médico suele partir con <i>What seems to be the problem?</i> (¿Qué le pasa?)." },
+      table: [
+        [{ en: "pedir hora", es: "pedir hora" }, "I made an appointment with the dentist.", "made an appointment"],
+        [{ en: "ir al médico", es: "ir al médico" }, "I saw a doctor yesterday.", "saw a doctor"],
+        [{ en: "licencia médica", es: "licencia médica" }, "I'm on sick leave this week.", "sick leave"],
+        [{ en: "chequeo", es: "chequeo" }, "I go for a check-up once a year.", "check-up"]
+      ] },
+    { h: { en: "2. How do you feel? Symptoms", es: "2. ¿Cómo te sientes? Síntomas" }, stage: 2, key: true,
+      p: { en: "Most symptoms go with <b>have</b> + a noun: <i>I have a headache, a sore throat, a fever, a cough, a runny nose</i>. Feelings go with <b>feel</b> + an adjective: <i>I feel dizzy</i> (mareado), <i>I feel sick</i> (náuseas: you want to vomit). For pain, say <i>my knee <b>hurts</b></i> (he/she/it + s). You <b>catch a cold</b> (resfrío) and you <b>have the flu</b> (gripe). <i>Cough</i> is pronounced like <i>coff</i>.",
+           es: "Casi todos los síntomas van con <b>have</b> + sustantivo: <i>I have a headache, a sore throat, a fever, a cough, a runny nose</i>. Lo que sientes va con <b>feel</b> + adjetivo: <i>I feel dizzy</i> (mareado), <i>I feel sick</i> (náuseas, ganas de vomitar). Para el dolor: <i>my knee <b>hurts</b></i> (me duele la rodilla; con s). Te <b>resfrías</b> = <b>catch a cold</b>, y la gripe es <b>the flu</b>. <i>Cough</i> se pronuncia <i>coff</i>." },
+      ex: [["I have a sore throat and a runny nose.", "Me duele la garganta y me gotea la nariz."], ["I feel dizzy when I stand up.", "Me mareo cuando me paro."], ["My back hurts.", "Me duele la espalda."]] },
+    { h: { en: "3. Medicine and the pharmacy", es: "3. Remedios y la farmacia" }, stage: 3, key: true,
+      p: { en: "In English you <b>take</b> medicine: <i>take a pill, take syrup, take antibiotics</i>. Never <i>drink</i> it, even when it's a liquid. A doctor writes you a <b>prescription</b> (a <i>recipe</i> is for cooking!). If you don't need one, you buy it <b>over the counter</b>. A <b>painkiller</b> is for pain; <b>side effects</b> are the bad things a medicine can cause. Say how often with <b>once / twice / three times a day</b>, and always <b>finish the course</b> of antibiotics.",
+           es: "En inglés los remedios se <b>take</b>: <i>take a pill, take syrup, take antibiotics</i>. Nunca <i>drink</i>, aunque sean líquidos. El médico te da una <b>prescription</b> (receta; <i>recipe</i> es de cocina). Si no necesitas receta, lo compras <b>over the counter</b>. Un <b>painkiller</b> es un analgésico y los <b>side effects</b> son los efectos secundarios. Para la frecuencia: <b>once / twice / three times a day</b>, y siempre <b>finish the course</b> (termina el tratamiento) de antibióticos." },
+      table: [
+        [{ en: "tomar un remedio", es: "tomar un remedio" }, "I'm taking cough syrup.", "taking"],
+        [{ en: "receta", es: "receta" }, "You need a prescription for this.", "prescription"],
+        [{ en: "sin receta", es: "sin receta" }, "You can buy it over the counter.", "over the counter"],
+        [{ en: "dos veces al día", es: "dos veces al día" }, "Take it twice a day.", "twice a day"]
+      ] },
+    { h: { en: "4. Tests and the hospital", es: "4. Exámenes y el hospital" }, stage: 4, key: true,
+      p: { en: "Medical exams are <b>tests</b>: <i>a blood test</i> (examen de sangre), <i>an X-ray</i> (radiografía), <i>an ultrasound</i> (ecografía), <i>a scan</i>. When they're ready, you get the <b>results</b>. In an emergency you go to the <b>emergency room</b> (ER; in the UK, A&amp;E). A deep cut needs <b>stitches</b> (puntos, never <i>points</i>). If you stay in hospital, you're <b>admitted</b>. An operation is <b>surgery</b>: <i>he had knee surgery</i> (no <i>a</i> before surgery). A <b>shot</b> or <b>jab</b> is an injection or vaccine.",
+           es: "Los exámenes médicos son <b>tests</b>: <i>a blood test</i> (examen de sangre), <i>an X-ray</i> (radiografía), <i>an ultrasound</i> (ecografía), <i>a scan</i>. Cuando están listos te dan los <b>results</b>. En una emergencia vas al <b>emergency room</b> (urgencias; en Inglaterra, A&amp;E). Un corte profundo necesita <b>stitches</b> (puntos, nunca <i>points</i>). Si te quedas internado, estás <b>admitted</b>. Una operación es <b>surgery</b>: <i>he had knee surgery</i> (sin <i>a</i>). Una inyección o vacuna es un <b>shot</b> o <b>jab</b>." },
+      ex: [["I had an ultrasound yesterday.", "Ayer me hice una ecografía."], ["She needed five stitches.", "Le pusieron cinco puntos."], ["My dad had surgery on his knee.", "A mi papá lo operaron de la rodilla."]] },
+    { h: { en: "Common mistakes", es: "Errores comunes" },
+      mis: [
+        ["I'm drinking syrup.", "I'm taking syrup.", { en: "You TAKE medicine.", es: "Los remedios se TAKE." }],
+        ["I need a recipe for this.", "I need a prescription for this.", { en: "receta médica = prescription.", es: "receta médica = prescription." }],
+        ["I had an ecography.", "I had an ultrasound.", { en: "ecografía = ultrasound.", es: "ecografía = ultrasound." }],
+        ["I visited a doctor.", "I saw a doctor.", { en: "see a doctor = ir al médico.", es: "ir al médico = see a doctor." }],
+        ["They gave me five points.", "I needed five stitches.", { en: "puntos = stitches.", es: "puntos = stitches." }]
+      ] },
+    { h: { en: "Quick check", es: "Prueba rápida" }, quiz: [
+        ["I need to make an ___ with the doctor.", "appointment", { en: "make an appointment = pedir hora.", es: "pedir hora = make an appointment." }],
+        ["I'm ___ antibiotics for a week.", "taking", { en: "take medicine.", es: "tomar remedios = take." }],
+        ["I have a sore ___.", "throat", { en: "a sore throat = dolor de garganta.", es: "dolor de garganta = sore throat." }],
+        ["I had a blood ___ this morning.", "test", { en: "a blood test.", es: "examen de sangre = blood test." }]
+      ] }
+  ],
+  adv: [
+    { h: { en: "Talking about your health (B2)", es: "Hablar de tu salud (B2)" },
+      p: { en: "Natural ways to talk about being sick and getting better: <b>under the weather</b> = a little sick. <b>come down with something</b> = start to get sick. <b>run down</b> = tired and weak. <b>a splitting headache</b> = a very bad one. <b>sprain your ankle</b> = torcerse el tobillo. Something that suddenly gets worse <b>flares up</b>. When you're getting better you're <b>on the mend</b>, you <b>get over</b> the illness and finally you're <b>back on your feet</b>. And when someone tells you to rest: <i>Doctor's orders!</i>",
+           es: "Formas naturales de hablar de estar enfermo y mejorarse: <b>under the weather</b> = medio enfermo. <b>come down with something</b> = empezar a enfermarse. <b>run down</b> = agotado, débil. <b>a splitting headache</b> = un dolor de cabeza terrible. <b>sprain your ankle</b> = torcerse el tobillo. Algo que empeora de repente <b>flares up</b>. Cuando te estás mejorando estás <b>on the mend</b>, <b>get over</b> (te recuperas de) la enfermedad y al final estás <b>back on your feet</b>. Y cuando alguien te dice que descanses: <i>Doctor's orders!</i>" },
+      ex: [["I'm feeling a bit under the weather.", "Me siento medio enfermo."], ["It took me two weeks to get over the flu.", "Me demoré dos semanas en recuperarme de la gripe."], ["He's back on his feet now.", "Ya está recuperado."]] }
+  ]
+}
 });

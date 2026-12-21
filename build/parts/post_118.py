@@ -1,7 +1,7 @@
 # after ext patches: buddy.js cache version + What's new entry for the two new modules
 import sys, re
 p=sys.argv[1]; s=open(p,encoding="utf-8").read()
-s=re.sub(r'buddy\.js\?v=\d+','buddy.js?v=107',s)
+s=re.sub(r'buddy\.js\?v=\d+','buddy.js?v=108',s)
 a='const CHANGELOG=[\n'
 assert s.count(a)==1
 if '2026-1113-mods' not in s:
@@ -1030,6 +1030,13 @@ if 'id:"2026-1221-packs"' not in s:
     ["📦","Seven new practice packs","Everyday expressions, Everyday phrasal verbs, More word pairs, Travel, English at work, Meetings and workshops, and Pets and animals now work like Grammar: a short lesson to read first, stages with exercises, a test and a ⭐ Advanced stage. Find them in <b>Practice → Word packs</b>.",""],
     ["🧸","Fourteen new toys","Finish a pack to get a toy for your study buddy, and pass its ⭐ Advanced stage for a second one.",""],
     ["📋","Word lists","The plain word lists with flashcards are still there, under the packs.",""]
+  ]},
+''',1)
+    open(p,"w",encoding="utf-8").write(s)
+if 'id:"2026-1221-health"' not in s:
+    s=s.replace(a,a+'''  {id:"2026-1221-health", date:"December 21, 2026", title:"New word pack: Health and medical words", items:[
+    ["🩺","Health and medical words","A new pack for the doctor's, the pharmacy and the hospital: make an appointment, explain your symptoms, take (not drink!) your medicine, and understand tests like an ultrasound or a blood test. It's in Practice → Word packs.","quiz/word-packs/health-and-medical-words"],
+    ["🩹","Two more toys","Finish it to get a first-aid kit for your study buddy, and pass its ⭐ Advanced stage for a stethoscope.",""]
   ]},
 ''',1)
     open(p,"w",encoding="utf-8").write(s)

@@ -1362,6 +1362,7 @@ function todays5(){
 ⟦include:parts/vprbank.js⟧
 ⟦include:parts/vptbank.js⟧
 ⟦include:parts/vmtbank.js⟧
+⟦include:parts/vhlbank.js⟧
 ⟦include:parts/prcbank.js⟧
 ⟦include:parts/modbank.js⟧
 ⟦include:parts/cmpbank.js⟧
@@ -1411,6 +1412,7 @@ function todays5(){
     vpr:{id:"vpr",name:"More word pairs",lname:"more word pairs",the:"",stages:VPR_STAGES,test:VPR_TEST,toy:"🧦 Pair of socks",toyName:"Pair of socks",ico:"🔀",vp:true},
     vpt:{id:"vpt",name:"Pets and animals",lname:"pets and animals",the:"",stages:VPT_STAGES,test:VPT_TEST,toy:"🦴 Dog bone",toyName:"Dog bone",ico:"🐶",vp:true},
     vmt:{id:"vmt",name:"Meetings and workshops",lname:"meeting English",the:"",stages:VMT_STAGES,test:VMT_TEST,toy:"📋 Clipboard",toyName:"Clipboard",ico:"📋",vp:true},
+    vhl:{id:"vhl",name:"Health and medical words",lname:"health English",the:"",stages:VHL_STAGES,test:VHL_TEST,toy:"🩹 First-aid kit",toyName:"First-aid kit",ico:"🩺",vp:true},
     ed:{id:"ed",name:"-ed endings",lname:"-ed endings",stages:ED_STAGES,test:ED_TEST,toy:"🔔 Little bell",toyName:"Little bell",ico:"🔊"},
     /* English for Specific Purposes (Nov 21 2026): same stages engine, no buddy toy, lives in its own Practice section */
     int:{id:"int",name:"Job interviews",lname:"job interview English",the:"",stages:INT_STAGES,test:INT_TEST,esp:true,noToy:true,ico:"👔"}

@@ -313,6 +313,7 @@ frog:{name:"Kero",species:"Frog",sub:"ribbit-ready",
     { id: "socks", name: "Pair of socks", ico: "🧦", slot: "toy", m: "vpr", mt: "More word pairs" },
     { id: "bone", name: "Dog bone", ico: "🦴", slot: "toy", m: "vpt", mt: "Pets and animals" },
     { id: "clipboard", name: "Clipboard", ico: "📋", slot: "toy", m: "vmt", mt: "Meetings and workshops" },
+    { id: "aidkit", name: "First-aid kit", ico: "🩹", slot: "toy", m: "vhl", mt: "Health and medical words" },
     /* Practice → Pronunciation → Sound natural: every card in a part learned (Dec 19 2026) */
     { id: "mic", name: "Microphone", ico: "🎤", slot: "toy", nt: 0, mt: "Part 1 of Sound natural (Everyday shortcuts)" },
     { id: "radio", name: "Retro radio", ico: "📻", slot: "toy", nt: 1, mt: "Part 2 of Sound natural (Sound smooth)" },
@@ -353,6 +354,7 @@ frog:{name:"Kero",species:"Frog",sub:"ribbit-ready",
     { id: "cards", name: "Playing cards", ico: "🃏", slot: "toy", ma: "vpr", mt: "More word pairs" },
     { id: "fishbowl", name: "Fishbowl", ico: "🐠", slot: "toy", ma: "vpt", mt: "Pets and animals" },
     { id: "clip", name: "Giant paperclip", ico: "📎", slot: "toy", ma: "vmt", mt: "Meetings and workshops" },
+    { id: "stetho", name: "Stethoscope", ico: "🩺", slot: "toy", ma: "vhl", mt: "Health and medical words" },
     /* duels (any Hibi member): fighting gear */
     { id: "dbanner", name: "Duel banner", ico: "🚩", slot: "toy", dp: 1 },
     { id: "sword", name: "Wooden sword", ico: "🗡️", slot: "toy", dw: 1 },
@@ -597,6 +599,8 @@ frog:{name:"Kero",species:"Frog",sub:"ribbit-ready",
       fishbowl: [24, 10, [".bbb.", "bbobb", "bbbbb", ".bbb."], { b: "#9CC9E8", o: "#E8A05C" }],
       clipboard: [38, 4, ["..kk..", "bwwwwb", "bwkkwb", "bwwwwb", "bwkkwb", "bbbbbb"], { b: "#A0703C", w: "#F4F1EA", k: "#55524A" }],
       clip: [14, 12, [".sss", "s..s", "s.ss", "s..s", ".ss."], { s: "#8A94A6" }],
+      aidkit: [26, 20, ["..kk..", "wwwwww", "wwrrww", "wrrrrw", "wwrrww", "wwwwww"], { w: "#F4F1EA", r: "#E5533D", k: "#55524A" }],
+      stetho: [8, 6, ["k...k", "k...k", ".k.k.", "..k..", "..k..", "..kss", "...ss"], { k: "#2E2E3A", s: "#C3CCD6" }],
       armour: [36, 15, [".sss.", "sSsSs", ".sss.", "sssss", ".s.s.", ".s.s.", "kkkkk"], { s: "#C3CCD6", S: "#7D8894", k: "#5A4632" }] };
     /* redesign: the room gets the same dithered shading as the buddies (checkered shadow on the floor and low on the walls) */
     if (RD()) r += `<defs><pattern id="rdDith" width="2" height="2" patternUnits="userSpaceOnUse"><rect width="1" height="1" fill="#000" opacity=".2"/><rect x="1" y="1" width="1" height="1" fill="#000" opacity=".2"/></pattern><pattern id="rdDith2" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="1" height="1" fill="#000" opacity=".14"/><rect x="2" y="2" width="1" height="1" fill="#000" opacity=".14"/></pattern><pattern id="rdLite" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="1" height="1" fill="#fff" opacity=".35"/><rect x="2" y="2" width="1" height="1" fill="#fff" opacity=".35"/></pattern></defs><rect x="${X0}" y="21" width="${RW}" height="5" fill="url(#rdDith)"/><rect x="${X0}" y="15" width="${RW}" height="4" fill="url(#rdDith2)"/>`;
@@ -1003,7 +1007,7 @@ html.cs-calm .bd-z{animation:none;opacity:.8}
     return pick(opts)();
   }
   /* ---------- greetings: different every visit and a bit smart (welcome back, club days, Noa's recommendation, weekly goal…) ---------- */
-  const MODN = { vex: "Everyday expressions", vph: "Everyday phrasal verbs", vtr: "Travel", vwk: "English at work", vpr: "More word pairs", vpt: "Pets and animals", vmt: "Meetings and workshops", prep: "Prepositions", cw: "Confused words", prc: "Present continuous", mod: "Modal verbs", cmp: "Comparatives and superlatives", qty: "Some, any, much, many", pf: "Past perfect and telling stories", pas: "The passive", rel: "Relative clauses", rep: "Reported speech", ps: "Past simple", pp: "Present perfect", prs: "Present simple", ing: "Verb + -ing", th: "There is / there are", cou: "Could vs was able to", iq: "Indirect questions", fut: "Talking about the future", pcc: "Past continuous vs present perfect continuous", get: "The verb get", wo: "Word order and object pronouns", ed: "-ed endings", int: "Job interviews", sa: "Short answers", art: "Articles: a, an, the", cond: "Conditionals", pspp: "Past simple vs present perfect" };
+  const MODN = { vex: "Everyday expressions", vph: "Everyday phrasal verbs", vtr: "Travel", vwk: "English at work", vpr: "More word pairs", vpt: "Pets and animals", vmt: "Meetings and workshops", vhl: "Health and medical words", prep: "Prepositions", cw: "Confused words", prc: "Present continuous", mod: "Modal verbs", cmp: "Comparatives and superlatives", qty: "Some, any, much, many", pf: "Past perfect and telling stories", pas: "The passive", rel: "Relative clauses", rep: "Reported speech", ps: "Past simple", pp: "Present perfect", prs: "Present simple", ing: "Verb + -ing", th: "There is / there are", cou: "Could vs was able to", iq: "Indirect questions", fut: "Talking about the future", pcc: "Past continuous vs present perfect continuous", get: "The verb get", wo: "Word order and object pronouns", ed: "-ed endings", int: "Job interviews", sa: "Short answers", art: "Articles: a, an, the", cond: "Conditionals", pspp: "Past simple vs present perfect" };
   const lsj = k => { try { return JSON.parse(localStorage.getItem(k) || "null"); } catch (e) { return null; } };
   function greetLine(gapDays) {
     const fn = friendName(), N = fn ? " " + esc(fn) : "", pick = a => a[Math.floor(Math.random() * a.length)];
