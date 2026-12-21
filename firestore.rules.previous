@@ -148,7 +148,7 @@ service cloud.firestore {
     // nightly helper: can only touch the student hub data
     match /users/{uid}/data/{key} {
       allow read, write: if isHelper()
-        && (key.matches("t-hub-.*") || key == "t-hubmeta" || key == "hub-view");
+        && (key.matches("t-hub-.*") || key == "t-hubmeta" || key == "hub-view" || key == "sn-view");
     }
 
     // Buddy park: everyone signed in can see the buddies
