@@ -1572,6 +1572,31 @@ async function policiesAccept(env, req) {
   return json({ ok: true, mailed }, 200, req);
 }
 
+// ---------- club escape room (hibi.cl/escape/, Noa Dec 20 2026) ----------
+// Each team's progress lives in escapeGames/{game}/teams/{id}: no names of people, only the team name they type.
+// POST saves a team's progress; GET ?g=<game> lists the teams of that game (last 5 hours) for the live scoreboard and Noa's host view.
+const escHits = new Map();
+async function escapeRoute(env, req, url) {
+  const g = String((req.method === "POST" ? "" : url.searchParams.get("g")) || "").toLowerCase();
+  if (req.method === "GET") {
+    if (!/^[a-z0-9-]{1,24}$/.test(g)) return json({ error: "bad game" }, 400, req);
+    const d = await fs(env, "GET", `escapeGames/${g}/teams?pageSize=40`), now = Date.now();
+    const teams = ((d && d.documents) || []).map((x) => Object.assign({ id: x.name.split("/").pop() }, plain(x))).filter((t) => now - (+t.at || 0) < 5 * 3600e3);
+    const res = json({ teams }, 200, req); try { res.headers.set("Cache-Control", "no-store"); } catch (e) {} return res;
+  }
+  if (req.method !== "POST") return json({ error: "GET or POST" }, 405, req);
+  const b = await req.json().catch(() => ({}));
+  const game = String(b.g || "").toLowerCase(), id = String(b.id || "");
+  if (!/^[a-z0-9-]{1,24}$/.test(game) || !/^[a-z0-9]{6,16}$/.test(id)) return json({ error: "bad ids" }, 400, req);
+  const now = Date.now(), h = (escHits.get(id) || []).filter((t) => now - t < 10000); if (h.length >= 12) return json({ error: "rate_limited" }, 429, req);
+  h.push(now); escHits.set(id, h);
+  const n = (v, max) => Math.max(0, Math.min(max, Math.round(+v || 0)));
+  const s = (v, max) => String(v == null ? "" : v).replace(/[\u0000-\u001f<>]/g, "").trim().slice(0, max);
+  const t = { name: s(b.name, 24) || "Team", room: n(b.room, 9), pen: n(b.pen, 36000), hints: s(b.hints, 40), wrong: n(b.wrong, 999), last: s(b.last, 40), start: n(b.start, 9e15), since: n(b.since, 9e15), done: n(b.done, 9e15), at: now };
+  await fs(env, "PATCH", `escapeGames/${game}/teams/${id}`, { fields: fields(t) });
+  return json({ ok: true }, 200, req);
+}
+
 export default {
   async fetch(req, env) {
     const url = new URL(req.url);
@@ -1603,6 +1628,7 @@ export default {
         case "/api/my-price": return await myPrice(env, req);
         case "/api/reviews": return await publicReviews(env, req);
         case "/api/course-seats": return await courseSeats(env, req);
+        case "/api/escape": return await escapeRoute(env, req, url);   // club escape room scoreboard (hibi.cl/escape/)
         case "/api/world-reacts": return await worldReacts(env, req, url);
         case "/api/world-react": return await worldReact(env, req);
         case "/api/mail-test": {   // one test email, only ever to Noa, at most once an hour (the deploy runs it when the email key is new)

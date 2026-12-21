@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Snowed In · Escape room · Hibi</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Noa's English Club escape room: get your team out of the Hotel Aurora before the others.">
+<meta name="theme-color" content="#E8E6DF">
+<script>try{var t=(localStorage.getItem("ncs-theme")||"").replace(/"/g,"");if(t==="dark"||t==="night"||((!t||t==="auto")&&matchMedia("(prefers-color-scheme:dark)").matches)){document.documentElement.classList.add("dark");document.querySelector('meta[name="theme-color"]').content="#17171A"}}catch(e){}</script>
+<link rel="icon" href="../favicon-32.png?v=3" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png?v=3">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Space+Mono:wght@400;700&display=swap">
+<style>
+/* Dec 20 2026 (Noa): club escape room for Wildcard Wednesday Dec 23. Teams race through 5 rooms of English puzzles; hints add time.
+   Progress goes to the pay helper (/api/escape) so every team sees the others live, and Noa watches everything on ?host=1.
+   Game = today's date in Chile unless the link has ?g=<code> (use ?g=test to try it). Hand-written, same look as hibi.cl/sinnervios/. */
+:root{--bg:#E8E6DF;--surface:#F3F1EA;--surface-2:#ECEAE3;--ink:#1A1A1A;--muted:#55524A;--rule:#1A1A1A;--line:#B9B5AA;
+  --pop:#F2D21B;--pop-ink:#1A1A1A;--pop-wash:#FBF1B0;--blue:#4F73FF;--pink:#FF3EA5;--green:#2F7D32;--red:#C8372A;
+  --shadow:3px 4px 0 rgba(26,26,26,.14);--display:"Saira",system-ui,sans-serif;--mono:"Space Mono",ui-monospace,monospace}
+html.dark{--bg:#17171A;--surface:#212125;--surface-2:#1C1C20;--ink:#ECECE4;--muted:#ABA9A0;--rule:#ECECE4;--line:#4A4943;
+  --pop-wash:rgba(242,210,27,.13);--shadow:3px 4px 0 rgba(0,0,0,.5);--green:#7FCB83;--red:#FF8A7A}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 var(--display);
+  background-image:radial-gradient(circle,rgba(127,122,110,.35) 1px,transparent 1.3px);background-size:22px 22px}
+a{color:inherit}
+button,input{font:inherit;color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px 48px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 0 10px}
+.logo{display:flex;align-items:center;gap:8px;text-decoration:none}
+.logo b{background:var(--pop);color:var(--pop-ink);font:700 15px/1 var(--mono);padding:6px 8px;letter-spacing:.08em}
+.logo span{font:400 13px/1 var(--mono);color:var(--muted)}
+.tag{font:400 11px/1 var(--mono);text-transform:uppercase;letter-spacing:.08em;border:1px solid var(--rule);padding:7px 8px}
+.mode{width:40px;height:40px;display:grid;place-items:center;border:1px solid var(--rule);background:var(--surface);cursor:pointer;font-size:17px}
+.top-r{display:flex;gap:8px;align-items:center}
+.k{font:400 12px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin:0 0 8px}
+h1{font:300 clamp(40px,9vw,76px)/.95 var(--display);text-transform:uppercase;margin:0 0 14px;letter-spacing:-.01em}
+h1 em{font-style:normal;background:linear-gradient(transparent 58%,var(--pop) 58%,var(--pop) 92%,transparent 92%);padding:0 .06em}
+h2{font:600 24px/1.15 var(--display);text-transform:uppercase;margin:0 0 10px}
+.card{background:var(--surface);border:1.5px solid var(--rule);box-shadow:var(--shadow);padding:20px}
+.lede{font-size:18px;max-width:62ch;margin:0 0 18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 20px;border:1.5px solid var(--rule);background:var(--pop);color:var(--pop-ink);font:700 14px/1.2 var(--mono);text-transform:uppercase;letter-spacing:.06em;cursor:pointer;box-shadow:var(--shadow)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.ghost{background:var(--surface);color:var(--ink)}
+.btn:focus-visible,.fld:focus-visible,.mode:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.fld{width:100%;min-height:50px;padding:10px 14px;border:1.5px solid var(--rule);background:var(--bg);font:500 19px/1.2 var(--display)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:18px 0}
+.rule{border:1px dashed var(--rule);padding:12px 14px;background:var(--surface-2)}
+.rule>b{display:block;font:700 13px/1.3 var(--mono);text-transform:uppercase;margin-bottom:4px}
+.rule span{font-size:15px}
+.muted{color:var(--muted)}
+.small{font-size:14px}
+
+/* game layout */
+.game{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px;align-items:start}
+@media (max-width:860px){.game{grid-template-columns:1fr}}
+.hud{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin:0 0 14px}
+.clock{font:700 34px/1 var(--mono);background:var(--ink);color:var(--pop);padding:10px 14px;min-width:150px;text-align:center}
+.clock small{display:block;font:400 11px/1.2 var(--mono);color:var(--bg);letter-spacing:.06em;margin-top:4px;text-transform:uppercase}
+.steps{display:flex;gap:6px}
+.steps i{width:36px;height:12px;border:1.5px solid var(--rule);display:block}
+.steps i.on{background:var(--pop)}
+.steps i.now{background:repeating-linear-gradient(45deg,var(--pop) 0 4px,transparent 4px 8px)}
+.room-k{display:flex;justify-content:space-between;gap:10px;font:700 12px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:6px}
+.story{font-size:17px;margin:0 0 14px}
+.puzzle{border-left:5px solid var(--pop);background:var(--pop-wash);padding:14px 16px;margin:0 0 16px}
+.puzzle p{margin:0 0 8px}.puzzle p:last-child{margin:0}
+.puzzle ol,.puzzle ul{margin:6px 0 8px;padding-left:22px}.puzzle li{margin:3px 0}
+.q{font-weight:600}
+.btns{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}
+@media (max-width:520px){.btns{grid-template-columns:repeat(2,1fr)}}
+.bt{border:1.5px solid var(--rule);background:var(--surface);padding:8px;text-align:center}
+.bt b{display:block;font:700 20px/1 var(--mono)}
+.bt span{font-size:14px}
+.ans{display:flex;gap:10px;margin-top:6px}
+.ans .fld{flex:1}
+@media (max-width:520px){.ans{flex-direction:column}}
+.msg{min-height:26px;font:700 14px/1.4 var(--mono);margin:8px 0 0}
+.msg.bad{color:var(--red)}.msg.good{color:var(--green)}
+.shake{animation:sh .35s}
+@keyframes sh{25%{transform:translateX(-6px)}50%{transform:translateX(6px)}75%{transform:translateX(-3px)}}
+.help{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0;padding-top:14px;border-top:1px dashed var(--line)}
+.help .btn{min-height:40px;font-size:12px;padding:8px 12px;box-shadow:none}
+.hint{margin:10px 0 0;padding:10px 12px;border:1px dashed var(--rule);background:var(--surface-2);font-size:16px}
+.hint b{font:700 12px/1 var(--mono);text-transform:uppercase;margin-right:6px}
+.solved{margin:14px 0 0;padding:12px 14px;background:var(--ink);color:var(--bg);font-size:16px}
+
+/* scoreboard */
+.board h2{font-size:18px}
+.team{border-bottom:1px dashed var(--line);padding:10px 0}
+.team:last-child{border-bottom:0}
+.team .tn{display:flex;justify-content:space-between;gap:8px;font-weight:600}
+.team .tn small{font:400 12px/1.4 var(--mono);color:var(--muted)}
+.team.me .tn{color:var(--blue)}
+.bar{height:10px;border:1.5px solid var(--rule);margin-top:6px;background:var(--bg);position:relative}
+.bar i{position:absolute;inset:0 auto 0 0;background:var(--pop)}
+.team.out .bar i,.ht.out .bar i{background:var(--green)}
+@media (max-width:520px){.tag{display:none}}
+.empty{font-size:15px;color:var(--muted)}
+
+/* escaped */
+.big{font:700 clamp(46px,10vw,84px)/1 var(--mono);margin:6px 0 10px}
+.talk li{margin:8px 0;font-size:17px}
+
+/* host view */
+.hgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;margin-top:14px}
+.ht{background:var(--surface);border:1.5px solid var(--rule);box-shadow:var(--shadow);padding:14px}
+.ht.out{border-color:var(--green)}
+.ht h3{margin:0 0 4px;font:600 21px/1.2 var(--display);display:flex;justify-content:space-between;gap:8px}
+.ht h3 small{font:700 13px/1.6 var(--mono)}
+.ht dl{display:grid;grid-template-columns:auto 1fr;gap:3px 10px;margin:10px 0 0;font-size:15px}
+.ht dt{font:400 12px/1.6 var(--mono);text-transform:uppercase;color:var(--muted)}
+.ht dd{margin:0}
+.warn{background:var(--pop);color:var(--pop-ink);padding:0 4px}
+.alarm{background:var(--red);color:#fff;padding:0 4px}
+.cheat{margin-top:16px}
+.cheat li{margin:4px 0}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="logo" href="https://hibi.cl/"><b>HIBI</b><span>日々</span></a>
+    <div class="top-r"><span class="tag" id="tag">Escape room · Noa's English Club</span><button class="mode" id="mode" type="button" aria-label="Light or dark">☾</button></div>
+  </header>
+  <main id="app" aria-live="polite"></main>
+</div>
+<script>
+(function(){
+"use strict";
+const API="https://hibi-pay.learnwithnoa.workers.dev/api/escape";
+const P=new URLSearchParams(location.search);
+const chileDay=()=>new Intl.DateTimeFormat("en-CA",{timeZone:"America/Santiago",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
+const GAME=((P.get("g")||"").toLowerCase().replace(/[^a-z0-9-]/g,"").slice(0,24))||chileDay();
+const HOST=P.has("host");
+const HINT=120, REVEAL=300;   /* seconds added: each hint +2 min, showing the answer +5 min */
+const $=(s,r)=>(r||document).querySelector(s);
+const esc=(s)=>String(s==null?"":s).replace(/[&<>"']/g,(c)=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const norm=(s)=>String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9 ]/g," ").replace(/\b(a|an|the)\b/g," ").replace(/\s+/g,"");
+
+/* ---------- the five rooms ---------- */
+const ROOMS=[
+ {name:"The Lobby",
+  story:"11:47 pm, December 23rd. A huge snowstorm hits the city during the Hotel Aurora's winter gala. The power goes out, and the hotel's smart doors lock everyone inside. The only way out is the emergency stairs on the roof. The night manager left a note on the reception desk:",
+  puzzle:`<p class="q">“I have keys, but I can't open a single door. I have space, but there's no room inside me. You can enter, but you can't go in. What am I?”</p>`,
+  ok:["keyboard","computerkeyboard","laptopkeyboard"], answer:"a keyboard",
+  hints:["Look around a reception desk. What has keys, but not the kind you use on doors?","“Space” and “Enter” are the names of two keys. You type on it."],
+  after:"You hit the keyboard at reception and the computer screen wakes up: “KITCHEN. Check tonight's dessert orders.”"},
+ {name:"The Kitchen",
+  story:"The chef's tablet shows four dessert orders from the gala, but the names fell off the tickets. Whoever ordered the cheesecake has the kitchen key card in their coat pocket.",
+  puzzle:`<p>Four guests: <b>Mateo, Sofía, Leo and Valentina</b>. Four desserts: <b>chocolate cake, apple pie, ice cream and cheesecake</b>. Each person ordered a different one.</p>
+   <ol><li>The ice cream wasn't for Sofía or Leo.</li><li>Mateo is allergic to chocolate, and he can't stand apples.</li><li>Valentina only eats desserts with fruit in them.</li><li>Leo didn't order the cheesecake.</li></ol>
+   <p class="q">Who ordered the cheesecake?</p>`,
+  ok:["sofia"], answer:"Sofía",
+  hints:["Start with Valentina. Which dessert has fruit in it?","Valentina has the apple pie. So who's left who can have the ice cream? (Not Sofía, not Leo, not Valentina…)"],
+  after:"Sofía's coat is hanging by the kitchen door. In the pocket: a key card that says LIBRARY."},
+ {name:"The Library",
+  story:"The library door has a keypad that only takes letters. On the table there's a guest book with six messages, and every message has ONE mistake.",
+  puzzle:`<ol><li>“Who's coat is this? It's been here all night.”</li><li>“She's very interesting in old books.”</li><li>“I've got anything to wear to the gala!”</li><li>“He said me the doors were locked.”</li><li>“We're so exciting about the party tonight!”</li><li>“Can you remember me to call the front desk?”</li></ol>
+   <p class="q">Fix the six mistakes. The first letters of the six correct words spell the password.</p>`,
+  ok:["winter"], answer:"WINTER (whose, interested, nothing, told, excited, remind)",
+  hints:["Message 4: you “say something”, but you ___ someone something.","The first three letters are W, I, N. It's a season."],
+  after:"The keypad beeps. A bookshelf slides open, and behind it there's an old service elevator."},
+ {name:"The Elevator",
+  story:"Every button in the service elevator has an expression on it instead of a floor. Taped to the wall, a page from the night manager's diary says: “The code is my night, in order.”",
+  puzzle:`<div class="btns">${[["1","spill the beans"],["2","under the weather"],["3","on thin ice"],["4","cost an arm and a leg"],["5","a piece of cake"],["6","the tip of the iceberg"],["7","break the ice"],["8","hit the hay"]].map(([n,t])=>`<div class="bt"><b>${n}</b><span>${t}</span></div>`).join("")}</div>
+   <p><i>“First, I helped some shy guests start talking to each other. Then I saw the price of the champagne. SO expensive. After that, the chef told everyone about the dessert surprise, and it was supposed to be a secret! Finally, at eleven, I went to bed… and then the lights went out.”</i></p>
+   <p class="q">Which four buttons, in order?</p>`,
+  ok:["7418"], answer:"7418 (break the ice, cost an arm and a leg, spill the beans, hit the hay)",
+  hints:["The first one is “break the ice” (7): helping strangers start a conversation.","Expensive = cost an arm and a leg. Telling a secret = spill the beans. Going to bed = hit the hay."],
+  after:"The elevator shakes… and goes up, and up, and up. The doors open on the roof."},
+ {name:"The Rooftop",
+  story:"Snow everywhere. The emergency door to the stairs has one last panel with one last question. Answer it, and you're out.",
+  puzzle:`<p class="q">“You can catch me, but you can't throw me. Half the hotel has me after a night in the snow. What am I?”</p>`,
+  ok:["cold","acold","flu","theflu"], answer:"a cold",
+  hints:["It's something you can get in winter if you don't wear a jacket.","Achoo! You “catch a ___”."],
+  after:"The door clicks open. You run down the stairs and out into the snow. You're out!"}
+];
+const NAMES=ROOMS.map((r)=>r.name.replace("The ","")).concat("Escaped");
+
+/* ---------- state ---------- */
+const KEY="esc-"+GAME;
+let S=null; try{S=JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+let TEAMS=[], sending=null;
+const nowMs=()=>Date.now();
+const total=(t)=>Math.max(0,((t.done||nowMs())-t.start)/1000)+(+t.pen||0);
+const mmss=(s)=>{s=Math.max(0,Math.floor(s));const h=Math.floor(s/3600),m=Math.floor(s/60)%60,x=s%60;return (h?h+":"+String(m).padStart(2,"0"):m)+":"+String(x).padStart(2,"0")};
+const hintStr=()=>"h:"+S.h.join("")+"|r:"+S.r.join("");
+function push(){ if(!S||HOST) return; const b={g:GAME,id:S.id,name:S.name,room:S.room,pen:S.pen,hints:hintStr(),wrong:S.wrong,last:S.last||"",start:S.start,since:S.since,done:S.done||0};
+  sending=fetch(API,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(b)}).then(()=>pull()).catch(()=>{}); }
+function pull(){ return fetch(API+"?g="+encodeURIComponent(GAME),{cache:"no-store"}).then((r)=>r.ok?r.json():null).then((d)=>{ if(d&&Array.isArray(d.teams)){TEAMS=d.teams; paintBoard();} }).catch(()=>{}); }
+
+/* ---------- screens ---------- */
+const app=$("#app");
+function startScreen(){
+  app.innerHTML=`<section>
+    <p class="k">Wildcard Wednesday · escape room</p>
+    <h1>Snowed <em>in</em></h1>
+    <p class="lede">A snowstorm, a winter gala and a hotel with smart doors that just locked everyone inside. Your team has to get through five rooms of English puzzles and out onto the roof, before the other teams do.</p>
+    <div class="rules">
+      <div class="rule"><b>🖥️ One screen</b><span>One person opens this page and shares their screen. Everyone else talks.</span></div>
+      <div class="rule"><b>🗣️ In English</b><span>Read the clues out loud and figure them out together. Every room has one answer.</span></div>
+      <div class="rule"><b>💡 Hints</b><span>Each hint adds <b>2 minutes</b> to your time. Showing the answer adds <b>5 minutes</b>.</span></div>
+      <div class="rule"><b>🏁 The race</b><span>The fastest team wins: real time + hint minutes. You can see the other teams live.</span></div>
+    </div>
+    <div class="card" style="max-width:560px">
+      <label class="k" for="tname">Your team name</label>
+      <div class="ans"><input class="fld" id="tname" maxlength="24" autocomplete="off" placeholder="e.g. The Snow Leopards"><button class="btn" id="go" type="button">Start the clock</button></div>
+      <p class="msg bad" id="smsg"></p>
+    </div>
+    <div class="card board" style="margin-top:20px;max-width:560px"><h2>Teams in this game</h2><div id="board"><p class="empty">No teams yet.</p></div></div>
+  </section>`;
+  const go=()=>{ const n=$("#tname").value.trim().replace(/\s+/g," ").slice(0,24); if(n.length<2){$("#smsg").textContent="Type a team name first.";$("#tname").focus();return;}
+    if(TEAMS.some((t)=>t.name.toLowerCase()===n.toLowerCase())){$("#smsg").textContent="Another team already has that name. Choose a different one.";return;}
+    const t=nowMs(); S={id:Math.random().toString(36).slice(2,10)+t.toString(36).slice(-4),name:n,room:0,start:t,since:t,pen:0,h:[0,0,0,0,0],r:[0,0,0,0,0],wrong:0,last:"",done:0,solved:false};
+    save(); push(); play(); };
+  $("#go").addEventListener("click",go); $("#tname").addEventListener("keydown",(e)=>{if(e.key==="Enter")go();});
+  paintBoard();
+}
+function play(){
+  if(S.done) return escaped();
+  const i=S.room, R=ROOMS[i];
+  app.innerHTML=`<div class="game"><section>
+    <div class="hud"><div><p class="k" style="margin:0 0 6px">${esc(S.name)} · room ${i+1} of 5</p><div class="steps" aria-label="Progress: room ${i+1} of 5">${ROOMS.map((_,j)=>`<i class="${j<i?"on":j===i?"now":""}"></i>`).join("")}</div></div>
+      <div class="clock" id="clock">0:00<small id="pen"></small></div></div>
+    <div class="card">
+      <div class="room-k"><span>Room ${i+1} · ${esc(R.name)}</span><span>${S.h[i]?S.h[i]+" hint"+(S.h[i]>1?"s":""):""}</span></div>
+      <p class="story">${esc(R.story)}</p>
+      <div class="puzzle">${R.puzzle}</div>
+      ${S.solved?`<div class="solved">✓ ${esc(R.after)}</div><div class="row" style="margin-top:14px"><button class="btn" id="next" type="button">${i===4?"Get out! 🏁":"Go to "+esc(ROOMS[i+1].name)+" →"}</button></div>`:
+      `<div class="ans"><input class="fld" id="ans" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Your answer" aria-label="Your answer"><button class="btn" id="check" type="button">Check</button></div>
+      <p class="msg" id="msg"></p>
+      <div id="hints">${R.hints.slice(0,S.h[i]).map((h,k)=>`<p class="hint"><b>Hint ${k+1}</b>${esc(h)}</p>`).join("")}${S.r[i]?`<p class="hint"><b>Answer</b>${esc(R.answer)}</p>`:""}</div>
+      <div class="help">${S.h[i]<2&&!S.r[i]?`<button class="btn ghost" id="hint" type="button">💡 Hint ${S.h[i]+1} (+2 min)</button>`:""}${!S.r[i]?`<button class="btn ghost" id="reveal" type="button">🔓 Show the answer (+5 min)</button>`:""}</div>`}
+    </div></section>
+    <aside class="card board"><h2>The race</h2><div id="board"><p class="empty">Loading the other teams…</p></div></aside></div>`;
+  tick(); paintBoard();
+  const nx=$("#next"); if(nx){ nx.addEventListener("click",()=>{ S.solved=false; if(S.room>=4){S.room=5;S.done=nowMs();} else {S.room++;S.since=nowMs();} save(); push(); play(); window.scrollTo({top:0,behavior:"smooth"}); }); nx.focus(); return; }
+  const inp=$("#ans"), msg=$("#msg");
+  const check=()=>{ const v=inp.value; if(!v.trim()) return; 
+    if(R.ok.includes(norm(v))){ S.solved=true; save(); push(); play(); return; }
+    S.wrong++; S.last=v.trim().slice(0,40); save(); msg.className="msg bad"; msg.textContent="Not quite. Talk it through and try again."; inp.classList.remove("shake"); void inp.offsetWidth; inp.classList.add("shake"); inp.select(); push(); };
+  $("#check").addEventListener("click",check); inp.addEventListener("keydown",(e)=>{if(e.key==="Enter")check();});
+  const h=$("#hint"); if(h) h.addEventListener("click",()=>{ S.h[i]++; S.pen+=HINT; save(); push(); play(); });
+  const rv=$("#reveal"); if(rv) rv.addEventListener("click",()=>{ if(!confirm("Show the answer? It adds 5 minutes to your time.")) return; S.r[i]=1; S.pen+=REVEAL; save(); push(); play(); });
+  inp.focus();
+}
+const TALK=["Which room was the hardest? Who saved your team?","Have you ever been stuck somewhere (an elevator, an airport, a traffic jam)? What happened?","If you were snowed in at a hotel for a week, who would you want there with you, and why?","Fancy hotel, cosy cabin or a friend's sofa: where would you rather spend the holidays?","What's the best party you've ever been to? What made it so good?","Real escape rooms: fun or stressful? Would you do one in English?"];
+function escaped(){
+  const t=total(S);
+  app.innerHTML=`<div class="game"><section>
+    <p class="k">${esc(S.name)} · escaped</p><h1>You're <em>out</em>!</h1>
+    <p class="big">${mmss(t)}</p>
+    <p class="lede">Your time: ${mmss((S.done-S.start)/1000)} on the clock${S.pen?` + ${Math.round(S.pen/60)} min of hints`:" with no hints. Impressive"}. Wrong guesses: ${S.wrong}.</p>
+    <div class="card"><h2>While you wait for the others</h2><p class="muted small">Take turns: one person picks a question and asks someone else.</p><ol class="talk">${TALK.map((q)=>`<li>${esc(q)}</li>`).join("")}</ol></div>
+  </section><aside class="card board"><h2>The race</h2><div id="board"></div></aside></div>`;
+  paintBoard();
+}
+function rank(list){ return list.slice().sort((a,b)=>{ const ao=a.done?1:0, bo=b.done?1:0; if(ao!==bo) return bo-ao; if(ao) return total(a)-total(b); if(a.room!==b.room) return b.room-a.room; return total(a)-total(b); }); }
+function paintBoard(){
+  if(HOST) return host();
+  const el=$("#board"); if(!el) return;
+  const list=rank(TEAMS.filter((t)=>t.start));
+  if(!list.length){ el.innerHTML=`<p class="empty">No teams yet.</p>`; return; }
+  el.innerHTML=list.map((t,k)=>{ const me=S&&t.id===S.id, out=!!t.done;
+    return `<div class="team${me?" me":""}${out?" out":""}"><div class="tn"><span>${out?["🥇","🥈","🥉"][k]||"🏁":""} ${esc(t.name)}${me?" (you)":""}</span><small>${out?mmss(total(t)):"room "+Math.min(5,t.room+1)+" · "+esc(NAMES[t.room]||"")}</small></div>
+      <div class="bar" aria-hidden="true"><i style="width:${Math.min(100,(t.room/5)*100)}%"></i></div></div>`; }).join("");
+}
+function tick(){ const c=$("#clock"); if(!c||!S) return; const t=total(S); c.firstChild.nodeValue=mmss(t); const p=$("#pen"); if(p) p.textContent=S.pen?"incl. +"+Math.round(S.pen/60)+" min hints":"clock running"; }
+
+/* ---------- Noa's host view (?host=1) ---------- */
+function host(){
+  $("#tag").textContent="Host view · game "+GAME;
+  let el=$("#hostbox");
+  if(!el){ const link=location.origin+location.pathname+(P.get("g")?"?g="+encodeURIComponent(GAME):"");
+    app.innerHTML=`<section><p class="k">Host view · only you need this page</p><h1>Snowed <em>in</em></h1>
+    <p class="lede">Every team, live. It updates every few seconds. Teams open <b>${esc(link.replace(/^https?:\/\//,""))}</b> (game <b>${esc(GAME)}</b>). To try it first, use a test game: add <b>?g=test</b> to both links.</p>
+    <div class="row"><button class="btn ghost" id="copy" type="button">Copy the link for teams</button><button class="btn ghost" id="cheatb" type="button">Show the answers</button></div>
+    <div class="card cheat hidden" id="cheat"><h2>Answers</h2><ol>${ROOMS.map((r)=>`<li><b>${esc(r.name)}</b>: ${esc(r.answer)}</li>`).join("")}</ol></div>
+    <div id="hostbox"></div></section>`;
+    $("#copy").addEventListener("click",()=>{ try{navigator.clipboard.writeText(link); $("#copy").textContent="Copied ✓";}catch(e){ prompt("Copy this link:",link);} });
+    $("#cheatb").addEventListener("click",()=>{ const c=$("#cheat"); c.classList.toggle("hidden"); $("#cheatb").textContent=c.classList.contains("hidden")?"Show the answers":"Hide the answers"; });
+    el=$("#hostbox"); }
+  const list=rank(TEAMS.filter((t)=>t.start)), now=nowMs();
+  if(!list.length){ el.innerHTML=`<div class="card" style="margin-top:14px"><p class="empty" style="margin:0">No teams have started yet. When a team types its name and starts the clock, it shows up here.</p></div>`; return; }
+  el.innerHTML=`<div class="hgrid">${list.map((t,k)=>{ const out=!!t.done, inRoom=(now-(t.since||t.start))/60000, seen=(now-(+t.at||now))/1000;
+    const hs=/^h:(\d+)\|r:(\d+)$/.exec(t.hints||""), hh=hs?hs[1].split("").map(Number):[], rr=hs?hs[2].split("").map(Number):[];
+    const used=ROOMS.map((r,j)=>(hh[j]||rr[j])?`${r.name.replace("The ","")}: ${hh[j]||0} hint${hh[j]===1?"":"s"}${rr[j]?" + answer":""}`:"").filter(Boolean).join(" · ")||"none";
+    return `<article class="ht${out?" out":""}"><h3><span>${out?["🥇","🥈","🥉"][k]||"🏁":"#"+(k+1)} ${esc(t.name)}</span><small>${mmss(total(t))}</small></h3>
+      <div class="bar"><i style="width:${Math.min(100,(t.room/5)*100)}%"></i></div>
+      <dl><dt>Now</dt><dd>${out?"<b>Escaped</b>":`Room ${t.room+1} · ${esc(ROOMS[t.room]?ROOMS[t.room].name:"")} <span class="${inRoom>10?"alarm":inRoom>6?"warn":""}">${Math.floor(inRoom)} min here</span>`}</dd>
+      <dt>Penalty</dt><dd>${t.pen?"+"+Math.round(t.pen/60)+" min":"none"}</dd>
+      <dt>Hints</dt><dd>${esc(used)}</dd>
+      <dt>Wrong</dt><dd>${t.wrong||0}${t.last?` · last: “${esc(t.last)}”`:""}</dd>
+      <dt>Seen</dt><dd>${seen<60?"just now":Math.floor(seen/60)+" min ago"}</dd></dl></article>`; }).join("")}</div>`;
+}
+
+/* ---------- light / dark ---------- */
+$("#mode").addEventListener("click",()=>{ const h=document.documentElement, d=!h.classList.contains("dark"); h.classList.toggle("dark",d); try{localStorage.setItem("ncs-theme",d?"dark":"light")}catch(e){} });
+
+/* ---------- start ---------- */
+if(HOST){ host(); } else if(S&&S.start) play(); else startScreen();
+pull(); setInterval(pull,4000); setInterval(()=>{ tick(); if(HOST) host(); },1000);
+})();
+</script>
+</body>
+</html>
