@@ -1,6 +1,54 @@
 {
   "days": [
     {
+      "date": "2026-12-21",
+      "by": "claude",
+      "items": [
+        {
+          "k": "celebrate",
+          "emoji": "🏀",
+          "title": "Happy World Basketball Day!",
+          "text": "On December 21, 1891, teacher James Naismith tried a new indoor game at a YMCA in Springfield, USA, with two peach baskets. Today the UN celebrates basketball all over the world. Time to shoot some hoops!",
+          "word": "shoot some hoops",
+          "mean": "to play basketball for fun, often casually",
+          "tr": "echar unos tiros al aro",
+          "es": "¡Hoy es el Día Mundial del Básquetbol, que nació un 21 de diciembre de 1891!",
+          "q": "Which sport did you love playing as a kid, and who did you play with?",
+          "link": "https://www.un.org/en/observances/world-basketball-day",
+          "src": "United Nations",
+          "kind": "read"
+        },
+        {
+          "k": "space",
+          "emoji": "🪐",
+          "title": "Is a hidden 'Planet X2' out past Neptune?",
+          "text": "Some faraway icy objects move in strange orbits. New computer simulations suggest a hidden planet about twice Earth's mass could be pulling on them. Nobody has seen it yet, so the hunt is on!",
+          "word": "the hunt is on",
+          "mean": "people have started searching hard for something",
+          "tr": "empezó la búsqueda",
+          "es": "Unas simulaciones sugieren que podría haber un planeta escondido más allá de Neptuno.",
+          "q": "If you could name a new planet, what would you call it and why?",
+          "link": "https://www.techexplorist.com/hidden-planet-twice-earth-mass-lurking-beyond-neptune/110015/",
+          "src": "Tech Explorist",
+          "kind": "read"
+        },
+        {
+          "k": "good",
+          "emoji": "🦈",
+          "title": "A super-rare shark, found again on YouTube",
+          "text": "For over 100 years, scientists only knew the smoothtooth blacktip shark from a few old specimens. Then a researcher spotted one alive in a YouTube video! Who knew watching videos could count as science?",
+          "word": "spotted",
+          "mean": "saw or noticed something that is hard to see",
+          "tr": "vio / detectó",
+          "es": "¡Un tiburón rarísimo, perdido por más de 100 años, apareció vivo en un video de YouTube!",
+          "q": "What's the most surprising thing you've ever found or learned from a video online?",
+          "link": "https://phys.org/news/2026-12-world-rarest-sharks-rediscovered-youtube.html",
+          "src": "Phys.org",
+          "kind": "read"
+        }
+      ]
+    },
+    {
       "date": "2026-12-20",
       "by": "claude",
       "items": [
@@ -620,54 +668,6 @@
           "q": "If you could build something to help animals in your city, what would it be?",
           "link": "https://www.wallpaper.com/architecture/public-buildings/annenberg-wildlife-crossing-california",
           "src": "Wallpaper*",
-          "kind": "read"
-        }
-      ]
-    },
-    {
-      "date": "2026-12-07",
-      "by": "claude",
-      "items": [
-        {
-          "k": "celebrate",
-          "emoji": "🕯️",
-          "title": "Colombia glows on Little Candles Night",
-          "text": "Tonight Colombians light candles on sidewalks, balconies and windows for el Día de las Velitas. Families gather, make wishes and share treats like buñuelos and natilla. It's the cosy start of the whole Christmas season!",
-          "word": "make wishes",
-          "mean": "hope for something good and say it in your head or out loud",
-          "tr": "pedir deseos",
-          "es": "¡Esta noche Colombia enciende velitas en las veredas y ventanas, pide deseos y comparte buñuelos y natilla!",
-          "q": "What little tradition does your family have to start the end-of-year holidays?",
-          "link": "https://www.cartagenaexplorer.com/december-7-noche-de-las-velitas-colombia/",
-          "src": "Cartagena Explorer",
-          "kind": "read"
-        },
-        {
-          "k": "space",
-          "emoji": "🪐",
-          "title": "Spot shy Mercury before sunrise",
-          "text": "Calling all early birds: look east just before sunrise! Tiny Mercury is very low near the horizon, with a super-thin crescent Moon close by and bright Venus above. Tomorrow is New Moon, so enjoy the last sliver.",
-          "word": "early birds",
-          "mean": "people who get up very early in the morning",
-          "tr": "madrugadores",
-          "es": "¡Antes del amanecer, mira al este: Mercurio, una Luna finita y Venus brillan juntos!",
-          "q": "Are you an early bird or a night owl, and what do you like doing at that time?",
-          "link": "https://www.astronomy.com/the-sky-this-week/the-sky-this-week-from-december-4-to-11-2026/",
-          "src": "Astronomy",
-          "kind": "read"
-        },
-        {
-          "k": "good",
-          "emoji": "🏢",
-          "title": "A home with no heating and no AC",
-          "text": "In Lyon, France, a new apartment building stays between 22 and 26°C all year without heating or air conditioning. Thick brick walls, sunlight, people's body heat and windows that open by themselves do the job. Clever!",
-          "word": "by themselves",
-          "mean": "alone, without anyone helping or doing it",
-          "tr": "solas, por sí mismas",
-          "es": "¡En Lyon abrió un edificio que se mantiene entre 22 y 26 °C sin calefacción ni aire acondicionado!",
-          "q": "How do you keep your home cool in summer or warm in winter?",
-          "link": "https://www.euronews.com/2026/11/20/what-are-2226-buildings-and-why-dont-they-require-heating-or-ac",
-          "src": "Euronews",
           "kind": "read"
         }
       ]
