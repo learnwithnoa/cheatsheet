@@ -5422,6 +5422,11 @@ html.rd .ev-dd img{display:block;width:100%;height:auto;opacity:.78;user-select:
 html.rd[data-rdt="night"] .ev-dd img{filter:invert(.9);opacity:.8}
 @media (hover:hover){html.rd[data-rdt="night"] .ev-dd:hover img{filter:invert(.9) blur(2px);opacity:.4}}
 html.cs-simple.rd .ev-doodles{display:none!important}
+/* Dec 21 2026 (Noa): the pocket pet is 1.3x bigger on computers, so its speech bubble moves further away from it */
+@media (min-width:901px){html.rd #buddy .bd-bub{translate:-46px 0}html.rd #buddy:is(.at-ml,.at-bl) .bd-bub{translate:46px 0}}
+/* the 🐾 tuck-away button was dark-on-dark (it picked up the "first button" ink fill; Noa, sepia): paper button like Pet */
+html.rd #buddy .bd-bub .bd-b.bd-tuck{background:var(--surface)!important;color:var(--ink)!important;border:1px solid var(--rule)!important}
+html.rd #buddy .bd-bub .bd-b.bd-tuck:hover{background:var(--pop)!important;color:var(--pop-ink)!important}
 
 
 /* landing light/dark switch: line icons that roll (Nov 27 2026) */

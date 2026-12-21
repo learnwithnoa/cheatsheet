@@ -1,7 +1,7 @@
 # after ext patches: buddy.js cache version + What's new entry for the two new modules
 import sys, re
 p=sys.argv[1]; s=open(p,encoding="utf-8").read()
-s=re.sub(r'buddy\.js\?v=\d+','buddy.js?v=102',s)
+s=re.sub(r'buddy\.js\?v=\d+','buddy.js?v=103',s)
 a='const CHANGELOG=[\n'
 assert s.count(a)==1
 if '2026-1113-mods' not in s:
@@ -979,6 +979,16 @@ s=open(p,encoding="utf-8").read()
 if 'id:"2026-1221-doodles"' not in s:
     s=s.replace(a,a+'''  {id:"2026-1221-doodles", date:"December 21, 2026", aud:"club", title:"Doodles", items:[
     ["✏️","Margin doodles","On a computer, the Movie Night card is shorter now, and the space under it has a few pencil doodles. Move your mouse over one. 👀",""]
+  ]},
+''',1)
+    open(p,"w",encoding="utf-8").write(s)
+
+# Dec 21: buddy + snow touches (quiet: no pop-up)
+s=open(p,encoding="utf-8").read()
+if 'id:"2026-1221-bdtouch"' not in s:
+    s=s.replace(a,a+'''  {id:"2026-1221-bdtouch", date:"December 21, 2026", title:"Little buddy touches", items:[
+    ["⤢","Normal size again","In your buddy's window, the new <b>⤢</b> button between <b>＋</b> and <b>－</b> puts the zoom back to normal.",""],
+    ["❄️","Softer snow switch","Turning the snow off now lets it fade away, and the flakes are easier to see on light pages.",""]
   ]},
 ''',1)
     open(p,"w",encoding="utf-8").write(s)

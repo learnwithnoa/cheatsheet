@@ -149,6 +149,12 @@ h2{font:600 24px/1.15 var(--display);text-transform:uppercase;margin:0 0 10px}
 .bb svg{width:100%;height:auto}
 .bb::after{content:"";position:absolute;left:12%;right:12%;bottom:-3px;height:4px;background:rgba(26,26,26,.28);border-radius:50%;z-index:-1}
 @keyframes bbob{0%{transform:translateY(0)}50%{transform:translateY(-3%)}}
+.bw.yay{animation-play-state:paused}
+.bw.yay .bb{animation:bjump .42s cubic-bezier(.3,.8,.4,1) var(--jd) 4 both}
+@keyframes bjump{0%,100%{transform:translateY(0) scaleY(1)}12%{transform:translateY(0) scaleY(.86)}45%{transform:translateY(-34%) scaleY(1.04)}80%{transform:translateY(0) scaleY(.94)}}
+.bx{position:absolute;left:50%;bottom:100%;transform:translateX(-50%);font:700 clamp(14px,2.4vw,24px)/1 "Space Mono",monospace;color:#1a1a1a;background:#F2D21B;border:2px solid #1a1a1a;padding:2px 7px 3px;box-shadow:2px 2px 0 #1a1a1a;animation:bxpop .4s cubic-bezier(.3,1.6,.5,1) var(--jd) both}
+.bw:nth-child(even) .bx{background:#FF6FB5}
+@keyframes bxpop{0%{opacity:0;transform:translate(-50%,8px) scale(.4)}100%{opacity:1;transform:translate(-50%,0) scale(1)}}
 html.nosnow .scene .fk{display:none}
 @media (prefers-reduced-motion:reduce){.scene *{animation:none!important}.scene .fk{display:none}.bw{animation:none!important}}
 .scene.pic{background:#10171f}
@@ -291,7 +297,8 @@ const CAST=[
   [["chicken1",10,40,7,26,-2],["axolotl0",66,30,11,31,-12]],
   [["axolotl2",8,52,9,33,-8],["max4",86,60,15,28,-20]]
 ];
-function walkers(i){ return (CAST[i]||[]).map(([k,a,b,y,d,dl])=>`<div class="bw" style="--a:${a}%;--b:${b}%;--y:${y}%;--d:${d}s;--dl:${dl}s"><div class="bb">${sprite(k)}</div></div>`).join(""); }
+/* Dec 21 2026 (Noa): when the team gets the answer right, the buddies stop, jump and show a "!" */
+function walkers(i){ const yay=S&&S.solved&&S.room===i; return (CAST[i]||[]).map(([k,a,b,y,d,dl],j)=>`<div class="bw${yay?" yay":""}" style="--a:${a}%;--b:${b}%;--y:${y}%;--d:${d}s;--dl:${dl}s;--jd:${j*.12}s"><div class="bb">${sprite(k)}</div>${yay?`<span class="bx">${j%2?"♥":"!"}</span>`:""}</div>`).join(""); }
 const IK="#1a1a1a";
 const rc=(x,y,w,h,f,sw)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" stroke="${IK}" stroke-width="${sw||2}"/>`;
 const nr=(x,y,w,h,f,o)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}"${o?` opacity="${o}"`:""}/>`;
