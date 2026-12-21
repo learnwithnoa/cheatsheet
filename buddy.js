@@ -732,7 +732,7 @@ html.cs-calm .bd-pv{animation:none}
 .music-play.ms-has{display:flex!important;flex-direction:column;align-items:stretch;gap:0;padding:0!important;overflow:hidden;border-radius:16px!important;width:100%}
 .ms-scene{display:block;position:relative;line-height:0;--bd-sky:color-mix(in srgb,var(--green,#2E8B57) 8%,var(--surface,#fff));--bd-grass:color-mix(in srgb,var(--green,#2E8B57) 24%,var(--surface,#fff));--bd-grass2:color-mix(in srgb,var(--green,#2E8B57) 38%,var(--surface,#fff))}
 .ms-scene svg{display:block;width:100%;height:auto;image-rendering:pixelated}
-.ms-cap{display:flex;align-items:center;justify-content:center;gap:8px;padding:9px 12px;font-weight:800}
+.ms-cap{display:flex;align-items:center;justify-content:center;gap:8px;padding:11px 12px;min-height:40px;box-sizing:border-box;font-weight:800;line-height:1}.ms-cap>span{line-height:1;display:block}
 .ms-scene .ms-pet{animation:msBreathe 3.2s steps(1) infinite}
 .ms-scene .ms-blink{opacity:0;animation:msBlink 5s steps(1) infinite}
 .ms-scene .ms-pet{cursor:pointer}.ms-scene .ms-pet.ms-hop{animation:msHop .55s ease-out}
