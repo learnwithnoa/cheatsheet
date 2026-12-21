@@ -3263,7 +3263,7 @@ const CHANGELOG=[
     ["⚙","Reading &amp; comfort settings","tap <b>Settings</b> at the top: bigger text, easier-to-read fonts, more space, bionic reading and a reading ruler.",null],
     ["🎯","Focus mode &amp; study timer","hide everything except the page you're on (the ☰ Menu button still lets you change pages), and time your study sessions with a gentle chime.",null],
     ["📖","Calm mode &amp; Sepia","no animations, softer colors and no pop-ups. Plus a new <b>Sepia</b> look, like reading on a Kindle.",null],
-    ["🔊","Listen &amp; In short","a 🔊 Listen button reads any page aloud, and grammar pages start with a one-line summary.","perfect"]
+    ["🔊","Listen","a 🔊 Listen button reads any page aloud.","perfect"]
   ]},
   {id:"2026-unicorn", date:"October 29, 2026", title:"Unicorn mode 🦄", items:[
     ["🌈","A third look","tap the theme button at the top (next to Music) to switch between dark, light and a bright rainbow <b>Unicorn</b> mode.",null]

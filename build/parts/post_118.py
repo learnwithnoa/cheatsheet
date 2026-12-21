@@ -925,3 +925,13 @@ if 'id:"2026-1221-snow"' not in s:
   ]},
 ''',1)
     open(p,"w",encoding="utf-8").write(s)
+
+# Dec 21: "In short" boxes retired (quiet: no pop-up); music bars follow the pop color
+s=open(p,encoding="utf-8").read()
+if 'id:"2026-1221-tidy"' not in s:
+    s=s.replace(a,a+'''  {id:"2026-1221-tidy", date:"December 21, 2026", title:"Tidying up", items:[
+    ["🧹","Fewer boxes","The one-line “In short” boxes and their switch in Settings are gone. They still show in Spanish if you use beginner mode.",""],
+    ["🎵","Music icon","When music plays, its little bars now use three shades of your pop color.",""]
+  ]},
+''',1)
+    open(p,"w",encoding="utf-8").write(s)

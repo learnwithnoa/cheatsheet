@@ -381,7 +381,8 @@
     root.classList.toggle("cs-space", !!S.space);
     root.classList.toggle("cs-contrast", contrastOn());
     ["big", "paw", "pencil", "star"].forEach(c => root.classList.toggle("cs-cur-" + c, S.cursor === c));
-    root.classList.toggle("cs-no-inshort", !S.inshort);
+    /* "In short" boxes (Dec 21 2026, Noa): no setting any more; hidden everywhere except beginner mode (Spanish), see style.css */
+    root.classList.add("cs-no-inshort");
     root.classList.toggle("cs-no-read", !S.read);
     root.classList.remove("cs-green"); /* one look for everyone: blue buttons */
     applyCalm(); applyFocus(); applyRuler(); applyBionic();
@@ -448,7 +449,6 @@
         <div class="cs-sec"><h4>Page tools</h4>
           ${isMain ? tog("csSimple", "🧩 Simple mode", "Only the main pages (Home, My coaching or Club, My notebook, Practice and Translator) with bigger buttons. Everything else is under ☰ More.") : ""}
           ${tog("csFocus", "Focus mode", isMain ? "Hides the menu and extras so you only see the page you're on. Tap ☰ Menu at the top left to change pages." : "Hides the student list so you only see one student.")}
-          ${isMain ? tog("csInshort", "“In short” boxes", "A one-line summary at the top of each grammar page.") : ""}
           ${isMain && canSpeak ? tog("csRead", "Listen buttons", "A 🔊 Listen button on each page reads it aloud. Select text first to hear just that part.") : ""}
 
         </div>
@@ -478,7 +478,7 @@
     if ($("csMenu")) $("csMenu").onclick = e => { const b = e.target.closest("[data-csmenu]"); if (!b || b.dataset.csmenu === (S.menu || "grouped")) return; S.menu = b.dataset.csmenu; save(); location.reload(); };
     if ($("csAccent")) $("csAccent").onclick = e => { const b = e.target.closest("[data-csacc]"); if (!b) return; S.accent = b.dataset.csacc; save(); applyAll(); paintPanel(); };
     if ($("csCursors")) $("csCursors").onclick = e => { const b = e.target.closest("[data-cscur]"); if (!b) return; S.cursor = b.dataset.cscur; save(); applyAll(); };
-    bind("csSpace", "space"); bind("csBionic", "bionic"); bind("csRulerT", "ruler"); bind("csInshort", "inshort"); bind("csRead", "read"); bind("csCalm", "calm");
+    bind("csSpace", "space"); bind("csBionic", "bionic"); bind("csRulerT", "ruler"); bind("csRead", "read"); bind("csCalm", "calm");
     if ($("csFocus")) $("csFocus").addEventListener("change", () => { setFocus($("csFocus").checked); applyAll(); if (focusOn()) { open(false); toast("Focus mode on. Tap ☰ Menu to change pages, or “Exit focus mode” at the bottom to leave."); } });
     if ($("csSimple")) $("csSimple").addEventListener("change", () => { if (window.csSimple) { window.csSimple.set($("csSimple").checked); toast($("csSimple").checked ? "Simple mode on. Tap ☰ More in the menu for everything else." : "Simple mode off"); } });
     if ($("csRead")) $("csRead").addEventListener("change", () => { if (!S.read) stopReading(); });
@@ -533,7 +533,7 @@
     document.querySelectorAll("[data-csmenu]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.csmenu === (S.menu || "grouped"))));
     document.querySelectorAll("[data-csacc]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.csacc === (S.accent || "blue"))));
     document.querySelectorAll("[data-cscur]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.cscur === (S.cursor || "default"))));
-    set("csSpace", S.space); set("csBionic", S.bionic); set("csRulerT", S.ruler); set("csFocus", focusOn()); set("csSimple", !!(window.csSimple && window.csSimple.on())); set("csInshort", S.inshort); set("csRead", S.read); set("csCalm", S.calm);
+    set("csSpace", S.space); set("csBionic", S.bionic); set("csRulerT", S.ruler); set("csFocus", focusOn()); set("csSimple", !!(window.csSimple && window.csSimple.on())); set("csRead", S.read); set("csCalm", S.calm);
     paintTimer();
   }
 
