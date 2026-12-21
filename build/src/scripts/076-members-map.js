@@ -6,6 +6,10 @@
    - Members without a place yet (they haven't opened Hibi since the map came out) are counted under the map; their place fills in on their next visit.
    - Noa can set a member's city in Hibi members (roles/{uid}.loc, everyone signed in can read roles). Order: the member's own pick (loc.src "me") >
      Noa's city > their device's time zone. "Hide me" publishes loc {off:1}, which hides them even if Noa set a city.
+   - Country only (loc.c 1, e.g. from a cal.com booking: "Chile"): on the world view they count in their country; on the close-ups they show as a
+     "Chile · city not set" button under the map instead of a fake dot.
+   - Asked once (ncs-mapask, synced): the first time someone opens the Buddy park without a city of their own, a small window asks
+     "Is this where you study from?" (Yes / pick another city / hide me) or "Where do you study from?" when Hibi has nothing; closing it counts as answered.
    - Everyone active in the last 30 days counts, minus Noa and hidden accounts. Grids + time zone table load from map.json only when the park opens. */
 (function(){
   const NOA="J8D2tjQmBaaA2QN730tSfSrjfm73", AWAY=30*864e5;
@@ -21,7 +25,7 @@
     if(!z) return null; return {n:name.split("/").pop().replace(/_/g," "),cc:z[0],la:z[1],lo:z[2]}; }
   /* what goes in my park doc: null = not on the map */
   window.__csMapLoc=function(){ const me=get("ncs-mapme",null); if(me&&me.off) return null;
-    if(me&&me.n&&me.cc&&isFinite(me.la)&&isFinite(me.lo)) return {n:String(me.n).slice(0,40),cc:String(me.cc).slice(0,2),la:Math.round(me.la*10)/10,lo:Math.round(me.lo*10)/10,src:"me"};
+    if(me&&me.n&&me.cc&&isFinite(me.la)&&isFinite(me.lo)) return {n:String(me.n).slice(0,40),cc:String(me.cc).slice(0,2),la:Math.round(me.la*10)/10,lo:Math.round(me.lo*10)/10,src:"me",...(me.c?{c:1}:{})};
     const tz=tzNow(), c=get("cs-maptz",null); if(c&&c.tz===tz) return c.loc||null;
     load().then(()=>{ const loc=fromTz(tz); put("cs-maptz",{tz,loc}); if(loc&&window.__bdPubPark) window.__bdPubPark(); });
     return null; };
@@ -89,10 +93,11 @@
     if(!c){ c=document.createElement("section"); c.id="mmCard"; c.className="mm-card"; c.setAttribute("aria-labelledby","mmH");
       const after=document.getElementById("parkLegend")||document.getElementById("parkArea"); if(!after) return null; after.after(c); }
     return c; }
-  function draw(){ const c=card(); if(!c||!DATA) return; const ps=people(); V=view(ps); const g=V, zoomed=mode!=="world"; let all=places(ps); const list=all.filter(inside);
+  function draw(){ const c=card(); if(!c||!DATA) return; const ps=people(), cOnly=p=>!!(p.loc&&p.loc.c), exact=ps.filter(p=>!cOnly(p)); V=view(exact.length?exact:ps); const g=V, zoomed=mode!=="world"; let all=places(mode==="world"?ps:exact); const list=all.filter(inside);
     /* members outside the close-up: one chip per country */
     const fb={}; all.filter(q=>!inside(q)).forEach(q=>{ const f=fb[q.cc]||(fb[q.cc]={id:"far|"+q.cc,name:country(q.cc),label:country(q.cc),cc:q.cc,ppl:[],far:1}); f.ppl.push(...q.ppl); });
-    const far=Object.values(fb).map(f=>Object.assign(f,{n:f.ppl.length,o:f.ppl.filter(p=>p.on).length})).sort((a,b)=>b.n-a.n); all=list.concat(far);
+    if(mode!=="world") ps.filter(cOnly).forEach(p=>{ const k="cty|"+p.loc.cc, f=fb[k]||(fb[k]={id:k,name:country(p.loc.cc)+" · city not set",label:country(p.loc.cc),cc:p.loc.cc,ppl:[],far:1,cty:1}); f.ppl.push(p); });
+    const far=Object.values(fb).map(f=>Object.assign(f,{n:f.ppl.length,o:f.ppl.filter(p=>p.on).length})).sort((a,b)=>(a.cty?1:0)-(b.cty?1:0)||b.n-a.n); all=list.concat(far);
     if(!all.some(p=>p.id===sel)){ const mine=list.find(p=>p.ppl.some(x=>x.me)); sel=(mine||list.slice().sort((a,b)=>b.n-a.n)[0]||{}).id||null; }
     /* labels: right of the square, else left, above or below, whichever doesn't bump into a square or an earlier label */
     const sm=innerWidth<640, u=mode==="world"?1:g.cols/62, fs=mode==="region"?g.cols/(sm?30:42):zoomed?(sm?2.6:1.6):(sm?4.4:2.3), boxes=[], hit=(r)=>boxes.some(o=>r.x<o.x+o.w&&r.x+r.w>o.x&&r.y<o.y+o.h&&r.y+r.h>o.y)||r.x<0||r.x+r.w>g.cols||r.y<0||r.y+r.h>g.rows;
@@ -108,17 +113,17 @@
     const tot=ps.length, on=ps.filter(p=>p.on).length, p=all.find(x=>x.id===sel);
     const ppl=p?p.ppl.slice().sort((a,b)=>(b.me-a.me)||(b.on-a.on)||a.first.localeCompare(b.first)):[];
     const shown=ppl.slice(0,12), more=ppl.length-shown.length;
-    const side=p?`<p class="mm-k">${esc(p.label)}${mode!=="world"&&!p.far?" · "+esc(country(p.cc)):""}</p><h3>${p.n} ${p.n===1?"person studies":"people study"} here</h3><p class="mm-sub">${p.o?`<b class="mm-g">${p.o} studying right now</b>`:"Nobody studying right now"}</p>`+
-      `<ul class="mm-ppl">${shown.map(q=>`<li><span class="mm-av" aria-hidden="true">${esc((q.first||"?").charAt(0).toUpperCase())}</span><span>${esc(q.first)}${q.loc.n&&(mode==="world"||p.far||q.loc.n!==p.name)?` <small>${esc(q.loc.n)}</small>`:""}</span>${q.on?'<i class="mm-dot" title="Studying now"></i>':""}</li>`).join("")}${more>0?`<li class="mm-more">+ ${more} more</li>`:""}</ul>`
+    const side=p?`<p class="mm-k">${esc(p.label)}${mode!=="world"&&!p.far?" · "+esc(country(p.cc)):p.cty?" · city not set yet":""}</p><h3>${p.n} ${p.n===1?"person studies":"people study"} here</h3><p class="mm-sub">${p.o?`<b class="mm-g">${p.o} studying right now</b>`:"Nobody studying right now"}</p>`+
+      `<ul class="mm-ppl">${shown.map(q=>`<li><span class="mm-av" aria-hidden="true">${esc((q.first||"?").charAt(0).toUpperCase())}</span><span>${esc(q.first)}${q.loc.n&&!q.loc.c&&(mode==="world"||p.far||q.loc.n!==p.name)?` <small>${esc(q.loc.n)}</small>`:""}</span>${q.on?'<i class="mm-dot" title="Studying now"></i>':""}</li>`).join("")}${more>0?`<li class="mm-more">+ ${more} more</li>`:""}</ul>`
       :`<h3>Nobody on the map yet</h3><p class="mm-sub">Members appear the next time they open Hibi.</p>`;
     const meL=myPlace(), me=get("ncs-mapme",null), byNoa=!(me&&me.n)&&okLoc(myRole().loc);
     const mine=window.__csGuest?"":editing?`<form class="mm-form" data-mmform><label for="mmCity">Your city</label><span class="mm-row"><input id="mmCity" type="text" autocomplete="address-level2" placeholder="e.g. Concepción" maxlength="60"><button type="submit" class="mm-btn">Search</button><button type="button" class="mm-btn" data-mmx>Cancel</button></span>${found==="busy"?'<p class="mm-sub">Searching…</p>':Array.isArray(found)?(found.length?`<p class="mm-sub">Which one?</p><span class="mm-res">${found.map((r,i)=>`<button type="button" class="mm-btn" data-mmpick="${i}">${esc(r.name)}${r.admin1&&r.admin1!==r.name?", "+esc(r.admin1):""} · ${esc(r.country||r.country_code)}</button>`).join("")}</span>`:'<p class="mm-sub">No city with that name. Try another spelling.</p>'):""}${me&&me.n?'<button type="button" class="linkish" data-mmtz>Use my time zone instead</button>':""}<p class="mm-sub">Only the city shows, never an address.</p></form>`
       :me&&me.off?`<p class="mm-me">🙈 You're hidden from the map. <button type="button" class="mm-btn" data-mmshow>Show me</button></p>`
-      :`<p class="mm-me"><span>📍 You're on the map in <b>${meL?esc(meL.n)+", "+esc(country(meL.cc)):"your city"}</b>${me&&me.n?".":byNoa?" <small>(Noa added it).</small>":" <small>(from your time zone).</small>"}</span> <span class="mm-acts"><button type="button" class="mm-btn" data-mmedit>${me&&me.n?"Change city":"Not right? Pick your city"}</button><button type="button" class="mm-btn" data-mmhide>Hide me</button></span></p>`;
+      :`<p class="mm-me"><span>📍 You're on the map in <b>${meL?(meL.c?esc(country(meL.cc))+"</b> <small>(no city yet)</small><b>":esc(meL.n)+", "+esc(country(meL.cc))):"your city"}</b>${me&&me.n?".":byNoa?" <small>(Noa added it).</small>":" <small>(from your time zone).</small>"}</span> <span class="mm-acts"><button type="button" class="mm-btn" data-mmedit>${me&&me.n?"Change city":"Not right? Pick your city"}</button><button type="button" class="mm-btn" data-mmhide>Hide me</button></span></p>`;
     const hasCl=ps.some(q=>q.loc.cc==="CL"), wait=waiting();
     const tabs=[["region","📍 Our part of the world"],...(hasCl?[["chile","🔍 Chile up close"]]:[]),["world","🌎 Whole world"]];
     const FIG={region:"Fig. 01 · Our part of the world",chile:"Fig. 02 · Chile up close",world:"Fig. 03 · The whole world"};
-    const chips=far.length?`<p class="mm-far"><span>Also on Hibi, further away:</span>${far.map(q=>`<button type="button" class="mm-chip${q.id===sel?" sel":""}" data-mm="${esc(q.id)}">${esc(q.name)} ${q.n}${q.o?' <i class="mm-dot"></i>':""}</button>`).join("")}</p>`:"";
+    const chips=far.length?`<p class="mm-far"><span>${far.some(q=>!q.cty)?"Also on Hibi, further away:":"Also on Hibi:"}</span>${far.map(q=>`<button type="button" class="mm-chip${q.id===sel?" sel":""}" data-mm="${esc(q.id)}">${esc(q.name)} ${q.n}${q.o?' <i class="mm-dot"></i>':""}</button>`).join("")}</p>`:"";
     c.innerHTML=`<div class="mm-head"><h2 id="mmH">🗺️ Where Hibi studies from</h2><p class="mm-lede">Everyone on Hibi, by ${zoomed?"city":"country"}. Tap a square to see who's there${on?"; the green ones have someone studying right now":""}.</p>
       <div class="mm-bar" role="group" aria-label="Map view">${tabs.map(([k,t])=>`<button type="button" class="mm-btn" data-mmview="${k}" aria-pressed="${mode===k}">${t}</button>`).join("")}</div></div>
       <div class="mm-cols"><div class="mm-sheet"><div class="mm-fig"><span>${FIG[mode]}</span><span>${tot} on the map</span></div>
@@ -144,6 +149,34 @@
     found="busy"; draw(); const keep=q;
     try{ const g=await (await fetch("https://geocoding-api.open-meteo.com/v1/search?count=5&language=en&name="+encodeURIComponent(q.trim()))).json(); found=(g&&g.results||[]).filter(r=>r.country_code&&isFinite(r.latitude)); }catch(er){ found=[]; }
     draw(); const i=document.getElementById("mmCity"); if(i) i.value=keep; });
+  /* asked once: confirm the place Hibi has for them, or pick one */
+  let asking=false, askT=0;
+  function askOnce(){ if(asking||window.__csGuest||!window.csDialog||!DATA) return; const u=myUid(); if(!u||u===NOA) return;
+    if(document.documentElement.classList.contains("cs-simple")) return; try{ if(sessionStorage.getItem("cs-viewas")||localStorage.getItem("cs-viewas")) return; }catch(e){}
+    const me=get("ncs-mapme",null); if(get("ncs-mapask",0)||(me&&(me.n||me.off))) return;
+    const v=document.getElementById("v-park"); if(!v||v.hidden) return;
+    /* never on top of another window (What's new, a tour…): try again a bit later */
+    if(document.querySelector(".cs-dlg,.qa-backdrop,.wl-backdrop,#whatsnew:not([hidden])")){ clearTimeout(askT); askT=setTimeout(()=>{ try{ askOnce(); }catch(e){} },5000); return; }
+    asking=true; const cur=where(window.__csMapLoc(),myRole()), cty=cur&&cur.c, byNoa=okLoc(myRole().loc);
+    const done=()=>{ put("ncs-mapask",1); };
+    const shown=cur?(cty?esc(country(cur.cc)):esc(cur.n)+", "+esc(country(cur.cc))):"";
+    const body=cur&&!cty?`<h3 style="margin-top:0">📍 Is this where you study from?</h3><p>On the members map under the park you show up in <b>${shown}</b>${byNoa?" (Noa added it)":" (from your device's time zone)"}. Only the city shows, never an address.</p>
+      <div class="mm-ask-acts"><button type="button" class="mm-btn" data-mmok data-autofocus>✅ Yes, that's right</button><button type="button" class="mm-btn" data-mmother>Pick another city</button><button type="button" class="mm-btn" data-mmoff>Hide me from the map</button></div>`
+      :`<h3 style="margin-top:0">📍 Where do you study from?</h3><p>Under the park there's a map of where everyone on Hibi studies from.${cty?` Right now you show up as <b>${shown}</b>, with no city yet.`:""} Only the city shows, never an address.</p>
+      <div class="mm-ask-acts">${cty?'<button type="button" class="mm-btn" data-mmok>Just show the country</button>':""}<button type="button" class="mm-btn" data-mmoff>Hide me from the map</button></div>`;
+    const city=`<form class="mm-form mm-ask-f" data-mmaskf${cur&&!cty?" hidden":""}><label for="mmAskCity">Your city</label><span class="mm-row"><input id="mmAskCity" type="text" autocomplete="address-level2" placeholder="e.g. Concepción" maxlength="60"${cur&&!cty?"":" data-autofocus"}><button type="submit" class="mm-btn">Search</button></span><span class="mm-res" data-mmaskres></span></form>`;
+    const D=window.csDialog(`<div class="mm-ask">${body}${city}</div>`,{onClose:()=>{ done(); asking=false; }}), el=D.el; let res=[];
+    const fin=v=>{ if(v!==undefined) put("ncs-mapme",v); done(); editing=false; found=null; sel=null; if(window.__bdPubPark) window.__bdPubPark(); D.close(); draw(); };
+    el.addEventListener("click",e=>{ const t=e.target;
+      if(t.closest("[data-mmok]")){ fin(cur?{n:cur.n,cc:cur.cc,la:cur.la,lo:cur.lo,...(cur.c?{c:1}:{})}:undefined); return; }
+      if(t.closest("[data-mmoff]")){ fin({off:1}); return; }
+      if(t.closest("[data-mmother]")){ const f=el.querySelector("[data-mmaskf]"); f.hidden=false; const i=el.querySelector("#mmAskCity"); if(i) i.focus(); return; }
+      const pk=t.closest("[data-mmaskpick]"); if(pk){ const r=res[+pk.dataset.mmaskpick]; if(r) fin({n:r.name,cc:r.country_code,la:r.latitude,lo:r.longitude}); } });
+    el.addEventListener("submit",async e=>{ if(!e.target.closest("[data-mmaskf]")) return; e.preventDefault(); e.stopPropagation(); const q=(el.querySelector("#mmAskCity").value||"").trim(); if(q.length<2) return;
+      const box=el.querySelector("[data-mmaskres]"); box.innerHTML='<span class="mm-sub">Searching…</span>';
+      try{ const g=await (await fetch("https://geocoding-api.open-meteo.com/v1/search?count=5&language=en&name="+encodeURIComponent(q))).json(); res=(g&&g.results||[]).filter(r=>r.country_code&&isFinite(r.latitude)); }catch(er){ res=[]; }
+      box.innerHTML=res.length?res.map((r,i)=>`<button type="button" class="mm-btn" data-mmaskpick="${i}">${esc(r.name)}${r.admin1&&r.admin1!==r.name?", "+esc(r.admin1):""} · ${esc(r.country||r.country_code)}</button>`).join(""):'<span class="mm-sub">No city with that name. Try another spelling.</span>'; }); }
+  document.addEventListener("cs-parklist",()=>setTimeout(()=>{ try{ askOnce(); }catch(e){} },1500));
   /* the card shows when the park opens (buddy.js renders the park, then hands over the list) */
   window.addEventListener("hashchange",()=>{ if(/^#park/.test(location.hash)) redraw(); });
   setTimeout(()=>{ try{ window.__csMapLoc(); }catch(e){} },9000);

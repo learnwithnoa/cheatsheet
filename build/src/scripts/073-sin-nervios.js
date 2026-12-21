@@ -62,9 +62,12 @@
     noa=u===NOA;
     try{ if(noa){ const m=await getJ(NOA,"t-hubmeta"); D=(m&&m.snCourse)||null; } else D=await getJ(u,"sn-view"); }catch(e){ return false; }
     if(D&&D.hide) D=null;
-    loaded=true; nav(); render(); return true; }
+    loaded=true; nav(); render(); kick(); return true; }
+  /* Dec 21 2026 (Noa): only the course's students (and Noa) ever see this page: anyone else who lands on #sinnervios goes to Home */
+  function kick(){ if(!loaded||D) return; const v=document.getElementById("v-sinnervios"); if(v&&!v.hidden){ if(window.csGo) window.csGo("notes"); else location.replace("#notes"); } }
+  window.addEventListener("hashchange",()=>setTimeout(kick,0));
   let tries=0; (function tick(){ load().then(ok=>{ if(!ok&&++tries<40) setTimeout(tick,1500); }); })();
-  document.addEventListener("click",e=>{ if(e.target.closest('[data-go="sinnervios"]')) setTimeout(render,0); });
+  document.addEventListener("click",e=>{ if(e.target.closest('[data-go="sinnervios"]')) setTimeout(()=>{ render(); kick(); },0); });
   setInterval(()=>{ const v=document.getElementById("v-sinnervios"); if(v&&!v.hidden&&D) render(); },60000);   /* "next class" / "live now" stay current */
   window.__csSinNervios=()=>D; window.__csSnReload=()=>load();
 })();

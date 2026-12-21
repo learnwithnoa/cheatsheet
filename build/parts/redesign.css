@@ -2036,3 +2036,10 @@ html.dark .mm-pin .mm-b,html[data-rdt="night"] .mm-pin .mm-b{stroke:#F4F1EA}
 #duelBoard .duel-tog:focus-visible{outline:2px solid var(--ink,#1A1A1A);outline-offset:2px}
 html.rd #duelBoard .duel-help{background:var(--surface,#fff)!important;color:var(--ink,#1A1A1A)!important;border:1px solid var(--rule,#1A1A1A)!important;box-shadow:none!important;text-shadow:none!important}
 html.rd #duelBoard .duel-help:hover{background:var(--pop,#F2D21B)!important;color:var(--pop-ink,#1A1A1A)!important}
+
+/* members map: the one-time "where do you study from?" window (076 askOnce) */
+.mm-ask p{margin:0 0 12px}
+.mm-ask-acts{display:flex;flex-wrap:wrap;gap:8px}
+.mm-ask .mm-form{margin-top:12px}
+.mm-ask .mm-res{margin-top:4px}
+.mm-chip[data-mm^="cty|"]::before{content:"?"}
