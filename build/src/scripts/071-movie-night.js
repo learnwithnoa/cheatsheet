@@ -67,6 +67,7 @@
      different sizes and angles. The picks and spots change every day (same for everyone that day), never on every render. */
   function doodles(){
     document.querySelectorAll(".ev-pair").forEach(p=>{ if(!p.querySelector(":scope>.ev-doodles")){ const d=document.createElement("div"); d.className="ev-doodles"; d.dataset.ddfill=p.id; d.setAttribute("aria-hidden","true"); p.append(d); } });
+    tail(); head();
     /* Dec 21 2026 (Noa): doodles go in ANY empty space: a container with data-ddfill="<name>" gets filled (Today.log on Home, the Movie Night gap…) */
     document.querySelectorAll("[data-ddfill]").forEach(d=>{
       if(!d.offsetParent||d.clientHeight<64||d.clientWidth<120){ if(d.childElementCount){ d.innerHTML=""; d.dataset.k=""; } return; }
@@ -77,18 +78,48 @@
       /* Dec 21 2026 (Noa: "just randomize it, but make it look good"): each day picks one of several looks (one big doodle, two medium,
          a small scattered few, a big one with a tiny one, one cut off by the edge…), then places them at random spots that don't touch,
          keeping each new one as far as possible from the others so the space stays balanced. Smaller spaces get fewer doodles. */
-      const base=Math.min(W,H*.75,340), fit=Math.max(1,Math.min(5,Math.round(W*H/55000)));
+      const base=Math.min(W,H*.75,340), fit=Math.max(1,Math.min(8,Math.round(W*H/30000)));
       const LOOKS=[[.8],[.5,.42],[.3,.26,.33],[.66,.2],[.24,.21,.27,.19],[.9,.24],[.44,.22,.3],[.58,.3]];
       let look=LOOKS[Math.floor(rnd()*LOOKS.length)].slice(0,fit); if(H<220){ const b2=Math.min(W,H*.95,340); look=W>700?[.7+rnd()*.25,.45+rnd()*.2]:[.75]; look=look.map(f=>f*b2/base); }
       if(H>480&&look.length<2) look.push(.2+rnd()*.12);   /* a tall space never gets just one lonely doodle */
+      /* Dec 21 2026 (Noa: "it still looks pretty empty"): bigger spaces get extra small and medium doodles, up to 8, still scattered and never touching */
+      const want=Math.max(look.length,Math.min(8,Math.round(W*H/(H<220?38000:42000))));
+      while(look.length<want) look.push(rnd()<.35?.34+rnd()*.14:.16+rnd()*.12);
       const bleed=look[0]>=.85&&d.dataset.bleed!=="0", boxes=[];   /* only at a real paper edge, never against another card */
-      look.forEach((f,i)=>{ const w=Math.max(H<140?44:70,Math.min(base*f*(.9+rnd()*.2),H-12)); let best=null, bestD=-1;
-        for(let k=0;k<40;k++){ const x=bleed&&i===0?W-w*(.62+rnd()*.15):rnd()*Math.max(1,W-w-6), y=bleed&&i===0?rnd()*Math.max(1,H-w):8+rnd()*Math.max(1,H-w-16);
+      look.forEach((f,i)=>{ const w=Math.max(H<140?44:58,Math.min(base*f*(.9+rnd()*.2),H-12)); let best=null, bestD=-1;
+        for(let k=0;k<60;k++){ const x=bleed&&i===0?W-w*(.62+rnd()*.15):rnd()*Math.max(1,W-w-6), y=bleed&&i===0?rnd()*Math.max(1,H-w):8+rnd()*Math.max(1,H-w-16);
           const hit=boxes.some(q=>x<q.x+q.w+14&&x+w+14>q.x&&y<q.y+q.w+14&&y+w+14>q.y); if(hit) continue;
           const dmin=boxes.length?Math.min(...boxes.map(q=>Math.hypot((x+w/2)-(q.x+q.w/2),(y+w/2)-(q.y+q.w/2)))):rnd()*100; if(dmin>bestD){ bestD=dmin; best={x,y,w}; } }
-        if(best){ boxes.push(best); out.push(`<span class="ev-dd" style="left:${best.x|0}px;top:${best.y|0}px;--w:${best.w|0}px;--r:${((rnd()*30)-15).toFixed(1)}deg"><canvas data-dd="${pick[i]}"></canvas></span>`); } });
+        if(best){ boxes.push(best); out.push(`<span class="ev-dd" style="left:${best.x|0}px;top:${best.y|0}px;--w:${best.w|0}px;--r:${((rnd()*30)-15).toFixed(1)}deg"><canvas data-dd="${pick[i%pick.length]}"></canvas></span>`); } });
       d.innerHTML=out.join(""); d.querySelectorAll("canvas[data-dd]").forEach(ddDraw);
     }); }
+  /* Dec 21 2026 (Noa: "more doodles, in more places"): on computers, the empty paper at the bottom of whatever page is open
+     (main keeps ~220px of room under the content, more on short pages) gets its own doodles. It sits inside main's bottom room,
+     so it never pushes anything down, and each page has its own daily layout (data-ddfill="tail-<page>"). */
+  function tail(){ const m=document.querySelector("main"); if(!m) return; let t=document.getElementById("ddTail");
+    const off=()=>{ if(t){ t.hidden=true; t.innerHTML=""; t.dataset.k=""; } };
+    if(innerWidth<900||!matchMedia("(hover:hover)").matches||document.documentElement.classList.contains("cs-simple")) return off();
+    const v=[...document.querySelectorAll("main>section.view")].find(x=>!x.hidden&&x.offsetParent); if(!v) return off();
+    /* everything in the page (the open view and the footer links under it), so the doodles never sit on text */
+    let last=0; [...v.children,...[...m.children].filter(ch=>ch!==t&&!ch.matches("section.view"))].forEach(ch=>{ if(ch.id==="ddTail"||getComputedStyle(ch).position==="fixed") return; const r=ch.getBoundingClientRect(); if(r.height) last=Math.max(last,r.bottom); });
+    const mr=m.getBoundingClientRect(), vr=v.getBoundingClientRect(), top=last-mr.top+28, h=mr.height-top-40;
+    if(h<130) return off();
+    if(!t){ t=document.createElement("div"); t.id="ddTail"; t.className="dd-tail"; t.setAttribute("aria-hidden","true"); m.append(t); }
+    t.hidden=false; t.dataset.ddfill="tail-"+v.id; t.dataset.bleed="0";
+    Object.assign(t.style,{top:top+"px",left:(vr.left-mr.left)+"px",width:vr.width+"px",height:h+"px"}); }
+  /* ...and the empty corner to the right of each page's title and intro, when there's room (computers) */
+  function head(){ const m=document.querySelector("main"); if(!m) return; let t=document.getElementById("ddHead");
+    const off=()=>{ if(t){ t.hidden=true; t.innerHTML=""; t.dataset.k=""; } };
+    if(innerWidth<900||!matchMedia("(hover:hover)").matches||document.documentElement.classList.contains("cs-simple")) return off();
+    const v=[...document.querySelectorAll("main>section.view")].find(x=>!x.hidden&&x.offsetParent); if(!v) return off();
+    const h1=v.querySelector(":scope>h1"), le=v.querySelector(":scope>.lede"); if(!h1) return off();
+    const textRight=el=>{ const r=document.createRange(); r.selectNodeContents(el); return Math.max(0,...[...r.getClientRects()].map(q=>q.right)); };
+    const mr=m.getBoundingClientRect(), vr=v.getBoundingClientRect(), hr=h1.getBoundingClientRect();
+    const right=Math.max(textRight(h1),le?textRight(le):0), bottom=le?le.getBoundingClientRect().bottom:hr.bottom;
+    const w=vr.right-right-28, h=bottom-hr.top; if(w<150||h<80) return off();
+    if(!t){ t=document.createElement("div"); t.id="ddHead"; t.className="dd-tail"; t.setAttribute("aria-hidden","true"); m.append(t); }
+    t.hidden=false; t.dataset.ddfill="head-"+v.id; t.dataset.bleed="0";
+    Object.assign(t.style,{top:(hr.top-mr.top)+"px",left:(right-mr.left+28)+"px",width:w+"px",height:h+"px"}); }
   /* each doodle is drawn on a canvas so the mouse can really smudge it: moving over the lines drags the graphite
      in the direction of the movement and leaves the smear there (until the page reloads), like a hand on pencil */
   function ddDraw(cv){ const im=new Image(); im.decoding="async"; im.onload=()=>{ const w=parseFloat(getComputedStyle(cv.parentElement).getPropertyValue("--w"))||110, pr=Math.min(devicePixelRatio||1,2);

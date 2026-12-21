@@ -2043,3 +2043,12 @@ html.rd #duelBoard .duel-help:hover{background:var(--pop,#F2D21B)!important;colo
 .mm-ask .mm-form{margin-top:12px}
 .mm-ask .mm-res{margin-top:4px}
 .mm-chip[data-mm^="cty|"]::before{content:"?"}
+
+/* Dec 21 2026 (Noa): doodles in the empty paper at the bottom of each page (071 tail()), computers only */
+html.rd main{position:relative}
+html.rd .dd-tail{position:absolute;overflow:hidden;pointer-events:none;z-index:0}
+html.rd .dd-tail[hidden]{display:none}
+html.cs-simple.rd .dd-tail{display:none!important}
+@media print{html.rd .dd-tail{display:none!important}}
+/* computers: a strip of blank paper under the footer links for the page's doodles (071 tail()) */
+@media (min-width:900px) and (hover:hover){html.rd:not(.cs-simple):not(.tb-mode) main:not(.lp-main){padding-bottom:240px}}
