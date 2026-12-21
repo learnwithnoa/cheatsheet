@@ -916,3 +916,12 @@ if 'id:"2026-1221-learn"' not in s:
   ]},
 ''',1)
     open(p,"w",encoding="utf-8").write(s)
+
+# Dec 21: snow switch in the footer (quiet: no pop-up)
+s=open(p,encoding="utf-8").read()
+if 'id:"2026-1221-snow"' not in s:
+    s=s.replace(a,a+'''  {id:"2026-1221-snow", date:"December 21, 2026", title:"Let it snow", items:[
+    ["❄️","Snow on Hibi","Until January 6, a little snow falls over Hibi. Don't want it? Turn it off with <b>❄ Snow</b> at the bottom of any page. It stays off if your device asks for less motion or you use Simple mode.",""]
+  ]},
+''',1)
+    open(p,"w",encoding="utf-8").write(s)

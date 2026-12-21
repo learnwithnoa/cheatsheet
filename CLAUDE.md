@@ -121,6 +121,7 @@ Noa (he/him, spelled "Noa") is an English coach in Chile. He isn't a developer: 
   Later = 2 weeks, No thanks = never (`ncs-rvask`); the review is their own `ncs-review`; ?review=1 or #review opens the form. Noa approves/edits/hides in Hibi members → ⭐ Reviews (members.html renderReviews).
 - Sin Nervios sign-up form asks RUT (checked with módulo 11) + dirección y comuna, required (Noa, Dec 20 2026, for his boleta de honorarios; the SII form needs the recipient's RUT). Only in Noa's email + courseSignups.
 - New-section spotlight (Dec 20 2026, 067-tour.js): when My coaching, the Club or Sin Nervios appears for someone who already did the welcome tour, its menu item lights up once ("New for you"); cs-navseen on the device. The tour's Club step has different words for members and non-members.
+- Snow (Noa, Dec 21 2026): `snow.js` (hand-written, loaded by comfort_early.html and bienvenida.html) draws light snow over the whole site Dec 15 – Jan 6; switch = any [data-snow] button (app footer + landing footer `.lp-snowb`); off by default with reduced motion or Simple mode; device choice in `cs-snow`.
 - `pod/` — podcast MP3s; `.github/workflows/podcast-audio.yml` converts episodes queued in `pod/queue.txt`.
 
 ## Build

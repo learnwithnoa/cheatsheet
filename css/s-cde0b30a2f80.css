@@ -930,6 +930,10 @@ button.lp-scr:hover .lp-miki{transform:scale(1.06)}
 .lp-q blockquote{margin:0;font-size:16px;line-height:1.45;font-weight:600}
 .lp-q blockquote::before{content:"“";display:block;font:800 44px/.6 var(--display);color:var(--c);margin:10px 0 2px}
 .lp-story{margin:0;font-size:13.5px;line-height:1.45;color:var(--lp-muted)}
+/* Dec 21 2026 (Noa): snow switch in the landing footer (snow.js fills the label; hidden outside Dec 15 – Jan 6) */
+.lp-snowb{all:unset;cursor:pointer;margin-left:10px;padding:6px 10px;border:1.5px solid currentColor;font:700 12px/1.2 "Space Mono",ui-monospace,monospace;white-space:nowrap}
+.lp-snowb[hidden]{display:none}
+.lp-snowb:focus-visible{outline:3px solid #4F73FF;outline-offset:2px}
 /* Dec 21 2026 (Noa): real class clip in the club card (YouTube loads only on tap) + "Find your fit" quiz under the two program cards (012 fitDraw) */
 .lp-yt{all:unset;box-sizing:border-box;position:relative;display:block;width:100%;aspect-ratio:16/9;margin:12px 0 4px;background:#000;border:1.5px solid #1A1A1A;cursor:pointer;overflow:hidden}
 .lp-yt img{width:100%;height:100%;object-fit:cover;display:block;opacity:.88}

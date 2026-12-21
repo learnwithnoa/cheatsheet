@@ -274,7 +274,7 @@
     fitDraw();
   });
   function landing(){
-    setTimeout(rvLoad,0); setTimeout(()=>{ fitI=-1; fitDraw(); },0); if(Date.now()<Date.parse("2027-01-06T00:30:00Z")) setTimeout(snLoad,0);
+    setTimeout(rvLoad,0); setTimeout(()=>{ fitI=-1; fitDraw(); if(window.csSnow) window.csSnow.paint(); },0); if(Date.now()<Date.parse("2027-01-06T00:30:00Z")) setTimeout(snLoad,0);
     const feat=(e,c,t,d)=>`<div class="lp-shot lp-glass" style="--c:${c}">${e.startsWith("<")?`<button type="button" class="lp-scr lp-scr-pet" data-lppet aria-label="${L("Pet Miki","Acariciar a Miki")}">${e}</button>`:`<div class="lp-scr" aria-hidden="true"><span class="lp-emo">${e}</span></div>`}<b>${t}</b><span>${d}</span></div>`;
     const faq=(q,a)=>`<details class="lp-faq lp-glass"><summary>${q}</summary><p>${a}</p></details>`;
     const dark=lpDark(); if(document.documentElement.classList.contains("rd")) document.documentElement.setAttribute("data-rdt",dark?"night":"light");   /* the redesign's landing follows the same light/dark choice */
@@ -379,7 +379,7 @@
       <p class="ag-small">${L("Hibi only uses your name and email to save your progress. Noa never sees your password.","Hibi solo usa tu nombre y correo para guardar tu progreso. Noa nunca ve tu contraseña.")}</p></section>
     </main>
     <div class="lp-sticky" id="lpSticky" aria-hidden="true"><a class="lp-st-a" href="${BOOK_FORM}" target="_blank" rel="noopener" data-lpcal tabindex="-1">${L("Free kickoff","Kickoff gratis")}</a><a class="lp-st-b" href="${IG_DM}" target="_blank" rel="noopener" tabindex="-1">${L("Club: write to me","Club: escríbeme")}</a></div>
-    <footer class="lp-foot">Hibi <span lang="ja">日々</span> · ${L("made by Noa","hecho por Noa")} · <a href="${IG}" target="_blank" rel="noopener">@learnwithnoa</a></footer>
+    <footer class="lp-foot">Hibi <span lang="ja">日々</span> · ${L("made by Noa","hecho por Noa")} · <a href="${IG}" target="_blank" rel="noopener">@learnwithnoa</a> <button type="button" class="lp-snowb" data-snow="${L("en","es")}" hidden aria-pressed="false">❄</button></footer>
     </div>`; }
   function reqForm(em,signed){ return `<form class="ag-form" data-agreq>
       <label>${L("Your name","Tu nombre")}<input name="name" required maxlength="80" autocomplete="name"></label>

@@ -7797,6 +7797,9 @@ document.addEventListener("click",e=>{ if(e.target.closest("[data-welcome]")) op
 /* ---------------- what's new (changelog) ---------------- */
 // Add new entries at the TOP. The popup shows the newest entry once to returning students.
 const CHANGELOG=[
+  {id:"2026-1221-snow", date:"December 21, 2026", title:"Let it snow", items:[
+    ["❄️","Snow on Hibi","Until January 6, a little snow falls over Hibi. Don't want it? Turn it off with <b>❄ Snow</b> at the bottom of any page. It stays off if your device asks for less motion or you use Simple mode.",""]
+  ]},
   {id:"2026-1221-learn", date:"December 21, 2026", title:"Learn it first, explained", items:[
     ["📖","Clearer lessons","Every grammar module's <b>Learn it first</b> now explains each point: what it means, when to use it and how to choose, with more examples. Big changes in Prepositions, Confused words, Present continuous, Modal verbs, Comparatives, Some/any, Past perfect, the Passive, Relative clauses and Reported speech.","quiz"]
   ]},
