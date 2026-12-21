@@ -637,8 +637,9 @@ async function santaRun(env) {
   }
   // after the reveal party: everyone keeps the gift they received on Hibi
   if (!st.delivered && now > party + 90 * 60000) {
-    for (const p of st.pairs || []) { const g = gifts[p.uid] || (st.backup && st.backup[p.to]); if (!g) continue;
-      const cur = (await getJ(env, p.to, "santa")) || {}; cur.got = { from: g.backup ? "Noa (backup Santa)" : p.name, poem: String(g.poem || "").slice(0, 2000), kind: g.kind || "", title: String(g.title || "").slice(0, 120), why: String(g.why || "").slice(0, 400) };
+    const extra = ((await getJ(env, TEACHER, "t-hubmeta")) || {}).santaExtra || {};   // {recipient uid: {from,poem,kind,title,why}}: gifts that reached Noa outside Hibi (Dec 21 2026)
+    for (const p of st.pairs || []) { const g = gifts[p.uid] || extra[p.to] || (st.backup && st.backup[p.to]); if (!g) continue;
+      const cur = (await getJ(env, p.to, "santa")) || {}; cur.got = { from: g.from || (g.backup ? "Noa (backup Santa)" : p.name), poem: String(g.poem || "").slice(0, 2000), kind: g.kind || "", title: String(g.title || "").slice(0, 120), why: String(g.why || "").slice(0, 400) };
       await setJ(env, p.to, "santa", cur); }
     st.delivered = now;
   }
