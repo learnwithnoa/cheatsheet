@@ -978,7 +978,13 @@ function fcDayStart(){ const d=new Date(); d.setHours(4,0,0,0); if(d.getTime()>D
 window.csFcDue=()=>{ try{ const ids=new Set(fcExpand(allWords().filter(x=>x&&x.w&&!x.sample)).map(x=>x.id)); return [...ids].filter(fcIsDue).length; }catch(e){ return 0; } };
 let fcDueN=0, fcCaught=false;
 const fcEmpty=document.getElementById("fcEmpty"), fcBox=document.getElementById("fcBox"), fcFront=document.getElementById("fcFront"), fcBack=document.getElementById("fcBack"), fcHint=document.getElementById("fcHint");
-let fcSet="all"; try{ fcSet=localStorage.getItem("cs-fcset")||"all"; }catch(e){}
+/* Dec 21 2026 (Noa): the default is "Today", a daily session = the cards due + up to FC_NEW new ones a day, instead of all the words at once.
+   People who had "All" saved are moved to Today once (cs-fcset2); they can still pick All under More. */
+let fcSet="session"; try{ const v=localStorage.getItem("cs-fcset"); fcSet=v||"session"; if(v==="all"&&!localStorage.getItem("cs-fcset2")){ fcSet="session"; localStorage.setItem("cs-fcset","session"); } localStorage.setItem("cs-fcset2","1"); }catch(e){}
+const FC_NEW=10;
+const fcSeen=id=>(id in fcSR)||(id in fcStats);
+const fcNewToday=()=>{ const t0=fcDayStart(); return Object.values(fcSR).filter(v=>v&&(+v.f||0)>=t0).length; };
+const fcDoneToday=()=>{ const t0=fcDayStart(); return Object.values(fcSR).filter(v=>v&&(+v.t||0)>=t0).length; };
 function fcList(){
   const l=allWords().filter(x=>x.w);
   if(fcSet==="today"){ const t=new Set(todays5()); return l.filter(x=>t.has(x.id)); }
@@ -994,14 +1000,18 @@ function fcUsesOf(x){ return (!(window.csBeginnerOn&&window.csBeginnerOn())&&Arr
 function fcPosOf(x,s,us){ if(!s) return String(x.pos||"").trim(); return useLabels(x,us)[us.indexOf(s)+1]||""; }
 function fcExpand(l){ const out=[]; l.forEach(x=>{ const us=fcUsesOf(x); out.push(us.length?Object.assign({},x,{_base:x,_ui:0,_pos:fcPosOf(x,null,us)}):x);
   us.forEach((s,i)=>out.push({id:x.id+"~"+(i+1),w:s.w||x.w,m:s.es||"",def:s.def,e:s.ex||"",pr:s.pr||((s.w||x.w)===x.w?x.pr:""),t:x.t,_base:x,_ui:i+1,_pos:fcPosOf(x,s,us)})); }); return out; }
-function fcCards(){ let c=fcExpand(fcSet==="hard"?allWords().filter(x=>x.w):fcList()); if(fcSet==="hard") c=c.filter(y=>(y.id in fcStats||y.id in fcSR)&&fcBoxOf(y.id)<=1); return c; }
+function fcCards(){ let c=fcExpand((fcSet==="hard"||fcSet==="session")?allWords().filter(x=>x.w):fcList()); if(fcSet==="hard") c=c.filter(y=>(y.id in fcStats||y.id in fcSR)&&fcBoxOf(y.id)<=1);
+  if(fcSet==="session"){ const due=c.filter(y=>fcSeen(y.id)&&fcIsDue(y.id)), fresh=c.filter(y=>!fcSeen(y.id)).sort((a,b)=>(b.t||0)-(a.t||0)).slice(0,Math.max(0,FC_NEW-fcNewToday())); c=due.concat(fresh); }
+  return c; }
+/* the short front: a long Spanish meaning ("estar muerto de miedo, sentirse sumamente asustado") shows only its first part; the back has it all */
+const fcShort=m=>{ const s=String(m||"").split(/\s*[;,]\s*/)[0].trim(); return s&&s.length<String(m||"").length?s:String(m||""); };
 let fcUsesOpen=false;
 function fcUsesHTML(x){ const b=x._base; if(!b) return ""; const us=fcUsesOf(b); if(!us.length) return "";
   const rows=[{pos:fcPosOf(b,null,us),w:b.w,m:b.m,def:b.def,i:0}].concat(us.map((s,i)=>({pos:fcPosOf(b,s,us),w:s.w||b.w,m:s.es,def:s.def,i:i+1}))).filter(r=>r.i!==x._ui);
   return '<span class="fc-uses"><span role="button" tabindex="0" class="fc-uses-btn" data-fcuses aria-expanded="'+fcUsesOpen+'">🔀 Other uses of “'+esc(b.w)+'” ('+rows.length+') '+(fcUsesOpen?'▴':'▾')+'</span>'+
     (fcUsesOpen?'<span class="fc-uses-l">'+rows.map(r=>'<span class="fc-use">'+(r.pos?'<span class="pos">'+esc(r.pos)+'</span> ':'')+'<b>'+esc(r.w)+'</b>'+(r.m?' · '+esc(r.m):'')+(r.def?'<small>'+esc(r.def)+'</small>':'')+'</span>').join("")+'</span>':'')+'</span>'; }
 function fcSetMode(m){ fcSet=m; try{ localStorage.setItem("cs-fcset",m); }catch(e){} fcOrder=[]; fcShuffle(); renderFlash(); }
-const FC_EMPTY={new20:"",week:"You haven't saved any words in the last 7 days. Add a few on your <b>Home</b> page, or practice a different set.",
+const FC_EMPTY={session:"🎉 <b>You're done for today!</b> The next cards come back tomorrow, right before you'd forget them. Want more? Practice all your words.",new20:"",week:"You haven't saved any words in the last 7 days. Add a few on your <b>Home</b> page, or practice a different set.",
   hard:"No hard words yet. Words you mark <b>✗ Didn't know</b> show up here, so you can practice just those.",
   pick:"You haven't picked any words yet. Go to <b>My notebook</b>, tap <b>Choose words</b>, tick the ones you want and press <b>Practice these</b>."};
 function fcShuffle(){ const ids=fcCards().map(x=>x.id).sort(()=>Math.random()-.5);
@@ -1043,6 +1053,10 @@ function renderFlash(){
   const se=document.getElementById("fcSetEmpty");
   se.hidden=!(all.length&&!list.length);
   if(all.length&&!list.length) se.innerHTML='<p style="margin:0 0 10px">'+(FC_EMPTY[fcSet]||"No words in this set.")+'</p><div class="note-actions">'+(fcSet==="pick"?'<button class="pill-btn pill-green" type="button" id="fcGoPick">Choose words</button>':'')+'<button class="swap" type="button" data-fcset="all">Practice all my words</button></div>';
+  se.classList.toggle("fc-done-today",fcSet==="session");
+  /* More ▾ opens by itself when the chosen set is one of its options */
+  const moreSets=["all","today","new20","week"], mb=document.getElementById("fcMore"), mw=document.getElementById("fcSetMore");
+  if(mb&&mw){ if(moreSets.includes(fcSet)) mw.hidden=false; mb.setAttribute("aria-expanded",String(!mw.hidden)); mb.classList.toggle("on",moreSets.includes(fcSet)); }
   fcBox.hidden=!list.length;
   if(!list.length) return;
   const ids=new Set(list.map(x=>x.id));
@@ -1050,47 +1064,91 @@ function renderFlash(){
   if(fcIdx>=fcOrder.length) fcIdx=0;
   const x=list.find(y=>y.id===fcOrder[fcIdx]);
   const fpos=x._pos||"", posTag=fpos?'<span class="fc-pos">'+esc(fpos)+'</span>':'';
-  const enB='<b>'+esc(x.w)+'</b>', esB='<b>'+esc(x.m||"(no translation yet)")+'</b>', en=enB+posTag, es=esB+posTag;
-  const ex=(x.def?'<small class="fc-def">'+(x.pos&&!x._base?'<span class="pos">'+esc(x.pos)+'</span> ':'')+esc(x.def)+'</small>':'')+(x.e?'<i>'+esc(x.e)+'</i>':'')+(x.n?'<small class="fc-note">📝 '+esc(x.n)+'</small>':'');
+  const sayB='<span role="button" tabindex="0" class="fc-say" data-fcsay aria-label="Listen" title="Listen">🔊</span>';
+  const enB='<b>'+esc(x.w)+'</b>'+sayB, esFull=x.m||"(no translation yet)", esShort=fcShort(esFull), esB='<b>'+esc(esFull)+'</b>', en=enB+posTag, es='<b>'+esc(esShort)+'</b>'+posTag;
+  const ex=(fcSpanishFirst&&esShort!==esFull?'<small class="fc-full">'+esc(esFull)+'</small>':'')+(x.def?'<small class="fc-def">'+(x.pos&&!x._base?'<span class="pos">'+esc(x.pos)+'</span> ':'')+esc(x.def)+'</small>':'')+(x.e?'<i>'+esc(x.e)+'</i>':'')+(x.n?'<small class="fc-note">📝 '+esc(x.n)+'</small>':'');
   fcFront.innerHTML= fcSpanishFirst? es : en;
+  fcFront.classList.toggle("fc-long",(fcSpanishFirst?esShort:x.w).length>26);
   /* how to say it, like in My notebook (Noa, Dec 2 2026) */
   const fpr=x.pr||"", prB=fpr?'<span class="fc-pr" title="How to say it (CAPITALS = the strong part)"><span aria-hidden="true">🗣️</span> '+esc(fpr)+'</span>':'';
   fcBack.innerHTML= (fcSpanishFirst? enB : esB) + prB + ex.replace(/(<small class="fc-def">(?:<span class="pos">[^<]*<\/span> )?)([^<]*)(<\/small>)/,(m,a,b,c)=>a+fcToks(b)+c).replace(/<i>([^<]*)<\/i>/,(m,b)=>'<i>'+fcToks(b)+'</i>') + fcUsesHTML(x) + '<span class="fc-pickbar" id="fcPickBar" hidden></span>';
   fcSel=[];
-  fcBack.hidden=!fcFlipped; fcHint.textContent= fcFlipped? "Did you know it? · Tap any word to save it" : "Tap to flip";
+  fcBack.hidden=!fcFlipped; fcHint.textContent= fcFlipped? "How well did you know it? · Tap any word to save it" : "Say it in your head first, then flip";
   document.getElementById("fcAnswer").hidden=!fcFlipped;
+  document.getElementById("fcShowRow").hidden=fcFlipped;
   document.getElementById("fcCount").textContent=(fcIdx+1)+" of "+fcOrder.length;
+  /* the day's session: how many are left, about how long, and a progress bar */
+  const sess=document.getElementById("fcSess");
+  if(sess){ sess.hidden=fcSet!=="session";
+    if(fcSet==="session"){ const left=list.length, done=fcDoneToday(), mins=Math.max(1,Math.round(left*12/60));
+      document.getElementById("fcSessT").innerHTML='<b>Today: '+left+' card'+(left===1?'':'s')+' left</b> · about '+mins+' min';
+      document.getElementById("fcSessBar").style.width=Math.round(100*done/Math.max(1,done+left))+"%";
+      document.getElementById("fcCount").textContent=""; } }
   const learned=list.filter(y=>fcBoxOf(y.id)>=3).length, learning=list.filter(y=>fcBoxOf(y.id)>0&&fcBoxOf(y.id)<3).length;
   const dueNow=list.filter(y=>fcIsDue(y.id)).length, nextAt=dueNow?0:Math.min(...list.map(y=>fcDueAt(y.id)));
   const nextTxt=n=>{ const d=Math.round((new Date(n).setHours(12,0,0,0)-new Date().setHours(12,0,0,0))/864e5); return d<=1?"tomorrow":"in "+d+" days"; };
   const dueTxt=dueNow?'<span class="fs-due">📅 '+dueNow+' to review today</span>':'<span class="fs-due fs-done">✅ All caught up · next review '+nextTxt(nextAt)+'</span>';
-  document.getElementById("fcStats").innerHTML=dueTxt+'<br><span class="fs-l">'+learned+' learned</span> · <span class="fs-m">'+learning+' learning</span> · '+(list.length-learned-learning)+' new <button class="foot-link" type="button" id="fcReset">reset</button>';
+  if(fcSet==="session"){ const ac=fcExpand(all), L=ac.filter(y=>fcBoxOf(y.id)>=3).length, M=ac.filter(y=>fcBoxOf(y.id)>0&&fcBoxOf(y.id)<3).length;
+    document.getElementById("fcStats").innerHTML='All your words: <span class="fs-l">'+L+' learned</span> · <span class="fs-m">'+M+' learning</span> · '+(ac.length-L-M)+' new'; }
+  else document.getElementById("fcStats").innerHTML=dueTxt+'<br><span class="fs-l">'+learned+' learned</span> · <span class="fs-m">'+learning+' learning</span> · '+(list.length-learned-learning)+' new';
   if(!fcFlipped&&!fcIsDue(x.id)&&!dueNow) fcHint.textContent="Extra practice (not due yet) · Tap to flip";
-  document.getElementById("fcDirTag").textContent= fcSpanishFirst? "Español → English" : "English → Español";
-  document.getElementById("fcDir").textContent= fcSpanishFirst? "Start in English" : "Start in Spanish";
+  document.getElementById("fcDirTag").textContent= (fcSpanishFirst? "Español → English" : "English → Español")+" ⇄";
 }
-function fcAnswer(knew){
+/* Dec 21 2026 (Noa): 4 answers instead of 2. grade 0 Missed (back in a few cards), 1 Hard (same level, about half the wait),
+   2 Got it (next level), 3 Easy (two levels up). f = when the card was first practiced (counts the day's new cards). */
+function fcAnswer(grade){
+  if(grade===true) grade=2; if(grade===false) grade=0;
   const id=fcOrder[fcIdx]; if(!id) return; fcUsesOpen=false;
-  const wasDue=fcIsDue(id);
-  if(knew){ const l=Math.min(5,fcBoxOf(id)+1); fcStats[id]=l; fcSR[id]={l,d:fcDayStart()+FC_DAYS[l]*864e5,t:Date.now()}; fcIdx++; }
-  else { fcStats[id]=0; fcSR[id]={l:0,d:0,t:Date.now()}; fcOrder.splice(fcIdx,1); fcOrder.splice(Math.min(fcIdx+3,fcOrder.length),0,id); }
+  const wasDue=fcIsDue(id), cur=fcBoxOf(id), first=(fcSR[id]&&fcSR[id].f)||(fcSeen(id)?0:Date.now()), now=Date.now();
+  let l, d;
+  if(grade===0){ l=0; d=0; }
+  else if(grade===1){ l=Math.max(1,cur); d=fcDayStart()+Math.max(1,Math.round(FC_DAYS[l]/2))*864e5; }
+  else { l=Math.min(5,cur+(grade===3?2:1)); d=fcDayStart()+FC_DAYS[l]*864e5; }
+  fcStats[id]=l; fcSR[id]=Object.assign({l,d,t:now},first?{f:first}:{});
   LS.set("ncs-fc",fcStats); LS.set("ncs-fcsr",fcSR);
-  /* the last card that was due today: celebrate, then the rest is extra practice */
+  if(grade===0){ fcOrder.splice(fcIdx,1); fcOrder.splice(Math.min(fcIdx+3,fcOrder.length),0,id); }
+  else if(fcCards().some(y=>y.id===id)) fcIdx++;
+  else fcOrder.splice(fcIdx,1);   /* it left today's session: the next card slides into its place */
   let justCaught=false;
-  if(knew&&wasDue&&!fcCaught&&!fcCards().some(y=>fcIsDue(y.id))){ fcCaught=true; justCaught=true; toast("🎉 All caught up for today! The next cards come back tomorrow. Keep going if you want."); }
-  if(fcIdx>=fcOrder.length){ const _n=fcOrder.length; fcShuffle(); if(!justCaught) toast("Round done! New round, hardest words first."); document.dispatchEvent(new CustomEvent("cs-fcround",{detail:{n:_n}})); }
+  if(fcSet==="session"){
+    if(!fcCards().length){ justCaught=true; toast("🎉 Done for today! See you tomorrow."); document.dispatchEvent(new CustomEvent("cs-fcround",{detail:{n:Math.max(5,fcDoneToday())}})); }
+  } else if(grade>0&&wasDue&&!fcCaught&&!fcCards().some(y=>fcIsDue(y.id))){ fcCaught=true; justCaught=true; toast("🎉 All caught up for today! The next cards come back tomorrow. Keep going if you want."); }
+  if(fcSet!=="session"&&fcIdx>=fcOrder.length){ const _n=fcOrder.length; fcShuffle(); if(!justCaught) toast("Round done! New round, hardest words first."); document.dispatchEvent(new CustomEvent("cs-fcround",{detail:{n:_n}})); }
+  if(fcIdx>=fcOrder.length) fcIdx=0;
   fcFlipped=false; renderFlash();
 }
-document.getElementById("fcCard").addEventListener("click",()=>{ fcFlipped=!fcFlipped; renderFlash(); });
-document.getElementById("fcKnew").addEventListener("click",()=>fcAnswer(true));
-document.getElementById("fcMiss").addEventListener("click",()=>fcAnswer(false));
+function fcFlip(){ fcFlipped=!fcFlipped; renderFlash(); if(fcFlipped){ const k=document.getElementById("fcKnew"); if(k&&document.activeElement&&document.activeElement.id==="fcShow") k.focus({preventScroll:true}); } }
+document.getElementById("fcCard").addEventListener("click",e=>{
+  const s=e.target.closest("[data-fcsay]"); if(s){ e.preventDefault(); e.stopPropagation(); const id=fcOrder[fcIdx], x=fcCards().find(y=>y.id===id); if(x) say(x.w,s); return; }
+  fcFlip(); });
+document.getElementById("fcCard").addEventListener("keydown",e=>{ const s=e.target.closest&&e.target.closest("[data-fcsay]"); if(s&&(e.key==="Enter"||e.key===" ")){ e.preventDefault(); s.click(); } });
+document.getElementById("fcShow").addEventListener("click",()=>{ fcFlipped=true; renderFlash(); const k=document.getElementById("fcKnew"); if(k) k.focus({preventScroll:true}); });
+document.getElementById("fcMiss").addEventListener("click",()=>fcAnswer(0));
+document.getElementById("fcHard").addEventListener("click",()=>fcAnswer(1));
+document.getElementById("fcKnew").addEventListener("click",()=>fcAnswer(2));
+document.getElementById("fcEasy").addEventListener("click",()=>fcAnswer(3));
 document.getElementById("fcNext").addEventListener("click",()=>{ fcIdx=(fcIdx+1)%Math.max(fcOrder.length,1); fcFlipped=false; renderFlash(); });
 document.getElementById("fcShuffle").addEventListener("click",()=>{ fcShuffle(); renderFlash(); toast("Shuffled, hardest words first"); });
-document.getElementById("fcDir").addEventListener("click",()=>{ fcSpanishFirst=!fcSpanishFirst; fcFlipped=false; renderFlash(); });
-document.getElementById("fcStats").addEventListener("click",e=>{
-  const b=e.target.closest("#fcReset"); if(!b) return;
-  if(b.dataset.sure!=="1"){ b.dataset.sure="1"; b.textContent="sure? tap again"; setTimeout(()=>{ if(b.isConnected){ b.dataset.sure=""; b.textContent="reset"; } },3000); return; }
-  fcStats={}; LS.set("ncs-fc",fcStats); fcSR={}; LS.set("ncs-fcsr",fcSR); fcShuffle(); renderFlash(); toast("Progress reset");
+document.getElementById("fcDirTag").addEventListener("click",()=>{ fcSpanishFirst=!fcSpanishFirst; fcFlipped=false; renderFlash(); });
+/* ⋯ menu: Reset my progress, with an "are you sure?" step */
+(function(){ const mb=document.getElementById("fcMenuB"), m=document.getElementById("fcMenu"), ask=document.getElementById("fcResetAsk"), c=document.getElementById("fcResetConfirm");
+  const close=()=>{ m.hidden=true; c.hidden=true; ask.hidden=false; mb.setAttribute("aria-expanded","false"); };
+  mb.addEventListener("click",e=>{ e.stopPropagation(); if(m.hidden){ m.hidden=false; mb.setAttribute("aria-expanded","true"); } else close(); });
+  ask.addEventListener("click",e=>{ e.stopPropagation(); ask.hidden=true; c.hidden=false; document.getElementById("fcResetNo").focus(); });
+  document.getElementById("fcResetNo").addEventListener("click",e=>{ e.stopPropagation(); close(); });
+  document.getElementById("fcResetYes").addEventListener("click",e=>{ e.stopPropagation(); close(); fcStats={}; LS.set("ncs-fc",fcStats); fcSR={}; LS.set("ncs-fcsr",fcSR); fcShuffle(); renderFlash(); toast("Progress reset"); });
+  document.addEventListener("click",e=>{ if(!m.hidden&&!e.target.closest(".fc-menu-w")) close(); });
+  document.addEventListener("keydown",e=>{ if(e.key==="Escape"&&!m.hidden) close(); });
+})();
+document.getElementById("fcMore").addEventListener("click",()=>{ const w=document.getElementById("fcSetMore"), b=document.getElementById("fcMore"); w.hidden=!w.hidden; b.setAttribute("aria-expanded",String(!w.hidden)); });
+/* keyboard (computers): Space or Enter flips, then 1 Missed · 2 Hard · 3 Got it · 4 Easy */
+document.addEventListener("keydown",e=>{
+  if(e.metaKey||e.ctrlKey||e.altKey||e.defaultPrevented) return;
+  const p=document.querySelector('.pr-panel[data-pp="flash"]'); if(!p||p.hidden||!p.offsetParent||fcBox.hidden) return;
+  const t=e.target; if(t&&t.closest&&t.closest("input,textarea,select,[contenteditable],.qa-backdrop,.wl-backdrop,[role=dialog]")) return;
+  if(document.querySelector(".qa-backdrop:not([hidden]),.wl-backdrop:not([hidden])")) return;
+  if((e.key===" "||e.key==="Enter")&&!(t&&t.closest&&t.closest("button,a,[role=button]"))){ e.preventDefault(); fcFlip(); return; }
+  if(fcFlipped&&/^[1-4]$/.test(e.key)){ e.preventDefault(); fcAnswer(+e.key-1); }
 });
 document.querySelector("#v-quiz").addEventListener("click",e=>{
   const b=e.target.closest("[data-fcset]"); if(b){ fcSetMode(b.dataset.fcset); return; }
@@ -6988,8 +7046,11 @@ window.queueEnrich=queueEnrich; window.csBeginnerOn=csBeginner;
     ['label[for="nExample"]',"Oración de ejemplo","in"],
     ['label[for="nNote"]',"Notas","in"],
     ["#cnSave","Guardar nota","in"],
-    ["#fcKnew","¡Me la sabía!","in"],
+    ["#fcShow","Ver respuesta","in"],
     ["#fcMiss","No me la sabía","in"],
+    ["#fcHard","Me costó","in"],
+    ["#fcKnew","Me la sabía","in"],
+    ["#fcEasy","Muy fácil","in"],
     ["#fcNext","Saltar","in"],
     ["#snCheck","Revisar mi oración","in"],
     ["#spMic","Toca y dilo","in"],
@@ -7797,9 +7858,16 @@ document.addEventListener("click",e=>{ if(e.target.closest("[data-welcome]")) op
 /* ---------------- what's new (changelog) ---------------- */
 // Add new entries at the TOP. The popup shows the newest entry once to returning students.
 const CHANGELOG=[
+<<<<<<<< HEAD:js/h-5ca6b5d083ff.js
   {id:"2026-1221-tidy", date:"December 21, 2026", title:"Tidying up", items:[
     ["🧹","Fewer boxes","The one-line “In short” boxes and their switch in Settings are gone. They still show in Spanish if you use beginner mode.",""],
     ["🎵","Music icon","When music plays, its little bars now use three shades of your pop color.",""]
+========
+  {id:"2026-1221-flash", date:"December 21, 2026", title:"Flashcards, a few minutes a day", items:[
+    ["🗂️","A daily session","Flashcards now start with <b>Today</b>: the cards due today plus up to 10 new words, with a bar that shows how much is left. When it's empty, you're done for the day.","quiz/my-words/flashcards"],
+    ["🎚️","Four answers","After <b>Show answer</b>, tell Hibi how well you knew it: <b>Missed</b>, <b>Hard</b>, <b>Got it</b> or <b>Easy</b>. Easy words wait longer, hard ones come back sooner.","quiz/my-words/flashcards"],
+    ["🔊","Hear it, switch it","Tap 🔊 to hear the English word, and tap <b>English → Español ⇄</b> to practice the other way. On a computer, Space flips and 1–4 answer.",""]
+>>>>>>>> 866986b (Flashcards: a daily session (due + 10 new a day), Show answer, four answers (Missed/Hard/Got it/Easy), ⇄ direction tag, 🔊 on the English side, ⋯ menu for reset, ? help, keyboard keys):js/h-71be89ba45a8.js
   ]},
   {id:"2026-1221-snow", date:"December 21, 2026", title:"Let it snow", items:[
     ["❄️","Snow on Hibi","Until January 6, a little snow falls over Hibi. Don't want it? Turn it off with <b>❄ Snow</b> at the bottom of any page. It stays off if your device asks for less motion or you use Simple mode.",""]
