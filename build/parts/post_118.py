@@ -1050,3 +1050,13 @@ if 'id:"2026-1222-santa"' not in s:
   ]},
 ''',1)
     open(p,"w",encoding="utf-8").write(s)
+
+# Dec 22: the theme follows the account (quiet: no pop-up)
+s=open(p,encoding="utf-8").read()
+if 'id:"2026-1222-theme"' not in s:
+    s=s.replace(a,a+'''  {id:"2026-1222-theme", date:"December 22, 2026", title:"Your theme follows you", items:[
+    ["🎨","Same theme everywhere","Pick Light, Night, Sepia or Unicorn once and Hibi uses it on every device where you sign in, like your pop color already did.",""],
+    ["💻","Want a different one on this device?","Go to <b>Settings → Look &amp; feel</b> and turn on <b>Different theme on this device</b>.",""]
+  ]},
+''',1)
+    open(p,"w",encoding="utf-8").write(s)

@@ -2084,3 +2084,10 @@ html.rd body .sl-stamp.sl-stamp span{border-radius:50%!important}
 html.rd body .sl .sl-ty .sn-btn{background:#F2D21B;color:#1A1A1A!important;border:2px solid #1A1A1A;box-shadow:3px 3px 0 #1A1A1A}
 html.rd body .sl.sl{--rule:#1A1A1A;--surface:#fff;--surface-2:#fff;--bg:#F4F1E8}
 html.rd body .sl.sl .sn-x.sn-x{background:#fff!important;color:#1A1A1A!important;border-color:#1A1A1A!important}html.rd body .sl.sl .sn-x.sn-x::before{color:#1A1A1A!important}
+
+/* Dec 22 2026 (Noa, Sepia): the "special class" strip on the next-class ticket was dark text on a dark strip (.cl-next * inherits the ticket's text colour) */
+html.rd #v-club .cl-next.cl-sp .cl-spbar.cl-spbar{color:var(--pop)!important}
+html.rd[data-rdt="night"] #v-club .cl-sp .cl-spbar.cl-spbar{background:#1A1A1A;color:var(--pop)!important}
+html.rd .rd-look .cs-tog{font-family:var(--body);margin:2px 0 6px}
+html.rd .rd-look .cs-tog b{font:600 14px/1.3 var(--body);text-transform:none}
+html.rd .rd-look .cs-tog small{font-size:13px}

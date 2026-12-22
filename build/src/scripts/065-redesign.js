@@ -1,5 +1,5 @@
 /* Nov 26 2026: the Tech Grunge redesign. Since Hibi 3.0 (Dec 3 2026) it's on for everyone (html.rd, set early in 002-theme-early; ?rd=0 = old look for one visit).
-   Inside the redesign: themes Light / Night / Unicorn (cs-rd-theme, this device) and a pop color (ncs-pop, synced to the account).
+   Inside the redesign: themes Light / Night / Sepia / Unicorn (cs-rd-theme on the device; since Dec 22 2026 the pick also goes to the account, ncs-rdt, and every device follows it unless cs-rdt-own=1 there) and a pop color (ncs-pop, synced to the account).
    Styles: build/parts/redesign.css. Home gets the "combo" block (#rdHome) on top of the usual Home cards. */
 (function(){
   const root=document.documentElement, RD=root.classList.contains("rd");
@@ -40,7 +40,15 @@
   /* the browser's own top strip (phones) takes the page's paper colour */
   function paintMeta(){ try{ const m=document.querySelector('meta[name="theme-color"]'); if(!m||!RD) return; requestAnimationFrame(()=>{ const c=getComputedStyle(document.body).backgroundColor; if(c&&c!=="rgba(0, 0, 0, 0)") m.setAttribute("content",c); }); }catch(e){} }
   paintMeta(); setTimeout(paintMeta,600);
-  function setRdt(t){ if(isGuest()){ try{ sessionStorage.setItem("cs-guest-rdt",t); }catch(e){} } else set("cs-rd-theme",t); root.setAttribute("data-rdt",t); paintMeta(); if(typeof window.csSetTheme==="function") window.csSetTheme(t==="night"?"dark":"light"); paintBtn(); }
+  /* Dec 22 2026 (Noa): the theme follows the account. setRdt = the person picked a theme; followAcct = another device did.
+     Nothing is sent to the account until they pick one, so nobody's devices change by themselves. */
+  const ownT=()=>get("cs-rdt-own","")==="1";
+  const saveAcct=t=>{ if(!ownT()&&!isGuest()&&!window.__csViewAsMode&&!window.__csPreview) set("ncs-rdt",JSON.stringify(t)); };
+  function setRdt(t){ showRdt(t); saveAcct(t); }
+  function followAcct(){ if(!RD||ownT()||isGuest()||window.__csViewAsMode||window.__csPreview) return; const t=get("ncs-rdt",""); if(!RDT.some(x=>x[0]===t)||(get("cs-rd-theme","")===t&&root.getAttribute("data-rdt")===t)) return; showRdt(t); try{ if(menu) menu.querySelectorAll("[data-rdt]").forEach(x=>x.setAttribute("aria-checked",String(x.dataset.rdt===t))); lookBox(); }catch(e){} }
+  function setOwn(on){ if(on) set("cs-rdt-own","1"); else { try{ localStorage.removeItem("cs-rdt-own"); }catch(e){} if(get("ncs-rdt","")) followAcct(); else saveAcct(rdt()); } }
+  window.addEventListener("cs-synced",followAcct);
+  function showRdt(t){ if(isGuest()){ try{ sessionStorage.setItem("cs-guest-rdt",t); }catch(e){} } else set("cs-rd-theme",t); root.setAttribute("data-rdt",t); paintMeta(); if(typeof window.csSetTheme==="function") window.csSetTheme(t==="night"?"dark":"light"); paintBtn(); }
   function paintBtn(){ if(!RD) return; const t=RDT.find(x=>x[0]===rdt()); const i=document.getElementById("themeIcon"), x=document.getElementById("themeTxt"); if(i) i.textContent=t[1]; if(x) x.textContent=t[2]; }
 
   /* ---- the menu: redesign on/off (Noa), theme, pop color ---- */
@@ -52,7 +60,7 @@
     /* Hibi 3.0 (Dec 3 2026): the redesign is on for everyone, so the 🧪 on/off switch is gone */
     menu.innerHTML=(RD?`<h4>Theme</h4><div class="rdm-row" role="radiogroup" aria-label="Theme">${RDT.map(t=>`<button type="button" role="radio" data-rdt="${t[0]}" aria-checked="${t[0]===th}">${t[1]} ${t[2]}</button>`).join("")}</div>
       <h4>Pop color</h4><div class="rdm-row" role="radiogroup" aria-label="Pop color">${POPS.map(p=>`<button type="button" class="sw" role="radio" data-pop="${p[0]}" aria-checked="${p[0]===cur}" aria-label="${p[1]}" title="${p[1]}" style="background:${p[2]}"></button>`).join("")}</div>
-      <p>Your pop color is saved to your account.</p>`:`<p>Members don't see this button. Switching only changes this device.</p>`);
+      <p>${ownT()?"The theme is only for this device (you can change that in Settings). Your pop color is saved to your account.":"Both are saved to your account, so every device looks the same."}</p>`:`<p>Members don't see this button. Switching only changes this device.</p>`);
     document.body.appendChild(menu);
     const r=anchor.getBoundingClientRect(); menu.style.top=(r.bottom+6)+"px"; menu.style.left=Math.max(8,Math.min(window.innerWidth-268,r.right-260))+"px";
     const f=menu.querySelector('[aria-checked="true"]')||menu.querySelector("button"); if(f) f.focus();
@@ -87,7 +95,7 @@
   const tb=document.getElementById("themeBtn");
   if(tb){ tb.addEventListener("click",e=>{ e.stopImmediatePropagation(); e.preventDefault(); if(menu){ closeMenu(); return; } openMenu(tb); },true); }
   let fixes=0; new MutationObserver(()=>{ paintBtn(); /* while the redesign is on, its own theme wins (the synced Hibi theme can arrive later and bring back the old navy) */ if(RD&&root.getAttribute("data-theme")!==want()&&fixes<20){ fixes++; setTimeout(sync,0); } }).observe(root,{attributes:true,attributeFilter:["data-theme"]}); paintBtn();
-  window.addEventListener("storage",e=>{ if(e.key==="ncs-pop") applyPop(); });
+  window.addEventListener("storage",e=>{ if(e.key==="ncs-pop") applyPop(); if(e.key==="ncs-rdt") followAcct(); });
   setInterval(applyPop,5000); /* picks up the synced pop color after sign-in */
 
   /* ---- Home: the combo ---- */
@@ -382,8 +390,9 @@
     const P=document.getElementById("csPanel"); if(!P) return;
     const sec=[...P.querySelectorAll(".cs-sec")].find(s=>{ const h=s.querySelector(":scope > h4"); return h&&/look/i.test(h.textContent); })||P.querySelector(".cs-sec"); if(!sec) return;
     let b=document.getElementById("rdLook");
-    const html=`<b>Theme</b><div class="rdl-row" role="radiogroup" aria-label="Theme">${RDT.map(t=>`<button type="button" role="radio" data-rdt="${t[0]}" aria-checked="${t[0]===rdt()}">${t[1]} ${t[2]}</button>`).join("")}</div><b>Pop color</b><small>Your highlight color. Saved to your account.</small><div class="rdl-row" role="radiogroup" aria-label="Pop color">${POPS.map(p=>`<button type="button" class="rdh-dot big" role="radio" data-pop="${p[0]}" aria-checked="${p[0]===pop()[0]}" aria-label="${p[1]}" title="${p[1]}" style="background:${p[2]}"></button>`).join("")}</div>`;
+    const html=`<b>Theme</b><div class="rdl-row" role="radiogroup" aria-label="Theme">${RDT.map(t=>`<button type="button" role="radio" data-rdt="${t[0]}" aria-checked="${t[0]===rdt()}">${t[1]} ${t[2]}</button>`).join("")}</div>${isGuest()?"":`<label class="cs-tog"><input type="checkbox" id="rdOwn"${ownT()?' checked=""':""}><span><b>Different theme on this device</b><small>Off: your theme is the same everywhere you sign in. On: this device keeps its own.</small></span></label>`}<b>Pop color</b><small>Your highlight color. Saved to your account.</small><div class="rdl-row" role="radiogroup" aria-label="Pop color">${POPS.map(p=>`<button type="button" class="rdh-dot big" role="radio" data-pop="${p[0]}" aria-checked="${p[0]===pop()[0]}" aria-label="${p[1]}" title="${p[1]}" style="background:${p[2]}"></button>`).join("")}</div>`;
     if(!b){ b=document.createElement("div"); b.id="rdLook"; b.className="rd-look"; const h=sec.querySelector(":scope > h4"); (h||sec.firstChild)&&(h?h.after(b):sec.prepend(b));
+      b.addEventListener("change",e=>{ if(e.target.id!=="rdOwn") return; if(window.__csViewAsMode||window.__csPreview){ e.target.checked=ownT(); return; } setOwn(e.target.checked); e.target.toggleAttribute("checked",ownT()); b.querySelectorAll("[data-rdt]").forEach(y=>y.setAttribute("aria-checked",String(y.dataset.rdt===rdt()))); });
       b.addEventListener("click",e=>{ const x=e.target.closest("[data-rdt],[data-pop]"); if(!x) return; if(x.dataset.rdt) setRdt(x.dataset.rdt); else { set("ncs-pop",JSON.stringify(x.dataset.pop)); applyPop(); } lastHTML=""; tick();
         /* Dec 3 2026 (Noa): mark the choice in place instead of redrawing the buttons: a redraw removed the clicked button, so the outside-click check closed Settings */
         b.querySelectorAll("[data-rdt]").forEach(y=>y.setAttribute("aria-checked",String(y.dataset.rdt===rdt()))); b.querySelectorAll("[data-pop]").forEach(y=>y.setAttribute("aria-checked",String(y.dataset.pop===pop()[0]))); }); }

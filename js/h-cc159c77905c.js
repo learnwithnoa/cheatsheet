@@ -8543,6 +8543,10 @@ document.addEventListener("click",e=>{ if(e.target.closest("[data-welcome]")) op
 /* ---------------- what's new (changelog) ---------------- */
 // Add new entries at the TOP. The popup shows the newest entry once to returning students.
 const CHANGELOG=[
+  {id:"2026-1222-theme", date:"December 22, 2026", title:"Your theme follows you", items:[
+    ["🎨","Same theme everywhere","Pick Light, Night, Sepia or Unicorn once and Hibi uses it on every device where you sign in, like your pop color already did.",""],
+    ["💻","Want a different one on this device?","Go to <b>Settings → Look &amp; feel</b> and turn on <b>Different theme on this device</b>.",""]
+  ]},
   {id:"2026-1222-santa", aud:"club", date:"December 22, 2026", title:"Your Secret Santa letter", items:[
     ["🎁","My gift","After Movie Night, the Secret Santa card moves out of the way. If you played, your gift is behind the <b>🎁 My gift</b> button at the top of the <b>Club</b> page, next to the Instagram group, until December 31.","club"],
     ["💌","Say thank you","Your letter has a button that opens a private message to your Santa, already written. Change it if you like, then send it.","club"]

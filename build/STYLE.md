@@ -33,7 +33,7 @@ Noa said the neon/glitch versions were "too video gamey": keep the glitch small 
 | `--green` `--red` `--alert` | | right / wrong / warnings |
 | `--shadow` | `3px 4px 0 rgba(26,26,26,.14)` | hard, offset, never blurred |
 
-Themes: `data-rdt` = light | night | sepia | unicorn (`cs-rd-theme`, per device). Night = near-black paper, light ink.
+Themes: `data-rdt` = light | night | sepia | unicorn (`cs-rd-theme`, follows the account via `ncs-rdt`). Night = near-black paper, light ink.
 Always check new work in **light and night**. Sepia and unicorn just re-tint the same tokens.
 
 Part-of-speech colours (noun red, verb orange…) stay as they are and are **not** the pop colour.
