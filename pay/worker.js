@@ -644,8 +644,8 @@ async function santaRun(env) {
     st.delivered = now;
   } else if (st.delivered) {   // a gift added to t-hubmeta.santaExtra after the delivery still reaches its person (only if they have none yet)
     const extra = ((await getJ(env, TEACHER, "t-hubmeta")) || {}).santaExtra || {};
-    for (const p of st.pairs || []) { const g = extra[p.to]; if (!g) continue; const cur = (await getJ(env, p.to, "santa")) || {}; if (cur.got) continue;
-      cur.got = { from: g.from || "Noa", poem: String(g.poem || "").slice(0, 2000), kind: g.kind || "", title: String(g.title || "").slice(0, 120), why: String(g.why || "").slice(0, 400) }; await setJ(env, p.to, "santa", cur); }
+    for (const p of st.pairs || []) { const g = extra[p.to]; if (!g) continue; const cur = (await getJ(env, p.to, "santa")) || {}; if (cur.got && (!g.fix || cur.got.fix === g.fix)) continue;   // fix: a new value there corrects a gift already delivered, once
+      cur.got = { fix: g.fix || "", from: g.from || "Noa", poem: String(g.poem || "").slice(0, 2000), kind: g.kind || "", title: String(g.title || "").slice(0, 120), why: String(g.why || "").slice(0, 400) }; await setJ(env, p.to, "santa", cur); }
   }
   await save();
   return { santa: "running", sent: st.sent.length, of: (st.pairs || []).length };
