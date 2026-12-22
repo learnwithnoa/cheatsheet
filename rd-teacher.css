@@ -208,3 +208,13 @@ html.rd.emb header,html.rd.emb header .top{background:none!important;border:0!im
 html.rd.emb header::before,html.rd.emb header::after,html.rd.emb header .top::before,html.rd.emb header .top::after{display:none!important}
 /* "Show all 108" / "Show less": room around the words */
 html.rd #newsMore,html.rd [data-tlmore]{display:inline-flex!important;align-items:center;justify-content:center;padding:9px 16px!important;min-height:38px;line-height:1.2!important;margin-top:12px;box-sizing:border-box;white-space:nowrap}
+/* Dec 22 2026 (Noa): "Recaps & guides you sent" rows on a student's page are list rows, not buttons */
+html.rd #detail .lesb .lesr{font:400 16px/1.4 var(--body)!important;text-transform:none!important;letter-spacing:0!important;border:0!important;border-top:1px solid var(--line)!important;box-shadow:none!important;background:transparent!important;color:var(--ink)!important;transform:none!important;border-radius:0!important}
+html.rd #detail .lesb .lesr:first-of-type{border-top:0!important}
+html.rd #detail .lesb .lesr:hover{background:var(--pop)!important;color:var(--pop-ink)!important}
+html.rd #detail .lesb .lesr:hover small{color:var(--pop-ink)}
+html.rd #detail .lesb .lsc{background:var(--surface);color:var(--ink)}html.rd #detail .lesb .lsc.y{background:var(--pop);color:var(--pop-ink)}
+html.rd .lesm .lsc.y{background:var(--pop);color:var(--pop-ink)}
+/* Dec 22 2026: pop-ups dim the page behind them instead of covering it */
+html.rd #modal.modal{background:rgba(0,0,0,.55)!important;border:0!important;box-shadow:none!important}
+html.rd .toast{z-index:120!important}

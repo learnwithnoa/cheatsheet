@@ -146,6 +146,10 @@ Noa (he/him, spelled "Noa") is an English coach in Chile. He isn't a developer: 
   Asked once (ncs-mapask, synced): opening the Buddy park without a city of their own shows a small window: "Is this where you study from?" (Yes / Pick another city / Hide me) or "Where do you study from?"; closing it counts as answered (076 askOnce).
 - Sin Nervios page (Noa, Dec 21 2026): only course students and Noa ever see it; anyone else landing on #sinnervios is sent to Home (073 kick()).
 - Pocket pet Colour screen (Dec 21 2026): Buddy ⚙ Settings → 🌈 Colour screen (`ncs-tama-color`, html[data-tama-color]); the buddy window's stage has a ⤢ normal-size button between ＋ and －.
+- Recaps & guides: answers + AI scores (Noa, Dec 22 2026, options A + A): `lescheck.js` (hand-written, shared by 005 My coaching and private-students.html; bump its ?v= in page.html AND private-students.html) = AI prompt, parsing, word-by-word correction, feedback box `.lxf`.
+  `write` exercises have no wrong answer: "Did the task" + "Accuracy" out of 5, correction, one tip; done when task ≥ 3; never a red ✗. `fix`: the answer list first, then the AI decides if theirs is also correct. A gap where nothing is needed = `[["nothing"]]` → "No word needed here" button (shown on every item of that part, so it gives nothing away).
+  Saved in the student's `ncs-lesson-prog[lesson]`: fb, best, wait (AI was away; retried next time it opens), note (Noa's), over (Noa counted it as right); merged in cloud.js mergeLes. Old ✗ on written answers are re-checked by themselves when the student opens the guide (never in View as).
+  Private students → a student: "Recaps & guides you sent" box (lesBox) → pop-up (drawLes) with Their answers / What you sent, Count it as right, Leave a note, Check it with AI. "N to read" = written answers Noa hasn't opened (users/{Noa}/data/t-lesread). Test: `node build/test/les_t.js`.
 - `pod/` — podcast MP3s; `.github/workflows/podcast-audio.yml` converts episodes queued in `pod/queue.txt`.
 
 ## Build

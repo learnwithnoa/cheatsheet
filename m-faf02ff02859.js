@@ -116,7 +116,14 @@ function mergeLes(L, C) {
   const o = Object.assign({}, C);
   for (const [id, a] of Object.entries(L)) { const b = C[id]; if (!a || typeof a !== "object") continue; if (!b || typeof b !== "object") { o[id] = a; continue; }
     const m = { ans: Object.assign({}, b.ans, a.ans), ok: Object.assign({}, b.ok, a.ok), show: Object.assign({}, b.show, a.show), done: !!(a.done || b.done) };
-    for (const k of Object.keys(b.ok || {})) if (b.ok[k] === true && m.ok[k] !== true) { m.ok[k] = true; m.ans[k] = (b.ans || {})[k]; }
+    /* Dec 22 2026: feedback on written answers (the newest check wins, the best score stays); Noa's notes and "count it as right" always come from the account */
+    m.fb = Object.assign({}, b.fb); for (const [k, f] of Object.entries(a.fb || {})) if (!m.fb[k] || (f.at || 0) >= (m.fb[k].at || 0)) m.fb[k] = f;
+    m.best = Object.assign({}, b.best); for (const [k, x] of Object.entries(a.best || {})) if (!m.best[k] || x.t + x.a > m.best[k].t + m.best[k].a) m.best[k] = x;
+    m.wait = Object.assign({}, b.wait, a.wait); for (const k of Object.keys(m.wait)) if (m.fb[k] && m.fb[k].for === m.wait[k]) delete m.wait[k];
+    m.note = Object.assign({}, a.note, b.note); m.over = Object.assign({}, a.over, b.over);
+    for (const k of Object.keys(b.ok || {})) if (b.ok[k] === true && m.ok[k] !== true) { m.ok[k] = true; if (!(m.fb[k] && m.fb[k].a) && !m.over[k]) m.ans[k] = (b.ans || {})[k]; }
+    for (const k of Object.keys(m.over)) if (m.over[k] === 0 && (a.over || {})[k] === 1) m.ok[k] = (b.ok || {})[k];
+    for (const k of ["fb", "best", "wait", "note", "over"]) if (!Object.keys(m[k]).length) delete m[k];
     o[id] = m; }
   return o;
 }

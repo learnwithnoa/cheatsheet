@@ -69,16 +69,45 @@
   function blanks(q){ return String(q).split(/_{2,}/); }
   function exItem(L,x,i,j,p){ const k=i+"-"+j, it=x.items[j], ok=(p.ok||{})[k], ans=(p.ans||{})[k], tried=ok!==undefined, show=(p.show||{})[k];
     const mark=ok===true?'<span class="lx-mark lx-good" aria-label="Correct">✓</span>':tried?'<span class="lx-mark lx-bad" aria-label="Not yet">✗</span>':"";
-    const note=it.note&&tried?`<div class="lx-note">💡 ${md(it.note)}</div>`:"";
+    const noa=(p.note||{})[k]?`<div class="lxf-n"><b>💬 Noa:</b> ${esc(p.note[k])}</div>`:"";
+    const note=(it.note&&tried?`<div class="lx-note">💡 ${md(it.note)}</div>`:"")+noa;
     if(x.type==="choice"){ const parts=blanks(it.q);
       return `<li class="lx-it${ok===true?" lx-good":tried?" lx-bad":""}" data-k="${k}"><div class="lx-q">${parts.length>1?md(parts[0])+'<span class="lx-blank">'+(ok===true?esc(it.opts[it.a]):"____")+"</span>"+md(parts.slice(1).join("____")):md(it.q)} ${mark}</div>
         <div class="lx-opts">${it.opts.map((o,n)=>`<button type="button" class="lx-opt${ans===n?(n===it.a?" lx-good":" lx-bad"):""}${ok===true&&n===it.a?" lx-good":""}" data-lxopt="${n}" ${ok===true?"disabled":""}>${esc(o)}</button>`).join("")}</div>${note}</li>`; }
     if(x.type==="gap"){ const parts=blanks(it.q), vals=Array.isArray(ans)?ans:[];
-      return `<li class="lx-it${ok===true?" lx-good":tried?" lx-bad":""}" data-k="${k}"><div class="lx-q lx-gapq">${parts.map((t,n)=>md(t)+(n<parts.length-1?`<input type="text" class="lx-in" data-b="${n}" value="${esc(vals[n]||"")}" aria-label="Blank ${n+1}" autocomplete="off" autocapitalize="off" spellcheck="false" ${ok===true?"disabled":""} size="${Math.max(8,Math.min(22,((it.a[n]||[""])[0]||"").length+2))}">`:"")).join("")} ${mark}</div>
-        ${tried&&ok!==true?`<div class="lx-fb">${show?`<span class="lx-ans">✅ ${it.a.map(a=>esc(a[0])).join(" · ")}</span>`:`<button type="button" class="lx-link" data-lxshow="1">Show the answer</button>`}</div>`:""}${note}</li>`; }
-    return `<li class="lx-it${ok===true?" lx-good":tried?" lx-bad":""}" data-k="${k}"><div class="lx-q">${md(it.q)} ${mark}</div>
+      return `<li class="lx-it${ok===true?" lx-good":tried?" lx-bad":""}" data-k="${k}"><div class="lx-q lx-gapq">${parts.map((t,n)=>md(t)+(n<parts.length-1?`<input type="text" class="lx-in" data-b="${n}" value="${esc(vals[n]||"")}" aria-label="Blank ${n+1}" autocomplete="off" autocapitalize="off" spellcheck="false" ${ok===true?"disabled":""} size="${Math.max(8,Math.min(22,((it.a[n]||[""])[0]||"").length+2))}">`:"")).join("")} ${mark}</div>${ok!==true&&nilPart(x)?`<button type="button" class="lx-link lx-nil" data-lxnil="1">No word needed here</button>`:""}
+        ${tried&&ok!==true?`<div class="lx-fb">${show?`<span class="lx-ans">✅ ${it.a.map(a=>LC().nil(a[0])?"no word needed":esc(a[0])).join(" · ")}</span>`:`<button type="button" class="lx-link" data-lxshow="1">Show the answer</button>`}</div>`:""}${note}</li>`; }
+    /* Dec 22 2026 (Noa): their own sentence has no wrong answer: two scores + the correction, never a red ✗ */
+    if(x.type==="write"){ const fb=(p.fb||{})[k], busy=LBUSY.has(openLes+"|"+k), wait=(p.wait||{})[k], old=ok===false&&!fb;
+      return `<li class="lx-it${ok===true?" lx-good":""}" data-k="${k}"><div class="lx-q">${md(it.q)} ${ok===true?mark:""}</div>
+      <textarea class="lx-in lx-ta" rows="2" aria-label="Your answer" ${busy?"disabled":""} spellcheck="false">${esc(ans||"")}</textarea>
+      ${busy?`<div class="lxf" role="status">Hibi is reading your answer…</div>`:fb?LC().html(fb,(p.best||{})[k])+`<div class="lx-fb"><button type="button" class="lx-link" data-lximp="1">Improve my answer</button>${it.a.length?show?` · <span class="lx-ans">Example: ${esc(it.a[0])}</span>`:` · <button type="button" class="lx-link" data-lxshow="1">See an example answer</button>`:""}</div>`
+        :wait?`<div class="lxf">Saved. Noa will see it. Hibi couldn't check it right now, so you can also try again later.</div>`:old?`<div class="lx-fb">Tap <b>Check my answers</b> to get your feedback.</div>`:ok===true&&it.a.length&&!it.a.some(a=>same(a,ans))?`<div class="lx-fb"><span class="lx-ans">Another good answer: ${esc(it.a[0])}</span></div>`:""}${note}</li>`; }
+    const fbx=(p.fb||{})[k], bz=LBUSY.has(openLes+"|"+k);
+    return `<li class="lx-it${ok===true?" lx-good":tried&&!bz?" lx-bad":""}" data-k="${k}"><div class="lx-q">${md(it.q)} ${bz?"":mark}</div>
       <textarea class="lx-in lx-ta" rows="2" aria-label="Your answer" ${ok===true?"disabled":""} spellcheck="false">${esc(ans||"")}</textarea>
-      ${tried&&ok!==true?`<div class="lx-fb">${show?`<span class="lx-ans">✅ ${it.a.map(esc).join(" <i>or</i> ")}</span>`:`<span>Not quite yet. Try again, or </span><button type="button" class="lx-link" data-lxshow="1">see a good answer</button>`}</div>`:ok===true&&it.a.length&&!it.a.some(a=>same(a,ans))?`<div class="lx-fb"><span class="lx-ans">Also good: ${esc(it.a[0])}</span></div>`:""}${note}</li>`; }
+      ${bz?`<div class="lx-fb" role="status">Hibi is reading your answer…</div>`:tried&&ok!==true?`<div class="lx-fb">${fbx&&!fbx.yes&&fbx.tip&&fbx.for===String(ans||"").trim()?`<span>💡 ${esc(fbx.tip)}</span><br>`:""}${show?`<span class="lx-ans">✅ ${it.a.map(esc).join(" <i>or</i> ")}</span>`:`<span>Not quite yet. Try again, or </span><button type="button" class="lx-link" data-lxshow="1">see a good answer</button>`}</div>`:ok===true&&it.a.length&&!it.a.some(a=>same(a,ans))?`<div class="lx-fb"><span class="lx-ans">Also good: ${esc(it.a[0])}</span></div>`:""}${note}</li>`; }
+  /* written answers go to Hibi's AI (lescheck.js). LBUSY = being checked now, LAUTO = already tried once on this visit */
+  const LC=()=>window.csLesCheck, LBUSY=new Set(), LAUTO=new Set();
+  const nilPart=x=>x.items.some(it=>(it.a||[]).some(a=>Array.isArray(a)&&a.some(v=>LC().nil(v))));
+  const canAI=()=>!window.__csViewAsMode&&!window.__csPreview&&!window.__csGuest;
+  const lesRedraw=()=>{ const y=window.scrollY; render(); window.scrollTo(0,y); };
+  async function lesAI(L,i,j){ const k=i+"-"+j, x=L.exercises[i], it=x.items[j], kind=x.type==="fix"?"fix":"write", bk=L.id+"|"+k; if(LBUSY.has(bk)) return;
+    const ans=String(((lprog()[L.id]||{}).ans||{})[k]||"").trim(); if(!ans) return;
+    LBUSY.add(bk); LAUTO.add(bk); lesRedraw(); let fb=null;
+    if(kind==="write"&&it.a.some(a=>a.trim()===ans)) fb={t:5,a:5,fix:ans,tip:"",for:ans,at:Date.now()};
+    else if(window.__csSample&&canAI()) try{ let lv=""; try{ const q=window.csLevel&&window.csLevel(); lv=(q&&q.lv)||""; }catch(e){}
+      const r=await Promise.race([window.__csSample(LC().prompt(kind,x,it,ans,lv)),new Promise((_,no)=>setTimeout(()=>no(new Error("too slow")),45000))]); fb=LC().parse(kind,r&&r.text,ans); }catch(e){ console.warn("lesson check",e); }
+    LBUSY.delete(bk); const p=lprog()[L.id]||{}; p.ok=p.ok||{}; p.fb=p.fb||{}; p.wait=p.wait||{};
+    if(fb){ p.fb[k]=fb; delete p.wait[k]; if(LC().passed(fb)) p.ok[k]=true; else if(p.ok[k]!==true) p.ok[k]=false;
+      if(kind==="write"){ p.best=p.best||{}; const b=p.best[k]; if(!b||fb.t+fb.a>b.t+b.a) p.best[k]={t:fb.t,a:fb.a}; } }
+    else if(kind==="write"){ p.wait[k]=ans; delete p.fb[k]; }
+    if(openLes===L.id) lesFinish(L,p); else lsave(L.id,p); }
+  /* answers that the old check marked wrong get their feedback the next time the guide is opened */
+  function lesAuto(L,n){ if(openLes!==L.id||!canAI()) return;
+    if(!window.__csSample||!(window.__csFire&&window.__csFire.uid&&window.__csFire.uid())){ if((n||0)<15) lesAuto.t=setTimeout(()=>lesAuto(L,(n||0)+1),2000); return; }   /* the AI loads a moment after the page */
+    const p=lprog()[L.id]||{};
+    (L.exercises||[]).forEach((x,i)=>{ if(x.type==="write") x.items.forEach((_,j)=>{ const k=i+"-"+j; if(((p.ok||{})[k]===false||(p.wait||{})[k])&&!(p.fb||{})[k]&&(p.ans||{})[k]&&!LAUTO.has(L.id+"|"+k)) lesAI(L,i,j); }); }); }
   function lessonHTML(L){ const p=lprog()[L.id]||{}, tot=lesTotal(L), sc=lesScore(L,p);
     let have=new Set(); try{ have=new Set((JSON.parse(localStorage.getItem("ncs-words")||"[]")||[]).map(x=>String(x&&x.w||"").toLowerCase().trim())); }catch(e){}
     const sec=s=>{ if(s.type==="list") return `<section class="lx-sec"><h3>${esc(s.h)}</h3><ul>${s.items.map(t=>`<li>${md(t)}</li>`).join("")}</ul></section>`;
@@ -88,17 +117,19 @@
       return `<section class="lx-sec"><h3>${esc(s.h)}</h3>${String(s.body||"").split(/\n{2,}/).map(par=>{ const ls=par.split("\n"); return ls.every(x=>/^\s*[-•]/.test(x))?`<ul>${ls.map(x=>`<li>${md(x.replace(/^\s*[-•]\s*/,""))}</li>`).join("")}</ul>`:`<p>${ls.map(md).join("<br>")}</p>`; }).join("")}</section>`; };
     return `<div class="lx" data-lesson-id="${esc(L.id)}"><button type="button" class="ch-tab lx-back" data-lxback="1">← Back to My coaching</button>
       <header class="lx-head ch-tint ${L.kind==="guide"?"ch-a":"ch-s"}"><div class="ch-k">${L.kind==="guide"?"📄 Study guide":"📼 Class recap"} · ${fd(L.date)}</div><h2>${esc(L.title)}</h2>${L.topic?`<p class="lx-topic"><b>Topic:</b> ${md(L.topic)}</p>`:""}${L.nutshell?`<p class="lx-nut">${md(L.nutshell)}</p>`:""}
-        ${tot?`<div class="lx-prog"><div class="ch-bar"><i style="width:${Math.round(sc*100/tot)}%"></i></div><span>${sc}/${tot} exercises right${p.done?" · ✅ done":""}</span><button type="button" class="ch-go" data-lxjump="1">✏️ Go to the practice</button></div>`:""}</header>
+        ${tot?`<div class="lx-prog"><div class="ch-bar"><i style="width:${Math.round(sc*100/tot)}%"></i></div><span>${sc}/${tot} exercises right${p.done?" · ✅ done":""}</span><button type="button" class="ch-go" data-lxjump="1">✏️ Go to the practice</button></div>`:""}${Object.values(p.note||{}).some(Boolean)?`<p class="lx-topic"><b>💬 Noa left you ${Object.values(p.note).filter(Boolean).length===1?"a note":Object.values(p.note).filter(Boolean).length+" notes"}</b> in the practice.</p>`:""}</header>
       ${(L.sections||[]).map(sec).join("")}
-      ${(L.exercises||[]).length?`<section class="lx-sec lx-practice" id="lxPractice"><h3>✏️ Practice time</h3><p class="muted">Hibi checks your answers as you go. Small differences like contractions (didn’t / did not) are fine.</p>
+      ${(L.exercises||[]).length?`<section class="lx-sec lx-practice" id="lxPractice"><h3>✏️ Practice time</h3><p class="muted">Hibi checks your answers as you go. Small differences like contractions (didn’t / did not) are fine. When you write your own sentence there’s no wrong answer: you get two scores and a correction.</p>
         ${L.exercises.map((x,i)=>`<div class="lx-part" data-part="${i}"><h4>${esc(x.h||"")}</h4><ol class="lx-items">${x.items.map((_,j)=>exItem(L,x,i,j,p)).join("")}</ol>${x.type!=="choice"?`<button type="button" class="ch-go lx-check" data-lxcheck="${i}">Check my answers</button>`:""}</div>`).join("")}</section>`:""}
       ${L.yourTurn?`<section class="lx-sec lx-turn ch-tint ch-v"><h3>🎤 Your turn</h3><p>${md(L.yourTurn)}</p></section>`:""}
       ${tot&&sc===tot?`<div class="lx-done">🎉 All ${tot} right! Great work.</div>`:""}</div>`; }
-  function lesCheck(L,i){ const box2=document.querySelector(`.lx [data-part="${i}"]`); if(!box2) return; const x=L.exercises[i], p=lprog()[L.id]||{}; p.ans=p.ans||{}; p.ok=p.ok||{};
-    x.items.forEach((it,j)=>{ const k=i+"-"+j, li=box2.querySelector(`[data-k="${k}"]`); if(!li||p.ok[k]===true) return;
-      if(x.type==="gap"){ const vals=[...li.querySelectorAll("input[data-b]")].map(n=>n.value); if(vals.every(v=>!v.trim())) return; p.ans[k]=vals; p.ok[k]=vals.every((v,n)=>(it.a[n]||[]).some(a=>same(a,v))); }
-      else { const v=(li.querySelector("textarea")||{}).value||""; if(!v.trim()) return; p.ans[k]=v; p.ok[k]=it.a.some(a=>same(a,v)); } });
-    lesFinish(L,p); }
+  function lesCheck(L,i){ const box2=document.querySelector(`.lx [data-part="${i}"]`); if(!box2) return; const ask=[], x=L.exercises[i], p=lprog()[L.id]||{}; p.ans=p.ans||{}; p.ok=p.ok||{};
+    x.items.forEach((it,j)=>{ const k=i+"-"+j, li=box2.querySelector(`[data-k="${k}"]`); if(!li||(p.ok[k]===true&&x.type!=="write")) return;
+      if(x.type==="gap"){ const vals=[...li.querySelectorAll("input[data-b]")].map(n=>n.value); if(vals.every(v=>!v.trim())) return; p.ans[k]=vals; p.ok[k]=vals.every((v,n)=>(it.a[n]||[]).some(a=>same(a,v)||(LC().nil(a)&&LC().nil(v)))); }
+      else { const v=(li.querySelector("textarea")||{}).value||""; if(!v.trim()) return; p.ans[k]=v; const f=(p.fb||{})[k];
+        if(x.type==="write"){ if(!f||f.for!==v.trim()) ask.push(j); }
+        else { p.ok[k]=it.a.some(a=>same(a,v)); if(!p.ok[k]&&!(f&&f.for===v.trim())&&canAI()&&window.__csSample) ask.push(j); } } });
+    lesFinish(L,p); ask.forEach(j=>lesAI(L,i,j)); }
   function lesFinish(L,p){ const tot=lesTotal(L), sc=lesScore(L,p);
     if(tot&&sc===tot&&!p.done){ p.done=true; setTimeout(()=>{ try{ if(window.csBuddy&&window.csBuddy.treat) window.csBuddy.treat(5,"🎉 You finished every exercise!"); else if(window.toast) window.toast("🎉 You finished every exercise!"); }catch(e){} },300); }
     lsave(L.id,p); const y=window.scrollY; render(); window.scrollTo(0,y); }
@@ -113,6 +144,8 @@
     if(t.closest("[data-lxjump]")){ document.getElementById("lxPractice")?.scrollIntoView({behavior:"smooth",block:"start"}); return; }
     const o=t.closest("[data-lxopt]"); if(o){ const li=o.closest("[data-k]"), k=li.dataset.k, [i,j]=k.split("-").map(Number), it=L.exercises[i].items[j], n=+o.dataset.lxopt, p=lprog()[L.id]||{}; p.ans=p.ans||{}; p.ok=p.ok||{}; if(p.ok[k]===true) return; p.ans[k]=n; p.ok[k]=n===it.a; lesFinish(L,p); return; }
     const c=t.closest("[data-lxcheck]"); if(c){ lesCheck(L,+c.dataset.lxcheck); return; }
+    const ni=t.closest("[data-lxnil]"); if(ni){ const li=ni.closest("[data-k]"), ins=[...li.querySelectorAll("input[data-b]")], f=ins.find(n=>!n.value.trim())||ins[0]; if(f){ f.value="nothing"; f.dispatchEvent(new Event("input",{bubbles:true})); f.focus(); } return; }
+    const im=t.closest("[data-lximp]"); if(im){ const ta=im.closest("[data-k]").querySelector("textarea"); if(ta){ ta.focus(); ta.setSelectionRange(ta.value.length,ta.value.length); } return; }
     const sh=t.closest("[data-lxshow]"); if(sh){ const k=sh.closest("[data-k]").dataset.k, p=lprog()[L.id]||{}; p.show=p.show||{}; p.show[k]=true; lsave(L.id,p); const y=window.scrollY; render(); window.scrollTo(0,y); return; }
     const w=t.closest("[data-lxw]"); if(w){ let x={}; try{ x=JSON.parse(w.dataset.lxw); }catch(er){} if(window.csAddWord&&window.csAddWord(x.w,x.tr,x.ex)&&window.toast) window.toast("Saved to My notebook ✓"); const y=window.scrollY; render(); window.scrollTo(0,y); return; }
     if(t.closest("[data-lxsaveall]")){ let n=0; (L.sections||[]).filter(s=>s.type==="vocab").forEach(s=>s.items.forEach(x=>{ if(window.csAddWord&&window.csAddWord(x.w,x.tr||"",x.ex||"")) n++; })); if(n&&window.toast) window.toast(`Saved ${n} words to My notebook ✓`); const y=window.scrollY; render(); window.scrollTo(0,y); return; } });
@@ -167,7 +200,7 @@
     if(!v){ box.innerHTML='<p class="muted">This page is for Noa’s private students. If you take private classes and don’t see your information, ask Noa to link your account.</p>'; return; }
     takePending(v);
     if(openMap&&v.map){ box.innerHTML=mapHTML(v); return; }
-    if(openLes){ const L=lesOf(v).find(x=>x.id===openLes); if(L){ box.innerHTML=lessonHTML(L); return; } openLes=null; }
+    if(openLes){ const L=lesOf(v).find(x=>x.id===openLes); if(L){ box.innerHTML=lessonHTML(L); clearTimeout(lesAuto.t); lesAuto.t=setTimeout(()=>lesAuto(L),1200); return; } openLes=null; }
     const cur=(v.packs||[]).filter(p=>p.current).slice(-1)[0];
     const per=cur&&cur.unit==="credits"?((v.classes||[]).filter(c=>c.pack===cur.id&&c.hour==="Priority").length>(v.classes||[]).filter(c=>c.pack===cur.id).length/2?4:3):1;
     const left=cur&&cur.size?Math.max(0,cur.left):null;
@@ -219,7 +252,7 @@
         ${voc.length?`<div class="ch-rc-wbox"><h4>✨ New words <span class="muted">(${voc.length})</span>${unsaved?`<button type="button" class="ch-go ch-rc-all" data-rcall="1">＋ Save all ${unsaved} to My notebook</button>`:""}${voc.length>2?'<span class="ch-rc-hint">scroll →</span>':""}</h4><div class="ch-rc-words" role="list">${voc.map((x,i)=>{ const ok=have.has(x.w.toLowerCase().trim()); const pk=x.pos&&window.__posKey?window.__posKey(x.pos):(window.__clVocPos?window.__clVocPos(x):""), pl=pk?((window.__clPosLabels||{})[pk]||""):""; return `<div class="ch-rc-w" role="listitem"${pk?` data-pk="${esc(pk)}"`:""}><div><b>${esc(x.w)}</b>${pl?` <span class="pos" data-pk="${esc(pk)}">${esc(pl)}</span>`:""}${x.tr?`<span class="muted">${esc(x.tr)}</span>`:""}${x.ex?`<small>“${esc(x.ex)}”</small>`:""}</div><button type="button" class="ch-rc-save" data-rcw="${i}" ${ok?"disabled":""}>${ok?"✓ Saved":"＋ Save"}</button></div>`; }).join("")}</div></div>`:""}
         </div>`;
     }
-    const lpAll=lprog(), lBadge=g=>{ const L=lesOf(v).find(x=>x.id===g.lesson); if(!L) return ""; const tot=lesTotal(L), p=lpAll[L.id]||{}, sc=lesScore(L,p); return tot?(p.done?' <span class="ch-lbadge done">✅ done</span>':sc?` <span class="ch-lbadge">${sc}/${tot}</span>`:` <span class="ch-lbadge new">✏️ ${tot} exercises</span>`):""; };
+    const lpAll=lprog(), lBadge=g=>{ const L=lesOf(v).find(x=>x.id===g.lesson); if(!L) return ""; const tot=lesTotal(L), p=lpAll[L.id]||{}, sc=lesScore(L,p), nt=Object.values(p.note||{}).some(Boolean)?' <span class="ch-lbadge">💬 Note from Noa</span>':""; return nt+(tot?(p.done?' <span class="ch-lbadge done">✅ done</span>':sc?` <span class="ch-lbadge">${sc}/${tot}</span>`:` <span class="ch-lbadge new">✏️ ${tot} exercises</span>`):""); };
     const gItem=(g,ico,cls)=>g.lesson?`<button type="button" class="${cls}" data-lesson="${esc(g.lesson)}">${cls==="ch-gl"?`<span aria-hidden="true">${ico}</span><span><b>${esc(g.title)}${lBadge(g)}</b>${g.date?`<small>${fd(g.date)} · on Hibi</small>`:""}</span>`:`<b>${ico} ${esc(g.title)}${lBadge(g)}</b><span>${g.date?fd(g.date):""}</span>`}</button>`
       :`<a class="${cls}" href="${esc(g.url)}" target="_blank" rel="noopener">${cls==="ch-gl"?`<span aria-hidden="true">${ico}</span><span><b>${esc(g.title)}</b>${g.date?`<small>${fd(g.date)}</small>`:""}</span>`:`<b>${ico} ${esc(g.title)}</b><span>${g.date?fd(g.date):""}</span>`}</a>`;
     const gRow=(list,ico)=>list.slice(0,1).map(g=>gItem(g,ico,"ch-gl")).join("");  /* just the newest one here; the tab below has them all */

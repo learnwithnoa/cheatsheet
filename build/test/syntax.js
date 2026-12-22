@@ -4,7 +4,7 @@ const fs = require('fs'), path = require('path'), { execFileSync } = require('ch
 const R = path.join(__dirname, '..', '..'), tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'syn-'));
 const pages = ['private-students.html', 'members.html', 'hub.html', 'teacher.html', 'coaching.html', 'cachai/index.html', 'get/index.html',
   'sinnervios/index.html', 'politicas/index.html', 'programas/index.html'];
-const files = ['hubview.js', 'buddy.js', 'comfort.js', 'tbar.js', 'sw.js', 'emb.js', 'rd.js'];
+const files = ['hubview.js', 'buddy.js', 'comfort.js', 'tbar.js', 'sw.js', 'emb.js', 'rd.js', 'lescheck.js'];
 let bad = 0;
 function check(file, label) {
   try { execFileSync(process.execPath, ['--check', file], { stdio: 'pipe' }); }

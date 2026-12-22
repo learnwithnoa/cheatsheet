@@ -170,6 +170,17 @@ details>summary::before{content:none}
 details>summary::after{content:"▾";display:inline-block;flex:none;float:right;margin-left:auto;padding-left:.5em;color:var(--muted,#8a93ad);transition:transform .15s;font-weight:700}
 details[open]>summary::after{transform:rotate(180deg)}
 
+/* recaps & guides with their answers (Dec 22 2026) */
+.lesr{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;align-items:center;padding:10px 4px;border-top:1px solid var(--line);color:var(--ink)}
+.lesr b{font-weight:700}.lesr small{display:block;color:var(--muted);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lscs{display:flex;gap:6px;justify-content:flex-end;flex-wrap:wrap}.lsc{font:700 12px var(--mono);border:1px solid var(--rule,var(--line));padding:3px 8px;white-space:nowrap;flex:none;align-self:center}.lsc.y{background:var(--pop,#F2D21B);color:#1A1A1A}
+.lesm{max-width:860px!important;width:100%;max-height:90vh;overflow:auto;padding:0!important}
+.lesh{position:sticky;top:0;z-index:2;background:var(--surface);border-bottom:1.5px solid var(--rule,var(--line));padding:14px 18px 12px}.lest{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;margin-bottom:10px}.lest h2{margin:0;font-size:21px}
+.lesbd{padding:6px 18px 22px;font-size:15.5px;line-height:1.55}.lesbd h3{margin:20px 0 6px;font-size:17px}.lesbd p{margin:0 0 10px}.lesbd ul,.lesbd ol{margin:0 0 10px;padding-left:22px}
+.lesp{display:flex;justify-content:space-between;gap:10px;align-items:center}.lesq{border-top:1px solid var(--line);padding:10px 0}
+.lesa{display:inline-block;margin-top:4px;padding:3px 9px;border-left:4px solid #1F7A3A;background:color-mix(in srgb,#22A55A 16%,var(--surface));overflow-wrap:anywhere;white-space:pre-wrap}.lesa.n{border-color:#C2413A;background:color-mix(in srgb,#C2413A 16%,var(--surface))}.lesa.w{border-color:var(--rule,var(--line));background:var(--surface-2)}
+.lesact{margin-top:8px}.lesnf{margin-top:8px;display:grid;gap:8px}.lesnf textarea{width:100%;font:500 15px var(--body);color:var(--ink);background:var(--surface-2);border:1.5px solid var(--rule,var(--line));padding:8px 10px;resize:vertical}
+@media (max-width:560px){.lesr{grid-template-columns:minmax(0,1fr)}.lscs{justify-content:flex-start}.lesr small{white-space:normal}.lesh{padding:12px 14px}.lesbd{padding:4px 14px 18px}}
 /* student page header, Nov 23 2026: clearer order (who → next class → links → pack → resources → about) */
 .dsub{margin:6px 0 0;color:var(--muted);font-size:13.5px}
 .nxcls{display:flex;width:fit-content;max-width:100%;align-items:center;gap:6px;margin-top:10px!important;padding:6px 14px!important;border-radius:99px;background:color-mix(in srgb,#3B82F6 16%,transparent);color:var(--ink);font-weight:700;font-size:13.5px}
@@ -224,7 +235,7 @@ details.logc>form{margin:0 10px 10px!important}
 <script src="tbar.js?v=3" defer></script>
 <script>/* Tech Grunge redesign on this device (Noa's 🧪 switch on Home, cs-rd=1): same look here (rd-teacher.css) */
 try{if(!/[?&]rd=0(&|$)/.test(location.search)){var R=document.documentElement;R.classList.add("rd");var rt=localStorage.getItem("cs-rd-theme")||(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"night":"light");R.setAttribute("data-rdt",rt);var pp=localStorage.getItem("ncs-pop")||"";try{pp=JSON.parse(pp)}catch(e){}var PC={yellow:"#F2D21B",fuchsia:"#FF3EA5",lime:"#C6FF00",blue:"#7D96FF",orange:"#FF7A2F",mint:"#5CE0B0"};R.style.setProperty("--pop",PC[pp]||PC.yellow);
-document.write('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira:wght@300;400;500;600;700;800&display=swap"><link rel="stylesheet" href="rd-teacher.css?v=15">');
+document.write('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira:wght@300;400;500;600;700;800&display=swap"><link rel="stylesheet" href="rd-teacher.css?v=16">');
 addEventListener("DOMContentLoaded",function(){var h=document.querySelector("header");if(!h)return;var f=function(){R.style.setProperty("--rdt-hdr",Math.round(h.getBoundingClientRect().height)+"px")};f();try{new ResizeObserver(f).observe(h)}catch(e){}});}}catch(e){}</script>
 </head>
 <body>
@@ -439,6 +450,7 @@ html.emb body{background:transparent}
   document.querySelectorAll('link[rel~="icon"]').forEach((l,i)=>{ if(i===0){ l.setAttribute("type","image/svg+xml"); l.setAttribute("href","data:image/svg+xml,"+encodeURIComponent(svg)); } else l.removeAttribute("href"); });
 }catch(e){} })();
 </script>
+<script src="lescheck.js?v=1"></script>
 <script type="module">
 import { initializeApp, getAuth, GoogleAuthProvider, onAuthStateChanged, signInWithPopup, signInWithRedirect, signOut,
   getFirestore, collection, getDocs, getDoc, doc, setDoc, deleteDoc, serverTimestamp, initializeAppCheck, ReCaptchaEnterpriseProvider, getAI, GoogleAIBackend, getGenerativeModel } from "./fb.js?v=12.19.0d";
@@ -1086,6 +1098,90 @@ function since(s) {
   const len = y ? `${y} yr${y > 1 ? "s" : ""}${m ? " " + m + " mo" : ""}` : `${m || "<1"} mo`;
   return `🎓 Student since ${new Date(a + "T12:00").toLocaleDateString("en-US", { month: "short", year: "numeric" })} (${len})`;
 }
+/* ---------- Dec 22 2026 (Noa, option A): their recaps & guides with their answers, on the student's page + in a pop-up ----------
+   Answers live in the student's ncs-lesson-prog (see lescheck.js). t-lesread (Noa's own) = which written answers he has already read. */
+const LCK = window.csLesCheck, lesProg = {}; let lesRead = null, lesAll = "", lesOpen = null, lesTab = "ans", lesNote = "", lesBusy = "";
+const mdL = t => esc(t || "").replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>").replace(/\*([^*]+)\*/g, "<i>$1</i>");
+async function rdJ(u, k) { const d = await getDoc(doc(db, "users", u, "data", k)); try { return d.exists() && !d.data().deleted ? JSON.parse(d.data().json || "null") : null; } catch (e) { return null; } }
+async function loadLes(s) {
+  if (!s.uid || (lesProg[s.id] && lesProg[s.id].busy)) return; lesProg[s.id] = { busy: true, at: Date.now(), d: (lesProg[s.id] || {}).d };
+  try { const [d, r] = await Promise.all([rdJ(s.uid, "ncs-lesson-prog"), lesRead ? lesRead : rdJ(tUid, "t-lesread")]); lesRead = r || {}; lesProg[s.id] = { at: Date.now(), d: d || {} }; }
+  catch (e) { console.warn("answers", e); lesProg[s.id] = { at: Date.now(), d: (lesProg[s.id] || {}).d || {}, err: true }; }
+  if (S_() === s) { const y = window.scrollY; renderDetail(); window.scrollTo(0, y); if (lesOpen) drawLes(true); }
+}
+const answered = a => Array.isArray(a) ? a.some(x => String(x || "").trim()) : a != null && String(a).trim() !== "";
+function lesStats(s, L) {
+  const p = ((lesProg[s.id] || {}).d || {})[L.id] || {}, rd = ((lesRead || {})[s.id] || {})[L.id] || {}; let tot = 0, ans = 0, ok = 0, unread = 0;
+  (L.exercises || []).forEach((x, i) => (x.items || []).forEach((_, j) => { const k = i + "-" + j; tot++; if ((p.ok || {})[k] === undefined && !(p.wait || {})[k]) return; ans++; if ((p.ok || {})[k] === true) ok++; if (x.type === "write" && answered((p.ans || {})[k]) && rd[k] !== String(p.ans[k]).trim()) unread++; }));
+  return { p, tot, ans, ok, unread };
+}
+function lesBox(s) {
+  const L = (s.lessons || []).filter(x => x && x.id).slice().sort((a, b) => String(b.date || "").localeCompare(String(a.date || ""))), G = (s.guides || []).filter(g => g.url).slice().sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")));
+  if (!L.length && !G.length) return "";
+  const c = lesProg[s.id]; if (s.uid && L.length && (!c || (!c.busy && Date.now() - c.at > 60000))) setTimeout(() => loadLes(s), 0);
+  const ready = c && c.d, row = x => { const st = lesStats(s, x), chip = !s.uid ? "" : !ready ? `<span class="lsc">…</span>` : !st.tot ? "" : `${st.unread ? `<span class="lsc y">${st.unread} to read</span>` : ""}<span class="lsc">${st.ans ? st.ok + "/" + st.tot + " right" : "Not started"}</span>`;
+    return `<button type="button" class="lesr" data-les="${esc(x.id)}"><span><b>${x.kind === "guide" ? "📄" : "📼"} ${esc(x.title)}</b><small>${x.topic ? esc(x.topic) : st.tot + " exercises"}</small></span><span class="lscs">${chip}</span></button>`; };
+  const rows = L.map(row).concat(G.map(g => `<a class="lesr" href="${esc(g.url)}" target="_blank" rel="noopener"><span><b>📄 ${esc(g.title)}</b><small>${g.date ? fmtShort(g.date) + " · " : ""}Opens in a new tab</small></span><span class="lscs">↗</span></a>`));
+  const all = lesAll === s.id;
+  return `<div class="dsec lesb"><div class="dlbl">Recaps & guides you sent (${rows.length})</div>${(all ? rows : rows.slice(0, 3)).join("")}${rows.length > 3 ? `<button type="button" class="ib" data-lesall>${all ? "Show fewer" : "Show all " + rows.length}</button>` : ""}</div>`;
+}
+function lesSec(x) {
+  const h = `<h3>${esc(x.h || "")}</h3>`;
+  if (x.type === "list") return h + `<ul>${(x.items || []).map(t => `<li>${mdL(t)}</li>`).join("")}</ul>`;
+  if (x.type === "fixes") return h + (x.rows || []).map(r => `<div class="lesq"><s>${mdL(r.said)}</s><br>${mdL(r.try)}${r.why ? `<div class="muted small">${mdL(r.why)}</div>` : ""}</div>`).join("") + (x.bonus ? `<p><b>Bonus:</b> ${mdL(x.bonus)}</p>` : "");
+  if (x.type === "vocab") return h + (x.items || []).map(w => `<div class="lesq"><b>${esc(w.w)}</b>${w.tr ? " · " + esc(w.tr) : ""}${w.ex ? `<div class="muted small">${esc(w.ex)}</div>` : ""}</div>`).join("");
+  return h + `<p>${mdL(x.body).replace(/\n/g, "<br>")}</p>`;
+}
+function lesAnswers(s, L, st) {
+  const p = st.p, first = esc(s.name.split(" ")[0]);
+  if (!(L.exercises || []).length) return `<p class="muted">This one has no exercises.</p>`;
+  if (!s.uid) return `<p class="muted">${first} isn't linked to a Hibi account yet, so there are no answers.</p>`;
+  if (!st.ans) return `<p class="muted">${first} hasn't checked any answers here yet.</p>`;
+  return L.exercises.map((x, i) => { const w = x.type === "write", n = x.items.filter((_, j) => (p.ok || {})[i + "-" + j] === true).length;
+    return `<h3 class="lesp"><span>${esc(x.h || "Part " + (i + 1))}</span><span class="lsc">${w ? n + "/" + x.items.length + " done" : n + "/" + x.items.length}</span></h3>` + x.items.map((it, j) => { const k = i + "-" + j, a = (p.ans || {})[k], ok = (p.ok || {})[k], tried = ok !== undefined || (p.wait || {})[k], fb = (p.fb || {})[k], over = (p.over || {})[k] === 1;
+      const txt = x.type === "choice" ? (a == null ? "" : it.opts[a]) : Array.isArray(a) ? a.map(v => LCK.nil(v) ? "nothing" : v).join(" · ") : a;
+      const good = x.type === "choice" ? it.opts[it.a] : x.type === "gap" ? (it.a || []).map(v => LCK.nil(v[0]) ? "nothing" : v[0]).join(" · ") : (it.a || [])[0];
+      const note = (p.note || {})[k] || "";
+      return `<div class="lesq"><div>${mdL(it.q)}</div>${!answered(a) ? `<span class="muted small">No answer yet</span>` : `<span class="lesa ${!tried ? "w" : w ? "w" : ok ? "" : "n"}">${!tried || w ? "" : ok ? "✓ " : "✗ "}${esc(txt)}</span>`}
+        ${answered(a) && !tried ? `<div class="muted small">Typed, but not checked yet.</div>` : ""}${tried && !w && !ok ? `<div class="muted small">Right answer: <b>${esc(good)}</b></div>` : ""}${over ? `<div class="muted small">You counted this as right.</div>` : ""}
+        ${w && fb ? LCK.html(fb, (p.best || {})[k]) : ""}${w && tried && !fb && lesBusy === k ? `<div class="lxf">Checking…</div>` : ""}
+        ${lesNote === k ? `<form class="lesnf" data-lesnf="${k}"><textarea rows="2" aria-label="Your note" placeholder="${first} sees this under the answer">${esc(note)}</textarea><div class="row"><button type="submit" class="primary">Save note</button><button type="button" data-lesnx>Cancel</button></div></form>` : note ? `<div class="lxf-n"><b>💬 Your note:</b> ${esc(note)}</div>` : ""}
+        ${tried && lesNote !== k && (w || !ok || over || note) ? `<div class="row lesact">${w && !fb && lesBusy !== k ? `<button type="button" data-lesai="${k}">Check it with AI</button>` : ""}${!w && (!ok || over) ? `<button type="button" data-lesok="${k}">${over ? "Undo: count it as wrong" : "Count it as right"}</button>` : ""}<button type="button" data-lesn="${k}">${note ? "Edit note" : "Leave a note"}</button></div>` : ""}</div>`; }).join(""); }).join("");
+}
+function drawLes(keep) {
+  const s = S_(), L = s && (s.lessons || []).find(x => x.id === lesOpen); if (!L) { closeLes(); return; }
+  const typing = keep && document.querySelector(".lesnf textarea"); if (typing && document.activeElement === typing) return;
+  const st = lesStats(s, L), m = $("modal"), old = m.querySelector(".lesm"), y = keep && old ? old.scrollTop : 0, c = lesProg[s.id] || {};
+  m.innerHTML = `<div class="card lesm" role="dialog" aria-modal="true" aria-label="${esc(L.title)}"><div class="lesh"><div class="lest"><div><h2>${esc(L.title)}</h2><div class="muted small">${esc(s.name)}${s.uid ? c.d ? st.tot ? ` · ${st.ans} of ${st.tot} answered · ${st.ok} right` : "" : " · loading their answers…" : ""}${c.err ? " · couldn't load the newest answers" : ""}</div></div><button type="button" aria-label="Close" data-lesx>✕</button></div>
+    <div class="row"><button type="button" class="seg" data-lestab="ans" aria-pressed="${lesTab === "ans"}">Their answers</button><button type="button" class="seg" data-lestab="sent" aria-pressed="${lesTab === "sent"}">What you sent</button></div></div>
+    <div class="lesbd">${lesTab === "ans" ? (s.uid && !c.d ? `<p class="muted">Loading…</p>` : lesAnswers(s, L, st)) : `${L.topic ? `<p><b>Topic:</b> ${mdL(L.topic)}</p>` : ""}${L.nutshell ? `<p>${mdL(L.nutshell)}</p>` : ""}${(L.sections || []).map(lesSec).join("")}${(L.exercises || []).map(x => `<h3>${esc(x.h || "")}</h3><ol>${x.items.map(it => `<li>${mdL(it.q)}${it.opts ? ` <span class="muted small">(${it.opts.map(esc).join(" / ")})</span>` : ""}</li>`).join("")}</ol>`).join("")}${L.yourTurn ? `<h3>Your turn</h3><p>${mdL(L.yourTurn)}</p>` : ""}`}</div></div>`;
+  m.hidden = false; const box = m.querySelector(".lesm"); box.scrollTop = y; if (!keep) box.querySelector("[data-lesx]").focus({ preventScroll: true });
+  if (lesTab === "ans" && st.unread && lesRead) { /* he's looking at them now: read */
+    const r = Object.assign({}, (lesRead[s.id] || {})[L.id]); (L.exercises || []).forEach((x, i) => x.type === "write" && x.items.forEach((_, j) => { const k = i + "-" + j; if (answered((st.p.ans || {})[k]) && ((st.p.ok || {})[k] !== undefined || (st.p.wait || {})[k])) r[k] = String(st.p.ans[k]).trim(); }));
+    lesRead[s.id] = Object.assign({}, lesRead[s.id], { [L.id]: r }); setDoc(doc(db, "users", tUid, "data", "t-lesread"), { json: JSON.stringify(lesRead), deleted: false, at: serverTimestamp() }).catch(e => console.warn("lesread", e)); }
+}
+function openLes(id) { lesOpen = id; lesTab = "ans"; lesNote = ""; drawLes(); loadLes(S_()); }
+function closeLes() { if (!lesOpen) return; lesOpen = null; lesNote = ""; $("modal").hidden = true; $("modal").innerHTML = ""; const y = window.scrollY; renderDetail(); window.scrollTo(0, y); }
+/* always change the newest copy: the student may be answering right now */
+async function lesSave(s, id, fn) { const all = await rdJ(s.uid, "ncs-lesson-prog") || {}, p = all[id] || (all[id] = {}); fn(p); await setDoc(doc(db, "users", s.uid, "data", "ncs-lesson-prog"), { json: JSON.stringify(all), deleted: false, at: serverTimestamp() }); lesProg[s.id] = { at: Date.now(), d: all }; }
+async function lesDo(fn, msg) { const s = S_(), id = lesOpen; try { await lesSave(s, id, fn); if (msg) toast(msg); return true; } catch (e) { console.warn(e); toast("Couldn't save. Check your connection."); return false; } finally { if (lesOpen === id) drawLes(true); } }
+$("modal").addEventListener("click", async e => {
+  if (!lesOpen) return; const t = e.target, s = S_(), L = s && (s.lessons || []).find(x => x.id === lesOpen);
+  if (t.id === "modal" || t.closest("[data-lesx]")) { closeLes(); return; }
+  const tb = t.closest("[data-lestab]"); if (tb) { lesTab = tb.dataset.lestab; lesNote = ""; drawLes(); return; }
+  const n = t.closest("[data-lesn]"); if (n) { lesNote = n.dataset.lesn; drawLes(true); const a = document.querySelector(".lesnf textarea"); if (a) a.focus(); return; }
+  if (t.closest("[data-lesnx]")) { lesNote = ""; t.blur(); drawLes(true); return; }
+  const o = t.closest("[data-lesok]"); if (o) { o.disabled = true; const k = o.dataset.lesok, was = (((lesProg[s.id] || {}).d || {})[L.id] || {}).over, on = !(was && was[k] === 1);
+    lesDo(p => { p.ok = p.ok || {}; p.over = p.over || {}; p.over[k] = on ? 1 : 0; p.ok[k] = on; }, on ? "Counted as right ✓" : "Undone"); return; }
+  const ai = t.closest("[data-lesai]"); if (ai) { const k = ai.dataset.lesai, [i, j] = k.split("-").map(Number), x = L.exercises[i], ans = String((((lesProg[s.id].d || {})[L.id] || {}).ans || {})[k] || "").trim(); lesBusy = k; drawLes(true); let fb = null;
+    try { fb = LCK.parse("write", await aiAsk(LCK.prompt("write", x, x.items[j], ans, s.cefr || s.level || "")), ans); } catch (er) { console.warn(er); }
+    lesBusy = ""; if (!fb) { toast("The AI didn't answer. Try again in a minute."); if (lesOpen) drawLes(true); return; }
+    if (lesOpen === L.id && S_() === s) lesDo(p => { if (String((p.ans || {})[k] || "").trim() !== ans) return; p.fb = p.fb || {}; p.fb[k] = fb; p.ok = p.ok || {}; if (LCK.passed(fb)) p.ok[k] = true; p.best = p.best || {}; const b = p.best[k]; if (!b || fb.t + fb.a > b.t + b.a) p.best[k] = { t: fb.t, a: fb.a }; if (p.wait) delete p.wait[k]; }); }
+});
+$("modal").addEventListener("submit", e => { const f = e.target.closest("[data-lesnf]"); if (!f) return; e.preventDefault(); e.stopPropagation(); const k = f.dataset.lesnf, a = f.querySelector("textarea"), v = a.value.trim().slice(0, 600); a.blur(); f.querySelector("[type=submit]").disabled = true;
+  const id = lesOpen, s = S_(); lesSave(s, id, p => { p.note = p.note || {}; p.note[k] = v; }).then(() => { lesNote = ""; toast(v ? "Note saved ✓" : "Note removed"); if (lesOpen === id) drawLes(true); }, er => { console.warn(er); f.querySelector("[type=submit]").disabled = false; toast("Couldn't save. Check your connection."); }); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && lesOpen) { e.stopImmediatePropagation(); if (lesNote) { lesNote = ""; if (document.activeElement) document.activeElement.blur(); drawLes(true); } else closeLes(); } }, true);
+document.addEventListener("click", e => { const b = e.target.closest("[data-les]"); if (b) { openLes(b.dataset.les); return; } if (e.target.closest("[data-lesall]")) { lesAll = lesAll === cur ? "" : cur; const y = window.scrollY; renderDetail(); window.scrollTo(0, y); } });
 /* Dec 16 2026 (Noa): policies + boleta details people send from hibi.cl/politicas/ (pay helper → users/{Noa}/data/t-policies, newest first). Matched to a student by email. Noa-only: never shown in My coaching / View as. */
 let POL;
 function polFor(s) {
@@ -1116,6 +1212,7 @@ function renderDetail() {
         return `<div class="pst"><div class="psk">Pack ends</div><div class="psv pv-pink">${fmtShort(dl)}</div><div class="psh">${dd < 0 ? "ended " + (-dd) + (dd === -1 ? " day" : " days") + " ago" : dd === 0 ? "today" : dd < 14 ? "in " + dd + (dd === 1 ? " day" : " days") : "in " + Math.round(dd / 7) + " weeks"}</div></div>`; })() : ""}
       <div class="pst"><div class="psk">All classes</div><div class="psv pv-violet">${s.classes.filter(c => c.kind !== "note").length}</div><div class="psh">in total</div></div>
     </div>
+    ${lesBox(s)}
     ${(s.docs || []).length || resFor(s).length ? `<div class="dsec"><div class="dlbl">Resources on their My coaching${(s.docs || []).length ? " · your docs" : ""}</div><div class="resrow">${resFor(s).map(r => `<a class="resb" href="${esc(r.url)}" target="_blank" rel="noopener" title="${esc(r.note)}">${r.ico} ${esc(r.name)}${r.k === "fabulang" && fabLevel(s) ? " · " + fabLevel(s).toUpperCase() : ""}</a>`).join("")}${(s.docs || []).map(g => `<a class="resb docb" href="${esc(g.url)}" target="_blank" rel="noopener" title="Only you see this">${/notion/.test(g.url) ? "📓" : "📎"} ${esc(g.title)}</a>`).join("")}</div></div>` : ""}
     ${(() => { const m = [since(s), s.prevCourses || "", r ? `✓ On Hibi (${r.club === true ? "private + club" : "private student"})${hibiSeen(s) ? " · last active " + new Date(hibiSeen(s) + "T12:00").toLocaleDateString("en-US", { month: "short", day: "numeric" }) : ""}` : "Not linked to a Hibi account yet (links when they sign in with their email)"].filter(Boolean);
       return `<details class="dmeta"><summary>${esc(m[0] || "ℹ️ About")}</summary>${esc(m.slice(1).join(" · "))}</details>`; })()}
@@ -1201,7 +1298,7 @@ function tInfo(s) {
       <div class="guides">${(s.docs || []).map((g, i) => `<div class="row" style="gap:6px;margin:3px 0"><a class="linkb" href="${esc(g.url)}" target="_blank" rel="noopener">${/notion/.test(g.url) ? "📓" : "📎"} ${esc(g.title)}</a><span class="muted small">${g.date ? fmtShort(g.date) : ""}</span><button type="button" class="ib del" data-act="delDoc" data-id="${i}">✕</button></div>`).join("") || `<span class="muted small">None yet.</span>`}</div>
       <form id="addDoc" class="row" style="gap:6px;margin-top:6px"><input name="dt" placeholder="Title" style="flex:1;min-width:140px"><input name="du" placeholder="https://www.notion.so/…" style="flex:2;min-width:180px"><button class="ib" type="submit">＋ Add</button></form></div>
     <div class="fld" style="grid-column:1/-1"><label>Class recaps & guides <span class="muted">(the student sees these; 📼/📄 on Hibi have interactive exercises, made by the nightly wrap-up)</span></label>
-      <div class="guides">${(s.lessons || []).slice().reverse().map(L => { const n = (L.exercises || []).reduce((t, x) => t + (x.items || []).length, 0); return `<div class="row" style="gap:6px;margin:3px 0"><a class="linkb" href="index.html?lesson=${encodeURIComponent(L.id)}#coaching" target="_blank" rel="noopener" title="Opens on Hibi (use View as to see it as them)">${L.kind === "guide" ? "📄" : "📼"} ${esc(L.title)} <span class="muted small">· on Hibi${n ? " · " + n + " exercises" : ""}</span></a><span class="muted small">${L.date ? fmtShort(L.date) : ""}</span><button type="button" class="ib del" data-act="delLesson" data-id="${esc(L.id)}">✕</button></div>`; }).join("")}</div>
+      <div class="guides">${(s.lessons || []).slice().reverse().map(L => { const n = (L.exercises || []).reduce((t, x) => t + (x.items || []).length, 0); return `<div class="row" style="gap:6px;margin:3px 0"><button type="button" class="linkb" data-les="${esc(L.id)}" title="Open it with their answers">${L.kind === "guide" ? "📄" : "📼"} ${esc(L.title)} <span class="muted small">· on Hibi${n ? " · " + n + " exercises" : ""}</span></button><span class="muted small">${L.date ? fmtShort(L.date) : ""}</span><button type="button" class="ib del" data-act="delLesson" data-id="${esc(L.id)}">✕</button></div>`; }).join("")}</div>
       <div class="guides">${(s.guides || []).map((g, i) => `<div class="row" style="gap:6px;margin:3px 0"><a class="linkb" href="${esc(g.url)}" target="_blank" rel="noopener">📄 ${esc(g.title)}</a><span class="muted small">${g.date ? fmtShort(g.date) : ""}</span><button type="button" class="ib del" data-act="delGuide" data-id="${i}">✕</button></div>`).join("") || `<span class="muted small">None yet. The nightly wrap-up adds every guide it makes.</span>`}</div>
       <form id="addGuide" class="row" style="gap:6px;margin-top:6px"><input name="gt" placeholder="Title" style="flex:1;min-width:140px"><input name="gu" placeholder="https://docs.google.com/…" style="flex:2;min-width:180px"><button class="ib" type="submit">＋ Add</button></form></div>
     <div class="fld" style="grid-column:1/-1"><label>Progress reports <span class="muted">(the student reads these on My coaching; the every-3-weeks task adds them)</span></label>

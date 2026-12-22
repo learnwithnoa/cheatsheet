@@ -8543,6 +8543,10 @@ document.addEventListener("click",e=>{ if(e.target.closest("[data-welcome]")) op
 /* ---------------- what's new (changelog) ---------------- */
 // Add new entries at the TOP. The popup shows the newest entry once to returning students.
 const CHANGELOG=[
+  {id:"2026-1222-write", date:"December 22, 2026", title:"Better feedback on your own sentences", items:[
+    ["✍️","No more red ✗ for your own ideas","In your class recaps and study guides, when you write your own sentence, Hibi now gives you two scores (did you do the task, and how accurate your English is), corrects your sentence and gives you one thing to remember. You can improve your answer and check it again.",""],
+    ["💬","Notes from Noa","Noa can leave a note under any of your answers. You'll see it in the recap or study guide.",""]
+  ]},
   {id:"2026-1222-theme", date:"December 22, 2026", title:"Your theme follows you", items:[
     ["🎨","Same theme everywhere","Pick Light, Night, Sepia or Unicorn once and Hibi uses it on every device where you sign in, like your pop color already did.",""],
     ["💻","Want a different one on this device?","Go to <b>Settings → Look &amp; feel</b> and turn on <b>Different theme on this device</b>.",""]

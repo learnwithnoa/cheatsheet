@@ -1060,3 +1060,13 @@ if 'id:"2026-1222-theme"' not in s:
   ]},
 ''',1)
     open(p,"w",encoding="utf-8").write(s)
+
+# Dec 22: written answers in recaps/guides are scored, never marked wrong (quiet: no pop-up)
+s=open(p,encoding="utf-8").read()
+if 'id:"2026-1222-write"' not in s:
+    s=s.replace(a,a+'''  {id:"2026-1222-write", date:"December 22, 2026", title:"Better feedback on your own sentences", items:[
+    ["✍️","No more red ✗ for your own ideas","In your class recaps and study guides, when you write your own sentence, Hibi now gives you two scores (did you do the task, and how accurate your English is), corrects your sentence and gives you one thing to remember. You can improve your answer and check it again.",""],
+    ["💬","Notes from Noa","Noa can leave a note under any of your answers. You'll see it in the recap or study guide.",""]
+  ]},
+''',1)
+    open(p,"w",encoding="utf-8").write(s)

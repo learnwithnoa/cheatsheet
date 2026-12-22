@@ -156,6 +156,8 @@ LESSON json (TO the student, "you", at their level; **bold** and *italic* work; 
                                              {"q":"I ___ (pass) a C1 in 2023, but then I ___ (stop).","a":[["passed"],["stopped"]]}]},   (one list per ___)
      {"type":"choice","h":"Part 2: Choose the right word.","items":[{"q":"She asked me to ___ the meeting.","opts":["quit","leave"],"a":1,"note":"optional why"}]},
      {"type":"fix","h":"Part 3: Correct the mistake.","items":[{"q":"I didn't missed my phonics.","a":["I didn't miss my phonics.","I didn't lose my phonics."]}]},
+     (write = their own sentence: since Dec 22 2026 Hibi's AI scores it (did the task + accuracy) and corrects it, so any good answer is fine; "a" is only an example.
+      gap where NO word is needed: use "a":[["nothing"]]; the student gets a "No word needed here" button. fix = your list first, then the AI)
      {"type":"write","h":"Part 4: Rewrite using the word in brackets.","items":[{"q":"My boss trusted me even though it was risky. (bet)","a":["My boss bet on me."]}]}],
    "yourTurn":"a speaking task for next class",
    "replacesUrl":"(optional) the Google Doc link it replaces on their page"}
