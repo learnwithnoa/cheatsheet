@@ -1327,6 +1327,17 @@ async function noaDmMail(env) {
   }
   return { sent, unread: cand.length };
 }
+// Dec 22 2026 (Noa): the Secret Santa letters behind the "🎁 My gift" button (069-santa.js). t-hubmeta.santaCards = {uid: [{to,from,poem,ps,title,why,bud,fbud,thanks}]}
+// is copied into each person's own users/{uid}/data/santa (key "cards"); runs on every deploy (/api/santa-cards) and only writes what changed.
+async function santaCards(env) {
+  const all = ((await getJ(env, TEACHER, "t-hubmeta")) || {}).santaCards || {}; let written = 0, same = 0;
+  for (const uid of Object.keys(all)) {
+    const cur = (await getJ(env, uid, "santa")) || {};
+    if (JSON.stringify(cur.cards) === JSON.stringify(all[uid])) { same++; continue; }
+    await setJ(env, uid, "santa", Object.assign({}, cur, { cards: all[uid] })); written++;
+  }
+  return { written, same };
+}
 async function mailLogFor(env) { const st = plain(await fs(env, "GET", "billingConfig/mailnotif")) || {}; let log = {}; try { log = JSON.parse(st.json || "{}") || {}; } catch (e) {} log.sent = log.sent || {}; log.done = log.done || {}; return log; }
 async function unreadMail(env) {
   if (!env.RESEND_API_KEY) return [];
@@ -1648,6 +1659,7 @@ export default {
         case "/api/health": return json(await health(env), 200, req);
         case "/api/ytfeed": return json(await once(env, "ytfeed", 60) || await ytFeed(env), 200, req);
         case "/api/move-notify": return json(await once(env, "movenotify", 60) || await skoolMoveNotify(env), 200, req);   // sends due Skool-move reminders now (each only once, 10:00–20:59 Chile; counts only)
+        case "/api/santa-cards": return json(await once(env, "santacards", 60) || await santaCards(env), 200, req);   // counts only
         case "/api/noa-dm": return json(await once(env, "noadmrun", 60) || await noaDmMail(env), 200, req);   // emails Noa his unread private messages now (counts only)
         case "/api/pending-sweep": return json(await once(env, "sweep", 60) || await pendingSweep(env), 200, req);
         case "/api/manual-trials": return json(await once(env, "mtrials", 60) || await manualTrials(env), 200, req);

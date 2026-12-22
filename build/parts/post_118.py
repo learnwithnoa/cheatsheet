@@ -1040,3 +1040,13 @@ if 'id:"2026-1221-health"' not in s:
   ]},
 ''',1)
     open(p,"w",encoding="utf-8").write(s)
+
+# Dec 22: Secret Santa tidied up into a small button on the Club page (quiet, club only)
+s=open(p,encoding="utf-8").read()
+if 'id:"2026-1222-santa"' not in s:
+    s=s.replace(a,a+'''  {id:"2026-1222-santa", aud:"club", date:"December 22, 2026", title:"Your Secret Santa letter", items:[
+    ["🎁","My gift","After Movie Night, the Secret Santa card moves out of the way. If you played, your gift is behind the <b>🎁 My gift</b> button at the top of the <b>Club</b> page, next to the Instagram group, until December 31.","club"],
+    ["💌","Say thank you","Your letter has a button that opens a private message to your Santa, already written. Change it if you like, then send it.","club"]
+  ]},
+''',1)
+    open(p,"w",encoding="utf-8").write(s)

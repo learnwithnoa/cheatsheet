@@ -883,7 +883,7 @@
     if(lastTap.id===m.dataset.mid&&now-lastTap.t<320){ e.preventDefault(); lastTap={id:"",t:0}; setRx(m.dataset.mid,"❤️"); } else lastTap={id:m.dataset.mid,t:now}; },{passive:false});
   document.addEventListener("keydown",e=>{ if(e.key==="Escape"&&document.querySelector(".cl-rxpick")){ e.stopPropagation(); closePick(); } },true);
   window.__clubMyProfile=()=>{ if(!me()) return; if(location.hash!=="#club") location.hash="#club"; setTimeout(()=>openProfile(me()),200); };
-  window.__clubDM=(u,nm)=>{ if(location.hash!=="#club") location.hash="#club"; setTimeout(()=>openChat(u,nm),u?150:0); };
+  window.__clubDM=(u,nm,tx)=>{ if(location.hash!=="#club") location.hash="#club"; setTimeout(()=>{ openChat(u,nm); const ta=tx&&document.querySelector("#clDm textarea"); if(ta&&!ta.value){ ta.value=tx; ta.setSelectionRange(tx.length,tx.length); ta.dispatchEvent(new Event("input",{bubbles:true})); } },u?150:0); };   /* tx = text already written for them (they still press send) */
   window.__clubInbox=()=>openInbox();
   /* Dec 21 2026: hibi.cl/#chat (the button in the "new message" emails) opens the messages window */
   if(location.hash==="#chat"){ let n=0; const iv=setInterval(()=>{ if(++n>60) return clearInterval(iv); if(!me()||document.querySelector("#wnBackdrop:not([hidden]),.wl-backdrop:not([hidden])")) return; clearInterval(iv); setTimeout(openInbox,600); },500); }

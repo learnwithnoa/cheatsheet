@@ -12,7 +12,7 @@
   function chileMs(iso,hm){ const [y,m,d]=iso.split("-").map(Number),[h,mi]=String(hm).split(":").map(Number),guess=Date.UTC(y,m-1,d,h,mi);
     const off=t=>{ const p=Object.fromEntries(new Intl.DateTimeFormat("en-US",{timeZone:"America/Santiago",hourCycle:"h23",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit"}).formatToParts(new Date(t)).map(x=>[x.type,x.value])); return Date.UTC(+p.year,+p.month-1,+p.day,+p.hour%24,+p.minute)-t; };
     return guess-off(guess-off(guess)); }
-  const T={cut:chileMs(...C.signup),gift:chileMs(...C.gift),party:chileMs(...C.party),end:chileMs(C.end,"23:59")};
+  const T={cut:chileMs(...C.signup),gift:chileMs(...C.gift),party:chileMs(...C.party),end:chileMs(C.end,"23:59"),tidy:chileMs("2026-12-22","21:30")};
   const F=()=>window.__csFire, me=()=>F()&&F().uid&&F().uid();
   const S=v=>({stringValue:String(v)}), I=v=>({integerValue:String(Math.round(v))});
   async function api(method,path,body){ const f=F(); if(!f||!f.token) throw new Error("not ready");
@@ -140,9 +140,37 @@
     const cm=document.getElementById("clubMain"); if(!cm) return null; const p=pair("evClub"); if(p.nextElementSibling!==cm) cm.before(p); return p; };
   function slot(where,id){ const p=window.__csEvPair(where); if(!p) return null; let s=document.getElementById(id); if(!s){ s=document.createElement("section"); s.id=id; s.className="sn-card"; } if(s.parentElement!==p) p.prepend(s); return s; }
   function slots(){ return [slot("home","snHome"),slot("club","snClub")].filter(Boolean); }
+  /* Dec 22 2026 (Noa): once Movie Night is over (T.tidy) the big cards leave Home and the Club page, and whoever got a gift keeps a small
+     "🎁 My gift" button left of the Instagram group button (same height). It opens their Christmas letter (same look as the images Noa sent to the
+     Instagram group) with a "Say thank you" button that opens a private message to their Santa, already written; they can change it before sending.
+     Letters: users/{uid}/data/santa.cards [{to,from,poem,ps,title,why,bud,fbud,thanks:[{uid,name}]}], written by the pay helper (santaCards). */
+  let CARDS=null, cardsFor="";
+  async function giftBtn(){
+    const row=document.querySelector("#v-club .cl-h1row"), ig=row&&row.querySelector(".cl-igtop"); let b=document.getElementById("snGiftBtn"); const now=Date.now(), u=me();
+    const h1=row&&row.querySelector("h1"), off=()=>{ if(b) b.hidden=true; if(h1) h1.style.paddingRight=""; };
+    if(!row||!u||now<T.tidy||now>T.end||!member()||window.__csGuest||window.__csPreview||!document.documentElement.classList.contains("rd")) return off();
+    if(cardsFor!==u){ cardsFor=u; CARDS=null; try{ const d=await getJ(u,"santa"); CARDS=(d&&d.cards)||(d&&d.got?[{to:"you",from:d.got.from,poem:d.got.poem||"",ps:"P.S. A recommendation for you",title:d.got.title||"",why:d.got.why||"",thanks:[]}]:null); }catch(e){ cardsFor=""; } }
+    if(!CARDS||!CARDS.length) return off();
+    if(!b){ b=document.createElement("button"); b.type="button"; b.id="snGiftBtn"; b.className="sn-giftbtn"; b.title="Your Secret Santa gift"; b.setAttribute("aria-label","My Secret Santa gift"); b.innerHTML='<span aria-hidden="true">🎁</span><span class="sn-gl">My gift</span>'; }
+    if(ig?ig.previousElementSibling!==b:b.parentElement!==row) ig?ig.before(b):row.append(b);
+    b.hidden=false; const w=ig&&!ig.hidden&&ig.offsetWidth?ig.offsetWidth+10:0; b.style.right=w+"px"; if(b.offsetWidth&&h1) h1.style.paddingRight=(w+b.offsetWidth+12)+"px";
+  }
+  function letter(){ if(!CARDS) return; const ov=document.createElement("div"); ov.className="sn-ov sl-ov"; ov.setAttribute("role","dialog"); ov.setAttribute("aria-modal","true"); ov.setAttribute("aria-label","Your Secret Santa gift");
+    const pic=(p,c)=>/^img\/santa\/\d+\.svg$/.test(p||"")?`<img class="${c}" src="${p}" alt="">`:"";
+    ov.innerHTML=`<div class="sl-stack">${CARDS.map((c,i)=>`<article class="sl"><div class="sl-in">${i?"":'<button type="button" class="sn-x" data-snpx="1" aria-label="Close">✕</button>'}
+      <header class="sl-h"><div class="sl-tf"><div>To: <b>${esc(c.to)}</b></div><div>From: <b>${esc(c.from)}</b></div></div><div class="sl-stamp"><div>${pic(c.fbud,"")}</div><span aria-hidden="true">DEC 21<br>2026</span></div></header>
+      <p class="sl-poem">${nl(c.poem)}</p>${c.title?`<div class="sl-ps">${pic(c.bud,"sl-me")}<div><small>${esc(c.ps)}</small><b>${esc(c.title)}</b><span>${nl(c.why)}</span></div></div>`:""}
+      <footer>Noa's English Club · Secret Santa 2026</footer></div>${(c.thanks||[]).length?`<div class="sl-ty">${c.thanks.map(t=>`<button type="button" class="sn-btn" data-snty="${esc(t.uid)}" data-snn="${esc(t.name)}">💌 Say thank you to ${esc(first(t.name))}</button>`).join("")}</div>`:""}</article>`).join("")}</div>`;
+    const back=document.activeElement, close=()=>{ ov.remove(); document.removeEventListener("keydown",key,true); }, key=e=>{ if(e.key==="Escape"){ e.stopPropagation(); close(); if(back&&back.focus) back.focus(); } };
+    ov.addEventListener("click",e=>{ if(e.target===ov||e.target.classList.contains("sl-stack")||e.target.closest("[data-snpx]")){ close(); return; }
+      const t=e.target.closest("[data-snty]"); if(t){ close(); window.__clubDM&&window.__clubDM(t.dataset.snty,t.dataset.snn,`Hi ${first(t.dataset.snn)}! Thank you so much for my Secret Santa gift 🎁`); } });
+    document.addEventListener("keydown",key,true); document.body.appendChild(ov); const x=ov.querySelector(".sn-x"); if(x) x.focus(); }
+  addEventListener("resize",()=>giftBtn());
+  document.addEventListener("click",e=>{ if(e.target.closest("#snGiftBtn")) letter(); });
   async function render(force){
+    giftBtn().catch(()=>{});
     const now=Date.now(), sl=slots();
-    const off=!me()||!member()||window.__csGuest||window.__csPreview||now>T.end||(!document.documentElement.classList.contains("rd"));
+    const off=!me()||!member()||window.__csGuest||window.__csPreview||now>=T.tidy||(!document.documentElement.classList.contains("rd"));
     if(off){ sl.forEach(s=>{ s.hidden=true; s.innerHTML=""; }); return; }
     if(busy) return; if(!force&&sl.some(s=>s.contains(document.activeElement)&&/INPUT|TEXTAREA/.test(document.activeElement.tagName))) return;
     busy=true; try{ await load(); }catch(e){} busy=false;

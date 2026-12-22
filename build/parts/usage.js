@@ -23,7 +23,7 @@
   const CLICKS=[
     ["#rdHome .rdh-stuck","c:stuck"],["#rdHome .rdh-ticket","c:ticket-home"],[".cl-next","c:ticket-club"],
     ["#rdHome [data-rdgo=buddy]","c:buddy-note"],["#rdHome [data-rdlove]","c:thought-love"],["#rdHome .rdh-art","c:thought"],
-    ["#mnHome,#mnClub","c:movie"],["#snHome,#snClub","c:santa"],["#hmArrange","c:arrange"],
+    ["#mnHome,#mnClub","c:movie"],["#snHome,#snClub,#snGiftBtn","c:santa"],["#hmArrange","c:arrange"],
     ["#homeClub","c:home-club"],["#todayBox","c:word-day"],["#awBox","c:world"],["#rvBox","c:review"],["#dzBox","c:duels"],["#tStoic","c:stoic"],
     ["[data-recgo],.cl-rec","c:recording"],["[data-psstart]","c:stage-start"],
     ["[data-bd]","b:=bd"],["[data-bdgo]","b:go"],["[data-pr]","pr:=pr"],["[data-clt]","club:=clt"]];

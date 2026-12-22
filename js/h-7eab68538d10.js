@@ -7172,7 +7172,7 @@ He ___ that he was tired.|said|say, no person.
   const CLICKS=[
     ["#rdHome .rdh-stuck","c:stuck"],["#rdHome .rdh-ticket","c:ticket-home"],[".cl-next","c:ticket-club"],
     ["#rdHome [data-rdgo=buddy]","c:buddy-note"],["#rdHome [data-rdlove]","c:thought-love"],["#rdHome .rdh-art","c:thought"],
-    ["#mnHome,#mnClub","c:movie"],["#snHome,#snClub","c:santa"],["#hmArrange","c:arrange"],
+    ["#mnHome,#mnClub","c:movie"],["#snHome,#snClub,#snGiftBtn","c:santa"],["#hmArrange","c:arrange"],
     ["#homeClub","c:home-club"],["#todayBox","c:word-day"],["#awBox","c:world"],["#rvBox","c:review"],["#dzBox","c:duels"],["#tStoic","c:stoic"],
     ["[data-recgo],.cl-rec","c:recording"],["[data-psstart]","c:stage-start"],
     ["[data-bd]","b:=bd"],["[data-bdgo]","b:go"],["[data-pr]","pr:=pr"],["[data-clt]","club:=clt"]];
@@ -8543,6 +8543,10 @@ document.addEventListener("click",e=>{ if(e.target.closest("[data-welcome]")) op
 /* ---------------- what's new (changelog) ---------------- */
 // Add new entries at the TOP. The popup shows the newest entry once to returning students.
 const CHANGELOG=[
+  {id:"2026-1222-santa", aud:"club", date:"December 22, 2026", title:"Your Secret Santa letter", items:[
+    ["🎁","My gift","After Movie Night, the Secret Santa card moves out of the way. If you played, your gift is behind the <b>🎁 My gift</b> button at the top of the <b>Club</b> page, next to the Instagram group, until December 31.","club"],
+    ["💌","Say thank you","Your letter has a button that opens a private message to your Santa, already written. Change it if you like, then send it.","club"]
+  ]},
   {id:"2026-1221-health", date:"December 21, 2026", title:"New word pack: Health and medical words", items:[
     ["🩺","Health and medical words","A new pack for the doctor's, the pharmacy and the hospital: make an appointment, explain your symptoms, take (not drink!) your medicine, and understand tests like an ultrasound or a blood test. It's in Practice → Word packs.","quiz/word-packs/health-and-medical-words"],
     ["🩹","Two more toys","Finish it to get a first-aid kit for your study buddy, and pass its ⭐ Advanced stage for a stethoscope.",""]

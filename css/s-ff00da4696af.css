@@ -5563,6 +5563,34 @@ html.rd :is(#authPanel,#csPanel,#musicPanel,#tmPanel,#qa){scrollbar-width:thin;s
 #mmCard .mm-side>*{flex-shrink:0}
 #mmCard .mm-side>.mm-ppl{flex:1 1 auto;min-height:60px;overflow-y:auto;padding-right:6px;scrollbar-width:thin;overscroll-behavior:contain}
 
+/* Secret Santa after the party (Noa, Dec 22 2026): small gift button left of the Instagram group button + the letter it opens */
+html.rd #v-club .sn-giftbtn{position:absolute;top:6px;height:34px;box-sizing:border-box;display:inline-flex;align-items:center;gap:6px;padding:0 12px;border:1.5px solid var(--rule);box-shadow:3px 3px 0 var(--rule);background:#2F7D46;color:#fff;font:700 11.5px var(--mono);text-transform:uppercase;letter-spacing:.03em;white-space:nowrap;cursor:pointer;z-index:2;border-radius:0}
+html.rd #v-club .sn-giftbtn:hover{filter:brightness(1.1)}html.rd #v-club .sn-giftbtn[hidden]{display:none}
+html.rd #v-club .sn-giftbtn .sn-gl{color:#fff;-webkit-text-fill-color:#fff}
+@media (max-width:600px){html.rd #v-club .sn-giftbtn{width:40px;height:40px;padding:0;justify-content:center;font-size:18px}html.rd #v-club .sn-giftbtn .sn-gl{display:none}}
+html.rd .sl-ov{align-items:flex-start;overflow:auto}
+html.rd .sl-stack{margin:auto;width:min(560px,100%);display:grid;gap:26px}
+html.rd .sl{--xr:#C8322B;--ink:#1A1A1A;color:#1A1A1A;color-scheme:light;background:repeating-linear-gradient(135deg,#17462F 0 20px,#F4F1E8 20px 40px,#C9372C 40px 60px,#F4F1E8 60px 80px);border:2px solid #1A1A1A;padding:14px;box-shadow:6px 7px 0 rgba(0,0,0,.4)}
+html.rd .sl-in{position:relative;background:#F4F1E8 radial-gradient(#cbc7ba 1px,transparent 1.3px) 0 0/15px 15px;border:2px solid #1A1A1A;padding:24px 24px 16px}
+html.rd .sl-h{display:flex;justify-content:space-between;gap:18px;padding-right:44px}
+html.rd .sl-tf{flex:1;min-width:0;font-size:21px;line-height:1.25}html.rd .sl-tf div{border-bottom:1.5px solid #1A1A1A;padding:0 0 5px}html.rd .sl-tf div+div{padding-top:8px}
+html.rd .sl-tf div:first-child b{font-size:34px;line-height:1}
+html.rd .sl-stamp{position:relative;flex:none;width:104px;height:122px;background:#fff;border:1.5px solid #1A1A1A;outline:5px dotted #F4F1E8;outline-offset:-3px;padding:10px}
+html.rd .sl-stamp>div{height:100%;display:grid;place-items:center;background:conic-gradient(#A9C6EA 25%,#CFE0F5 0 50%,#A9C6EA 0 75%,#CFE0F5 0) 0 0/6px 6px}
+html.rd .sl-stamp img{width:68px;image-rendering:pixelated}
+html.rd .sl-stamp span{position:absolute;left:-32px;bottom:-14px;width:56px;height:56px;border:2px solid #1A1A1A;border-radius:50%!important;display:grid;place-items:center;text-align:center;font:700 9.5px/1.25 var(--mono);transform:rotate(-12deg);opacity:.7;color:#1A1A1A}
+html.rd .sl-poem{margin:28px 0 20px;font-size:19px;line-height:1.42;font-weight:500;color:#1A1A1A;overflow-wrap:anywhere}
+html.rd .sl-ps{display:flex;gap:16px;align-items:flex-start;border-top:1.5px dashed #1A1A1A;padding-top:16px}html.rd .sl-ps>div{min-width:0;display:grid;gap:3px}
+html.rd .sl-me{width:84px;flex:none;image-rendering:pixelated}
+html.rd .sl-ps small{font:700 12.5px/1.4 var(--mono);color:#B32D23}html.rd .sl-ps b{font-size:22px;line-height:1.15}html.rd .sl-ps span{font-size:15.5px;line-height:1.42;overflow-wrap:anywhere}
+html.rd .sl footer{margin:18px 0 0;padding:0;border:0;text-align:center;font:700 11.5px/1.4 var(--mono);color:#1A1A1A}
+html.rd .sl-ty{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}html.rd .sl-ty .sn-btn{flex:1 1 200px;margin:0}
+@media (max-width:480px){html.rd .sl{padding:9px}html.rd .sl-in{padding:18px 14px 12px}html.rd .sl-h{gap:12px;padding-right:0;padding-top:44px}html.rd .sl-tf{font-size:18px}html.rd .sl-tf div:first-child b{font-size:27px}html.rd .sl-stamp{width:88px;height:104px;padding:8px}html.rd .sl-stamp img{width:56px}html.rd .sl-poem{font-size:17px}html.rd .sl-me{width:62px}}
+html.rd body .sl-stamp.sl-stamp span{border-radius:50%!important}
+html.rd body .sl .sl-ty .sn-btn{background:#F2D21B;color:#1A1A1A!important;border:2px solid #1A1A1A;box-shadow:3px 3px 0 #1A1A1A}
+html.rd body .sl.sl{--rule:#1A1A1A;--surface:#fff;--surface-2:#fff;--bg:#F4F1E8}
+html.rd body .sl.sl .sn-x.sn-x{background:#fff!important;color:#1A1A1A!important;border-color:#1A1A1A!important}html.rd body .sl.sl .sn-x.sn-x::before{color:#1A1A1A!important}
+
 
 /* landing light/dark switch: line icons that roll (Nov 27 2026) */
 .lp-mode{position:relative;overflow:hidden;color:var(--lp-ink,currentColor)}
