@@ -642,6 +642,10 @@ async function santaRun(env) {
       const cur = (await getJ(env, p.to, "santa")) || {}; cur.got = { from: g.from || (g.backup ? "Noa (backup Santa)" : p.name), poem: String(g.poem || "").slice(0, 2000), kind: g.kind || "", title: String(g.title || "").slice(0, 120), why: String(g.why || "").slice(0, 400) };
       await setJ(env, p.to, "santa", cur); }
     st.delivered = now;
+  } else if (st.delivered) {   // a gift added to t-hubmeta.santaExtra after the delivery still reaches its person (only if they have none yet)
+    const extra = ((await getJ(env, TEACHER, "t-hubmeta")) || {}).santaExtra || {};
+    for (const p of st.pairs || []) { const g = extra[p.to]; if (!g) continue; const cur = (await getJ(env, p.to, "santa")) || {}; if (cur.got) continue;
+      cur.got = { from: g.from || "Noa", poem: String(g.poem || "").slice(0, 2000), kind: g.kind || "", title: String(g.title || "").slice(0, 120), why: String(g.why || "").slice(0, 400) }; await setJ(env, p.to, "santa", cur); }
   }
   await save();
   return { santa: "running", sent: st.sent.length, of: (st.pairs || []).length };

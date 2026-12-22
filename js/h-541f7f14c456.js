@@ -83,7 +83,7 @@
     if(LIST&&LIST.some(v=>v.uid===u)) return wrap(["red","🎅 Secret Santa"],`<h3 class="sn-t">Drawing the names…</h3><p>Sign-ups are closed. Hibi draws the names within the hour and sends you a message with your person. If fewer than ${C.min} people joined, Noa decides what happens.</p>${PARTY}`);
     return "";
   }
-  function gotBlock(){ { const g=MINE.got; return `<h3 class="sn-t">From your Secret Santa</h3><div class="sn-from">From <b>${esc(g.from)}</b></div>${g.poem?`<blockquote class="sn-poem">${nl(g.poem)}</blockquote>`:""}${g.title?`<div class="sn-rec"><b>${esc({series:"📺 Series",book:"📖 Book",podcast:"🎧 Podcast"}[g.kind]||"🎧")}: ${esc(g.title)}</b>${g.why?`<span>${esc(g.why)}</span>`:""}</div>`:""}<div class="sn-small">Merry Christmas! 🎄</div>`; } }
+  function gotBlock(){ { const g=MINE.got; return `<h3 class="sn-t">From your Secret Santa</h3><div class="sn-from">From <b>${esc(g.from)}</b></div>${g.poem?`<blockquote class="sn-poem">${nl(g.poem)}</blockquote>`:""}${g.title?`<div class="sn-rec"><b>${esc({series:"📺 Series",book:"📖 Book",podcast:"🎧 Podcast",website:"🌐 Website"}[g.kind]||"🎧")}: ${esc(g.title)}</b>${g.why?`<span>${esc(g.why)}</span>`:""}</div>`:""}<div class="sn-small">Merry Christmas! 🎄</div>`; } }
   function mineBlock(now){ { const open=now<T.gift, done=GIFT&&(GIFT.poem||GIFT.title);
       return `<h3 class="sn-t">Your person is…</h3><div class="sn-match"><div class="sn-who">${esc(MINE.toName)}</div>${MINE.toLikes?`<div class="sn-lk">likes: ${esc(MINE.toLikes)}</div>`:""}</div>
         ${open?(done&&!editing?`<div class="sn-ok">✅ Your gift is ready. You can still change it until ${esc(fmt(T.gift))}.</div><button type="button" class="sn-btn ghost" data-snedit="1">✏️ See / change my gift</button>`:giftForm(GIFT,MINE.toName)):(done?`<div class="sn-ok">✅ Gift sent. Now keep the secret until Monday! 🤐</div>`:`<div class="sn-ok sn-wait">The gift deadline passed. Write to Noa if you still want to send yours.</div>`)}
@@ -118,7 +118,7 @@
     let i=0, shown=false; try{ i=Math.min(items.length-1,Math.max(0,+(localStorage.getItem("sn-pos")||0)||0)); }catch(e){} const keep=()=>{ try{ localStorage.setItem("sn-pos",String(i)); }catch(e){} }; const ov=document.createElement("div"); ov.className="sn-ov"; ov.setAttribute("role","dialog"); ov.setAttribute("aria-label","Secret Santa party");
     const draw=()=>{ const x=items[i], g=x.g; ov.innerHTML=`<div class="sn-pbox"><div class="sn-lights"></div><button type="button" class="sn-x" data-snpx="1" aria-label="Close">✕</button>
       <div class="sn-pn">🎁 ${i+1} / ${items.length}</div><div class="sn-pfor">For <b>${esc(x.to)}</b></div>${g.poem?`<blockquote class="sn-poem big">${nl(g.poem)}</blockquote>`:""}
-      ${g.title?`<div class="sn-rec big"><b>${esc({series:"📺 Series",book:"📖 Book",podcast:"🎧 Podcast"}[g.kind]||"🎧")}: ${esc(g.title)}</b>${g.why?`<span>${esc(g.why)}</span>`:""}</div>`:""}
+      ${g.title?`<div class="sn-rec big"><b>${esc({series:"📺 Series",book:"📖 Book",podcast:"🎧 Podcast",website:"🌐 Website"}[g.kind]||"🎧")}: ${esc(g.title)}</b>${g.why?`<span>${esc(g.why)}</span>`:""}</div>`:""}
       <div class="sn-preveal">${shown?`🎅 Secret Santa: <b>${esc(x.from)}</b>`:`<button type="button" class="sn-btn" data-snrev="1">👀 Who was the Santa?</button>`}</div>
       <div class="sn-pnav"><button type="button" class="sn-btn ghost" data-snprev="1"${i?"":" disabled"}>← Back</button><button type="button" class="sn-btn ghost" data-snnext="1"${i<items.length-1?"":" disabled"}>Next gift →</button></div></div>`;
       paintLights(ov); };
