@@ -1,4 +1,4 @@
-Deploy 2026-12-22T02:47:38Z
+Deploy 2026-12-22T13:36:44Z
 CLOUDFLARE_API_TOKEN: set
 CLOUDFLARE_ACCOUNT_ID: set
 FLOW_API_KEY: set
@@ -14,8 +14,8 @@ CAL_ICS: set
 Firebase key: valid, project learnwithnoa-cheatsheet
 deploy exit: 0
 secrets exit: 0
-Uploaded hibi-pay (1.21 sec)
-Deployed hibi-pay triggers (0.94 sec)
+Uploaded hibi-pay (1.24 sec)
+Deployed hibi-pay triggers (0.73 sec)
   https://hibi-pay.learnwithnoa.workers.dev
 Cloudflare collects anonymous telemetry about your usage of Wrangler. Learn more at https://github.com/cloudflare/workers-sdk/tree/main/packages/wrangler/telemetry.md
 ✨ Successfully created secret for key: FLOW_API_KEY
@@ -35,11 +35,12 @@ youtube: {"ok":true,"via":"api","videos":29,"newest":"2026-12-21 20.00.25 🧠 D
 pending sign-ups: {"saved":3,"waiting":2,"states":{"pp/active":2,"mp:pending/none":1,"fixedOther":3,"mp:pending/trial-ended":1,"mp:pending/trial":1}}
 manual trials: {"applied":0,"skipped":7,"noAccount":2}
 ai route: {"ok":true,"model":"gemini-3.5-flash-lite","via":"fb-paid"}
-tts route: {"ok":true,"model":"gemini-2.5-flash-preview-tts","via":"fb-paid","bytes":85184,"mime":"audio/L16;codec=pcm;rate=24000"}
+tts route: {"ok":true,"model":"gemini-2.5-flash-preview-tts","via":"fb-paid","bytes":92864,"mime":"audio/L16;codec=pcm;rate=24000"}
 course card link: {"ok":true,"host":"www.mercadopago.cl"}
 ended trials: {"ended":0,"kept":0,"joined":0,"waiting":0,"errors":0}
 promo prices: [{"until":"2027-01-27","then":35000,"done":null}]
-payment check today: {"day":"2026-12-21","checked":12,"skoolMove":true,"at":"2026-12-22T02:48:04.912Z"}
-skool move reminders: {"waiting":"outside 10:00–20:59 Chile time"}
-calendar (Coming up): {"ok":true,"classes":25,"added":0,"dropped":0,"changed":false}
-messages to Noa: {"sent":0,"unread":0,"chats":5}
+payment check today: {"day":"2026-12-22","checked":12,"skoolMove":true,"at":"2026-12-22T13:37:08.391Z"}
+skool move reminders: {"sent":0,"errors":0,"skipped":{"switched: active":5,"already sent":3},"pausedSent":0}
+calendar (Coming up): {"ok":true,"classes":26,"added":0,"dropped":0,"changed":true}
+messages to Noa: {"sent":0,"unread":0,"chats":4}
+secret santa letters: {"written":7,"same":0}
