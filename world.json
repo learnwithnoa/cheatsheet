@@ -1,6 +1,54 @@
 {
   "days": [
     {
+      "date": "2026-12-22",
+      "by": "claude",
+      "items": [
+        {
+          "k": "celebrate",
+          "emoji": "🥟",
+          "title": "Happy Dongzhi! Time for warm rice balls",
+          "text": "Today many families in China celebrate Dongzhi, the winter solstice festival. In the south people eat tangyuan, sweet rice balls in warm soup, and in the north they make dumplings. It's all about family reunion on the longest night!",
+          "word": "reunion",
+          "mean": "when people who were apart come together again",
+          "tr": "reencuentro / reunión familiar",
+          "es": "¡Hoy en China se celebra Dongzhi, el festival del solsticio de invierno, con bolitas de arroz y empanaditas en familia!",
+          "q": "What special food does your family eat when everyone gets together?",
+          "link": "https://en.wikipedia.org/wiki/Dongzhi",
+          "src": "Wikipedia",
+          "kind": "read"
+        },
+        {
+          "k": "space",
+          "emoji": "🚀",
+          "title": "A giant rocket, caught by a tower… again!",
+          "text": "On Starship's 16th test flight, SpaceX caught its huge new V3 booster with the tower's giant arms for the first time. The ship reached orbit and released Starlink satellites. Catching a skyscraper-sized rocket? Not bad for a day at work!",
+          "word": "booster",
+          "mean": "the big bottom part of a rocket that pushes it up first",
+          "tr": "propulsor / cohete impulsor",
+          "es": "¡SpaceX atrapó con su torre el nuevo propulsor gigante V3 en el vuelo 16 de Starship!",
+          "q": "If you could travel to space for one day, what would you want to see or do?",
+          "link": "https://spaceq.ca/starship-flight-16-first-v3-booster-catch/",
+          "src": "SpaceQ",
+          "kind": "read"
+        },
+        {
+          "k": "good",
+          "emoji": "🦒",
+          "title": "It's a boy! A Christmas giraffe in Tampa",
+          "text": "ZooTampa in Florida just welcomed its first-ever Masai giraffe calf, a baby boy. Masai giraffes are a rare kind of giraffe, so every new calf is big news. Keepers called him a real Christmas surprise, and a very tall one!",
+          "word": "calf",
+          "mean": "a baby animal, like a baby cow, elephant or giraffe",
+          "tr": "cría (de jirafa, vaca, elefante)",
+          "es": "¡El zoológico de Tampa celebró el nacimiento de su primera cría de jirafa masái, justo antes de Navidad!",
+          "q": "What's the best surprise you've ever had around Christmas or the holidays?",
+          "link": "https://www.wfla.com/news/hillsborough-county/its-a-boy-zootampa-welcomes-first-ever-masai-giraffe-calf/",
+          "src": "WFLA",
+          "kind": "read"
+        }
+      ]
+    },
+    {
       "date": "2026-12-21",
       "by": "claude",
       "items": [
@@ -620,54 +668,6 @@
           "q": "What animal or plant would you love to see come back to the area where you live?",
           "link": "https://news.mongabay.com/short-article/2026/11/kiwi-return-to-wellington-hills-after-150-years-in-maori-led-conservation-milestone/",
           "src": "Mongabay",
-          "kind": "read"
-        }
-      ]
-    },
-    {
-      "date": "2026-12-08",
-      "by": "claude",
-      "items": [
-        {
-          "k": "celebrate",
-          "emoji": "💐",
-          "title": "Happy Mother's Day, Panama!",
-          "text": "While most countries celebrate moms in May, Panama does it today, December 8. It's a national holiday, so families get together for big meals, flowers and chocolates. Many moms even get the day off from housework!",
-          "word": "get together",
-          "mean": "meet and spend time with other people",
-          "tr": "reunirse",
-          "es": "¡Hoy Panamá celebra el Día de la Madre con comida, flores y familia!",
-          "q": "How do people in your family celebrate Mother's Day?",
-          "link": "https://nationaltoday.com/mothers-day-in-panama/",
-          "src": "National Today",
-          "kind": "read"
-        },
-        {
-          "k": "space",
-          "emoji": "🌀",
-          "title": "Hubble finds a Milky Way lookalike",
-          "text": "Hubble took a beautiful photo of galaxy NGC 4394, which looks a lot like our own Milky Way. It's a spiral galaxy with a bright bar across its middle, about 55 million light-years away. Not bad for a family photo!",
-          "word": "looks a lot like",
-          "mean": "is very similar in appearance to",
-          "tr": "se parece mucho a",
-          "es": "El telescopio Hubble fotografió una galaxia muy parecida a la Vía Láctea.",
-          "q": "Who in your family do you look a lot like, and why?",
-          "link": "https://universemagazine.com/en/a-milky-way-lookalike-and-a-spacecraft-above-the-sahara-nasas-best-images-of-the-week",
-          "src": "Universe Space Tech",
-          "kind": "read"
-        },
-        {
-          "k": "good",
-          "emoji": "🦌",
-          "title": "A bridge just for animals is open!",
-          "text": "The world's largest wildlife bridge just opened over a busy 10-lane freeway near Los Angeles. Coyotes, bobcats, deer and mountain lions can now cross safely on a green path full of native plants. No ticket needed!",
-          "word": "cross",
-          "mean": "go from one side to the other",
-          "tr": "cruzar",
-          "es": "Abrió en California el puente para animales más grande del mundo.",
-          "q": "If you could build something to help animals in your city, what would it be?",
-          "link": "https://www.wallpaper.com/architecture/public-buildings/annenberg-wildlife-crossing-california",
-          "src": "Wallpaper*",
           "kind": "read"
         }
       ]
