@@ -61,6 +61,7 @@ jobs:
           echo "payment check today: $(curl -s https://hibi-pay.learnwithnoa.workers.dev/api/pay-check)" >> /tmp/log.txt
           echo "skool move reminders: $(curl -s https://hibi-pay.learnwithnoa.workers.dev/api/move-notify)" >> /tmp/log.txt
           echo "calendar (Coming up): $(curl -s https://hibi-pay.learnwithnoa.workers.dev/api/cal-sync)" >> /tmp/log.txt
+          echo "messages to Noa: $(curl -s https://hibi-pay.learnwithnoa.workers.dev/api/noa-dm)" >> /tmp/log.txt
           cp /tmp/log.txt deploy-log.txt
       - name: Save the result
         run: |

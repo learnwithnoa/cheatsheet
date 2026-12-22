@@ -938,6 +938,8 @@
   window.__clubMyProfile=()=>{ if(!me()) return; if(location.hash!=="#club") location.hash="#club"; setTimeout(()=>openProfile(me()),200); };
   window.__clubDM=(u,nm)=>{ if(location.hash!=="#club") location.hash="#club"; setTimeout(()=>openChat(u,nm),u?150:0); };
   window.__clubInbox=()=>openInbox();
+  /* Dec 21 2026: hibi.cl/#chat (the button in the "new message" emails) opens the messages window */
+  if(location.hash==="#chat"){ let n=0; const iv=setInterval(()=>{ if(++n>60) return clearInterval(iv); if(!me()||document.querySelector("#wnBackdrop:not([hidden]),.wl-backdrop:not([hidden])")) return; clearInterval(iv); setTimeout(openInbox,600); },500); }
   document.addEventListener("click",e=>{ const t=e.target.closest("[data-dmto]"); if(t){ e.preventDefault(); document.querySelector(".cl-prof-ov")?.remove(); openChat(t.dataset.dmto,t.dataset.dmname); return; }
     if(e.target.closest("[data-dmback]")){ openInbox(); return; }
     if(e.target.closest("[data-dminbox]")){ openInbox(); return; } });

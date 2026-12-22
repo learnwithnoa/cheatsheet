@@ -1291,6 +1291,42 @@ async function accessMail(env) {
   if (sentList.length) { const cur = (await getJ(env, TEACHER, "t-mailsent")) || []; await setJ(env, TEACHER, "t-mailsent", sentList.concat(cur).slice(0, 100)); }
   return { sent };   // counts only: the deploy log is public
 }
+// Dec 21 2026 (Noa: "whenever I get a private message, I personally can receive an email"; he missed Vale's Secret Santa for Julián):
+// every 5 minutes, any Hibi private message to Noa he hasn't opened yet is emailed to him WITH its text (only he gets this email).
+// Waits 2 minutes so a live chat he's reading sends nothing; several messages from one person go in one email, and the same
+// person sends at most one email every 15 minutes. Log: billingConfig/noadm {t:{tid: newest message already emailed}, m:{tid: when we emailed}}.
+async function noaDmMail(env) {
+  if (!env.RESEND_API_KEY) return { sent: 0 };
+  const now = Date.now(), I = (v) => ({ integerValue: String(v) });
+  const r = await fs(env, "POST", FS + ":runQuery", { structuredQuery: { from: [{ collectionId: "dms" }], where: { fieldFilter: { field: { fieldPath: "at" }, op: "GREATER_THAN", value: I(now - 864e5) } }, orderBy: [{ field: { fieldPath: "at" }, direction: "DESCENDING" }], limit: 100 } });
+  const cand = [];
+  for (const x of r || []) {
+    if (!x.document) continue;
+    const p = plain(x.document) || {}, tid = x.document.name.split("/").pop(); let j = {}; try { j = JSON.parse(p.json || "{}") || {}; } catch (e) {}
+    const mem = (((x.document.fields.members || {}).arrayValue || {}).values || []).map((v) => v.stringValue), last = j.last;
+    if (!mem.includes(TEACHER) || !last || !last.at || last.from === TEACHER || now - last.at < 120e3 || Number(p["r_" + TEACHER] || 0) >= last.at) continue;
+    cand.push({ tid, last, read: Number(p["r_" + TEACHER] || 0), name: (j.names || {})[last.from] || "Someone" });
+  }
+  if (!cand.length) return { sent: 0, unread: 0, chats: (r || []).filter((x) => x.document).length };
+  const st = plain(await fs(env, "GET", "billingConfig/noadm")) || {}; let log = {}; try { log = JSON.parse(st.json || "{}") || {}; } catch (e) {} log.t = log.t || {}; log.m = log.m || {};
+  const to = await noaMail(env); if (!to) return { sent: 0 };
+  let sent = 0;
+  for (const c of cand) {
+    if ((log.t[c.tid] || 0) >= c.last.at || now - (log.m[c.tid] || 0) < 15 * 60e3) continue;
+    const since = Math.max(c.read, log.t[c.tid] || 0, now - 864e5);
+    const ms = await fs(env, "POST", `${FS}/dms/${c.tid}:runQuery`, { structuredQuery: { from: [{ collectionId: "msgs" }], where: { fieldFilter: { field: { fieldPath: "at" }, op: "GREATER_THAN", value: I(since) } }, orderBy: [{ field: { fieldPath: "at" }, direction: "ASCENDING" }], limit: 30 } }).catch(() => []);
+    const texts = (ms || []).filter((x) => x.document).map((x) => plain(x.document)).filter((m) => m.from !== TEACHER).map((m) => { let d = {}; try { d = JSON.parse(m.json || "{}") || {}; } catch (e) {} return [d.text, (d.imgs || []).length ? "📷 photo" : "", (d.gifs || []).length ? "GIF" : ""].filter(Boolean).join("\n"); }).filter(Boolean);
+    if (!texts.length) texts.push(c.last.text || "New message");
+    const first = c.name.split(/\s+/)[0], one = texts[0].replace(/\s+/g, " ").trim(), subject = `💬 ${c.name} on Hibi: ${one.length > 60 ? one.slice(0, 58) + "…" : one}`;
+    const html = mailFrame(`<p style="margin:0 0 14px"><b>${escH(c.name)}</b> sent you ${texts.length > 1 ? texts.length + " private messages" : "a private message"} on Hibi:</p>` + texts.map((t) => `<p style="margin:0 0 12px;padding:2px 0 2px 14px;border-left:4px solid #F2D21B">${escH(t).replace(/\n/g, "<br>")}</p>`).join(""),
+      { href: SITE + "#chat", label: "Open Hibi" }, `To answer ${escH(first)}, open Hibi: tap the 🔔 at the top, then 💬 Messages. A reply to this email doesn't reach them.`);
+    await sendMail(env, to, subject, html, `${c.name} on Hibi:\n\n${texts.join("\n\n")}\n\nTo answer, open ${SITE} (🔔, then Messages). A reply to this email doesn't reach them.`);
+    log.t[c.tid] = c.last.at; log.m[c.tid] = now; sent++;
+    for (const k of Object.keys(log.m)) if (now - log.m[k] > 3 * 864e5) { delete log.m[k]; delete log.t[k]; }
+    await patch(env, "billingConfig/noadm", { json: JSON.stringify(log) });   // saved after each email, so a failure later never repeats one
+  }
+  return { sent, unread: cand.length };
+}
 async function mailLogFor(env) { const st = plain(await fs(env, "GET", "billingConfig/mailnotif")) || {}; let log = {}; try { log = JSON.parse(st.json || "{}") || {}; } catch (e) {} log.sent = log.sent || {}; log.done = log.done || {}; return log; }
 async function unreadMail(env) {
   if (!env.RESEND_API_KEY) return [];
@@ -1612,6 +1648,7 @@ export default {
         case "/api/health": return json(await health(env), 200, req);
         case "/api/ytfeed": return json(await once(env, "ytfeed", 60) || await ytFeed(env), 200, req);
         case "/api/move-notify": return json(await once(env, "movenotify", 60) || await skoolMoveNotify(env), 200, req);   // sends due Skool-move reminders now (each only once, 10:00–20:59 Chile; counts only)
+        case "/api/noa-dm": return json(await once(env, "noadmrun", 60) || await noaDmMail(env), 200, req);   // emails Noa his unread private messages now (counts only)
         case "/api/pending-sweep": return json(await once(env, "sweep", 60) || await pendingSweep(env), 200, req);
         case "/api/manual-trials": return json(await once(env, "mtrials", 60) || await manualTrials(env), 200, req);
         case "/api/pay-check": { const st = plain(await fs(env, "GET", "billingConfig/paycheck")) || {}; return json({ day: st.day || null, checked: JSON.parse(st.done || "[]").length, skoolMove: !!st.moveDone, at: st.at || null }, 200, req); }   // counts only
@@ -1676,6 +1713,7 @@ export default {
     }
   },
   async scheduled(event, env, ctx) {
+    if (event.cron === "*/5 * * * *") { ctx.waitUntil(noaDmMail(env).catch((e) => logErr(env, "email Noa his messages", e.message))); return; }   // private messages to Noa, emailed to him
     if (event.cron === "37 * * * *") { ctx.waitUntil(payCheckBatch(env).catch((e) => logErr(env, "payment check", e.message))); return; }   // the daily payment check, a few members per hour
     if (event.cron === "7 * * * *") { ctx.waitUntil(endTrials(env).catch((e) => logErr(env, "end trials", e.message)).then(() => promoRun(env)).catch((e) => logErr(env, "promo price", e.message)).then(() => specialsRun(env)).catch((e) => logErr(env, "special classes", e.message)).then(() => markFormer(env)).catch((e) => logErr(env, "former members", e.message)).then(() => santaRun(env)).catch((e) => logErr(env, "secret santa", e.message))); return; }   // its own run = its own request budget
     ctx.waitUntil(Promise.all([manualTrials(env).catch((e) => console.log("manual trials", e.message)).then(() => accessMail(env)).catch((e) => console.log("access mail", e.message)).then(() => event.cron === "0 9 * * *" ? null : unreadMail(env).catch((e) => console.log("unread mail", e.message)).then(() => pendingSweep(env)).catch((e) => console.log("pending sweep", e.message)).then(() => skoolMoveNotify(env)).catch((e) => console.log("move notify", e.message)).then(() => calSync(env)).catch((e) => console.log("calendar", e.message))), ytFeed(env)])); },

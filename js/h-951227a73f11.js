@@ -161,7 +161,7 @@
     const me=get("ncs-mapme",null); if(get("ncs-mapask",0)||(me&&(me.n||me.off))) return;
     const v=document.getElementById("v-park"); if(!v||v.hidden) return;
     /* never on top of another window (What's new, a tour…): try again a bit later */
-    if(document.querySelector(".cs-dlg,.qa-backdrop,.wl-backdrop,#whatsnew:not([hidden])")){ clearTimeout(askT); askT=setTimeout(()=>{ try{ askOnce(); }catch(e){} },5000); return; }
+    if(document.querySelector(".cs-dlg,.qa-backdrop:not([hidden]),.wl-backdrop:not([hidden]),#whatsnew:not([hidden])")){ clearTimeout(askT); askT=setTimeout(()=>{ try{ askOnce(); }catch(e){} },5000); return; }
     asking=true; const cur=where(window.__csMapLoc(),myRole()), cty=cur&&cur.c, byNoa=okLoc(myRole().loc);
     const done=()=>{ put("ncs-mapask",1); };
     const shown=cur?(cty?esc(country(cur.cc)):esc(cur.n)+", "+esc(country(cur.cc))):"";
