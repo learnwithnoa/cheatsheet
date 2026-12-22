@@ -5457,9 +5457,8 @@ html.rd .dismissible:has(>.tip-x){padding-right:62px!important;min-height:58px;b
 html.rd #rdHome .rdh-bot{align-items:stretch}
 html.rd #rdHome .rdh-bot .rdh-stuck{align-self:flex-start}
 html.rd #rdHome .rdh-logw{display:flex;flex-direction:column}
-html.rd #rdHome .rdh-logfill{flex:1 1 auto;position:relative;overflow:hidden;min-height:0;pointer-events:none}
-@media (max-width:700px){html.rd #rdHome .rdh-logfill{display:none}}
-html.cs-simple.rd #rdHome .rdh-logfill{display:none}
+/* the doodles themselves are #ddLog (071 log()); the empty part of this row lets the mouse through so they can be smudged */
+html.rd #rdHome :is(.rdh-bot,.rdh-logw){pointer-events:none}html.rd #rdHome :is(.rdh-bot .rdh-lab,.rdh-log,.rdh-stuck){pointer-events:auto}
 /* Members map in the Buddy park (Noa, Dec 21 2026; 076-members-map.js) */
 .mm-card{margin:26px 0 0}
 .mm-card h2{margin:0 0 4px;font:700 22px/1.2 var(--display,inherit)}
