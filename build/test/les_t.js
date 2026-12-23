@@ -44,6 +44,8 @@ const AI = q => /Correct the mistake/.test(q) ? '{"ok":true,"tip":""}' : '```jso
     await p.click('[data-lesok="0-0"]'); await p.waitForTimeout(400); c = await cl(); ok(tag + ' undo', c.ok['0-0'] === false && c.over['0-0'] === 0);
     await p.click('[data-lesn="3-0"]'); await p.fill('.lesnf textarea', 'Nice one!'); await p.click('.lesnf [type=submit]'); await p.waitForTimeout(500); c = await cl(); ok(tag + ' note saved', c.note['3-0'] === 'Nice one!' && /Nice one/.test(await p.innerText('.lesm')));
     await p.evaluate(() => { document.querySelector('.lesm').scrollTop = 1e5; }); await p.waitForTimeout(150); await p.screenshot({path: `/tmp/les-${tag}-pop2.png`});
+    await p.route(/workers\.dev\/api\/ai/, r => r.fulfill({status: 200, headers: {'access-control-allow-origin': '*', 'access-control-allow-headers': '*'}, contentType: 'application/json', body: JSON.stringify({text: AI(JSON.parse(r.request().postData() || '{}').prompt || '')})}));
+    await p.click('[data-lesai="3-1"]'); await p.waitForTimeout(900); c = await cl(); ok(tag + ' Check it with AI works on the teacher page', !!(c.fb['3-1'] && c.fb['3-1'].t === 5 && c.ok['3-1'] === true));
     await p.click('[data-lestab="sent"]'); ok(tag + ' what you sent', /Tell a story/.test(await p.innerText('.lesm'))); await p.keyboard.press('Escape'); await p.waitForTimeout(300); ok(tag + ' Esc closes + read', await p.evaluate(() => document.getElementById('modal').hidden) && !/to read/i.test(await p.innerText('.lesb')));
     ok(tag + ' no sideways scroll', await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)); await ctx.close(); }
   console.log(errs.length ? 'ERRORS\n' + errs.join('\n') : 'no errors'); await b.close(); })();

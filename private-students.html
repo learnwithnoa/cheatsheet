@@ -90,6 +90,7 @@ tr:last-child td{border-bottom:0}
 .nextc li[data-open]{cursor:pointer;transition:background .12s}.nextc li[data-open]:hover{background:color-mix(in srgb,var(--c-sky) 12%,var(--surface-2))}.nextc li[data-open]:hover b{text-decoration:underline}
 .nextc.recent .t{color:var(--c-violet)}.nextc.recent .att{margin-left:6px}
 .nx-note{display:block;color:var(--muted);font-size:13.5px;margin-top:2px}
+.nextc.recent .nx-note{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
 .club-m{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line)}.club-m h3{margin:0 0 8px;font-size:16px}
 .club-who{font-size:13.5px;margin-top:8px;display:flex;flex-direction:column;gap:3px}.club-who span[title]{cursor:help}
 .club-k{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}.club-k div{padding:8px 10px;border-radius:10px;background:var(--surface-2)}.club-k b{display:block;font-size:18px}.club-k span{font-size:12px;color:var(--muted)}
@@ -453,7 +454,7 @@ html.emb body{background:transparent}
 <script src="lescheck.js?v=1"></script>
 <script type="module">
 import { initializeApp, getAuth, GoogleAuthProvider, onAuthStateChanged, signInWithPopup, signInWithRedirect, signOut,
-  getFirestore, collection, getDocs, getDoc, doc, setDoc, deleteDoc, serverTimestamp, initializeAppCheck, ReCaptchaEnterpriseProvider, getAI, GoogleAIBackend, getGenerativeModel } from "./fb.js?v=12.19.0d";
+  getFirestore, collection, getDocs, getDoc, doc, setDoc, deleteDoc, serverTimestamp, initializeAppCheck, ReCaptchaEnterpriseProvider, getAI, GoogleAIBackend, AgentPlatformBackend, getGenerativeModel } from "./fb.js?v=12.19.0d";
 import { COUNTS, STD_PRICE, today, addDays, days, packStats, deadline, packStart, curPack, lastClass, makeView, matchAccounts, roleFor, normName, resFor, resKeys, RES_ALL, fabLevel, tzReminders, tzOffset, NOA_TZ, BOTH_DEFAULT } from "./hubview.js?v=21";
 const TEACHER = "learnwithnoa@gmail.com";
 const app = initializeApp({
@@ -466,10 +467,19 @@ const app = initializeApp({
 });
 /* AI (same Gemini setup as Hibi) for the word bank tools */
 try { initializeAppCheck(app, { provider: new ReCaptchaEnterpriseProvider("6Lf_6wUuAAAAABPRQ2tI35UPj2oKPzo5P1wSfqjT"), isTokenAutoRefreshEnabled: true }); } catch (e) { console.warn("app check", e); }
-let aiL = null; try { aiL = getAI(app, { backend: new GoogleAIBackend() }); } catch (e) { console.warn("AI not available", e); }
+let aiL = null, aiP = null; try { aiL = getAI(app, { backend: new GoogleAIBackend() }); } catch (e) { console.warn("AI not available", e); }
+try { aiP = getAI(app, { backend: new AgentPlatformBackend("global"), useLimitedUseAppCheckTokens: true }); } catch (e) { aiP = null; }
+const aiWait = (p, ms) => Promise.race([p, new Promise((_, no) => setTimeout(() => no(new Error("AI: no answer in time")), ms))]);
+/* Dec 22 2026: this page only knew the free AI (it often says no). Now the same as the rest of Hibi: the pay helper, then the paid AI, then the free one. */
 async function aiAsk(prompt) {
-  if (!aiL) throw new Error("AI not available");
-  let last; for (const name of ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite"]) {
+  let last;
+  try { const c = new AbortController(), t = setTimeout(() => c.abort(), 30000);
+    try { const r = await fetch("https://hibi-pay.learnwithnoa.workers.dev/api/ai", { method: "POST", signal: c.signal, headers: { "content-type": "application/json", authorization: "Bearer " + await auth.currentUser.getIdToken() }, body: JSON.stringify({ prompt }) });
+      const d = await r.json().catch(() => ({})); if (r.ok && typeof d.text === "string" && d.text.trim()) return d.text.trim(); last = new Error("helper " + r.status + " " + (d.error || "")); } finally { clearTimeout(t); } } catch (e) { last = e; }
+  console.warn("AI helper", last);
+  if (aiP) try { const r = await aiWait(getGenerativeModel(aiP, { model: "gemini-3.5-flash-lite", generationConfig: { temperature: 0.2 } }).generateContent(prompt), 25000); return r.response.text(); } catch (e) { last = e; console.warn("paid AI", e); }
+  if (!aiL) throw last || new Error("AI not available");
+  for (const name of ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite"]) {
     try { const m = getGenerativeModel(aiL, { model: name, generationConfig: { temperature: 0.2 } }); const r = await m.generateContent(prompt); return r.response.text(); }
     catch (e) { last = e; if (!/not found|404|unsupported/i.test(String(e && e.message))) break; } }
   throw last || new Error("AI failed");
@@ -800,6 +810,21 @@ function renderStoic() {
   b.hidden = true;
 }
 setInterval(() => { try { if (meta && S) { renderNext(); renderKpis(); renderRecent(); } } catch (e) {} }, 60e3);   /* keep "live now", "in 20 min" and classes that just ended current */
+/* real class times from the calendar, remembered on this device for 2 weeks (the calendar list forgets classes once they're over) */
+function classTimes() {
+  let m = {}; try { m = JSON.parse(localStorage.getItem("cs-hub-times") || "{}") || {}; } catch (e) {} const was = JSON.stringify(m), old = addDays(today(), -14);
+  (meta && Array.isArray(meta.upcoming) ? meta.upcoming : []).forEach(u => { const d = new Date(u.start); if (u.student && !isNaN(d) && dkey(d) <= today()) m[u.student + "|" + dkey(d)] = d.toTimeString().slice(0, 5); });
+  Object.keys(m).forEach(k => { if (k.split("|")[1] < old) delete m[k]; }); const now = JSON.stringify(m); if (now !== was) try { localStorage.setItem("cs-hub-times", now); } catch (e) {}
+  return m;
+}
+/* "Tue 7:00pm, Thu 11:30am" + a date → "19:00" (empty when that weekday isn't in their schedule) */
+function schedAt(s, iso) {
+  const txt = String(s.schedule || "").toLowerCase().replace(/\(.*?\)/g, ""); if (!txt || /^flexible/.test(txt)) return "";
+  const dw = new Date(iso + "T12:00").getDay(), parts = txt.split(/,|&| and /); let last = "", hit = "";
+  for (let i = parts.length - 1; i >= 0; i--) { const t = /(\d{1,2})(?::(\d{2}))?\s*(am|pm)?/.exec(parts[i]); if (t) { let h = +t[1]; if (t[3] === "pm" && h < 12) h += 12; if (t[3] === "am" && h === 12) h = 0; if (!t[3] && h < 8) h += 12; last = String(h).padStart(2, "0") + ":" + (t[2] || "00"); }
+    const d = /(sun|mon|tue|wed|thu|fri|sat)/.exec(parts[i]); if (d && last && DOW[d[1]] === dw) hit = last; }
+  return hit;
+}
 function renderRecent() {
   const box = $("recentBox"); if (!box) return;
   const all = []; S.forEach(s => (s.classes || []).forEach(c => { if (c.kind !== "note" && c.date && c.date <= today()) all.push({ s, c }); }));
@@ -808,10 +833,13 @@ function renderRecent() {
     if (!s || !(st < Date.now() - 20 * 60e3 && st > Date.now() - 3 * 864e5)) return; const d = dkey(new Date(st));
     if ((s.classes || []).some(c => c.kind !== "note" && c.date === d)) return;   // already logged
     all.push({ s, c: { date: d, t: tm(u.start), cal: true, k: new Date(st).toTimeString().slice(0, 5) } }); });
-  all.sort((a, b) => (b.c.date + (b.c.k || "99")).localeCompare(a.c.date + (a.c.k || "99")) || String(b.c.id || "").localeCompare(String(a.c.id || "")));
-  const top = all.slice(0, 3); box.hidden = !top.length; if (!top.length) return;
+  /* Dec 22 2026 (Noa): every class of the latest teaching day (at least 3), latest first. Logged classes have no time, so: the calendar time this device saw, else the time in their usual schedule, else last. */
+  const when = classTimes(), key = x => x.c.k || when[x.s.id + "|" + x.c.date] || schedAt(x.s, x.c.date) || "00:00";
+  all.forEach(x => { x.k = key(x); x.t = x.c.t || (when[x.s.id + "|" + x.c.date] ? tm(x.c.date + "T" + when[x.s.id + "|" + x.c.date]) : ""); });
+  all.sort((a, b) => (b.c.date + b.k).localeCompare(a.c.date + a.k) || a.s.name.localeCompare(b.s.name));
+  const top = all.slice(0, Math.max(3, all.filter(x => x.c.date === all[0].c.date).length)); box.hidden = !top.length; if (!top.length) return;
   const dl = d => d === today() ? "Today" : d === addDays(today(), -1) ? "Yesterday" : new Date(d + "T12:00").toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" });
-  box.innerHTML = `<div class="nx-h"><h2><span class="kc">🕘</span> Recent classes</h2></div><ul class="nextc recent">${top.map(({ s, c }) => `<li data-open="${esc(s.id)}" title="Open ${esc(s.name)}'s page"><span class="t">${dl(c.date)}${c.t ? " · " + c.t : ""}</span><span><b>${esc(s.name)}</b>${attB(c.att && c.att !== "Present" ? c.att : "")}${c.cal ? `<span class="nx-note">from your calendar · gets logged this afternoon or tonight</span>` : ""}${c.topics ? `<span class="nx-note">${esc(c.topics)}${c.homework ? " · homework: " + esc(c.homework) : ""}</span>` : ""}</span></li>`).join("")}</ul>`;
+  box.innerHTML = `<div class="nx-h"><h2><span class="kc">🕘</span> Recent classes</h2></div><ul class="nextc recent">${top.map(({ s, c, t }) => `<li data-open="${esc(s.id)}" title="Open ${esc(s.name)}'s page"><span class="t">${dl(c.date)}${t ? " · " + t : ""}</span><span><b>${esc(s.name)}</b>${attB(c.att && c.att !== "Present" ? c.att : "")}${c.cal ? `<span class="nx-note">from your calendar · gets logged this afternoon or tonight</span>` : ""}${c.topics ? `<span class="nx-note">${esc(c.topics)}${c.homework ? " · homework: " + esc(c.homework) : ""}</span>` : ""}</span></li>`).join("")}</ul>`;
 }
 function renderAll() { renderStoic(); renderSummary(); renderKpis(); renderNext(); renderRecent(); renderAlerts(); renderMoney(); renderTrends(); renderFilters(); route(); }
 function renderSummary() {
