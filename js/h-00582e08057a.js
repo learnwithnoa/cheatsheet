@@ -4,8 +4,8 @@
    - Every open Hibi reads who checked in during the last 15 minutes (Noa, Dec 23 2026; was 5) (one small query every 2 minutes while visible).
    - Computers: a "● 7" pill in the top bar. Phones: "● 5 studying now" in the Home header, next to the city and weather.
      Tapping either one opens the same window: a mini Buddy park (Noa, Dec 23 2026, option A): people online stand big and glowing on the hill,
-     people from earlier today are small in the meadow; hover / tap a buddy = its name + owner. Dark from 8 pm to 6 am. Buddies come from csBuddy.mini (buddy.js):
-     only those that may be in the Buddy park; everyone else is just counted in "+N".
+     people from earlier today are small in the meadow; hover / tap a buddy = its name + owner; an egg = someone without a buddy yet (no name; your own egg takes you to the park to adopt one). The sky follows the local time (077-sky.js). Buddies come from csBuddy.mini (buddy.js):
+     only those that may be in the Buddy park; hidden people and the ones that don't fit are counted in "+N".
      Everywhere: buddies of people online glow in the Buddy park.
    Alone it says "1" (Noa, Dec 23 2026: feels more alive than nothing); the pop-up then adds how many people studied today
    (asked only when it opens, so it costs nothing the rest of the time). Hidden only in View as with nobody else on. */
@@ -58,16 +58,16 @@
   /* the mini park inside the pop-up */
   const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   let sceneNo=0;
-  async function scene(box,on){ const el=box.querySelector(".on-sc"), my=++sceneNo; const h=new Date().getHours(), night=h>=20||h<6; el.classList.toggle("nt",night);
-    const deco=(night?[["🌙",6,8],["✨",87,14]]:[["☁️",6,8],["☁️",86,14]]).concat([["🌳",3,66],["🌲",91,70],["🌼",4,120],["🌷",91,122]]).map(d=>`<span class="on-e" style="left:${d[1]}%;top:${d[2]}px" aria-hidden="true">${d[0]}</span>`).join("");
-    if(!el.firstChild) el.innerHTML=deco;
+  async function scene(box,on){ const el=box.querySelector(".on-sc"), my=++sceneNo; const SK=window.__csSky;
+    const deco=(SK?SK.small():"")+[["🌳",3,66],["🌲",91,70],["🌼",4,120],["🌷",91,122]].map(d=>`<span class="on-e" style="left:${d[1]}%;top:${d[2]}px" aria-hidden="true">${d[0]}</span>`).join("");
+    if(!el.firstChild) el.innerHTML=deco; if(SK) SK.paint(el);
     const u=me(), day=TIDS.filter(x=>x!==u&&!on.includes(x)); let N=null, D=null;
     try{ const B=window.csBuddy; if(B&&B.mini){ N=await B.mini(on,!quiet()); D=await B.mini(day,false); } }catch(e){}
     if(my!==sceneNo) return; if(!N||!D){ if(!box.hidden) setTimeout(()=>{ if(!box.hidden&&my===sceneNo) pop(); },2000); return; }
-    const bud=(x,now)=>`<button type="button" class="on-b" data-n="${esc(x.n)}" data-o="${x.me?"your buddy":x.first?esc(x.first)+"'s buddy":""}" data-s="${now?"online now":"earlier today"}" aria-label="${esc(x.n)}, ${x.me?"your buddy":x.first?esc(x.first)+"'s buddy":"a buddy"}, ${now?"online now":"studied earlier today"}">${x.svg}</button>`;
+    const bud=(x,now)=>x.egg?`<button type="button" class="on-b on-egg${x.me?" on-egg-me":""}"${x.me?' data-go="park"':""} data-n="${x.me?"Adopt your buddy":"Someone without a buddy yet"}" data-o="" data-s="${x.me?"tap the egg to choose one":now?"online now":"earlier today"}" aria-label="${x.me?"Adopt your buddy":"Someone without a buddy yet, "+(now?"online now":"studied earlier today")}">${x.svg}</button>`:`<button type="button" class="on-b" data-n="${esc(x.n)}" data-o="${x.me?"your buddy":x.first?esc(x.first)+"'s buddy":""}" data-s="${now?"online now":"earlier today"}" aria-label="${esc(x.n)}, ${x.me?"your buddy":x.first?esc(x.first)+"'s buddy":"a buddy"}, ${now?"online now":"studied earlier today"}">${x.svg}</button>`;
     const row=(L,max,total,now)=>{ const s=L.slice(0,max), more=total-s.length; return s.map(x=>bud(x,now)).join("")+(more>0?`<span class="on-m" title="${more} more">+${more}</span>`:""); };
     const mine=N.some(x=>x.me)?1:0, html=deco+`<div class="on-r on-now${N.length>3?" s4":""}">${row(N,4,on.length+mine,true)}</div><div class="on-r on-day">${row(D,6,day.length,false)}</div>`;
-    if(el.__h!==html){ el.__h=html; el.innerHTML=html; } }
+    if(el.__h!==html){ el.__h=html; el.innerHTML=html; if(SK) SK.paint(el); } }
   const untip=()=>{ const t=document.querySelector(".on-tip"); if(t) t.remove(); };
   function tip(b){ untip(); const sc=b.closest(".on-sc"), r=sc.getBoundingClientRect(), q=b.getBoundingClientRect(), t=document.createElement("div"); t.className="on-tip"; t.setAttribute("aria-hidden","true");
     t.innerHTML=`<b>${esc(b.dataset.n)}</b>${b.dataset.o?" · "+esc(b.dataset.o):""}<small>${b.dataset.s}</small>`; sc.append(t); const w=t.offsetWidth;
@@ -86,7 +86,7 @@
     if(p){ const open=box.hidden, ph=p.id!=="onPill"; untip();
       if(open){ (ph?document.body:document.getElementById("onWrap")).appendChild(box); box.classList.toggle("on-ph",ph); box.style.top=ph?Math.round(p.getBoundingClientRect().bottom+scrollY+10)+"px":""; }
       box.hidden=!open; shown(open); if(open){ pop(); today(); } return; }
-    if(!box.hidden&&(!e.target.closest("#onPop")||e.target.closest(".on-go"))){ box.hidden=true; untip(); shown(false); } });
+    if(!box.hidden&&(!e.target.closest("#onPop")||e.target.closest(".on-go,.on-egg-me"))){ box.hidden=true; untip(); shown(false); } });
   addEventListener("keydown",e=>{ if(e.key==="Escape"){ const box=document.getElementById("onPop"); if(box&&!box.hidden){ box.hidden=true; untip(); shown(false); const b=document.querySelector(box.classList.contains("on-ph")?"#rdHome .rdh-on":"#onPill"); if(b) b.focus(); } } });
 
   /* ---- phones: a line in the Home header (Home redraws itself, so this is put back whenever it goes missing) ---- */

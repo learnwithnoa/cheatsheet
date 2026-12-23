@@ -684,6 +684,9 @@ html.cs-focus .bd,html.cs-focus .bd-mini{display:none!important}
 .bd-gear{all:unset;cursor:pointer;font-size:15px;line-height:1;padding:3px 5px;border-radius:8px}.bd-gear:hover,.bd-gear:focus-visible{background:color-mix(in srgb,var(--green,#2E8B57) 18%,transparent);outline:none}
 .bd-ic-nm{display:inline-flex;align-items:center;gap:4px}
 .park-scene{position:absolute;left:10px;top:10px;z-index:7}.park-scene select{height:36px;border-radius:10px;border:1.5px solid var(--line,#ddd);background:var(--surface,#fff);color:var(--ink,#111);font:700 14px var(--body,sans-serif);padding:0 8px;box-shadow:0 2px 8px rgba(0,0,0,.15);cursor:pointer;width:auto}
+.park-world.sc-auto{background:radial-gradient(ellipse 34% 30% at 50% 52%,var(--k-g2,#B9DD8A) 0 98%,transparent 100%),linear-gradient(180deg,var(--k-s2,#BFE6FF) 0 14%,var(--k-g1,#9BD88A) 14% 100%)!important}
+.park-world .sk-big{left:0;right:0;top:0;height:14%;opacity:1;overflow:hidden;background:linear-gradient(var(--k-s1),var(--k-s2) 55%,var(--k-s3))}
+.park-world.sc-auto .park-deco:not(.sk-big){filter:brightness(var(--k-dim,1))}.park-world.sc-auto .pd-cl{opacity:calc(.9 - var(--k-stars,0)*.75)}
 .park-world.sc-day{background:radial-gradient(ellipse 34% 30% at 50% 52%,color-mix(in srgb,#F5C842 22%,#9BD88A) 0 98%,transparent 100%),linear-gradient(180deg,#BFE6FF 0 14%,#9BD88A 14% 100%)!important}
 .park-world.sc-night{background:radial-gradient(ellipse 34% 30% at 50% 52%,#3E6B3A 0 98%,transparent 100%),linear-gradient(180deg,#151F42 0 14%,#2E5230 14% 100%)!important}
 .park-world.sc-beach{background:radial-gradient(ellipse 34% 30% at 50% 52%,#7FD3E8 0 98%,transparent 100%),linear-gradient(180deg,#9FDBFF 0 14%,#F3DDA4 14% 100%)!important}
@@ -1664,7 +1667,7 @@ html.cs-calm .bd-z{animation:none;opacity:.8}
     setTimeout(() => { if (root.hidden) return; wake(); hop(); fx(["💛", "💌", "💛"]); say(`💌 <b>${esc(who)}</b> ${fed === got.length ? "fed your buddy a treat" : fed ? "sent love and treats to your buddy" : "sent your buddy love"} in the Buddy park! +${fp} friendship`, `<button class="bd-b" type="button" data-bd="open">See ${esc(nameOf())}</button>`, 9000); }, 3500);
   }
   /* ---------- buddy park ---------- */
-  /* park scenes: each person picks theirs (Auto follows the light/dark theme) */
+  /* park scenes: each person picks theirs (Auto follows the time of day where they are: Noa, Dec 23 2026) */
   /* park zoom out (Noa, Dec 4 2026): zooming out shows a bigger park (more grass to the sides and below) and buddies wander into it;
      zooming back in, the ones outside walk back. Positions are kept in "park units" (data-u / data-v, 0–100 = the normal park) and drawn with PE. */
   let PE = 1;
@@ -1680,24 +1683,34 @@ html.cs-calm .bd-z{animation:none;opacity:.8}
   };
   const BASE_DECO = [["🌳", 3, 16], ["🌲", 90, 18], ["🌳", 2, 70], ["🌲", 92, 74], ["🌷", 24, 92], ["🌼", 70, 93], ["🌻", 47, 95], ["☁️", 20, 3], ["☁️", 72, 5], ["🌼", 12, 44], ["🌷", 86, 46]];
   const sceneNow = () => { let v = "auto"; try { v = JSON.parse(localStorage.getItem("ncs-park-scene") || '"auto"'); } catch (e) {} return SCENES[v] ? v : "auto"; };
-  const decoFor = sc => ((SCENES[sc] && SCENES[sc].d) || (sc === "night" ? BASE_DECO.map(d => d[0] === "☁️" ? (d[1] < 50 ? ["🌙", d[1], d[2]] : ["✨", d[1], d[2]]) : d) : BASE_DECO))
-    .map(([e, x, y]) => `<span class="park-deco" data-u="${x}" data-v="${y}" style="left:${mapX(x)}%;top:${mapY(y)}%" aria-hidden="true">${e}</span>`).join("")
+  /* ✨ Auto = the local time of day (077-sky.js): the sky layer brings the sun, moon and stars; the clouds fade at night */
+  const skyOn = sc => sc === "auto" && !!window.__csSky, isCloud = e => e === "☁️";
+  const decoFor = sc => (skyOn(sc) ? window.__csSky.big() : "") + ((SCENES[sc] && SCENES[sc].d) || (sc === "night" ? BASE_DECO.map(d => d[0] === "☁️" ? (d[1] < 50 ? ["🌙", d[1], d[2]] : ["✨", d[1], d[2]]) : d) : BASE_DECO))
+    .map(([e, x, y]) => `<span class="park-deco${isCloud(e) ? " pd-cl" : ""}" data-u="${x}" data-v="${y}" style="left:${mapX(x)}%;top:${mapY(y)}%" aria-hidden="true">${e}</span>`).join("")
     + (() => { const d = ((SCENES[sc] && SCENES[sc].d) || BASE_DECO).filter(x => x[2] > 12).map(x => x[0]); return OUT_SPOTS.map(([x, y], i) => `<span class="park-deco pd-out" data-u="${x}" data-v="${y}" style="left:${mapX(x)}%;top:${mapY(y)}%" aria-hidden="true">${d[i % d.length]}</span>`).join(""); })();
   let parkBusy = false;
   document.addEventListener("change", e => { const t = e.target.closest("[data-pscene]"); if (!t) return; const v = t.value; try { localStorage.setItem("ncs-park-scene", JSON.stringify(v)); window.__csOnSet && window.__csOnSet("ncs-park-scene"); } catch (er) {}
-    const w = $("parkWorld"); if (w) { w.className = "park-world sc-" + v; w.querySelectorAll(".park-deco").forEach(x => x.remove()); w.insertAdjacentHTML("afterbegin", decoFor(v)); } });
+    const w = $("parkWorld"); if (w) { w.className = "park-world sc-" + v; w.querySelectorAll(".park-deco").forEach(x => x.remove()); w.insertAdjacentHTML("afterbegin", decoFor(v)); skyPark(); } });
+  const skyPark = () => { const a = $("parkArea"); if (!a) return; if (skyOn(sceneNow())) window.__csSky.paint(a); else { delete a.dataset.sky; a.classList.remove("nt"); } };
   function palFor(x) { const d = SP[x.a]; return Object.assign({}, d.p, (d.colors[x.c | 0] || d.colors[0])[1]); }
   const inPark = r => { r = r || {}; if (r.park === "show") return true; if (r.park === "hide" || r.hidden) return false; return r.club === true || (!r.hibiOnly && (r.private === true || !!r.hub)); };
   /* Dec 23 2026 (Noa): the small park in the "who's here" pop-up (075-presence.js). Given uids, returns the buddies that may be shown (same rule as the park itself),
      in the same order; me = also this person's own buddy. The park list is asked for at most every 5 minutes. */
+  const EGG = (() => { const r = (x, y, w, h, c) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}"/>`, o = "#5b4632"; let g = r(8, 6, 4, 1, o) + r(6, 21, 8, 1, o);
+    [4, 6, 8, 10, 10, 12, 12, 14, 14, 14, 14, 12, 10, 8].forEach((n, i) => { const x = 10 - n / 2, y = 7 + i; g += r(x - 1, y, n + 2, 1, o) + r(x, y, n, 1, "#f6ead0") + r(x + n - 2, y, 2, 1, "#dcc7a0"); });
+    [[7, 11, 3, 2, "#7bc8a4"], [12, 14, 2, 2, "#f0879a"], [5, 16, 2, 2, "#f2c230"], [9, 17, 3, 2, "#8fa8f0"], [11, 9, 2, 1, "#f2c230"]].forEach(a => { g += r(...a); });
+    return `<svg viewBox="0 0 20 22" shape-rendering="crispEdges" aria-hidden="true">${g}</svg>`; })();
   let miniL = null, miniAt = 0;
   async function miniPark(ids, me) {
     const P = window.__csPark; if (!P || !P.signedIn()) return null;
     if (!miniL || Date.now() - miniAt > 3e5) { miniL = await P.list(); miniAt = Date.now(); }
     const by = {}, one = x => ({ uid: x.uid || "", me: !!x.me, n: (x.n && String(x.n).trim()) || SP[x.a].name, first: x.first || "", svg: petSVG({ a: x.a, pal: palFor(x), wear: { head: x.head, face: x.face, neck: x.neck }, plain: true, seas: x.seas !== false }) });
     miniL.forEach(x => { if (!x.me && x.on && SP[x.a] && inPark(x.role)) by[x.uid] = x; });
-    const out = ids.filter(u => by[u]).map(u => one(by[u]));
+    /* no buddy yet = an egg, without a name (Noa, Dec 23 2026); people Noa hid stay only a number */
+    const RO = window.__csParkRoles || {}, eggs = {}; miniL.forEach(x => { const r = x.role || RO[x.uid] || {}; if (!x.me && !(x.on && SP[x.a]) && !r.hidden && r.park !== "hide") eggs[x.uid] = 1; });
+    const out = ids.filter(u => by[u]).map(u => one(by[u])).concat(ids.filter(u => !by[u] && eggs[u]).map(u => ({ uid: u, egg: true, svg: EGG })));
     if (me && S.on === true && S.a && SP[S.a]) out.unshift(one({ me: true, a: S.a, c: S.c | 0, n: S.n, head: S.head, face: S.face, neck: S.neck, seas: S.seas }));
+    else if (me) out.unshift({ me: true, egg: true, svg: EGG });
     return out;
   }
   async function renderPark() {
@@ -1738,7 +1751,7 @@ html.cs-calm .bd-z{animation:none;opacity:.8}
       const lv = x.lvl | 0 || 1, tier = lv >= 10 ? 3 : lv >= 7 ? 2 : lv >= 4 ? 1 : 0;
       return `<button class="park-b${x.me ? " me" : ""}${tier ? " tier-" + tier : ""}" type="button" data-uid="${x.me ? "" : esc(x.uid || "")}" data-a="${esc(x.a)}" data-bn="${esc(bn)}" data-lvl="${x.lvl | 0 || 1}" data-zone="${x.role && x.role.club === false ? "p" : "c"}" data-u="${l}" data-v="${t}" style="left:${mapX(l)}%;top:${mapY(t)}%" aria-label="${esc(bn)}${owner ? ", " + esc(x.me ? "your buddy" : x.first + "'s buddy") : ""}, ${wc(x)} words, friendship level ${x.lvl | 0 || 1}"><span class="pinfo">${info}<span class="pi-3">${!x.me && x.uid ? `<span class="pb-feed" role="button" tabindex="0" data-feed="1" aria-label="Feed ${esc(bn)} a treat">🍪 Feed</span>` : ""}${!x.me && x.uid && canDuel(mine && mine.role) && canDuel(x.role) ? `<span class="pb-feed pb-duel" role="button" tabindex="0" data-duel="${esc(x.uid)}" data-first="${esc(x.first || "")}" aria-label="Challenge ${esc(x.first || bn)} to a duel">⚔️ Duel</span>` : ""}${!x.me && x.uid && canDM(mine && mine.role) && canDM(x.role) && window.__clubDM ? `<span class="pb-feed pb-dm" role="button" tabindex="0" data-pdm="${esc(x.uid)}" data-first="${esc(x.first || "")}" aria-label="Message ${esc(x.first || bn)}">💬 Message</span>` : ""}</span></span>${tier ? `<span class="pb-aura" aria-hidden="true">${tier === 3 ? "<i>✦</i><i>✦</i><i>✦</i>" : tier === 2 ? "<i>✦</i>" : ""}</span>` : ""}<span class="pb-flip">${petSVG({ a: x.a, pal: palFor(x), wear: { head: x.head, face: x.face, neck: x.neck }, plain: true, seas: x.seas !== false })}</span><span class="pn">${esc(bn)}</span></button>`;
     }).join("")}</div></div>`;
-    applyZoom(false); startPark(); dropTreat();
+    applyZoom(false); skyPark(); startPark(); dropTreat();
     if (!guest) try { duelSync(listAll); } catch (e) { console.warn("duels", e); }
   }
   /* ---------- park: zoom ---------- */
@@ -2076,11 +2089,12 @@ html.cs-calm .bd-z{animation:none;opacity:.8}
   if (window.__csTeacher === true) setTimeout(() => { try { paintPet(); } catch (e) {} }, 0);
   /* ---------- study music: the buddy's own lofi study room ----------
      The window follows the time of day where the student is (their device clock), and it rains outside with the rain sounds. */
-  function skyPhase() { const h = new Date().getHours() + new Date().getMinutes() / 60; return h >= 5 && h < 8 ? "dawn" : h >= 8 && h < 17 ? "day" : h >= 17 && h < 20.5 ? "sunset" : "night"; }
+  function skyPhase() { if (window.__csSky) try { return window.__csSky.state().k; } catch (e) {} const h = new Date().getHours() + new Date().getMinutes() / 60; return h >= 5 && h < 8 ? "dawn" : h >= 8 && h < 17 ? "day" : h >= 17 && h < 20.5 ? "sunset" : "night"; }
   const SKY = {
     dawn: { b: ["#F7B3A3", "#F9C9A6", "#FBE1B5", "#FDEBC8"], wall: "#E9CDB8", wall2: "#E2C2AC", glow: .12, sun: ["#FFE7A8", 20] },
     day: { b: ["#7EC3F2", "#93CEF5", "#A9D9F7", "#C3E5F9"], wall: "#EBD9C2", wall2: "#E3CFB6", glow: 0, sun: ["#FFF1A8", 5] },
     sunset: { b: ["#4B3B78", "#B4528A", "#F07E5C", "#F9B565"], wall: "#7A5468", wall2: "#704C60", glow: .3, sun: ["#FFD27A", 22] },
+    twilight: { b: ["#1F1F54", "#3A2C6C", "#6E4490", "#B0669C"], wall: "#574463", wall2: "#4E3D5A", glow: .4, moon: true },
     night: { b: ["#141A3A", "#1B2350", "#252F63", "#30396E"], wall: "#3A3150", wall2: "#342C49", glow: .45, moon: true }
   };
   function studyRoom(rain, kind) {
@@ -2094,7 +2108,7 @@ html.cs-calm .bd-z{animation:none;opacity:.8}
     /* window with the sky */
     o += `<clipPath id="msWin"><rect x="0" y="2" width="12" height="11"/></clipPath><g clip-path="url(#msWin)">`;
     /* rain keeps the time of day: a cloudy version of the same sky */
-    const RS = { dawn: ["#E9C2B4", "#EFD0BC", "#F3DDC8", "#F6E7D6"], day: ["#8FC4EA", "#A3CFEE", "#B8DAF2", "#CDE5F6"], sunset: ["#6A5A78", "#866A82", "#A07C86", "#B69293"], night: ["#1C2240", "#242B4C", "#2D3458", "#363E64"] };
+    const RS = { dawn: ["#E9C2B4", "#EFD0BC", "#F3DDC8", "#F6E7D6"], day: ["#8FC4EA", "#A3CFEE", "#B8DAF2", "#CDE5F6"], sunset: ["#6A5A78", "#866A82", "#A07C86", "#B69293"], twilight: ["#33315E", "#423A6A", "#544674", "#68547E"], night: ["#1C2240", "#242B4C", "#2D3458", "#363E64"] };
     K.b.forEach((c, i) => P(0, 2 + i * 3, 12, 3, rain ? RS[ph][i] : c));
     if (!rain && K.sun) { P(7, K.sun[1] === 5 ? 4 : 9, 3, 3, K.sun[0]); }
     /* daytime rain: the sun peeks out from behind soft white clouds, so it still feels like day */
