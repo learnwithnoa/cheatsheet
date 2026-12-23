@@ -988,8 +988,12 @@ html.rd .lp .lp-fito button[data-fit]{font:500 16px/1.3 "Saira",system-ui,sans-s
 .lp-rvtabs{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 12px}
 .lp-rvtabs button{font:700 13px var(--mono,monospace);min-height:44px;padding:0 16px;border:1.5px solid var(--lp-ink);background:transparent;color:var(--lp-ink);cursor:pointer;border-radius:0}
 .lp-rvtabs button[aria-pressed=true]{background:var(--lp-ink);color:var(--lp-bg)}
-.lp-rvrow{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(260px,320px);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 0 10px;padding:6px 6px 12px 0;scrollbar-width:none}
-.lp-rvrow::-webkit-scrollbar{display:none}   /* Noa, Dec 20 2026: the scrollbar stuck out and sat on the arrows; the arrows, swipe and keys do the job (same as the other swipe rows) */
+.lp-rvrow{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(260px,320px);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 0 16px;padding:6px 6px 18px 0}
+/* Noa, Dec 23 2026: the scroll bar is back (many 1:1 reviews), with its own room under the cards and above the arrows, same as programas/ */
+.lp-rvrow::-webkit-scrollbar{height:12px}
+.lp-rvrow::-webkit-scrollbar-track{background:var(--lp-glass);border:1.5px solid var(--lp-ink)}
+.lp-rvrow::-webkit-scrollbar-thumb{background:var(--lp-ink)}
+@supports not selector(::-webkit-scrollbar){.lp-rvrow{scrollbar-width:auto;scrollbar-color:var(--lp-ink) transparent}}
 .lp-rvmore{justify-content:center;align-items:flex-start;background:transparent!important;border-style:dashed!important;box-shadow:none!important}
 .lp-rvmore b{font:700 44px/1 var(--mono,monospace)}.lp-rvmore small{font:700 13px var(--mono,monospace);color:var(--lp-muted)}
 .lp-rvrow:focus-visible,.lp-rvtabs button:focus-visible,.lp-rvnav button:focus-visible{outline:3px solid var(--pop,#F2D21B);outline-offset:2px}
