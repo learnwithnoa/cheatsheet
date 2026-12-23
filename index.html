@@ -96,7 +96,7 @@ window.csScrollTop=function(el){ if(!el) return; var cs=getComputedStyle(documen
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap">
-<link rel="stylesheet" href="css/s-16cc29d5fb78.css">
+<link rel="stylesheet" href="css/s-a83d7c49ad3f.css">
 
 <header class="top">
   <div class="top-in">
@@ -165,7 +165,7 @@ window.csScrollTop=function(el){ if(!el) return; var cs=getComputedStyle(documen
   /* Dec 3 2026 (Noa): on phones the menu row sticks under the top bar; the grain starts below it too, so the row looks like the top bar (plain paper), not grey */
   var nv=null, nro=false; function nh(){ if(!nv){ nv=document.querySelector("nav.side"); if(nv&&!nro){ nro=true; try{ new ResizeObserver(nh).observe(nv); }catch(e){} } } var h=nv&&innerWidth<=900&&getComputedStyle(nv).position==="sticky"?Math.round(nv.getBoundingClientRect().height):0; document.documentElement.style.setProperty("--nav-row-h",h+"px"); }
   addEventListener("resize",nh); if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",nh); else setTimeout(nh,0); setTimeout(nh,1500);
-  function gbq(){ if(!gq) gq=requestAnimationFrame(gb); } addEventListener("scroll",gbq,{passive:true}); addEventListener("resize",gbq); new MutationObserver(gbq).observe(document.body||document.documentElement,{childList:true}); setTimeout(gb,0); })();</script>
+  function gbq(){ if(!gq) gq=requestAnimationFrame(gb); } addEventListener("scroll",gbq,{passive:true}); addEventListener("resize",gbq); new MutationObserver(gbq).observe(document.body||document.documentElement,{childList:true}); setTimeout(gb,0); })();</script><script src="grain.js?v=1" defer></script>
 
 
 <div class="shell">
@@ -1681,13 +1681,13 @@ document.addEventListener("click",e=>{ const a=e.target.closest("a.brand"); if(!
   <div class="note-actions"><button class="pill-btn pill-green" type="submit">Save word</button><span class="count kbd-hint">Enter saves · Esc closes</span></div>
 </form>
 
-<script src="js/h-a86ccfc142af.js"></script>
+<script src="js/h-65b706aa0f98.js"></script>
 <script>
 /* ---- a newer Hibi is online ----
    Dec 13 2026 (Noa): fewer interruptions. Normal updates never show a bar: Hibi refreshes quietly when the person comes back
    to it after 60+ minutes away and isn't busy (typing, mid-exercise), or simply the next time they open it.
    The "Hibi just got an update" bar only shows for a must-have fix: version.json "must" (from build/MUST_UPDATE) newer than this page. */
-(function(){ const BUILD="20261223145024"; let hiddenAt=0, shown=false;
+(function(){ const BUILD="20261223152644"; let hiddenAt=0, shown=false;
   const busy=()=>!!(window.__csBusy&&window.__csBusy());
   async function latest(){ try{ const r=await fetch("version.json?t="+Date.now(),{cache:"no-store"}); if(!r.ok) return null; return await r.json(); }catch(e){ return null; } }
   function offer(){ if(shown) return; shown=true; const b=document.createElement("div"); b.className="cs-upd"; b.setAttribute("role","status");

@@ -89,6 +89,7 @@ Part-of-speech colours (noun red, verb orange…) stay as they are and are **not
 ## Modes that must keep working
 
 - **Simple mode** (`html.cs-simple`): no grain, no tilts, no stickers/decorations, bigger targets. Hide new decoration there.
+- **Windows**: the grain reaches their top by itself (grain.js); keep their z-index under 2147483000.
 - **Print**: no grain, no dark blocks, no decorations.
 - **Landing page** (`html.ag-lock`, signed out): same look; the app header is hidden, so anything positioned under the header must handle that.
 - **Teacher pages**: same look via `rd-teacher.css`; Noa's own buttons come from `index.html?tb=1`.

@@ -2132,3 +2132,8 @@ html.rd[data-rdt="night"] #v-club .cl-sp .cl-spbar.cl-spbar{background:#1A1A1A;c
 html.rd .rd-look .cs-tog{font-family:var(--body);margin:2px 0 6px}
 html.rd .rd-look .cs-tog b{font:600 14px/1.3 var(--body);text-transform:none}
 html.rd .rd-look .cs-tog small{font-size:13px}
+/* Dec 23 2026 (Noa): the paper grain reaches the top of EVERY window by itself. grain.js sees when something covers the top bar (gr-full)
+   or only the menu pills on phones (gr-nav). Never fix a new window by hand: nothing to add. */
+html.rd.gr-full body::after{top:0!important}
+@media (max-width:900px){html.rd.gr-nav body::after{top:calc(env(safe-area-inset-top,0px) + var(--hdr-h,61px) + var(--va-h,0px))!important}}
+html.rd:is(.gr-full,.gr-nav)::after{content:none!important}

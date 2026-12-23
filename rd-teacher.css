@@ -229,3 +229,5 @@ html.rd #nextBox .cu-h button:hover::before{background:var(--pop);color:#1a1a1a}
 html.rd #nextBox .nextc.cu li[data-open]:hover{background:var(--surface-2)}html.rd #nextBox .nextc.cu li[data-open]:hover b{text-decoration:none}html.rd #nextBox .nextc.cu .cu-n b,html.rd #nextBox .nextc.cu li[data-open]:hover .cu-n b{text-decoration:underline;text-decoration-color:var(--line)}html.rd #nextBox .nextc.cu .cu-n:hover b{text-decoration-color:currentColor!important}
 html.rd #nextBox .nextc.cu .t{color:var(--ink);font-size:13.5px}
 html.rd body #nextBox .nx-x[data-sure]:not(#z):not(#z){width:auto!important;padding:0 8px!important;justify-self:end;background:var(--pop)!important;color:#1a1a1a!important}html.rd body #nextBox .nx-x[data-sure]:not(#z):not(#z)::before{content:"Remove?";font-size:12px}
+/* Dec 23 2026 (Noa): a window over the top bar gets the grain up to the top too (grain.js, automatic) */
+html.rd.gr-full body::after{top:0!important}

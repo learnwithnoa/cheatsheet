@@ -12,5 +12,6 @@ echo "== sign-in gate"; out=$(node build/test/gate_t.js 2>&1); echo "$out"
 echo "$out" | grep -q '^yes  {"gate":false' && echo "$out" | grep -q '^no  {"gate":true' && echo "$out" | grep -q '^gone  {"gate":true' && echo "$out" | grep -q '^down  {"gate":true' && echo "$out" | grep -q "^no errors" || fail=1
 echo "== new account on a shared device"; out=$(node build/test/devswitch_t.js 2>&1); echo "$out"
 [ "$(echo "$out" | grep -c 'started clean')" = "2" ] && echo "$out" | grep -q "same account -> kept" || fail=1
+echo "== paper grain reaches the top of every window"; out=$(node build/test/grain_t.js 2>&1); echo "$out"; echo "$out" | grep -q "^grain: all good" || fail=1
 if [ $fail = 0 ]; then echo "ALL GOOD"; else echo "SOMETHING FAILED"; fi
 exit $fail
