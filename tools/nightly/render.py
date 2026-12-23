@@ -1,29 +1,40 @@
-"""Turns the nightly wrap-up summary into a PNG for Noa's email.
+"""Turns a summary for Noa into the picture at the top of the email.
 
-    python3 tools/nightly/render.py summary.json nightly.png
+    python3 tools/nightly/render.py summary.json out.png
+
+Look: Hibi Tech Grunge notebook. Light paper if it's between 6:00 and 19:59 in Chile when this runs, night paper after that
+(Noa, Dec 22 2026: the picture matches the time the email arrives). "theme": "day" | "night" forces one.
 
 summary.json:
-{"date": "Thu, Nov 19",
- "forYou":  [{"t": "action, one line", "d": "detail (optional)", "link": "url (optional)"}],
+{"kind": "nightly" | "afternoon" | "club" | "kickoffs",        (title, icon and box names; missing = nightly)
+ "date": "Thursday, November 19",
+ "forYou":  [{"t": "action, short", "d": "detail (optional)", "msg": "a message he can copy (optional)", "link": "short note on where the link is (optional)"}],
  "failed":  [{"t": "step", "d": "what went wrong"}],
- "coming":  [{"t": "heads-up", "when": "Fri"}],
- "done":    [{"k": "Classes", "v": "3 logged (Pascal, Laura, Jhon)"}],
+ "coming":  [{"when": "Fri 20", "t": "heads-up"}],              (short day like "Fri 20"; same day in a row = one box)
+ "done":    [{"k": "Classes", "v": "3 logged (Pascal, Laura, Jhon)"}],   (k = one short word)
  "checked": ["payments", "access requests"]}
-Empty lists are left out of the picture (except Done).
+Empty lists are left out. Nothing in the picture can be copied or clicked: repeat messages and links as text under it.
 """
-import json, os, sys
+import datetime, json, os, sys
+from zoneinfo import ZoneInfo
 from playwright.sync_api import sync_playwright
 
 here = os.path.dirname(os.path.abspath(__file__))
 data = json.load(open(sys.argv[1], encoding="utf-8"))
 out = os.path.abspath(sys.argv[2])
+data.setdefault("kind", "nightly")
+hour = datetime.datetime.now(ZoneInfo("America/Santiago")).hour
+night = data["theme"] == "night" if data.get("theme") in ("day", "night") else not 6 <= hour < 20
 with sync_playwright() as p:
     b = p.chromium.launch()
     pg = b.new_page(viewport={"width": 600, "height": 400}, device_scale_factor=2)
-    pg.add_init_script("window.DATA = " + json.dumps(data, ensure_ascii=False) + ";")
+    errs = []; pg.on("pageerror", lambda e: errs.append(str(e)))
+    pg.add_init_script("window.DATA = " + json.dumps(data, ensure_ascii=False) + "; window.NIGHT = " + json.dumps(night) + ";")
     pg.goto("file://" + os.path.join(here, "card.html"))
     pg.wait_for_function("document.fonts.status === 'loaded'")
-    pg.wait_for_timeout(200)
+    pg.wait_for_timeout(300)
+    wide = pg.evaluate("document.documentElement.scrollWidth > 600")
     pg.screenshot(path=out, full_page=True)
     b.close()
-print("ok:", out)
+if errs: sys.exit("error: " + errs[0])
+print("ok:", out, "night" if night else "day", "(something is too wide)" if wide else "")
