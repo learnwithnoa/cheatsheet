@@ -63,6 +63,8 @@
      Secret Santa card) gets pencil doodles from the Hibi Tech Grunge kit (img/doodle/), as many as fit. Decoration only;
      a mouse over one smudges it a little, like a thumb on graphite. */
   const DOODLES=["globe","torus","contours","scribble","orbit","wavegrid","spiky","star"];
+  /* [farthest pencil mark from the centre ÷ width, height ÷ width] of each drawing */
+  const DDR={globe:[.505,1],torus:[.525,.783],contours:[.547,.993],scribble:[.524,.871],orbit:[.611,1],wavegrid:[.689,.955],spiky:[.503,.971],star:[.499,.99]};
   /* Dec 21 2026 (Noa: "less is more, more natural, not in a grid"): one big doodle plus one or two small ones, floating at
      different sizes and angles. The picks and spots change every day (same for everyone that day), never on every render. */
   function doodles(){
@@ -72,36 +74,19 @@
     document.querySelectorAll("[data-ddfill]").forEach(d=>{
       if(!d.offsetParent||d.clientHeight<64||d.clientWidth<120||(d.clientHeight<84&&d.clientWidth>d.clientHeight*1.9)){ if(d.childElementCount){ d.innerHTML=""; d.dataset.k=""; } return; }
       const H=d.clientHeight, W=d.clientWidth, key=Math.round(H/40)+"x"+Math.round(W/40); if(d.dataset.k===key&&d.childElementCount) return; d.dataset.k=key;
-      const seed=[...String(d.dataset.ddfill)].reduce((a,c)=>a+c.charCodeAt(0),0);
-      const day=Math.floor((Date.now()-3*36e5)/864e5)+seed; let r=day*9301+49297; const rnd=()=>(r=(r*9301+49297)%233280)/233280;
-      const pick=DOODLES.slice().sort(()=>rnd()-.5), out=[];
-      /* Dec 21 2026 (Noa: "just randomize it, but make it look good"): each day picks one of several looks (one big doodle, two medium,
-         a small scattered few, a big one with a tiny one, one cut off by the edge…), then places them at random spots that don't touch,
-         keeping each new one as far as possible from the others so the space stays balanced. Smaller spaces get fewer doodles. */
-      /* Dec 21 2026 (Noa: "go wilder with the sizes, much bigger"): the biggest can nearly fill the space; the smallest stay as they were */
-      const base=Math.min(W*.92,H*.92,600), fit=Math.max(1,Math.min(8,Math.round(W*H/30000)));
-      const LOOKS=[[.8],[.5,.42],[.3,.26,.33],[.66,.2],[.24,.21,.27,.19],[.9,.24],[.44,.22,.3],[.58,.3]];
-      let look=LOOKS[Math.floor(rnd()*LOOKS.length)].slice(0,fit); if(H<220){ const b2=Math.min(W,H*.95,340); look=W>700?[.7+rnd()*.25,.45+rnd()*.2]:[.75]; look=look.map(f=>f*b2/base); }
-      if(H>480&&look.length<2) look.push(.2+rnd()*.12);   /* a tall space never gets just one lonely doodle */
-      /* Dec 21 2026 (Noa: "it still looks pretty empty"): bigger spaces get extra small and medium doodles, up to 8, still scattered and never touching */
-      const want=Math.max(look.length,Math.min(8,Math.round(W*H/(H<220?38000:42000))));
-      while(look.length<want) look.push(rnd()<.35?.34+rnd()*.14:.16+rnd()*.12);
-      /* a roomy space always gets one really big doodle (placed first, so it gets the room) and often a second large one */
-      if(W*H>90000){ look[0]=Math.max(look[0],.62+rnd()*.33); if(look.length>3&&rnd()<.6) look[1]=Math.max(look[1],.45+rnd()*.2); }
-      const bleed=look[0]>=.85&&d.dataset.bleed!=="0", boxes=[];   /* only at a real paper edge, never against another card */
-      /* Dec 21 2026 (Noa: "one single doodle looks ugly in that white space"): a wide, short strip can't hold one big doodle, so it gets
-         a row that fills its height: different sizes, tilts and heights, spread over the whole width. Never one small lonely one. */
-      if(W/H>1.9){ const n=Math.max(2,Math.min(6,Math.round(W/(H*1.65)))), slot=W/n, bigAt=Math.floor(rnd()*n);
-        for(let i=0;i<n;i++){ const w=Math.min(slot-10,H-8,440)*(i===bigAt?1:.62+rnd()*.34), x=i*slot+(slot-w)*(.12+rnd()*.76), y=4+rnd()*Math.max(0,H-8-w);
-          out.push(`<span class="ev-dd" style="left:${x|0}px;top:${y|0}px;--w:${w|0}px;--r:${((rnd()*36)-18).toFixed(1)}deg"><canvas data-dd="${pick[i%pick.length]}"></canvas></span>`); }
-        look=[]; }
-      else if(look.length===1) look[0]=Math.max(look[0],1);
-      look.forEach((f,i)=>{ const grow=f>=.4?.9+rnd()*.55:.85+rnd()*.5;   /* big and medium ones swing much more, upwards */
-        const w=Math.max(H<140?44:58,Math.min(base*f*grow,H-12,W-12)); let best=null, bestD=-1;
-        for(let k=0;k<60;k++){ const x=bleed&&i===0?W-w*(.62+rnd()*.15):rnd()*Math.max(1,W-w-6), y=bleed&&i===0?rnd()*Math.max(1,H-w):8+rnd()*Math.max(1,H-w-16);
-          const hit=boxes.some(q=>x<q.x+q.w+14&&x+w+14>q.x&&y<q.y+q.w+14&&y+w+14>q.y); if(hit) continue;
-          const dmin=boxes.length?Math.min(...boxes.map(q=>Math.hypot((x+w/2)-(q.x+q.w/2),(y+w/2)-(q.y+q.w/2)))):rnd()*100; if(dmin>bestD){ bestD=dmin; best={x,y,w}; } }
-        if(best){ boxes.push(best); out.push(`<span class="ev-dd" style="left:${best.x|0}px;top:${best.y|0}px;--w:${best.w|0}px;--r:${((rnd()*30)-15).toFixed(1)}deg"><canvas data-dd="${pick[i%pick.length]}"></canvas></span>`); } });
+      /* Dec 23 2026 (Noa picked "Pure chance" from the prototype "Doodle styles"): one big doodle first, then 3 to 8 more of any size dropped
+         anywhere they fit. Nobody spreads them out, so some end up close together and some alone, but they NEVER touch: each one is a circle
+         (DDR = its farthest pencil mark from the centre), so that holds at any tilt (up to 70° either way). Everything stays inside its space.
+         The date + the space's name decide it all: same for everyone, new at midnight Chile. */
+      let r=[...(d.dataset.ddfill+"|"+Math.floor((Date.now()-3*36e5)/864e5))].reduce((a,c)=>Math.imul(a^c.charCodeAt(0),16777619),2166136261);
+      const rnd=()=>{ r=r+0x6D2B79F5|0; let t=Math.imul(r^r>>>15,1|r); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }, rr=(a,b)=>a+rnd()*(b-a);
+      const pick=DOODLES.slice(); for(let i=pick.length-1;i;i--){ const j=rnd()*(i+1)|0; [pick[i],pick[j]]=[pick[j],pick[i]]; }
+      const m=Math.min(W,H), strip=W/H>2.6, B=[], gap=()=>rr(4,18);
+      const drop=(R,g)=>{ for(let k=0;k<90;k++){ if(k%30===29) R*=.8; const x=rr(R+3,W-R-3), y=rr(R+3,H-R-3); if(!B.some(b=>Math.hypot(b.x-x,b.y-y)<b.R+R+g)){ B.push({x,y,R}); return; } } };
+      drop(Math.min(m/2-3,250,m/2*rr(.68,.97)),0);
+      const n=Math.max(3,Math.min(8,Math.round(rr(2.6,5)+W*H/75000)));
+      for(let i=0;i<n;i++) drop(Math.max(12,m/2*(strip?1.15:1)*(rnd()<.35?rr(.34,.62):rr(.13,.32))),gap());
+      const out=B.map((b,i)=>{ const kd=pick[i%pick.length], [f,a]=DDR[kd], w=b.R/f; return `<span class="ev-dd" style="left:${(b.x-w/2).toFixed(1)}px;top:${(b.y-w*a/2).toFixed(1)}px;--w:${w.toFixed(1)}px;--r:${rr(-70,70).toFixed(1)}deg"><canvas data-dd="${kd}"></canvas></span>`; });
       d.innerHTML=out.join(""); d.querySelectorAll("canvas[data-dd]").forEach(ddDraw);
     }); }
   /* Dec 21 2026 (Noa: "more doodles, in more places"): on computers, the empty paper at the bottom of whatever page is open
