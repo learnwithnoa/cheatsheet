@@ -1,7 +1,7 @@
 # after ext patches: buddy.js cache version + What's new entry for the two new modules
 import sys, re
 p=sys.argv[1]; s=open(p,encoding="utf-8").read()
-s=re.sub(r'buddy\.js\?v=\d+','buddy.js?v=109',s)
+s=re.sub(r'buddy\.js\?v=\d+','buddy.js?v=110',s)
 a='const CHANGELOG=[\n'
 assert s.count(a)==1
 if '2026-1113-mods' not in s:
@@ -1076,7 +1076,9 @@ s=open(p,encoding="utf-8").read()
 if 'id:"2026-1223-mini"' not in s:
     s=s.replace(a,a+'''  {id:"2026-1223-mini", date:"December 23, 2026", title:"See who's here", items:[
     ["🐾","A mini Buddy park","Tap the number with the green dot (at the top on a computer, on Home on a phone) to see the study buddies of the people on Hibi. The big ones are here right now, the small ones studied earlier today. Hover over a buddy, or tap it, to see its name and whose it is.",""],
-    ["📓","Add a word","The <b>+ Word</b> button at the top is now a small notebook with a +. It does exactly the same thing.",""]
+    ["📓","Add a word","The <b>+ Word</b> button at the top is now a small notebook with a +. It does exactly the same thing.",""],
+    ["🎧","Tap to pause","In <b>Study music</b>, tap the music or sound that's playing to pause it. Tap it again to go on.",""],
+    ["✏️","More doodles","On a computer, more of the empty paper on every page now gets pencil doodles.",""]
   ]},
 ''',1)
     open(p,"w",encoding="utf-8").write(s)

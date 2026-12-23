@@ -67,7 +67,7 @@
      different sizes and angles. The picks and spots change every day (same for everyone that day), never on every render. */
   function doodles(){
     document.querySelectorAll(".ev-pair").forEach(p=>{ if(!p.querySelector(":scope>.ev-doodles")){ const d=document.createElement("div"); d.className="ev-doodles"; d.dataset.ddfill=p.id; d.setAttribute("aria-hidden","true"); p.append(d); } });
-    tail(); head(); log();
+    tail(); log(); blanks();   /* the corner right of each title used to have its own rule (head()); blanks() finds it now */
     /* Dec 21 2026 (Noa): doodles go in ANY empty space: a container with data-ddfill="<name>" gets filled (Today.log on Home, the Movie Night gap…) */
     document.querySelectorAll("[data-ddfill]").forEach(d=>{
       if(!d.offsetParent||d.clientHeight<64||d.clientWidth<120||(d.clientHeight<84&&d.clientWidth>d.clientHeight*1.9)){ if(d.childElementCount){ d.innerHTML=""; d.dataset.k=""; } return; }
@@ -118,19 +118,6 @@
     if(!t){ t=document.createElement("div"); t.id="ddTail"; t.className="dd-tail"; t.setAttribute("aria-hidden","true"); m.append(t); }
     t.hidden=false; t.dataset.ddfill="tail-"+v.id; t.dataset.bleed="0";
     Object.assign(t.style,{top:top+"px",left:(vr.left-mr.left)+"px",width:vr.width+"px",height:h+"px"}); }
-  /* ...and the empty corner to the right of each page's title and intro, when there's room (computers) */
-  function head(){ const m=document.querySelector("main"); if(!m) return; let t=document.getElementById("ddHead");
-    const off=()=>{ if(t){ t.hidden=true; t.innerHTML=""; t.dataset.k=""; } };
-    if(innerWidth<900||!matchMedia("(hover:hover)").matches||document.documentElement.classList.contains("cs-simple")) return off();
-    const v=[...document.querySelectorAll("main>section.view")].find(x=>!x.hidden&&x.offsetParent); if(!v) return off();
-    const h1=v.querySelector(":scope>h1"), le=v.querySelector(":scope>.lede"); if(!h1) return off();
-    const textRight=el=>{ const r=document.createRange(); r.selectNodeContents(el); return Math.max(0,...[...r.getClientRects()].map(q=>q.right)); };
-    const mr=m.getBoundingClientRect(), vr=v.getBoundingClientRect(), hr=h1.getBoundingClientRect();
-    const right=Math.max(textRight(h1),le?textRight(le):0), bottom=le?le.getBoundingClientRect().bottom:hr.bottom;
-    const w=vr.right-right-28, h=bottom-hr.top; if(w<150||h<80) return off();
-    if(!t){ t=document.createElement("div"); t.id="ddHead"; t.className="dd-tail"; t.setAttribute("aria-hidden","true"); m.append(t); }
-    t.hidden=false; t.dataset.ddfill="head-"+v.id; t.dataset.bleed="0";
-    Object.assign(t.style,{top:(hr.top-mr.top)+"px",left:(right-mr.left+28)+"px",width:w+"px",height:h+"px"}); }
   /* Home, under Today.log: ALL the empty paper from the last line down to the next card, left of the I'm stuck star and the Arrange button
      (Noa, Dec 21 2026: a short log left a big white gap, but only the thin part inside the log's own row was being measured) */
   function log(){ const m=document.querySelector("main"), rd=document.getElementById("rdHome"); if(!m) return; let t=document.getElementById("ddLog");
@@ -142,6 +129,36 @@
     if(h<84) return off();
     if(!t){ t=document.createElement("div"); t.id="ddLog"; t.className="dd-tail"; t.dataset.ddfill="log"; t.dataset.bleed="0"; t.setAttribute("aria-hidden","true"); m.append(t); }
     t.hidden=false; Object.assign(t.style,{top:(top-mr.top)+"px",left:(r.left-mr.left)+"px",width:r.width+"px",height:h+"px"}); }
+  /* Dec 23 2026 (Noa: "I see some white space on Hibi, let's see if you detect it"): the rules above only knew certain spots, so any other
+     blank paper was missed. This one looks at the page itself (computers): it lays a 20px grid over the open page, marks every square with text,
+     a card, a picture or a button on it, and gives the biggest blank rectangles that are left (at least 180 × 100, up to 4 a page) their doodles.
+     Only bare paper counts, never the inside of a card. It looks again when the page changes, not on every tick. */
+  let bkey="", bdirty=true, bobs=null;
+  function blanks(){ const m=document.querySelector("main"); if(!m) return; const mine=()=>[...m.querySelectorAll(":scope>.dd-blank")];
+    const off=()=>{ mine().forEach(x=>x.remove()); bkey=""; };
+    if(innerWidth<900||!matchMedia("(hover:hover)").matches||document.documentElement.classList.contains("cs-simple")) return off();
+    const v=[...document.querySelectorAll("main>section.view")].find(x=>!x.hidden&&x.offsetParent); if(!v||document.hidden) return v?0:off();
+    if(!bobs){ bobs=new MutationObserver(l=>{ if(l.some(x=>!(x.target.closest&&x.target.closest(".dd-tail,.ev-doodles,#parkArea")))) bdirty=true; }); bobs.observe(m,{childList:true,subtree:true,attributes:true,attributeFilter:["hidden","open","aria-expanded","aria-selected"]}); }
+    const mr=m.getBoundingClientRect(), vr=v.getBoundingClientRect(), key=v.id+Math.round(mr.height/8)+"x"+Math.round(vr.width/8); if(key===bkey&&!bdirty) return; bkey=key; bdirty=false;
+    const G=20, L=vr.left, T=mr.top+16, C=Math.floor(vr.width/G), N=Math.min(700,Math.floor((mr.height-36)/G)), g=Array.from({length:N},()=>new Uint8Array(C));
+    const mark=(q,p)=>{ for(let y=Math.max(0,Math.floor((q.top-p-T)/G));y<Math.min(N,Math.ceil((q.bottom+p-T)/G));y++) g[y].fill(1,Math.max(0,Math.floor((q.left-p-L)/G)),Math.max(0,Math.min(C,Math.ceil((q.right+p-L)/G)))); };
+    const rg=document.createRange(), clear="rgba(0, 0, 0, 0)";
+    (function walk(e){ for(const x of e.children){ if(x.hidden||x.classList.contains("dd-blank")) continue;
+        if(x.classList.contains("dd-tail")){ if(x.childElementCount) mark(x.getBoundingClientRect(),4); continue; }
+        const c=getComputedStyle(x); if(c.display==="none"||c.visibility==="hidden"||c.position==="fixed") continue;
+        const q=x.getBoundingClientRect(), box=c.backgroundColor!==clear||c.backgroundImage!=="none"||(parseFloat(c.borderLeftWidth)>0&&parseFloat(c.borderTopWidth)>0)||/^(CANVAS|IMG|svg|VIDEO|IFRAME|INPUT|TEXTAREA|SELECT|BUTTON)$/i.test(x.tagName);
+        if(box&&x!==v){ if(q.width&&q.height) mark(q,4); if(c.overflow!=="visible"||/^(svg|BUTTON|IFRAME)$/i.test(x.tagName)) continue; }
+        else if(parseFloat(c.borderTopWidth)>0||parseFloat(c.borderBottomWidth)>0){ if(parseFloat(c.borderTopWidth)>0) mark({left:q.left,right:q.right,top:q.top,bottom:q.top+1},0); if(parseFloat(c.borderBottomWidth)>0) mark({left:q.left,right:q.right,top:q.bottom-1,bottom:q.bottom},0); }
+        for(const n of x.childNodes) if(n.nodeType===3&&n.data.trim()){ rg.selectNodeContents(n); for(const z of rg.getClientRects()) mark(x.closest("h1")?{left:z.left,right:z.right+64,top:z.top,bottom:z.bottom}:z,4); }   /* titles have a pixel icon after them */
+        walk(x); } })(m);
+    const found=[]; for(let k=0;k<4;k++){ let best=null, bs=0; const h=new Array(C).fill(0);
+      for(let y=0;y<N;y++){ for(let x=0;x<C;x++) h[x]=g[y][x]?0:h[x]+1;
+        for(let x=0;x<C;x++){ let mn=30; for(let z=x;z<C;z++){ mn=Math.min(mn,h[z]); if(mn<5) break; const w=z-x+1; if(w<9) continue; const a=w*mn; if(a>bs){ bs=a; best=[x,y-mn+1,w,mn]; } } } }
+      if(!best) break; found.push(best); for(let i=best[1];i<best[1]+best[3];i++) g[i].fill(1,best[0],best[0]+best[2]); }
+    const old=mine(); found.sort((a,b)=>a[1]-b[1]||a[0]-b[0]).forEach((r,i)=>{ let t=old[i]; if(!t){ t=document.createElement("div"); t.className="dd-tail dd-blank"; t.dataset.bleed="0"; t.setAttribute("aria-hidden","true"); m.append(t); }
+      t.dataset.ddfill="blank"+i+"-"+v.id; const k=r.join()+v.id; if(t.__r!==k){ t.__r=k; t.dataset.k=""; }
+      Object.assign(t.style,{left:(L-mr.left+r[0]*G+6)+"px",top:(16+r[1]*G+6)+"px",width:(r[2]*G-12)+"px",height:(r[3]*G-12)+"px"}); });
+    old.slice(found.length).forEach(t=>t.remove()); }
   /* each doodle is drawn on a canvas so the mouse can really smudge it: moving over the lines drags the graphite
      in the direction of the movement and leaves the smear there (until the page reloads), like a hand on pencil */
   function ddDraw(cv){ const im=new Image(); im.decoding="async"; im.onload=()=>{ const w=parseFloat(getComputedStyle(cv.parentElement).getPropertyValue("--w"))||110, pr=Math.min(devicePixelRatio||1,2);

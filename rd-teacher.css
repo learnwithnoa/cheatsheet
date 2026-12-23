@@ -115,8 +115,14 @@ html.rd.emb body::after{display:none!important}
 /* Dec 5 2026 (Noa, sweep): the Club members table reads as normal text (only the headings and name buttons stay typewriter), names don't wrap, notes are easy to read */
 html.rd table.club-t{font-family:var(--body)!important;font-size:14px!important;text-transform:none!important;letter-spacing:0!important;border:0!important}
 html.rd table.club-t th{font-family:var(--mono)!important;font-size:11px!important;text-transform:uppercase!important;letter-spacing:.06em!important}
-html.rd table.club-t td:first-child{width:170px;max-width:170px}
-html.rd table.club-t .cl-nm{white-space:normal;text-align:left}
+@media (min-width:641px){html.rd table.club-t td:first-child{width:24%;max-width:none}html.rd table.club-t td:nth-child(2){width:32%}}
+@media (max-width:640px){html.rd table.club-t td{width:auto!important;max-width:none!important}html.rd table.club-t td:nth-child(2){align-items:flex-start}html.rd .club-t .cl-pay{min-width:0}}
+html.rd .cl-ed{margin-top:4px}
+html.rd .cl-ed summary{cursor:pointer;display:inline-block;list-style:none;font:500 12.5px var(--body);text-decoration:underline;color:var(--muted);padding:4px 0}
+html.rd .cl-ed summary::-webkit-details-marker{display:none}
+html.rd .cl-ed summary::after{content:none}
+html.rd .cl-ed input{margin-top:4px}
+html.rd.rd table.club-t td .cl-nm:not(#_a):not(#_b){white-space:normal;text-align:left;border:0!important;box-shadow:none!important;background:none!important;padding:0!important;font:800 14.5px/1.3 var(--body)!important;text-transform:none!important;letter-spacing:0!important;text-decoration:underline!important;text-decoration-color:var(--muted)!important;text-underline-offset:3px}
 html.rd table.club-t td .muted.small{font-family:var(--body)!important;text-transform:none!important;letter-spacing:0!important;font-size:12.5px!important;line-height:1.35}
 /* Dec 11 2026 (Noa): student page header — every button in the row under the name looks the same
    (links, the Email box and real buttons were three different styles), and the "Resources on their My coaching" box
@@ -187,12 +193,9 @@ html.rd:not(#_rd):not([data-rdt]),html.rd:not(#_rd)[data-rdt="light"]{--muted:#4
   html.rd .club-t td:nth-child(1){display:block;font-size:16px;padding:2px 0 6px!important;border-bottom:1px dashed var(--line)!important;margin-bottom:4px}
   html.rd .club-t td:nth-child(1)::before{content:none}
   html.rd .club-t td:nth-child(2)::before{content:"Hibi payment"}
-  html.rd .club-t td:nth-child(3)::before{content:"Plan"}
-  html.rd .club-t td:nth-child(4)::before{content:"Joined"}
-  html.rd .club-t td:nth-child(5)::before{content:"Skool ends"}
-  html.rd .club-t td:nth-child(6)::before{content:"Hibi price"}
-  html.rd .club-t td:nth-child(7)::before{content:"On Hibi"}
-  html.rd .club-t td:nth-child(8)::before{content:"Status"}
+  html.rd .club-t td:nth-child(3)::before{content:"Hibi price"}
+  html.rd .club-t td:nth-child(4)::before{content:"On Hibi"}
+  html.rd .club-t td:nth-child(5)::before{content:"Status"}
   html.rd .club-t :is(input,select){min-height:40px;width:100%;box-sizing:border-box}
 }
 @media (max-width:560px){html.rd .hubbar .hubtabs{display:flex!important;flex-wrap:wrap!important}html.rd .hubbar .hubtabs [role="tab"]{flex:1 1 auto;justify-content:center}}
