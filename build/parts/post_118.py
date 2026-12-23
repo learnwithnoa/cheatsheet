@@ -1017,7 +1017,7 @@ if 'id:"2026-1221-online"' not in s:
 s=open(p,encoding="utf-8").read()
 if 'id:"2026-1221-map"' not in s:
     s=s.replace(a,a+'''  {id:"2026-1221-map", date:"December 21, 2026", title:"A map of where we study from", items:[
-    ["🗺️","Members map","Under the <b>Buddy park</b> there's now a map of where everyone on Hibi studies from. It opens close up on the part of the world where most of us are, with the cities; people further away show as buttons under it, and you can switch to Chile up close or the whole world. Tap a square to see who's there. Green squares have someone studying right now.","park"],
+    ["🗺️","Members map","Under the <b>Buddy park</b> there's now a map of where everyone on Hibi studies from. It opens on the whole world, by country; switch to our part of the world or Chile up close to see the cities. Tap a square to see who's there. Green squares have someone studying right now.","park"],
     ["📍","Your spot","The first time you open the park, Hibi asks where you study from: say yes to the city it has for you, pick another one, or hide yourself. You can change it anytime right under the map. Only the city shows, never an address.","park"]
   ]},
 ''',1)

@@ -1,13 +1,13 @@
 /* Who's studying right now (Noa, Dec 21 2026): a small sign that other people are on Hibi at the same time.
-   - While a member has Hibi open, visible and in use (clicked, typed, scrolled or moved the mouse in the last 5 minutes),
+   - While a member has Hibi open, visible and in use (clicked, typed, scrolled or moved the mouse in the last 2 minutes),
      their device writes presence/{uid} = {t: now, w: what they're doing} every 2 minutes. Never Noa, View as, guests or previews.
-   - Every open Hibi reads who checked in during the last 5 minutes (one small query every 2 minutes while visible).
+   - Every open Hibi reads who checked in during the last 15 minutes (Noa, Dec 23 2026; was 5) (one small query every 2 minutes while visible).
    - Computers: a "● 7 on Hibi" pill in the top bar (tap = what people are doing + a link to the Buddy park).
      Phones: "● 5 studying now" in the Home header, next to the city and weather.
      Everywhere: buddies of people online glow in the Buddy park.
    Hidden when nobody else is here. */
 (function(){
-  const NOA="J8D2tjQmBaaA2QN730tSfSrjfm73", BEAT=120000, WIN=300000, IDLE=300000;
+  const NOA="J8D2tjQmBaaA2QN730tSfSrjfm73", BEAT=120000, WIN=900000, IDLE=120000;
   const F=()=>window.__csFire, me=()=>F()&&F().uid&&F().uid();
   const S=v=>({stringValue:String(v)}), I=v=>({integerValue:String(Math.round(v))});
   async function api(method,path,body){ const f=F(); if(!f||!f.token) return null; const tok=await f.token(); if(!tok) return null;

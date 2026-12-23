@@ -1681,13 +1681,13 @@ document.addEventListener("click",e=>{ const a=e.target.closest("a.brand"); if(!
   <div class="note-actions"><button class="pill-btn pill-green" type="submit">Save word</button><span class="count kbd-hint">Enter saves · Esc closes</span></div>
 </form>
 
-<script src="js/h-de53b8434226.js"></script>
+<script src="js/h-5654d65082d6.js"></script>
 <script>
 /* ---- a newer Hibi is online ----
    Dec 13 2026 (Noa): fewer interruptions. Normal updates never show a bar: Hibi refreshes quietly when the person comes back
    to it after 60+ minutes away and isn't busy (typing, mid-exercise), or simply the next time they open it.
    The "Hibi just got an update" bar only shows for a must-have fix: version.json "must" (from build/MUST_UPDATE) newer than this page. */
-(function(){ const BUILD="20261223005311"; let hiddenAt=0, shown=false;
+(function(){ const BUILD="20261223010335"; let hiddenAt=0, shown=false;
   const busy=()=>!!(window.__csBusy&&window.__csBusy());
   async function latest(){ try{ const r=await fetch("version.json?t="+Date.now(),{cache:"no-store"}); if(!r.ok) return null; return await r.json(); }catch(e){ return null; } }
   function offer(){ if(shown) return; shown=true; const b=document.createElement("div"); b.className="cs-upd"; b.setAttribute("role","status");
@@ -2292,7 +2292,7 @@ document.addEventListener("click",e=>{ const b=e.target.closest("[data-ppet]"); 
   setTimeout(go,800); window.addEventListener("hashchange",()=>setTimeout(back,80));
   const t=document.getElementById("psTitle"); if(t) try{ new MutationObserver(back).observe(t,{childList:true,subtree:true,characterData:true}); }catch(e){}
 })();
-</script><script src="js/h-381aa7ba4589.js"></script><script src="js/h-2a7daf7d4556.js"></script><script src="js/h-4155da558d93.js"></script><script src="js/h-ab37fdc54d72.js"></script><script src="js/h-ad1e954c804c.js"></script><script src="js/h-951227a73f11.js"></script>
+</script><script src="js/h-381aa7ba4589.js"></script><script src="js/h-2a7daf7d4556.js"></script><script src="js/h-4155da558d93.js"></script><script src="js/h-ab37fdc54d72.js"></script><script src="js/h-ba006b07d7e1.js"></script><script src="js/h-99bacb7c5ab8.js"></script>
 <script type="module" src="m-d93df848fd39.js"></script>
 <script>
 /* live board: which cards get "+ My notebook" */

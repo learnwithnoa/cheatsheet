@@ -1,7 +1,7 @@
 /* Members map (Noa, Dec 21 2026: "everyone on Hibi"): a dotted world map under the Buddy park showing where members study from.
    - Each member's park doc carries loc {n city, cc country, la, lo}: the city they chose on this card (ncs-mapme), or their device's time zone city.
      City or country only, never an address. "Hide me" (ncs-mapme {off:1}) takes them off the map.
-   - Opens on "Our part of the world": a close-up (1° dots, map.json w1) fitted around where most members are, by city; members far away show as chips
+   - Opens on "Whole world" (Noa, Dec 23 2026). "Our part of the world": a close-up (1° dots, map.json w1) fitted around where most members are, by city; members far away show as chips
      under it. "Chile up close" = cities on the 0.4° grid, "Whole world" = by country. Anyone studying right now (075 presence) pulses green.
    - Members without a place yet (they haven't opened Hibi since the map came out) are counted under the map; their place fills in on their next visit.
    - Noa can set a member's city in Hibi members (roles/{uid}.loc, everyone signed in can read roles). Order: the member's own pick (loc.src "me") >
@@ -34,7 +34,7 @@
 
   const SAMPLE=[["Sam","Santiago","CL",-33.45,-70.67,1],["Alex","Santiago","CL",-33.45,-70.67,0],["Robin","Santiago","CL",-33.45,-70.67,0],["Vale","Valparaíso","CL",-33.05,-71.62,1],["Fer","Concepción","CL",-36.82,-73.05,0],["Dani","Antofagasta","CL",-23.65,-70.4,0],["Julián","Buenos Aires","AR",-34.6,-58.38,0],["Caro","Bogotá","CO",4.71,-74.07,0],["Gio","Madrid","ES",40.42,-3.7,0],["Nico","Berlin","DE",52.52,13.4,1],["Pau","Mexico City","MX",19.43,-99.13,0],["Mar","Lima","PE",-12.05,-77.04,0]]
     .map((x,i)=>({uid:"s"+i,first:x[0]+" (sample)",loc:{n:x[1],cc:x[2],la:x[3],lo:x[4]},on:!!x[5]}));
-  let mode="region", sel=null, editing=false, found=null;
+  let mode="world", sel=null, editing=false, found=null;
   const onlineIds=()=>{ try{ return new Set((window.__csOnline?window.__csOnline.list():[]).map(x=>x.uid)); }catch(e){ return new Set(); } };
   const myUid=()=>{ try{ return window.__csPark&&window.__csPark.uid(); }catch(e){ return ""; } };
   const atMs=x=>x.at&&typeof x.at.toMillis==="function"?x.at.toMillis():(typeof x.at==="number"?x.at:0);
@@ -121,8 +121,8 @@
       :me&&me.off?`<p class="mm-me">🙈 You're hidden from the map. <button type="button" class="mm-btn" data-mmshow>Show me</button></p>`
       :`<p class="mm-me"><span>📍 You're on the map in <b>${meL?(meL.c?esc(country(meL.cc))+"</b> <small>(no city yet)</small><b>":esc(meL.n)+", "+esc(country(meL.cc))):"your city"}</b>${me&&me.n?".":byNoa?" <small>(Noa added it).</small>":" <small>(from your time zone).</small>"}</span> <span class="mm-acts"><button type="button" class="mm-btn" data-mmedit>${me&&me.n?"Change city":"Not right? Pick your city"}</button><button type="button" class="mm-btn" data-mmhide>Hide me</button></span></p>`;
     const hasCl=ps.some(q=>q.loc.cc==="CL"), wait=waiting();
-    const tabs=[["region","📍 Our part of the world"],...(hasCl?[["chile","🔍 Chile up close"]]:[]),["world","🌎 Whole world"]];
-    const FIG={region:"Fig. 01 · Our part of the world",chile:"Fig. 02 · Chile up close",world:"Fig. 03 · The whole world"};
+    const tabs=[["world","🌎 Whole world"],["region","📍 Our part of the world"],...(hasCl?[["chile","🔍 Chile up close"]]:[])];   /* far away → close up (Noa, Dec 23 2026) */
+    const FIG={world:"Fig. 01 · The whole world",region:"Fig. 02 · Our part of the world",chile:"Fig. 03 · Chile up close"};
     const chips=far.length?`<p class="mm-far"><span>${far.some(q=>!q.cty)?"Also on Hibi, further away:":"Also on Hibi:"}</span>${far.map(q=>`<button type="button" class="mm-chip${q.id===sel?" sel":""}" data-mm="${esc(q.id)}">${esc(q.name)} ${q.n}${q.o?' <i class="mm-dot"></i>':""}</button>`).join("")}</p>`:"";
     c.innerHTML=`<div class="mm-head"><h2 id="mmH">🗺️ Where Hibi studies from</h2><p class="mm-lede">Everyone on Hibi, by ${zoomed?"city":"country"}. Tap a square to see who's there${on?"; the green ones have someone studying right now":""}.</p>
       <div class="mm-bar" role="group" aria-label="Map view">${tabs.map(([k,t])=>`<button type="button" class="mm-btn" data-mmview="${k}" aria-pressed="${mode===k}">${t}</button>`).join("")}</div></div>
