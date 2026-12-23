@@ -6,7 +6,7 @@
   const vis=el=>{ if(!el) return false; const r=el.getBoundingClientRect(); return r.width>4&&r.height>4&&getComputedStyle(el).visibility!=="hidden"; };
   const pick=sels=>{ for(const s of sels){ const el=[...document.querySelectorAll(s)].find(vis); if(el) return el; } return null; };
   const STEPS=[
-    {t:["#hdrWord"],k:"My notebook",h:"This is <b>+ Word</b>",p:"Heard a new word in class? Tap here and type it. Just the word is enough: Hibi adds the meaning, how to say it and an example.",tip:"Or double-click any word on Hibi (press and hold on a phone)."},
+    {t:["#hdrWord"],k:"My notebook",h:"This is <b>Add a word</b>",p:"Heard a new word in class? Tap here and type it. Just the word is enough: Hibi adds the meaning, how to say it and an example.",tip:"Or double-click any word on Hibi (press and hold on a phone)."},
     {t:['nav.side .navbtn[data-go="words"]','nav.side .navbtn[data-go="notebook"]'],k:"My notebook",h:"Your <b>notebook</b>",p:"Every word you save lives here, with flashcards that bring back the ones you miss. Class notes and weekly summaries too."},
     {t:['nav.side .navbtn[data-go="quiz"]'],k:"Practice",h:"Time to <b>practice</b>",p:"Grammar step by step, word packs, pronunciation and job interviews. Short rounds count, and your buddy gets treats."},
     {id:"coaching",t:['nav.side .navbtn[data-go="coaching"]'],k:"Your classes",h:"<b>My coaching</b>",p:"Your private classes with Noa: next class, recaps with exercises, guides and progress reports."},

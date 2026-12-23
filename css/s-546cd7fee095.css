@@ -4679,8 +4679,11 @@ html.rd .lp.lp-dark .lp-lede{color:#D6D4CB}
 html.rd:has(#authGate.ag-lp:not([hidden])),html.rd.cs-out-guess{scrollbar-gutter:auto;overflow:hidden}
 /* top bar (Noa, Dec 3 2026): every square button is exactly the same size and sits on the same line */
 html.rd.rd .top :is(#searchToggle,#hdrWord,#musicBtn,#themeBtn,#clBell,#tmBtn,#csBtn,#dmTopBtn,#rdBtn,#vaHdr,#tNotif .tn-bell),html.rd.rd.cs-signed .top #authBtn{box-sizing:border-box!important;width:var(--tbs,38px)!important;height:var(--tbs,38px)!important;min-width:0!important;min-height:0!important;flex:none!important;margin-top:0!important;margin-bottom:0!important;align-self:center!important;vertical-align:middle}
-html.rd.rd .top #hdrWord:not(.rd-ico){width:auto!important;padding:0 12px!important}
-@media (max-width:900px){html.rd.rd .top{--tbs:34px}html.rd.rd .top #hdrWord:not(.rd-ico){width:var(--tbs)!important;padding:0!important;display:inline-flex!important;justify-content:center!important;align-items:center!important}html.rd.rd .top #hdrWord .theme-txt{display:none!important}}
+/* add a word (Noa, Dec 23 2026, option C): a notebook with a small + in the corner, same size as the other buttons */
+html.rd.rd .top #hdrWord:not(.rd-ico){padding:0!important;display:inline-flex!important;justify-content:center!important;align-items:center!important}
+html.rd.rd .top #hdrWord .hw-nb{display:block;width:21px;height:21px}
+html.rd.rd .top #hdrWord .hw-plus{position:absolute;right:-1px;bottom:-1px;width:14px;height:14px;background:var(--pop);color:var(--pop-ink);font:700 13px/13px var(--mono);text-align:center}
+@media (max-width:900px){html.rd.rd .top{--tbs:34px}}
 html.rd.rd .top #authBtn :is(img,.av,svg){max-width:100%;max-height:100%}
 
 /* ===== left menu: full / icons only / hidden (computers only; 066-nav-mode.js; Noa, Dec 4 2026) ===== */
@@ -5435,18 +5438,42 @@ html.rd[data-rdt="night"]:not(.cs-simple):not(.tb-mode) main:not(.lp-main)::befo
 .on-dot{display:inline-block;width:8px;height:8px;background:#2FA84F;box-shadow:0 0 0 3px rgba(47,168,79,.22);flex:none;animation:onPulse 2.4s ease-in-out infinite}
 @keyframes onPulse{0%,100%{box-shadow:0 0 0 2px rgba(47,168,79,.28)}50%{box-shadow:0 0 0 5px rgba(47,168,79,.08)}}
 @media (prefers-reduced-motion:reduce){.on-dot{animation:none}}
-html.rd .on-pill{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 12px;margin-right:2px;border:1px dashed var(--rule);background:var(--surface);color:var(--ink);font:700 12px var(--mono);text-transform:uppercase;letter-spacing:.03em;white-space:nowrap}
+html.rd .on-pill{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 11px;margin-right:2px;border:1px dashed var(--rule);background:var(--surface);color:var(--ink);font:700 12px var(--mono);text-transform:uppercase;letter-spacing:.03em;white-space:nowrap}
 html.rd .on-pill:hover,html.rd .on-pill[aria-expanded="true"]{background:var(--pop);color:var(--pop-ink);border-style:solid}
 html.rd .on-pill:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
-html.rd .on-pop{position:absolute;right:0;top:calc(100% + 10px);width:270px;z-index:60;background:var(--surface);color:var(--ink);border:1px solid var(--rule);box-shadow:5px 5px 0 var(--rule);padding:14px 16px;text-align:left}
+html.rd .on-pop{position:absolute;right:0;top:calc(100% + 10px);width:320px;box-sizing:border-box;z-index:60;background:var(--surface);color:var(--ink);border:1px solid var(--rule);box-shadow:5px 5px 0 var(--rule);padding:14px;text-align:left}
 html.rd .on-pop .on-k{display:flex;align-items:center;gap:8px;margin:0 0 6px;font:700 11px var(--mono);text-transform:uppercase;letter-spacing:.05em}
 html.rd .on-pop .on-t{margin:0 0 8px;font:500 15px/1.35 var(--body)}
-html.rd .on-pop .on-l{list-style:none;margin:0 0 12px;padding:0;font:400 14px/1.5 var(--body)}
+html.rd .on-pop .on-l{list-style:none;margin:-4px 0 10px;padding:0;font:400 14px/1.4 var(--body);display:flex;flex-wrap:wrap;gap:2px 12px}
+html.rd .on-pop .on-l[hidden]{display:none}
+html.rd .on-pop.on-ph{position:absolute;left:16px;right:16px;margin:0 auto;width:auto;max-width:360px}
+/* the mini park (Noa, Dec 23 2026, option A): online = big on the hill, earlier today = small in the meadow */
+.on-sc{position:relative;height:206px;margin:0 0 10px;border:1px solid var(--rule);background:radial-gradient(ellipse 62% 46% at 50% 68%,#b9dd8a 0 98%,transparent),linear-gradient(#bfe6ff 0 38%,#9bd88a 38%)}
+.on-sc.nt{background:radial-gradient(ellipse 62% 46% at 50% 68%,#3e6b3a 0 98%,transparent),linear-gradient(#151f42 0 38%,#2e5230 38%)}
+.on-e{position:absolute;font-size:18px;line-height:1;pointer-events:none}
+.on-r{position:absolute;left:4px;right:4px;display:flex;justify-content:center;align-items:flex-end}
+.on-now{top:28px}.on-day{bottom:8px}
+html.rd .on-sc .on-b{all:unset;position:relative;cursor:pointer;flex:none;display:block}
+html.rd .on-sc .on-b svg{display:block;width:62px;height:68px;image-rendering:pixelated;animation:onBob 1.8s steps(1) infinite}
+html.rd .on-now .on-b svg{filter:drop-shadow(0 0 5px rgba(47,168,79,.95))}
+html.rd .on-sc.nt .on-now .on-b svg{filter:drop-shadow(0 0 5px rgba(110,235,140,.9))}
+html.rd .on-now.s4 .on-b svg{width:54px;height:59px}
+html.rd .on-day .on-b svg{width:36px;height:40px}
+.on-b:nth-child(3n) svg{animation-delay:.6s!important}.on-b:nth-child(3n+1) svg{animation-delay:1.1s!important}
+html.rd .on-sc .on-b:is(:hover,:focus-visible) svg{animation:onHop .45s steps(2) 2}
+html.rd .on-sc .on-b:focus-visible{outline:2px solid #1a1a1a}html.rd .on-sc.nt .on-b:focus-visible{outline-color:#fff}
+@keyframes onBob{50%{translate:0 -2px}}@keyframes onHop{50%{translate:0 -7px}}
+@media (prefers-reduced-motion:reduce){html.rd .on-sc .on-b svg{animation:none!important}}
+.on-m{font:700 13px var(--mono);padding:0 3px 8px;color:#1f2a1c}.on-sc.nt .on-m{color:#f3f1ea}
+.on-tip{position:absolute;z-index:9;pointer-events:none;background:var(--surface);color:var(--ink);border:1px solid var(--rule);box-shadow:2px 2px 0 var(--rule);padding:4px 9px;font:500 14px/1.3 var(--body);white-space:nowrap;max-width:300px;overflow:hidden;text-overflow:ellipsis}
+.on-tip small{display:block;font:400 12px var(--mono)}
 html.rd .on-pop .on-l b{font-family:var(--mono)}
 html.rd .on-pop .on-go{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%;text-align:center;padding:9px 10px;border:1px solid var(--rule);font:700 12px var(--mono);text-transform:uppercase}
 html.rd .on-pop .on-go:hover{background:var(--pop);color:var(--pop-ink)}
 @media (max-width:900px){.on-wrap{display:none!important}}
-html.rd #rdHome .rdh-on{display:inline-flex;align-items:center;gap:6px}
+html.rd #rdHome .rdh-on{all:unset;cursor:pointer;position:relative;display:inline-flex;align-items:center;gap:6px;border-bottom:1px dashed currentColor}
+html.rd #rdHome .rdh-on::before{content:"";position:absolute;inset:-14px -8px}
+html.rd #rdHome .rdh-on:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 @media (min-width:901px){html.rd #rdHome .rdh-on{display:none}}
 .park-b.pk-on svg{filter:drop-shadow(0 3px 0 rgba(0,0,0,.15)) drop-shadow(0 0 7px rgba(47,168,79,.9))}
 .park-b.pk-on .po::before{content:"";display:inline-block;width:7px;height:7px;background:#2FA84F;margin-right:5px;vertical-align:1px}

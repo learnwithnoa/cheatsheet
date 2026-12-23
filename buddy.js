@@ -1687,6 +1687,19 @@ html.cs-calm .bd-z{animation:none;opacity:.8}
   document.addEventListener("change", e => { const t = e.target.closest("[data-pscene]"); if (!t) return; const v = t.value; try { localStorage.setItem("ncs-park-scene", JSON.stringify(v)); window.__csOnSet && window.__csOnSet("ncs-park-scene"); } catch (er) {}
     const w = $("parkWorld"); if (w) { w.className = "park-world sc-" + v; w.querySelectorAll(".park-deco").forEach(x => x.remove()); w.insertAdjacentHTML("afterbegin", decoFor(v)); } });
   function palFor(x) { const d = SP[x.a]; return Object.assign({}, d.p, (d.colors[x.c | 0] || d.colors[0])[1]); }
+  const inPark = r => { r = r || {}; if (r.park === "show") return true; if (r.park === "hide" || r.hidden) return false; return r.club === true || (!r.hibiOnly && (r.private === true || !!r.hub)); };
+  /* Dec 23 2026 (Noa): the small park in the "who's here" pop-up (075-presence.js). Given uids, returns the buddies that may be shown (same rule as the park itself),
+     in the same order; me = also this person's own buddy. The park list is asked for at most every 5 minutes. */
+  let miniL = null, miniAt = 0;
+  async function miniPark(ids, me) {
+    const P = window.__csPark; if (!P || !P.signedIn()) return null;
+    if (!miniL || Date.now() - miniAt > 3e5) { miniL = await P.list(); miniAt = Date.now(); }
+    const by = {}, one = x => ({ uid: x.uid || "", me: !!x.me, n: (x.n && String(x.n).trim()) || SP[x.a].name, first: x.first || "", svg: petSVG({ a: x.a, pal: palFor(x), wear: { head: x.head, face: x.face, neck: x.neck }, plain: true, seas: x.seas !== false }) });
+    miniL.forEach(x => { if (!x.me && x.on && SP[x.a] && inPark(x.role)) by[x.uid] = x; });
+    const out = ids.filter(u => by[u]).map(u => one(by[u]));
+    if (me && S.on === true && S.a && SP[S.a]) out.unshift(one({ me: true, a: S.a, c: S.c | 0, n: S.n, head: S.head, face: S.face, neck: S.neck, seas: S.seas }));
+    return out;
+  }
   async function renderPark() {
     const el = $("parkArea"), v = $("v-park"); if (!el || !v || v.hidden || parkBusy) return;
     const msg = h => { el.innerHTML = decoFor(sceneNow()) + `<div class="park-msg"><div>${h}</div></div>`; };
@@ -1709,7 +1722,6 @@ html.cs-calm .bd-z{animation:none;opacity:.8}
     const AWAY = 30 * 864e5, atMs = x => x.at && typeof x.at.toMillis === "function" ? x.at.toMillis() : (typeof x.at === "number" ? x.at : 0);
     /* Nov 27 2026 (Noa): only active people's buddies roam the park: club members and active private students. Past students, Hibi-only people and people who left the club
        rest at home (they're back as soon as they rejoin). Noa's own switch per person in Hibi members: role.park "show" (always) / "hide" (never). */
-    const inPark = r => { r = r || {}; if (r.park === "show") return true; if (r.park === "hide" || r.hidden) return false; return r.club === true || (!r.hibiOnly && (r.private === true || !!r.hub)); };
     list = list.filter(x => !x.me && x.on && SP[x.a] && (guest || inPark(x.role)) && (guest || !atMs(x) || Date.now() - atMs(x) < AWAY));
     if (S.on === true && S.a) list.push({ me: true, words: counts().words, a: S.a, c: S.c | 0, n: S.n, head: S.head, face: S.face, neck: S.neck, seas: S.seas !== false, lvl: level(), role: mine ? mine.role : {}, first: "" });
     if (!list.length) { msg(`The park is empty right now. <b>Adopt a buddy</b> to be the first one here! 🥚<br><button class="bd-b go" type="button" data-park="adopt" style="margin-top:10px">Adopt a buddy</button>`); return; }
@@ -2218,6 +2230,6 @@ html.cs-calm .bd-z{animation:none;opacity:.8}
   /* Nov 19 2026: a member's buddy, in words (club profile hover card) */
   const infoOf = bd => { if (!bd || !bd.a || !SP[bd.a]) return null; const it = id => { const i = id && ITEMS.find(x => x.id === id); return i ? `${i.ico} ${i.name}` : ""; };
     return { species: SP[bd.a].species || "", wearing: [bd.head, bd.face, bd.neck].map(it).filter(Boolean), lvl: bd.lvl | 0 || 1, words: bd.words | 0, dw: bd.dw | 0, shiny: !!bd.shiny }; };
-  window.csBuddy = { get state() { return S; }, info: infoOf, love() { if (S.on !== true) return; addFP(1); if (!root.hidden) { wake(); hop(); fx(["✨", "💛", "✨"]); say("Aww ✨ +1 friendship", "", 2400); } }, addFP, level, season, SEASONS, level, idle: () => { lastIdle = 0; lastAct = 0; idleTick(); }, IDLE, open: openModal, feed, pet: petIt, say: (h, acts, ms) => { if (S.on === true && !root.hidden) say(h, acts || "", ms || 8000); }, portrait: () => petSVG({ a: animal(), pal: palIdx(animal(), S.c | 0), wear: { head: S.head, face: S.face, neck: S.neck }, plain: true }), scene: () => stageSVG({ plain: true }).replace(/var\(--bd-sky\)/g, "#BFE3FF").replace(/var\(--bd-grass2\)/g, "#8CD47E").replace(/var\(--bd-grass\)/g, "#6CC06A"), name: () => nameOf(), items: ITEMS, counts, svg: petSVG, face: x => faceOf(x || S), of: x => (x && SP[x.a] ? petSVG({ a: x.a, pal: palFor(x), wear: { head: x.head, face: x.face, neck: x.neck }, plain: true }) : ""),
+  window.csBuddy = { mini: miniPark, get state() { return S; }, info: infoOf, love() { if (S.on !== true) return; addFP(1); if (!root.hidden) { wake(); hop(); fx(["✨", "💛", "✨"]); say("Aww ✨ +1 friendship", "", 2400); } }, addFP, level, season, SEASONS, level, idle: () => { lastIdle = 0; lastAct = 0; idleTick(); }, IDLE, open: openModal, feed, pet: petIt, say: (h, acts, ms) => { if (S.on === true && !root.hidden) say(h, acts || "", ms || 8000); }, portrait: () => petSVG({ a: animal(), pal: palIdx(animal(), S.c | 0), wear: { head: S.head, face: S.face, neck: S.neck }, plain: true }), scene: () => stageSVG({ plain: true }).replace(/var\(--bd-sky\)/g, "#BFE3FF").replace(/var\(--bd-grass2\)/g, "#8CD47E").replace(/var\(--bd-grass\)/g, "#6CC06A"), name: () => nameOf(), items: ITEMS, counts, svg: petSVG, face: x => faceOf(x || S), of: x => (x && SP[x.a] ? petSVG({ a: x.a, pal: palFor(x), wear: { head: x.head, face: x.face, neck: x.neck }, plain: true }) : ""),
     treat(n, why) { if (S.on !== true) return false; S.t = Math.min(MAXT + 15, (S.t | 0) + (n | 0)); save(); if (!root.hidden) { wake(); hop(); fx(["🍪", "✨", "🍪"]); } say(`${why ? why + " " : ""}+${n | 0} 🍪`, "", 5000); return true; }, reload() { S = load(); visible(); } };
 })();

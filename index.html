@@ -96,7 +96,7 @@ window.csScrollTop=function(el){ if(!el) return; var cs=getComputedStyle(documen
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap">
-<link rel="stylesheet" href="css/s-fb50220049a6.css">
+<link rel="stylesheet" href="css/s-546cd7fee095.css">
 
 <header class="top">
   <div class="top-in">
@@ -113,7 +113,7 @@ window.csScrollTop=function(el){ if(!el) return; var cs=getComputedStyle(documen
     <a class="theme-btn t-ico" id="navTeacher" href="members.html" title="Hibi members" aria-label="Hibi members" hidden>👥</a>
     <button class="theme-btn t-ico" id="rdBtn" type="button" title="Redesign switch (only you see this)" aria-label="Redesign switch, only you see this" aria-haspopup="dialog" hidden>🧪</button>
     <a class="theme-btn t-ico" id="navHub" href="private-students.html" title="Private students" aria-label="Private students" hidden>🎓</a>
-    <button class="theme-btn" id="hdrWord" type="button" title="Add a word to My notebook" aria-label="Add a word" aria-haspopup="dialog" aria-controls="qa"><span aria-hidden="true" style="font-size:17px;line-height:1">＋</span><span class="theme-txt">Word</span></button>
+    <button class="theme-btn" id="hdrWord" type="button" title="Add a word to My notebook" aria-label="Add a word" aria-haspopup="dialog" aria-controls="qa"><svg class="hw-nb" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M6 3h13v18H6zM3 7h5M3 12h5M3 17h5"/></svg><span class="hw-plus" aria-hidden="true">+</span></button>
     <div class="music-wrap">
       <button class="theme-btn music-btn" id="musicBtn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="musicPanel"><span class="mu-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4.5" height="6.5" rx="1.6"/><rect x="16.5" y="14" width="4.5" height="6.5" rx="1.6"/></svg></span><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="sr-only">Study music</span></button>
       <div class="music-panel card" id="musicPanel" role="dialog" aria-label="Study music" hidden>
@@ -1550,7 +1550,7 @@ document.addEventListener("click",e=>{ const a=e.target.closest("a.brand"); if(!
 </section>
 
 <footer><div class="foot-row"><button class="foot-link" type="button" data-welcome>How this page works</button><button class="foot-link" type="button" id="kdLink" hidden>💌 Messages from Noa</button><button class="foot-link" type="button" data-install>📲 Install the app</button><button class="foot-link" type="button" id="restoreTips">Show all hidden tips again</button><button class="foot-link" type="button" data-go="feedback">Something missing or broken? Tell Noa</button><button class="foot-link" type="button" data-snow="en" hidden aria-pressed="false">❄ Snow</button></div><div>Hibi · by Learn with Noa</div><div class="foot-v"><button type="button" class="foot-ver" data-go="changelog" title="What's new in this version" aria-label="What's new (version 3.3)">v3.3</button></div></footer>
-<script>/* buddy.js: after the page has loaded (Dec 16 2026) + Nunito only when a club live board opens */(function(){ function add(){ if(document.getElementById("bdJs")) return; var x=document.createElement("script"); x.id="bdJs"; x.src="buddy.js?v=108"; document.body.appendChild(x); } function later(){ (window.requestIdleCallback||function(f){ setTimeout(f,300); })(add,{timeout:1500}); } if(document.readyState==="complete") later(); else window.addEventListener("load",later); var nu=0; try{ new MutationObserver(function(ms){ if(nu) return; if(document.querySelector(".lb-ov")){ nu=1; var l=document.createElement("link"); l.rel="stylesheet"; l.href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap"; document.head.appendChild(l); } }).observe(document.body,{childList:true}); }catch(e){} })();</script>
+<script>/* buddy.js: after the page has loaded (Dec 16 2026) + Nunito only when a club live board opens */(function(){ function add(){ if(document.getElementById("bdJs")) return; var x=document.createElement("script"); x.id="bdJs"; x.src="buddy.js?v=109"; document.body.appendChild(x); } function later(){ (window.requestIdleCallback||function(f){ setTimeout(f,300); })(add,{timeout:1500}); } if(document.readyState==="complete") later(); else window.addEventListener("load",later); var nu=0; try{ new MutationObserver(function(ms){ if(nu) return; if(document.querySelector(".lb-ov")){ nu=1; var l=document.createElement("link"); l.rel="stylesheet"; l.href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap"; document.head.appendChild(l); } }).observe(document.body,{childList:true}); }catch(e){} })();</script>
   </main>
 </div>
 <button class="back-link" id="backLink" type="button" hidden><span aria-hidden="true">←</span> <span id="backTxt">Back</span></button>
@@ -1608,7 +1608,7 @@ document.addEventListener("click",e=>{ const a=e.target.closest("a.brand"); if(!
     <h2><em>My notebook</em> 💛</h2>
     <p class="wl-lede">The heart of Hibi: the words that matter to <i>you</i>.</p>
     <div class="wl-cards">
-      <div class="wl-card"><span class="wl-ico" aria-hidden="true">+</span><b>Save a word</b><span>Tap <b>+ Word</b> on any page. Just the word is enough.</span></div>
+      <div class="wl-card"><span class="wl-ico" aria-hidden="true">+</span><b>Save a word</b><span>Tap the <b>notebook with a +</b> at the top of any page. Just the word is enough.</span></div>
       <div class="wl-card"><span class="wl-ico" aria-hidden="true">🔎</span><b>Double-click</b><span>Any word on Hibi (press and hold on a phone) to see it and save it.</span></div>
       <div class="wl-card"><span class="wl-ico" aria-hidden="true">✏️</span><b>Class notes</b><span>Write in class; Hibi finds the new words.</span></div>
       <div class="wl-card"><span class="wl-ico" aria-hidden="true">🔀</span><b>Other uses</b><span>Words with more than one use get little pills on top of their card. Each use is already part of your word.</span></div>
@@ -1681,13 +1681,13 @@ document.addEventListener("click",e=>{ const a=e.target.closest("a.brand"); if(!
   <div class="note-actions"><button class="pill-btn pill-green" type="submit">Save word</button><span class="count kbd-hint">Enter saves · Esc closes</span></div>
 </form>
 
-<script src="js/h-5654d65082d6.js"></script>
+<script src="js/h-cc0ec9a4b13d.js"></script>
 <script>
 /* ---- a newer Hibi is online ----
    Dec 13 2026 (Noa): fewer interruptions. Normal updates never show a bar: Hibi refreshes quietly when the person comes back
    to it after 60+ minutes away and isn't busy (typing, mid-exercise), or simply the next time they open it.
    The "Hibi just got an update" bar only shows for a must-have fix: version.json "must" (from build/MUST_UPDATE) newer than this page. */
-(function(){ const BUILD="20261223011531"; let hiddenAt=0, shown=false;
+(function(){ const BUILD="20261223013231"; let hiddenAt=0, shown=false;
   const busy=()=>!!(window.__csBusy&&window.__csBusy());
   async function latest(){ try{ const r=await fetch("version.json?t="+Date.now(),{cache:"no-store"}); if(!r.ok) return null; return await r.json(); }catch(e){ return null; } }
   function offer(){ if(shown) return; shown=true; const b=document.createElement("div"); b.className="cs-upd"; b.setAttribute("role","status");
@@ -2229,7 +2229,7 @@ document.addEventListener("click",e=>{ const b=e.target.closest("[data-ppet]"); 
   if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",()=>setTimeout(mark,300)); else setTimeout(mark,300);
   setTimeout(mark,2000);
 })();
-</script><script src="js/h-3fe8f01b9349.js"></script><script>/* Christmas on Home (Noa chose prototype C, Dec 4 2026): pixel string lights along the top of the notebook page
+</script><script src="js/h-bec20f4ff5ca.js"></script><script>/* Christmas on Home (Noa chose prototype C, Dec 4 2026): pixel string lights along the top of the notebook page
    and a taped "N days to Christmas" tag. Shows Dec 1–25 only (Dec 25: "Merry Christmas!"). Hidden in Simple mode and when printing. */
 (function(){
   const H=document.documentElement;
@@ -2292,7 +2292,7 @@ document.addEventListener("click",e=>{ const b=e.target.closest("[data-ppet]"); 
   setTimeout(go,800); window.addEventListener("hashchange",()=>setTimeout(back,80));
   const t=document.getElementById("psTitle"); if(t) try{ new MutationObserver(back).observe(t,{childList:true,subtree:true,characterData:true}); }catch(e){}
 })();
-</script><script src="js/h-381aa7ba4589.js"></script><script src="js/h-2a7daf7d4556.js"></script><script src="js/h-4155da558d93.js"></script><script src="js/h-ab37fdc54d72.js"></script><script src="js/h-f1a433de59c3.js"></script><script src="js/h-99bacb7c5ab8.js"></script>
+</script><script src="js/h-381aa7ba4589.js"></script><script src="js/h-2a7daf7d4556.js"></script><script src="js/h-4155da558d93.js"></script><script src="js/h-ab37fdc54d72.js"></script><script src="js/h-c33a2e19b44d.js"></script><script src="js/h-99bacb7c5ab8.js"></script>
 <script type="module" src="m-d93df848fd39.js"></script>
 <script>
 /* live board: which cards get "+ My notebook" */

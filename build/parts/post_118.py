@@ -1,7 +1,7 @@
 # after ext patches: buddy.js cache version + What's new entry for the two new modules
 import sys, re
 p=sys.argv[1]; s=open(p,encoding="utf-8").read()
-s=re.sub(r'buddy\.js\?v=\d+','buddy.js?v=108',s)
+s=re.sub(r'buddy\.js\?v=\d+','buddy.js?v=109',s)
 a='const CHANGELOG=[\n'
 assert s.count(a)==1
 if '2026-1113-mods' not in s:
@@ -1006,7 +1006,7 @@ if 'id:"2026-1221-binding"' not in s:
 s=open(p,encoding="utf-8").read()
 if 'id:"2026-1221-online"' not in s:
     s=s.replace(a,a+'''  {id:"2026-1221-online", date:"December 21, 2026", title:"Hibi 3.2: studying together", items:[
-    ["🟢","Who's here now","See how many people are studying on Hibi right now: on a computer it's the <b>● on Hibi</b> button at the top (tap it to see what they're doing), on a phone it's on Home, under the date.",""],
+    ["🟢","Who's here now","See how many people are studying on Hibi right now: on a computer it's the button with the green dot at the top, on a phone it's on Home, under the date. Tap it to see who's here.",""],
     ["🐾","Glowing buddies","In the <b>Buddy park</b>, the buddies of people who are on Hibi right now glow green.","park"],
     ["🗂️","Also new today","Daily flashcards with four answers, a colour screen for your pocket pet, a new notebook binding and a few pencil doodles.",""]
   ]},
@@ -1067,6 +1067,16 @@ if 'id:"2026-1222-write"' not in s:
     s=s.replace(a,a+'''  {id:"2026-1222-write", date:"December 22, 2026", title:"Better feedback on your own sentences", items:[
     ["✍️","No more red ✗ for your own ideas","In your class recaps and study guides, when you write your own sentence, Hibi now gives you two scores (did you do the task, and how accurate your English is), corrects your sentence and gives you one thing to remember. You can improve your answer and check it again.",""],
     ["💬","Notes from Noa","Noa can leave a note under any of your answers. You'll see it in the recap or study guide.",""]
+  ]},
+''',1)
+    open(p,"w",encoding="utf-8").write(s)
+
+# Dec 23: mini Buddy park in the who's-here window + smaller top buttons (quiet: no pop-up)
+s=open(p,encoding="utf-8").read()
+if 'id:"2026-1223-mini"' not in s:
+    s=s.replace(a,a+'''  {id:"2026-1223-mini", date:"December 23, 2026", title:"See who's here", items:[
+    ["🐾","A mini Buddy park","Tap the number with the green dot (at the top on a computer, on Home on a phone) to see the study buddies of the people on Hibi. The big ones are here right now, the small ones studied earlier today. Hover over a buddy, or tap it, to see its name and whose it is.",""],
+    ["📓","Add a word","The <b>+ Word</b> button at the top is now a small notebook with a +. It does exactly the same thing.",""]
   ]},
 ''',1)
     open(p,"w",encoding="utf-8").write(s)
