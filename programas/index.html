@@ -182,7 +182,12 @@ html.dark .nec{mix-blend-mode:normal;background:#fff;padding:6px 10px}
 .faq summary:focus-visible{outline:3px solid var(--hl3);outline-offset:-3px}
 /* Dec 20 2026 (Noa): reviews follow the tab (1:1 or club), same list as the hibi.cl landing (../reviews.json + the pay helper's approved Hibi reviews) */
 .rvsub{margin:-4px 0 10px;font:400 12px var(--mono);color:var(--muted)}
-.rvrow{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(250px,310px);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 6px 12px 0;margin-bottom:10px;scrollbar-width:none}.rvrow::-webkit-scrollbar{display:none}
+.rvrow{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(250px,310px);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 6px 18px 0;margin-bottom:16px}
+/* Dec 23 2026 (Noa): the scroll bar is back (many 1:1 reviews), with its own room under the cards and above the arrows. Phones only show theirs while swiping */
+.rvrow::-webkit-scrollbar{height:12px}
+.rvrow::-webkit-scrollbar-track{background:var(--surface);border:1.5px solid var(--ink)}
+.rvrow::-webkit-scrollbar-thumb{background:var(--ink)}
+@supports not selector(::-webkit-scrollbar){.rvrow{scrollbar-width:auto;scrollbar-color:var(--ink) var(--surface)}}
 .rvmore{justify-content:center;background:transparent!important;border-style:dashed!important;box-shadow:none!important}.rvmore b{font:700 44px/1 var(--mono)}.rvmore small{font:700 12px var(--mono);color:var(--muted)}
 .rvc{scroll-snap-align:start;background:var(--surface);border:1.5px solid var(--ink);box-shadow:4px 5px 0 rgba(26,26,26,.14);padding:14px;display:flex;flex-direction:column;gap:10px}
 .rvc p{margin:0;font-size:15px;line-height:1.5}
