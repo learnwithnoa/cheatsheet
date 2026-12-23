@@ -1,0 +1,17 @@
+// Library word row: 12 words, then "Show more" opens 5 at a time
+const {chromium}=require('playwright'); const fs=require('fs'); const stub=fs.readFileSync(__dirname+'/fbstub3.js','utf8');
+(async()=>{ const b=await chromium.launch(); let bad=0; const ok=(n,v,x)=>{ console.log((v?'ok   ':'FAIL ')+n,v?'':x); if(!v) bad++; };
+ for(const [tag,w,h,th] of [['d',1100,800,'sepia'],['p',390,800,'light'],['n',390,800,'night']]){ const c=await b.newContext({viewport:{width:w,height:h},serviceWorkers:'block'}); const errs=[];
+  await c.route(/googleapis|gstatic|google\.com|cloudflare|workers\.dev|open-meteo/,r=>r.abort()); await c.route(/fb\.js/,r=>r.fulfill({body:stub,contentType:'text/javascript'}));
+  const p=await c.newPage(); p.on('pageerror',e=>errs.push(e.message)); await p.addInitScript(t=>{ for(const [k,v] of Object.entries({'ncs-welcomed':'1','ncs-nb-intro':'1','ncs-sync-uid':'u1','ncs-seen-version':'"x"','cs-rd-theme':t,'cs-snow':'off'})) localStorage.setItem(k,v); },th);
+  await p.goto('http://localhost:8768/index.html'); await p.waitForTimeout(5000);
+  await p.evaluate(()=>{ document.getElementById('wnX')?.click(); document.querySelectorAll('.wl-backdrop,.qa-backdrop,.bd-bubble').forEach(e=>e.remove());
+   const v=[...document.querySelectorAll('main>section.view')].find(x=>!x.hidden); const mk=n=>window.__clVocCards(Array.from({length:n},(_,i)=>({w:'word '+(i+1),pos:['noun','verb','expression'][i%3],tr:'🇨🇱 palabra · a meaning here',ex:'An example sentence.'})),'📚 Vocabulary from this class');
+   v.innerHTML=[25,14,12,18].map((n,i)=>`<div class="card" id="r${i}">${mk(n)}</div>`).join(''); scrollTo(0,0); });
+  const vis=id=>p.evaluate(i=>[...document.querySelectorAll(i+' .cl-pvc')].filter(e=>e.offsetParent).length,id); const more=id=>p.evaluate(i=>document.querySelector(i+' .cl-pvmore')?.innerText.replace(/\s+/g,' ')||'',id);
+  ok(tag+' 25 → 12',await vis('#r0')===12,await vis('#r0')); ok(tag+' 14 → all',await vis('#r1')===14&&!(await more('#r1')),await more('#r1')); ok(tag+' 12 → no card',!(await more('#r2')),1); ok(tag+' label',/Show more \+5 13 words left/i.test(await more('#r0')),await more('#r0'));
+  await p.evaluate(()=>{ const r=document.querySelector('#r0 .cl-pvrow'); r.scrollLeft=r.scrollWidth; }); await p.waitForTimeout(500); await p.screenshot({path:`/tmp/more-${tag}1.png`});
+  await p.click('#r0 .cl-pvmore'); await p.waitForTimeout(900); ok(tag+' → 17',await vis('#r0')===17,await vis('#r0')); ok(tag+' new one in view',await p.evaluate(()=>{ const e=document.querySelector('#r0 [data-pvg="1"]').getBoundingClientRect(), r=document.querySelector('#r0 .cl-pvrow').getBoundingClientRect(); return e.left>=r.left-4&&e.right<=r.right+30; }),await p.evaluate(()=>{ const e=document.querySelector('#r0 [data-pvg="1"]').getBoundingClientRect(), r=document.querySelector('#r0 .cl-pvrow').getBoundingClientRect(); return [e.left,e.right,r.left,r.right]; })); await p.screenshot({path:`/tmp/more-${tag}2.png`});
+  const seq=[]; while(await p.$('#r0 .cl-pvmore')){ seq.push(await more('#r0')); await p.click('#r0 .cl-pvmore'); await p.waitForTimeout(700); } ok(tag+' all 25',await vis('#r0')===25,await vis('#r0')); console.log('     ',seq.join(' | '));
+  ok(tag+' save all has 25',await p.evaluate(()=>JSON.parse(document.querySelector('#r0 [data-clwall]').dataset.clwall).length)===25,1); ok(tag+' no errors',!errs.length,errs); await c.close(); }
+ console.log(bad?'ERRORS':'no errors'); await b.close(); })();

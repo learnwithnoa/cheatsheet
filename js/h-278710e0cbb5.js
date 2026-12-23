@@ -208,13 +208,23 @@
     if(n===2) return "expr";
     return "other"; }
   window.__clVocPos=x=>vocPos(x||{}); window.__clPosLabels=Object.fromEntries(POS);   /* also used by 063-pos-colors.js (word packs) */
+  const PVOPEN={};   /* how many groups each word row has open (kept while the page redraws) */
   window.__clVocCards=function(v,title){ v=(v||[]).filter(x=>x&&x.w); if(!v.length) return "";
-    const ord=k=>POS.findIndex(p=>p[0]===k), cards=v.map((x,i)=>({x,i,k:vocPos(x)})).sort((a,b)=>ord(a.k)-ord(b.k)||a.i-b.i);
-    return `<div class="cl-pvh"><b>${title} <span class="muted">· ${v.length}</span></b><button type="button" class="cs-act" data-clwall="${esc(JSON.stringify(v.map(x=>({w:x.w,tr:x.tr||"",ex:x.ex||""}))))}">＋ ${L("Save all to My notebook","Guardar todas en Mi cuaderno")}</button></div><div class="cl-pvrow">${cards.map(({x,k})=>{ const lbl=(POS.find(p=>p[0]===k)||[])[1]||"";
-      return `<div class="cl-pvc pos-${k}">${lbl?`<span class="cl-pos">${lbl}</span>`:""}<b>${esc(x.w)}</b>${x.tr?(()=>{ /* "🇨🇱 Spanish · English meaning": Windows shows the flag as the letters "CL", so drop it and show the Spanish and the meaning in their own styles (Nov 27 2026, Noa) */
+    const ord=k=>POS.findIndex(p=>p[0]===k), all=v.map((x,i)=>({x,i,k:vocPos(x)}));
+    /* Dec 23 2026 (Noa): the first 12 words, then a "Show more" card at the end of the row that opens 5 more each time (never one or two left alone). Each group is sorted by word type */
+    const cuts=[]; for(let i=0;i<all.length;){ let j=i+(i?5:12); if(all.length-j<=2) j=all.length; cuts.push(all.slice(i,j)); i=j; }
+    const key=all.length+"|"+all.slice(0,3).map(c=>c.x.w).join("|"), open=PVOPEN[key]||1, cards=[]; cuts.forEach((g,n)=>g.sort((a,b)=>ord(a.k)-ord(b.k)||a.i-b.i).forEach(c=>cards.push(Object.assign(c,{g:n}))));
+    const left=n=>cuts.slice(n).reduce((t,g)=>t+g.length,0);
+    return `<div class="cl-pvh"><b>${title} <span class="muted">· ${v.length}</span></b><button type="button" class="cs-act" data-clwall="${esc(JSON.stringify(v.map(x=>({w:x.w,tr:x.tr||"",ex:x.ex||""}))))}">＋ ${L("Save all to My notebook","Guardar todas en Mi cuaderno")}</button></div><div class="cl-pvrow">${cards.map(({x,k,g})=>{ const lbl=(POS.find(p=>p[0]===k)||[])[1]||"";
+      return `<div class="cl-pvc pos-${k}"${g?` data-pvg="${g}"`:""}${g>=open?" hidden":""}>${lbl?`<span class="cl-pos">${lbl}</span>`:""}<b>${esc(x.w)}</b>${x.tr?(()=>{ /* "🇨🇱 Spanish · English meaning": Windows shows the flag as the letters "CL", so drop it and show the Spanish and the meaning in their own styles (Nov 27 2026, Noa) */
         let t=String(x.tr).replace(/^\((noun|verb|phrasal verb|adjective|adverb|idiom|expression|slang)(?:,\s*([^)]*))?\)\s*/i,(m,a,b)=>b?`(${b}) `:"");   /* the card already shows the word type: "(noun, informal)" → "(informal)" (Dec 8 2026) */ const fl=/^\s*(?:\uD83C[\uDDE6-\uDDFF]){2}\s*/.test(t); t=t.replace(/^\s*(?:\uD83C[\uDDE6-\uDDFF]){2}\s*/,"");
         const i=t.indexOf(" · "); if(fl&&i>0) return `<i>${esc(t.slice(i+3))}</i><i class="cl-es" lang="es">${esc(t.slice(0,i))}</i>`;   /* Dec 8 2026 (Noa): English meaning first (they keep thinking in English), then the Spanish, then the example */
-        return `<i>${esc(t)}</i>`; })():""}${x.ex?`<small>“${esc(x.ex)}”</small>`:""}<button type="button" class="cl-addw" data-clw="${esc(JSON.stringify({w:x.w,tr:x.tr||"",ex:x.ex||""}))}">＋ ${L("My notebook","Mi cuaderno")}</button></div>`; }).join("")}</div>`; };
+        return `<i>${esc(t)}</i>`; })():""}${x.ex?`<small>“${esc(x.ex)}”</small>`:""}<button type="button" class="cl-addw" data-clw="${esc(JSON.stringify({w:x.w,tr:x.tr||"",ex:x.ex||""}))}">＋ ${L("My notebook","Mi cuaderno")}</button></div>`; }).join("")}${open<cuts.length?`<button type="button" class="cl-pvmore" data-pvmore="${open}" data-pvkey="${esc(key)}" data-pvleft="${esc(JSON.stringify(cuts.map((_,n)=>left(n))))}">${pvLab(cuts[open].length,left(open))}</button>`:""}</div>`; };
+  function pvLab(n,left){ return `<b>${L("Show more","Ver más")}</b><span>+${n}</span><small>${left>n?`${left} ${L("words left","palabras más")}`:L("the last ones","las últimas")}</small>`; }
+  document.addEventListener("click",e=>{ const b=e.target.closest&&e.target.closest("[data-pvmore]"); if(!b) return; e.preventDefault(); const row=b.closest(".cl-pvrow"), g=+b.dataset.pvmore, L0=JSON.parse(b.dataset.pvleft), nw=[...row.querySelectorAll(`[data-pvg="${g}"]`)];
+    nw.forEach(c=>{ c.hidden=false; c.classList.add("cl-pvin"); }); PVOPEN[b.dataset.pvkey]=g+1;
+    if(L0[g+1]){ b.dataset.pvmore=g+1; b.innerHTML=pvLab(L0[g+1]-(L0[g+2]||0),L0[g+1]); } else b.remove();
+    if(nw[0]){ nw[0].tabIndex=-1; nw[0].focus({preventScroll:true}); row.scrollTo({left:nw[0].offsetLeft-row.offsetLeft-(row.clientWidth<480?2:120),behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"}); } });
   function podVocab(e){ return window.__clVocCards(e.vocab, `📚 ${L("Words from this episode","Palabras de este episodio")}`); }
   function weekOf(t){ const d=new Date(t); d.setDate(d.getDate()-((d.getDay()+6)%7)); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
   function podNewHTML(){ const e=pods()[0]; if(!e||Date.now()-new Date(e.date+"T12:00:00").getTime()>10*864e5) return "";

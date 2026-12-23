@@ -502,6 +502,12 @@ html.rd .cl-ytblock{border-radius:0}
 .cl-pvc .cl-addw{align-self:flex-start;margin-top:auto;font-size:12px;padding:5px 11px;border:1.5px solid color-mix(in srgb,var(--pc) 70%,var(--line))}
 .cl-pvc .cl-addw:hover{background:color-mix(in srgb,var(--pc) 14%,transparent)}
 .cl-pvh b .muted{font-weight:700}
+.cl-pvc[hidden]{display:none!important}.cl-pvc:focus{outline:0}
+.cl-pvmore{flex:0 0 150px;scroll-snap-align:start;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:150px;padding:14px;margin-right:34px;border:1.5px dashed var(--muted);border-radius:16px;background:transparent;color:var(--ink);font:inherit;cursor:pointer}
+.cl-pvmore b{font-size:15px}.cl-pvmore span{font:700 26px/1 var(--mono,monospace)}.cl-pvmore small{font-size:12.5px;color:var(--muted)}
+html.rd .cl-pvmore{border-radius:0;border-color:var(--rule)}.cl-pvmore span{padding:5px 9px;background:var(--pop,#FFD60A);color:#1A1A1A}
+.cl-pvmore:hover{border-style:solid;background:color-mix(in srgb,var(--pop,#FFD60A) 14%,transparent)}
+.cl-pvin{animation:clpvin .35s ease both}@keyframes clpvin{from{opacity:0}}@media(prefers-reduced-motion:reduce){.cl-pvin{animation:none}}
 /* ✨ I enjoyed this class */
 .cl-favb.on{background:color-mix(in srgb,#F5C842 25%,var(--surface))!important;border-color:color-mix(in srgb,#F5C842 60%,var(--line))!important}
 /* ideas as a wall topic */

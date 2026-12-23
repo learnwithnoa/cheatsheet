@@ -1079,6 +1079,7 @@ if 'id:"2026-1223-mini"' not in s:
     ["🌅","The park follows your day","The Buddy park now has five skies: dawn, day, sunset, twilight and night, with the real sunrise and sunset where you are. You see it in <b>See who's here</b>, in the Buddy park (scene <b>✨ Auto</b>) and through the window of the study music room.",""],
     ["🥚","Eggs","Someone on Hibi doesn't have a study buddy yet? In <b>See who's here</b> they're an egg. If it's you, tap your egg to adopt one.",""],
     ["📓","Add a word","The <b>+ Word</b> button at the top is now a small notebook with a +. It does exactly the same thing.",""],
+    ["📚","More words from each class","In <b>Club → Library</b>, a class can now have up to 25 words and expressions. You see the first 12, and the <b>Show more</b> card at the end of the row opens a few more each time.","club"],
     ["🎧","Tap to pause","In <b>Study music</b>, tap the music or sound that's playing to pause it. Tap it again to go on.",""],
     ["✏️","More doodles","On a computer, more of the empty paper on every page now gets pencil doodles.",""]
   ]},
