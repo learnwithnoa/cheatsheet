@@ -161,7 +161,7 @@
       for(let i=0;i<n;i++){ const a=[last[0]+(pt[0]-last[0])*i/n,last[1]+(pt[1]-last[1])*i/n], b=[last[0]+(pt[0]-last[0])*(i+1)/n,last[1]+(pt[1]-last[1])*(i+1)/n];
         tx.globalCompositeOperation="copy"; tx.drawImage(cv,a[0]-R,a[1]-R,D,D,0,0,D,D);
         tx.globalCompositeOperation="destination-in"; const g=tx.createRadialGradient(R,R,0,R,R,R); g.addColorStop(0,"rgba(0,0,0,1)"); g.addColorStop(1,"rgba(0,0,0,0)"); tx.fillStyle=g; tx.fillRect(0,0,D,D);
-        cx.globalAlpha=.28; cx.drawImage(tip,b[0]-R,b[1]-R); }
+        cx.globalAlpha=.1; cx.drawImage(tip,b[0]-R,b[1]-R); }
       cx.globalAlpha=1; last=pt; },{passive:true}); }
 
   { let dt=0; const dl=()=>{ clearTimeout(dt); dt=setTimeout(doodles,120); }; addEventListener("resize",dl); setInterval(dl,3000);
