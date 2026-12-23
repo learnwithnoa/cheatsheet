@@ -118,20 +118,27 @@
      blank paper was missed. This one looks at the page itself (computers): it lays a 20px grid over the open page, marks every square with text,
      a card, a picture or a button on it, and gives the biggest blank rectangles that are left (at least 180 × 100, up to 4 a page) their doodles.
      Only bare paper counts, never the inside of a card. It looks again when the page changes, not on every tick. */
-  let bkey="", bdirty=true, bobs=null;
+  let bkey="", bdirty=true, bobs=null, bro=null, bcost=0, braf=0;
+  /* Dec 23 2026 (Noa: opening or closing a card left the doodles behind for up to 3 s, on top of the card or below the page): every box remembers
+     the thing right above it (__a), and the moment the page changes size (ResizeObserver: before the screen is painted) the boxes move with it
+     and the page is measured again. A box that still sits on blank paper keeps its doodles, it isn't redrawn. */
+  const bfollow=m=>{ const mt=m.getBoundingClientRect().top; m.querySelectorAll(":scope>.dd-blank").forEach(t=>{ if(!t.__a||!t.__a.isConnected) return; const q=t.__a.getBoundingClientRect(); if(!q.height) return;
+    const b=q.bottom-mt, d=b-t.__ab; if(Math.abs(d)>.5){ t.__ab=b; t.style.top=(parseFloat(t.style.top)+d)+"px"; } }); };
+  const bresize=()=>{ const m=document.querySelector("main"); if(!m) return; bdirty=true; if(bcost<14) return doodles(); bfollow(m); tail(); log(); clearTimeout(braf); braf=setTimeout(doodles,120); };
   function blanks(){ const m=document.querySelector("main"); if(!m) return; const mine=()=>[...m.querySelectorAll(":scope>.dd-blank")];
     const off=()=>{ mine().forEach(x=>x.remove()); bkey=""; };
     if(innerWidth<900||!matchMedia("(hover:hover)").matches||document.documentElement.classList.contains("cs-simple")) return off();
     const v=[...document.querySelectorAll("main>section.view")].find(x=>!x.hidden&&x.offsetParent); if(!v||document.hidden) return v?0:off();
     if(!bobs){ bobs=new MutationObserver(l=>{ if(l.some(x=>!(x.target.closest&&x.target.closest(".dd-tail,.ev-doodles,#parkArea")))) bdirty=true; }); bobs.observe(m,{childList:true,subtree:true,attributes:true,attributeFilter:["hidden","open","aria-expanded","aria-selected"]}); }
-    const mr=m.getBoundingClientRect(), vr=v.getBoundingClientRect(), key=v.id+Math.round(mr.height/8)+"x"+Math.round(vr.width/8); if(key===bkey&&!bdirty) return; bkey=key; bdirty=false;
+    if(!bro&&window.ResizeObserver){ bro=new ResizeObserver(bresize); bro.observe(m); }
+    const mr=m.getBoundingClientRect(), vr=v.getBoundingClientRect(), key=v.id+Math.round(mr.height/8)+"x"+Math.round(vr.width/8); if(key===bkey&&!bdirty) return; bkey=key; bdirty=false; const t0=performance.now(); bfollow(m); const seen=[], hard=[];
     const G=20, L=vr.left, T=mr.top+16, C=Math.floor(vr.width/G), N=Math.min(700,Math.floor((mr.height-36)/G)), g=Array.from({length:N},()=>new Uint8Array(C));
-    const mark=(q,p)=>{ for(let y=Math.max(0,Math.floor((q.top-p-T)/G));y<Math.min(N,Math.ceil((q.bottom+p-T)/G));y++) g[y].fill(1,Math.max(0,Math.floor((q.left-p-L)/G)),Math.max(0,Math.min(C,Math.ceil((q.right+p-L)/G)))); };
+    const mark=(q,p)=>{ hard.push(q); for(let y=Math.max(0,Math.floor((q.top-p-T)/G));y<Math.min(N,Math.ceil((q.bottom+p-T)/G));y++) g[y].fill(1,Math.max(0,Math.floor((q.left-p-L)/G)),Math.max(0,Math.min(C,Math.ceil((q.right+p-L)/G)))); };
     const rg=document.createRange(), clear="rgba(0, 0, 0, 0)";
     (function walk(e){ for(const x of e.children){ if(x.hidden||x.classList.contains("dd-blank")) continue;
         if(x.classList.contains("dd-tail")){ if(x.childElementCount) mark(x.getBoundingClientRect(),4); continue; }
         const c=getComputedStyle(x); if(c.display==="none"||c.visibility==="hidden"||c.position==="fixed") continue;
-        const q=x.getBoundingClientRect(), box=c.backgroundColor!==clear||c.backgroundImage!=="none"||(parseFloat(c.borderLeftWidth)>0&&parseFloat(c.borderTopWidth)>0)||/^(CANVAS|IMG|svg|VIDEO|IFRAME|INPUT|TEXTAREA|SELECT|BUTTON)$/i.test(x.tagName);
+        const q=x.getBoundingClientRect(); if(q.height&&q.width&&x!==v) seen.push([x,q]); const box=c.backgroundColor!==clear||c.backgroundImage!=="none"||(parseFloat(c.borderLeftWidth)>0&&parseFloat(c.borderTopWidth)>0)||/^(CANVAS|IMG|svg|VIDEO|IFRAME|INPUT|TEXTAREA|SELECT|BUTTON)$/i.test(x.tagName);
         if(box&&x!==v){ if(q.width&&q.height) mark(q,4); if(c.overflow!=="visible"||/^(svg|BUTTON|IFRAME)$/i.test(x.tagName)) continue; }
         else if(parseFloat(c.borderTopWidth)>0||parseFloat(c.borderBottomWidth)>0){ if(parseFloat(c.borderTopWidth)>0) mark({left:q.left,right:q.right,top:q.top,bottom:q.top+1},0); if(parseFloat(c.borderBottomWidth)>0) mark({left:q.left,right:q.right,top:q.bottom-1,bottom:q.bottom},0); }
         for(const n of x.childNodes) if(n.nodeType===3&&n.data.trim()){ rg.selectNodeContents(n); for(const z of rg.getClientRects()) mark(x.closest("h1")?{left:z.left,right:z.right+64,top:z.top,bottom:z.bottom}:z,4); }   /* titles have a pixel icon after them */
@@ -139,11 +146,21 @@
     const found=[]; for(let k=0;k<4;k++){ let best=null, bs=0; const h=new Array(C).fill(0);
       for(let y=0;y<N;y++){ for(let x=0;x<C;x++) h[x]=g[y][x]?0:h[x]+1;
         for(let x=0;x<C;x++){ let mn=30; for(let z=x;z<C;z++){ mn=Math.min(mn,h[z]); if(mn<5) break; const w=z-x+1; if(w<9) continue; const a=w*mn; if(a>bs){ bs=a; best=[x,y-mn+1,w,mn]; } } } }
-      if(!best) break; found.push(best); for(let i=best[1];i<best[1]+best[3];i++) g[i].fill(1,best[0],best[0]+best[2]); }
-    const old=mine(); found.sort((a,b)=>a[1]-b[1]||a[0]-b[0]).forEach((r,i)=>{ let t=old[i]; if(!t){ t=document.createElement("div"); t.className="dd-tail dd-blank"; t.dataset.bleed="0"; t.setAttribute("aria-hidden","true"); m.append(t); }
-      t.dataset.ddfill="blank"+i+"-"+v.id; const k=r.join()+v.id; if(t.__r!==k){ t.__r=k; t.dataset.k=""; }
-      Object.assign(t.style,{left:(L-mr.left+r[0]*G+6)+"px",top:(16+r[1]*G+6)+"px",width:(r[2]*G-12)+"px",height:(r[3]*G-12)+"px"}); });
-    old.slice(found.length).forEach(t=>t.remove()); }
+      if(!best) break;
+      /* an old box that is still on blank paper and covers most of this space stays exactly as it is */
+      const F={left:L+best[0]*G+6,top:T+best[1]*G+6,right:L+(best[0]+best[2])*G-6,bottom:T+(best[1]+best[3])*G-6}, area=q=>Math.max(0,q.right-q.left)*Math.max(0,q.bottom-q.top),
+        cut=(a,b)=>area({left:Math.max(a.left,b.left),right:Math.min(a.right,b.right),top:Math.max(a.top,b.top),bottom:Math.min(a.bottom,b.bottom)});
+      const keep=mine().find(t=>{ if(t.__v!==v.id||found.some(f=>f.t===t)) return false; const q=t.getBoundingClientRect(); return cut(q,F)>.6*area(F)&&q.bottom<=mr.bottom-16&&!hard.some(z=>cut(q,z)>1)&&!found.some(f=>cut(q,f.q)>1); });
+      const q=keep?keep.getBoundingClientRect():F; found.push({q,t:keep||null});
+      for(let i=best[1];i<best[1]+best[3];i++) g[i].fill(1,best[0],best[0]+best[2]);
+      if(keep) for(let y=Math.max(0,Math.floor((q.top-T)/G));y<Math.min(N,Math.ceil((q.bottom-T)/G));y++) g[y].fill(1,Math.max(0,Math.floor((q.left-L)/G)),Math.max(0,Math.min(C,Math.ceil((q.right-L)/G)))); }
+    const used=found.filter(f=>f.t).map(f=>f.t.dataset.ddfill); mine().forEach(t=>{ if(!found.some(f=>f.t===t)) t.remove(); });
+    found.sort((a,b)=>a.q.top-b.q.top||a.q.left-b.q.left).forEach(f=>{ let t=f.t; const q=f.q; if(!t){ t=document.createElement("div"); t.className="dd-tail dd-blank"; t.dataset.bleed="0"; t.setAttribute("aria-hidden","true"); t.__v=v.id;
+        let i=0; while(used.includes("blank"+i+"-"+v.id)) i++; t.dataset.ddfill="blank"+i+"-"+v.id; used.push(t.dataset.ddfill);
+        Object.assign(t.style,{left:(q.left-mr.left)+"px",top:(q.top-mr.top)+"px",width:(q.right-q.left)+"px",height:(q.bottom-q.top)+"px"}); m.append(t); }
+      let a=null; for(const z of seen) if(z[1].bottom<=q.top+8&&z[1].left<q.right&&z[1].right>q.left&&(!a||z[1].bottom>=a[1].bottom)) a=z;
+      t.__a=a&&a[0]; t.__ab=a?a[1].bottom-mr.top:0; });
+    bcost=performance.now()-t0; }
   /* each doodle is drawn on a canvas so the mouse can really smudge it: moving over the lines drags the graphite
      in the direction of the movement and leaves the smear there (until the page reloads), like a hand on pencil */
   function ddDraw(cv){ const im=new Image(); im.decoding="async"; im.onload=()=>{ const w=parseFloat(getComputedStyle(cv.parentElement).getPropertyValue("--w"))||110, pr=Math.min(devicePixelRatio||1,2);
