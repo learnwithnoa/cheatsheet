@@ -1,6 +1,54 @@
 {
   "days": [
     {
+      "date": "2026-12-23",
+      "by": "claude",
+      "items": [
+        {
+          "k": "celebrate",
+          "emoji": "🌶️",
+          "title": "Tonight in Oaxaca: art made of radishes!",
+          "text": "Every December 23, the main square of Oaxaca, Mexico, fills with giant radishes carved into people, animals and whole Christmas scenes. Artists compete for prizes, and crowds wait in line to see them. Who knew a vegetable could be so creative?",
+          "word": "carved",
+          "mean": "cut into a shape with a knife or tool",
+          "tr": "tallado",
+          "es": "¡Hoy es la Noche de Rábanos en Oaxaca, México, donde tallan rábanos gigantes con escenas navideñas!",
+          "q": "What's the most creative thing you have ever made with your hands?",
+          "link": "https://www.smithsonianmag.com/travel/why-radish-carving-has-become-popular-holiday-event-oaxaca-180971096/",
+          "src": "Smithsonian Magazine",
+          "kind": "read"
+        },
+        {
+          "k": "space",
+          "emoji": "🌊",
+          "title": "Earth's oceans, shining from 10 million miles away",
+          "text": "NASA's OSIRIS-APEX spacecraft looked back at Earth from about 10 million miles away and caught the glint of sunlight on our oceans. Scientists hope the same trick will help them spot water on planets around other stars.",
+          "word": "glint",
+          "mean": "a small, quick flash of light",
+          "tr": "destello",
+          "es": "Una nave de la NASA captó el destello del sol en los océanos de la Tierra a 16 millones de km, una pista para buscar agua en otros planetas.",
+          "q": "If you could look at Earth from space, which place would you most like to find?",
+          "link": "https://science.nasa.gov/missions/osiris-apex/distant-view-of-earths-shining-oceans-aids-nasa-habitable-world-hunt/",
+          "src": "NASA Science",
+          "kind": "read"
+        },
+        {
+          "k": "good",
+          "emoji": "🦌",
+          "title": "The Arabian oryx is doing better and better",
+          "text": "The Arabian oryx, a beautiful white desert antelope, was once gone from the wild. Thanks to years of protection, the IUCN Red List just moved it from 'Vulnerable' to 'Near Threatened'. A real comeback story from the desert!",
+          "word": "comeback",
+          "mean": "a return to a good or strong position after a difficult time",
+          "tr": "recuperación / regreso",
+          "es": "¡El órix árabe, que llegó a desaparecer en estado salvaje, ahora está menos amenazado gracias a años de protección!",
+          "q": "What's something you stopped doing and then made a comeback with later?",
+          "link": "https://iucn.org/press-release/202612/sei-whale-and-arabian-oryx-recoveries-highlight-conservation-wins-iucn-red",
+          "src": "IUCN",
+          "kind": "read"
+        }
+      ]
+    },
+    {
       "date": "2026-12-22",
       "by": "claude",
       "items": [
@@ -620,54 +668,6 @@
           "q": "What's something in nature near you that you'd love to see come back or grow?",
           "link": "https://www.goodnewsnetwork.org/oysters-are-making-a-comeack-after-extinction-from-scottish-highlands-over-100-years-ago/",
           "src": "Good News Network",
-          "kind": "read"
-        }
-      ]
-    },
-    {
-      "date": "2026-12-09",
-      "by": "claude",
-      "items": [
-        {
-          "k": "celebrate",
-          "emoji": "🦙",
-          "title": "Happy National Llama Day!",
-          "text": "Today, December 9, is all about the fluffy, curious llama from South America. Llamas carry heavy bags, give soft wool and even guard sheep by chasing away coyotes. Brave, useful and very photogenic!",
-          "word": "chasing away",
-          "mean": "running after something to make it leave",
-          "tr": "ahuyentando",
-          "es": "¡Hoy es el Día de la Llama, un animal sudamericano valiente y muy útil!",
-          "q": "Which animal from your country would you like to give its own special day, and why?",
-          "link": "https://nationaltoday.com/national-llama-day/",
-          "src": "National Today",
-          "kind": "read"
-        },
-        {
-          "k": "space",
-          "emoji": "🌑",
-          "title": "New Moon: the darkest sky of the month",
-          "text": "Tonight there's a new Moon, so the sky is extra dark. That makes it a great time to look for faint things like the Orion Nebula, a giant cloud where new stars are born. Find a place away from city lights!",
-          "word": "faint",
-          "mean": "difficult to see because it is not bright",
-          "tr": "tenue, débil",
-          "es": "Con la luna nueva, esta noche el cielo está muy oscuro: ideal para mirar estrellas.",
-          "q": "What's the best place you've ever been to look at the stars?",
-          "link": "https://www.nationalgeographic.com/science/article/december-2026-night-sky-events",
-          "src": "National Geographic",
-          "kind": "read"
-        },
-        {
-          "k": "good",
-          "emoji": "🥝",
-          "title": "Wild kiwi are back in Wellington!",
-          "text": "For the first time in over 150 years, wild kiwi birds live in the hills around New Zealand's capital. A community project brought back more than 250 kiwi since 2022, and now there are over 300, chicks included!",
-          "word": "brought back",
-          "mean": "returned something to a place where it was before",
-          "tr": "trajo de vuelta",
-          "es": "¡Los kiwis salvajes volvieron a los cerros de Wellington después de 150 años!",
-          "q": "What animal or plant would you love to see come back to the area where you live?",
-          "link": "https://news.mongabay.com/short-article/2026/11/kiwi-return-to-wellington-hills-after-150-years-in-maori-led-conservation-milestone/",
-          "src": "Mongabay",
           "kind": "read"
         }
       ]
