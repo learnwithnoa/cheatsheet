@@ -706,17 +706,20 @@ try { ai = getAI(app, { backend: new GoogleAIBackend() }); } catch (e) { console
 /* the paid service said "App Check token is invalid" with normal tokens (Nov 17): try one-time (limited-use) tokens for it */
 try { aiPaid = getAI(app, { backend: new AgentPlatformBackend("global"), useLimitedUseAppCheckTokens: true }); } catch (e) { aiPaid = null; }
 const aiCount = k => { try { window.csUse && window.csUse(k); } catch (e) {} };
+const inTime = (p, ms) => { let t; return Promise.race([p, new Promise((_, no) => { t = setTimeout(() => no(new Error("503 no answer in time")), ms); })]).finally(() => clearTimeout(t)); };
 async function geminiSample(prompt, opts = {}) {
   let lastErr, limited = false; aiCount("ai");
-  const tries = []; if (aiPaid && !window.__csNoPaidAI) MODELS.forEach(m => tries.push([aiPaid, m, true]));
+  /* Dec 22 2026 (Noa: no more AI errors): paid → helper → the other paid models → free. Each one gets its own time limit, so one that hangs can't use up all the time (before: 20 s for everything together). */
+  const paidOK = aiPaid && !window.__csNoPaidAI, tries = paidOK ? [[aiPaid, MODELS[0], true]] : [];
   tries.push(["helper"]);   /* the pay helper asks Gemini for us without App Check (Dec 1 2026: App Check 403s blocked the paid AI on phones for a day) */
+  if (paidOK) MODELS.slice(1).forEach(m => tries.push([aiPaid, m, true]));
   MODELS.forEach(m => tries.push([ai, m, false]));
   for (const [inst, name, paid] of tries) {
     if (inst === "helper") {
       if (window.__csNoHelperAI || !auth.currentUser || typeof prompt !== "string") continue;
       try {
         if (opts.signal && opts.signal.aborted) { const err = new Error("aborted"); err.name = "AbortError"; throw err; }
-        const r = await fetch("https://hibi-pay.learnwithnoa.workers.dev/api/ai", { method: "POST", signal: opts.signal, headers: { "content-type": "application/json", authorization: "Bearer " + await auth.currentUser.getIdToken() }, body: JSON.stringify({ prompt }) });
+        const r = await inTime(fetch("https://hibi-pay.learnwithnoa.workers.dev/api/ai", { method: "POST", signal: opts.signal, headers: { "content-type": "application/json", authorization: "Bearer " + await auth.currentUser.getIdToken() }, body: JSON.stringify({ prompt }) }), 18000);
         const d = await r.json().catch(() => ({}));
         if (r.ok && typeof d.text === "string") { aiCount("ai-helper"); if (opts.onText) opts.onText({ text: d.text }); return { text: d.text.trim() }; }
         aiCount("aih" + r.status); if (r.status === 502 && /40[13]/.test(d.error || "")) window.__csNoHelperAI = true;
@@ -725,11 +728,11 @@ async function geminiSample(prompt, opts = {}) {
     }
     try {
       const model = getGenerativeModel(inst, { model: name, generationConfig: { temperature: 0.2 } });
-      const res = await model.generateContentStream(prompt);
-      let text = "";
-      for await (const chunk of res.stream) {
+      const res = await inTime(model.generateContentStream(prompt), 9000);
+      let text = "", step; const parts = res.stream[Symbol.asyncIterator]();
+      while (!(step = await inTime(parts.next(), 9000)).done) {
         if (opts.signal && opts.signal.aborted) { const err = new Error("aborted"); err.name = "AbortError"; throw err; }
-        text += chunk.text() || "";
+        text += step.value.text() || "";
         if (opts.onText) opts.onText({ text });
       }
       return { text: text.trim() };
@@ -753,7 +756,7 @@ async function geminiSample(prompt, opts = {}) {
 function withTimeout(prompt, opts = {}) {
   return Promise.race([
     geminiSample(prompt, opts),
-    new Promise((_, rej) => setTimeout(() => { const e = new Error("timeout"); e.code = "timeout"; rej(e); }, 20000))
+    new Promise((_, rej) => setTimeout(() => { const e = new Error("timeout"); e.code = "timeout"; rej(e); }, 50000))
   ]);
 }
 if (ai) { window.__csSample = withTimeout; window.dispatchEvent(new Event("cs-sample-ready")); }
