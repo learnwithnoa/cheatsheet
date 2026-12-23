@@ -6,13 +6,16 @@ Look: Hibi Tech Grunge notebook. Light paper if it's between 6:00 and 19:59 in C
 (Noa, Dec 22 2026: the picture matches the time the email arrives). "theme": "day" | "night" forces one.
 
 summary.json:
-{"kind": "nightly" | "afternoon" | "club" | "kickoffs",        (title, icon and box names; missing = nightly)
+{"kind": "nightly" | "afternoon" | "club" | "kickoffs" | "ideas" | "sweep" | "backup",   (title, icon and box names; missing = nightly)
  "date": "Thursday, November 19",
  "forYou":  [{"t": "action, short", "d": "detail (optional)", "msg": "a message he can copy (optional)", "link": "short note on where the link is (optional)"}],
  "failed":  [{"t": "step", "d": "what went wrong"}],
  "coming":  [{"when": "Fri 20", "t": "heads-up"}],              (short day like "Fri 20"; same day in a row = one box)
  "done":    [{"k": "Classes", "v": "3 logged (Pascal, Laura, Jhon)"}],   (k = one short word)
  "checked": ["payments", "access requests"]}
+Club ideas (kind "ideas"): "note": one short line about the week, "ideas": [{"when": "Mon 21", "name": "Deep Dive Monday", "d": "short note (optional)",
+   "options": [{"k": "A", "t": "short title", "d": "one or two short lines"}]}]   (no options = already decided, dashed box)
+Sweep (kind "sweep"): "count": changes since the last sweep (on the yellow note); "done" = the biggest changes (k = one word like Practice, Club, Home).
 Empty lists are left out. Nothing in the picture can be copied or clicked: repeat messages and links as text under it.
 """
 import datetime, json, os, sys

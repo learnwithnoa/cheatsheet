@@ -27,6 +27,7 @@ h1 em{white-space:nowrap}h1.lg{font-size:49px;gap:10px}.dt{font:700 16px SM}.tag
 .done .r{grid-template-columns:104px minmax(0,1fr)}.k{font:700 14px/1.7 SM}.ck{border-top:1.5px solid var(--ink);margin-top:8px;padding-top:10px;color:var(--mu);font-size:16.5px}.ck b{color:var(--ink)}
 .ft{display:flex;justify-content:space-between;align-items:flex-end;margin-top:20px;font:700 14px/1.4 SM;position:relative}.ft img{height:74px;image-rendering:pixelated;display:block}
 .dd{position:absolute;opacity:.55;mix-blend-mode:var(--dd);filter:var(--di)}
+.nt{margin-top:18px;font-weight:500}.id{--c:transparent;border-top:10px solid var(--pop)}.id.set{border-style:dashed;border-top:1.5px dashed var(--ink)}.id>h2::before{display:none}.id>h2 .wh{font-size:15px;padding:6px 9px;flex:none}.id>h2{gap:12px}.id>.d+.op{margin-top:10px}.op{display:flex;gap:14px;padding:11px 0;border-top:1px dashed var(--ln)}.op .n{background:none;border:1.5px solid var(--ink);color:var(--ink);line-height:31px}.op.a .n{background:var(--pop);color:#1a1a1a}
 </style></head><body><div class="mg"></div><div class="w" id="w"></div><script>
 if(window.NIGHT)document.documentElement.classList.add("night");
 const D=window.DATA||{},e=s=>String(s??"").replace(/[&<>"]/g,c=>"&#"+c.charCodeAt(0)+";"),A=x=>Array.isArray(x)?x:x?[x]:[];
@@ -35,21 +36,29 @@ const you=A(D.forYou),bad=A(D.failed),soon=A(D.coming),done=A(D.done),chk=A(D.ch
 const K={nightly:["Nightly","moon","For you","Done","for you","Reply with the numbers<br>and I'll take care of it."],
 afternoon:["Afternoon","sun","For you","Done","for you","The nightly brings<br>the rest."],
 club:["Club check","clap","For you","Added to Hibi","for you","Everything is already<br>on Hibi."],
-kickoffs:["Kickoffs","cup","Today","Done","today","Texts to copy are<br>under this picture."]}[D.kind]||[D.title||"Summary","sun","For you","Done","for you",""];
+kickoffs:["Kickoffs","cup","Today","Done","today","Texts to copy are<br>under this picture."],
+ideas:["Club ideas","bulb","","","to pick","Reply with your picks,<br>like Mon A, Wed C."],
+sweep:["Hibi sweep","broom","For you","Biggest changes","changes",""],
+backup:["Backup","disk","For you","Done","for you",""]}[D.kind]||[D.title||"Summary","sun","For you","Done","for you",""];
 const P={y:"#F2D21B",Y:"#C99F0E",k:"#1a1a1a",w:"#F3F1EA",g:"#B9B5AA",p:"#FF3EA5",b:"#4F73FF",r:"#7A4A22"};
 const G={sun:["......kk......","......ky......","..kk......kk..","..kykkkkkkyk..","...kyyyyyyk...","...kyyyyyyk...","kk.kyyyyyyk.kk","ky.kyyyyyYk.yk","...kyyyyYYk...","...kyyyYYYk...","..kykkkkkkyk..","..kk......kk..","......ky......","......kk......"],
 clap:["..........kkk.","......kkkkwwk.","..kkkkwwkkkkk.",".kwwkkkkwwk...",".kkkkkkkkkk...",".kkkkkkkkkkkk.",".kwwkkwwkkwwk.",".kkkkkkkkkkkk.",".kyyyyyyyyyyk.",".kyyyykkyyyyk.",".kyyyykkkyyYk.",".kyyyykkyyYYk.",".kyyyyyyyYYYk.",".kkkkkkkkkkkk."],
+bulb:["....kkkkkk....","...kyyyyyyk...","..kyywyyyyyk..","..kywyyyyyyk..","..kywyyyyyYk..","..kyyyyyyYYk..","...kyyyyyYk...","....kyyyYk....","....kyyyYk....","....kkkkkk....","....kggggk....","....kkkkkk....","....kggggk....",".....kkkk....."],
+broom:["...........kk.","..........krk.",".........krk..","........krk...",".......krk....","......krk.....","....kkpk......","...kyppk......","..kyyyYk......",".kyyyYYk......",".kyYyYYk......","kyyYyYk.......","kyYyYk........","kkkkk........."],
+disk:["kkkkkkkkkkkk..","kbbgggggkgbkk.","kbbgggggkgbbk.","kbbgggggkgbbk.","kbbgggggggbbk.","kbbbbbbbbbbbk.","kbbbbbbbbbbbk.","kbwwwwwwwwwbk.","kbwkkkkkkkwbk.","kbwwwwwwwwwbk.","kbwkkkkkwwwbk.","kbwwwwwwwwwbk.","kkkkkkkkkkkkk.",".............."],
 cup:["....g..g......",".....g..g.....","....g..g......","..............",".kkkkkkkkkk...",".krrrrrrrrkkk.",".kwwwwwwwwk.k.",".kwwppppwwk.k.",".kwwppppwgkkk.",".kwwwwwwggk...",".kwwwwwgggk...","..kwwwgggk....","...kkkkkk.....","..kkkkkkkk...."]};
 const cells=[];if(K[1]==="moon"){for(let y=0;y<14;y++)for(let x=0;x<14;x++)if((x-6.5)**2+(y-6.5)**2<=44&&(x-10)**2+(y-4)**2>30)cells.push([x,y,(x+y)%2&&(x<4||y>10)?P.Y:P.y])}else G[K[1]].forEach((r,y)=>[...r].forEach((c,x)=>P[c]&&cells.push([x,y,P[c]])));
 const rim=window.NIGHT&&K[1]!=="moon"?"#EFECE3":"#1a1a1a",has=new Set(cells.map(c=>c[0]+","+c[1])),out=K[1]==="moon"||window.NIGHT?cells.flatMap(([x,y])=>[[x+1,y],[x-1,y],[x,y+1],[x,y-1]]).filter(([x,y])=>!has.has(x+","+y)):[];
 const px=(x,y,c)=>`<rect x="${x}" y="${y}" width="1.03" height="1.03" fill="${c}"/>`,icon=`<svg width="58" height="58" viewBox="-1 -1 16 16" shape-rendering="crispEdges">${out.map(([x,y])=>px(x,y,rim)).join("")}${cells.map(c=>px(...c)).join("")}</svg>`;
 /* heads-ups on the same day go in one row */
 const days=[];soon.forEach(x=>{const w=x.when||"",l=days[days.length-1];l&&l[0]===w?l[1].push(...A(x.t)):days.push([w,[...A(x.t)]])});
-const n=you.length,note=n?`<b>${n}</b><span>${K[4]}</span>`:bad.length?"<b>!</b><span>check</span>":"<b>✓</b><span>all done</span>";
+const ideas=A(D.ideas),picks=ideas.filter(x=>A(x.options).length).length;   /* club ideas: one box per class, A is what happens if he doesn't answer */
+const n=you.length,note=D.kind==="sweep"&&D.count?`<b>${e(D.count)}</b><span>changes</span>`:picks?`<b>${picks}</b><span>to pick</span>`:n?`<b>${n}</b><span>${K[4]}</span>`:bad.length?"<b>!</b><span>check</span>":"<b>✓</b><span>all done</span>";
 document.getElementById("w").innerHTML=`<img class="dd" src="orbit.webp" style="width:150px;right:98px;top:-6px;transform:rotate(-12deg)"><div class="top"><div><span class="br">HIBI</span><span>日々</span><h1${K[0].length>8?' class="lg"':""}><em>${e(K[0])}</em>${icon}</h1><div class="dt">${e(D.date)}</div></div><div class="tag">${note}</div></div>
 ${n?`<section class="sec you"><h2>${K[2]}</h2><ol>${you.map((x,i)=>`<li><span class="n">${i+1}</span><div><div class="t">${e(x.t)}</div>${x.d?`<div class="d">${e(x.d)}</div>`:""}${x.msg?`<div class="msg">${e(x.msg).replace(/\n/g,"<br>")}</div>`:""}${x.link?`<div class="lk">↓ ${e(x.link)}</div>`:""}</div></li>`).join("")}</ol></section>`:""}
+${D.note?`<p class="nt">${e(D.note)}</p>`:""}${ideas.map(x=>`<section class="sec id${A(x.options).length?"":" set"}"><h2><span class="wh">${e(x.when)}</span><span>${e(x.name)}</span></h2>${x.d?`<div class="d">${e(x.d)}</div>`:""}${A(x.options).map(o=>`<div class="op${o.k==="A"?" a":""}"><span class="n">${e(o.k)}</span><div><div class="t">${e(o.t)}</div>${o.d?`<div class="d">${e(o.d)}</div>`:""}</div></div>`).join("")}</section>`).join("")}
 ${bad.length?`<section class="sec bad"><h2>Didn't work</h2>${bad.map(x=>`<div style="padding:6px 0"><div class="t">${e(x.t)}</div>${x.d?`<div class="d">${e(x.d)}</div>`:""}</div>`).join("")}</section>`:""}
 ${days.length?`<section class="sec soon"><h2>Coming up</h2>${days.map(([w,t],i)=>`<div class="r${i?"":" now"}">${w?`<span class="wh">${e(w)}</span>`:"<span></span>"}<div>${t.map(e).join("<br>")}</div></div>`).join("")}</section>`:""}
-${done.length||chk.length?`<section class="sec done"><h2>${K[3]}</h2>${done.map(x=>`<div class="r"><span class="k">${e(x.k)}</span><div>${e(x.v)}</div></div>`).join("")}${chk.length?`<div class="ck"><b>Checked, nothing new:</b> ${chk.map(e).join(", ")}</div>`:""}</section>`:""}
+${done.length||chk.length?`<section class="sec done"><h2>${K[3]}</h2>${done.map(x=>`<div class="r"><span class="k">${e(x.k)}</span><div>${e(x.v)}</div></div>`).join("")}${chk.length?`<div class="ck"><b>${D.kind==="sweep"?"Also checked:":"Checked, nothing new:"}</b> ${chk.map(e).join(", ")}</div>`:""}</section>`:""}
 <div class="ft"><span>${D.kind==="club"&&(n||bad.length)?"":K[5]}</span><img src="miki.png"></div>`;
 </script></body></html>
