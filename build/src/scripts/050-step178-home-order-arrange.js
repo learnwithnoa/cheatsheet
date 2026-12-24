@@ -8,8 +8,10 @@
   function apply(){
     const v=get(), view=document.getElementById("v-notes"); if(!view) return;
     const anchor=view.querySelector(".lede-es")||view.querySelector(".hm-lede"); if(!anchor) return;
-    let after=anchor;
-    v.order.forEach(k=>{ const el=document.getElementById(S[k][0]); if(!el) return; if(after.nextElementSibling!==el) after.insertAdjacentElement("afterend",el); after=el; el.classList.toggle("hm-off",v.hide.includes(k)); });
+    let after=anchor, ord=v.order;
+    /* not a club member: the "Noa's English Club" teaser sits under the word of the day, unless they arranged their Home themselves */
+    const hc=document.getElementById("homeClub"); if(hc&&hc.classList.contains("hc-tease")&&!localStorage.getItem(K)){ ord=ord.filter(k=>k!=="club"); ord.splice(ord.indexOf("today")+1,0,"club"); }
+    ord.forEach(k=>{ const el=document.getElementById(S[k][0]); if(!el) return; if(after.nextElementSibling!==el) after.insertAdjacentElement("afterend",el); after=el; el.classList.toggle("hm-off",v.hide.includes(k)); });
   }
   const avail=k=>{ const el=document.getElementById(S[k][0]); if(!el) return false; if(k==="duels") return !el.hidden||get().hide.includes(k); if(k==="stoic") return !el.hidden||get().hide.includes(k); if(k==="club") return !!window.__csClub||get().hide.includes(k); return true; };
   function open(){

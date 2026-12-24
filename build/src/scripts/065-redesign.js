@@ -407,6 +407,13 @@
   if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",tick); else tick();
   window.addEventListener("cs-auth",()=>setTimeout(tick,300)); setInterval(tick,8000); setTimeout(tick,1500); setTimeout(tick,4000);
   window.__csRdPaint=tick;
+  /* Dec 24 2026: show the Home cards once #rdHome is there and nothing has changed size for 0.2 s (1.5 s at most); see hm-wait in 002 */
+  (function(){ const H=document.documentElement; if(!H.classList.contains("hm-wait")) return; let last="", same=0, t0=0;
+    const end=()=>{ clearInterval(iv); H.classList.remove("hm-wait"); }, iv=setInterval(()=>{ if(!H.classList.contains("hm-wait")) return clearInterval(iv); if(document.readyState==="loading") return;
+      const v=document.getElementById("v-notes"), rd=document.getElementById("rdHome"); if(!v) return end();
+      if(v.hidden){ if(document.querySelector("main>section.view:not([hidden])")) end(); return; }
+      if(!rd||!rd.children.length) return; if(!t0) t0=Date.now();
+      const s=[...v.children].map(x=>x.id+x.offsetHeight).join(); same=s===last?same+1:0; last=s; if(same>=3||Date.now()-t0>1500) end(); },60); })();
   /* the translate box never cuts its hint: shorter hint when the box is narrow (Noa, Dec 2 2026) */
   const fitTr=()=>{ const i=document.getElementById("rdTrIn"); if(!i) return; const w=i.getBoundingClientRect().width, t=w&&w<215?"translate a word_":"translate a word or phrase_"; if(i.placeholder!==t) i.placeholder=t; };
   addEventListener("resize",fitTr); setInterval(fitTr,1500); setTimeout(fitTr,300);

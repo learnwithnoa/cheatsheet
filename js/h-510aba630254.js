@@ -96,9 +96,8 @@
     try{ const F=window.__csFire; if(!F) return; const tok=await F.token(); if(!tok) return;
       const r=await fetch(F.base+"/clubPublic/sample",{headers:{Authorization:"Bearer "+tok}}); if(!r.ok) return; const d=await r.json(); SAMPLE=JSON.parse(d.fields.json.stringValue)||null; if(SAMPLE&&SAMPLE.url) render(); }catch(e){} }
   /* the weekly classes with their day and time (from the club's schedule when we have it) */
-  function homeSpot(hc,low){ if(!hc.__anchor){ hc.__anchor=document.createComment("homeClub"); hc.before(hc.__anchor); }
-    const tb=document.getElementById("todayBox");
-    if(low&&tb&&tb.parentNode){ if(tb.nextElementSibling!==hc) tb.after(hc); } else if(!low&&hc.__anchor.nextSibling!==hc) hc.__anchor.after(hc); }
+  /* Dec 24 2026: only 050 (Arrange your Home) decides the order of the Home cards; before, this put the club card back and the two scripts made it jump */
+  function homeSpot(){ if(window.__csHomeApply) window.__csHomeApply(); }
   function teaseHTML(){
     return `<div class="hc-h"><b>🌼 Noa's English Club</b><button type="button" class="hc-tx" data-hctx="1" aria-label="Hide this for now" title="Hide this for now">×</button></div>
       <p class="hc-sub">Every week, club members practice speaking English in a small, friendly group. This is their week:</p>

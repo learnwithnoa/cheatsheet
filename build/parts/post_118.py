@@ -1082,7 +1082,8 @@ if 'id:"2026-1223-mini"' not in s:
     ["📚","More words from each class","In <b>Club → Library</b>, a class can now have up to 25 words and expressions. You see the first 12, and the <b>Show more</b> card at the end of the row opens a few more each time.","club"],
     ["🎧","Tap to pause","In <b>Study music</b>, tap the music or sound that's playing to pause it. Tap it again to go on.",""],
     ["📄","Paper look","Every window now has the same paper texture all the way to the top.",""],
-    ["✏️","More doodles","On a computer, more of the empty paper on every page now gets pencil doodles, scattered in a new random way every day. They also stay in place now when you open or close a card.",""]
+    ["✏️","More doodles","On a computer, more of the empty paper on every page now gets pencil doodles, scattered in a new random way every day. They also stay in place now when you open or close a card.",""],
+    ["🏠","A calmer Home","Home no longer jumps around while it opens, and the folder names in the menu are easier to read.",""]
   ]},
 ''',1)
     open(p,"w",encoding="utf-8").write(s)

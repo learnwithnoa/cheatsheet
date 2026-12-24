@@ -2137,3 +2137,9 @@ html.rd .rd-look .cs-tog small{font-size:13px}
 html.rd.gr-full body::after{top:0!important}
 @media (max-width:900px){html.rd.gr-nav body::after{top:calc(env(safe-area-inset-top,0px) + var(--hdr-h,61px) + var(--va-h,0px))!important}}
 html.rd:is(.gr-full,.gr-nav)::after{content:none!important}
+
+/* Dec 24 2026 (web.dev check): no jumping while Home loads (002 + 065) */
+html.rd.hm-wait #v-notes>:not(h1):not(#rdHome),html.rd.hm-wait main>footer{visibility:hidden!important}
+/* folder names in the left menu: dark enough to read on their tint (WCAG 4.5:1), light enough at night */
+html.rd nav.side .navgroup.nfg{--nt:color-mix(in srgb,var(--ng,var(--ink)) 62%,var(--ink))}
+html.rd nav.side .navgroup.nfg .nfg-h>span{color:var(--nt)!important;opacity:1!important}
