@@ -1700,12 +1700,12 @@ html.cs-calm .bd-z{animation:none;opacity:.8}
     [4, 6, 8, 10, 10, 12, 12, 14, 14, 14, 14, 12, 10, 8].forEach((n, i) => { const x = 10 - n / 2, y = 7 + i; g += r(x - 1, y, n + 2, 1, o) + r(x, y, n, 1, "#f6ead0") + r(x + n - 2, y, 2, 1, "#dcc7a0"); });
     [[7, 11, 3, 2, "#7bc8a4"], [12, 14, 2, 2, "#f0879a"], [5, 16, 2, 2, "#f2c230"], [9, 17, 3, 2, "#8fa8f0"], [11, 9, 2, 1, "#f2c230"]].forEach(a => { g += r(...a); });
     return `<svg viewBox="0 0 20 22" shape-rendering="crispEdges" aria-hidden="true">${g}</svg>`; })();
-  let miniL = null, miniAt = 0;
+  let miniL = null, miniAt = 0; const NOAU = "J8D2tjQmBaaA2QN730tSfSrjfm73";   // Noa's own buddy shows in the window when he's online (Dec 24 2026)
   async function miniPark(ids, me) {
     const P = window.__csPark; if (!P || !P.signedIn()) return null;
     if (!miniL || Date.now() - miniAt > 3e5) { miniL = await P.list(); miniAt = Date.now(); }
     const by = {}, one = x => ({ uid: x.uid || "", me: !!x.me, n: (x.n && String(x.n).trim()) || SP[x.a].name, first: x.first || "", svg: petSVG({ a: x.a, pal: palFor(x), wear: { head: x.head, face: x.face, neck: x.neck }, plain: true, seas: x.seas !== false }) });
-    miniL.forEach(x => { if (!x.me && x.on && SP[x.a] && inPark(x.role)) by[x.uid] = x; });
+    miniL.forEach(x => { if (!x.me && x.on && SP[x.a] && (inPark(x.role) || (x.uid === NOAU && (x.role || {}).park !== "hide"))) by[x.uid] = x; });
     /* no buddy yet = an egg, without a name (Noa, Dec 23 2026); people Noa hid stay only a number */
     const RO = window.__csParkRoles || {}, eggs = {}; miniL.forEach(x => { const r = x.role || RO[x.uid] || {}; if (!x.me && !(x.on && SP[x.a]) && !r.hidden && r.park !== "hide") eggs[x.uid] = 1; });
     const out = ids.filter(u => by[u]).map(u => one(by[u])).concat(ids.filter(u => !by[u] && eggs[u]).map(u => ({ uid: u, egg: true, svg: EGG })));

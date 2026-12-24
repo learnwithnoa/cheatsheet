@@ -1,7 +1,7 @@
 # after ext patches: buddy.js cache version + What's new entry for the two new modules
 import sys, re
 p=sys.argv[1]; s=open(p,encoding="utf-8").read()
-s=re.sub(r'buddy\.js\?v=\d+','buddy.js?v=111',s)
+s=re.sub(r'buddy\.js\?v=\d+','buddy.js?v=112',s)
 a='const CHANGELOG=[\n'
 assert s.count(a)==1
 if '2026-1113-mods' not in s:
@@ -1094,7 +1094,8 @@ if 'id:"2026-1224-fast"' not in s:
     s=s.replace(a,a+'''  {id:"2026-1224-fast", date:"December 24, 2026", title:"Faster and easier to read", items:[
     ["⚡","Hibi opens faster","Home shows up sooner, especially on phones and slow internet.",""],
     ["🔎","No more tiny text","The smallest labels and buttons are bigger now, on every page.",""],
-    ["❓","I'm stuck!","The red star on Home is now a simple strip under <b>Today.log</b>. Tap it when you don't know how to say something.","stuck"]
+    ["❓","I'm stuck!","The red star on Home is now a simple strip under <b>Today.log</b>. Tap it when you don't know how to say something.","stuck"],
+    ["👋","See when Noa is online","Tap the green dot at the top (on phones, <b>studying now</b> on Home) to see if he's here too.",""]
   ], quiet:1},
 ''',1)
     open(p,"w",encoding="utf-8").write(s)

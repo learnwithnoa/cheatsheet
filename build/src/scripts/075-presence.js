@@ -1,6 +1,7 @@
 /* Who's studying right now (Noa, Dec 21 2026): a small sign that other people are on Hibi at the same time.
    - While a member has Hibi open, visible and in use (clicked, typed, scrolled or moved the mouse in the last 2 minutes),
-     their device writes presence/{uid} = {t: now, w: what they're doing} every 2 minutes. Never Noa, View as, guests or previews.
+     their device writes presence/{uid} = {t: now, w: what they're doing} every 2 minutes. Never View as, guests or previews.
+     Noa's own check-ins count too since Dec 24 2026 (he said members can see when he's online): in the number, by name in the window, and with his buddy. He never counts in "studied today".
    - Every open Hibi reads who checked in during the last 15 minutes (Noa, Dec 23 2026; was 5) (one small query every 2 minutes while visible).
    - Computers: a "● 7" pill in the top bar. Phones: "● 5 studying now" in the Home header, next to the city and weather.
      Tapping either one opens the same window: a mini Buddy park (Noa, Dec 23 2026, option A): people online stand big and glowing on the hill,
@@ -24,14 +25,14 @@
 
   let ON=[], lastBeat=0, lastRead=0;
   window.__csOnline={ list:()=>ON.slice(), others:()=>ON.filter(x=>x.uid!==me()) };
-  async function beat(force){ const u=me(); if(!u||u===NOA||quiet()||document.hidden) return; const now=Date.now();
+  async function beat(force){ const u=me(); if(!u||quiet()||document.hidden) return; const now=Date.now();
     if(now-active>IDLE) return; if(!force&&now-lastBeat<BEAT-5000) return; lastBeat=now;
     try{ await api("PATCH","/presence/"+u,{fields:{t:I(now),w:S(area())}}); }catch(e){} }
   async function read(force){ if(!me()||document.hidden||window.__csGuest||window.__csPreview) return; const now=Date.now(); if(!force&&now-lastRead<BEAT-5000) return; lastRead=now;
     try{ const r=await api("POST",":runQuery",{structuredQuery:{from:[{collectionId:"presence"}],where:{fieldFilter:{field:{fieldPath:"t"},op:"GREATER_THAN_OR_EQUAL",value:I(now-WIN)}},limit:200}});
-      if(!r) return; ON=r.filter(x=>x.document).map(x=>{ const f=x.document.fields||{}; return {uid:x.document.name.split("/").pop(),t:+((f.t||{}).integerValue||0),w:(f.w||{}).stringValue||"hibi"}; }).filter(x=>x.uid!==NOA);
+      if(!r) return; ON=r.filter(x=>x.document).map(x=>{ const f=x.document.fields||{}; return {uid:x.document.name.split("/").pop(),t:+((f.t||{}).integerValue||0),w:(f.w||{}).stringValue||"hibi"}; });
       ready=true; paint(); document.dispatchEvent(new CustomEvent("cs-online")); }catch(e){} }
-  /* how many to show: everyone online, you included. Noa counts only on his own screen: members never get him in their number */
+  /* how many to show: everyone online, you and Noa included */
   let ready=false; const count=()=>{ if(!ready) return 0; const u=me(), others=ON.filter(x=>x.uid!==u).length; return others+(quiet()?0:1); };
   /* people who studied today (Chile day), from each person's last check-in; Noa never counts */
   let TODAY=null, TIDS=[], todayAt=0;
@@ -45,11 +46,11 @@
   function pill(){ let p=document.getElementById("onPill"); const w=document.getElementById("hdrWord"); if(!w) return null;
     if(!p){ p=document.createElement("div"); p.className="on-wrap"; p.id="onWrap"; p.innerHTML='<button type="button" class="on-pill" id="onPill" aria-haspopup="dialog" aria-expanded="false"><i class="on-dot" aria-hidden="true"></i><span id="onN"></span></button><div class="on-pop" id="onPop" role="dialog" aria-label="Studying right now" hidden></div>'; w.before(p); p=document.getElementById("onPill"); }
     return p; }
-  function pop(){ const box=document.getElementById("onPop"); if(!box) return; const u=me(), o=ON.filter(x=>x.uid!==u), by={};
-    o.forEach(x=>{ by[x.w]=(by[x.w]||0)+1; });
-    const lines=Object.keys(by).sort((a,b)=>by[b]-by[a]).map(k=>`<li><b>${by[k]}</b> ${AREA[k]||AREA.hibi}</li>`).join("");
+  function pop(){ const box=document.getElementById("onPop"); if(!box) return; const u=me(), o=ON.filter(x=>x.uid!==u), st=o.filter(x=>x.uid!==NOA), by={};
+    st.forEach(x=>{ by[x.w]=(by[x.w]||0)+1; });
+    const lines=(o.length>st.length?"<li><b>Noa</b> is here too</li>":"")+Object.keys(by).sort((a,b)=>by[b]-by[a]).map(k=>`<li><b>${by[k]}</b> ${AREA[k]||AREA.hibi}</li>`).join("");
     const ppl=n=>`<b>${n} ${n===1?"person":"people"}</b> ${n===1?"has":"have"} studied today`, solo=u!==NOA&&TODAY===1;
-    const text=o.length?`${o.length===1?"1 other person is":o.length+" other people are"} on Hibi with you.${TODAY>o.length+(u===NOA?0:1)?` ${ppl(TODAY)}.`:""}`
+    const text=o.length?`${o.length===1?"1 other person is":o.length+" other people are"} on Hibi with you.${TODAY>st.length+(u===NOA?0:1)?` ${ppl(TODAY)}.`:""}`
       :solo?"You're the first one here today.":TODAY?`You're the only one here right now, but ${ppl(TODAY)}.`:"You're the only one here right now.";
     if(!box.firstChild) box.innerHTML='<p class="on-k"><i class="on-dot" aria-hidden="true"></i>Studying right now</p><p class="on-t"></p><ul class="on-l"></ul><div class="on-sc"></div><div class="on-ft"></div>';
     const set=(q,h)=>{ const el=box.querySelector(q); if(el&&el.__h!==h){ el.__h=h; el.innerHTML=h; } };
