@@ -2135,8 +2135,11 @@ html.rd :is(.cl-rec small,.cl-bsoon small,.opt,.park-b .pinfo small,.park-b .pn)
 /* the left menu: space instead of a dotted line under every page; only the folders keep their line */
 html.rd nav.side .navbtn{border-bottom-color:transparent!important}
 @media (max-width:600px){
-  .rdh-blurb{max-width:215px}
+  .rdh-blurb{max-width:min(215px,calc(100vw - 224px))}   /* leaves room for the Tap me sticker and the star */
   html.rd #rdHome .rdh-meta>span:last-child{display:none}   /* the date is right below, in Today.log */
   html.rd .rdh-lab,html.rd .rd-cbar-t{letter-spacing:-.02em}html.rd .rd-more,html.rd .rd-more span{letter-spacing:-.07em;white-space:nowrap}
   html.rd #homeClub .hc-list .d .hc-tm{letter-spacing:-.06em;white-space:nowrap}
 }
+
+@media (max-width:410px){html.rd:not(.cs-simple) #rdHome .rdh-st b{font-size:12px;letter-spacing:-.045em}}
+@media (max-width:375px){html.rd:not(.cs-simple) #rdHome .rdh-st b{letter-spacing:-.1em}}
