@@ -151,7 +151,7 @@ Noa (he/him, spelled "Noa") is an English coach in Chile. He isn't a developer: 
   tools/rules_sync.py runs tools/rules_tests.py (Google's rules tester) before publishing the rules and refuses if one fails: add a case for every new rule.
   Admin pages: members' data goes through csSafe (safe.js) when it's shown; "View as" does the same in cloud.js; a CSP line in the head of both pages lists each inline script's fingerprint (tools/csp.py, run by build.sh, ci.sh and the publish job), so no on…="" attributes there: use addEventListener. Test: `node build/test/safe_t.js` (in ci.sh).
   /api/ai and /api/tts are only for people Noa let in (memberOK). /api/policies emails the copy only to let-in addresses.
-  Still open (small): change the helper password now and then; limits for access requests, the escape room and reused course payment ids.
+  This repo is public: open security to-dos are discussed with Noa in chat, never written here.
 - Send feedback has a short fixed list of sections (016 fbOpts, Dec 24 2026), not every menu page: update it by hand if a whole new part of Hibi appears.
 - Starred pages: main menu pages that are always at the top of the left menu never get a ☆ (NOSTAR in 016; Noa, Dec 23 2026: Sin Nervios too). A new main page goes in NOSTAR.
 - Library "Vocabulary from this class" (Noa, Dec 23 2026): max 25 words per recording (was 12), best 12 first; the row shows 12, then a "Show more" card (.cl-pvmore) opens 5 at a time (014 __clVocCards; never 1–2 left alone). Same row for podcast episodes and live boards. Test: `node build/test/more_t.js`.

@@ -84,10 +84,12 @@ service cloud.firestore {
     // Nov 20 2026: let in by Noa (access/{email}, not marked gone), or Noa / the helper
     function hbApproved() {
       return request.auth != null && (hbTeacher() || isTeacher() || hbHelper()
-        || (request.auth.token.email is string
+        || (hbGoogle()
             && exists(/databases/$(database)/documents/access/$(request.auth.token.email.lower()))
             && get(/databases/$(database)/documents/access/$(request.auth.token.email.lower())).data.get('gone', false) != true));
     }
+    // Dec 24 2026 (security check): an email only counts when it comes from Google's own sign-in (the only one Hibi uses)
+    function hbGoogle() { return request.auth.token.email is string && request.auth.token.firebase.sign_in_provider == 'google.com'; }
     function hbTeacher() { return request.auth != null && request.auth.uid == "J8D2tjQmBaaA2QN730tSfSrjfm73"; }
     function hbHelper() { return request.auth != null && request.auth.token.email == "nightly-helper@learnwithnoa-cheatsheet.firebaseapp.com"; }
     function hbMember() { return request.auth != null && (hbTeacher() || exists(/databases/$(database)/documents/clubAccess/$(request.auth.uid))); }
@@ -129,12 +131,18 @@ service cloud.firestore {
     }
 
     // each student's own data
-    match /users/{uid}/{rest=**} {
+    match /users/{uid}/{col}/{rest=**} {
       allow read, write: if request.auth != null && request.auth.uid == uid;
     }
+    // the name, email… of an account: the email must be the one they signed in with (Dec 24 2026), because Hibi links people by it
     match /users/{uid} {
-      allow read, write: if request.auth != null && request.auth.uid == uid;
+      allow read, delete: if request.auth != null && request.auth.uid == uid;
+      allow create, update: if request.auth != null && request.auth.uid == uid && ownEmail();
       allow read: if isHelper();
+    }
+    function ownEmail() {
+      return !('email' in request.resource.data) || request.resource.data.email == ''
+        || (hbGoogle() && request.resource.data.email is string && request.resource.data.email.lower() == request.auth.token.email.lower());
     }
 
     // teacher view: read everyone, edit words and notes
@@ -176,8 +184,10 @@ service cloud.firestore {
     }
 
     // club / private / hidden: only you (and the nightly helper, for linking) can set it
+    // Dec 24 2026: everyone reads only their own; what the park and the map need about others is in clubPublic/parkroles
     match /roles/{uid} {
-      allow read: if hbApproved();
+      allow get: if request.auth != null && request.auth.uid == uid;
+      allow read: if isTeacher() || isHelper();
       allow write: if isTeacher() || isHelper();
     }
 
