@@ -1,17 +1,5 @@
-2026-12-24T15:13:19.715096Z deploy
+2026-12-24T15:15:33.020430Z deploy
+rule checks: all 33 passed
 live ruleset: fad9bb0e-4821-4aea-b951-d2a007eeecb8 (10041 chars)
-ERROR: NOT PUBLISHED, checks failed: could not test: {
-  "error": {
-    "code": 403,
-    "message": "The caller does not have permission",
-    "status": "PERMISSION_DENIED",
-    "details": [
-      {
-        "@type": "type.googleapis.com/google.rpc.ErrorInfo",
-        "reason": "IAM_PERMISSION_DENIED",
-        "domain": "iam.googleapis.com",
-        "metadata": {
-          "resource": "projects/learnwithnoa-cheatsheet",
-          "error_info_id": "CiQwMWEyYTg5ZC0yMzEyLTdhMTYtYTBiZS0xMmEzOTk5NGM0MGMSIHByb2plY3RzL2xlYXJud2l0aG5vYS1jaGVhdHNoZWV0",
-          "troubleshooter_url": "https://console.cloud.google.com/iam-admin/troubleshooter/summary;erro
+published 2f3b833d-4bde-4e7f-bab2-148656e96f5c
 storage: not in use (no rules ever published, so every request is refused): nothing to lock
