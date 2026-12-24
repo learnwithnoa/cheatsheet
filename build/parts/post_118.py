@@ -1094,7 +1094,7 @@ if 'id:"2026-1224-fast"' not in s:
     s=s.replace(a,a+'''  {id:"2026-1224-fast", date:"December 24, 2026", title:"Faster and easier to read", items:[
     ["⚡","Hibi opens faster","Home shows up sooner, especially on phones and slow internet.",""],
     ["🔎","No more tiny text","The smallest labels and buttons are bigger now, on every page.",""],
-    ["❓","I'm stuck!","The red star on Home is now a simple strip under <b>Today.log</b>. Tap it when you don't know how to say something.","stuck"],
+    ["❓","I'm stuck! moved to the menu","Home is a bit cleaner now. When you don't know how to say something, open <b>Tools → I'm stuck!</b> in the menu.","stuck"],
     ["👋","See when Noa is online","Tap the green dot at the top (on phones, <b>studying now</b> on Home) to see if he's here too.",""]
   ], quiet:1},
 ''',1)

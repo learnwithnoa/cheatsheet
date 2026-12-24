@@ -21,7 +21,7 @@
      members aren't told. One count per click: the first rule that matches wins (specific things first, then whole cards).
      A rule's key can end in "=" to add the element's own data value (e.g. b:feed, pr:level, club:wall). Labels live in members.html (USE_C). */
   const CLICKS=[
-    ["#rdHome .rdh-stuck","c:stuck"],["#rdHome .rdh-ticket","c:ticket-home"],[".cl-next","c:ticket-club"],
+    ["nav [data-go=\"stuck\"]","c:stuck"],["#rdHome .rdh-ticket","c:ticket-home"],[".cl-next","c:ticket-club"],
     ["#rdHome [data-rdgo=buddy]","c:buddy-note"],["#rdHome [data-rdlove]","c:thought-love"],["#rdHome .rdh-art","c:thought"],
     ["#mnHome,#mnClub","c:movie"],["#snHome,#snClub,#snGiftBtn","c:santa"],["#hmArrange","c:arrange"],
     ["#homeClub","c:home-club"],["#todayBox","c:word-day"],["#awBox","c:world"],["#rvBox","c:review"],["#dzBox","c:duels"],["#tStoic","c:stoic"],

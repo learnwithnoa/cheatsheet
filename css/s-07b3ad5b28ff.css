@@ -1976,7 +1976,7 @@ html.rd .dismissible:has(>.tip-x){padding-right:62px!important;min-height:58px;b
 html.rd #rdHome .rdh-bot{align-items:stretch}
 html.rd #rdHome .rdh-logw{display:flex;flex-direction:column}
 /* the doodles themselves are #ddLog (071 log()); the empty part of this row lets the mouse through so they can be smudged */
-html.rd #rdHome :is(.rdh-bot,.rdh-logw){pointer-events:none}html.rd #rdHome :is(.rdh-bot .rdh-lab,.rdh-log,.rdh-stuck){pointer-events:auto}
+html.rd #rdHome :is(.rdh-bot,.rdh-logw){pointer-events:none}html.rd #rdHome :is(.rdh-bot .rdh-lab,.rdh-log){pointer-events:auto}
 /* Members map in the Buddy park (Noa, Dec 21 2026; 076-members-map.js) */
 .mm-card{margin:26px 0 0}
 .mm-card h2{margin:0 0 4px;font:700 22px/1.2 var(--display,inherit)}
@@ -2131,12 +2131,6 @@ html.rd nav.side .navgroup.nfg .nfg-h>span{color:var(--nt)!important;opacity:1!i
    Home's intro: normal sentences, left-aligned (it was tiny justified capitals with gaps between the words) */
 .rdh-blurb{margin:0;font:400 12px/1.5 var(--mono);text-align:left;max-width:330px;color:var(--muted)}
 /* "I'm stuck!": a quiet strip under Today.log (it was a big red star that competed with the ticket and the star at the top) */
-.rdh-stuck{all:unset;box-sizing:border-box;cursor:pointer;flex:1 1 100%;display:flex;align-items:center;gap:12px;min-height:48px;padding:8px 14px;border:1.5px dashed var(--rule);background:var(--surface);color:var(--ink);font:400 15px/1.35 var(--body)}
-.rdh-stuck svg{flex:none;width:20px;height:20px;color:var(--alert)}
-.rdh-stuck>span{flex:1;min-width:0}.rdh-stuck b{font-weight:600}.rdh-stuck span span{color:var(--muted)}
-.rdh-stuck>i{font:700 15px var(--mono);font-style:normal}
-.rdh-stuck:hover{background:var(--pop);color:#1A1A1A;border-style:solid}.rdh-stuck:hover :is(svg,span span){color:inherit}
-.rdh-stuck:focus-visible{outline:3px solid var(--pop);outline-offset:2px}
 html.rd :is(.cl-rec small,.cl-bsoon small,.opt,.park-b .pinfo small,.park-b .pn){font-size:12px}
 /* the left menu: space instead of a dotted line under every page; only the folders keep their line */
 html.rd nav.side .navbtn{border-bottom-color:transparent!important}
