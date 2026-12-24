@@ -1538,7 +1538,7 @@ html.rd #rdHome .rdh-side>.rdh-note>span:not(.rdh-tape){font-size:clamp(17px,1.6
 .gl-prac{margin:28px 0 8px;padding:14px 16px;border:1.5px dashed var(--ink,#1a1a1a);display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
 .gl-prac b{font:700 12px var(--mono,monospace);text-transform:uppercase;letter-spacing:.06em}
 .gl-prac span{display:flex;flex-wrap:wrap;gap:8px}
-.gl-prac a{display:inline-block;padding:7px 11px;background:var(--pop,#F2D21B);color:var(--pop-ink,#1a1a1a);font-weight:700;text-decoration:none;border:1px solid var(--ink,#1a1a1a)}
+html.rd .gl-prac a:not(#_a),.gl-prac a{display:inline-block;padding:7px 11px;background:var(--pop,#F2D21B);color:var(--pop-ink,#1a1a1a)!important;font-weight:700;text-decoration:none;border:1px solid var(--ink,#1a1a1a)}
 .gl-ref{display:inline-block;margin:4px 0 14px;font-weight:700;text-decoration:underline;text-decoration-color:var(--pop,#F2D21B);text-decoration-thickness:3px;text-underline-offset:3px}
 /* Around the world: day buttons = Word of the day's (Dec 16 2026) */
 html.rd #awBox .aw-top{justify-content:flex-end}
@@ -2009,7 +2009,7 @@ html.dark .mm-sea,html[data-rdt="night"] .mm-sea{fill:rgba(255,255,255,.07)}
 .mm-k{margin:0 0 4px;font:700 12px var(--mono,monospace);text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
 .mm-side h3{margin:0 0 4px;font:700 20px/1.2 var(--display,inherit)}
 .mm-sub{margin:0;color:var(--muted);font-size:15px}
-.mm-g{color:#2FA84F}
+.mm-g{color:#1E7A37}html[data-rdt="night"] .mm-g{color:#6FD48A}
 .mm-ppl{list-style:none;margin:10px 0 0;padding:0}
 .mm-ppl li{display:flex;align-items:center;gap:10px;padding:6px 0;border-top:1px dashed var(--rule,#ccc);font-size:15px}
 .mm-ppl li small{color:var(--muted);font-size:13px}
@@ -2143,3 +2143,5 @@ html.rd nav.side .navbtn{border-bottom-color:transparent!important}
 
 @media (max-width:410px){html.rd:not(.cs-simple) #rdHome .rdh-st b{font-size:12px;letter-spacing:-.045em}}
 @media (max-width:375px){html.rd:not(.cs-simple) #rdHome .rdh-st b{letter-spacing:-.1em}}
+/* Dec 24 2026 (sweep): on phones the Listen / Star buttons line up with the title, like everything else */
+@media (max-width:560px){html.rd .vhead:not(#_v){align-items:flex-start;justify-content:flex-start}html.rd .vhead:not(#_v) .cs-read-row{justify-content:flex-start}}

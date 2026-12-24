@@ -16,6 +16,19 @@ sess = google.auth.transport.requests.AuthorizedSession(cred)
 API = "https://firebaserules.googleapis.com/v1"
 log = [f"{datetime.datetime.utcnow().isoformat()}Z {sys.argv[1]}"]
 
+def check(content):
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import rules_tests
+    r = sess.post(f"{API}/projects/{proj}:test", json={"source": {"files": [{"name": "firestore.rules", "content": content}]}, "testSuite": {"testCases": [c for _, c in rules_tests.CASES]}})
+    if r.status_code >= 300: return ["could not test: " + r.text[:600]]
+    d = r.json(); out = ["syntax: " + str(i.get("description"))[:200] for i in d.get("issues", []) if i.get("severity") == "ERROR"]
+    res = d.get("testResults", [])
+    for (name, _), x in zip(rules_tests.CASES, res):
+        if x.get("state") != "SUCCESS": out.append(name + ": " + str(x.get("state")) + " " + " ".join(x.get("debugMessages", []))[:200])
+    if len(res) != len(rules_tests.CASES): out.append("only %d of %d checks ran" % (len(res), len(rules_tests.CASES)))
+    log.append("rule checks: %d of %d passed" % (len(rules_tests.CASES) - len([o for o in out if not o.startswith("syntax")]), len(rules_tests.CASES)))
+    return out
+
 def live():
     r = sess.get(f"{API}/projects/{proj}/releases/cloud.firestore"); r.raise_for_status()
     rs = r.json()["rulesetName"]
@@ -37,6 +50,8 @@ try:
             log.append("no change")
         else:
             open("firestore.rules.previous", "w").write(cur)   # the rules that were live before, to roll back
+            bad = check(new)   # Dec 24 2026: a few must-always-be-true checks first (tools/rules_tests.py); nothing is published if one fails
+            if bad: raise RuntimeError("NOT PUBLISHED, checks failed: " + "; ".join(bad))
             r = sess.post(f"{API}/projects/{proj}/rulesets", json={"source": {"files": [{"name": "firestore.rules", "content": new}]}})
             if r.status_code >= 300:
                 log.append("REJECTED (rules not published): " + r.text[:1500])

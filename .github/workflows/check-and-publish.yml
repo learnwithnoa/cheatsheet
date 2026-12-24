@@ -43,6 +43,8 @@ jobs:
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+      - name: Refresh the security line of the two admin pages (it must always match their scripts)
+        run: python3 tools/csp.py
       - name: Leave out the build recipe and tests (not part of the site)
         run: rm -rf build .github node_modules
       - uses: actions/configure-pages@v5

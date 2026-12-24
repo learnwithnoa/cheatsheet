@@ -415,7 +415,7 @@
       if(!rd||!rd.children.length) return; if(!t0) t0=Date.now(); moreCards();
       const s=[...v.children].map(x=>x.id+x.offsetHeight).join(); same=s===last?same+1:0; last=s; if(same>=3||Date.now()-t0>1500) end(); },60); })();
   /* the translate box never cuts its hint: shorter hint when the box is narrow (Noa, Dec 2 2026) */
-  const fitTr=()=>{ const i=document.getElementById("rdTrIn"); if(!i) return; const w=i.getBoundingClientRect().width, t=w&&w<215?"translate a word_":"translate a word or phrase_"; if(i.placeholder!==t) i.placeholder=t; };
+  const fitTr=()=>{ const i=document.getElementById("rdTrIn"); if(!i) return; const w=i.getBoundingClientRect().width, t=w&&w<120?"a word_":w&&w<215?"translate a word_":"translate a word or phrase_"; if(i.placeholder!==t) i.placeholder=t; };
   addEventListener("resize",fitTr); setInterval(fitTr,1500); setTimeout(fitTr,300);
   /* desktop: the search box starts on the notebook page's left edge and the last top-bar icon ends on its right edge (Noa, Dec 2 2026) */
   const alignTop=()=>{ const H=document.documentElement, ti=document.querySelector("header.top .top-in"), sw=document.getElementById("searchWrap"), m=document.querySelector("main");

@@ -12,3 +12,4 @@ cd "$ROOT"
 for p in "$B"/parts/ext/*.patch; do [ -e "$p" ] || continue; git apply --whitespace=nowarn "$p" || { echo "PATCH FAILED: $p"; exit 1; }; done
 for p in "$B"/parts/post_*.py; do python3 "$p" "$ROOT/index.html"; done
 echo "built $(wc -c < "$ROOT/index.html") bytes"
+python3 "$ROOT/tools/csp.py"

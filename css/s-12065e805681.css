@@ -1026,7 +1026,7 @@ html.rd .lp .lp-fito button[data-fit]{font:500 16px/1.3 "Saira",system-ui,sans-s
 .lp-in .ag-new{text-align:left;border-color:var(--lp-line)}
 .lp-in .ag-new>summary{color:var(--lp-royal)}
 .lp-in .ag-small{margin-top:12px;font-size:13px;color:var(--lp-muted)}
-.lp-in .ag-form label{color:var(--lp-ink)}
+.lp-in .ag-form label{color:var(--lp-ink)}.lp-in .ag-form label small,.lp-in .ag-form small{font-size:12px}
 .lp-in .ag-form input,.lp-in .ag-form select,.lp-in .ag-form textarea{background:var(--lp-glass2);border-color:var(--lp-line);color:var(--lp-ink)}
 .lp-foot{position:relative;text-align:center;padding:26px 16px calc(34px + env(safe-area-inset-bottom,0px));font-size:13px;color:var(--lp-muted)}
 .lp-foot a{color:var(--lp-royal);font-weight:700}

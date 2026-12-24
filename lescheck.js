@@ -35,10 +35,10 @@
     while(i<n||j<m){ if(i<n&&j<m&&A[i]===B[j]){ fl(); out.push(esc(A[i])); i++; j++; } else if(j>=m||(i<n&&T[i+1][j]>=T[i][j+1])) d.push(A[i++]); else s.push(B[j++]); }
     fl(); return out.join(" ");
   }
-  const meter=(l,n)=>`<div class="lxf-m"><span>${l}</span><i aria-hidden="true"><u style="width:${n*20}%"></u></i><b>${n}/5</b></div>`;
+  const meter=(l,n0)=>{ const n=Math.max(0,Math.min(5,+n0||0)); return `<div class="lxf-m"><span>${l}</span><i aria-hidden="true"><u style="width:${n*20}%"></u></i><b>${n}/5</b></div>`; };
   function html(fb,best){
     const same=clean(fb.for)===clean(fb.fix), up=best&&best.t+best.a>fb.t+fb.a;
-    return `<div class="lxf">${meter("Did the task",fb.t)}${meter("Accuracy",fb.a)}${up?`<p class="lxf-s">Your best so far: ${best.t}/5 and ${best.a}/5</p>`:""}
+    return `<div class="lxf">${meter("Did the task",fb.t)}${meter("Accuracy",fb.a)}${up?`<p class="lxf-s">Your best so far: ${+best.t||0}/5 and ${+best.a||0}/5</p>`:""}
       ${same?`<p><b>${fb.t>=4?"No mistakes. Great answer!":"Your English is correct."}</b></p>`:`<p class="lxf-d">${diff(fb.for,fb.fix)}</p>`}${fb.tip?`<p><b>One thing to remember:</b> ${esc(fb.tip)}</p>`:""}${fb.t<3?`<p><b>Read the question again:</b> your answer doesn't do everything it asks yet.</p>`:""}</div>`;
   }
   const css=`.lxf{border-left:6px solid var(--pop,#F2D21B);background:color-mix(in srgb,var(--pop,#F2D21B) 20%,var(--surface));color:var(--ink);padding:10px 14px;margin-top:8px;font-size:15px;line-height:1.55}

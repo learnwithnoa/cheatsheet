@@ -5,7 +5,7 @@
 import { initializeApp, getAuth, GoogleAuthProvider, onAuthStateChanged, signInWithPopup, signInWithRedirect, getRedirectResult, signOut,
   getFirestore, collection, getDocs, getDoc, doc, setDoc as _setDoc, deleteDoc as _deleteDoc, serverTimestamp,
   initializeAppCheck, ReCaptchaEnterpriseProvider, getAI, GoogleAIBackend, AgentPlatformBackend, getGenerativeModel } from "./fb.js?v=12.19.0d";
-import { makeView, tzReminders } from "./hubview.js?v=21";
+import { makeView, tzReminders } from "./hubview.js?v=22";
 window.__csTzRem = tzReminders;
 /* Noa's "View as": nothing is ever written anywhere (not to the student's account, not to Noa's) */
 let vaToastAt = 0;
@@ -591,6 +591,10 @@ window.__csTeach = {
   },
   async send(uid, text, go) { await setDoc(doc(collection(db, "inbox", uid, "msgs")), { text: String(text).slice(0, 1000), kind: go ? "rec:" + go : "rec", at: serverTimestamp() }); }
 };
+/* Dec 24 2026 (security check): what a member saved is only text while Noa looks at it in View as (same as safe.js on the teacher pages) */
+const safeS = s => s.replace(/<(?=[a-z\/!?])/gi, "\u2039");
+const safeV = v => typeof v === "string" ? safeS(v) : Array.isArray(v) ? v.map(safeV) : v && typeof v === "object" ? Object.fromEntries(Object.entries(v).map(([k, x]) => [safeS(k), safeV(x)])) : v;
+const safeJ = t => { if (!/<|\\u003c/i.test(t)) return t; try { return JSON.stringify(safeV(JSON.parse(t))); } catch (e) { return safeS(t); } };
 window.__csViewAs = {
   /* every private student (from Noa's Coaching data) and every Cheat Sheet member */
   async students() {
@@ -631,7 +635,7 @@ window.__csViewAs = {
   async data(uid) {
     if ((!window.__csTeacher && !VA) || !user || !uid) return {};
     const out = {};
-    (await getDocs(collection(db, "users", uid, "data"))).forEach(d => { const x = d.data() || {}; if (d.id.startsWith("ncs-") && !x.deleted && typeof x.json === "string") out[localId(d.id)] = x.json;
+    (await getDocs(collection(db, "users", uid, "data"))).forEach(d => { const x = d.data() || {}; if (d.id.startsWith("ncs-") && !x.deleted && typeof x.json === "string") out[localId(d.id)] = safeJ(x.json);
       if (d.id === "hub-view" && !x.deleted && typeof x.json === "string") out.__hubview = x.json; });  /* their real copy: My coaching + the club, exactly as they see it */
     try { const r = await getDoc(doc(db, "roles", uid)); const lv = r.exists() && (r.data() || {}).lv; if (lv) out["cs-cefr"] = JSON.stringify({ lv }); } catch (e) {}
     return out;
@@ -652,6 +656,13 @@ onAuthStateChanged(auth, u => {
 
 /* ---------- buddy park: everyone's buddy look (no words or notes) at park/{uid} ---------- */
 let parkTimer = null;
+/* the same as parkRole() in pay/worker.js (which rebuilds the list every hour) */
+function parkRole(r) {
+  const o = {}, shown = r.park === "show" || (r.park !== "hide" && !r.hidden && (r.club === true || (!r.hibiOnly && (r.private === true || !!r.hub))));
+  if (shown) { o.park = "show"; if (r.club === false) o.club = false; } else if (r.park === "hide") o.park = "hide"; else if (!r.hidden) o.hibiOnly = true;
+  if (r.hidden) o.hidden = true; if (r.loc && r.loc.cc) o.loc = r.loc; if (r.lv) o.lv = r.lv;
+  return o;
+}
 window.__csPark = {
   signedIn: () => !!user,
   uid: () => user ? user.uid : "",
@@ -665,8 +676,11 @@ window.__csPark = {
   },
   async list() {
     if (!user) { const e = new Error("signed out"); e.code = "signed-out"; throw e; }
-    const [p, r] = await Promise.all([getDocs(collection(db, "park")), getDocs(collection(db, "roles")).catch(() => null)]);
-    const roles = {}; if (r) r.forEach(d => { roles[d.id] = d.data() || {}; });
+    /* Dec 24 2026 (security check): members read a short public list (in the park or not, city, level), not everyone's role; Noa reads the roles and keeps that list fresh */
+    const pub = () => getDoc(doc(db, "clubPublic", "parkroles")).then(d => d.exists() ? d.data().json || "{}" : "{}").catch(() => "{}");
+    const [p, r, pj] = await Promise.all([getDocs(collection(db, "park")), window.__csTeacher ? getDocs(collection(db, "roles")).catch(() => null) : null, pub()]);
+    let roles = {}; if (r) r.forEach(d => { roles[d.id] = d.data() || {}; }); else try { roles = JSON.parse(pj) || {}; } catch (e) {}
+    if (r && !VA) { const js = JSON.stringify(Object.fromEntries(Object.keys(roles).sort().map(u => [u, parkRole(roles[u])]))); if (js !== "{}" && !sameJSON(js, pj)) setDoc(doc(db, "clubPublic", "parkroles"), { json: js }).catch(e => console.warn("parkroles", e)); }
     const out = []; p.forEach(d => out.push(Object.assign({}, d.data(), { uid: d.id, me: d.id === user.uid, role: roles[d.id] || {} })));
     window.__csParkRoles = roles;   /* the members map also shows people whose city Noa set (roles/{uid}.loc) before they open Hibi */
     return out;

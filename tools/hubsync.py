@@ -121,7 +121,7 @@ Usage:
   HUB_PASSWORD=... python3 hubsync.py set-map <student-id> @/tmp/map.json   the student's English Map on My coaching (see MAP below).
       Prints the link (?map#coaching). Running it again replaces the map; check-ins already marked done are kept.
   HUB_PASSWORD=... python3 hubsync.py lessons <student-id>   ·   del-lesson <student-id> <lesson-id>
-  HUB_PASSWORD=... python3 hubsync.py link-new     link new Cheat Sheet accounts to hub students (email / full name); prints unsure ones
+  HUB_PASSWORD=... python3 hubsync.py link-new     link new Hibi accounts to private students (only by the email they sign in with, and only people Noa let in); prints unsure ones (e.g. same name, other email)
   HUB_PASSWORD=... python3 hubsync.py add-student '<json>'   a NEW private student, same as Private students → Add student (+ Add pack):
       {"name":"Matías Abadie","email":"x@gmail.com","level":"B1","schedule":"Mon 7:00pm","objective":"...","alwaysStd":false,"kind":"pack"|"trueque",
        "res":["fabulang","simplified","tedideas"] (homework resources from the welcome email, shown on My coaching from day one: fabulang chatterbox simplified tedideas tedtalks slow),
@@ -617,11 +617,11 @@ def view_report(r):
 
 
 def club_member_uids(tok, tu, m, students=None):
-    """Who gets the club page: explicit club role, 'both' private students, or a Hibi account matching the Skool roster. Noa too."""
-    roles, accounts = get_roles(tok), get_accounts(tok)
+    """Who gets the club page: explicit club role, 'both' private students, or a Hibi account whose sign-in email is on the
+    club list and that Noa let in (Dec 24 2026: never by name, people type their own). Noa too."""
+    roles, accounts, access = get_roles(tok), get_accounts(tok), get_access(tok)
     roster = (m.get("club") or {}).get("members") or []
     r_emails = {norm_email(x.get("email", "")) for x in roster if x.get("email")}
-    r_names = {norm_name(x.get("name", "")) for x in roster if x.get("name")}
     out = {tu}
     for acc in accounts:
         uid = acc["uid"]; r = roles.get(uid) or {}
@@ -633,7 +633,7 @@ def club_member_uids(tok, tu, m, students=None):
             if r["hub"] in BOTH_DEFAULT:
                 out.add(uid)
             continue
-        if (acc.get("email") and norm_email(acc["email"]) in r_emails) or (acc.get("name") and len(norm_name(acc["name"]).split()) >= 2 and norm_name(acc["name"]) in r_names):
+        if (acc.get("email") or "").strip().lower() in access and norm_email(acc["email"]) in r_emails:
             out.add(uid)
     return sorted(out), roles
 
@@ -826,6 +826,19 @@ def get_accounts(tok):
             return out
 
 
+def get_access(tok):
+    """Emails Noa let in (access/{email}, without the removed ones)."""
+    out, page = set(), ""
+    while True:
+        r = http("GET", f"{BASE}/access?pageSize=300" + (f"&pageToken={page}" if page else ""), token=tok) or {}
+        for d in r.get("documents", []):
+            if not ((d.get("fields") or {}).get("gone") or {}).get("booleanValue"):
+                out.add(urllib.parse.unquote(d["name"].rsplit("/", 1)[1]).lower())
+        page = r.get("nextPageToken")
+        if not page:
+            return out
+
+
 def get_roles(tok):
     r = http("GET", f"{BASE}/roles?pageSize=300", token=tok) or {}
     out = {}
@@ -835,12 +848,16 @@ def get_roles(tok):
     return out
 
 
-def match_accounts(students, accounts, roles):
+def match_accounts(students, accounts, roles, access):
+    """Dec 24 2026 (security check): only the email they sign in with links an account by itself, and only for people Noa let in.
+    A name is typed by the person, so a matching name is only a "maybe" for Noa to check."""
     linked = {r.get("hub") for r in roles.values() if r.get("hub")}
     free = [s for s in students if s["id"] not in linked and s.get("status") != "inactive"]
     sure, maybe = [], []
     for a in accounts:
         if (roles.get(a["uid"]) or {}).get("hub") or norm_email(a["email"]) == "learnwithnoa@gmail.com":
+            continue
+        if (a["email"] or "").strip().lower() not in access:
             continue
         em, nm = norm_email(a["email"]), norm_name(a["name"])
         by_e = [s for s in free if any(norm_email(e) == em for e in [s.get("email")] + (s.get("emails") or []) if e)]
@@ -850,8 +867,8 @@ def match_accounts(students, accounts, roles):
             sn = norm_name(s["name"])
             return sn and nm and (sn == nm or (len(sn.split()) > 1 and sn in nm) or (len(nm.split()) > 1 and nm in sn))
         f = [s for s in free if full(s)]
-        if len(f) == 1:
-            sure.append({"uid": a["uid"], "hub": f[0]["id"], "why": "name"}); continue
+        if f:
+            maybe += [{"uid": a["uid"], "hub": s["id"], "name": a["name"], "email": a["email"], "why": "same name, different email"} for s in f]; continue
         first = nm.split(" ")[0] if nm else ""
         # Dec 18 2026 (Noa): a shared first name alone is not a match when both have a different last name
         # (Sebastian Rivas, a club trialist, was suggested as Sebastián Guzmán, a private student). Only same first name + a missing last name stays a "maybe" for Noa to check.
@@ -903,11 +920,12 @@ def sn_find(c, who):
 def sn_sync(tok, tu, m, c, quiet=False):
     """Saves the master copy and writes each student's own view (course + classes + only their notes)."""
     removed = c.pop("_removed", None) or []
-    accts = None
+    accts = okm = None
     for x in c.get("members", []):
         if not x.get("uid") and x.get("email"):
             accts = accts if accts is not None else get_accounts(tok)
-            a = [y for y in accts if norm_email(y["email"]) == norm_email(x["email"])]
+            okm = okm if okm is not None else get_access(tok)   # only people Noa let in
+            a = [y for y in accts if norm_email(y["email"]) == norm_email(x["email"]) and (y["email"] or "").strip().lower() in okm]
             if len(a) == 1:
                 x["uid"] = a[0]["uid"]
                 if not x.get("name"): x["name"] = a[0]["name"]
@@ -1038,7 +1056,7 @@ def main():
     if cmd == "link-new":
         students = list_students(tok, tu)
         accounts, roles = get_accounts(tok), get_roles(tok)
-        sure, maybe = match_accounts(students, accounts, roles)
+        sure, maybe = match_accounts(students, accounts, roles, get_access(tok))
         done = []
         for x in sure:
             s = next(s for s in students if s["id"] == x["hub"])
@@ -1349,7 +1367,10 @@ def main():
         http("PATCH", f"{BASE}/clubStats/_podcast", {"fields": {"uid": {"stringValue": "_podcast"}, "json": {"stringValue": json.dumps({"list": lst}, ensure_ascii=False)}}}, token=tok)
         print(json.dumps({"ok": True, "count": len(lst)})); return
     if cmd == "access-sync":
-        # Hibi is invite-only: approve every account that already exists (access/{email}), so nobody gets locked out
+        # Hibi is invite-only: approve every account that already exists (access/{email}). One-off from Nov 2026; Dec 24 2026: needs "everyone" typed on purpose,
+        # because it also lets in people who only signed in and are waiting for Noa.
+        if len(a) < 2 or a[1] != "everyone":
+            raise SystemExit("access-sync lets in EVERY account that ever signed in, also people waiting for Noa's OK. Use access-add <email> for one person.")
         n = 0
         removed = (get_doc(tok, tu, "t-hubmeta") or {}).get("removed") or {}   # people Noa removed from Hibi stay out
         for x in get_accounts(tok):

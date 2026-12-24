@@ -169,8 +169,16 @@ async function ttsGenerate(env, text, style, how, voice) {
   throw new Error("TTS " + errs.join(" | "));
 }
 const ttsHits = new Map();
+/* Dec 24 2026 (security check): Hibi's AI and voice are only for people Noa let in, not for any Google account. An OK is remembered for 10 minutes. */
+const okMembers = new Map();
+async function memberOK(env, who) {
+  if ((okMembers.get(who.uid) || 0) > Date.now()) return true;
+  if (!(await hibiMember(env, who))) return false;
+  okMembers.set(who.uid, Date.now() + 600000); return true;
+}
 async function ttsRoute(env, req, ctx) {
   const who = await whoIs(env, req); if (!who) return json({ error: "Sign in first" }, 401, req);
+  if (!(await memberOK(env, who))) return json({ error: "members only" }, 403, req);
   const b = await req.json().catch(() => ({})); const text = String(b.text || "").trim().slice(0, 400), style = b.style === "natural" ? "natural" : "slow", how = /^[a-z ,'-]{0,90}$/i.test(String(b.how || "")) ? String(b.how || "").trim() : "", voice = b.voice === "f" ? "f" : "m";   // Puck everywhere since Dec 19 2026 (Noa)
   if (!text) return json({ error: "no text" }, 400, req);
   const key = new Request("https://hibi-tts.cache/" + style + (voice === "m" ? "-m" : "") + "/" + encodeURIComponent(how) + "/" + encodeURIComponent(text.toLowerCase()));
@@ -187,6 +195,7 @@ async function ttsRoute(env, req, ctx) {
 const aiHits = new Map();   // a few calls a minute per member (per Cloudflare copy; enough to stop runaway loops)
 async function aiRoute(env, req) {
   const who = await whoIs(env, req); if (!who) return json({ error: "Sign in first" }, 401, req);
+  if (!(await memberOK(env, who))) return json({ error: "members only" }, 403, req);
   const now = Date.now(), h = (aiHits.get(who.uid) || []).filter((t) => now - t < 60000); if (h.length >= 20) return json({ error: "rate_limited" }, 429, req);
   h.push(now); aiHits.set(who.uid, h);
   const b = await req.json().catch(() => ({})); if (!b.prompt) return json({ error: "no prompt" }, 400, req);
@@ -223,7 +232,9 @@ async function whoIs(env, req) {
   const r = await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:lookup?key=${env.FIREBASE_API_KEY}`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ idToken: tok }) });
   const d = await r.json().catch(() => ({}));
   const u = d.users && d.users[0];
-  return u ? { uid: u.localId, email: normEmail(u.email), name: u.displayName || "" } : null;
+  // Dec 24 2026 (security check): the email only counts when Google confirmed it (Hibi's only sign-in), so nobody can use someone else's address
+  const google = u && (u.providerUserInfo || []).some((p) => p.providerId === "google.com");
+  return u ? { uid: u.localId, email: google ? normEmail(u.email) : "", name: u.displayName || "" } : null;
 }
 
 // ---------- page errors from members' phones/computers → Noa's 🔔 (users/{Noa}/data/t-errors) ----------
@@ -292,6 +303,28 @@ async function worldReact(env, req) {
     w.rx[i] = m; }
   await patch(env, `worldReacts/${day}`, { json: JSON.stringify(w.rx), hidden: JSON.stringify(w.hidden) });
   return json(worldOut(w, me), 200, req);
+}
+
+// ---------- what the Buddy park and the members map need to know about people (Dec 24 2026, security check) ----------
+// roles/{uid} says who is a private student, who left the club, etc.: only Noa (and each person, their own) can read it now.
+// Everyone let in reads clubPublic/parkroles instead: in the park or not, city Noa set, level. Rebuilt every hour here, and by Noa's own Hibi
+// (build/cloud.js parkRole) when he opens it. Keep the two parkRole() the same.
+const deep = (v) => !v ? null : v.mapValue ? Object.fromEntries(Object.entries(v.mapValue.fields || {}).map(([k, x]) => [k, deep(x)])) : unval(v);
+function parkRole(r) {
+  const o = {}, shown = r.park === "show" || (r.park !== "hide" && !r.hidden && (r.club === true || (!r.hibiOnly && (r.private === true || !!r.hub))));
+  if (shown) { o.park = "show"; if (r.club === false) o.club = false; } else if (r.park === "hide") o.park = "hide"; else if (!r.hidden) o.hibiOnly = true;
+  if (r.hidden) o.hidden = true; if (r.loc && r.loc.cc) o.loc = r.loc; if (r.lv) o.lv = r.lv;
+  return o;
+}
+async function parkRoles(env) {
+  const all = {}; let page = "";
+  do { const d = await fs(env, "GET", "roles?pageSize=300" + (page ? "&pageToken=" + encodeURIComponent(page) : "")); if (!d) break;
+    for (const x of d.documents || []) all[x.name.split("/").pop()] = parkRole(Object.fromEntries(Object.entries(x.fields || {}).map(([k, v]) => [k, deep(v)])));
+    page = d.nextPageToken || ""; } while (page);
+  const uids = Object.keys(all).sort(), js = JSON.stringify(Object.fromEntries(uids.map((u) => [u, all[u]])));
+  const cur = plain(await fs(env, "GET", "clubPublic/parkroles")) || {};
+  if (uids.length && cur.json !== js) await patch(env, "clubPublic/parkroles", { json: js });
+  return { people: uids.length, changed: cur.json !== js };
 }
 
 // ---------- club access (same steps as the Members page's "Club" setting) ----------
@@ -1614,7 +1647,7 @@ async function policiesAccept(env, req) {
   const at = Date.now();
   const cur = (await getJ(env, TEACHER, "t-policies")) || [];
   await setJ(env, TEACHER, "t-policies", [Object.assign({ at }, d)].concat(cur).slice(0, 300));
-  let mailed = false;
+  let mailed = false, copy = false;
   if (env.RESEND_API_KEY) {
     const nd = plain(await fs(env, "GET", `users/${TEACHER}`)) || {}, to = nd.email || "learnwithnoa@gmail.com";
     const rows = [["Email", d.email], ["Políticas", "aceptadas ✓"], ["Nombre completo", d.name], ["RUT o documento", d.rut], ["Dirección", d.address], ["Info adicional", d.extra || "—"]];
@@ -1623,13 +1656,15 @@ async function policiesAccept(env, req) {
     const text = "Políticas aceptadas\n\n" + rows.map(([k, v]) => k + ": " + v).join("\n");
     try { const r = await fetch("https://api.resend.com/emails", { method: "POST", headers: { authorization: "Bearer " + env.RESEND_API_KEY, "content-type": "application/json" },
       body: JSON.stringify({ from: MAIL_FROM, to: [to], reply_to: d.email, subject: `📝 ${d.name} aceptó las políticas`, html, text }) }); mailed = r.ok; } catch (e) { console.log("policies mail", e.message); }
-    // the person's own copy of their answers (Google Forms used to send this)
+    // the person's own copy of their answers (Google Forms used to send this). Dec 24 2026 (security check): only to addresses Noa already let in,
+    // so nobody can use this public form to send emails from Hibi to a stranger
+    const known = plain(await fs(env, "GET", `access/${encodeURIComponent(d.email)}`)); copy = !!known && known.gone !== true;
     const mine = mailFrame(`<p style="margin:0 0 12px"><b>Hola ${escH(d.name.split(" ")[0])}!</b></p><p style="margin:0 0 14px">Recibí tus datos y tu aceptación de las políticas del Programa de English Coaching. Esta es tu copia:</p>${tbl}<p style="margin:14px 0 0">Puedes volver a leer las políticas cuando quieras en hibi.cl/politicas.</p>`,
       { href: "https://hibi.cl/politicas/", label: "Ver las políticas" }, "Noa · Learn with Noa");
-    try { await sendMail(env, d.email, "Tu copia · Políticas del Programa de English Coaching", mine, "Recibí tus datos y tu aceptación de las políticas.\n\n" + rows.map(([k, v]) => k + ": " + v).join("\n") + "\n\nhttps://hibi.cl/politicas/"); } catch (e) { console.log("policies copy", e.message); }
+    if (copy) try { await sendMail(env, d.email, "Tu copia · Políticas del Programa de English Coaching", mine, "Recibí tus datos y tu aceptación de las políticas.\n\n" + rows.map(([k, v]) => k + ": " + v).join("\n") + "\n\nhttps://hibi.cl/politicas/"); } catch (e) { copy = false; console.log("policies copy", e.message); }
     try { const ms = (await getJ(env, TEACHER, "t-mailsent")) || []; await setJ(env, TEACHER, "t-mailsent", [{ uid: TEACHER, name: "Noa", from: "Políticas", at, why: "policies accepted: " + d.name + (mailed ? "" : " (email failed)") }].concat(ms).slice(0, 100)); } catch (e) {}
   }
-  return json({ ok: true, mailed }, 200, req);
+  return json({ ok: true, mailed, copy }, 200, req);
 }
 
 // ---------- club escape room (hibi.cl/escape/, Noa Dec 20 2026) ----------
@@ -1668,6 +1703,7 @@ export default {
         case "/api/ytfeed": return json(await once(env, "ytfeed", 60) || await ytFeed(env), 200, req);
         case "/api/move-notify": return json(await once(env, "movenotify", 60) || await skoolMoveNotify(env), 200, req);   // sends due Skool-move reminders now (each only once, 10:00–20:59 Chile; counts only)
         case "/api/santa-cards": return json(await once(env, "santacards", 60) || await santaCards(env), 200, req);   // counts only
+        case "/api/park-roles": return json(await once(env, "parkroles", 60) || await parkRoles(env), 200, req);   // counts only
         case "/api/noa-dm": return json(await once(env, "noadmrun", 60) || await noaDmMail(env), 200, req);   // emails Noa his unread private messages now (counts only)
         case "/api/pending-sweep": return json(await once(env, "sweep", 60) || await pendingSweep(env), 200, req);
         case "/api/manual-trials": return json(await once(env, "mtrials", 60) || await manualTrials(env), 200, req);
@@ -1735,6 +1771,6 @@ export default {
   async scheduled(event, env, ctx) {
     if (event.cron === "*/5 * * * *") { ctx.waitUntil(noaDmMail(env).catch((e) => logErr(env, "email Noa his messages", e.message)).then(() => trialWaitRun(env)).catch((e) => logErr(env, "trials waiting for sign-in", e.message))); return; }   // private messages to Noa, emailed to him
     if (event.cron === "37 * * * *") { ctx.waitUntil(payCheckBatch(env).catch((e) => logErr(env, "payment check", e.message))); return; }   // the daily payment check, a few members per hour
-    if (event.cron === "7 * * * *") { ctx.waitUntil(endTrials(env).catch((e) => logErr(env, "end trials", e.message)).then(() => promoRun(env)).catch((e) => logErr(env, "promo price", e.message)).then(() => specialsRun(env)).catch((e) => logErr(env, "special classes", e.message)).then(() => markFormer(env)).catch((e) => logErr(env, "former members", e.message)).then(() => santaRun(env)).catch((e) => logErr(env, "secret santa", e.message))); return; }   // its own run = its own request budget
+    if (event.cron === "7 * * * *") { ctx.waitUntil(endTrials(env).catch((e) => logErr(env, "end trials", e.message)).then(() => promoRun(env)).catch((e) => logErr(env, "promo price", e.message)).then(() => specialsRun(env)).catch((e) => logErr(env, "special classes", e.message)).then(() => markFormer(env)).catch((e) => logErr(env, "former members", e.message)).then(() => santaRun(env)).catch((e) => logErr(env, "secret santa", e.message)).then(() => parkRoles(env)).catch((e) => logErr(env, "park list", e.message))); return; }   // its own run = its own request budget
     ctx.waitUntil(Promise.all([manualTrials(env).catch((e) => console.log("manual trials", e.message)).then(() => accessMail(env)).catch((e) => console.log("access mail", e.message)).then(() => event.cron === "0 9 * * *" ? null : unreadMail(env).catch((e) => console.log("unread mail", e.message)).then(() => pendingSweep(env)).catch((e) => console.log("pending sweep", e.message)).then(() => skoolMoveNotify(env)).catch((e) => console.log("move notify", e.message)).then(() => calSync(env)).catch((e) => console.log("calendar", e.message))), ytFeed(env)])); },
 };

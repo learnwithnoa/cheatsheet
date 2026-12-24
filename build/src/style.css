@@ -1026,7 +1026,7 @@ html.rd .lp .lp-fito button[data-fit]{font:500 16px/1.3 "Saira",system-ui,sans-s
 .lp-in .ag-new{text-align:left;border-color:var(--lp-line)}
 .lp-in .ag-new>summary{color:var(--lp-royal)}
 .lp-in .ag-small{margin-top:12px;font-size:13px;color:var(--lp-muted)}
-.lp-in .ag-form label{color:var(--lp-ink)}
+.lp-in .ag-form label{color:var(--lp-ink)}.lp-in .ag-form label small,.lp-in .ag-form small{font-size:12px}
 .lp-in .ag-form input,.lp-in .ag-form select,.lp-in .ag-form textarea{background:var(--lp-glass2);border-color:var(--lp-line);color:var(--lp-ink)}
 .lp-foot{position:relative;text-align:center;padding:26px 16px calc(34px + env(safe-area-inset-bottom,0px));font-size:13px;color:var(--lp-muted)}
 .lp-foot a{color:var(--lp-royal);font-weight:700}
@@ -2406,7 +2406,7 @@ html:not(.rd) .wl-card.rd-only{display:none!important}html.rd .wl-card.rd-no{dis
 .w-sense{border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--surface-2);line-height:1.4}
 .w-sense .m{margin-top:2px}.w-sense .ex{margin-top:4px;font-style:italic;opacity:.9}
 .w-sense .note-actions{margin-top:8px;flex-wrap:wrap;gap:6px}
-#v-interview .linklike{color:var(--c-sky,#4F9DF0);font-weight:700;text-decoration:underline;text-underline-offset:2px}
+#v-interview .linklike{color:var(--ink);text-decoration-color:var(--pop,#F2D21B)!important;text-decoration-thickness:3px!important;font-weight:700;text-decoration:underline;text-underline-offset:2px}
 
 /* keyboard hints only where there's a keyboard (phones and tablets: hidden) */
 @media (hover:none) and (pointer:coarse){ .kbd-hint{display:none!important} }

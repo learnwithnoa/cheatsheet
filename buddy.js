@@ -703,7 +703,7 @@ html.cs-focus .bd,html.cs-focus .bd-mini{display:none!important}
 .duel-gh{margin:16px 0 0;font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--muted,#666)}.duel-gh small{text-transform:none;letter-spacing:0;font-weight:600;margin-left:6px}
 .duel-gearg{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:8px}
 .dgt{display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;padding:10px 6px;border-radius:12px;background:var(--surface,#fff);border:1px solid var(--line,#ddd);opacity:.55}
-.dgt.on{opacity:1;border-color:color-mix(in srgb,#F5C842 55%,var(--line,#ddd))}.dgt .dgi{font-size:22px;line-height:1.2}.dgt b{font-size:13px}.dgt small{font-size:11.5px;color:var(--muted,#666);line-height:1.25}
+.dgt.on{opacity:1;border-color:color-mix(in srgb,#F5C842 55%,var(--line,#ddd))}.dgt .dgi{font-size:22px;line-height:1.2}.dgt b{font-size:13px}.dgt small{font-size:12px;color:var(--muted,#666);line-height:1.25}
 .duel-board h3{margin:14px 0 6px;font-size:15px}
 .duel-card{padding:10px 12px;border-radius:14px;background:var(--surface,#fff);border:1.5px solid var(--line,#ddd);margin:6px 0;font-size:14.5px}
 .duel-card.inc{border-color:#C2306F}.duel-card.mine{border-color:var(--green,#2E8B57)}
@@ -1901,7 +1901,7 @@ html.cs-calm .bd-z{animation:none;opacity:.8}
     gram: { ico: "🧠", name: "Grammar duel", how: "Who finishes more grammar practice rounds in 7 days? (up to 5 a day count)" }
   };
   const canDuel = r => !(r && r.hidden);   /* Nov 22 2026: everyone on Hibi can duel, club or not (Noa) */
-  const canDM = r => !(r && (r.private || r.hub) && r.club === false) && !(r && r.hidden);   /* club messages stay club-only; private students are linked with r.hub too */
+  const canDM = r => !(r && r.club === false) && !(r && r.hidden);   /* club messages stay club-only; private students are linked with r.hub too */
   let duelList = null, duelMeRole = null, lastDuelCheck = 0;
   function wordsSince(st, en) {
     let w = []; try { w = JSON.parse(localStorage.getItem("ncs-words") || "[]") || []; } catch (e) {}

@@ -2950,10 +2950,10 @@ renderStars();
 const FB_MAIL="learnwithnoa@gmail.com";
 const fbSection=document.getElementById("fbSection"), fbMsg=document.getElementById("fbMsg"), fbName=document.getElementById("fbName"), fbGmail=document.getElementById("fbGmail"), fbErr=document.getElementById("fbErr");
 let fbType="Something's missing";
-/* sections students can pick: never Noa's admin pages, and Class notes is a tab of My notebook now (Nov 22 2026 sweep) */
-const fbSkip=["feedback","students","members","classnotes","backup"], fbSeen=new Set();
-const fbOpts=[["General","General / the whole page"]].concat([...document.querySelectorAll("nav.side .navbtn")].filter(b=>!b.closest(".starred") && b.dataset.go && !fbSkip.includes(b.dataset.go) && !b.classList.contains("t-tab") && !b.classList.contains("t-mnav")).map(b=>{ const c=b.cloneNode(true); c.querySelectorAll('[aria-hidden="true"],.cn-count,.nav-lvl,svg').forEach(x=>x.remove()); return [b.dataset.go, b.dataset.go==="notes"?"Home":c.textContent.replace(/\d+$/,"").trim()]; })).filter(o=>!fbSeen.has(o[0])&&fbSeen.add(o[0]));
-{ const qi=fbOpts.findIndex(o=>o[0]==="quiz"); fbOpts.splice(qi<0?fbOpts.length:qi+1,0,["quiz/specific-purposes","Practice: English for Specific Purposes"]); }
+/* Dec 24 2026 (sweep, Noa): a few clear parts of Hibi instead of every page in the menu (it was a list of 48) */
+const fbOpts=[["General","General / the whole page"],["home","Home"],["coaching","My coaching or Sin Nervios (my classes)"],["club","Club: classes, wall, recordings, podcast"],["notebook","My notebook: words, notes, flashcards"],
+  ["quiz","Practice: grammar and pronunciation"],["packs","Practice: word packs and job interviews"],["grammar","Grammar pages in the menu (verb tenses, articles…)"],["tools","Translator, I'm stuck! and other tools"],
+  ["buddy","Study buddy, Buddy park, duels, members map"],["settings","Sign-in, my profile, settings, music, timer"]];
 fbSection.innerHTML=fbOpts.map(o=>'<option value="'+o[0]+'">'+esc(o[1])+'</option>').join("");
 const fbDraft=LS.get("ncs-feedback",{});
 if(fbDraft.msg) fbMsg.value=fbDraft.msg; if(fbDraft.name) fbName.value=fbDraft.name;

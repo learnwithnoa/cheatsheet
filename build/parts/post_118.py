@@ -1,7 +1,7 @@
 # after ext patches: buddy.js cache version + What's new entry for the two new modules
 import sys, re
 p=sys.argv[1]; s=open(p,encoding="utf-8").read()
-s=re.sub(r'buddy\.js\?v=\d+','buddy.js?v=112',s)
+s=re.sub(r'buddy\.js\?v=\d+','buddy.js?v=113',s)
 a='const CHANGELOG=[\n'
 assert s.count(a)==1
 if '2026-1113-mods' not in s:
@@ -1095,7 +1095,9 @@ if 'id:"2026-1224-fast"' not in s:
     ["⚡","Hibi opens faster","Home shows up sooner, especially on phones and slow internet.",""],
     ["🔎","No more tiny text","The smallest labels and buttons are bigger now, on every page.",""],
     ["❓","I'm stuck! moved to the menu","Home is a bit cleaner now. When you don't know how to say something, open <b>Tools → I'm stuck!</b> in the menu.","stuck"],
-    ["👋","See when Noa is online","Tap the green dot at the top (on phones, <b>studying now</b> on Home) to see if he's here too.",""]
+    ["👋","See when Noa is online","Tap the green dot at the top (on phones, <b>studying now</b> on Home) to see if he's here too.",""],
+    ["🔒","Safer","Hibi had a full security check: accounts are linked only by the Google email you sign in with, and less about each member is shared behind the scenes.",""],
+    ["💬","Easier feedback","<b>Send feedback</b> now has a few clear choices instead of a very long list.","feedback"]
   ], quiet:1},
 ''',1)
     open(p,"w",encoding="utf-8").write(s)

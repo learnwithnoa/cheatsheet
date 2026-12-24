@@ -102,14 +102,16 @@
     /* labels: right of the square, else left, above or below, whichever doesn't bump into a square or an earlier label */
     const sm=innerWidth<640, u=mode==="world"?1:g.cols/62, fs=mode==="region"?g.cols/(sm?30:42):zoomed?(sm?2.6:1.6):(sm?4.4:2.3), boxes=[], hit=(r)=>boxes.some(o=>r.x<o.x+o.w&&r.x+r.w>o.x&&r.y<o.y+o.h&&r.y+r.h>o.y)||r.x<0||r.x+r.w>g.cols||r.y<0||r.y+r.h>g.rows;
     const L=list.slice().sort((a,b)=>b.n-a.n).map(p=>{ const [x,y]=xy(p.la,p.lo), sz=(mode==="region"?(1+Math.sqrt(p.n)*.42)*u:(zoomed?1.4:1.6)+Math.sqrt(p.n)*(zoomed?.55:.8))*(sm?1.5:1); boxes.push({x:x-sz/2,y:y-sz/2,w:sz,h:sz}); return {p,x,y,sz}; });
-    let pins=""; L.forEach(({p,x,y,sz})=>{ const mine=p.ppl.some(q=>q.me), t=(p.label+" "+p.n).toUpperCase(), w=t.length*fs*.62, h=fs*1.05, g6=.5*Math.max(1,u*.8);
+    let pins="", lab=0; L.forEach(({p,x,y,sz})=>{ const mine=p.ppl.some(q=>q.me), t=(p.label+" "+p.n).toUpperCase(), w=t.length*fs*.62, h=fs*1.05, g6=.5*Math.max(1,u*.8);
       const opts=[{x:x+sz/2+g6,y:y-h/2,a:"start"},{x:x-sz/2-g6-w,y:y-h/2,a:"end"},{x:x-w/2,y:y-sz/2-g6-h,a:"middle"},{x:x-w/2,y:y+sz/2+g6,a:"middle"},{x:x+sz/2+g6,y:y-h*1.3,a:"start"},{x:x+sz/2+g6,y:y+h*.3,a:"start"},{x:x-sz/2-g6-w,y:y-h*1.3,a:"end"},{x:x-sz/2-g6-w,y:y+h*.3,a:"end"}];
       const ov=r=>boxes.reduce((t,b)=>t+Math.max(0,Math.min(r.x+w,b.x+b.w)-Math.max(r.x,b.x))*Math.max(0,Math.min(r.y+h,b.y+b.h)-Math.max(r.y,b.y)),0)+(r.x<0||r.x+w>g.cols||r.y<0||r.y+h>g.rows?w*h:0);
-      const o=opts.find(r=>!hit({x:r.x,y:r.y,w,h}))||opts.slice().sort((a,b)=>ov(a)-ov(b))[0]; boxes.push({x:o.x,y:o.y,w,h});
+      const free=opts.find(r=>!hit({x:r.x,y:r.y,w,h})), o=free||opts.slice().sort((a,b)=>ov(a)-ov(b))[0];
+      /* phones (Noa, Dec 24 2026): names only where they fit without touching another one, the biggest places first; tapping a square shows its name in the card */
+      const show=!sm||(free&&lab<6)||p.id===sel||mine; if(show){ lab++; boxes.push({x:o.x,y:o.y,w,h}); }
       const tx=o.a==="start"?o.x:o.a==="end"?o.x+w:o.x+w/2;
       pins+=`<g class="mm-pin${p.id===sel?" sel":""}${mine?" me":""}" data-mm="${esc(p.id)}" tabindex="0" role="button" aria-label="${esc(p.name)}: ${p.n} ${p.n===1?"person":"people"}${p.o?`, ${p.o} studying now`:""}">`+
         (p.o?`<rect class="mm-on" x="${x-sz/2}" y="${y-sz/2}" width="${sz}" height="${sz}" style="stroke-width:${(sz*.14).toFixed(2)}"/>`:"")+`<rect class="mm-b" x="${x-sz/2}" y="${y-sz/2}" width="${sz}" height="${sz}"/>`+
-        `<text x="${tx}" y="${o.y+h*.8}" text-anchor="${o.a}" style="font-size:${fs}px">${esc(p.label)} ${p.n}</text></g>`; });
+        (show?`<text x="${tx}" y="${o.y+h*.8}" text-anchor="${o.a}" style="font-size:${fs}px">${esc(p.label)} ${p.n}</text>`:"")+`</g>`; });
     const tot=ps.length, on=ps.filter(p=>p.on).length, p=all.find(x=>x.id===sel);
     const ppl=p?p.ppl.slice().sort((a,b)=>(b.me-a.me)||(b.on-a.on)||a.first.localeCompare(b.first)):[];
     const shown=ppl.slice(0,60), more=ppl.length-shown.length;   /* the list scrolls inside the side card on computers (Noa, Dec 21 2026: option C) */
