@@ -148,7 +148,7 @@ Noa (he/him, spelled "Noa") is an English coach in Chile. He isn't a developer: 
 - Security check (OWASP Top 10; Noa approved fixes 1–5, Dec 24 2026):
   Accounts are matched ONLY by the email they sign in with, and only if Noa let them in (access/{email}); a matching name is just a "maybe" for Noa (hubview.js matchAccounts; hubsync club_member_uids, match_accounts, sn_sync; private-students.html). Never match by name again.
   firestore.rules: users/{uid}.email must be the person's own Google email; hbApproved needs Google's sign-in; roles/{uid} is readable only by that person, Noa and the helper. What the park and the map need about others = clubPublic/parkroles (parkRole() in build/cloud.js AND pay/worker.js, keep them the same; rebuilt hourly + when Noa opens Hibi).
-  tools/rules_sync.py runs tools/rules_tests.py (Google's rules tester) before publishing the rules and refuses if one fails: add a case for every new rule.
+  The Firestore rules workflow runs tools/rules_test.mjs on a test copy of the database before publishing the rules, and publishes nothing if one check fails: add a case for every new rule.
   Admin pages: members' data goes through csSafe (safe.js) when it's shown; "View as" does the same in cloud.js; a CSP line in the head of both pages lists each inline script's fingerprint (tools/csp.py, run by build.sh, ci.sh and the publish job), so no on…="" attributes there: use addEventListener. Test: `node build/test/safe_t.js` (in ci.sh).
   /api/ai and /api/tts are only for people Noa let in (memberOK). /api/policies emails the copy only to let-in addresses.
   This repo is public: open security to-dos are discussed with Noa in chat, never written here.

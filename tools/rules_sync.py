@@ -4,7 +4,8 @@
 Run by .github/workflows/firestore-rules.yml with the FIREBASE_SERVICE_ACCOUNT secret:
   python3 tools/rules_sync.py fetch    -> writes the rules that are live now into firestore.rules (if the file is missing)
   python3 tools/rules_sync.py deploy   -> publishes firestore.rules (only if it differs from what's live)
-Writes a short report to tools/rules-log.txt (no secrets)."""
+Writes a short report to tools/rules-log.txt (no secrets).
+Before "deploy", the workflow runs tools/rules_test.mjs (Dec 24 2026): if one check fails, nothing is published."""
 import json, os, sys, datetime
 import google.auth.transport.requests
 from google.oauth2 import service_account
@@ -15,19 +16,10 @@ cred = service_account.Credentials.from_service_account_info(sa, scopes=["https:
 sess = google.auth.transport.requests.AuthorizedSession(cred)
 API = "https://firebaserules.googleapis.com/v1"
 log = [f"{datetime.datetime.utcnow().isoformat()}Z {sys.argv[1]}"]
-
-def check(content):
-    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-    import rules_tests
-    r = sess.post(f"{API}/projects/{proj}:test", json={"source": {"files": [{"name": "firestore.rules", "content": content}]}, "testSuite": {"testCases": [c for _, c in rules_tests.CASES]}})
-    if r.status_code >= 300: return ["could not test: " + r.text[:600]]
-    d = r.json(); out = ["syntax: " + str(i.get("description"))[:200] for i in d.get("issues", []) if i.get("severity") == "ERROR"]
-    res = d.get("testResults", [])
-    for (name, _), x in zip(rules_tests.CASES, res):
-        if x.get("state") != "SUCCESS": out.append(name + ": " + str(x.get("state")) + " " + " ".join(x.get("debugMessages", []))[:200])
-    if len(res) != len(rules_tests.CASES): out.append("only %d of %d checks ran" % (len(res), len(rules_tests.CASES)))
-    log.append("rule checks: %d of %d passed" % (len(rules_tests.CASES) - len([o for o in out if not o.startswith("syntax")]), len(rules_tests.CASES)))
-    return out
+if os.path.exists("/tmp/rules-test.txt"): log += [l.strip() for l in open("/tmp/rules-test.txt") if l.startswith(("FAIL", "rule checks"))]
+if sys.argv[1] == "deploy" and not any("rule checks: all" in l for l in log):
+    log.append("NOT PUBLISHED: the rule checks didn't pass, the rules that were live stay on")
+    open("tools/rules-log.txt", "w").write("\n".join(log) + "\n"); print("\n".join(log)); sys.exit(0)
 
 def live():
     r = sess.get(f"{API}/projects/{proj}/releases/cloud.firestore"); r.raise_for_status()
@@ -50,8 +42,6 @@ try:
             log.append("no change")
         else:
             open("firestore.rules.previous", "w").write(cur)   # the rules that were live before, to roll back
-            bad = check(new)   # Dec 24 2026: a few must-always-be-true checks first (tools/rules_tests.py); nothing is published if one fails
-            if bad: raise RuntimeError("NOT PUBLISHED, checks failed: " + "; ".join(bad))
             r = sess.post(f"{API}/projects/{proj}/rulesets", json={"source": {"files": [{"name": "firestore.rules", "content": new}]}})
             if r.status_code >= 300:
                 log.append("REJECTED (rules not published): " + r.text[:1500])
