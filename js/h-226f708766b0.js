@@ -1,4 +1,4 @@
-
+window.__lzGot("lessons",function(){
 /* ---------- "📖 Learn it" lessons for the other grammar modules (Nov 2026). Same shape as lesson_pp.js. ---------- */
 Object.assign(window.PS_LESSONS = window.PS_LESSONS || {}, {
 
@@ -1964,3 +1964,4 @@ vhl: {
 }
 });
 
+});

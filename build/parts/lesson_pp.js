@@ -128,8 +128,14 @@ pp: {
   window.__psLesson = function (id) {
     const L = window.PS_LESSONS && window.PS_LESSONS[id]; if (!L) return "";
     const seen = get("cs-lesson-seen-" + id, ""); if (!seen) set("cs-lesson-seen-" + id, "1");
-    return `<details class="card ps-lesson" data-plid="${esc(id)}"${seen ? "" : " open"}><summary><span class="pl-ico" aria-hidden="true">📖</span><span class="pl-sum">${sum(id)}</span></summary><div class="pl-in">${inner(id)}</div></details>`;
+    if (L.lz) lazy();
+    return `<details class="card ps-lesson" data-plid="${esc(id)}"${seen ? "" : " open"}><summary><span class="pl-ico" aria-hidden="true">📖</span><span class="pl-sum">${sum(id)}</span></summary><div class="pl-in">${L.lz ? WAIT : inner(id)}</div></details>`;
   };
+  /* the lessons load a moment after the page (build/lazy.js): a lesson opened before that fills in as soon as they arrive */
+  const WAIT = `<p class="muted" style="margin:8px 0">Opening the lesson…</p>`;
+  const lazy = () => window.__lz("lessons").then(() => document.querySelectorAll(".ps-lesson").forEach(d => { const id = d.dataset.plid; if (window.PS_LESSONS[id] && !window.PS_LESSONS[id].lz) d.querySelector(".pl-in").innerHTML = inner(id); }))
+    .catch(() => document.querySelectorAll(".ps-lesson").forEach(d => { if (window.PS_LESSONS[d.dataset.plid].lz) d.querySelector(".pl-in").innerHTML = `<p class="muted" style="margin:8px 0">Couldn’t open the lesson. Check your internet and <button type="button" class="linkish" data-plretry>try again</button>.</p>`; }));
+  document.addEventListener("click", e => { const b = e.target.closest("[data-plretry]"); if (b) { b.closest(".pl-in").innerHTML = WAIT; lazy(); } });
   const repaint = el => { const d = el.closest(".ps-lesson"); if (!d) return; d.querySelector(".pl-in").innerHTML = inner(d.dataset.plid); d.querySelector(".pl-sum").innerHTML = sum(d.dataset.plid); };
   document.addEventListener("click", e => {
     const t = e.target.closest("[data-pltab],[data-pllang],[data-plsay],[data-plshow]"); if (!t || !t.closest(".ps-lesson")) return;

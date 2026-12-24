@@ -1335,42 +1335,20 @@ function todays5(){
   paintLink();
 })();
 
-⟦include:parts/psbank.js⟧
 ⟦include:parts/vocbank.js⟧
-⟦include:parts/ppbank.js⟧
-⟦include:parts/edbank.js⟧
-⟦include:parts/presbank.js⟧
-⟦include:parts/ingbank.js⟧
-⟦include:parts/coubank.js⟧
-⟦include:parts/iqbank.js⟧
-⟦include:parts/futbank.js⟧
-⟦include:parts/pccbank.js⟧
-⟦include:parts/getbank.js⟧
-⟦include:parts/sabank.js⟧
-⟦include:parts/artbank.js⟧
-⟦include:parts/condbank.js⟧
-⟦include:parts/psppbank.js⟧
-⟦include:parts/wobank.js⟧
-⟦include:parts/thbank.js⟧
-⟦include:parts/intbank.js⟧
-⟦include:parts/prepbank.js⟧
-⟦include:parts/cwbank.js⟧
-⟦include:parts/vexbank.js⟧
-⟦include:parts/vphbank.js⟧
-⟦include:parts/vtrbank.js⟧
-⟦include:parts/vwkbank.js⟧
-⟦include:parts/vprbank.js⟧
-⟦include:parts/vptbank.js⟧
-⟦include:parts/vmtbank.js⟧
-⟦include:parts/vhlbank.js⟧
-⟦include:parts/prcbank.js⟧
-⟦include:parts/modbank.js⟧
-⟦include:parts/cmpbank.js⟧
-⟦include:parts/qtybank.js⟧
-⟦include:parts/pfbank.js⟧
-⟦include:parts/pasbank.js⟧
-⟦include:parts/relbank.js⟧
-⟦include:parts/repbank.js⟧
+/* ---------- lazy practice content (Dec 24 2026): the text of the ~4,000 questions loads a moment after the page (build/lazy.js, 000-lazy-pieces.js).
+   Here: every stage and test with its real questions as empty objects (only their id), so progress, stars, My mistakes and the tiles work right away.
+   csBanks() fills those same objects in; start(), renderMis() and Print wait for it. A new bank also goes in BANKS in build/lazy.js. ---------- */
+const BANK_SK=⟦lazy:banks-skel⟧;
+{ const un=l=>{ const o=[]; l.forEach(x=>{ if(Array.isArray(x)) for(let i=0;i<x[2];i++) o.push({id:x[0]+(x[1]+i)}); else o.push({id:x}); }); return o; };
+  Object.keys(BANK_SK).forEach(n=>{ if(/_TEST$/.test(n)){ BANK_SK[n]=un(BANK_SK[n]); return; }
+    BANK_SK[n].forEach(st=>{ st.items=un(st.items); if(st.stories) st.stories.forEach(x=>{ x.items=x.items.map(i=>st.items[i]); }); }); }); }
+const {PS_STAGES,PS_TEST,PP_STAGES,PP_TEST,ED_STAGES,ED_TEST,PRS_STAGES,PRS_TEST,ING_STAGES,ING_TEST,COU_STAGES,COU_TEST,IQ_STAGES,IQ_TEST,FUT_STAGES,FUT_TEST,PCC_STAGES,PCC_TEST,GET_STAGES,GET_TEST,SA_STAGES,SA_TEST,ART_STAGES,ART_TEST,COND_STAGES,COND_TEST,PSPP_STAGES,PSPP_TEST,WO_STAGES,WO_TEST,TH_STAGES,TH_TEST,INT_STAGES,INT_TEST,PREP_STAGES,PREP_TEST,CW_STAGES,CW_TEST,VEX_STAGES,VEX_TEST,VPH_STAGES,VPH_TEST,VTR_STAGES,VTR_TEST,VWK_STAGES,VWK_TEST,VPR_STAGES,VPR_TEST,VPT_STAGES,VPT_TEST,VMT_STAGES,VMT_TEST,VHL_STAGES,VHL_TEST,PRC_STAGES,PRC_TEST,MOD_STAGES,MOD_TEST,CMP_STAGES,CMP_TEST,QTY_STAGES,QTY_TEST,PF_STAGES,PF_TEST,PAS_STAGES,PAS_TEST,REL_STAGES,REL_TEST,REP_STAGES,REP_TEST}=BANK_SK;
+const csBanks=window.__csBanks=()=>window.__lz("banks").then(full=>{ if(csBanks.ok) return;
+  Object.keys(BANK_SK).forEach(n=>{ const a=BANK_SK[n], b=full[n];
+    if(/_TEST$/.test(n)) a.forEach((q,i)=>Object.assign(q,b[i]));
+    else a.forEach((st,i)=>{ st.items.forEach((q,j)=>Object.assign(q,b[i].items[j])); st.why=b[i].why; st.es=b[i].es; }); });
+  csBanks.ok=true; });
 /* ---------- Practice home page, grammar modules, My mistakes, weekly goal ---------- */
 (function(){
   const view=document.getElementById("v-quiz"), hub=document.getElementById("prHub"); if(!view||!hub) return;
@@ -1530,7 +1508,7 @@ function todays5(){
     round=null; if(mod){ setMod(mod); show("ps",true); } else if(inv[last]) show(inv[last],true); else if(inv[parts[0]]) show(inv[parts[0]],true); else show(null,true);
     syncUrl(); };
   function show(p,fromPop){
-    cur=p||null;
+    cur=p||null; if(!csBanks.ok&&!view.hidden) csBanks().catch(()=>{});
     /* Dec 3 2026 (Noa): a "go straight to this module" link (Noa recommends…) opens Practice → Grammar → the module in one go:
        those in-between steps replace each other, so the browser's Back returns to where you were (e.g. My coaching), not to the Grammar list */
     if(!fromPop&&!view.hidden){ try{ const st=history.state||{}; if(st.cs&&st.v==="quiz"&&(st.pp||null)!==cur){ if((window.__csNoPushUntil||0)>Date.now()) history.replaceState({cs:1,v:"quiz",pp:cur,m:M,n:st.n|0},"",hashFor(cur)); else history.pushState({cs:1,v:"quiz",pp:cur,m:M,n:(st.n|0)+1},"",hashFor(cur)); } }catch(e){} }
@@ -1582,7 +1560,14 @@ function todays5(){
   /* ---- a round ---- */
   let round=null;
   const nrm=s=>String(s||"").toLowerCase().replace(/[’‘`´]/g,"'").replace(/[.?!,]+$/g,"").replace(/\bdidn't\b/g,"did not").replace(/\bwasn't\b/g,"was not").replace(/\bweren't\b/g,"were not").replace(/\bhaven't\b/g,"have not").replace(/\bhasn't\b/g,"has not").replace(/\s+/g," ").trim();
+  /* the questions' text may still be on its way (only in the first seconds after opening Hibi, or offline) */
+  let bankT=0;
+  function needBanks(k,cb){ if(csBanks.ok) return true; const me=++bankT, el=$(k==="mis"?"misArea":"psArea"), here=()=>me===bankT&&cur===k&&!round;
+    if(el) el.innerHTML='<div class="card"><p class="muted" style="margin:0" aria-live="polite">Getting your questions ready…</p></div>';
+    csBanks().then(()=>{ if(here()) cb(); },()=>{ if(!here()||!el) return; el.innerHTML='<div class="card"><p style="margin:0 0 12px"><b>The questions couldn\'t load.</b> Check your internet and try again. If it keeps happening, refresh the page.</p><button class="pill-btn pill-green" type="button" data-bankretry>Try again</button></div>'; el.querySelector("[data-bankretry]").onclick=()=>needBanks(k,cb); });
+    return false; }
   function start(kind,stage){
+    if(kind!=="voc"&&!csBanks.ok){ const k=kind==="mis"?"mis":"ps"; round=null; if(cur!==k) show(k); if(!needBanks(k,()=>start(kind,stage))) return; }
     let pool, title;
     let story=null;
     if(kind==="ps"){ const st=MD().stages[stage-1]; { const m0=mods(), p0=ps(); if(p0.pause&&p0.pause.n===stage){ delete p0.pause; m0[M]=p0; LS.set("ncs-mods",m0); } }
@@ -1686,7 +1671,7 @@ function todays5(){
       if(R.retry||at>=R.list.length){ finish(); return; }
       if(at>0&&!R.story&&R.list.every(x=>x.q&&ITEM[x.q.id])){ const m=mods(), p=ps(); p.pause={n:R.stage,ids:R.list.map(x=>x.q.id),mc:R.list.map(x=>!!x.mc),i:at,score:R.score,missed:R.missed.map(x=>x.q.id),t:Date.now()}; const h0=(p.h||[])[0]; if(!(h0&&h0.k==="stop"&&h0.n===R.stage&&h0.at===at)) hist(p,{k:"stop",n:R.stage,sc:R.score,at}); p.last=Date.now(); m[M]=p; LS.set("ncs-mods",m); }
       round=null; renderStages(); return; }
-    const pc=e.target.closest("[data-pscont]"); if(pc){ const p=ps(), pz=p.pause, st=pz&&MD().stages.find(x=>x.n===pz.n);
+    const pc=e.target.closest("[data-pscont]"); if(pc){ if(!csBanks.ok){ needBanks("ps",()=>{ renderStages(); const b=$("psArea").querySelector("[data-pscont]"); if(b) b.click(); }); return; } const p=ps(), pz=p.pause, st=pz&&MD().stages.find(x=>x.n===pz.n);
       if(!pz||!st||!pz.ids.every(id=>ITEM[id])){ if(pz){ const m=mods(); delete p.pause; m[M]=p; LS.set("ncs-mods",m); } renderStages(); return; }
       const list=pz.ids.map((id,j)=>({q:ITEM[id],mc:!!pz.mc[j]}));
       round={kind:"ps",stage:pz.n,title:"Stage "+st.n+" · "+st.t,list,i:pz.i,score:pz.score|0,missed:(pz.missed||[]).map(id=>list.find(x=>x.q.id===id)).filter(Boolean),retry:false,answered:false,story:null};
@@ -1743,6 +1728,7 @@ function todays5(){
   function renderMis(){
     const box=$("misArea"); if(!box) return; const ids=misList(), m=mis();
     if(!ids.length){ box.innerHTML='<div class="card"><p style="margin:0 0 10px"><b>Nothing to review yet 🎉</b></p><p class="muted" style="margin:0 0 12px">When you miss a question in a grammar stage, it shows up here so you can practice it again later.</p><button class="pill-btn" type="button" data-pr="gram">Go to Grammar</button></div>'; return; }
+    if(!needBanks("mis",renderMis)) return;
     box.innerHTML='<div class="card"><p style="margin:0 0 12px">You have <b>'+ids.length+'</b> '+(ids.length===1?"question":"questions")+' to review. Get one right twice in a row and it leaves the list.</p>'+
       '<ul class="mis-list">'+ids.slice(0,8).map(id=>'<li>'+esc(ITEM[id].q).replace("___","<b>"+esc(ITEM[id].a[0])+"</b>")+(m[id].n>1?' <small>missed '+m[id].n+'×</small>':"")+'</li>').join("")+(ids.length>8?'<li class="muted">…and '+(ids.length-8)+' more</li>':"")+'</ul>'+
       '<button class="pill-btn pill-green" type="button" data-misstart>Review '+Math.min(10,ids.length)+(ids.length===1?" question":" questions")+'</button></div>';
@@ -1750,6 +1736,8 @@ function todays5(){
 
   /* ---- open from elsewhere (notebook "Practice this") ---- */
   window.__prShow=(p,fromPop,m)=>{ round=null; if(m&&MODS[m]) setMod(m); show(p,fromPop); };
+  /* a direct link to a module draws its stages before the lessons' script has run: draw them again with the lesson on top (042-lesson-present-perfect.js) */
+  window.__prLessons=()=>{ if(cur==="ps"&&!round&&!view.hidden) renderStages(); };
   window.csVocSet=function(id){ if(!VSET[id]) return; go("quiz",true); round=null; vsCur=id; vsMode="list"; show("vset"); window.scrollTo({top:0}); };
   window.csPractice=function(p,stage,mod){ go("quiz",true); round=null; if(mod) setMod(mod); if(p==="ps"&&stage){ start("ps",stage); } else show(p); };
   document.addEventListener("click",e=>{ const b=e.target.closest("[data-psgo]"); if(!b) return; e.preventDefault(); window.csPractice("ps",+b.dataset.psgo||0,b.dataset.psmod||"ps"); });
@@ -3402,9 +3390,13 @@ clInClub(); document.addEventListener("cs-club",clInClub);
 function clItems(e){
   return '<ul class="cl-items">'+e.items.filter(it=>it[3]!=="backup").map(([ic,b,t,go])=>'<li><span class="cl-ic" aria-hidden="true">'+ic+'</span><div><b>'+b+':</b> '+t+(go?' <button class="foot-link cl-go" type="button" '+(go==="music"?'data-openmusic':/^bdhome/.test(go)?'data-bdhome="'+go.slice(7)+'"':'data-go="'+go+'"')+'>'+(go==="music"?'Try it':'Open')+' →</button>':'')+'</div></li>').join("")+'</ul>';
 }
-const CL_T=e=>{ const t=Date.parse(e.date); return isNaN(t)?0:t; }, CL_CUT=CL_T(CHANGELOG[0])-14*864e5;
-document.getElementById("clList").innerHTML=CHANGELOG.map((e,i)=>{ const au=e.aud?' data-aud="'+e.aud+'"':''; return (i>0&&CL_T(e)&&CL_T(e)<CL_CUT?'<div class="cl-old"'+au+' hidden>':'<div'+au+'>')+'<article class="card cl-entry"><div class="cl-head"><span class="cl-date">'+e.date+'</span>'+(i===0?'<span class="badge new">latest</span>':'')+'</div><h2 class="cl-title">'+e.title+'</h2>'+clItems(e)+'</article></div>'; }).join("")+'<button type="button" class="swap cl-older" id="clOlder">Show older updates</button>';
-(function(){ const b=document.getElementById("clOlder"); if(!document.querySelector("#clList .cl-old")){ b.remove(); return; } b.addEventListener("click",()=>{ document.querySelectorAll("#clList .cl-old").forEach(x=>x.hidden=false); b.remove(); }); })();
+/* Dec 24 2026: the list is drawn when What's new opens, and the updates older than two weeks load only with "Show older updates" (build/parts/post_zz_news.py) */
+const clCard=(e,i)=>'<div'+(e.aud?' data-aud="'+e.aud+'"':'')+'><article class="card cl-entry"><div class="cl-head"><span class="cl-date">'+e.date+'</span>'+(i===0?'<span class="badge new">latest</span>':'')+'</div><h2 class="cl-title">'+e.title+'</h2>'+clItems(e)+'</article></div>';
+(function(){ const v=document.getElementById("v-changelog"), l=document.getElementById("clList"); let done=false;
+  const draw=()=>{ if(done||v.hidden) return; done=true; l.innerHTML=CHANGELOG.map(clCard).join("")+'<button type="button" class="swap cl-older" id="clOlder">Show older updates</button>';
+    const b=document.getElementById("clOlder"); b.addEventListener("click",()=>{ b.disabled=true; b.textContent="Opening…";
+      window.__lz("news").then(old=>{ b.insertAdjacentHTML("beforebegin",old.map(e=>clCard(e,1)).join("")); b.remove(); },()=>{ b.disabled=false; b.textContent="Couldn't open them. Try again"; }); }); };
+  new MutationObserver(draw).observe(v,{attributes:true,attributeFilter:["hidden"]}); draw(); })();
 const wn=document.getElementById("whatsnew"), wnBd=document.getElementById("wnBackdrop");
 const wnFill=()=>{ CL_POP=CHANGELOG.find(e=>CL_LOUD(e)&&CL_VIS(e))||CHANGELOG.find(e=>!e.quiet&&CL_VIS(e))||CL_POP0; document.getElementById("wnBody").innerHTML='<p class="cl-date" style="margin:0 0 6px">'+CL_POP.date+' · '+CL_POP.title+'</p>'+clItems(CL_POP); };
 wnFill();
@@ -3430,7 +3422,7 @@ else if(LS.get("ncs-seen-version","")!==CL_LATEST){
   const wnGo=()=>{ wnFill();
     if(!wnUnseen()){ if(wnAnyNew()){ const f=document.querySelector('footer [data-go="changelog"]'); if(f) f.classList.add("cs-new"); } else LS.set("ncs-seen-version",CL_LATEST); return; }
     /* Hibi 3.0 (Dec 3 2026, Noa): everyone sees the launch news once, even with "See fewer" / "Never" / calm mode */
-    if(!LS.get("ncs-wn30",0)&&typeof CHANGELOG!=="undefined"&&CHANGELOG.some(c=>c.id==="2026-3.0")){ LS.set("ncs-wn30",1); openWN(); return; }
+    if(!LS.get("ncs-wn30",0)){ LS.set("ncs-wn30",1); openWN(); return; }
     if(document.documentElement.classList.contains("cs-calm")||wnPref==="none"||(wnPref==="week"&&Date.now()-wnLast<7*864e5)){ const f=document.querySelector('footer [data-go="changelog"]'); if(f) f.classList.add("cs-new"); }
     else { if(wnPref==="week") wnWeekly(); openWN(); } };
   setTimeout(()=>{ if(window.__csClubKnown) wnGo(); else { let done=false; const go=()=>{ if(done) return; done=true; wnGo(); }; document.addEventListener("cs-club",()=>setTimeout(go,0),{once:true}); setTimeout(go,4000); } },500);

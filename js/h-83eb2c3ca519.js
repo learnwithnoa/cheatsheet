@@ -87,6 +87,8 @@ ${test.length ? `<section class="stage"><div class="sh"><span class="sn">🏁</s
   window.__printModuleHTML = id => { const md = window.__prModFull && window.__prModFull(); return md && (!id || md.id === id) ? build(md) : ""; };
 
   function doPrint() {
+    /* the questions and lessons load a moment after the page: wait for them if someone is that fast */
+    if (window.__csBanks && !window.__csBanks.ok || Object.values(window.PS_LESSONS || {}).some(l => l.lz)) { Promise.all([window.__csBanks(), window.__lz("lessons")]).then(doPrint).catch(() => window.toast && window.toast("Couldn't get the module ready. Check your internet and try again.")); return; }
     const md = window.__prModFull && window.__prModFull(); if (!md) return;
     const html = build(md);
     let w = null; try { w = window.open("", "_blank"); } catch (e) {}

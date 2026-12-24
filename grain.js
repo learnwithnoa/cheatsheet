@@ -21,7 +21,7 @@
     if(R.classList.contains("gr-full")!==f) R.classList.toggle("gr-full",f); if(R.classList.contains("gr-nav")!==v) R.classList.toggle("gr-nav",v); }
   function soon(){ if(!q) q=requestAnimationFrame(look); }
   window.__csGrain=look;
-  function go(){ look();
+  function go(){ setTimeout(look,250);   /* not while the page is still opening (Dec 24 2026) */
     new MutationObserver(look).observe(document.body,{childList:true});                                                         /* a window added to the page: before it's painted */
     new MutationObserver(soon).observe(document.body,{subtree:true,attributes:true,attributeFilter:["hidden","open"]});         /* a window shown or hidden */
     ["click","keyup","resize","scroll","transitionend","animationend","hashchange"].forEach(function(e){ addEventListener(e,soon,{passive:true,capture:true}); });

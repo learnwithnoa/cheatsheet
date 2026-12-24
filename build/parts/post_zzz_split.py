@@ -3,7 +3,7 @@
 # (js/h-<hash>.js; module scripts go next to index.html as m-<hash>.js so their imports still work).
 # A file only gets a new name when its content changes, so phones keep the unchanged parts after an update
 # and only download what's new. sw.js serves these files from its cache once it has them.
-import sys, os, re, hashlib, glob
+import sys, os, re, hashlib, glob, json
 path = sys.argv[1]
 root = os.path.dirname(os.path.abspath(path))
 s = open(path, encoding="utf-8").read()
@@ -24,14 +24,16 @@ while True:
     parts.append(s[i:a_st])
     if len(body) >= MIN:
         body = re.sub(r'url\(\s*(["\']?)(img/|fonts/|icons?/)', r'url(\1../\2', body)   # relative to css/ now
-        h = hashlib.sha256(body.encode("utf-8")).hexdigest()[:12]; name = f"css/s-{h}.css"; fp = os.path.join(root, name)
-        if not os.path.exists(fp): open(fp, "w", encoding="utf-8").write(body)
-        keep_css.add(os.path.abspath(fp)); parts.append(f'<link rel="stylesheet" href="{name}">')
+        # Dec 24 2026: /*CSSCUT*/ marks where it is cut, so a change in one part doesn't make phones download all of it again (same order as before)
+        for piece in [x for x in body.split("/*CSSCUT*/") if x.strip()]:
+            h = hashlib.sha256(piece.encode("utf-8")).hexdigest()[:12]; name = f"css/s-{h}.css"; fp = os.path.join(root, name)
+            if not os.path.exists(fp): open(fp, "w", encoding="utf-8").write(piece)
+            keep_css.add(os.path.abspath(fp)); parts.append(f'<link rel="stylesheet" href="{name}">')
     else:
         parts.append(s[a_st:c2 + 8])
     i = c2 + 8
 s = "".join(parts)
-out, i, keep = [], 0, set()
+out, i, keep, lazy = [], 0, set(), {}
 while True:
     a = s.find("<script", i)
     if a < 0:
@@ -42,6 +44,15 @@ while True:
     end = s.find(">", c) + 1
     body = s[e + 1:c]
     out.append(s[i:a])
+    lz = re.match(r'<script type="text/plain" data-lazy="([a-z]+)">$', tag)
+    if lz:   # Dec 24 2026: pieces that load a moment after the page (src/scripts/000-lazy-pieces.js)
+        h = hashlib.sha256(body.encode("utf-8")).hexdigest()[:12]; name = f"js/h-{h}.js"; fp = os.path.join(root, name)
+        if not os.path.exists(fp): open(fp, "w", encoding="utf-8").write(body)
+        keep.add(os.path.abspath(fp)); lazy[lz.group(1)] = name; i = end; continue
+    if tag == "<script data-late>":   # Dec 24 2026: extras that Home doesn't wait for (they still run in this order, right after the page is read)
+        h = hashlib.sha256(body.encode("utf-8")).hexdigest()[:12]; name = f"js/h-{h}.js"; fp = os.path.join(root, name)
+        if not os.path.exists(fp): open(fp, "w", encoding="utf-8").write(body)
+        keep.add(os.path.abspath(fp)); out.append(f'<script defer src="{name}"></script>'); i = end; continue
     kind = "classic" if tag == "<script>" else "module" if tag == '<script type="module">' else None
     if kind and len(body) >= MIN and "</script" not in body.lower():
         h = hashlib.sha256(body.encode("utf-8")).hexdigest()[:12]
@@ -57,6 +68,9 @@ while True:
         out.append(s[a:end])
     i = end
 s2 = "".join(out)
+if lazy:
+    assert s2.count("/*LZMAP*/{}") == 1
+    s2 = s2.replace("/*LZMAP*/{}", json.dumps(lazy))
 # the files from older builds are no longer used
 for f in glob.glob(os.path.join(root, "js", "h-*.js")) + glob.glob(os.path.join(root, "m-*.js")) + glob.glob(os.path.join(root, "css", "s-*.css")):
     if os.path.abspath(f) not in keep and os.path.abspath(f) not in keep_css:

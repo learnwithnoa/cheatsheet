@@ -231,7 +231,7 @@
   }
   if(RD){ setInterval(()=>{ if(document.getElementById("rdMore")) moreCards(); },1500);
     /* a card that redraws itself (e.g. Around the world → Yesterday) loses its strip: put it back in the same frame, so nothing jumps */
-    let mq=0; const mo=new MutationObserver(()=>{ if(mq) return; mq=1; queueMicrotask(()=>{ mq=0; if(document.getElementById("rdMore")) moreCards(); }); });
+    let mq=0; const mo=new MutationObserver(()=>{ if(mq||root.classList.contains("hm-wait")) return;   /* while Home opens the cards are still hidden: once at the end is enough */ mq=1; queueMicrotask(()=>{ mq=0; if(document.getElementById("rdMore")) moreCards(); }); });
     const watch=()=>{ const v=document.getElementById("v-notes"); if(v){ mo.observe(v,{childList:true,subtree:true}); } else setTimeout(watch,500); }; watch(); }
   /* the card you jump to lights up for a moment so you can see where you landed */
   /* pocket pet shell color (Settings in the buddy's home), synced like the pop color */
@@ -404,7 +404,8 @@
   setInterval(lookBox,1500);
 
   const tick=()=>{ try{ paint(); }catch(e){ if(window.console) console.warn("rdHome",e); } };
-  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",tick); else tick();
+  tick();   /* Dec 24 2026: right away (the page is already there), not only when every script has run: Home shows up sooner */
+  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",tick);
   window.addEventListener("cs-auth",()=>setTimeout(tick,300)); setInterval(tick,8000); setTimeout(tick,1500); setTimeout(tick,4000);
   window.__csRdPaint=tick;
   /* Dec 24 2026: show the Home cards once #rdHome is there and nothing has changed size for 0.2 s (1.5 s at most); see hm-wait in 002 */
@@ -412,7 +413,7 @@
     const end=()=>{ clearInterval(iv); H.classList.remove("hm-wait"); }, iv=setInterval(()=>{ if(!H.classList.contains("hm-wait")) return clearInterval(iv); if(document.readyState==="loading") return;
       const v=document.getElementById("v-notes"), rd=document.getElementById("rdHome"); if(!v) return end();
       if(v.hidden){ if(document.querySelector("main>section.view:not([hidden])")) end(); return; }
-      if(!rd||!rd.children.length) return; if(!t0) t0=Date.now();
+      if(!rd||!rd.children.length) return; if(!t0) t0=Date.now(); moreCards();
       const s=[...v.children].map(x=>x.id+x.offsetHeight).join(); same=s===last?same+1:0; last=s; if(same>=3||Date.now()-t0>1500) end(); },60); })();
   /* the translate box never cuts its hint: shorter hint when the box is narrow (Noa, Dec 2 2026) */
   const fitTr=()=>{ const i=document.getElementById("rdTrIn"); if(!i) return; const w=i.getBoundingClientRect().width, t=w&&w<215?"translate a word_":"translate a word or phrase_"; if(i.placeholder!==t) i.placeholder=t; };

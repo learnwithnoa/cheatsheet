@@ -1,0 +1,246 @@
+
+
+/* landing light/dark switch: line icons that roll (Nov 27 2026) */
+.lp-mode{position:relative;overflow:hidden;color:var(--lp-ink,currentColor)}
+.lp-mode .lp-mi{grid-area:1/1;display:grid;place-items:center;width:20px;height:20px}
+.lp-mode .lp-mi svg{width:20px;height:20px;display:block}
+.lp-mode .lp-mi-in{animation:lpMiIn .55s cubic-bezier(.2,.9,.3,1.25) both}
+.lp-mode .lp-mi-in .lp-rays{stroke-dasharray:3;stroke-dashoffset:3;animation:lpRays .4s .3s ease-out forwards}
+.lp-mode .lp-mi-out{animation:lpMiOut .38s cubic-bezier(.5,0,.8,.4) forwards}
+@keyframes lpMiIn{0%{transform:translateY(-130%) rotate(-90deg) scale(.6);opacity:0}60%{opacity:1}100%{transform:none;opacity:1}}
+@keyframes lpMiOut{to{transform:translateY(130%) rotate(90deg) scale(.6);opacity:0}}
+@keyframes lpRays{to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.lp-mode .lp-mi-in,.lp-mode .lp-mi-out,.lp-mode .lp-mi-in .lp-rays{animation:none}.lp-mode .lp-mi-out{display:none}}
+
+/* tour cards that only fit the old or the new design (Nov 27 2026) */
+html:not(.rd) .wl-card.rd-only{display:none!important}html.rd .wl-card.rd-no{display:none!important}
+/* Nov 27 2026: 💡 Easy to mix up (word cards) + 🔀 Other meanings (edit form) */
+.wmix{margin-top:6px;font-size:.92em;line-height:1.35;padding:6px 10px;border-radius:10px;background:color-mix(in srgb,#f5c542 16%,transparent);color:var(--ink)}
+.w-senses-f .swap{margin-top:2px}
+.w-senses{display:grid;gap:8px;margin-top:8px}
+.w-sense{border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--surface-2);line-height:1.4}
+.w-sense .m{margin-top:2px}.w-sense .ex{margin-top:4px;font-style:italic;opacity:.9}
+.w-sense .note-actions{margin-top:8px;flex-wrap:wrap;gap:6px}
+#v-interview .linklike{color:var(--c-sky,#4F9DF0);font-weight:700;text-decoration:underline;text-underline-offset:2px}
+
+/* keyboard hints only where there's a keyboard (phones and tablets: hidden) */
+@media (hover:none) and (pointer:coarse){ .kbd-hint{display:none!important} }
+
+/* ---- word cards: other uses (pills on the top edge) + 🌳 word family (Nov 29 2026) ---- */
+.wcard{position:relative}
+.wcard.has-uses{margin-top:18px;padding-top:22px}
+.wuses{position:absolute;top:-14px;left:50%;transform:translateX(-50%);display:flex;gap:6px;flex-wrap:nowrap;max-width:calc(100% - 16px);overflow-x:auto;scrollbar-width:none;z-index:1}
+.wuses::-webkit-scrollbar{display:none}
+/* Dec 2 2026 (sweep): room for the focus ring, and a fade on the side that has more pills to scroll to */
+.wuses{padding:3px 2px;margin-top:-3px}
+.wuses.more-r{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 34px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 34px),transparent)}
+.wuses.more-l{-webkit-mask-image:linear-gradient(90deg,transparent,#000 34px);mask-image:linear-gradient(90deg,transparent,#000 34px)}
+.wuses.more-l.more-r{-webkit-mask-image:linear-gradient(90deg,transparent,#000 34px,#000 calc(100% - 34px),transparent);mask-image:linear-gradient(90deg,transparent,#000 34px,#000 calc(100% - 34px),transparent)}
+.wuse{flex:0 0 auto;font-family:inherit;font-weight:700;font-size:12px;line-height:1;text-transform:uppercase;letter-spacing:.04em;padding:7px 11px;min-height:28px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink,inherit);cursor:pointer;white-space:nowrap;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.wuse:hover{border-color:var(--accent,#2b7de9)}
+.wuse.on{background:var(--accent,#2b7de9);border-color:var(--accent,#2b7de9);color:#fff}
+.wuse-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);font-size:13px;color:var(--muted)}
+.wuse-foot .pill-btn{font-size:13px;padding:7px 12px}
+.wuse-saved{font-weight:700;color:var(--ink,inherit)}
+.wfam-btn{display:inline-block;margin-top:8px;padding:6px 11px;border:1.5px solid var(--line);border-radius:999px;background:transparent;color:var(--ink,inherit);font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.wfam-btn:hover,.wfam-btn[aria-expanded="true"]{border-color:var(--accent,#2b7de9)}
+.wfam{grid-column:1/-1;margin-top:2px;border-top:1.5px solid var(--line);padding-top:4px;min-width:0}
+.wfam-r{display:grid;grid-template-columns:96px minmax(0,1fr);gap:10px;padding:7px 0;border-bottom:1px dashed var(--line);align-items:baseline}
+.wfam-k{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.wfam-v b{display:block}
+.wfam-v i{display:block;font-size:13.5px;color:var(--muted)}
+.wfam-ch{padding:9px 0 4px;display:flex;flex-direction:column;gap:7px}
+.wfam-ch>div{display:flex;flex-wrap:wrap;gap:6px}
+.wfam-c{padding:6px 10px;border-radius:999px;border:1.5px solid var(--line);background:color-mix(in srgb,#f5c542 18%,transparent);color:var(--ink,inherit);font:inherit;font-size:13.5px;font-weight:600;cursor:pointer}
+.wfam-c.saved{cursor:default;background:color-mix(in srgb,#22c55e 16%,transparent)}
+.wtry{margin-top:10px;padding:12px;border-radius:12px;background:color-mix(in srgb,var(--accent,#2b7de9) 7%,transparent);display:flex;flex-direction:column;gap:6px}
+.wtry-h{font-size:15px}
+.wtry p{margin:0}
+.wtry textarea{width:100%;box-sizing:border-box;font:inherit;font-size:15px;padding:8px 10px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink,inherit);resize:vertical}
+.wtry-b{display:flex;gap:8px;align-items:center}
+.wtry-b .swap.on{background:#e11d48;color:#fff}
+.wtry-r{display:flex;flex-direction:column;gap:5px;margin-top:4px;padding:10px;border-radius:10px;background:var(--surface);border:1px solid var(--line)}
+.wtry-v{align-self:flex-start;font-size:12px;font-weight:800;padding:3px 8px;border-radius:999px;background:color-mix(in srgb,#f5c542 30%,transparent)}
+.wtry-v.ok{background:color-mix(in srgb,#22c55e 25%,transparent)}
+.wtry-fx s{color:var(--muted)}
+.wtry-fx small{display:block;color:var(--muted)}
+.wtry-best small{display:block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.wtry-kept{font-weight:700;font-size:13px}
+.wtry-r .swap{align-self:flex-start}
+@media (max-width:480px){.wfam-r{grid-template-columns:1fr;gap:2px}}
+
+/* What's new: club-only entries (aud:"club") are hidden for people who aren't in the club */
+html:not(.cs-inclub) #clList [data-aud="club"]{display:none!important}
+html:not(.cs-inclub) .hm-clubonly{display:none}
+
+/* Nov 30 2026: own sentence for another use of a word (pills) */
+.wcard .wown-btn{display:block;width:100%;border-top:0;border-right:0;border-bottom:0;box-shadow:none;text-align:left;font:inherit;font-size:14.5px;color:inherit;cursor:pointer}
+.wcard .wown-use{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;align-items:center}
+.wcard .wown-in{flex:1 1 200px;min-width:0;font:inherit;font-size:14.5px;padding:7px 10px;border-radius:10px;border:1px solid var(--line,#ccd);background:var(--card,#fff);color:inherit}
+
+/* Nov 30 2026: flashcards for a word's other uses: which part of speech the card tests + "Other uses" on the back */
+.fc-pos{display:block;width:max-content;margin:8px auto 0;font:700 11.5px var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--royal);background:color-mix(in srgb,var(--royal) 12%,var(--surface));border-radius:999px;padding:3px 10px}
+.fc-back .fc-pos{margin-top:4px}
+.fc-uses{display:block;margin-top:8px}
+.fc-uses-btn{display:inline-block;font:700 13px var(--body);color:var(--royal);background:none;border:1.5px solid color-mix(in srgb,var(--royal) 35%,transparent);border-radius:999px;padding:4px 12px;cursor:pointer}
+.fc-uses-btn:focus-visible{outline:3px solid var(--bright)}
+.fc-uses-l{display:flex;flex-direction:column;gap:6px;margin-top:8px;text-align:left;cursor:default}
+.fc-use{display:block;padding:8px 10px;border-radius:10px;background:color-mix(in srgb,var(--royal) 6%,var(--surface));font-size:14px;color:var(--ink)}
+.fc-use .pos{display:inline-block;font:700 10.5px var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--royal);background:color-mix(in srgb,var(--royal) 12%,var(--surface));border-radius:6px;padding:1px 6px;vertical-align:1px;margin-right:4px}
+.fc-back .fc-use b{font-size:14.5px;color:var(--ink)}
+.fc-use small{display:block;margin-top:2px;font-size:13px;color:var(--muted)}
+/* notebook: one "Tidy up my words" button with one checklist (Noa, Dec 2 2026) */
+#wTidy .aif-n:not(:empty){display:inline-block;min-width:18px;padding:0 5px;margin-left:4px;border-radius:999px;background:var(--coral,#E5533D);color:#fff;font-size:11.5px;line-height:18px;text-align:center}
+html.rd #wTidy .aif-n:not(:empty){border-radius:0}
+.td-dlg h4{margin:16px 0 4px}.td-dlg .td-scope{display:flex;flex-direction:column;gap:6px;margin:6px 0 4px}
+.td-dlg .td-note{font-size:13.5px;color:var(--muted)}
+/* flashcards: how to say it on the back of the card (Dec 2 2026) */
+.fc-pr{display:block;font:600 14px var(--mono,ui-monospace,monospace);letter-spacing:.03em;opacity:.85;margin:4px 0 2px}
+.td-dlg .ai-opts{display:grid;grid-template-columns:1fr;gap:6px}
+.td-dlg .ai-opts .cs-chk,.td-dlg .td-scope .cs-chk{padding:7px 10px;margin:0}
+.td-dlg .ai-opts small,.td-dlg .td-scope small{font-size:12.5px}
+@media (min-width:560px){.td-dlg .ai-opts{grid-template-columns:1fr 1fr}.td-dlg .ai-opts .ai-all{grid-column:1/-1}}
+html.rd .cs-dlg h3:first-child,html.rd .cs-dlg .td-dlg h3:first-child{padding-right:48px}
+html.rd .cs-dlg .td-note{clear:both}
+.td-dlg .td-auto{margin-top:14px;border:1px dashed var(--line);border-radius:10px;padding:8px 10px}
+.td-dlg .td-auto summary{cursor:pointer;font-weight:700;font-size:14px}
+.td-dlg .td-auto .ai-opts{margin-top:8px}
+html.rd .td-dlg .td-auto{border-radius:0;border-color:var(--rule)}
+/* Dec 3 2026 (Noa): Translate here on its own row, the three other translators together on the row below */
+.tr .links-ext{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
+.tr .links-ext .linkbtn{justify-content:center;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;padding-left:6px;padding-right:6px}
+.tr .links-ext{container-type:inline-size}.tr .links-ext .linkbtn{display:block!important}
+@container (max-width:470px){.tr .links-ext .lx-long{display:none}.tr .links-ext .lx-arr{display:none}.tr .links-ext .linkbtn{font-size:13px!important;padding-left:4px!important;padding-right:4px!important}}
+
+
+.aw-rx-wait{opacity:.45;pointer-events:none}
+/* Packs y precios pop-up in Hibi's new look (Dec 3 2026, Noa): paper, ink lines, square cards, pop colour; real text instead of the old dark image */
+.lp-pk-sc.pkx{--k:#1A1A1A;--pp:#F3F1EA;--pb:#E8E6DF;--mu:#55524A;--hi:var(--pop,#F2D21B);background:var(--pb);border-radius:0;color:var(--k);font:400 15px/1.5 var(--body,system-ui)}
+html[data-rdt="night"] .lp-pk-sc.pkx{--k:#ECECE4;--pp:#1C1C1C;--pb:#121212;--mu:#ABA9A0}
+.lp-pk-bar:has(+ .pkx){border-radius:0;background:var(--pop,#F2D21B);color:#1A1A1A;border:1.5px solid #1A1A1A;border-bottom:0;font:700 13px var(--mono,monospace);text-transform:uppercase;letter-spacing:.04em}
+.lp-pk-bar:has(+ .pkx) button{border-radius:0;background:#1A1A1A;color:#fff}
+.lp-pk-bar:has(+ .pkx) button:hover{background:#333}
+.lp-pk-sc.pkx{border:1.5px solid #1A1A1A;background-image:radial-gradient(circle,color-mix(in srgb,var(--k) 18%,transparent) 1px,transparent 1.6px);background-size:20px 20px}
+.pkx-in{padding:22px 20px 28px;display:grid;gap:26px}
+.pkx b{font-weight:700}.pkx p{margin:0}
+.pkx-head{text-align:center;display:grid;justify-items:center;gap:8px}
+.pkx-kick{display:inline-block;background:var(--k);color:var(--pb);font:700 12px var(--mono,monospace);text-transform:uppercase;letter-spacing:.08em;padding:5px 10px;transform:rotate(-1.5deg)}
+.pkx-head h2{margin:0;font:300 clamp(40px,9vw,64px)/.92 var(--display,system-ui);text-transform:uppercase;letter-spacing:0;background:linear-gradient(transparent 62%,var(--hi) 62%,var(--hi) 92%,transparent 92%);padding:0 6px}
+.pkx-head p{font:400 12px/1.5 var(--mono,monospace);text-transform:uppercase;color:var(--mu);max-width:44ch}
+.pkx section{display:grid;gap:12px}
+.pkx h3{margin:0;display:flex;align-items:baseline;gap:10px;font:400 clamp(24px,5vw,32px)/1.05 var(--display,system-ui);text-transform:uppercase;border-bottom:1px solid var(--k);padding-bottom:6px}
+.pkx h3 span{font:700 13px var(--mono,monospace);color:var(--mu)}
+.pkx-chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pkx-chips span{font:700 12px var(--mono,monospace);text-transform:uppercase}
+.pkx-chips em{font-style:normal;font-weight:700;font-size:14px;border:1.5px solid var(--k);background:var(--pp);padding:4px 10px}
+.pkx-two{display:grid;gap:12px}
+@media (min-width:560px){.pkx-two{grid-template-columns:1fr 1fr}}
+.pkx-box{background:var(--pp);border:1.5px solid var(--k);box-shadow:4px 4px 0 var(--k);padding:14px 15px;display:grid;gap:6px;align-content:start}
+.pkx-box small{font:700 11px var(--mono,monospace);text-transform:uppercase;letter-spacing:.06em;color:var(--mu)}
+.pkx-box>b{font-size:17px}
+.pkx-big{font:400 40px/1 var(--display,system-ui)!important}.pkx-big span{font:600 15px var(--body,system-ui)}
+.pkx-hot{box-shadow:4px 4px 0 var(--hi),5px 5px 0 var(--k)}
+.pkx-box ul{list-style:none;margin:4px 0 0;padding:0}
+.pkx-box li{display:flex;gap:8px;padding:6px 0;border-bottom:1px dashed color-mix(in srgb,var(--k) 35%,transparent);font-size:14.5px}.pkx-box li:last-child{border:0}
+.pkx-gift{background:var(--hi);color:#1A1A1A}.pkx-gift small{color:#1A1A1A}
+.pkx-gift li{border-color:rgba(26,26,26,.3)}
+.pkx-packs{display:grid;gap:18px 12px;padding-top:10px}
+@media (min-width:560px){.pkx-packs{grid-template-columns:repeat(3,1fr)}}
+.pkx-pack{position:relative;background:var(--pp);border:1.5px solid var(--k);box-shadow:4px 4px 0 var(--k);padding:22px 10px 14px;display:grid;justify-items:center;text-align:center;gap:2px}
+.pkx-top{transform:rotate(-1deg);box-shadow:4px 4px 0 var(--hi),6px 6px 0 var(--k)}
+.pkx-flag{position:absolute;top:-11px;left:50%;transform:translateX(-50%) rotate(-2deg);white-space:nowrap;background:var(--hi);color:#1A1A1A;border:1.5px solid #1A1A1A;font:700 10.5px var(--mono,monospace);text-transform:uppercase;padding:2px 7px}
+.pkx-name{font:700 12px var(--mono,monospace);text-transform:uppercase;letter-spacing:.1em;color:var(--mu)}
+.pkx-cr{font:400 44px/1 var(--display,system-ui)!important;margin-top:4px}
+.pkx-crl{font-size:13px;color:var(--mu)}
+.pkx-price{font:400 30px/1.05 var(--display,system-ui)!important;margin-top:8px;background:linear-gradient(transparent 55%,var(--hi) 55%);padding:0 4px}
+.pkx-cur{font:700 11.5px var(--mono,monospace);color:var(--mu)}
+.pkx-cls{margin-top:10px;padding-top:10px;border-top:1px dashed var(--k);width:100%;font-size:14px;line-height:1.5}
+.pkx-wk{margin-top:6px;border:1.5px solid var(--k);padding:2px 8px;font:700 12px var(--mono,monospace)}
+.pkx-pack small{font-size:12px;color:var(--mu)}
+.pkx-off{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center;background:var(--k);color:var(--pb);padding:14px 16px;transform:rotate(-.5deg)}
+.pkx-off>b{font:400 34px/1 var(--display,system-ui);color:var(--hi);display:grid;text-align:center}
+.pkx-off>b small{font:700 11px var(--mono,monospace);text-transform:uppercase;color:var(--pb)}
+@media (max-width:440px){.pkx-off{grid-template-columns:1fr;text-align:center}}
+.pkx-wide{grid-column:1/-1}
+.pkx-tb{width:100%;border-collapse:collapse;font-size:14px;margin-top:4px}
+.pkx-tb th,.pkx-tb td{padding:7px 6px;border-bottom:1px dashed color-mix(in srgb,var(--k) 35%,transparent);text-align:center}
+.pkx-tb thead th{font:700 11px var(--mono,monospace);text-transform:uppercase;color:var(--mu)}
+.pkx-tb tbody th{text-align:left}
+.pkx-rule{display:grid;grid-template-columns:30px 1fr;gap:10px;background:var(--pp);border:1.5px solid var(--k);padding:12px 14px}
+.pkx-rule i{font-style:normal;font-size:20px;line-height:1.3}
+.pkx-rule p{font-size:14.5px;color:var(--mu)}.pkx-rule p b{color:var(--k)}
+.pkx-cta{justify-self:center;text-align:center}
+.pkx-ctas{text-align:center;font:400 12px var(--mono,monospace);text-transform:uppercase;color:var(--mu);margin-top:-14px!important}
+/* ★ Starred folds on desktop too (Noa, Dec 3 2026) */
+@media (min-width:901px){
+  nav.side #starGroup.folded .star-list{display:none}
+  nav.side #starGroup.folded .nfg-h .nfg-c{transform:rotate(-90deg)}
+  nav.side #starGroup.folded{padding-bottom:6px}
+}
+/* flashcards: spaced repetition line (Dec 3 2026) */
+.fc-stats .fs-due{display:inline-block;font-weight:800;color:var(--ink);margin-bottom:4px}
+.fc-stats .fs-done{color:var(--green)}
+
+/* Dec 12 2026: short messages always sit above windows and pop-ups */
+.toast,#csToast{z-index:2147483600!important}
+
+/* Dec 18 2026 (Noa): link from each program card to hibi.cl/programas */
+.lp-more{margin:10px 0 0;text-align:center;font-size:13.5px}.lp-more a{color:var(--lp-royal);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+/* Flashcards, Dec 21 2026 (Noa): daily session, Show answer, 4 answers, ⋯ menu, ⇄ direction, 🔊, keyboard hint */
+.fc-sess{margin:0 0 10px}
+.fc-sess-t{display:block;font-size:14.5px;margin-bottom:6px}
+.fc-sess-bar{display:block;height:8px;background:var(--surface-2);border:1px solid var(--line);overflow:hidden}
+.fc-sess-bar i{display:block;height:100%;width:0;background:var(--green);transition:width .3s ease}
+.fc-dirbtn{cursor:pointer;border:0;font:inherit}
+.fc-dirbtn:hover{filter:brightness(1.05);text-decoration:underline}
+.fc-front.fc-long b{font-size:23px!important;line-height:1.2}
+.fc-back .fc-full{display:block;font-size:14px;color:var(--muted);margin-top:2px}
+.fc-say{display:inline-block;margin-left:8px;font-size:18px;vertical-align:middle;cursor:pointer;padding:2px 4px;line-height:1}
+.fc-say:hover{transform:scale(1.12)}
+.fc-say:focus-visible{outline:2px solid var(--bright)}
+.fc-show-row{margin:-4px 0 10px}
+.fc-show{all:unset;box-sizing:border-box;display:block;width:100%;text-align:center;cursor:pointer;padding:13px;font:900 16px var(--body);background:var(--ink);color:var(--bg);border-radius:12px}
+.fc-show:hover{filter:brightness(1.15)}
+.fc-show:focus-visible{outline:3px solid var(--bright);outline-offset:2px}
+.fc-answer4{grid-template-columns:repeat(4,1fr);gap:8px}
+.fc-answer4 button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 6px}
+.fc-answer4 button small{font:600 11px var(--body);opacity:.8}
+.fc-answer4 .fc-g0{background:var(--red-soft);color:var(--red);border-color:color-mix(in srgb,var(--red) 50%,transparent)}
+.fc-answer4 .fc-g1{background:color-mix(in srgb,#e8a33b 18%,var(--surface));color:#9a5b00;border-color:color-mix(in srgb,#e8a33b 55%,transparent)}
+.fc-answer4 .fc-g2{background:var(--green-soft);color:var(--green);border-color:color-mix(in srgb,var(--green) 50%,transparent)}
+.fc-answer4 .fc-g3{background:color-mix(in srgb,var(--royal) 14%,var(--surface));color:var(--royal);border-color:color-mix(in srgb,var(--royal) 45%,transparent)}
+@media (max-width:480px){.fc-answer4{grid-template-columns:1fr 1fr}}
+html.cs-beginner .fc-answer4 .esb-in{display:block;font-size:11px}
+html.cs-beginner .fc-answer4 button small{display:none}
+.fc-foot{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:2px}
+.fc-link{all:unset;cursor:pointer;font:600 13px var(--body);color:var(--muted);text-decoration:underline;text-underline-offset:3px}
+.fc-link:hover{color:var(--ink)}
+.fc-link:focus-visible{outline:2px solid var(--bright)}
+.fc-kbd{display:none;font:400 11.5px var(--mono);color:var(--muted)}
+@media (hover:hover) and (pointer:fine){.fc-kbd{display:inline}}
+.fc-menu-w{position:relative;margin-left:auto}
+.fc-menu-b{all:unset;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;width:34px;height:30px;font:900 18px/1 var(--body);color:var(--muted);border:1.5px solid var(--line);border-radius:8px}
+.fc-menu-b:hover,.fc-menu-b[aria-expanded="true"]{color:var(--ink);border-color:var(--ink)}
+.fc-menu{position:absolute;right:0;bottom:calc(100% + 6px);z-index:20;width:240px;background:var(--surface);border:1.5px solid var(--ink);box-shadow:4px 4px 0 rgba(0,0,0,.2);padding:6px;display:flex;flex-direction:column}
+.fc-menu[hidden]{display:none}
+.fc-menu button{all:unset;cursor:pointer;padding:9px 10px;font:600 14px var(--body);color:var(--ink)}
+.fc-menu button:hover{background:var(--surface-2)}
+.fc-menu-c{display:flex;flex-direction:column;gap:6px;padding:6px 4px 4px;font-size:13.5px}
+.fc-menu-c[hidden]{display:none}
+.fc-menu .fc-danger{background:var(--red);color:#fff;text-align:center}
+.fc-menu .fc-danger:hover{background:var(--red);filter:brightness(1.1)}
+.fc-set .fc-more{border-style:dashed}
+.fc-set .fc-more.on{border-style:solid;border-color:var(--green)}
+.fc-set-more{display:contents}
+.fc-set-more[hidden]{display:none}
+.fc-set-empty.fc-done-today{border-style:solid;border-color:var(--green);background:var(--green-soft)}
+/* "?" help in the corner */
+.flash-wrap{position:relative}
+.fc-how.fc-how-q:not([open]){position:absolute;top:12px;right:12px;margin:0;padding:0;border:0;background:none;z-index:2}
+.fc-how.fc-how-q:not([open])>summary{list-style:none;display:flex;align-items:center;justify-content:center;width:30px;height:30px;border:1.5px solid var(--line);border-radius:50%;font:900 15px/1 var(--body);color:var(--muted);cursor:pointer;background:var(--surface)}
+.fc-how.fc-how-q:not([open])>summary::-webkit-details-marker{display:none}
+.fc-how.fc-how-q:not([open])>summary::after,.fc-how.fc-how-q:not([open])>summary::before{display:none!important;content:none!important}
+.fc-how.fc-how-q:not([open])>summary:hover{color:var(--ink);border-color:var(--ink)}
+.fc-how.fc-how-q:not([open]) .fc-q-t{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.fc-how.fc-how-q[open] .fc-q{display:none}
+.flash-wrap .fc-set{padding-right:40px}

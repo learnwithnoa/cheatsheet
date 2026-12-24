@@ -2318,7 +2318,7 @@ nav.side .tr-ico{display:inline-flex;align-items:center;justify-content:center;h
 .lk-have{color:var(--green);font-weight:700;font-size:14px}
 .lk-chip{all:unset;position:fixed;z-index:70;cursor:pointer;padding:6px 12px;border-radius:99px;background:var(--bright);color:#fff;font-size:14px;font-weight:700;box-shadow:0 6px 16px rgba(0,0,0,.3);white-space:nowrap}
 .lk-chip:focus-visible{outline:3px solid #fff}
-⟦include:parts/coaching.css⟧⟦include:parts/club.css⟧/* Nov 20 2026: one "Students" menu item, two tabs inside */
+/*CSSCUT*/⟦include:parts/coaching.css⟧⟦include:parts/club.css⟧/* Nov 20 2026: one "Students" menu item, two tabs inside */
 #navMembers{display:none!important}
 .adm-head{display:flex;margin:4px 0 14px}
 .adm-head h1{margin-bottom:0}
@@ -2383,7 +2383,7 @@ nav.side .tr-ico{display:inline-flex;align-items:center;justify-content:center;h
 .wlm-pops .wlm-dot[aria-pressed="true"]{outline:3px solid var(--ink,#1A1A1A);outline-offset:2px}
 @media (max-width:600px){.wl-card{display:grid;grid-template-columns:30px 1fr;column-gap:10px;align-items:start;padding:10px 12px}.wl-card .wl-ico{grid-row:span 2;margin:2px 0 0}.wl-cards{gap:8px}}
 .lp-logo .lp-lw{font:inherit}
-⟦include:parts/redesign.css⟧
+/*CSSCUT*/⟦include:parts/redesign.css⟧/*CSSCUT*/
 
 /* landing light/dark switch: line icons that roll (Nov 27 2026) */
 .lp-mode{position:relative;overflow:hidden;color:var(--lp-ink,currentColor)}
