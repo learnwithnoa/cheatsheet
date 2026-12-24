@@ -103,14 +103,14 @@
     if(!t){ t=document.createElement("div"); t.id="ddTail"; t.className="dd-tail"; t.setAttribute("aria-hidden","true"); m.append(t); }
     t.hidden=false; t.dataset.ddfill="tail-"+v.id; t.dataset.bleed="0";
     Object.assign(t.style,{top:top+"px",left:(vr.left-mr.left)+"px",width:vr.width+"px",height:h+"px"}); }
-  /* Home, under Today.log: ALL the empty paper from the last line down to the next card, left of the I'm stuck star and the Arrange button
+  /* Home, under Today.log: ALL the empty paper from the I'm stuck strip down to the next card, left of the Arrange button
      (Noa, Dec 21 2026: a short log left a big white gap, but only the thin part inside the log's own row was being measured) */
   function log(){ const m=document.querySelector("main"), rd=document.getElementById("rdHome"); if(!m) return; let t=document.getElementById("ddLog");
     const off=()=>{ if(t){ t.hidden=true; t.innerHTML=""; t.dataset.k=""; } };
     const lw=rd&&rd.offsetParent&&rd.querySelector(".rdh-logw"), lg=lw&&lw.querySelector(".rdh-log");
     if(!lg||innerWidth<900||!matchMedia("(hover:hover)").matches||document.documentElement.classList.contains("cs-simple")) return off();
     let nx=rd.nextElementSibling; while(nx&&(nx.classList.contains("rd-arr")||!nx.getBoundingClientRect().height)) nx=nx.nextElementSibling;
-    const mr=m.getBoundingClientRect(), r=lw.getBoundingClientRect(), top=lg.getBoundingClientRect().bottom+10, end=nx?nx.getBoundingClientRect().top-12:rd.getBoundingClientRect().bottom, h=end-top;
+    const mr=m.getBoundingClientRect(), r=lw.getBoundingClientRect(), top=(rd.querySelector(".rdh-stuck")||lg).getBoundingClientRect().bottom+10, end=nx?nx.getBoundingClientRect().top-12:rd.getBoundingClientRect().bottom, h=end-top;
     if(h<84) return off();
     if(!t){ t=document.createElement("div"); t.id="ddLog"; t.className="dd-tail"; t.dataset.ddfill="log"; t.dataset.bleed="0"; t.setAttribute("aria-hidden","true"); m.append(t); }
     t.hidden=false; Object.assign(t.style,{top:(top-mr.top)+"px",left:(r.left-mr.left)+"px",width:r.width+"px",height:h+"px"}); }

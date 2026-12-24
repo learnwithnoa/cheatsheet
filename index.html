@@ -59,7 +59,7 @@ location.replace("bienvenida.html"+location.search);}catch(e){}})();</script>
 }catch(e){} })();
 </script>
 <script src="ios-sound.js?v=3"></script>
-<link rel="stylesheet" href="comfort.css?v=25">
+<link rel="stylesheet" href="comfort.css?v=26">
 <script>(function(){try{var s=JSON.parse(localStorage.getItem("ncs-comfort")||"{}"),r=document.documentElement;if(s.size)r.style.setProperty("--cs-zoom",s.size);if(s.calm)r.classList.add("cs-calm");if(s.space)r.classList.add("cs-space");if(s.focus)r.classList.add("cs-focus");if(s.inshort===false)r.classList.add("cs-no-inshort");if(s.read===false)r.classList.add("cs-no-read");if(s.font&&s.font!=="default")r.classList.add("cs-font-"+s.font);}catch(e){}})();</script>
 <script src="comfort.js?v=39" defer></script>
 <script src="snow.js?v=2" defer></script>
@@ -84,7 +84,7 @@ location.replace("bienvenida.html"+location.search);}catch(e){}})();</script>
    window.__lz("banks") -> a promise with what the piece returns. A piece calls window.__lzGot(name, fn) when it arrives.
    The map is filled in by build/parts/post_zzz_split.py; sw.js keeps the files for offline. */
 (function(){
-  const MAP={"news": "js/h-638992aa9fcf.js", "banks": "js/h-a3959f359ff7.js", "lessons": "js/h-226f708766b0.js"}, P={}, got={};
+  const MAP={"news": "js/h-087d344da62a.js", "banks": "js/h-a3959f359ff7.js", "lessons": "js/h-226f708766b0.js"}, P={}, got={};
   window.__lzGot=(n,fn)=>{ got[n]=fn; };
   window.__lz=n=>P[n]||(P[n]=new Promise((ok,no)=>{ const s=document.createElement("script"); s.src=MAP[n]; s.async=true;
     const bad=e=>{ delete P[n]; s.remove(); no(e||new Error("lazy piece "+n)); };
@@ -99,7 +99,7 @@ location.replace("bienvenida.html"+location.search);}catch(e){}})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap">
-<link rel="stylesheet" href="css/s-94066d3cd986.css"><link rel="stylesheet" href="css/s-627db37188de.css"><link rel="stylesheet" href="css/s-406c89553502.css"><link rel="stylesheet" href="css/s-c82571242c04.css">
+<link rel="stylesheet" href="css/s-90ed772ea180.css"><link rel="stylesheet" href="css/s-65ee5bbdbc04.css"><link rel="stylesheet" href="css/s-50e14c81afc4.css"><link rel="stylesheet" href="css/s-2bcaa41af1b5.css">
 
 <header class="top">
   <div class="top-in">
@@ -554,7 +554,7 @@ document.addEventListener("click",e=>{ if(e.target.closest("#hdrWord")){ const f
 document.addEventListener("click",e=>{ const a=e.target.closest("a.brand"); if(!a||e.metaKey||e.ctrlKey||e.shiftKey) return; e.preventDefault(); e.stopPropagation(); try{ localStorage.setItem("eep-view","notes"); }catch(er){} history.replaceState(null,"",location.pathname); location.reload(); },true);
 </script>
 
-<script src="js/h-7064af1d16ef.js"></script>
+<script src="js/h-4ece3e1910d2.js"></script>
 
 <script>document.addEventListener("click",e=>{ const b=e.target.closest("[data-vsetgo]"); if(!b) return; e.preventDefault(); if(typeof window.csVocSet==="function") window.csVocSet(b.dataset.vsetgo); });</script>
 
@@ -1684,13 +1684,13 @@ document.addEventListener("click",e=>{ const a=e.target.closest("a.brand"); if(!
   <div class="note-actions"><button class="pill-btn pill-green" type="submit">Save word</button><span class="count kbd-hint">Enter saves · Esc closes</span></div>
 </form>
 
-<script src="js/h-677cd2ca53ad.js"></script>
+<script src="js/h-b70626812824.js"></script>
 <script>
 /* ---- a newer Hibi is online ----
    Dec 13 2026 (Noa): fewer interruptions. Normal updates never show a bar: Hibi refreshes quietly when the person comes back
    to it after 60+ minutes away and isn't busy (typing, mid-exercise), or simply the next time they open it.
    The "Hibi just got an update" bar only shows for a must-have fix: version.json "must" (from build/MUST_UPDATE) newer than this page. */
-(function(){ const BUILD="20261224091557"; let hiddenAt=0, shown=false;
+(function(){ const BUILD="20261224094822"; let hiddenAt=0, shown=false;
   const busy=()=>!!(window.__csBusy&&window.__csBusy());
   async function latest(){ try{ const r=await fetch("version.json?t="+Date.now(),{cache:"no-store"}); if(!r.ok) return null; return await r.json(); }catch(e){ return null; } }
   function offer(){ if(shown) return; shown=true; const b=document.createElement("div"); b.className="cs-upd"; b.setAttribute("role","status");
@@ -2199,7 +2199,7 @@ document.addEventListener("click",e=>{ const b=e.target.closest("[data-ppet]"); 
 (function(){ let t=0; const d=document.documentElement;
   addEventListener("scroll",()=>{ if(innerWidth>700) return; d.classList.add("cs-scrolling"); clearTimeout(t); t=setTimeout(()=>d.classList.remove("cs-scrolling"),900); },{passive:true});
 })();
-</script><script src="js/h-c70ee5b4eaa5.js"></script><script>/* Left menu: full / icons only / hidden (computers only; Noa, Dec 4 2026).
+</script><script src="js/h-7e9f5b6df286.js"></script><script>/* Left menu: full / icons only / hidden (computers only; Noa, Dec 4 2026).
    The "Menu · « Shrink" strip at the top of the menu cycles the three (in icons mode it's a « square; when hidden, a » tab on the left edge brings it back).
    The choice stays on this device (cs-nav-mode). */
 (function(){
@@ -2239,7 +2239,7 @@ document.addEventListener("click",e=>{ const b=e.target.closest("[data-ppet]"); 
   if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",()=>setTimeout(mark,300)); else setTimeout(mark,300);
   setTimeout(mark,2000);
 })();
-</script><script defer src="js/h-bec20f4ff5ca.js"></script><script defer src="js/h-4583c0ca9ec1.js"></script><script defer src="js/h-3b54d5c4ca85.js"></script><script defer src="js/h-9522c35bac4e.js"></script><script defer src="js/h-f90c3ab4e9ab.js"></script><script defer src="js/h-2a7daf7d4556.js"></script><script defer src="js/h-4155da558d93.js"></script><script defer src="js/h-ab37fdc54d72.js"></script><script defer src="js/h-00582e08057a.js"></script><script defer src="js/h-99bacb7c5ab8.js"></script><script defer src="js/h-33bd5f2657b0.js"></script>
+</script><script defer src="js/h-bec20f4ff5ca.js"></script><script defer src="js/h-4583c0ca9ec1.js"></script><script defer src="js/h-3b54d5c4ca85.js"></script><script defer src="js/h-9522c35bac4e.js"></script><script defer src="js/h-396ff479ad97.js"></script><script defer src="js/h-2a7daf7d4556.js"></script><script defer src="js/h-4155da558d93.js"></script><script defer src="js/h-ab37fdc54d72.js"></script><script defer src="js/h-00582e08057a.js"></script><script defer src="js/h-99bacb7c5ab8.js"></script><script defer src="js/h-33bd5f2657b0.js"></script>
 
 <script type="module" src="m-d93df848fd39.js"></script>
 <script>

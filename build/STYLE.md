@@ -44,8 +44,10 @@ Part-of-speech colours (noun red, verb orange…) stay as they are and are **not
 - Page titles (`.view h1`): Saira 300, uppercase, clamp(34px, 6vw, 56px). One word can get a pop highlighter underneath with `<em>`.
   A little 3-square pixel cluster follows every page title automatically.
 - Section titles (`h2`): Saira 500, 22px, uppercase, a 1px ink rule under it and a small coloured square before it.
-- Labels, buttons, tags, counters, dates: Space Mono, small (10–13px), often uppercase. The lede under a title is mono 12px uppercase muted.
-- Body: Saira 16px. Nothing readable under 12px (phones).
+- Labels, buttons, tags, counters, dates: Space Mono, small (12–13px), often uppercase. The lede under a title is Saira 16px, sentence case.
+- Body: Saira 16px. Nothing readable under 12px, on phones or computers.
+- **One short list of sizes (Dec 24 2026): 12 13 14 15 16 18 20 22 24 28 34 44 56 72 px.** Pick from it, never in between (no 11, 12.5, 13.5…). Only toy labels (pocket pet buttons) and giant display numbers are outside it.
+- Text is left-aligned, never justified. Space separates things first; a line only where space isn't enough (the left menu has lines under the folders, not under every page).
 
 ## Shapes
 

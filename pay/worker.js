@@ -1082,9 +1082,9 @@ async function manualTrials(env) {
   if (!list.length) return { applied: 0 };
   const users = await fs(env, "GET", "users?pageSize=300"), byEmail = {}, names = {};
   for (const d of (users && users.documents) || []) { const u = plain(d) || {}; if (u.email) { const id = d.name.split("/").pop(); byEmail[normEmail(u.email)] = id; names[id] = u.name || ""; } }
-  let applied = 0, noAccount = 0, skipped = 0;
+  let applied = 0, noAccount = 0, skipped = 0; const wait = [];
   for (const t of list) {
-    const uid = byEmail[normEmail(t.email)]; if (!uid) { noAccount++; continue; }
+    const uid = byEmail[normEmail(t.email)]; if (!uid) { noAccount++; if (t.until >= today()) wait.push(normEmail(t.email)); continue; }
     const b = await getBill(env, uid);
     if (b.manualTrial === t.until || b.subscriptionId || ["active", "grace", "pending", "joined", "trial-ended", "trial-kept"].includes(b.status)) { skipped++; continue; }
     const name = names[uid] || t.name || "";
@@ -1095,7 +1095,15 @@ async function manualTrials(env) {
     await grantClub(env, uid, name).catch((e) => console.log("manual trial club", e.message));
     applied++;
   }
+  await patch(env, "billingConfig/trialwait", { list: JSON.stringify(wait) }).catch(() => {});
   return { applied, skipped, noAccount };
+}
+// Dec 24 2026 (Noa: "make sure he can see all club content as soon as he has Hibi access"): someone with a trial by hand who hasn't signed in yet
+// waits in billingConfig/trialwait; every 5 minutes this looks for just those emails and, once one has an account, opens the club (before: up to an hour).
+async function trialWaitRun(env) {
+  const w = JSON.parse((plain(await fs(env, "GET", "billingConfig/trialwait")) || {}).list || "[]").slice(0, 10); if (!w.length) return;
+  const r = await fs(env, "POST", FS + ":runQuery", { structuredQuery: { from: [{ collectionId: "users" }], where: { fieldFilter: { field: { fieldPath: "email" }, op: "IN", value: { arrayValue: { values: w.map((e) => ({ stringValue: e })) } } } }, limit: 10 } });
+  if ((r || []).some((x) => x.document)) await manualTrials(env);
 }
 // Dec 9 2026 (Noa): the free trial is only for people who were never in the club. Anyone on the club list (the old Skool members, any status)
 // or who left the club on Hibi (roles.clubEnded) can't start it again. markFormer() (hourly) also marks them trialUsed, so Hibi hides the trial button.
@@ -1725,7 +1733,7 @@ export default {
     }
   },
   async scheduled(event, env, ctx) {
-    if (event.cron === "*/5 * * * *") { ctx.waitUntil(noaDmMail(env).catch((e) => logErr(env, "email Noa his messages", e.message))); return; }   // private messages to Noa, emailed to him
+    if (event.cron === "*/5 * * * *") { ctx.waitUntil(noaDmMail(env).catch((e) => logErr(env, "email Noa his messages", e.message)).then(() => trialWaitRun(env)).catch((e) => logErr(env, "trials waiting for sign-in", e.message))); return; }   // private messages to Noa, emailed to him
     if (event.cron === "37 * * * *") { ctx.waitUntil(payCheckBatch(env).catch((e) => logErr(env, "payment check", e.message))); return; }   // the daily payment check, a few members per hour
     if (event.cron === "7 * * * *") { ctx.waitUntil(endTrials(env).catch((e) => logErr(env, "end trials", e.message)).then(() => promoRun(env)).catch((e) => logErr(env, "promo price", e.message)).then(() => specialsRun(env)).catch((e) => logErr(env, "special classes", e.message)).then(() => markFormer(env)).catch((e) => logErr(env, "former members", e.message)).then(() => santaRun(env)).catch((e) => logErr(env, "secret santa", e.message))); return; }   // its own run = its own request budget
     ctx.waitUntil(Promise.all([manualTrials(env).catch((e) => console.log("manual trials", e.message)).then(() => accessMail(env)).catch((e) => console.log("access mail", e.message)).then(() => event.cron === "0 9 * * *" ? null : unreadMail(env).catch((e) => console.log("unread mail", e.message)).then(() => pendingSweep(env)).catch((e) => console.log("pending sweep", e.message)).then(() => skoolMoveNotify(env)).catch((e) => console.log("move notify", e.message)).then(() => calSync(env)).catch((e) => console.log("calendar", e.message))), ytFeed(env)])); },

@@ -1087,3 +1087,14 @@ if 'id:"2026-1223-mini"' not in s:
   ]},
 ''',1)
     open(p,"w",encoding="utf-8").write(s)
+
+# Dec 24: faster on phones + bigger small text + the I'm stuck strip (quiet: no pop-up)
+s=open(p,encoding="utf-8").read()
+if 'id:"2026-1224-fast"' not in s:
+    s=s.replace(a,a+'''  {id:"2026-1224-fast", date:"December 24, 2026", title:"Faster and easier to read", items:[
+    ["⚡","Hibi opens faster","Home shows up sooner, especially on phones and slow internet.",""],
+    ["🔎","No more tiny text","The smallest labels and buttons are bigger now, on every page.",""],
+    ["❓","I'm stuck!","The red star on Home is now a simple strip under <b>Today.log</b>. Tap it when you don't know how to say something.","stuck"]
+  ], quiet:1},
+''',1)
+    open(p,"w",encoding="utf-8").write(s)
