@@ -157,6 +157,16 @@ service cloud.firestore {
       allow write: if hbApproved() && (request.auth.uid == uid || isTeacher());
     }
 
+    // who's studying right now (Dec 21 2026): each member writes only their own "still here" time (t, ms) and what they're doing (w);
+    // everyone signed in can count them. Nothing else is stored, and the page ignores anything older than 5 minutes.
+    match /presence/{uid} {
+      allow read: if hbApproved();
+      allow write: if hbApproved() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['t', 'w'])
+        && request.resource.data.t is int
+        && request.resource.data.w is string && request.resource.data.w.size() < 16;
+    }
+
     // love sent in the park: one per person per buddy per day
     match /park/{uid}/hearts/{hid} {
       allow create: if hbApproved() && request.auth.uid != uid
