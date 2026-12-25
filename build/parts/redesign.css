@@ -2145,3 +2145,11 @@ html.rd nav.side .navbtn{border-bottom-color:transparent!important}
 @media (max-width:375px){html.rd:not(.cs-simple) #rdHome .rdh-st b{letter-spacing:-.1em}}
 /* Dec 24 2026 (sweep): on phones the Listen / Star buttons line up with the title, like everything else */
 @media (max-width:560px){html.rd .vhead:not(#_v){align-items:flex-start;justify-content:flex-start}html.rd .vhead:not(#_v) .cs-read-row{justify-content:flex-start}}
+/* Review form (Noa, Dec 25 2026): one language at a time, short boxes that grow, required / optional marked */
+.rvf textarea{min-height:66px!important;resize:none;overflow:hidden}
+.rvf i{font:400 12px var(--mono,"Space Mono"),monospace;color:var(--muted,#4A473F);white-space:nowrap}
+.rvf-lang{display:flex}
+.rvf-lang button{min-height:44px;padding:0 14px;border:1.5px solid var(--ink,#1A1A1A);background:transparent;color:var(--ink,#1A1A1A);font:700 13px var(--mono,"Space Mono"),monospace;cursor:pointer;border-radius:0}
+.rvf-lang button+button{border-left:0}
+.rvf-lang button[aria-pressed=true]{background:var(--ink,#1A1A1A);color:var(--bg,#F8F5EE)}
+.rvf-kept{margin:0;padding:8px 10px;border-left:6px solid var(--pop,#F2D21B);background:var(--surface,#F3F1EA);font-size:15px}

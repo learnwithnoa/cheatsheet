@@ -84,7 +84,7 @@ location.replace("bienvenida.html"+location.search);}catch(e){}})();</script>
    window.__lz("banks") -> a promise with what the piece returns. A piece calls window.__lzGot(name, fn) when it arrives.
    The map is filled in by build/parts/post_zzz_split.py; sw.js keeps the files for offline. */
 (function(){
-  const MAP={"news": "js/h-087d344da62a.js", "banks": "js/h-a3959f359ff7.js", "lessons": "js/h-226f708766b0.js"}, P={}, got={};
+  const MAP={"news": "js/h-70df5dd39281.js", "banks": "js/h-a3959f359ff7.js", "lessons": "js/h-226f708766b0.js"}, P={}, got={};
   window.__lzGot=(n,fn)=>{ got[n]=fn; };
   window.__lz=n=>P[n]||(P[n]=new Promise((ok,no)=>{ const s=document.createElement("script"); s.src=MAP[n]; s.async=true;
     const bad=e=>{ delete P[n]; s.remove(); no(e||new Error("lazy piece "+n)); };
@@ -99,7 +99,7 @@ location.replace("bienvenida.html"+location.search);}catch(e){}})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap">
-<link rel="stylesheet" href="css/s-12065e805681.css"><link rel="stylesheet" href="css/s-65ee5bbdbc04.css"><link rel="stylesheet" href="css/s-5d29193ab8ef.css"><link rel="stylesheet" href="css/s-e7d5e2fe4644.css">
+<link rel="stylesheet" href="css/s-12065e805681.css"><link rel="stylesheet" href="css/s-65ee5bbdbc04.css"><link rel="stylesheet" href="css/s-0e44030afc1d.css"><link rel="stylesheet" href="css/s-e7d5e2fe4644.css">
 
 <header class="top">
   <div class="top-in">
@@ -1684,13 +1684,13 @@ document.addEventListener("click",e=>{ const a=e.target.closest("a.brand"); if(!
   <div class="note-actions"><button class="pill-btn pill-green" type="submit">Save word</button><span class="count kbd-hint">Enter saves · Esc closes</span></div>
 </form>
 
-<script src="js/h-9a7d7a7d20d2.js"></script>
+<script src="js/h-7c95f9f4c4aa.js"></script>
 <script>
 /* ---- a newer Hibi is online ----
    Dec 13 2026 (Noa): fewer interruptions. Normal updates never show a bar: Hibi refreshes quietly when the person comes back
    to it after 60+ minutes away and isn't busy (typing, mid-exercise), or simply the next time they open it.
    The "Hibi just got an update" bar only shows for a must-have fix: version.json "must" (from build/MUST_UPDATE) newer than this page. */
-(function(){ const BUILD="20261225132749"; let hiddenAt=0, shown=false;
+(function(){ const BUILD="20261225144028"; let hiddenAt=0, shown=false;
   const busy=()=>!!(window.__csBusy&&window.__csBusy());
   async function latest(){ try{ const r=await fetch("version.json?t="+Date.now(),{cache:"no-store"}); if(!r.ok) return null; return await r.json(); }catch(e){ return null; } }
   function offer(){ if(shown) return; shown=true; const b=document.createElement("div"); b.className="cs-upd"; b.setAttribute("role","status");
@@ -2239,7 +2239,7 @@ document.addEventListener("click",e=>{ const b=e.target.closest("[data-ppet]"); 
   if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",()=>setTimeout(mark,300)); else setTimeout(mark,300);
   setTimeout(mark,2000);
 })();
-</script><script defer src="js/h-bec20f4ff5ca.js"></script><script defer src="js/h-f07172a0a3ea.js"></script><script defer src="js/h-3b54d5c4ca85.js"></script><script defer src="js/h-9522c35bac4e.js"></script><script defer src="js/h-b024a87e7d81.js"></script><script defer src="js/h-2a7daf7d4556.js"></script><script defer src="js/h-4155da558d93.js"></script><script defer src="js/h-ab37fdc54d72.js"></script><script defer src="js/h-983e9eb3d655.js"></script><script defer src="js/h-01a4e75c7450.js"></script><script defer src="js/h-33bd5f2657b0.js"></script>
+</script><script defer src="js/h-bec20f4ff5ca.js"></script><script defer src="js/h-f07172a0a3ea.js"></script><script defer src="js/h-3b54d5c4ca85.js"></script><script defer src="js/h-9522c35bac4e.js"></script><script defer src="js/h-b024a87e7d81.js"></script><script defer src="js/h-2a7daf7d4556.js"></script><script defer src="js/h-4155da558d93.js"></script><script defer src="js/h-a60d0e4f9c11.js"></script><script defer src="js/h-983e9eb3d655.js"></script><script defer src="js/h-01a4e75c7450.js"></script><script defer src="js/h-33bd5f2657b0.js"></script>
 
 <script type="module" src="m-d4bf344b85b7.js"></script>
 <script>

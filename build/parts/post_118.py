@@ -1101,3 +1101,12 @@ if 'id:"2026-1224-fast"' not in s:
   ], quiet:1},
 ''',1)
     open(p,"w",encoding="utf-8").write(s)
+
+# Dec 25: a better review form (quiet: no pop-up)
+s=open(p,encoding="utf-8").read()
+if 'id:"2026-1225-review"' not in s:
+    s=s.replace(a,a+'''  {id:"2026-1225-review", date:"December 25, 2026", title:"An easier review form", items:[
+    ["⭐","Your review","You can fill in the form in English or in Spanish, and it shows what's required. If you close it halfway, what you wrote is still there when you open it again on the same device.",""]
+  ], quiet:1},
+''',1)
+    open(p,"w",encoding="utf-8").write(s)
