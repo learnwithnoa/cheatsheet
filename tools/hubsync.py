@@ -1657,7 +1657,23 @@ def main():
             ws = sorted(set((st.get("weeks") or []) + [week]))
             http("PATCH", f"{BASE}/clubStats/{uid}", {"fields": {"uid": {"stringValue": uid}, "json": {"stringValue": json.dumps({"weeks": ws[-104:]})}}}, token=tok)
             matched.append(hit[0].get("name"))
-        print(json.dumps({"week": week, "matched": matched, "unmatched": unmatched}, ensure_ascii=False)); return
+        # Dec 25 2026 (Noa): someone archived on the club list ("arch": date) who shows up in a later week is back on the list by themselves
+        back = []
+        came = {norm_name(n) for n in list(names) + matched if n}
+        for mm in ((m.get("club") or {}).get("members") or []):
+            if not mm.get("arch"):
+                continue
+            ad = datetime.date.fromisoformat(mm["arch"][:10]); amon = (ad - datetime.timedelta(days=ad.weekday())).isoformat()
+            acct = by_mail.get((mm.get("email") or "").strip().lower())
+            if week > amon and (norm_name(mm.get("name", "")) in came or (acct and acct.get("name") in matched)):
+                back.append(mm["name"])
+        if back:
+            m2 = get_doc(tok, tu, "t-hubmeta") or {}
+            for mm in ((m2.get("club") or {}).get("members") or []):
+                if mm.get("name") in back:
+                    mm.pop("arch", None)
+            set_doc(tok, tu, "t-hubmeta", m2)
+        print(json.dumps({"week": week, "matched": matched, "unmatched": unmatched, "backOnTheList": back}, ensure_ascii=False)); return
     if cmd == "club-activity":
         # new posts/comments/photos on the club community wall in the last N hours (default 24), for the nightly email
         hours = float(a[1]) if len(a) > 1 else 24

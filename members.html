@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="script-src 'self' https://apis.google.com https://www.gstatic.com https://www.google.com https://login.hibi.cl 'sha256-S2hqfKjPLrsm8LF6mmldg9uYrauf8BLbi5xrLhL/N40=' 'sha256-17db0FIJbGpLLmIh3GUp5cuPw300MUSrCKmMKxcRRpc=' 'sha256-rA53Z0PupWx+V9gDdD1p/D1pT0aDwg9mt8x+kO4264w=' 'sha256-111CVnGN1FnswOPxPi0j+U/ohtXD9zJ+T2Gzx3N5Fa0=' 'sha256-v2GgZTIapXzubhHZuQHKKaOD7k/c/z3bXlJ+QJBEyHw=' 'sha256-cN8voZJBE4oWuzZYlgUOW9CqHje/Tf3mWhWUVTyxzB0='; object-src 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="script-src 'self' https://apis.google.com https://www.gstatic.com https://www.google.com https://login.hibi.cl 'sha256-S2hqfKjPLrsm8LF6mmldg9uYrauf8BLbi5xrLhL/N40=' 'sha256-17db0FIJbGpLLmIh3GUp5cuPw300MUSrCKmMKxcRRpc=' 'sha256-rA53Z0PupWx+V9gDdD1p/D1pT0aDwg9mt8x+kO4264w=' 'sha256-111CVnGN1FnswOPxPi0j+U/ohtXD9zJ+T2Gzx3N5Fa0=' 'sha256-v2GgZTIapXzubhHZuQHKKaOD7k/c/z3bXlJ+QJBEyHw=' 'sha256-yBFabiRQtH5QK1twXwATNlTVa8xgos8hQY4CY+wksV0='; object-src 'none'; base-uri 'self'">
 <link rel="icon" href="favicon-32.png?v=3" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -739,7 +739,7 @@ function renderClub() {
   const byEmail = {}; students.forEach(x => { if (x.email) byEmail[x.email.toLowerCase().trim()] = x; });
   /* Dec 25 2026 (Noa): people on a free trial show here too. Display only: never saved in club.members, because being on that list means "already a member" (it blocks the free trial) */
   const trials = trialRows(C.members, byEmail);
-  const ms = C.members.concat(trials).sort((a, b) => (a.name || "").localeCompare(b.name || "", "es", { sensitivity: "base" }));
+  const ms = C.members.filter(m => !isArch(m)).concat(trials).sort((a, b) => (a.name || "").localeCompare(b.name || "", "es", { sensitivity: "base" }));
   const hibE = m => (m.email && byEmail[String(m.email).toLowerCase().trim()]) || null;
   const hib = m => hibE(m) || (nnName(m.name) ? students.find(x => nnName(x.name) === nnName(m.name)) : null) || null;
   { const need = ms.map(hib).filter(st => st && !(st.uid in clubPay)); clubPayLoaded = !need.length; if (need.length) loadClubPay(need); }
@@ -762,7 +762,7 @@ function renderClub() {
         const der = m.price && m.per !== "year" ? "$" + (m.price * 1000).toLocaleString("es-CL") + (m.price ? " · US$" + m.price : "") : "$35.000";
         const fmt = o => typeof o === "number" ? "$" + o.toLocaleString("es-CL") : o.clp ? "$" + Number(o.clp).toLocaleString("es-CL") + (o.usd ? " · US$" + o.usd : "") : "US$" + o.usd;
         return em ? `<input class="cl-price" data-clprice="${esc(em)}" value="${ov ? esc(fmt(ov)) : ""}" placeholder="${esc(der)}" aria-label="Hibi price for ${esc(m.name)}">` : `<span class="muted small" title="Needs their email or Hibi account">—</span>`; })()}</td><td class="nw">${h ? `✓ <span class="muted small">${h.lastSeen ? ago(h.lastSeen) : ""}</span>` : `<span class="muted">—</span>`}</td>
-        <td>${m._t ? `<span class="nw">🧪 Trial</span></td></tr>` : `<div class="cl-stcell"><select data-clst="${i}">${CST.map(([k, l]) => `<option value="${k}" ${(m.status || "paying") === k ? "selected" : ""}>${l}</option>`).join("")}</select>${["leaving", "watch", "ask"].includes(m.status) ? `<button type="button" class="cl-arch" data-clarch="${i}" title="Take them off this list and out of the club. They keep their Hibi account, words and notes.">📦 Archive</button>` : ""}</div></td></tr>`}`; }).join("")}</tbody></table></div>${(C.archived || []).length ? `<details class="cl-archd"><summary class="muted small">📦 Archived (${C.archived.length})</summary><ul class="muted small">${C.archived.map(a => `<li>${esc(a.name)}${a.at ? " · " + esc(a.at) : ""}</li>`).join("")}</ul></details>` : ""}` : ""}`;
+        <td>${m._t ? `<span class="nw">🧪 Trial</span></td></tr>` : `<div class="cl-stcell"><select data-clst="${i}">${CST.map(([k, l]) => `<option value="${k}" ${(m.status || "paying") === k ? "selected" : ""}>${l}</option>`).join("")}</select>${["leaving", "watch", "ask", "direct", "trial"].includes(m.status) || ["todo", "lapsed"].includes(pay(m).k) ? `<button type="button" class="cl-arch" data-clarch="${i}" title="Hide them from this list. Their plan, end date and club access don’t change, and you can bring them back anytime.">📦 Archive</button>` : ""}</div></td></tr>`}`; }).join("")}</tbody></table></div>${C.members.some(isArch) || (C.archived || []).length ? `<details class="cl-archd"${archOpen ? " open" : ""}><summary class="muted small">📦 Archived (${C.members.filter(isArch).length + (C.archived || []).length})</summary><ul class="muted small">${C.members.filter(isArch).map(a => `<li style="margin:6px 0"><b>${esc(a.name)}</b> · ${esc(archWhy(a))} <button type="button" class="cl-arch" data-clback="${esc(a.name)}">↩ Bring back</button></li>`).join("")}${(C.archived || []).map(a => `<li>${esc(a.name)}${a.at ? " · " + esc(a.at) : ""}</li>`).join("")}</ul></details>` : ""}` : ""}`;
 }
 /* 💳 Hibi payment: each matched member's users/{uid}/data/membership (what the pay helper writes; same as clubMoney() on Private students) */
 const nnName = x => String(x || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/\s+/g, " ").trim();
@@ -837,18 +837,24 @@ document.addEventListener("change", async e => { const sl = e.target.closest("[d
   try { const m = await getDoc(doc(db, "users", tUid, "data", "t-hubmeta")); if (m.exists()) hubMeta = JSON.parse(m.data().json || "{}") || {}; } catch (er) {}
   const mm = ((hubMeta.club || {}).members || []).find(x => x.name === name); if (!mm) { toast("Couldn't find them. Refresh and try again."); return; }
   mm.status = v; saveTPref("t-hubmeta", hubMeta); renderClub(); toast(name.split(" ")[0] + ": " + CST.find(([k]) => k === v)[1]); });
-/* 📦 Archive someone who isn't moving over: off the club list (kept under "Archived") and out of the club; their Hibi account stays */
-document.addEventListener("click", async e => { const b = e.target.closest("[data-clarch]"); if (!b) return;
-  if (!b.dataset.sure) { b.dataset.sure = "1"; b.textContent = "Tap again"; setTimeout(() => { if (b.isConnected) { delete b.dataset.sure; b.textContent = "📦 Archive"; } }, 4000); return; }
-  b.disabled = true; const i = +b.dataset.clarch, name = hubMeta.club.members[i].name;
+/* 📦 Archive (Noa, Dec 25 2026) = only hidden from this list: arch:"YYYY-MM-DD" on their club.members entry. They stay on the saved list on purpose:
+   leaving it would cut the club access they paid for (club_sync) and lose their plan. Access still ends by itself when the plan does.
+   "Not moving over" people are archived by themselves the day after their membership ends. An archived person who comes to a class is back on the list by themselves (hubsync club-attend).
+   club.archived = the older archive (before Dec 25 2026), names only. */
+let archOpen = false;
+function isArch(m) { if (m.arch) return true; if (m.status !== "leaving") return false; const e = skoolEndOf(m); return !!e && e < trialToday(); }
+function archWhy(m) { const e = m.status === "direct" ? (m.renew || "") : skoolEndOf(m) || "", f = e ? new Date(e + "T12:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }) : "";
+  return f ? (e < trialToday() ? "membership ended " : "paid until ") + f : "no plan running"; }
+async function setArch(name, on) {
   try { const m = await getDoc(doc(db, "users", tUid, "data", "t-hubmeta")); if (m.exists()) hubMeta = JSON.parse(m.data().json || "{}") || {}; } catch (er) {}
-  const C = hubMeta.club || {}, k = (C.members || []).findIndex(x => x.name === name); if (k < 0) { toast("Couldn't find them. Refresh and try again."); return; }
-  const mm = C.members.splice(k, 1)[0]; C.archived = (C.archived || []).concat({ name: mm.name, email: mm.email || "", at: new Date().toISOString().slice(0, 10) });
-  if (!(hubMeta && Array.isArray(hubMeta.ids) && hubMeta.ids.length)) { toast("Hibi's data didn't load fully. Refresh the page and try again."); return; }
-  try { await setDoc(doc(db, "users", tUid, "data", "t-hubmeta"), { json: JSON.stringify(hubMeta), deleted: false, at: serverTimestamp() }); } catch (er) { toast("Couldn't save. Try again."); return; }
-  const em = String(mm.email || "").toLowerCase(), st = (em && students.find(x => (x.email || "").toLowerCase() === em)) || students.find(x => norm(x.name) === norm(mm.name));
-  if (st && st.role.club !== false) { const priv = !!(st.role.private || st.role.hub); await saveRole(st, priv ? { club: false } : { club: false, private: false, hibiOnly: true }); await clubOff(st); }
-  renderClub(); toast("📦 " + name.split(" ")[0] + " archived" + (st ? ". They keep Hibi, but not the club." : ".")); });
+  const mm = ((hubMeta.club || {}).members || []).find(x => x.name === name); if (!mm) { toast("Couldn't find them. Refresh and try again."); return; }
+  if (on) mm.arch = trialToday(); else { delete mm.arch; if (isArch(mm)) mm.status = "ask"; }
+  saveTPref("t-hubmeta", hubMeta); renderClub(); return mm;
+}
+document.addEventListener("click", async e => { const b = e.target.closest("[data-clarch]"); if (!b) return;
+  const name = hubMeta.club.members[+b.dataset.clarch].name, mm = await setArch(name, true); if (mm) undoBar(name.split(" ")[0] + " archived (plan and access unchanged)", () => setArch(name, false)); });
+document.addEventListener("click", async e => { const b = e.target.closest("[data-clback]"); if (!b) return; archOpen = true; const name = b.dataset.clback; if (await setArch(name, false)) toast("↩ " + name.split(" ")[0] + " is back on the list"); });
+document.addEventListener("toggle", e => { if (e.target.classList && e.target.classList.contains("cl-archd")) archOpen = e.target.open; }, true);
 /* 💡 Recommended: everything Noa has recommended right now, who, since when, and how far they got */
 let rcQ = "", rcMod = "", rcSt = "";
 function recRows() {
