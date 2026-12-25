@@ -1,8 +1,8 @@
 /* Christmas on Home (Noa chose prototype C, Dec 4 2026): pixel string lights along the top of the notebook page
-   and a taped "N days to Christmas" tag. Shows Dec 1–25 only (Dec 25: "Happy holidays!"). Hidden in Simple mode and when printing. */
+   and a taped "N days to Christmas" tag. Shows Dec 1 – Jan 1 (from Dec 25: "Happy holidays!"; Noa, Dec 25 2026). Hidden in Simple mode and when printing. */
 (function(){
   const H=document.documentElement;
-  function daysLeft(){ const n=new Date(); if(n.getMonth()!==11||n.getDate()>25) return null; return 25-n.getDate(); }
+  function daysLeft(){ const n=new Date(); if(n.getMonth()===0&&n.getDate()===1) return 0; if(n.getMonth()!==11) return null; return Math.max(0,25-n.getDate()); }
   const COLS=["#d6382c","#2f8f4e","#f2c21b","var(--pop)","#3a7bd5","#e85d9c"];
   function lights(w){ const step=40, n=Math.max(4,Math.floor(w/step)); let pts=[], s="";
     for(let i=0;i<=n;i++){ const x=Math.round(i*w/n), y=6+Math.round(Math.sin(i*0.8)*3)+(i%2?6:0); pts.push([x,y]); }
