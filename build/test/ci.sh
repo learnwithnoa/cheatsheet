@@ -16,5 +16,6 @@ echo "== paper grain reaches the top of every window"; out=$(node build/test/gra
 echo "== practice content that loads later"; out=$(node build/test/lazy_t.js 2>&1); echo "$out" | grep -v "^ok"; echo "$out" | grep -q "^lazy: all good" || fail=1
 echo "== hidden code in members' data never runs on Noa's pages"; python3 tools/csp.py; out=$(node build/test/safe_t.js 2>&1); echo "$out" | grep -v "^ok"; echo "$out" | grep -q "^safe: all good" || fail=1
 echo "== club days off"; node build/test/dayoff_t.js || fail=1
+echo "== club list shows trials"; node build/test/clubtrial_t.js || fail=1
 if [ $fail = 0 ]; then echo "ALL GOOD"; else echo "SOMETHING FAILED"; fi
 exit $fail
