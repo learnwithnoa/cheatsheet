@@ -1,5 +1,5 @@
 /* Christmas on Home (Noa chose prototype C, Dec 4 2026): pixel string lights along the top of the notebook page
-   and a taped "N days to Christmas" tag. Shows Dec 1–25 only (Dec 25: "Merry Christmas!"). Hidden in Simple mode and when printing. */
+   and a taped "N days to Christmas" tag. Shows Dec 1–25 only (Dec 25: "Happy holidays!"). Hidden in Simple mode and when printing. */
 (function(){
   const H=document.documentElement;
   function daysLeft(){ const n=new Date(); if(n.getMonth()!==11||n.getDate()>25) return null; return 25-n.getDate(); }
@@ -15,7 +15,7 @@
   function paint(){ const home=document.getElementById("rdHome"); if(!home) return; let box=home.querySelector(".xm-box"); const d=daysLeft();
     if(d==null||!H.classList.contains("rd")){ if(box) box.remove(); home.classList.remove("xm-on"); return; }
     home.classList.add("xm-on");
-    const txt=d===0?"Merry Christmas!":d===1?"1 day to Christmas":d+" days to Christmas";
+    const txt=d===0?"Happy holidays!":d===1?"1 day to Christmas":d+" days to Christmas";
     const hw=Math.round(home.getBoundingClientRect().width); if(hw<200) return; /* Home is hidden (another page is open): wait until it shows (Dec 7 2026) */
     if(!box){ box=document.createElement("div"); box.className="xm-box"; box.setAttribute("aria-hidden","true"); home.prepend(box); }
     /* never wider than the screen: 1px past the edge let phones slide the whole page sideways (Noa, Dec 18 2026) */

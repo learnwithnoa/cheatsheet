@@ -1690,7 +1690,7 @@ document.addEventListener("click",e=>{ const a=e.target.closest("a.brand"); if(!
    Dec 13 2026 (Noa): fewer interruptions. Normal updates never show a bar: Hibi refreshes quietly when the person comes back
    to it after 60+ minutes away and isn't busy (typing, mid-exercise), or simply the next time they open it.
    The "Hibi just got an update" bar only shows for a must-have fix: version.json "must" (from build/MUST_UPDATE) newer than this page. */
-(function(){ const BUILD="20261224115834"; let hiddenAt=0, shown=false;
+(function(){ const BUILD="20261225131314"; let hiddenAt=0, shown=false;
   const busy=()=>!!(window.__csBusy&&window.__csBusy());
   async function latest(){ try{ const r=await fetch("version.json?t="+Date.now(),{cache:"no-store"}); if(!r.ok) return null; return await r.json(); }catch(e){ return null; } }
   function offer(){ if(shown) return; shown=true; const b=document.createElement("div"); b.className="cs-upd"; b.setAttribute("role","status");
@@ -2239,7 +2239,7 @@ document.addEventListener("click",e=>{ const b=e.target.closest("[data-ppet]"); 
   if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",()=>setTimeout(mark,300)); else setTimeout(mark,300);
   setTimeout(mark,2000);
 })();
-</script><script defer src="js/h-bec20f4ff5ca.js"></script><script defer src="js/h-4583c0ca9ec1.js"></script><script defer src="js/h-3b54d5c4ca85.js"></script><script defer src="js/h-9522c35bac4e.js"></script><script defer src="js/h-b024a87e7d81.js"></script><script defer src="js/h-2a7daf7d4556.js"></script><script defer src="js/h-4155da558d93.js"></script><script defer src="js/h-ab37fdc54d72.js"></script><script defer src="js/h-983e9eb3d655.js"></script><script defer src="js/h-01a4e75c7450.js"></script><script defer src="js/h-33bd5f2657b0.js"></script>
+</script><script defer src="js/h-bec20f4ff5ca.js"></script><script defer src="js/h-864c5704cbea.js"></script><script defer src="js/h-3b54d5c4ca85.js"></script><script defer src="js/h-9522c35bac4e.js"></script><script defer src="js/h-b024a87e7d81.js"></script><script defer src="js/h-2a7daf7d4556.js"></script><script defer src="js/h-4155da558d93.js"></script><script defer src="js/h-ab37fdc54d72.js"></script><script defer src="js/h-983e9eb3d655.js"></script><script defer src="js/h-01a4e75c7450.js"></script><script defer src="js/h-33bd5f2657b0.js"></script>
 
 <script type="module" src="m-d4bf344b85b7.js"></script>
 <script>
