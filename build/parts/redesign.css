@@ -2136,7 +2136,7 @@ html.rd :is(.cl-rec small,.cl-bsoon small,.opt,.park-b .pinfo small,.park-b .pn)
 html.rd nav.side .navbtn{border-bottom-color:transparent!important}
 @media (max-width:600px){
   .rdh-blurb{max-width:min(215px,calc(100vw - 224px))}   /* leaves room for the Tap me sticker and the star */
-  html.rd #rdHome .rdh-meta>span:last-child{display:none}   /* the date is right below, in Today.log */
+  html.rd #rdHome .rdh-meta>span:last-child{display:none}   /* no room for the date next to the star */
   html.rd .rdh-lab,html.rd .rd-cbar-t{letter-spacing:-.02em}html.rd .rd-more,html.rd .rd-more span{letter-spacing:-.07em;white-space:nowrap}
   html.rd #homeClub .hc-list .d .hc-tm{letter-spacing:-.06em;white-space:nowrap}
 }

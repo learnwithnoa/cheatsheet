@@ -1129,3 +1129,13 @@ if 'id:"2026-1225-shift"' not in s:
   ], quiet:1},
 ''')
     open(p,"w",encoding="utf-8").write(s)
+
+# Dec 25 2026 (Noa): Today.log only when there's something new
+s=open(p,encoding="utf-8").read()
+if 'id:"2026-1225-log"' not in s:
+    assert s.count(a)==1
+    s=s.replace(a,a+'''  {id:"2026-1225-log", date:"December 25, 2026", title:"A calmer Home", items:[
+    ["🗒️","Today.log only shows up with news","You see it when Noa adds something new for you, like a class recap or a guide. Your words to review are in their own card, as always."]
+  ], quiet:1},
+''')
+    open(p,"w",encoding="utf-8").write(s)

@@ -141,8 +141,8 @@
     try{ const n=window.__csCoachNews&&window.__csCoachNews.list(); (n||[]).slice(0,2).forEach(x=>L.push({t:x.d?dd(new Date(x.d+"T12:00:00")):"COACHING",x:String(x.t||"").replace(/<[^>]+>/g,""),go:"coaching",isNew:true})); }catch(e){}
     /* Only things that are new or need doing (Noa, Dec 16 2026): word of the day, the club week and Around the world already have their own cards below */
     const rv=document.getElementById("rvList"); if(vis("rvBox")&&rv&&rv.children.length) L.push({t:"NOTEBOOK",x:rv.children.length+" "+(rv.children.length===1?"word":"words")+" to review",scroll:"rvBox"});
-    if(!L.length) L.push({t:"BUDDY",x:"Say hi to your study buddy",go:"buddy"});
-    return L.slice(0,5);
+    /* Dec 25 2026 (Noa): no news, no Today.log, for everybody ("Words to review" has its own card below) */
+    return L.some(l=>l.isNew)?L.slice(0,5):[];
   }
   function note(){
     const tt=document.getElementById("ttText"); if(tt&&tt.textContent.trim()){ const lv=document.getElementById("ttLove"), lt=document.getElementById("ttLoveTxt");
@@ -203,7 +203,7 @@
       ${nt?`<div class="rdh-note"><span class="rdh-tape" aria-hidden="true"></span><b>${esc(nt.k)}</b><span>${esc(nt.x.length>160?nt.x.slice(0,158)+"…":nt.x)}</span>${nt.love?`<button type="button" class="rdh-love" data-rdlove="1" aria-pressed="${nt.love.on}"><span aria-hidden="true">💛</span> ${esc(nt.love.txt)}</button>`:nt.go?`<button type="button" class="rdh-love" data-rdgo="${nt.go}">OPEN →</button>`:""}</div>`:""}</div></div>
       <div class="rdh-stw"><div class="rdh-lab"><span>Stamps ··· where to?</span><span>002—00${st.length+1}</span></div>
       <div class="rdh-stamps">${st.map((x,i)=>`<button type="button" class="rdh-st${x[0]==="sheet"?" dark":""}" data-rd${x[0]==="sheet"?"sheet":"go"}="${x[0]}"${x[0]==="sheet"?' aria-haspopup="dialog"':""}><svg viewBox="0 0 24 24" shape-rendering="crispEdges" aria-hidden="true">${ICO[x[0]]}</svg><span><i>${String(i+2).padStart(3,"0")}</i><b>${x[1]}${x[0]==="sheet"?'<em class="rdh-st-more" aria-hidden="true"> ▾</em>':""}</b></span></button>`).join("")}</div></div>
-      <div class="rdh-bot"><div class="rdh-logw"><div class="rdh-lab"><span>Today.log</span><span>${dd(now)} ▮</span></div><div class="rdh-log">${lines.map(l=>`<button type="button" data-rd${l.go?"go":"scroll"}="${l.go||l.scroll}"><span class="t"><i class="rd-catsq" data-cat="${esc(CAT_OF[l.scroll||l.go]||"")}" aria-hidden="true"></i>${esc(l.t)}</span><span class="x">${esc(l.x)}</span>${l.isNew?'<span class="new">NEW</span>':'<span class="ar" aria-hidden="true">→</span>'}</button>`).join("")}</div></div></div>`;
+      ${lines.length?`<div class="rdh-bot"><div class="rdh-logw"><div class="rdh-lab"><span>Today.log</span><span>${dd(now)} ▮</span></div><div class="rdh-log">${lines.map(l=>`<button type="button" data-rd${l.go?"go":"scroll"}="${l.go||l.scroll}"><span class="t"><i class="rd-catsq" data-cat="${esc(CAT_OF[l.scroll||l.go]||"")}" aria-hidden="true"></i>${esc(l.t)}</span><span class="x">${esc(l.x)}</span>${l.isNew?'<span class="new">NEW</span>':'<span class="ar" aria-hidden="true">→</span>'}</button>`).join("")}</div></div></div>`:""}`;
     if(!document.getElementById("rdMore")){ const m=document.createElement("div"); m.id="rdMore"; m.className="rdh-lab rd-more"; m.innerHTML="<span>More for today</span><span class=\"rd-more-l\"></span>"; const a=box.nextElementSibling&&box.nextElementSibling.classList.contains("rd-arr")?box.nextElementSibling:box; a.after(m); }
     moreCards();
     if(html===lastHTML) return; const keep=document.activeElement&&document.activeElement.id==="rdTrIn"; if(keep) return; lastHTML=html; box.innerHTML=html; { const st=box.querySelector(".rdh-art"), r=window.__rdStarRot?window.__rdStarRot():0; if(st&&Math.abs(r)>.05) st.style.transform=`rotate(${r.toFixed(2)}deg)`; }

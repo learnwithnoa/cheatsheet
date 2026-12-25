@@ -99,7 +99,7 @@ location.replace("bienvenida.html"+location.search);}catch(e){}})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap">
-<link rel="stylesheet" href="css/s-12065e805681.css"><link rel="stylesheet" href="css/s-65ee5bbdbc04.css"><link rel="stylesheet" href="css/s-0e44030afc1d.css"><link rel="stylesheet" href="css/s-e7d5e2fe4644.css">
+<link rel="stylesheet" href="css/s-12065e805681.css"><link rel="stylesheet" href="css/s-65ee5bbdbc04.css"><link rel="stylesheet" href="css/s-1156cbf356cc.css"><link rel="stylesheet" href="css/s-e7d5e2fe4644.css">
 
 <header class="top">
   <div class="top-in">
@@ -1582,7 +1582,7 @@ document.addEventListener("click",e=>{ const a=e.target.closest("a.brand"); if(!
       <div class="wl-card"><span class="wl-ico" aria-hidden="true">📝</span><b>Save your words</b><span>Your own notebook, with meanings and examples added for you.</span></div>
       <div class="wl-card"><span class="wl-ico" aria-hidden="true">🎯</span><b>Practice</b><span>Short rounds, a few minutes a day.</span></div>
       <div class="wl-card rd-no"><span class="wl-ico" aria-hidden="true">🏠</span><b>Your Home</b><span>A word of the day, a thought for today and three little news stories from around the world. <b>✏️ Arrange</b> puts the cards in your order.</span></div>
-      <div class="wl-card rd-only"><span class="wl-ico" aria-hidden="true">🏠</span><b>Your Home</b><span><b>Today.log</b> lists what's waiting for you today: tap a line to jump there. Fold any card with <b>▾</b>.</span></div>
+      <div class="wl-card rd-only"><span class="wl-ico" aria-hidden="true">🏠</span><b>Your Home</b><span>Your next class, a word of the day, words to review and more. <b>Today.log</b> shows up when Noa adds something new for you. Fold any card with <b>▾</b>.</span></div>
     </div>
     <p class="wl-calm">🐢 <b>No rush.</b> There's a lot here, and you don't need it all today. Look around, try one thing, come back tomorrow. <i>Hibi</i> (日々) means <b>“day by day”</b>.</p>
     <p class="esb">Tu compañero de inglés. Sin apuro: explora de a poco, día a día.</p>
@@ -1684,13 +1684,13 @@ document.addEventListener("click",e=>{ const a=e.target.closest("a.brand"); if(!
   <div class="note-actions"><button class="pill-btn pill-green" type="submit">Save word</button><span class="count kbd-hint">Enter saves · Esc closes</span></div>
 </form>
 
-<script src="js/h-a8f53a587075.js"></script>
+<script src="js/h-5b4f5eb00317.js"></script>
 <script>
 /* ---- a newer Hibi is online ----
    Dec 13 2026 (Noa): fewer interruptions. Normal updates never show a bar: Hibi refreshes quietly when the person comes back
    to it after 60+ minutes away and isn't busy (typing, mid-exercise), or simply the next time they open it.
    The "Hibi just got an update" bar only shows for a must-have fix: version.json "must" (from build/MUST_UPDATE) newer than this page. */
-(function(){ const BUILD="20261225162707"; let hiddenAt=0, shown=false;
+(function(){ const BUILD="20261225171929"; let hiddenAt=0, shown=false;
   const busy=()=>!!(window.__csBusy&&window.__csBusy());
   async function latest(){ try{ const r=await fetch("version.json?t="+Date.now(),{cache:"no-store"}); if(!r.ok) return null; return await r.json(); }catch(e){ return null; } }
   function offer(){ if(shown) return; shown=true; const b=document.createElement("div"); b.className="cs-upd"; b.setAttribute("role","status");
@@ -2202,7 +2202,7 @@ document.addEventListener("click",e=>{ const b=e.target.closest("[data-ppet]"); 
 (function(){ let t=0; const d=document.documentElement;
   addEventListener("scroll",()=>{ if(innerWidth>700) return; d.classList.add("cs-scrolling"); clearTimeout(t); t=setTimeout(()=>d.classList.remove("cs-scrolling"),900); },{passive:true});
 })();
-</script><script src="js/h-10a763ec2198.js"></script><script>/* Left menu: full / icons only / hidden (computers only; Noa, Dec 4 2026).
+</script><script src="js/h-8150f9c03e47.js"></script><script>/* Left menu: full / icons only / hidden (computers only; Noa, Dec 4 2026).
    The "Menu · « Shrink" strip at the top of the menu cycles the three (in icons mode it's a « square; when hidden, a » tab on the left edge brings it back).
    The choice stays on this device (cs-nav-mode). */
 (function(){

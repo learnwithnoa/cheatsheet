@@ -86,6 +86,7 @@ Usage:
       "notes":"1-2 friendly lines about the class","vocab":[{"w":"word or expression","tr":"Spanish meaning","ex":"example from class"}]}'
       after-class material on that week's club post ("After class": recordings, words members can save). Merges with what's there. No phrases (Noa's rule).
   HUB_PASSWORD=... python3 hubsync.py usage-stats [days=7]   what members use/click on Hibi (people + times per thing), for Noa's questions about what to keep or remove
+  HUB_PASSWORD=... python3 hubsync.py quiet-list [seen | later '<name>' YYYY-MM-DD ['why']]   who hasn't been to any class in a while (club 4 weeks; private 3 weeks + nothing booked)
   HUB_PASSWORD=... python3 hubsync.py club-attend <week-monday> '["Laura Porcile","Daniel Soto", ...]'   who came to club classes that week (Zoom names);
       builds streaks + badges on members' Hibi profiles. Prints names it couldn't match.
   HUB_PASSWORD=... python3 hubsync.py club-message @/tmp/msg.txt [--dry] [--to "felipe,cris"]   a Hibi message from Noa to every club member (or only the named ones) ({name} = first name); listed in Noa's 🔔
@@ -1405,6 +1406,65 @@ def main():
                         "via": {"mp": "Mercado Pago", "paypal": "PayPal"}.get(x.get("provider") or "", x.get("provider")), "until": x.get("until"),
                         "when": datetime.datetime.fromtimestamp(x["at"] / 1000).strftime("%Y-%m-%d %H:%M")})
         print(json.dumps(out, ensure_ascii=False)); return
+    if cmd == "quiet-list":
+        # Who hasn't been to any class in a while, so Noa can decide whether to archive them or write to them (Noa, Dec 25 2026; Monday nightly).
+        # Read only: it never archives anyone. Club: 4 weeks without a class; private: 3 weeks without a class and nothing booked.
+        #   quiet-list                                   everyone who needs a look now
+        #   quiet-list seen                              the same, and remember them: not listed again for 4 weeks unless they come and go quiet again
+        #   quiet-list later '<name>' YYYY-MM-DD ['why'] don't list this person until that date
+        meta = get_doc(tok, tu, "t-hubmeta") or {}; q = meta.get("quiet") or {}; q.setdefault("seen", {}); q.setdefault("later", {})
+        today = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=-3))).date(); D = datetime.date.fromisoformat
+        roster = (meta.get("club") or {}).get("members") or []; studs = list_students(tok, tu)
+        def save():   # read again right before writing, so nothing else in t-hubmeta is overwritten
+            m2 = get_doc(tok, tu, "t-hubmeta") or {}; m2["quiet"] = q; set_doc(tok, tu, "t-hubmeta", m2)
+        if len(a) > 1 and a[1] == "later":
+            names = {norm_name(x.get("name", "")): x["name"] for x in list(studs) + roster if x.get("name")}; hit = names.get(norm_name(a[2]))
+            if not hit: raise SystemExit("no student or club member with exactly that name: " + a[2])
+            q["later"][norm_name(hit)] = {"until": D(a[3]).isoformat(), "why": a[4] if len(a) > 4 else ""}
+            save(); print("ok", hit, "until", a[3]); return
+        def ask(name, key, last):
+            l = q["later"].get(norm_name(name)) or {}
+            if l.get("until", "") > today.isoformat(): return False
+            sn = q["seen"].get(key) or {}
+            return not (sn.get("last") == last and (today - D(sn["at"])).days < 27)
+        weeks, page = {}, ""
+        while True:
+            r = http("GET", f"{BASE}/clubStats?pageSize=300" + (f"&pageToken={page}" if page else ""), token=tok) or {}
+            for d in r.get("documents", []):
+                try: weeks[d["name"].rsplit("/", 1)[1]] = json.loads(d["fields"]["json"]["stringValue"]).get("weeks") or []
+                except (KeyError, ValueError): pass
+            page = r.get("nextPageToken")
+            if not page: break
+        allw = [w for ws in weeks.values() for w in ws]; first, newest = min(allw, default=None), max(allw, default=None)
+        out = {"club": [], "private": [], "cantCheck": [], "attendanceUpTo": newest}
+        if not newest or (today - D(newest)).days > 20:
+            out["warning"] = "club attendance hasn't been saved lately, so the club part was skipped"
+        else:
+            by = {}
+            for acc in get_accounts(tok): by.setdefault(norm_email(acc.get("email", "")), []).append(acc["uid"])
+            for m in roster:
+                if m.get("arch") or m.get("status") in ("trial", "leaving"): continue
+                ids = by.get(norm_email(m.get("email", ""))) if m.get("email") else None
+                if not ids: out["cantCheck"].append(m["name"]); continue
+                ws = sorted({w for i in ids for w in weeks.get(i, [])}); last = ws[-1] if ws else ""
+                base = D(last) + datetime.timedelta(days=6) if last else max(D(first), D((m.get("joined") or first)[:10]))
+                if (today - base).days >= 28 and ask(m["name"], "c:" + norm_name(m["name"]), last):
+                    out["club"].append({"name": m["name"], "status": m.get("status"), "lastWeek": last or None, "noClassSince": base.isoformat()})
+        booked = {u.get("student") for u in meta.get("upcoming") or [] if u and (u.get("start") or "")[:10] >= today.isoformat()}
+        for s in studs:
+            x = summary(s)
+            if x.get("status") != "active" or s["id"] in booked: continue
+            last = x.get("lastClass") or ""
+            if last and (today - D(last)).days < 21: continue
+            if ask(x["name"], "p:" + s["id"], last):
+                p = x.get("pack") or {}
+                out["private"].append({"name": x["name"], "lastClass": last or None, "creditsLeft": p.get("left"), "packEnds": p.get("deadline") or None, "paid": p.get("paid")})
+        if len(a) > 1 and a[1] == "seen":
+            for x in out["club"]: q["seen"]["c:" + norm_name(x["name"])] = {"last": x["lastWeek"] or "", "at": today.isoformat()}
+            ids = {summary(s)["name"]: s["id"] for s in studs}
+            for x in out["private"]: q["seen"]["p:" + ids[x["name"]]] = {"last": x["lastClass"] or "", "at": today.isoformat()}
+            save()
+        print(json.dumps(out, ensure_ascii=False, indent=1)); return
     if cmd == "skool-ends":
         # Skool members moving to Hibi (Noa cancelled Skool renewals on Nov 16, 2026): each one's Skool end date, the day the pay helper's
         # nightly check (6:00 Chile) removes their club access if they haven't started paying on Hibi, and whether they already switched.
