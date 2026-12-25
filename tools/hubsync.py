@@ -1408,7 +1408,7 @@ def main():
         print(json.dumps(out, ensure_ascii=False)); return
     if cmd == "quiet-list":
         # Who hasn't been to any class in a while, so Noa can decide whether to archive them or write to them (Noa, Dec 25 2026; Monday nightly).
-        # Read only: it never archives anyone. Club: 4 weeks without a class; private: 3 weeks without a class and nothing booked.
+        # Read only: it never archives anyone. Club: 4 weeks without a class, only people who are not paying on Hibi; private: 3 weeks without a class and nothing booked.
         #   quiet-list                                   everyone who needs a look now
         #   quiet-list seen                              the same, and remember them: not listed again for 4 weeks unless they come and go quiet again
         #   quiet-list later '<name>' YYYY-MM-DD ['why'] don't list this person until that date
@@ -1446,6 +1446,7 @@ def main():
                 if m.get("arch") or m.get("status") in ("trial", "leaving"): continue
                 ids = by.get(norm_email(m.get("email", ""))) if m.get("email") else None
                 if not ids: out["cantCheck"].append(m["name"]); continue
+                if any((get_doc(tok, i, "membership") or {}).get("status") in ("active", "grace", "canceling") for i in ids): continue   # paying on Hibi: they stay, even if they never come (Noa, Dec 25 2026)
                 ws = sorted({w for i in ids for w in weeks.get(i, [])}); last = ws[-1] if ws else ""
                 base = D(last) + datetime.timedelta(days=6) if last else max(D(first), D((m.get("joined") or first)[:10]))
                 if (today - base).days >= 28 and ask(m["name"], "c:" + norm_name(m["name"]), last):

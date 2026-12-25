@@ -1010,7 +1010,7 @@ async function trackerRow(env, t) {        // t: {name,email,start(date),until,s
 // the welcome message from Noa, sent as a Hibi message (🔔 → 💬 Messages) the moment a free trial starts.
 // Noa can change the text: t-hubmeta.trialWelcome (placeholders {name} and {end date}); otherwise this one is used.
 const TRIAL_WELCOME = `Hiya {name}, welcome to the club! 🫰🏻
-So glad to have you here. {trial} 🔥 That's full access to the club here on Hibi: the live speaking classes, the class recordings, our weekly podcast, the community, all of it. Your trial runs until {end date}.
+So glad to have you here. {trial} 🔥 That's full access to the club here on Hibi: the live speaking classes, the class recordings, the community, all of it. Your trial runs until {end date}.
 
 Your first mission: join one speaking class this week. Just one. No prep needed, and nobody's grading you. The next class and its Zoom link are at the top of the Club page (This week), and the full schedule is in Club → Calendar.
 (Fair warning: the first class is the scariest one. After that it's just… talking with friends, in English.)

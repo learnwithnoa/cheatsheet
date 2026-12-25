@@ -62,7 +62,7 @@ if '2026-1115-domain' not in s:
 s=open(p,encoding="utf-8").read()
 if '2026-1115-trial' not in s:
     s=s.replace(a,a+'''  {id:"2026-1115-trial", date:"November 15, 2026", title:"Try the club free for 2 weeks", items:[
-    ["🎁","Free 2-week trial","Not in Noa’s English Club yet? Open <b>Club</b> and tap <b>Try it free for 2 weeks</b>. No card needed: you get the classes, recordings, community wall and podcast right away.",""],
+    ["🎁","Free 2-week trial","Not in Noa’s English Club yet? Open <b>Club</b> and tap <b>Try it free for 2 weeks</b>. No card needed: you get the classes, recordings and community wall right away.",""],
     ["💛","Then you decide","Your trial shows how many days are left at the top of the Club page. Want to stay? Tap <b>I want to stay</b> and Noa will help you join.",""]
   ]},
 ''',1)
@@ -1136,6 +1136,16 @@ if 'id:"2026-1225-log"' not in s:
     assert s.count(a)==1
     s=s.replace(a,a+'''  {id:"2026-1225-log", date:"December 25, 2026", title:"A calmer Home", items:[
     ["🗒️","Today.log only shows up with news","You see it when Noa adds something new for you, like a class recap or a guide. Your words to review are in their own card, as always."]
+  ], quiet:1},
+''')
+    open(p,"w",encoding="utf-8").write(s)
+
+# Dec 25 2026 (Noa): no new podcast episodes; the old ones stay at the bottom of the Library
+s=open(p,encoding="utf-8").read()
+if 'id:"2026-1225-pod"' not in s:
+    assert s.count(a)==1
+    s=s.replace(a,a+'''  {id:"2026-1225-pod", date:"December 25, 2026", title:"The club podcast", aud:"club", items:[
+    ["🎧","No new episodes for now","The earlier episodes are still there, with their words, at the bottom of Club → Library.","club"]
   ], quiet:1},
 ''')
     open(p,"w",encoding="utf-8").write(s)

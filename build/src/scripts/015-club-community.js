@@ -668,9 +668,6 @@
     try{ const r=await api("GET","/clubStats/_podcast"); const j=r&&r.fields&&r.fields.json?JSON.parse(r.fields.json.stringValue):{}; PODS=j.list||[]; }catch(e){ PODS=PODS||[]; retryLoad("pods",()=>loadPods(true)); }
     window.__clubPods=PODS; document.dispatchEvent(new CustomEvent("cs-club-pods")); }
   async function savePods(list){ await api("PATCH","/clubStats/_podcast",{fields:{uid:S("_podcast"),json:S(JSON.stringify({list}))}}); PODS=list; window.__clubPods=list; document.dispatchEvent(new CustomEvent("cs-club-pods")); }
-  document.addEventListener("submit",async e=>{ const f=e.target.closest("[data-podform]"); if(!f) return; e.preventDefault(); const msg=f.querySelector(".cs-msg");
-    const ep={id:rid(),url:f.url.value.trim(),date:f.date.value,title:f.title.value.trim(),notes:f.notes.value.trim(),at:Date.now()};
-    msg.textContent="Saving…"; try{ await loadPods(true); await savePods((PODS||[]).concat([ep])); }catch(er){ msg.textContent="Couldn’t save. Try again."; return; } toast("🎧 Episode added ✓"); });
   document.addEventListener("click",async e=>{ const d=e.target.closest("[data-poddel]"); if(!d) return; if(!confirm("Remove this episode?")) return; try{ await loadPods(true); await savePods((PODS||[]).filter(x=>x.id!==d.dataset.poddel)); }catch(er){ toast("Couldn’t remove it."); } });
   async function saveRecs(list){ await api("PATCH","/clubStats/_recordings",{fields:{uid:S("_recordings"),json:S(JSON.stringify({list}))}}); RECS=list; window.__clubRecs=list; document.dispatchEvent(new CustomEvent("cs-club-recs")); }
   document.addEventListener("submit",async e=>{ const f=e.target.closest("[data-recform]"); if(!f) return; e.preventDefault(); const msg=f.querySelector(".cs-msg"), url=f.url.value.trim();
