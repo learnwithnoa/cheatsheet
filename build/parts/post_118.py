@@ -1110,3 +1110,12 @@ if 'id:"2026-1225-review"' not in s:
   ], quiet:1},
 ''',1)
     open(p,"w",encoding="utf-8").write(s)
+
+# Dec 25: Home ticket respects days off + holiday sign (club only, quiet: no pop-up)
+s=open(p,encoding="utf-8").read()
+if 'id:"2026-1225-dayoff"' not in s:
+    s=s.replace(a,a+'''  {id:"2026-1225-dayoff", date:"December 25, 2026", title:"No class on holidays", aud:"club", items:[
+    ["🎟️","The Home ticket knows about days off","When the club has a day off, like today or January 1, the ticket on Home skips it and shows the next real class.","club"]
+  ], quiet:1},
+''',1)
+    open(p,"w",encoding="utf-8").write(s)

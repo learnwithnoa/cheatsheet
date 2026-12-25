@@ -27,8 +27,9 @@
   /* Nov 26 2026: the redesigned Home (065-redesign.js) reads the club's next class + this week's post from here */
   window.__csClubNext=function(){ try{ const f=feed(); if(!f) return null; const ps=posts(f); if(!ps[0]) return null; const now=Date.now(); const sp=window.__csSpecials||{}; let c=classesOf(f,ps[0]).find(x=>now<=x.end.getTime()&&!(x.min&&sp[ps[0].week+"_"+x.wd]&&!sp[ps[0].week+"_"+x.wd].on));   /* skip a cancelled special class (Dec 7 2026) */
     /* Nov 27 2026 (Noa): after the week's last class (Friday afternoon to Monday's new post) the Home ticket was empty: fall back to the club's weekly schedule */
-    if(!c){ const sch=(f.info&&f.info.schedule)||[]; for(let i=0;i<8&&!c;i++){ const iso=new Date(now+i*864e5).toLocaleDateString("en-CA",{timeZone:TZ}), wd=new Date(iso+"T12:00:00").getDay();
-      sch.filter(s=>s.wd===wd).forEach(s=>{ if(c) return; const start=chileAt(iso,s.time||"20:00"), end=new Date(start.getTime()+(s.dur||90)*60000); if(now<=end.getTime()) c={start,end,name:s.name||"",title:"",zoom:s.zoom||"",ico:s.ico||""}; }); } }
+    /* Dec 25 2026 (Noa): the fallback skips info.off (holidays) and knows info.extra (one-off classes), same as the calendar */
+    if(!c){ const inf=f.info||{}, sch=inf.schedule||[], offD=new Set(inf.off||[]); for(let i=0;i<22&&!c;i++){ const iso=new Date(now+i*864e5).toLocaleDateString("en-CA",{timeZone:TZ}), wd=new Date(iso+"T12:00:00").getDay();
+      (inf.extra||[]).filter(x=>x.date===iso).concat(offD.has(iso)?[]:sch.filter(s=>s.wd===wd)).forEach(s=>{ if(c) return; const start=chileAt(iso,s.time||"20:00"), end=new Date(start.getTime()+(s.dur||90)*60000); if(now<=end.getTime()) c={start,end,name:s.name||"",title:"",zoom:s.zoom||"",ico:s.ico||""}; }); } }
     return {next:c?{start:c.start,end:c.end,name:c.name||"",title:c.title||"",zoom:c.zoom||"",ico:c.ico&&c.ico!=="📅"?c.ico:""}:null,post:{title:ps[0].title||"",week:ps[0].week}}; }catch(e){ return null; } };
   function classesOf(f,p){
     const at=weekDates(p.week);
