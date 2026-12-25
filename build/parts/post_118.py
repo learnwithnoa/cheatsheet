@@ -1119,3 +1119,13 @@ if 'id:"2026-1225-dayoff"' not in s:
   ], quiet:1},
 ''',1)
     open(p,"w",encoding="utf-8").write(s)
+
+# Dec 25 2026 (Noa): top windows don't shift when you switch tabs
+s=open(p,encoding="utf-8").read()
+if 'id:"2026-1225-shift"' not in s:
+    assert s.count(a)==1
+    s=s.replace(a,a+'''  {id:"2026-1225-shift", date:"December 25, 2026", title:"Steadier windows", items:[
+    ["📌","Windows stay where they are","Switching between Profile and Settings, or Notifications and Messages, no longer nudges the window to the side."]
+  ], quiet:1},
+''')
+    open(p,"w",encoding="utf-8").write(s)
