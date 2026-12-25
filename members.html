@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="script-src 'self' https://apis.google.com https://www.gstatic.com https://www.google.com https://login.hibi.cl 'sha256-S2hqfKjPLrsm8LF6mmldg9uYrauf8BLbi5xrLhL/N40=' 'sha256-17db0FIJbGpLLmIh3GUp5cuPw300MUSrCKmMKxcRRpc=' 'sha256-rA53Z0PupWx+V9gDdD1p/D1pT0aDwg9mt8x+kO4264w=' 'sha256-111CVnGN1FnswOPxPi0j+U/ohtXD9zJ+T2Gzx3N5Fa0=' 'sha256-v2GgZTIapXzubhHZuQHKKaOD7k/c/z3bXlJ+QJBEyHw=' 'sha256-yBFabiRQtH5QK1twXwATNlTVa8xgos8hQY4CY+wksV0='; object-src 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="script-src 'self' https://apis.google.com https://www.gstatic.com https://www.google.com https://login.hibi.cl 'sha256-S2hqfKjPLrsm8LF6mmldg9uYrauf8BLbi5xrLhL/N40=' 'sha256-17db0FIJbGpLLmIh3GUp5cuPw300MUSrCKmMKxcRRpc=' 'sha256-rA53Z0PupWx+V9gDdD1p/D1pT0aDwg9mt8x+kO4264w=' 'sha256-111CVnGN1FnswOPxPi0j+U/ohtXD9zJ+T2Gzx3N5Fa0=' 'sha256-v2GgZTIapXzubhHZuQHKKaOD7k/c/z3bXlJ+QJBEyHw=' 'sha256-nxCv+3S+JxXiQfx3Ym2JHLdWefZtfV6xyrVB++frGMY='; object-src 'none'; base-uri 'self'">
 <link rel="icon" href="favicon-32.png?v=3" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -842,7 +842,9 @@ document.addEventListener("change", async e => { const sl = e.target.closest("[d
    "Not moving over" people are archived by themselves the day after their membership ends. An archived person who comes to a class is back on the list by themselves (hubsync club-attend).
    club.archived = the older archive (before Dec 25 2026), names only. */
 let archOpen = false;
-function isArch(m) { if (m.arch) return true; if (m.status !== "leaving") return false; const e = skoolEndOf(m); return !!e && e < trialToday(); }
+function isArch(m) { const em = String(m.email || "").toLowerCase().trim(), st = em && students.find(x => (x.email || "").toLowerCase().trim() === em);
+  if (st && st.mem && ["active", "grace", "canceling", "pending"].includes(st.mem.status)) return false;   /* started paying on Hibi: back on the list by themselves */
+  if (m.arch) return true; if (m.status !== "leaving") return false; const e = skoolEndOf(m); return !!e && e < trialToday(); }
 function archWhy(m) { const e = m.status === "direct" ? (m.renew || "") : skoolEndOf(m) || "", f = e ? new Date(e + "T12:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }) : "";
   return f ? (e < trialToday() ? "membership ended " : "paid until ") + f : "no plan running"; }
 async function setArch(name, on) {

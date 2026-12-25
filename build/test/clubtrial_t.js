@@ -13,6 +13,7 @@ cloud['users/ub/data/membership'] = { json: JSON.stringify({status:'active',prov
 const day = n => new Date(Date.now()+n*864e5).toISOString().slice(0,10), doc2 = o => ({ json: JSON.stringify(o), deleted: false });
 meta.club.members.push({name:'Fito Oldtrial',email:'fito@test.test',status:'trial'});
 meta.club.members.push({name:'Leo Left',email:'leo@test.test',status:'leaving',price:120,per:'year',end:day(-3)},{name:'Mia Leaving',email:'mia@test.test',status:'leaving',price:120,per:'year',end:day(12)},{name:'Nora Direct',email:'nora@test.test',status:'direct',renew:day(140)});
+meta.club.members.find(x => x.name === 'Beto Paying').arch = day(-1);   /* archived, but pays on Hibi: must show */
 meta.manualTrials = [{email:'gina@test.test',start:day(-3),until:day(10)},{email:'hugo@test.test',start:day(4),until:day(17)},{email:'ivan@test.test',start:day(-20),until:day(-5)},{email:'beto@test.test',start:day(-3),until:day(10)},{email:'jana@test.test',start:day(-9),until:day(2)}];
 cloud['users/u1/data/t-hubmeta'] = doc2(meta);
 [['uf','Fito Oldtrial','fito@test.test',{status:'trial-ended',trialUntil:day(-8)}],['ug','Gina Trial','gina@test.test',{status:'trial',trialUntil:day(10)}],['uj','Jana Ended','jana@test.test',{status:'trial-ended',trialUntil:day(-1)}],['uk','Kike Hibi','kike@test.test',null]].forEach(([u,name,email,mem]) => { cloud['users/'+u] = {name,email,displayName:name,lastSeen:Date.now()-864e5}; cloud['roles/'+u] = {club:true}; cloud['access/'+email] = {by:'noa'}; if (mem) cloud['users/'+u+'/data/membership'] = doc2(mem); });
@@ -34,6 +35,6 @@ cloud['access/hugo@test.test'] = {by:'noa',name:'Hugo Invited'};
     await p.locator('tr', {hasText:'Nora Direct'}).locator('[data-clarch]').click(); await p.waitForTimeout(500); const n1 = (await mem()).find(x => x.name === 'Nora Direct');
     ok(tag + ' archive only hides', n1 && n1.arch && n1.renew && n1.status === 'direct' && !(await get()).some(x => /Nora/.test(x)) && /Nora Direct · paid until/.test(await arch()), [n1, await arch()]);
     await p.evaluate(() => document.querySelector('.cl-archd').open = true); await p.waitForTimeout(150); await p.screenshot({path:`/tmp/clubarch-${tag}.png`, fullPage:true}); await p.locator('[data-clback="Nora Direct"]').click(); await p.waitForTimeout(400); await p.locator('[data-clback="Leo Left"]').click(); await p.waitForTimeout(400); const b2 = await get(), n2 = await mem();
-    ok(tag + ' bring back', b2.some(x => /Nora/.test(x)) && b2.some(x => /Leo/.test(x)) && !n2.some(x => x.arch) && n2.length === 9, b2);
+    ok(tag + ' bring back', b2.some(x => /Nora/.test(x)) && b2.some(x => /Leo/.test(x)) && !n2.some(x => x.arch && x.name !== 'Beto Paying') && n2.length === 9, b2);
     ok(tag + ' fits', await p.evaluate(() => (t => t.scrollWidth - t.clientWidth)(document.querySelector('.club-t').parentElement)) <= 1, 'too wide'); ok(tag + ' no errors', !errs.length, errs); await ctx.close(); }
   console.log(bad ? 'trials: ' + bad + ' wrong' : 'trials: all good'); await b.close(); process.exit(bad ? 1 : 0); })();
