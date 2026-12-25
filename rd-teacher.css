@@ -232,3 +232,21 @@ html.rd #nextBox .nextc.cu .t{color:var(--ink);font-size:14px}
 html.rd body #nextBox .nx-x[data-sure]:not(#z):not(#z){width:auto!important;padding:0 8px!important;justify-self:end;background:var(--pop)!important;color:#1a1a1a!important}html.rd body #nextBox .nx-x[data-sure]:not(#z):not(#z)::before{content:"Remove?";font-size:12px}
 /* Dec 23 2026 (Noa): a window over the top bar gets the grain up to the top too (grain.js, automatic) */
 html.rd.gr-full body::after{top:0!important}
+
+/* Dec 25 2026 (Noa): Quick links on Hibi members: small two-part buttons (name = open, squares = copy the link) */
+#qLinks{margin:0 0 16px;padding:10px 14px 12px;border:1.5px dashed var(--rule);background:var(--surface);box-shadow:3px 4px 0 color-mix(in srgb,var(--rule) 14%,transparent)}
+#qLinks>summary{font:700 13px var(--mono);text-transform:uppercase;letter-spacing:.04em;padding:4px 0}
+#qLinks .ql-g{display:grid;grid-template-columns:104px minmax(0,1fr);gap:4px 12px;align-items:center;padding:8px 0;border-top:1px dotted var(--line)}
+#qLinks .ql-k{font:400 12px/1.3 var(--mono);text-transform:uppercase;color:var(--muted)}
+#qLinks .ql-r{display:flex;flex-wrap:wrap;gap:8px}
+#qLinks .ql-b{display:inline-flex;align-items:stretch;border:1.5px solid var(--rule);background:var(--surface-2);box-shadow:2px 2px 0 color-mix(in srgb,var(--rule) 26%,transparent)}
+#qLinks .ql-b a{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 10px;font:600 14px/1 var(--body);color:var(--ink);text-decoration:none;white-space:nowrap}
+#qLinks .ql-b i{font-style:normal;font-size:14px}
+html.rd #qLinks .ql-b button[data-qlcopy]:not(#_a){display:grid;place-items:center;width:32px;min-height:32px;padding:0!important;border:0!important;border-left:1.5px solid var(--rule)!important;background:transparent!important;color:var(--ink)!important;box-shadow:none!important;transform:none!important;cursor:pointer}
+#qLinks .ql-b a:focus-visible,#qLinks .ql-b button:focus-visible{position:relative;z-index:1}
+html.rd #qLinks .ql-b button[data-qlcopy].ok:not(#_a){background:var(--pop)!important;color:var(--pop-ink)!important}
+@media (hover:hover){#qLinks .ql-b a:hover{background:var(--pop);color:var(--pop-ink)}html.rd #qLinks .ql-b button[data-qlcopy]:not(#_a):hover{background:var(--pop)!important;color:var(--pop-ink)!important}}
+@media (max-width:640px){#qLinks .ql-g{grid-template-columns:minmax(0,1fr)}#qLinks .ql-b a{min-height:40px}html.rd #qLinks .ql-b button[data-qlcopy]:not(#_a){width:40px;min-height:40px}}
+@media print{#qLinks{display:none}}
+/* computers: the groups sit side by side, label on top */
+@media (min-width:641px){#qLinks .ql-all{display:flex;flex-wrap:wrap;gap:10px 26px;padding-top:8px;border-top:1px dotted var(--line)}#qLinks .ql-g{display:block;padding:0;border:0}#qLinks .ql-k{display:block;margin-bottom:5px}}
