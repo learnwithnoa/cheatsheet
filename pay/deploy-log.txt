@@ -1,4 +1,4 @@
-Deploy 2026-12-24T15:05:36Z
+Deploy 2026-12-25T20:49:53Z
 CLOUDFLARE_API_TOKEN: set
 CLOUDFLARE_ACCOUNT_ID: set
 FLOW_API_KEY: set
@@ -14,8 +14,8 @@ CAL_ICS: set
 Firebase key: valid, project learnwithnoa-cheatsheet
 deploy exit: 0
 secrets exit: 0
-Uploaded hibi-pay (2.08 sec)
-Deployed hibi-pay triggers (0.76 sec)
+Uploaded hibi-pay (4.30 sec)
+Deployed hibi-pay triggers (1.77 sec)
   https://hibi-pay.learnwithnoa.workers.dev
 Cloudflare collects anonymous telemetry about your usage of Wrangler. Learn more at https://github.com/cloudflare/workers-sdk/tree/main/packages/wrangler/telemetry.md
 ✨ Successfully created secret for key: FLOW_API_KEY
@@ -32,16 +32,16 @@ Cloudflare collects anonymous telemetry about your usage of Wrangler. Learn more
 health: {"ok":true,"flow":"live","flowKeys":true,"firebaseKey":true,"flowApi":"ok","mercadopago":"live","mercadopagoApi":"ok","paypal":"live","paypalApi":"ok","notion":"ok","recentErrors":[{"at":"2026-11-24T16:00:25.106Z","where":"/api/mp-return","msg":"Mercado Pago /preapproval/…: local_rate_limited"},{"at":"2026-11-19T18:24:44.804Z","where":"/api/subscribe","msg":"Mercado Pago /preapproval: Payer is associated with a different site"},{"at":"2026-11-16T12:51:44.411Z","where":"/api/subscribe","msg":"Flow /customer/register: Commerce has not automatic charge contract"},{"at":"2026-11-16T12:23:39.126Z","where":"/api/subscribe","msg":"Flow /customer/register: Commerce has not automatic charge contract"},{"at":"2026-11-16T12:19:58.699Z","where":"/api/subscribe","msg":"Flow /customer/register: Commerce has not automatic charge contract"}],"email":"set up","database":"ok"}
 check: ok
 youtube: {"ok":true,"via":"api","videos":31,"newest":"2026-12-23 20.01.30 🃏 Wildcard Wednesday"}
-pending sign-ups: {"saved":3,"waiting":2,"states":{"pp/active":2,"mp:pending/none":1,"fixedOther":3,"mp:pending/trial-ended":1,"mp:pending/trial":1}}
+pending sign-ups: {"saved":3,"waiting":2,"states":{"pp/active":2,"mp:pending/none":1,"fixedOther":3,"mp:pending/trial-ended":2}}
 manual trials: {"applied":0,"skipped":7,"noAccount":4}
 ai route: {"ok":true,"model":"gemini-3.5-flash-lite","via":"fb-paid"}
-tts route: {"ok":true,"model":"gemini-2.5-flash-preview-tts","via":"fb-paid","bytes":85184,"mime":"audio/L16;codec=pcm;rate=24000"}
+tts route: {"ok":true,"model":"gemini-2.5-flash-preview-tts","via":"fb-paid","bytes":100544,"mime":"audio/L16;codec=pcm;rate=24000"}
 course card link: {"ok":true,"host":"www.mercadopago.cl"}
 ended trials: {"ended":0,"kept":0,"joined":0,"waiting":0,"errors":0}
 promo prices: [{"until":"2027-01-27","then":35000,"done":null}]
-payment check today: {"day":"2026-12-24","checked":12,"skoolMove":true,"at":"2026-12-24T15:06:03.750Z"}
+payment check today: {"day":"2026-12-25","checked":12,"skoolMove":true,"at":"2026-12-25T20:50:23.590Z"}
 skool move reminders: {"sent":0,"errors":0,"skipped":{"switched: active":5,"leaving the club":1,"already sent":2},"pausedSent":0}
-calendar (Coming up): {"ok":true,"classes":20,"added":0,"dropped":1,"changed":true}
+calendar (Coming up): {"ok":true,"classes":18,"added":0,"dropped":2,"changed":true}
 park list: {"people":44,"changed":true}
-messages to Noa:{"sent":0,"unread":0,"chats":0}
+messages to Noa:{"sent":0,"unread":0,"chats":1}
 secret santa letters: {"written":0,"same":7}
