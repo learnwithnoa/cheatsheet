@@ -1,6 +1,54 @@
 {
   "days": [
     {
+      "date": "2026-12-25",
+      "by": "claude",
+      "items": [
+        {
+          "k": "celebrate",
+          "emoji": "🍗",
+          "title": "Christmas in Japan? Time for fried chicken!",
+          "text": "In Japan, millions of families eat KFC fried chicken on Christmas. It all started with a clever ad campaign in the 1970s, and now people order their chicken weeks in advance. Who needs turkey anyway?",
+          "word": "in advance",
+          "mean": "before the time something happens",
+          "tr": "con anticipación",
+          "es": "¡En Japón, millones de familias comen pollo frito de KFC en Navidad!",
+          "q": "What special food does your family eat at Christmas or on another holiday?",
+          "link": "https://www.ksl.com/article/news/world/how-kfc-became-a-big-christmas-tradition-in-japan/50544767",
+          "src": "KSL",
+          "kind": "read"
+        },
+        {
+          "k": "space",
+          "emoji": "🪐",
+          "title": "A planet parade for early birds",
+          "text": "Are you one of the early birds? Look up before sunrise these days: the Moon is sharing the sky with bright Jupiter, Mars and Venus. No telescope needed, just your eyes and maybe a warm drink!",
+          "word": "early birds",
+          "mean": "people who get up very early",
+          "tr": "madrugadores",
+          "es": "Antes del amanecer se ven la Luna, Júpiter, Marte y Venus a simple vista.",
+          "q": "Are you an early bird or a night owl? What do you like doing at that time?",
+          "link": "https://tech.yahoo.com/science/articles/don-t-miss-naked-eye-090000397.html",
+          "src": "Forbes (via Yahoo)",
+          "kind": "read"
+        },
+        {
+          "k": "good",
+          "emoji": "🦛",
+          "title": "A tiny hippo arrives just before Christmas",
+          "text": "A zoo in Virginia, USA, has a new baby: a rare pygmy hippo boy, born a few days before Christmas. Pygmy hippos are small, shy and very hard to find in the wild, so every baby is big news. Talk about a cute present!",
+          "word": "shy",
+          "mean": "nervous and quiet around others",
+          "tr": "tímido",
+          "es": "¡Nació un hipopótamo pigmeo bebé en un zoológico de Virginia justo antes de Navidad!",
+          "q": "What's the cutest baby animal you have ever seen, in real life or online?",
+          "link": "https://wjla.com/news/local/rare-hippo-born-days-before-christmas-at-virginia-zoo",
+          "src": "WJLA",
+          "kind": "read"
+        }
+      ]
+    },
+    {
       "date": "2026-12-24",
       "by": "claude",
       "items": [
@@ -620,54 +668,6 @@
           "q": "Tell us about a time you helped someone (or an animal) who was in trouble.",
           "link": "https://www.goodnewsnetwork.org/rangers-rescue-elephant-calf-from-elephant-calf-sized-crevice-reuniting-it-with-mom/",
           "src": "Good News Network",
-          "kind": "read"
-        }
-      ]
-    },
-    {
-      "date": "2026-12-11",
-      "by": "claude",
-      "items": [
-        {
-          "k": "celebrate",
-          "emoji": "⛰️",
-          "title": "Happy International Mountain Day!",
-          "text": "Today the world celebrates mountains! About 1.2 billion people live in mountain areas, and mountains are home to about a quarter of all land plants and animals. This year's focus: the shepherds who care for mountain pastures.",
-          "word": "shepherds",
-          "mean": "people whose job is to look after sheep and other farm animals",
-          "tr": "pastores",
-          "es": "¡Hoy es el Día Internacional de las Montañas!",
-          "q": "What's the most beautiful mountain or hill you've ever visited, and what did you do there?",
-          "link": "https://www.fao.org/international-mountain-day/home/key-messages-2026/en",
-          "src": "FAO",
-          "kind": "read"
-        },
-        {
-          "k": "space",
-          "emoji": "🕳️",
-          "title": "Two giant black holes, super close together",
-          "text": "NASA's Chandra telescope confirmed two huge black holes only 570 light-years apart, the closest pair ever seen that far away. Each one is at least ten million times heavier than the Sun. They might join together in about two billion years!",
-          "word": "heavier",
-          "mean": "weighing more than something else",
-          "tr": "más pesado",
-          "es": "La NASA encontró dos agujeros negros gigantes muy cerca uno del otro.",
-          "q": "What's something in space you would love to see with your own eyes?",
-          "link": "https://science.nasa.gov/missions/chandra/nasas-chandra-confirms-record-breaking-black-hole-pair/",
-          "src": "NASA",
-          "kind": "read"
-        },
-        {
-          "k": "good",
-          "emoji": "🐦",
-          "title": "From 50 to 600: a rare bird bounces back",
-          "text": "Ten years ago, fewer than 50 Bali mynas lived in the wild. Thanks to Indonesian conservationists and local communities, the species bounces back: there are now over 600, and Chester Zoo just welcomed a new chick!",
-          "word": "bounces back",
-          "mean": "gets better or stronger again after a difficult time",
-          "tr": "se recupera",
-          "es": "Un ave muy rara de Bali pasó de 50 a más de 600.",
-          "q": "Which animal from your country would you most like to protect, and why?",
-          "link": "https://www.goodgoodgood.co/articles/endangered-species-bali-myna",
-          "src": "Good Good Good",
           "kind": "read"
         }
       ]
