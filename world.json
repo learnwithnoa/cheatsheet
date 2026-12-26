@@ -1,6 +1,54 @@
 {
   "days": [
     {
+      "date": "2026-12-26",
+      "by": "claude",
+      "items": [
+        {
+          "k": "celebrate",
+          "emoji": "🎁",
+          "title": "Happy Boxing Day!",
+          "text": "Today is Boxing Day in the UK, Canada, Australia and New Zealand. The name probably comes from \"Christmas boxes\" of money or gifts given to workers. Now it's a day for leftovers, football matches and huge sales!",
+          "word": "leftovers",
+          "mean": "food that is still there after a meal",
+          "tr": "las sobras",
+          "es": "¡Hoy es Boxing Day, un día para sobras, fútbol y grandes ofertas!",
+          "q": "What do you usually do the day after a big holiday?",
+          "link": "https://www.nationalgeographic.com/history/article/boxing-day-history-traditions",
+          "src": "National Geographic",
+          "kind": "read"
+        },
+        {
+          "k": "space",
+          "emoji": "🪐",
+          "title": "Titan says hi from next to Saturn",
+          "text": "Tonight, Titan, Saturn's biggest moon, sits just north of the planet. With a small telescope, you can spot it as a tiny dot. Fun fact: Titan is bigger than the planet Mercury and has lakes, but not of water!",
+          "word": "spot",
+          "mean": "to see something that is hard to see",
+          "tr": "divisar, distinguir",
+          "es": "Esta noche, Titán, la luna más grande de Saturno, se ve justo al norte del planeta.",
+          "q": "What's the most beautiful thing you have ever seen in the night sky?",
+          "link": "https://www.astronomy.com/observing/the-sky-today-saturday-december-26-2026/",
+          "src": "Astronomy",
+          "kind": "read"
+        },
+        {
+          "k": "good",
+          "emoji": "🦦",
+          "title": "Otters are back in the heart of Seoul",
+          "text": "Wild otters have returned to Seoul's Han River after about 30 years away. Thanks to a cleaner river, people counted 27 of them in 2026. Imagine walking to work and seeing an otter family on the riverbank!",
+          "word": "riverbank",
+          "mean": "the land along the side of a river",
+          "tr": "la orilla del río",
+          "es": "¡Las nutrias volvieron al río Han de Seúl después de unos 30 años!",
+          "q": "What wild animals can you see in or near your city?",
+          "link": "https://www.goodnewsnetwork.org/seoul-sees-return-of-eurasian-otters-after-30-years-of-absence-in-the-han-river/",
+          "src": "Good News Network",
+          "kind": "read"
+        }
+      ]
+    },
+    {
       "date": "2026-12-25",
       "by": "claude",
       "items": [
@@ -620,54 +668,6 @@
           "q": "Where did you spend most of your time when you were growing up, and what do you remember about it?",
           "link": "https://www.karmactive.com/maldives-manta-ray-nursery-maamunagau-lagoon-confirmed/",
           "src": "Karmactive",
-          "kind": "read"
-        }
-      ]
-    },
-    {
-      "date": "2026-12-12",
-      "by": "claude",
-      "items": [
-        {
-          "k": "celebrate",
-          "emoji": "🏠",
-          "title": "Happy Gingerbread House Day!",
-          "text": "Today people bake tiny houses out of gingerbread cookies and decorate them with icing and candy. The tradition goes back to the 1600s, and the biggest one ever, in Texas, was about 18 meters long!",
-          "word": "decorate",
-          "mean": "to make something look nicer by adding pretty things to it",
-          "tr": "decorar",
-          "es": "¡Hoy se celebra el Día de la Casa de Jengibre!",
-          "q": "If you could build a house out of any food, what food would you choose and why?",
-          "link": "https://www.timeanddate.com/holidays/fun/gingerbread-house-day",
-          "src": "Time and Date",
-          "kind": "read"
-        },
-        {
-          "k": "space",
-          "emoji": "🪐",
-          "title": "An AI helped find a new dwarf planet",
-          "text": "A student in Toronto asked an AI to look for Planet Nine in old sky photos. It didn't find it, but it spotted a dwarf planet about 450 miles wide far past Neptune. Not bad for five hours of work!",
-          "word": "spotted",
-          "mean": "saw or noticed something that was hard to see",
-          "tr": "detectó",
-          "es": "Una IA ayudó a descubrir un nuevo planeta enano.",
-          "q": "What's something you'd love an AI to help you find or discover?",
-          "link": "https://www.iowapublicradio.org/2026-12-10/ai-finds-a-dwarf-planet",
-          "src": "NPR",
-          "kind": "read"
-        },
-        {
-          "k": "good",
-          "emoji": "🐘",
-          "title": "Rangers free a baby elephant from a rocky hole",
-          "text": "In Thailand, rangers heard elephants calling all night. At sunrise they found a calf stuck in a rocky crack. In about 30 minutes they got her out and took her back to her herd.",
-          "word": "stuck",
-          "mean": "not able to move or get out",
-          "tr": "atrapada",
-          "es": "Guardaparques en Tailandia rescataron a una elefanta bebé atrapada.",
-          "q": "Tell us about a time you helped someone (or an animal) who was in trouble.",
-          "link": "https://www.goodnewsnetwork.org/rangers-rescue-elephant-calf-from-elephant-calf-sized-crevice-reuniting-it-with-mom/",
-          "src": "Good News Network",
           "kind": "read"
         }
       ]
