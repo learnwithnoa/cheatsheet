@@ -86,6 +86,8 @@ Usage:
       "notes":"1-2 friendly lines about the class","vocab":[{"w":"word or expression","tr":"Spanish meaning","ex":"example from class"}]}'
       after-class material on that week's club post ("After class": recordings, words members can save). Merges with what's there. No phrases (Noa's rule).
   HUB_PASSWORD=... python3 hubsync.py usage-stats [days=7]   what members use/click on Hibi (people + times per thing), for Noa's questions about what to keep or remove
+  HUB_PASSWORD=... python3 hubsync.py prep-sheet            every active private student in a few lines (last classes, homework, reminders, pack, installment), for the morning email
+  HUB_PASSWORD=... python3 hubsync.py month-report [YYYY-MM]  money + growth of a month (default: last month): coaching, club, course, new students, renewals, who left, packs ending soon
   HUB_PASSWORD=... python3 hubsync.py quiet-list [seen | later '<name>' YYYY-MM-DD ['why']]   who hasn't been to any class in a while (club 4 weeks; private 3 weeks + nothing booked)
   HUB_PASSWORD=... python3 hubsync.py club-attend <week-monday> '["Laura Porcile","Daniel Soto", ...]'   who came to club classes that week (Zoom names);
       builds streaks + badges on members' Hibi profiles. Prints names it couldn't match.
@@ -1406,6 +1408,88 @@ def main():
                         "via": {"mp": "Mercado Pago", "paypal": "PayPal"}.get(x.get("provider") or "", x.get("provider")), "until": x.get("until"),
                         "when": datetime.datetime.fromtimestamp(x["at"] / 1000).strftime("%Y-%m-%d %H:%M")})
         print(json.dumps(out, ensure_ascii=False)); return
+    if cmd == "prep-sheet":
+        # Read only (Noa, Dec 26 2026). The nightly saves this text in his Drive; the morning email (Mon-Fri 7:35) reads it there, so that task never needs the password.
+        meta = get_doc(tok, tu, "t-hubmeta") or {}; ups = [u for u in meta.get("upcoming") or [] if u]
+        cl_now = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=-3)))
+        read = get_doc(tok, tu, "t-lesread") or {}
+        out = [f"PREP SHEET · made {cl_now:%Y-%m-%d %H:%M} Chile time · private, for Noa only"]
+        for st in list_students(tok, tu):
+            if st.get("status") != "active": continue
+            cls = sorted([c for c in st.get("classes", []) if c.get("date") and c.get("kind") != "note"], key=lambda c: c["date"])[-3:]
+            out += ["", f"## {st['name']} (id {st['id']}, calendar name: {st.get('zoomKey') or st['name'].split()[0]}, email: {st.get('email') or '-'})",
+                    f"Level: {st.get('cefr') or st.get('level') or '-'} · Goal: {st.get('objective') or '-'}"]
+            for c in cls: out.append(f"Class {c['date']} · {c.get('att') or 'Present'} · Topics: {c.get('topics') or '-'} · Homework: {c.get('homework') or '-'}")
+            if not cls: out.append("No classes yet: the next one is the first")
+            r = st.get("recap") or {}
+            if r.get("date"): out.append(f"Recap {r['date']}: {r.get('summary') or ''} · Told the student: {' / '.join(r.get('heads') or []) or '-'}")
+            prog = (get_doc(tok, st["uid"], "ncs-lesson-prog") if st.get("uid") else None) or {}
+            for g in (st.get("lessons") or [])[-4:]:   # same counting as lesStats() in private-students.html
+                p, r0 = prog.get(g.get("id")) or {}, (read.get(st["id"]) or {}).get(g.get("id")) or {}; tot = ans = 0; new = []
+                for i, x in enumerate(g.get("exercises") or []):
+                    for j, _ in enumerate(x.get("items") or []):
+                        k = f"{i}-{j}"; tot += 1
+                        if k not in (p.get("ok") or {}) and not (p.get("wait") or {}).get(k): continue
+                        ans += 1; v = (p.get("ans") or {}).get(k); v = " ".join(map(str, v)) if isinstance(v, list) else str(v or "")
+                        if x.get("type") == "write" and v.strip() and r0.get(k) != v.strip(): new.append(v.strip()[:160])
+                out.append(f"On Hibi: {g.get('title')} ({g.get('date')}) · {ans}/{tot} exercises answered" + (f" · {len(new)} written answers Noa hasn't read, e.g. \"{new[0]}\"" if new else ""))
+            for x in st.get("pins") or []: out.append(f"Noa's note: {x.get('text')}")
+            for u in ups:
+                if u.get("student") == st["id"] and u.get("note"): out.append(f"Prep note for {u['start'][:10]}: {u['note']}"); break
+            p = cur_pack(st)
+            if p:
+                k = pack_stats(st, p); at = inst_at(p, k)
+                out.append(f"Pack: {p.get('label')} · {k['done']} classes done · classes left (counting the next one): {k['classesLeft']} · ends {deadline(p, k['first']) or '-'} · paid: {p.get('paid')}"
+                           + (f" · 2nd half due at class {at} (next class is number {k['done'] + 1})" if p.get("paid") == "half" and at else ""))
+        print("\n".join(out)); return
+    if cmd == "month-report":
+        # Read only (Noa, Dec 26 2026): numbers for his monthly "Money and growth" email. Club charges are worked out from each member's paid-until date
+        # (Mercado Pago sends no email for monthly charges), before the platform's fee.
+        D = datetime.date; today = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=-3))).date()
+        mon = a[1] if len(a) > 1 else (today.replace(day=1) - datetime.timedelta(days=1)).strftime("%Y-%m")
+        prev = (D.fromisoformat(mon + "-01") - datetime.timedelta(days=1)).strftime("%Y-%m")
+        def back(d, n):
+            y, m = divmod(d.year * 12 + d.month - 1 - n, 12); last = ((D(y + (m == 11), (m + 1) % 12 + 1, 1)) - datetime.timedelta(days=1)).day
+            return D(y, m + 1, min(d.day, last))
+        studs = list_students(tok, tu); meta = get_doc(tok, tu, "t-hubmeta") or {}; pays = get_doc(tok, tu, "t-pays") or []
+        def coaching(m):
+            L = [(s0, p) for s0 in studs for p in s0.get("payments") or [] if (p.get("date") or "")[:7] == m]
+            return {"clp": sum(int(p.get("clp") or 0) for _, p in L), "usd": round(sum(float(p.get("usd") or 0) for _, p in L if not p.get("clp")), 2),
+                    "payments": [{"name": s0["name"], "date": p["date"], "what": p.get("what"), "amount": p.get("amount")} for s0, p in sorted(L, key=lambda t: t[1]["date"])]}
+        accs = get_accounts(tok); mem = {}
+        for acc in accs:
+            b = get_doc(tok, acc["uid"], "membership")
+            if b and b.get("provider") in ("mp", "paypal"): mem[acc["uid"]] = (acc.get("name") or "", b)
+        ev = lambda kind, m: [{"name": x.get("name"), "amount": x.get("amount"), "cur": x.get("currency")} for x in pays if x.get("kind") == kind and datetime.datetime.fromtimestamp(x["at"] / 1000 - 3 * 3600, datetime.timezone.utc).strftime("%Y-%m") == m]
+        started = {x["uid"]: datetime.datetime.fromtimestamp(x["at"] / 1000 - 3 * 3600, datetime.timezone.utc).date() for x in reversed(pays) if x.get("kind") == "start"}
+        def club(m):
+            L = []
+            for u, (n, b) in mem.items():
+                if not b.get("paidThrough"): continue
+                end = D.fromisoformat(b["paidThrough"][:10])
+                for k in range(1, 25):
+                    d = back(end, k * (12 if b.get("kind") == "y" else 1))
+                    if d.strftime("%Y-%m") < m or (u in started and d < started[u]): break
+                    if d.strftime("%Y-%m") == m: L.append({"name": n, "date": d.isoformat(), "amount": b.get("amount"), "cur": b.get("currency")})
+            return {"clp": sum(x["amount"] or 0 for x in L if x["cur"] != "USD"), "usd": sum(x["amount"] or 0 for x in L if x["cur"] == "USD"), "charges": sorted(L, key=lambda x: x["date"])}
+        course = [{"name": x.get("name"), **{k: y.get(k) for k in ("amount", "date", "cur")}} for x in (meta.get("snCourse") or {}).get("members") or [] for y in (x["pay"] if isinstance(x.get("pay"), list) else [x["pay"]] if x.get("pay") else []) if (y.get("date") or "")[:7] == mon]
+        new, renew, left, soon = [], [], [], []
+        for s0 in studs:
+            ps = sorted(s0.get("payments") or [], key=lambda p: p.get("date") or ""); seen = [c["date"] for c in s0.get("classes", []) if c.get("date") and c.get("kind") != "note"]
+            here = [p for p in ps if (p.get("date") or "")[:7] == mon]
+            if here and not any((p.get("date") or "")[:7] < mon for p in ps) and not any(c[:7] < mon for c in seen): new.append(s0["name"])
+            elif any("2nd half" not in (p.get("what") or "") for p in here): renew.append(s0["name"])
+            x = summary(s0); p = x.get("pack") or {}
+            if x["status"] == "inactive" and (x["lastClass"] or "")[:7] == mon: left.append(s0["name"])
+            if x["status"] == "active" and p:
+                q = cur_pack(s0); at = inst_at(q, p); item = {"name": x["name"], "classesLeft": p.get("classesLeft"), "ends": p.get("deadline") or None}
+                if p.get("paid") == "half" and at and p["done"] + 3 >= at: item["secondHalfDueAtClass"], item["classesDone"] = at, p["done"]
+                if (p.get("classesLeft") is not None and p["classesLeft"] <= 2) or (p.get("deadline") and p["deadline"] <= (today + datetime.timedelta(days=30)).isoformat()) or "secondHalfDueAtClass" in item: soon.append(item)
+        out = {"month": mon, "coaching": coaching(mon), "club": club(mon), "sinNervios": course, "before": {"month": prev, "coachingClp": coaching(prev)["clp"], "coachingUsd": coaching(prev)["usd"], "clubClp": club(prev)["clp"], "clubUsd": club(prev)["usd"]},
+               "newStudents": new, "renewed": renew, "stoppedStudents": left, "activeStudentsNow": sum(1 for s0 in studs if s0.get("status") == "active"),
+               "clubStarted": ev("start", mon), "clubCancelled": ev("cancel", mon), "clubFailedNow": [{"name": n, "until": b.get("graceUntil")} for n, b in mem.values() if b.get("status") == "grace"],
+               "clubPayingNow": sum(1 for _, b in mem.values() if b.get("status") in ("active", "grace")), "packsEndingSoon": soon}
+        print(json.dumps(out, ensure_ascii=False, indent=1)); return
     if cmd == "quiet-list":
         # Who hasn't been to any class in a while, so Noa can decide whether to archive them or write to them (Noa, Dec 25 2026; Monday nightly).
         # Read only: it never archives anyone. Club: 4 weeks without a class, only people who are not paying on Hibi; private: 3 weeks without a class and nothing booked.
