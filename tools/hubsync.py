@@ -87,7 +87,8 @@ Usage:
       after-class material on that week's club post ("After class": recordings, words members can save). Merges with what's there. No phrases (Noa's rule).
   HUB_PASSWORD=... python3 hubsync.py usage-stats [days=7]   what members use/click on Hibi (people + times per thing), for Noa's questions about what to keep or remove
   HUB_PASSWORD=... python3 hubsync.py prep-sheet            every active private student in a few lines (last classes, homework, reminders, pack, installment), for the morning email
-  HUB_PASSWORD=... python3 hubsync.py month-report [YYYY-MM]  money + growth of a month (default: last month): coaching, club, course, new students, renewals, who left, packs ending soon
+  HUB_PASSWORD=... python3 hubsync.py month-report [YYYY-MM]  money + growth of a month (default: last month): coaching, club, course, new students, renewals, who left, packs ending soon, and what to expect the month after
+  HUB_PASSWORD=... python3 hubsync.py money-save            saves those numbers (last 6 months + expected) for Private students → Earnings on Hibi
   HUB_PASSWORD=... python3 hubsync.py quiet-list [seen | later '<name>' YYYY-MM-DD ['why']]   who hasn't been to any class in a while (club 4 weeks; private 3 weeks + nothing booked)
   HUB_PASSWORD=... python3 hubsync.py club-attend <week-monday> '["Laura Porcile","Daniel Soto", ...]'   who came to club classes that week (Zoom names);
       builds streaks + badges on members' Hibi profiles. Prints names it couldn't match.
@@ -1442,16 +1443,15 @@ def main():
                 out.append(f"Pack: {p.get('label')} · {k['done']} classes done · classes left (counting the next one): {k['classesLeft']} · ends {deadline(p, k['first']) or '-'} · paid: {p.get('paid')}"
                            + (f" · 2nd half due at class {at} (next class is number {k['done'] + 1})" if p.get("paid") == "half" and at else ""))
         print("\n".join(out)); return
-    if cmd == "month-report":
+    if cmd in ("month-report", "money-save"):
         # Read only (Noa, Dec 26 2026): numbers for his monthly "Money and growth" email. Club charges are worked out from each member's paid-until date
         # (Mercado Pago sends no email for monthly charges), before the platform's fee.
         D = datetime.date; today = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=-3))).date()
         mon = a[1] if len(a) > 1 else (today.replace(day=1) - datetime.timedelta(days=1)).strftime("%Y-%m")
-        prev = (D.fromisoformat(mon + "-01") - datetime.timedelta(days=1)).strftime("%Y-%m")
         def back(d, n):
             y, m = divmod(d.year * 12 + d.month - 1 - n, 12); last = ((D(y + (m == 11), (m + 1) % 12 + 1, 1)) - datetime.timedelta(days=1)).day
             return D(y, m + 1, min(d.day, last))
-        studs = list_students(tok, tu); meta = get_doc(tok, tu, "t-hubmeta") or {}; pays = get_doc(tok, tu, "t-pays") or []
+        STD = {12: 100000, 36: 264000, 72: 480000}; studs = list_students(tok, tu); meta = get_doc(tok, tu, "t-hubmeta") or {}; pays = get_doc(tok, tu, "t-pays") or []
         def coaching(m):
             L = [(s0, p) for s0 in studs for p in s0.get("payments") or [] if (p.get("date") or "")[:7] == m]
             return {"clp": sum(int(p.get("clp") or 0) for _, p in L), "usd": round(sum(float(p.get("usd") or 0) for _, p in L if not p.get("clp")), 2),
@@ -1472,23 +1472,82 @@ def main():
                     if d.strftime("%Y-%m") < m or (u in started and d < started[u]): break
                     if d.strftime("%Y-%m") == m: L.append({"name": n, "date": d.isoformat(), "amount": b.get("amount"), "cur": b.get("currency")})
             return {"clp": sum(x["amount"] or 0 for x in L if x["cur"] != "USD"), "usd": sum(x["amount"] or 0 for x in L if x["cur"] == "USD"), "charges": sorted(L, key=lambda x: x["date"])}
-        course = [{"name": x.get("name"), **{k: y.get(k) for k in ("amount", "date", "cur")}} for x in (meta.get("snCourse") or {}).get("members") or [] for y in (x["pay"] if isinstance(x.get("pay"), list) else [x["pay"]] if x.get("pay") else []) if (y.get("date") or "")[:7] == mon]
-        new, renew, left, soon = [], [], [], []
-        for s0 in studs:
-            ps = sorted(s0.get("payments") or [], key=lambda p: p.get("date") or ""); seen = [c["date"] for c in s0.get("classes", []) if c.get("date") and c.get("kind") != "note"]
-            here = [p for p in ps if (p.get("date") or "")[:7] == mon]
-            if here and not any((p.get("date") or "")[:7] < mon for p in ps) and not any(c[:7] < mon for c in seen): new.append(s0["name"])
-            elif any("2nd half" not in (p.get("what") or "") for p in here): renew.append(s0["name"])
-            x = summary(s0); p = x.get("pack") or {}
-            if x["status"] == "inactive" and (x["lastClass"] or "")[:7] == mon: left.append(s0["name"])
-            if x["status"] == "active" and p:
-                q = cur_pack(s0); at = inst_at(q, p); item = {"name": x["name"], "classesLeft": p.get("classesLeft"), "ends": p.get("deadline") or None}
-                if p.get("paid") == "half" and at and p["done"] + 3 >= at: item["secondHalfDueAtClass"], item["classesDone"] = at, p["done"]
-                if (p.get("classesLeft") is not None and p["classesLeft"] <= 2) or (p.get("deadline") and p["deadline"] <= (today + datetime.timedelta(days=30)).isoformat()) or "secondHalfDueAtClass" in item: soon.append(item)
-        out = {"month": mon, "coaching": coaching(mon), "club": club(mon), "sinNervios": course, "before": {"month": prev, "coachingClp": coaching(prev)["clp"], "coachingUsd": coaching(prev)["usd"], "clubClp": club(prev)["clp"], "clubUsd": club(prev)["usd"]},
-               "newStudents": new, "renewed": renew, "stoppedStudents": left, "activeStudentsNow": sum(1 for s0 in studs if s0.get("status") == "active"),
-               "clubStarted": ev("start", mon), "clubCancelled": ev("cancel", mon), "clubFailedNow": [{"name": n, "until": b.get("graceUntil")} for n, b in mem.values() if b.get("status") == "grace"],
-               "clubPayingNow": sum(1 for _, b in mem.values() if b.get("status") in ("active", "grace")), "packsEndingSoon": soon}
+        def report(mon):
+            prev = (D.fromisoformat(mon + "-01") - datetime.timedelta(days=1)).strftime("%Y-%m")
+            course = [{"name": x.get("name"), **{k: y.get(k) for k in ("amount", "date", "cur")}} for x in (meta.get("snCourse") or {}).get("members") or [] for y in (x["pay"] if isinstance(x.get("pay"), list) else [x["pay"]] if x.get("pay") else []) if (y.get("date") or "")[:7] == mon]
+            new, renew, left, soon = [], [], [], []
+            for s0 in studs:
+                ps = sorted(s0.get("payments") or [], key=lambda p: p.get("date") or ""); seen = [c["date"] for c in s0.get("classes", []) if c.get("date") and c.get("kind") != "note"]
+                here = [p for p in ps if (p.get("date") or "")[:7] == mon]
+                if here and not any((p.get("date") or "")[:7] < mon for p in ps) and not any(c[:7] < mon for c in seen): new.append(s0["name"])
+                elif any("2nd half" not in (p.get("what") or "") for p in here): renew.append(s0["name"])
+                x = summary(s0); p = x.get("pack") or {}
+                if x["status"] == "inactive" and (x["lastClass"] or "")[:7] == mon: left.append(s0["name"])
+                if x["status"] == "active" and p:
+                    q = cur_pack(s0); at = inst_at(q, p); item = {"name": x["name"], "classesLeft": p.get("classesLeft"), "ends": p.get("deadline") or None}
+                    if p.get("paid") == "half" and at and p["done"] + 3 >= at: item["secondHalfDueAtClass"], item["classesDone"] = at, p["done"]
+                    if (p.get("classesLeft") is not None and p["classesLeft"] <= 2) or (p.get("deadline") and p["deadline"] <= (today + datetime.timedelta(days=30)).isoformat()) or "secondHalfDueAtClass" in item: soon.append(item)
+            return {"month": mon, "coaching": coaching(mon), "club": club(mon), "sinNervios": course, "before": {"month": prev, "coachingClp": coaching(prev)["clp"], "coachingUsd": coaching(prev)["usd"], "clubClp": club(prev)["clp"], "clubUsd": club(prev)["usd"]},
+                   "newStudents": new, "renewed": renew, "stoppedStudents": left, "activeStudentsNow": sum(1 for s0 in studs if s0.get("status") == "active"),
+                   "clubStarted": ev("start", mon), "clubCancelled": ev("cancel", mon), "clubFailedNow": [{"name": n, "until": b.get("graceUntil")} for n, b in mem.values() if b.get("status") == "grace"],
+                   "clubPayingNow": sum(1 for _, b in mem.values() if b.get("status") in ("active", "grace")), "packsEndingSoon": soon}
+        def expect(mon):
+            """What should come in during a month (Noa, Dec 26 2026): received = already in; sure = agreed (packs waiting for payment, 2nd halves, club renewals);
+            likely = students who'd renew at their usual pace; notCounted = too uncertain to add. No promises: new students are never guessed."""
+            a0 = D.fromisoformat(mon + "-01"); a1 = back(a0, -1); lo = max(a0, today); sure, likely, no = [], [], []
+            ups = {}
+            for u in meta.get("upcoming") or []:
+                if u and (u.get("start") or "")[:10] >= today.isoformat(): ups.setdefault(u.get("student"), []).append(D.fromisoformat(u["start"][:10]))
+            for st in studs:
+                q = cur_pack(st)
+                if st.get("status") != "active" or st.get("kind") == "trueque" or not q or not q.get("size"): continue
+                k = pack_stats(st, q); at = inst_at(q, k); size = q["size"]; price = int(re.sub(r"\D", "", str(q.get("price") or "")) or 0) or STD.get(size, 0)
+                ds = sorted(D.fromisoformat(c["date"]) for c in st.get("classes", []) if c.get("date") and c.get("kind") != "note" and (c.get("att") or "Present") in COUNTS)
+                bk = sorted(ups.get(st["id"], [])); al = sorted(set(ds[-6:] + bk)); own = pack_weeks(q) * 7 / max(1, size / (k["per"] or 1))
+                pace = (al[-1] - al[0]).days / (len(al) - 1) if len(al) > 1 else own or 7   # days between classes: average of the last ones + the booked ones
+                if len(al) < 5: pace = max(pace, own)   # too few classes to know their pace: at least the pace the pack is made for
+                pace = max(2.5, min(14, pace))
+                def nth(n):   # date of the n-th next class: the calendar first, then their usual pace
+                    if n <= len(bk): return bk[n - 1]
+                    base = bk[-1] if bk else max(today + datetime.timedelta(days=1 - round(pace)), ds[-1] if ds else today)
+                    return base + datetime.timedelta(days=round(pace * (n - len(bk))))
+                def add(L, d, what, v):
+                    if lo <= d < a1: L.append({"name": st["name"], "date": d.isoformat(), "what": what, "clp": v})
+                quiet = not bk and (not ds or (today - ds[-1]).days > 21)
+                halves = [p for p in sorted(st.get("payments") or [], key=lambda p: p.get("date") or "")[-1:] if re.search(r"half|1st payment|^rest", p.get("what") or "", re.I)]   # they pay in 2 parts
+                if q.get("paid") == "pending":
+                    if quiet: no.append({"name": st["name"], "why": "pack not paid yet and no class booked"}); continue
+                    add(sure, nth(1), "Pack payment" + (", 1st half" if at else ""), price // 2 if at else price)
+                    if at: add(sure, nth(max(1, at - k["done"])), "2nd half", price // 2)
+                if q.get("paid") == "half" and at: add(sure, nth(max(1, at - k["done"])), "2nd half", int(halves[-1].get("clp") or 0) if halves and halves[-1].get("clp") else price // 2)
+                if quiet or (not bk and not (k.get("classesLeft") or 0)):
+                    if (k.get("classesLeft") or 0) <= 2: no.append({"name": st["name"], "why": "pack finished and nothing booked" if not k.get("classesLeft") else "nothing booked and no class in 3 weeks"})
+                    continue
+                d = max(today, nth((k.get("classesLeft") or 0) + 1) - datetime.timedelta(days=2)); two = size >= 36 and bool(q.get("paid") == "half" or halves)
+                add(likely, d, "Renewal" + (", 1st half" if two else ""), STD.get(size, price) // 2 if two else STD.get(size, price))
+            promo = {norm_email(e): v for e, v in (meta.get("clubPrices") or {}).items() if isinstance(v, dict) and v.get("promo")}; mail = {x["uid"]: norm_email(x.get("email", "")) for x in accs}
+            for u, (n, m) in mem.items():
+                if m.get("status") == "grace": no.append({"name": n, "why": "club payment failed"})
+                if m.get("status") != "active" or not m.get("paidThrough"): continue
+                end = D.fromisoformat(m["paidThrough"][:10])
+                for t in range(0, 14):
+                    d = back(end, -t * (12 if m.get("kind") == "y" else 1))
+                    if d >= a1: break
+                    if d < lo: continue
+                    v, pr = m.get("amount") or 0, (promo.get(mail.get(u)) or {}).get("promo")
+                    if pr and u in started and d >= back(started[u], -int(pr.get("months") or 0)): v = pr.get("then") or v
+                    sure.append({"name": n, "date": d.isoformat(), "what": "Club", ("usd" if m.get("currency") == "USD" else "clp"): v})
+            for L in (sure, likely): L.sort(key=lambda x: x["date"])
+            r = report(mon); add_ = lambda L, c: sum(x.get(c) or 0 for x in L); got = r["coaching"]["clp"] + r["club"]["clp"] + sum(x["amount"] or 0 for x in r["sinNervios"] if x.get("cur") != "USD")
+            gotU = r["coaching"]["usd"] + r["club"]["usd"] + sum(x["amount"] or 0 for x in r["sinNervios"] if x.get("cur") == "USD")
+            return {"month": mon, "receivedClp": got, "receivedUsd": gotU, "sure": sure, "likely": likely, "notCounted": no, "sureTotalClp": got + add_(sure, "clp"), "sureTotalUsd": gotU + add_(sure, "usd"),
+                    "withRenewalsClp": got + add_(sure, "clp") + add_(likely, "clp"), "withRenewalsUsd": gotU + add_(sure, "usd")}
+        nxt = lambda m: back(D.fromisoformat(m + "-01"), -1).strftime("%Y-%m")
+        if cmd == "money-save":   # Hibi → Private students → Earnings shows this (t-hubmeta is Noa's own; students can't read it)
+            cur = today.strftime("%Y-%m"); ms = [back(today.replace(day=1), n).strftime("%Y-%m") for n in range(5, -1, -1)]
+            box = {"at": datetime.datetime.now(datetime.timezone.utc).isoformat()[:19] + "Z", "months": [report(m) for m in ms], "expected": [expect(cur), expect(nxt(cur))]}
+            m2 = get_doc(tok, tu, "t-hubmeta") or {}; m2["money"] = box; set_doc(tok, tu, "t-hubmeta", m2); print("ok", ms[0], "to", cur, "+ expected", nxt(cur)); return
+        out = report(mon); out["expected"] = expect(nxt(mon))
         print(json.dumps(out, ensure_ascii=False, indent=1)); return
     if cmd == "quiet-list":
         # Who hasn't been to any class in a while, so Noa can decide whether to archive them or write to them (Noa, Dec 25 2026; Monday nightly).

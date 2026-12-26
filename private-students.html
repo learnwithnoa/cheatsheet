@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="script-src 'self' https://apis.google.com https://www.gstatic.com https://www.google.com https://login.hibi.cl 'sha256-S2hqfKjPLrsm8LF6mmldg9uYrauf8BLbi5xrLhL/N40=' 'sha256-17db0FIJbGpLLmIh3GUp5cuPw300MUSrCKmMKxcRRpc=' 'sha256-p8+9NPS7m8wnH6aHt8P2wTeBpJUPHQaaIO7Ab+Hw6/0=' 'sha256-111CVnGN1FnswOPxPi0j+U/ohtXD9zJ+T2Gzx3N5Fa0=' 'sha256-v2GgZTIapXzubhHZuQHKKaOD7k/c/z3bXlJ+QJBEyHw=' 'sha256-8Ly7y7Ki3/ya1Ao8KdmapgZ/6R4rZ7wU7AC/D2VTqYA=' 'sha256-qe6rLtkblzx/1sa6oaYiJoc26GkuWqVVSdJNNFus0JA='; object-src 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="script-src 'self' https://apis.google.com https://www.gstatic.com https://www.google.com https://login.hibi.cl 'sha256-S2hqfKjPLrsm8LF6mmldg9uYrauf8BLbi5xrLhL/N40=' 'sha256-17db0FIJbGpLLmIh3GUp5cuPw300MUSrCKmMKxcRRpc=' 'sha256-p8+9NPS7m8wnH6aHt8P2wTeBpJUPHQaaIO7Ab+Hw6/0=' 'sha256-111CVnGN1FnswOPxPi0j+U/ohtXD9zJ+T2Gzx3N5Fa0=' 'sha256-v2GgZTIapXzubhHZuQHKKaOD7k/c/z3bXlJ+QJBEyHw=' 'sha256-cmYpj841QPS1HBl/qb9XA8vfHIwzeLHYn4sDVuj8Zfk=' 'sha256-qe6rLtkblzx/1sa6oaYiJoc26GkuWqVVSdJNNFus0JA='; object-src 'none'; base-uri 'self'">
 <link rel="icon" href="favicon-32.png?v=3" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -275,6 +275,7 @@ h1.hubt{background:linear-gradient(90deg,var(--c-sky),var(--c-violet) 45%,var(--
 .mbars div{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;font:12px var(--mono);color:var(--muted);height:100%;justify-content:flex-end}
 .mbars i{display:block;width:100%;max-width:42px;border-radius:8px 8px 3px 3px;background:linear-gradient(180deg,var(--c-green),var(--c-teal))}
 .mbars div.now i{background:linear-gradient(180deg,var(--c-amber),var(--c-coral))}
+.mo-h{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}.mo-h h2{margin:0}.mo-h .ib[disabled]{opacity:.35}.mo-h>span{white-space:nowrap}html #expBox .filters button[aria-pressed="true"]{background:var(--ink,#1a1a1a)!important;color:var(--bg,#f4f1ea)!important}.mo-t{font-weight:700;margin:12px 0 6px}.mo-d{margin-top:8px}.mo-d summary{cursor:pointer;font-weight:700;padding:6px 0}
 .exp{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
 .exp li{display:flex;gap:10px;align-items:center;padding:7px 10px;border-radius:10px;background:var(--surface-2);font-size:14px}
 .exp .when{font:700 12px var(--mono);color:var(--c-amber);min-width:62px}
@@ -434,6 +435,7 @@ html.emb body{background:transparent}
     <div class="tint k-sky panel" id="trendBox"></div>
     </div>
     <div id="mnView" hidden>
+    <div class="tint k-amber panel" id="monthBox" hidden></div>
     <div class="two">
       <div class="tint k-green panel" id="moneyBox"></div>
       <div class="tint k-violet panel" id="expBox"></div>
@@ -945,14 +947,45 @@ function renderAlerts() {
 function renderMoney() {
   const e = earned(); const ms = []; for (let i = 5; i >= 0; i--) { const d = new Date(); d.setDate(1); d.setMonth(d.getMonth() - i); ms.push(d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0")); }
   const mx = Math.max(1, ...ms.map(m => e.by[m] || 0)), now = today().slice(0, 7);
-  $("moneyBox").innerHTML = `<h2>💰 Money in</h2><div class="muted small">Pesos received per month (payments with an amount; ≈ = estimated from the pack price)</div>
+  $("moneyBox").innerHTML = `<h2>💰 Money in</h2><div class="muted small">Pesos received per month from private classes and the course (the club is below)</div>
     <div class="mbars">${ms.map(m => `<div class="${m === now ? "now" : ""}" title="${clp(e.by[m] || 0)}"><span>${(e.by[m] || 0) ? Math.round((e.by[m] || 0) / 1000) + "k" : ""}</span><i style="height:${Math.round((e.by[m] || 0) / mx * 80)}px"></i>${new Date(m + "-15").toLocaleDateString("en-US", { month: "short" })}</div>`).join("")}</div>
     ${e.snN ? `<p class="muted small" style="margin:8px 0 0">Includes the Sin Nervios course: ${clp(e.snY)} this year (${e.snN} payment${e.snN === 1 ? "" : "s"}).</p>` : ""}
     ${e.usdY ? `<p class="muted small" style="margin:8px 0 0">Includes US$${e.usdY} this year, converted at the dollar rate of each payment day (today: 1 USD ≈ ${clp(usdRate)}).</p>` : ""}`;
   clubMoney(e.by[now] || 0);
+  renderMonth(); if (renderExpect()) return;
   const ex = expected();
   $("expBox").innerHTML = `<h2>📆 Coming in</h2><div class="muted small">Money already agreed (packs and installments) first; renewals are only a guess from each student's pace</div>
     <ul class="exp" style="margin-top:8px">${ex.slice().sort((a, b) => (a.guess ? 1 : 0) - (b.guess ? 1 : 0) || a.d.localeCompare(b.d)).slice(0, 10).map(x => `<li${x.guess ? ' style="opacity:.62"' : ""}><span class="when">${x.dg || x.guess ? "~" : ""}${fmtShort(x.d)}</span><span><b>${esc(x.s.name)}</b> <span class="muted">· ${esc(x.t)}${x.guess ? " · guess" : ""}</span></span><span class="amt">${x.guess ? "≈" : ""}${clp(x.v)}</span></li>`).join("") || `<li class="muted">Nothing expected in the next 45 days.</li>`}</ul>`;
+}
+/* ---------- Dec 26 2026 (Noa): the month report + expected income, the same numbers as his monthly "Money and growth" email.
+   Written every weeknight by `hubsync.py money-save` into t-hubmeta.money (only Noa can read it). ---------- */
+let mnSel = null, mxSel = null;
+const moName = m => new Date(m + "-15T12:00").toLocaleDateString("en-US", { month: "long", year: "numeric" }), both = (c, u) => [c || !u ? clp(c || 0) : "", u ? "US$" + u : ""].filter(Boolean).join(" + ");
+const moAmt = x => x.usd || x.cur === "USD" ? "US$" + (x.usd || x.amount) : typeof x.amount === "string" ? x.amount : clp(x.clp ?? x.amount ?? 0);
+const moRow = (d, n, w, a, g) => `<li><span class="when">${g ? "~" : ""}${fmtShort(d)}</span><span><b>${esc(n)}</b>${w ? ` <span class="muted">· ${esc(w)}</span>` : ""}</span><span class="amt">${g ? "≈" : ""}${esc(a)}</span></li>`;
+function renderMonth() {
+  const M = meta && meta.money, b = $("monthBox"), L = (M && M.months) || []; b.hidden = !L.length; if (!L.length) return;
+  let i = L.findIndex(x => x.month === mnSel); if (i < 0) i = L.length - 1; const r = L[i], sum = (a, c) => a.reduce((n, x) => n + ((x.cur === "USD") === (c === "USD") ? +x.amount || 0 : 0), 0);
+  const sn = r.sinNervios || [], tot = r.coaching.clp + r.club.clp + sum(sn), usd = r.coaching.usd + r.club.usd + sum(sn, "USD"), p = r.before, line = (k, a) => a.length ? `<div><b>${k}</b> <span class="muted">${a.map(esc).join(", ")}</span></div>` : "";
+  const pays = r.coaching.payments.map(x => ({ d: x.date, n: x.name, w: x.what, a: moAmt(x) })).concat(r.club.charges.map(x => ({ d: x.date, n: x.name, w: "Club", a: moAmt(x) })), sn.map(x => ({ d: x.date, n: x.name, w: "Sin Nervios", a: moAmt(x) }))).sort((a, c) => c.d.localeCompare(a.d));
+  const kp = (v, t) => `<div><b>${v}</b><span>${t}</span></div>`;
+  b.innerHTML = `<div class="mo-h"><h2>📒 ${moName(r.month)}${r.month === today().slice(0, 7) ? " so far" : ""}</h2><span><button type="button" class="ib" data-mo="${i - 1}"${i ? "" : " disabled"} aria-label="Month before">‹</button> <button type="button" class="ib" data-mo="${i + 1}"${i < L.length - 1 ? "" : " disabled"} aria-label="Month after">›</button></span></div>
+    <div class="club-k">${kp(both(tot, usd), "total received")}${kp(both(r.coaching.clp, r.coaching.usd), pl(r.coaching.payments.length, "coaching payment"))}${kp(both(r.club.clp, r.club.usd), "club · " + pl(r.club.charges.length, "member") + " charged")}${sn.length ? kp(both(sum(sn), sum(sn, "USD")), "Sin Nervios course") : ""}</div>
+    <p class="muted small" style="margin:8px 0">The month before, without the course: ${both(p.coachingClp + p.clubClp, p.coachingUsd + p.clubUsd)}.</p>
+    <div class="club-who">${line("🌱 New students", r.newStudents)}${line("🔁 Renewed", r.renewed)}${line("👋 Stopped", r.stoppedStudents)}${line("🌼 Joined the club", r.clubStarted.map(x => x.name || ""))}${line("🚪 Cancelled the club", r.clubCancelled.map(x => x.name || ""))}</div>
+    ${pays.length ? `<details class="mo-d"><summary>All ${pl(pays.length, "payment")}</summary><ul class="exp">${pays.map(x => moRow(x.d, x.n, x.w, x.a)).join("")}</ul></details>` : ""}
+    <p class="muted small" style="margin:8px 0 0">Club amounts are before the Mercado Pago or PayPal fee. Updated ${esc(new Date(M.at).toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" }))}, and again every weeknight.</p>`;
+  b.onclick = e => { const x = e.target.closest("[data-mo]"); if (x && L[+x.dataset.mo]) { mnSel = L[+x.dataset.mo].month; renderMonth(); } };
+}
+function renderExpect() {
+  const E = ((meta && meta.money && meta.money.expected) || []).filter(x => x.month >= today().slice(0, 7)); if (!E.length) return false;
+  const x = E.find(y => y.month === mxSel) || E[E.length - 1], b = $("expBox"), li = (L, g) => L.map(y => moRow(y.date, y.name, y.what, moAmt(y), g)).join("");
+  b.innerHTML = `<h2>📆 Expected in ${esc(moName(x.month).split(" ")[0])}</h2>${E.length > 1 ? `<div class="filters" style="margin:6px 0 10px">${E.map(y => `<button type="button" data-mx="${y.month}" aria-pressed="${y === x}">${moName(y.month).split(" ")[0]}</button>`).join("")}</div>` : ""}
+    <div class="club-k"><div><b>${both(x.sureTotalClp, x.sureTotalUsd)}</b><span>agreed: installments and club${x.receivedClp || x.receivedUsd ? `, with the ${both(x.receivedClp, x.receivedUsd)} already in` : ""}</span></div><div><b>≈ ${both(x.withRenewalsClp, x.withRenewalsUsd)}</b><span>if everyone due also renews</span></div></div>
+    ${x.sure.length ? `<div class="muted small mo-t">Agreed</div><ul class="exp">${li(x.sure)}</ul>` : ""}${x.likely.length ? `<div class="muted small mo-t">Likely renewals (a guess from each student's pace)</div><ul class="exp">${li(x.likely, true)}</ul>` : ""}
+    ${x.notCounted.length ? `<div class="muted small mo-t">Not counted</div><div class="club-who">${x.notCounted.map(y => `<div><b>${esc(y.name)}</b> <span class="muted">${esc(y.why)}</span></div>`).join("")}</div>` : ""}
+    <p class="muted small" style="margin:8px 0 0">New students and new Sin Nervios sign-ups aren't guessed.</p>`;
+  b.onclick = e => { const y = e.target.closest("[data-mx]"); if (y) { mxSel = y.dataset.mx; renderExpect(); } }; return true;
 }
 /* ---------- club money on Hibi (Mercado Pago in pesos, PayPal in dollars), from each member's users/{uid}/data/membership (written by the pay helper) ---------- */
 let clubMem = null, clubMemBusy = false;
@@ -970,7 +1003,7 @@ async function clubMoney(priv) {
   const nm = m => esc((accounts.find(x => x.uid === m.uid) || {}).name || (rolesByUid[m.uid] || {}).name || m.name || m.email || "Someone");   /* looked up when drawn: the account list can arrive after the memberships */
   box.insertAdjacentHTML("beforeend", `<div class="club-m"><h3>🌼 Club on Hibi</h3>
     <div class="club-k"><div><b>≈ ${clp(monthly)}</b><span>a month from memberships (yearly ones ÷ 12; dollars at today's rate)</span></div><div><b>${paying.length}</b><span>paying · ${grp("trial").length} on a free trial</span></div><div><b>${paying.filter(m => m.provider === "paypal").length}</b><span>pay with PayPal (US$)</span></div></div>
-    <p class="muted small" style="margin:6px 0">This month so far: private ${clp(priv)} + club ≈ ${clp(monthly)} = <b>≈ ${clp(priv + monthly)}</b>. Mercado Pago and PayPal take their own fees.</p>
+    ${meta && meta.money ? "" : `<p class="muted small" style="margin:6px 0">This month so far: private ${clp(priv)} + club ≈ ${clp(monthly)} = <b>≈ ${clp(priv + monthly)}</b>. Mercado Pago and PayPal take their own fees.</p>`}
     ${soon.length ? `<div class="muted small" style="font-weight:700;margin-top:6px">Renewing in the next 2 weeks</div><ul class="exp">${soon.map(m => `<li><span class="when">${fmtShort(m.paidThrough)}</span><span><span data-cmuid="${esc(m.uid)}">${nm(m)}</span>${m.kind === "y" ? ' <span class="muted">(yearly)</span>' : ""}</span><span class="amt">${m.currency === "USD" ? "US$" + m.amount : clp(m.amount)}</span></li>`).join("")}</ul>` : ""}
     <div class="club-who">${[["grace", "⚠️ Payment failed"], ["canceling", "🚪 Cancelled (still in until their date)"], ["trial-ended", "🎁 Trial ended, didn't join"]].map(([k, l]) => { const g = grp(k); return g.length ? `<div><b>${l}</b> <span class="muted">${g.map(nm).join(", ")}</span></div>` : ""; }).join("")}</div>
     <p class="muted small" style="margin:6px 0 0">From the memberships on Hibi. Members who still pay on Skool until their month ends aren't counted. <a href="members.html">Full club list on Hibi members →</a></p></div>`);
