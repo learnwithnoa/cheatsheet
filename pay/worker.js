@@ -900,16 +900,27 @@ async function pendingSync(env, uid, b) {
   } catch (e) {}
   return null;
 }
+// Dec 26 2026: someone was charged in the evening and cancelled a few hours later, before the next daily check, so Hibi still had the old end date
+// and would have taken away a month they had paid for. When a subscription is cancelled, the paid time = last APPROVED charge + 1 month (or 1 year).
+const addMonths = (d, n) => { const [y, m, day] = d.split("-").map(Number), last = new Date(Date.UTC(y, m - 1 + n + 1, 0)).getUTCDate(); return new Date(Date.UTC(y, m - 1 + n, Math.min(day, last))).toISOString().slice(0, 10); };
+function mpPaidUntil(b, sub, pays) {   // pays = null when Mercado Pago's list of charges couldn't be read: then its own "last charged" date
+  const days = pays && pays.length ? pays.filter((p) => String((p.payment && p.payment.status) || "") === "approved").map((p) => String(p.debit_date || p.date_created || "").slice(0, 10))
+    : [String((sub.summarized && sub.summarized.last_charged_date) || "").slice(0, 10)];
+  const last = days.filter((d) => /^\d{4}-\d\d-\d\d$/.test(d)).sort().pop(), old = b.paidThrough || null;
+  if (!last) return old;
+  const until = addMonths(last, b.kind === "y" ? 12 : 1); return old && old > until ? old : until;
+}
+const mpCharges = async (env, id) => (await mp(env, "GET", `/authorized_payments/search?preapproval_id=${id}&sort=date_created&criteria=desc&limit=5`)).results || [];
 async function mpNightly(env, uid, b) {
   if (b.mpEnv !== mpEnv(env)) return null;
   const sub = await mp(env, "GET", `/preapproval/${b.mpId}`);
   const next = (sub.next_payment_date || "").slice(0, 10);
-  let pays = [];
-  try { const r = await mp(env, "GET", `/authorized_payments/search?preapproval_id=${b.mpId}&sort=date_created&criteria=desc&limit=5`); pays = r.results || []; } catch (e) {}
+  let pays = [], read = true;
+  try { pays = await mpCharges(env, b.mpId); } catch (e) { read = false; }
   const last = pays[0], lastBad = last && /rejected|recycling|cancelled/.test(String((last.payment && last.payment.status) || last.status || "")) ? (last.date_created || last.debit_date || "").slice(0, 10) : null;
   let status, graceUntil = null, paidThrough = b.paidThrough || null;
   if (sub.status === "authorized" && !lastBad) { status = "active"; paidThrough = next || paidThrough; }
-  else if (sub.status === "cancelled" || b.status === "canceling") { status = paidThrough && paidThrough >= today() ? "canceling" : "ended"; }
+  else if (sub.status === "cancelled" || b.status === "canceling") { paidThrough = mpPaidUntil(b, sub, read ? pays : null); status = paidThrough && paidThrough >= today() ? "canceling" : "ended"; }
   else { graceUntil = addDays(lastBad || today(), GRACE_DAYS); status = today() <= graceUntil ? "grace" : "ended"; }
   await saveBill(env, uid, { status, graceUntil, paidThrough });
   if (status === "ended" && b.status !== "ended") { await removeClub(env, uid); if (sub.status !== "cancelled") await mp(env, "PUT", `/preapproval/${b.mpId}`, { status: "cancelled" }).catch(() => {}); }
@@ -1189,9 +1200,10 @@ async function cancel(env, req) {
   const me = await whoIs(env, req); if (!me) return json({ error: "Please sign in again." }, 401, req);
   const b = await getBill(env, me.uid);
   if (b.provider === "mp" && b.mpId && b.mpEnv === mpEnv(env)) {   // stops future charges; access stays until the paid time ends
-    await mp(env, "PUT", `/preapproval/${b.mpId}`, { status: "cancelled" });
-    await saveBill(env, me.uid, { status: "canceling" });
-    return json({ ok: true, paidThrough: b.paidThrough }, 200, req);
+    const sub = (await mp(env, "PUT", `/preapproval/${b.mpId}`, { status: "cancelled" })) || {};
+    const paidThrough = mpPaidUntil(b, sub, await mpCharges(env, b.mpId).catch(() => null));   // counts a charge from today that the daily check hasn't seen yet
+    await saveBill(env, me.uid, { status: "canceling", paidThrough });
+    return json({ ok: true, paidThrough }, 200, req);
   }
   if (b.provider === "paypal" && b.ppSubId && b.ppEnv === ppEnv(env)) {   // PayPal stops future payments; access stays until the paid time ends
     await pp(env, "POST", `/v1/billing/subscriptions/${b.ppSubId}/cancel`, { reason: "Cancelled on Hibi" });

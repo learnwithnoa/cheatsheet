@@ -18,6 +18,7 @@ echo "== hidden code in members' data never runs on Noa's pages"; python3 tools/
 echo "== club days off"; node build/test/dayoff_t.js || fail=1
 echo "== top windows never shift when you switch tabs"; node build/test/shift_t.js || fail=1
 echo "== quick links on Hibi members"; node build/test/ql_t.js || fail=1
+echo "== a paid month is never lost after cancelling"; node build/test/paidmonth_t.js || fail=1
 echo "== Today.log only with news"; node build/test/log_t.js || fail=1
 echo "== club list shows trials"; node build/test/clubtrial_t.js || fail=1
 if [ $fail = 0 ]; then echo "ALL GOOD"; else echo "SOMETHING FAILED"; fi
