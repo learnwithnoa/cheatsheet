@@ -1,6 +1,54 @@
 {
   "days": [
     {
+      "date": "2026-12-27",
+      "by": "claude",
+      "items": [
+        {
+          "k": "celebrate",
+          "emoji": "🍰",
+          "title": "Happy National Fruitcake Day!",
+          "text": "Today the US celebrates fruitcake, the heavy cake packed with dried fruit and nuts. It's very old: Roman soldiers carried a version on long trips. People love it or joke about it, but it can last for months!",
+          "word": "packed with",
+          "mean": "full of something",
+          "tr": "lleno de, repleto de",
+          "es": "¡Hoy es el Día del Fruitcake, un pastel muy antiguo lleno de frutas secas y nueces!",
+          "q": "What special food does your family eat at the end of the year?",
+          "link": "https://www.nationaldaycalendar.com/national-day/national-fruitcake-day-december-27",
+          "src": "National Day Calendar",
+          "kind": "read"
+        },
+        {
+          "k": "space",
+          "emoji": "🌙",
+          "title": "The Moon meets Jupiter and a royal star",
+          "text": "Tonight, look east later in the evening: the Moon sits close to bright Jupiter and Regulus, the brightest star in Leo. Red Mars is not far away either. You don't need a telescope, just a clear sky and a little patience.",
+          "word": "patience",
+          "mean": "being able to wait calmly",
+          "tr": "paciencia",
+          "es": "Esta noche la Luna se ve cerca de Júpiter y de Régulo, la estrella más brillante de Leo.",
+          "q": "Where is the best place you know to look at the stars?",
+          "link": "https://www.astronomy.com/the-sky-this-week/the-sky-this-week-from-december-25-2026-to-january-1-2027/",
+          "src": "Astronomy",
+          "kind": "read"
+        },
+        {
+          "k": "good",
+          "emoji": "📚",
+          "title": "The world learned to read",
+          "text": "Two hundred years ago, only about 1 in 8 people in the world could read. Today it's about 87% of adults, a new high! That's billions of people who can enjoy books, messages and, yes, English lessons.",
+          "word": "a new high",
+          "mean": "the best or highest number ever",
+          "tr": "un nuevo récord",
+          "es": "¡Hoy cerca del 87% de los adultos del mundo sabe leer, un récord histórico!",
+          "q": "What book or story did you love when you were a child, and why?",
+          "link": "https://www.goodgoodgood.co/articles/good-news-this-week-december-26-2026",
+          "src": "Good Good Good",
+          "kind": "read"
+        }
+      ]
+    },
+    {
       "date": "2026-12-26",
       "by": "claude",
       "items": [
@@ -620,54 +668,6 @@
           "q": "Tell us about something in your life that made a comeback, like an old hobby or a favourite song.",
           "link": "https://www.bairdmaritime.com/work-boat-world/research-environment-training/population-of-one-of-the-worlds-most-elusive-whales-triple-following-protections",
           "src": "Baird Maritime (Reuters)",
-          "kind": "read"
-        }
-      ]
-    },
-    {
-      "date": "2026-12-13",
-      "by": "claude",
-      "items": [
-        {
-          "k": "celebrate",
-          "emoji": "☕",
-          "title": "Happy National Cocoa Day!",
-          "text": "December 13 is National Cocoa Day in the US, so it's the perfect excuse for a warm cup. People have enjoyed cocoa for thousands of years, and in ancient Mesoamerica the beans were even used as money!",
-          "word": "excuse",
-          "mean": "a reason to do something you want to do anyway",
-          "tr": "excusa",
-          "es": "Hoy es el Día Nacional del Cacao en EE. UU.: ¡a tomar chocolate caliente!",
-          "q": "What's your favourite warm drink on a cold day, and how do you make it?",
-          "link": "https://nationaltoday.com/national-cocoa-day/",
-          "src": "National Today",
-          "kind": "read"
-        },
-        {
-          "k": "space",
-          "emoji": "🛰️",
-          "title": "Two spacecraft now orbit Mercury",
-          "text": "After eight years of travel, Europe and Japan's BepiColombo mission split into two spacecraft at Mercury. It's the first time two probes orbit the tiny planet on their own. Next: looking for ice in its craters!",
-          "word": "split into",
-          "mean": "divide into separate parts",
-          "tr": "separarse en",
-          "es": "Dos naves de Europa y Japón ya orbitan Mercurio por separado.",
-          "q": "If you could send a tiny robot anywhere in the universe, where would you send it and why?",
-          "link": "https://www.sciencedaily.com/releases/2026/12/261210215136.htm",
-          "src": "ScienceDaily",
-          "kind": "read"
-        },
-        {
-          "k": "good",
-          "emoji": "🐟",
-          "title": "A manta ray nursery in the Maldives!",
-          "text": "Scientists confirmed the Maldives' first manta ray nursery, a calm lagoon where baby mantas grow up. Over four years they spotted 42 mantas in their first year of life. It's only the sixth known nursery in the world!",
-          "word": "grow up",
-          "mean": "become older and bigger, from baby to adult",
-          "tr": "crecer",
-          "es": "Encontraron el primer 'jardín infantil' de mantarrayas en Maldivas.",
-          "q": "Where did you spend most of your time when you were growing up, and what do you remember about it?",
-          "link": "https://www.karmactive.com/maldives-manta-ray-nursery-maamunagau-lagoon-confirmed/",
-          "src": "Karmactive",
           "kind": "read"
         }
       ]
