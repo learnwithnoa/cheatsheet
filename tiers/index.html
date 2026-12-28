@@ -15,7 +15,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap">
 <style>
 /* Dec 27 2026 (Noa): tier list for club classes. First topic: Disney & Pixar (Deep Dive Monday Dec 28).
-   One person per team ranks and shares the screen (or everybody makes their own); Noa's view is ?host=1: lists side by side, biggest disagreements, guess the movie.
+   One person per team ranks and shares the screen (or everybody makes their own); Noa's view is ?host=1: lists side by side, biggest disagreements.
    Lists go through the pay helper's /api/escape (team name + 16 digits, one per card: 0 not placed, 1-5 the tiers, 6 not seen), so nothing new on the server.
    Pictures: our own pixel art of objects and places. Never posters, logos or characters. New topic: add a set to SETS and open ?t=<key>. */
 :root{--bg:#E8E6DF;--surface:#F3F1EA;--surface-2:#ECEAE3;--ink:#1A1A1A;--muted:#55524A;--rule:#1A1A1A;--line:#B9B5AA;--pop:#F2D21B;--pop-ink:#1A1A1A;--pop-wash:#FBF1B0;--blue:#4F73FF;--green:#2F7D32;--red:#C8372A;
@@ -61,7 +61,6 @@ h2{font:500 22px/1.2 var(--display);text-transform:uppercase;margin:0 0 10px}
 .ls .tier{grid-template-columns:44px minmax(0,1fr);min-height:52px}.ls .tl{padding:4px;align-items:center}.ls .tl b{font-size:20px}.ls .mv{width:74px;cursor:default}.ls .mv span{font-size:12px;padding:3px 4px}.ls .mv small{display:none}.ls .drop{padding:6px;gap:6px}
 .dis{display:grid;gap:12px}.di{display:grid;grid-template-columns:112px minmax(0,1fr);gap:14px;align-items:center;border-bottom:1px dashed var(--line);padding:0 0 12px}.di:last-child{border:0}
 .di .who{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 6px}.di .who span{border:1.5px solid #1A1A1A;background:var(--c);color:#1A1A1A;padding:3px 9px;font:600 16px/1.3 var(--display)}.di p{margin:0;font-size:18px}
-.guess{text-align:center}.guess svg{width:min(100%,620px);height:auto;border:1.5px solid var(--rule);display:block;margin:0 auto 14px}.guess .ans{font:600 34px/1.1 var(--display);min-height:64px;margin:0 0 10px}.guess .ans small{display:block;font:400 18px/1.4 var(--display);color:var(--muted)}.guess .row{justify-content:center}
 .lk{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;border:1px dashed var(--rule);background:var(--surface-2);padding:8px 10px;margin:8px 0 0}.lk code{font:400 14px/1.3 var(--mono);word-break:break-all}
 @media (max-width:560px){.tier{grid-template-columns:86px minmax(0,1fr)}.tl{padding:6px}.tl b{font-size:22px}.tl span{font-size:12px}.mv{width:calc(50% - 4px);max-width:124px}.ls .mv{width:70px}.lists{grid-template-columns:minmax(0,1fr)}.di{grid-template-columns:92px minmax(0,1fr)}.di .mv{width:92px}.logo span{display:none}}
 </style>
@@ -151,9 +150,8 @@ addEventListener("pointerup",(e)=>{ if(!dg||dg==="done") return; const d=dg; dg=
 addEventListener("dragstart",(e)=>e.preventDefault());
 
 /* ---------- Noa's view ---------- */
-let L=[], tab=P.get("host")==="guess"?"guess":"lists", gi=0, shown=false, sig="";
-const order=M.map((_,i)=>(i*7+3)%N);
-function pull(){ return fetch(API+"?g="+encodeURIComponent(GAME),{cache:"no-store"}).then((r)=>r.ok?r.json():null).then((d)=>{ if(!d||!Array.isArray(d.teams)) return; L=d.teams.map((t)=>({name:String(t.name||"Team"),v:clean(t.last)})).filter((t)=>/[1-6]/.test(t.v)).sort((a,b)=>a.name.localeCompare(b.name)); const s=JSON.stringify(L); if(s!==sig){sig=s; if(tab!=="guess") host();} }).catch(()=>{}); }
+let L=[], tab="lists", sig="";
+function pull(){ return fetch(API+"?g="+encodeURIComponent(GAME),{cache:"no-store"}).then((r)=>r.ok?r.json():null).then((d)=>{ if(!d||!Array.isArray(d.teams)) return; L=d.teams.map((t)=>({name:String(t.name||"Team"),v:clean(t.last)})).filter((t)=>/[1-6]/.test(t.v)).sort((a,b)=>a.name.localeCompare(b.name)); const s=JSON.stringify(L); if(s!==sig){sig=s; host();} }).catch(()=>{}); }
 const Q=["{a}, sell it to us: why does it belong up there?","{b}, what went wrong with this one?","{a} and {b}, can you meet in the middle?","{b}, what would you put in its place?"];
 function gaps(){ return M.map((m,i)=>{ const p=L.map((t)=>({n:t.name,t:+t.v[i]})).filter((x)=>x.t>=1&&x.t<=5).sort((a,b)=>a.t-b.t); return {i,p,g:p.length>1?p[p.length-1].t-p[0].t:0}; }).filter((x)=>x.g>0).sort((a,b)=>b.g-a.g||a.i-b.i); }
 function rows(v){ return TIERS.map((x,k)=>`<div class="tier" style="--c:${x[2]}"><div class="tl" title="${esc(x[1])}"><b>${x[0]}</b></div><div class="drop">${M.map((_,i)=>+v[i]===k+1?`<div class="mv">${cardIn(i)}</div>`:"").join("")}</div></div>`).join(""); }
@@ -163,11 +161,9 @@ function host(){
     body+=`<div class="card"><h2>Links for the teams</h2>${[1,2,3].map((n)=>`<div class="lk"><code>${esc(base)}team=${n}</code><button type="button" class="btn ghost" data-cp="${esc(base)}team=${n}">Copy</button></div>`).join("")}<p class="small muted" style="margin:10px 0 0">Small group? Do one list together with the first link. Or give everybody the same link and let each person make their own.</p></div>`; }
   if(tab==="gaps") body=G.length?`<div class="card dis">${G.slice(0,6).map((x,k)=>{const a=x.p[0],b=x.p[x.p.length-1];return `<div class="di"><div class="mv" style="cursor:default">${cardIn(x.i)}</div><div><div class="who">${x.p.map((y)=>`<span style="--c:${TIERS[y.t-1][2]}">${esc(y.n)}: ${TIERS[y.t-1][0]}</span>`).join("")}</div><p>${esc(Q[k%Q.length].replace("{a}",()=>a.n).replace("{b}",()=>b.n))}</p></div></div>`;}).join("")}</div>`
     :`<div class="card"><h2>${L.length>1?"You agree on everything. Suspicious.":"This needs two lists"}</h2><p style="margin:0">${L.length>1?"Ask each team for the one they'd fight for.":"With one list, ask: which one was the hardest to place, and who lost that argument?"}</p></div>`;
-  if(tab==="guess"){ const i=order[gi]; body=`<div class="card guess">${art(i)}<div class="ans" aria-live="polite">${shown?`${esc(M[i][0])}${M[i][1]?`<small>${esc(M[i][1])}</small>`:""}`:`<small>Which ${SET.one} is it? Describe it, but don't say the title.</small>`}</div><div class="row"><button type="button" class="btn" id="rv">${shown?"Next picture":"Show the title"}</button><span class="muted small">${gi+1} of ${N}</span></div></div>`; }
-  app.innerHTML=`<h1>${esc(SET.title)} <em>tier list</em></h1><div class="row" style="margin:0 0 16px">${[["guess","1 · Guess it"],["lists","2 · The lists"],["gaps","3 · Biggest disagreements"]].map(([k,l])=>`<button type="button" class="btn ghost" data-tab="${k}" aria-pressed="${tab===k}">${l}</button>`).join("")}</div>${body}`;
+  app.innerHTML=`<h1>${esc(SET.title)} <em>tier list</em></h1><div class="row" style="margin:0 0 16px">${[["lists","1 · The lists"],["gaps","2 · Biggest disagreements"]].map(([k,l])=>`<button type="button" class="btn ghost" data-tab="${k}" aria-pressed="${tab===k}">${l}</button>`).join("")}</div>${body}`;
   $$("[data-tab]").forEach((b)=>b.onclick=()=>{tab=b.dataset.tab;host();});
   $$("[data-cp]").forEach((b)=>b.onclick=()=>{ (navigator.clipboard?navigator.clipboard.writeText(b.dataset.cp):Promise.reject()).then(()=>{b.textContent="Copied ✓";}).catch(()=>{b.textContent="Select it and copy";}); });
-  const rv=$("#rv"); if(rv) rv.onclick=()=>{ if(shown){gi=(gi+1)%N;shown=false;}else shown=true; host(); $("#rv").focus(); };
 }
 if(HOST){ host(); pull(); setInterval(()=>{ if(!document.hidden) pull(); },4000); } else if(S&&S.id&&S.at){ play(); send(); } else start();
 })();
