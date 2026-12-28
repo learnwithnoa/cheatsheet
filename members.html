@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="script-src 'self' https://apis.google.com https://www.gstatic.com https://www.google.com https://login.hibi.cl 'sha256-S2hqfKjPLrsm8LF6mmldg9uYrauf8BLbi5xrLhL/N40=' 'sha256-17db0FIJbGpLLmIh3GUp5cuPw300MUSrCKmMKxcRRpc=' 'sha256-p8+9NPS7m8wnH6aHt8P2wTeBpJUPHQaaIO7Ab+Hw6/0=' 'sha256-111CVnGN1FnswOPxPi0j+U/ohtXD9zJ+T2Gzx3N5Fa0=' 'sha256-v2GgZTIapXzubhHZuQHKKaOD7k/c/z3bXlJ+QJBEyHw=' 'sha256-8CG/oAXbhaZBvhT4Qq+pPHggmkeeonzVZ6e1MYzr1fQ='; object-src 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="script-src 'self' https://apis.google.com https://www.gstatic.com https://www.google.com https://login.hibi.cl 'sha256-S2hqfKjPLrsm8LF6mmldg9uYrauf8BLbi5xrLhL/N40=' 'sha256-17db0FIJbGpLLmIh3GUp5cuPw300MUSrCKmMKxcRRpc=' 'sha256-p8+9NPS7m8wnH6aHt8P2wTeBpJUPHQaaIO7Ab+Hw6/0=' 'sha256-111CVnGN1FnswOPxPi0j+U/ohtXD9zJ+T2Gzx3N5Fa0=' 'sha256-v2GgZTIapXzubhHZuQHKKaOD7k/c/z3bXlJ+QJBEyHw=' 'sha256-dmnBRda9qon7L9EpmLLo4pQ0dxg+rxbsFNKlSPsaZfM='; object-src 'none'; base-uri 'self'">
 <link rel="icon" href="favicon-32.png?v=3" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -304,7 +304,7 @@ addEventListener("DOMContentLoaded",function(){var h=document.querySelector("hea
         <div id="pendBox" class="pend" hidden></div>
         <input type="search" id="q" placeholder="Search by name or email…" aria-label="Search members">
         <div class="row" style="margin:-2px 0 10px;gap:6px"><label class="muted" for="tSortSel" style="font-size:13px">Sort:</label><select id="tSortSel" style="font:700 13.5px var(--body);color:var(--ink);background:var(--surface-2);border:1.5px solid var(--line);border-radius:999px;padding:5px 10px"><option value="az">Name A → Z</option><option value="za">Name Z → A</option><option value="seen">Last seen</option><option value="new">Newest members</option><option value="words">Most words</option></select>
-        <select id="tKind" style="font:700 13.5px var(--body);color:var(--ink);background:var(--surface-2);border:1.5px solid var(--line);border-radius:999px;padding:5px 10px"><option value="all">Everyone</option><option value="club">🌼 Club</option><option value="private">🌳 Private</option><option value="both">🌼🌳 Both</option><option value="hibi">📘 Hibi only</option><option value="none">⚪ Not assigned yet</option><option value="inpark">🌳 In the Buddy park</option><option value="outpark">🏠 Not in the park</option></select></div>
+        <select id="tKind" style="font:700 13.5px var(--body);color:var(--ink);background:var(--surface-2);border:1.5px solid var(--line);border-radius:999px;padding:5px 10px"><option value="all">Everyone</option><option value="club">🌼 Club</option><option value="private">🌳 Private</option><option value="both">🌼🌳 Both</option><option value="hibi">📘 Hibi only</option><option value="sn">🎟️ Sin Nervios</option><option value="none">⚪ Not assigned yet</option><option value="inpark">🌳 In the Buddy park</option><option value="outpark">🏠 Not in the park</option></select></div>
         <div class="row" style="margin-bottom:10px"><button type="button" id="reload">↻ Refresh</button><span class="muted" id="loadedAt" style="font-size:13px"></span></div>
         <div class="list" id="list"></div>
       </div>
@@ -525,15 +525,17 @@ async function load() {
 }
 $("reload").onclick = load;
 
+/* 🎟️ Sin Nervios label (Noa, Dec 28 2026): anyone on the course list (t-hubmeta.snCourse.members, by the email they sign in with), on top of whatever type they are. Only Noa sees it */
+const inSN = s => { const e = String(s.email || "").toLowerCase(); return !!e && ((((hubMeta || {}).snCourse || {}).members) || []).some(m => String(m.email || "").toLowerCase() === e); };
 function renderList() {
-  const q = $("q").value.trim().toLowerCase();
+  const q =$("q").value.trim().toLowerCase();
   const kind = $("tKind").value, srt = $("tSortSel").value;
-  const shown = students.filter(s => (!q || (s.name + " " + s.email).toLowerCase().includes(q)) && (kind === "all" || (kind === "inpark" ? inPark(s.role) : kind === "outpark" ? !inPark(s.role) : roleType(s.role) === kind)));
+  const shown = students.filter(s => (!q || (s.name + " " + s.email).toLowerCase().includes(q)) && (kind === "all" || (kind === "inpark" ? inPark(s.role) : kind === "outpark" ? !inPark(s.role) : kind === "sn" ? inSN(s) : roleType(s.role) === kind)));
   const nm = (a, b) => a.name.localeCompare(b.name, "es", { sensitivity: "base" });
   shown.sort(srt === "za" ? (a, b) => nm(b, a) : srt === "seen" ? (a, b) => b.lastSeen - a.lastSeen || nm(a, b) : srt === "new" ? (a, b) => b.firstSeen - a.firstSeen || nm(a, b) : srt === "words" ? (a, b) => b.words.length - a.words.length || nm(a, b) : nm);
   $("list").innerHTML = shown.length ? shown.map(s => `<button class="stu" type="button" data-uid="${esc(s.uid)}" aria-current="${s.uid === current}">
       <b>${esc(s.name)}</b><span class="em">${esc(s.email)}</span>
-      <span class="meta">${{ club: "🌼 Club", private: "🌳 Private", both: "🌼🌳 Both", hibi: s.role.clubEnded ? "📘 Hibi only · left the club" : "📘 Hibi only", none: "⚪ Not assigned yet: club or private?" }[roleType(s.role)]}${s.role.hub ? " 🎓" : ""}${inPark(s.role) ? "" : " · 🏠 not in park"} · ${s.words.length} words · ${s.notes.length} notes · seen ${ago(s.lastSeen)}</span></button>`).join("")
+      <span class="meta">${{ club: "🌼 Club", private: "🌳 Private", both: "🌼🌳 Both", hibi: s.role.clubEnded ? "📘 Hibi only · left the club" : "📘 Hibi only", none: "⚪ Not assigned yet: club or private?" }[roleType(s.role)]}${s.role.hub ? " 🎓" : ""}${inSN(s) ? " · 🎟️ Sin Nervios" : ""}${inPark(s.role) ? "" : " · 🏠 not in park"} · ${s.words.length} words · ${s.notes.length} notes · seen ${ago(s.lastSeen)}</span></button>`).join("")
     : `<p class="muted">${!students.length ? "No one has signed in yet." : q ? `No one matches “${esc(q)}”.` : `No one here right now: ${esc((($("tKind").selectedOptions || [])[0] || {}).textContent || "this filter")}.`}${students.length && (q || kind !== "all") ? ` <button type="button" class="seg" data-showall="1" style="margin-top:6px">Show everyone (${students.length})</button>` : ""}</p>`;
   const sa = $("list").querySelector("[data-showall]"); if (sa) sa.onclick = () => { $("q").value = ""; $("tKind").value = "all"; $("tKind").dispatchEvent(new Event("change")); renderList(); };
 }
@@ -780,7 +782,7 @@ function renderClub() {
         const der = m.price && m.per !== "year" ? "$" + (m.price * 1000).toLocaleString("es-CL") + (m.price ? " · US$" + m.price : "") : "$35.000";
         const fmt = o => typeof o === "number" ? "$" + o.toLocaleString("es-CL") : o.clp ? "$" + Number(o.clp).toLocaleString("es-CL") + (o.usd ? " · US$" + o.usd : "") : "US$" + o.usd;
         return em ? `<input class="cl-price" data-clprice="${esc(em)}" value="${ov ? esc(fmt(ov)) : ""}" placeholder="${esc(der)}" aria-label="Hibi price for ${esc(m.name)}">` : `<span class="muted small" title="Needs their email or Hibi account">—</span>`; })()}</td><td class="nw">${h ? `✓ <span class="muted small">${h.lastSeen ? ago(h.lastSeen) : ""}</span>` : `<span class="muted">—</span>`}</td>
-        <td>${m._t ? `<span class="nw">🧪 Trial</span></td></tr>` : `<div class="cl-stcell"><select data-clst="${i}">${CST.map(([k, l]) => `<option value="${k}" ${(m.status || "paying") === k ? "selected" : ""}>${l}</option>`).join("")}</select>${["leaving", "watch", "ask", "direct", "trial"].includes(m.status) || ["todo", "lapsed"].includes(pay(m).k) ? `<button type="button" class="cl-arch" data-clarch="${i}" title="Hide them from this list. Their plan, end date and club access don’t change, and you can bring them back anytime.">📦 Archive</button>` : ""}</div></td></tr>`}`; }).join("")}</tbody></table></div>${C.members.some(isArch) || (C.archived || []).length ? `<details class="cl-archd"${archOpen ? " open" : ""}><summary class="muted small">📦 Archived (${C.members.filter(isArch).length + (C.archived || []).length})</summary><ul class="muted small">${C.members.filter(isArch).map(a => `<li style="margin:6px 0"><b>${esc(a.name)}</b> · ${esc(archWhy(a))} <button type="button" class="cl-arch" data-clback="${esc(a.name)}">↩ Bring back</button></li>`).join("")}${(C.archived || []).map(a => `<li>${esc(a.name)}${a.at ? " · " + esc(a.at) : ""}</li>`).join("")}</ul></details>` : ""}` : ""}`;
+        <td>${m._t ? `<span class="nw">${m._p ? "💳 Joined on Hibi" : "🧪 Trial"}</span></td></tr>` : `<div class="cl-stcell"><select data-clst="${i}">${CST.map(([k, l]) => `<option value="${k}" ${(m.status || "paying") === k ? "selected" : ""}>${l}</option>`).join("")}</select>${["leaving", "watch", "ask", "direct", "trial"].includes(m.status) || ["todo", "lapsed"].includes(pay(m).k) ? `<button type="button" class="cl-arch" data-clarch="${i}" title="Hide them from this list. Their plan, end date and club access don’t change, and you can bring them back anytime.">📦 Archive</button>` : ""}</div></td></tr>`}`; }).join("")}</tbody></table></div>${C.members.some(isArch) || (C.archived || []).length ? `<details class="cl-archd"${archOpen ? " open" : ""}><summary class="muted small">📦 Archived (${C.members.filter(isArch).length + (C.archived || []).length})</summary><ul class="muted small">${C.members.filter(isArch).map(a => `<li style="margin:6px 0"><b>${esc(a.name)}</b> · ${esc(archWhy(a))} <button type="button" class="cl-arch" data-clback="${esc(a.name)}">↩ Bring back</button></li>`).join("")}${(C.archived || []).map(a => `<li>${esc(a.name)}${a.at ? " · " + esc(a.at) : ""}</li>`).join("")}</ul></details>` : ""}` : ""}`;
 }
 /* 💳 Hibi payment: each matched member's users/{uid}/data/membership (what the pay helper writes; same as clubMoney() on Private students) */
 const nnName = x => String(x || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/\s+/g, " ").trim();
@@ -790,6 +792,8 @@ const trialDay = d => { try { return new Date(d + "T12:00:00").toLocaleDateStrin
 function trialRows(list, byEmail) {
   const low = x => String(x || "").toLowerCase().trim(), have = new Set(list.map(m => low(m.email)).filter(Boolean)), out = [], day = trialToday();
   students.forEach(s => { const e = low(s.email); if (!s.mem || s.mem.status !== "trial" || have.has(e)) return; have.add(e); out.push({ _t: 1, name: s.name, email: s.email, status: "trial" }); });
+  /* Dec 28 2026: people who joined on Hibi (free trial, then paying) and were never on the Skool list, e.g. cris and Julián. Display only too */
+  students.forEach(s => { const e = low(s.email); if (!s.mem || !["active", "grace", "canceling"].includes(s.mem.status) || !s.mem.provider || have.has(e)) return; have.add(e); out.push({ _t: 1, _p: 1, name: s.name, email: s.email, status: "paying" }); });
   ((hubMeta && hubMeta.manualTrials) || []).forEach(t => { const e = low(t.email); if (!e || have.has(e) || !(t.until >= day)) return;
     const s = byEmail[e]; if (s && s.mem && s.mem.status) return;   /* already had it: paying, or it ended */
     have.add(e); out.push({ _t: 1, _inv: 1, _acc: !!s, _start: t.start || "", _until: t.until, name: (s && s.name) || (PENDING.find(p => low(p.email) === e) || {}).name || e.split("@")[0], email: t.email, status: "trial" }); });
@@ -1306,7 +1310,7 @@ function renderDetail(s) {
       ${n.by === "teacher" ? `<div class="by">written by you</div>` : ""}<div class="txt">${esc(n.text)}</div></div>`;
   $("detail").innerHTML = `
     <h2 style="margin-top:0">${esc(s.name)}${(() => { const m = s.mylevel, r = s.role || {}; const bits = []; if (r.lv) bits.push("your estimate " + esc(r.lv)); if (m && m.lv) bits.push((m.src === "test" ? "level check " : "they chose ") + esc(m.lv)); return bits.length ? ` <span class="muted" style="font-size:13px;font-weight:600">· 📊 ${bits.join(" · ")}</span>` : ""; })()}</h2>
-    <div class="muted">${esc(s.email)} · last seen ${ago(s.lastSeen)}${s.lastSeen ? " (" + fmtDate(s.lastSeen) + ")" : ""}</div>
+    <div class="muted">${inSN(s) ? "<b>🎟️ Sin Nervios student</b> · " : ""}${esc(s.email)} · last seen ${ago(s.lastSeen)}${s.lastSeen ? " (" + fmtDate(s.lastSeen) + ")" : ""}</div>
     <div class="row" style="margin-top:10px;gap:8px;align-items:center"><label for="rLv"><b>📊 Their level</b></label>
       <select id="rLv" style="font:700 14px var(--body);color:var(--ink);background:var(--surface-2);border:1.5px solid var(--line);border-radius:10px;padding:6px 10px">${["", "A1", "A1–A2", "A2", "A2–B1", "B1", "B1–B2", "B2", "B2–C1", "C1", "C2"].map(v => `<option value="${v}" ${(s.role.lv || "") === v ? "selected" : ""}>${v || "Not set (use theirs)"}</option>`).join("")}</select>
       <span class="muted small">${s.role && s.role.hub ? "Same level as their coaching page on Private students." : "What you set here is what they see on Hibi."}</span></div>

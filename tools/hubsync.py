@@ -1469,7 +1469,7 @@ def main():
                 end = D.fromisoformat(b["paidThrough"][:10])
                 for k in range(1, 25):
                     d = back(end, k * (12 if b.get("kind") == "y" else 1))
-                    if d.strftime("%Y-%m") < m or (u in started and d < started[u]): break
+                    if d.strftime("%Y-%m") < m or (u in started and d < started[u] - datetime.timedelta(days=3)): break   # 3 days: Mercado Pago can date the charge the day before Hibi hears about it (cris, Dec 28 2026)
                     if d.strftime("%Y-%m") == m: L.append({"name": n, "date": d.isoformat(), "amount": b.get("amount"), "cur": b.get("currency")})
             return {"clp": sum(x["amount"] or 0 for x in L if x["cur"] != "USD"), "usd": sum(x["amount"] or 0 for x in L if x["cur"] == "USD"), "charges": sorted(L, key=lambda x: x["date"])}
         def report(mon):
