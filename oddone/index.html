@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Odd One Out · Noa's English Club · Hibi</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Everybody has the same secret word, except one person. Find them, in English.">
+<meta name="theme-color" content="#E8E6DF">
+<script>try{var t=(localStorage.getItem("ncs-theme")||"").replace(/"/g,"");if(t==="dark"||t==="night"||((!t||t==="auto")&&matchMedia("(prefers-color-scheme:dark)").matches)){document.documentElement.classList.add("dark");document.querySelector('meta[name="theme-color"]').content="#17171A"}}catch(e){}</script>
+<link rel="icon" href="../favicon-32.png?v=3" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png?v=3">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap">
+<style>
+/* Dec 28 2026 (Noa): The Odd One Out, first played Wildcard Wednesday Dec 30 2026. One link for everybody; each person types a name and sees only their own word.
+   3 to 8 players in the main room; ?t=2 = a second table (breakout rooms); ?g=test = try it alone, each tab is its own player.
+   Nobody is told they're the odd one out, not even that person. Rounds: clues (2 laps), discussion, vote, reveal.
+   Data = the pay helper's /api/escape as it is: one doc per player (name, vote, points) + one shared doc "table0" (round, phase, whose turn, when it started).
+   Who's odd and which words = worked out from the shared seed on every screen, so nothing is announced. New words: add a line to PAIRS. */
+:root{--bg:#E8E6DF;--surface:#F3F1EA;--surface-2:#ECEAE3;--ink:#1A1A1A;--muted:#55524A;--rule:#1A1A1A;--line:#B9B5AA;--pop:#F2D21B;--pop-ink:#1A1A1A;--pop-wash:#FBF1B0;--blue:#4F73FF;--green:#2F7D32;--red:#C8372A;
+  --shadow:3px 4px 0 rgba(26,26,26,.14);--display:"Saira",system-ui,sans-serif;--mono:"Space Mono",ui-monospace,monospace}
+html.dark{--bg:#17171A;--surface:#212125;--surface-2:#1C1C20;--ink:#ECECE4;--muted:#ABA9A0;--rule:#ECECE4;--line:#4A4943;--pop-wash:rgba(242,210,27,.13);--shadow:3px 4px 0 rgba(0,0,0,.5);--green:#7FCB83;--red:#FF8A7A}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 var(--display);background-image:radial-gradient(circle,rgba(127,122,110,.35) 1px,transparent 1.3px);background-size:22px 22px}
+button,input{font:inherit;color:inherit}a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px 110px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0}
+.logo{display:flex;align-items:center;gap:8px;text-decoration:none}.logo b{background:var(--pop);color:var(--pop-ink);font:700 15px/1 var(--mono);padding:6px 8px;letter-spacing:.08em}.logo span{font:400 13px/1 var(--mono);color:var(--muted)}
+.mode{width:44px;height:44px;display:grid;place-items:center;border:1px solid var(--rule);background:var(--surface);cursor:pointer;font-size:18px}
+h1{font:300 clamp(34px,6vw,56px)/.98 var(--display);text-transform:uppercase;margin:0 0 12px}h1 em{font-style:normal;background:linear-gradient(transparent 58%,var(--pop) 58%,var(--pop) 92%,transparent 92%)}html.dark h1 em{background:var(--pop);color:var(--pop-ink);padding:0 .08em}
+h2{font:500 22px/1.2 var(--display);text-transform:uppercase;margin:0 0 10px}
+.lede{font-size:18px;max-width:62ch;margin:0 0 16px}
+.card{background:var(--surface);border:1px dashed var(--rule);box-shadow:var(--shadow);padding:18px;margin:0 0 18px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:9px 16px;border:1.5px solid var(--rule);background:var(--pop);color:var(--pop-ink);font:700 13px/1.2 var(--mono);text-transform:uppercase;letter-spacing:.04em;cursor:pointer;box-shadow:var(--shadow);text-decoration:none}
+.btn.ghost{background:var(--surface);color:var(--ink)}.btn[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.fld{min-height:48px;padding:9px 14px;border:1.5px solid var(--rule);background:var(--bg);font:500 18px/1.2 var(--display);min-width:0;flex:1 1 220px;max-width:340px}
+.muted{color:var(--muted)}.small{font-size:14px}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 16px;margin:0 0 12px}.head b{font-size:20px}.head .st{font:400 13px/1.4 var(--mono);color:var(--muted)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1.5px solid var(--rule);margin:0 0 16px;padding:0;list-style:none;background:var(--surface)}.steps li{padding:8px 6px;text-align:center;font:700 13px/1.2 var(--mono);text-transform:uppercase;color:var(--muted);border-right:1.5px solid var(--rule)}.steps li:last-child{border:0}.steps li[aria-current]{background:var(--pop);color:var(--pop-ink)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}.two>*{margin:0 0 18px}
+.word{background:var(--surface);border:1.5px solid var(--rule);box-shadow:var(--shadow);padding:18px;text-align:center}.word small{display:block;font:400 13px/1.4 var(--mono);color:var(--muted)}.word strong{display:block;font:600 clamp(34px,6vw,56px)/1.05 var(--display);margin:10px 0 12px;overflow-wrap:break-word}.word details{font-size:16px}.word summary{cursor:pointer;min-height:44px;display:inline-flex;align-items:center;text-decoration:underline;text-underline-offset:3px}.word details p{margin:0 0 6px;font-size:18px}
+.clock{font:700 56px/1 var(--mono);margin:0 0 8px}.clock.low{color:var(--red)}.big{font:600 28px/1.15 var(--display);margin:0 0 10px}
+.ps{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px;padding:0;list-style:none}.ps li,.ps button{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--rule);background:var(--surface);padding:6px 12px 6px 6px;font:500 16px/1.2 var(--display);min-height:44px}.ps button{cursor:pointer}.ps i{width:28px;height:28px;display:grid;place-items:center;background:var(--c);color:#1A1A1A;border:1.5px solid #1A1A1A;font:700 14px/1 var(--mono);flex:none}.ps .now{background:var(--pop);color:var(--pop-ink)}.ps .off{opacity:.55;text-decoration:line-through}.ps small{font:400 13px/1 var(--mono)}
+.vote{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}.vote button{display:flex;align-items:center;gap:10px;min-height:60px;border:1.5px solid var(--rule);background:var(--surface);box-shadow:var(--shadow);cursor:pointer;padding:8px 12px;font:600 18px/1.2 var(--display);text-align:left}.vote i{width:34px;height:34px;display:grid;place-items:center;background:var(--c);color:#1A1A1A;border:1.5px solid #1A1A1A;font:700 16px/1 var(--mono);font-style:normal;flex:none}.vote [aria-pressed=true]{background:var(--pop);color:var(--pop-ink)}
+.say{display:grid;gap:8px;margin:0 0 12px;padding:0;list-style:none}.say li{border-left:5px solid var(--pop);background:var(--pop-wash);padding:6px 10px;font-style:italic;font-size:18px;line-height:1.35}
+h3{font:700 13px/1.2 var(--mono);text-transform:uppercase;margin:14px 0 8px}
+.vs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin:0 0 14px}.vs div{border:1.5px solid var(--rule);background:var(--surface-2);padding:12px}.vs .odd{background:var(--pop);color:var(--pop-ink)}.vs small{display:block;font:400 13px/1.4 var(--mono)}.vs strong{font:600 24px/1.15 var(--display);overflow-wrap:break-word}
+table{width:100%;border-collapse:collapse;font-size:16px}td,th{padding:8px 6px;border-bottom:1px dashed var(--line);text-align:left;vertical-align:top}th{font:700 13px/1.2 var(--mono);text-transform:uppercase}td:last-child,th:last-child{text-align:right;white-space:nowrap}
+.rules{margin:0;padding-left:22px}.rules li{margin:0 0 6px}.warn{color:var(--red);font-weight:600}
+@media (max-width:760px){.two{grid-template-columns:minmax(0,1fr);gap:0}.steps li{font-size:12px;padding:8px 2px}.logo span{display:none}.wrap{padding-bottom:60px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><a class="logo" href="https://hibi.cl/"><b>HIBI</b><span>Noa's English Club</span></a><button type="button" class="mode" id="mode" aria-label="Light or dark">☾</button></div>
+  <main id="app"></main>
+</div>
+<script>
+(function(){
+"use strict";
+const API="https://hibi-pay.learnwithnoa.workers.dev/api/escape", P=new URLSearchParams(location.search);
+const $=(s)=>document.querySelector(s), $$=(s)=>[...document.querySelectorAll(s)], esc=(s)=>String(s==null?"":s).replace(/[&<>"']/g,(c)=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const chile=()=>new Intl.DateTimeFormat("en-CA",{timeZone:"America/Santiago",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
+const CODE=((P.get("g")||"").toLowerCase().replace(/[^a-z0-9-]/g,"").slice(0,12))||chile(), TABLE=Math.min(4,Math.max(1,+P.get("t")||1)), GAME="odd-"+CODE+"-"+TABLE;
+const TEST=CODE==="test", STORE=TEST?sessionStorage:localStorage, KEY="odd-"+GAME;
+const FAST=location.hostname==="localhost"&&P.has("fast");   /* only for the automatic test */
+const CLUE=30, VOTE=FAST?5:30, LAPS=2, MAX=8, MIN=3, talkTime=(n)=>FAST?5:n>5?180:120;   /* seconds */
+const COL=["#FF8A7A","#8FBBF0","#F2D21B","#9BD48F","#C9A7EB","#F9B25F","#7FD6D0","#F5A3C7"];
+
+/* ---------- the words: level | kind | word | what it is | word | what it is | question for after the reveal ---------- */
+const PAIRS=`1|place|a beach|sand next to the ocean, where people swim and lie in the sun|a swimming pool|a place full of clean water, made for swimming|Beach or pool: which one wins, and why?
+1|place|a supermarket|a big store where you buy food and things for your home|an outdoor market|a place in the street with lots of small stands selling food and other things|What do you buy at a market that you'd never buy at a supermarket?
+1|place|a library|a place where you can read and borrow books for free|a bookstore|a store that sells books|What's the difference between a library and a bookstore? Which word confuses Spanish speakers?
+1|food|coffee|a hot, dark drink that wakes you up|tea|a hot drink made with leaves and water|Can you tell what someone is like from what they drink in the morning?
+1|food|pizza|flat bread with tomato sauce, cheese and other things on top|an empanada|bread or pastry with meat, cheese or vegetables inside|Which one is harder to make at home?
+1|food|ice cream|a frozen sweet dessert|yogurt|a cold, thick food made from milk, often eaten at breakfast|When does something healthy stop being healthy?
+1|event|a wedding|a party where two people get married|a birthday party|a party to celebrate how old someone is|What's the worst thing that could happen at each one?
+1|event|Christmas Eve|the night of December 24|New Year's Eve|the night of December 31|Which one is more stressful to organize?
+1|thing|an umbrella|you hold it over your head when it rains|a raincoat|a jacket that keeps you dry when it rains|Are you an umbrella person, a raincoat person, or do you just get wet?
+1|thing|a suitcase|a big bag with wheels for your clothes when you travel|a backpack|a bag you carry on your back|Do you pack light, or do you bring your whole house?
+1|person|a teacher|a person who helps you learn|a boss|the person who tells you what to do at work|What makes a good teacher? Does it also make a good boss?
+1|animal|a cat|a small animal that says "meow" and ignores you|a rabbit|a small animal with long ears that jumps|Which one would be a better roommate?
+1|activity|cooking|making food|baking|making bread, cakes or cookies in the oven|What's the difference between cooking and baking?
+1|activity|camping|sleeping in a tent in nature|hiking|going for a long walk in nature|Would you do both in one weekend, or is that your nightmare?
+2|place|a hotel|a place where you pay for a private room when you travel|a hostel|a cheap place where travelers share rooms|How old is too old for a hostel?
+2|place|a museum|a place where you look at art or old things|a theater|a place where you watch a play|Which one would you choose on a rainy Sunday?
+2|place|an airport|a place where planes come and go|a hospital|a place where doctors help sick people|What do airports and hospitals have in common?
+2|place|the gym|a place where you go to exercise|a nightclub|a place where people dance and drink at night|Sweat, loud music, people looking at each other. So what's the difference?
+2|food|soup|a hot liquid food you eat with a spoon|a smoothie|a thick drink made with fruit|Is a smoothie just cold fruit soup? Defend your answer.
+2|event|a concert|when a singer or a band plays for a big audience|a karaoke night|when normal people sing in front of others for fun|Would you rather sing in front of friends or in front of strangers?
+2|event|a job interview|a meeting where someone decides if you get the job|a first date|the first time you go out with someone you might like|What question would be fine at one and terrible at the other?
+2|event|a family dinner|when your family eats together|a work meeting|when people at work sit down and talk about something|Which one ends in more arguments?
+2|thing|a couch|a long, comfortable seat for two or three people|a bed|the thing you sleep on|Is it okay to eat on both?
+2|thing|a mirror|a piece of glass where you see yourself|a window|a piece of glass in the wall that you look through|What's the difference between "look at" and "look through"?
+2|thing|a microphone|you talk or sing into it so more people can hear you|a speaker|a machine that plays music out loud|What do you think of people who play music out loud on the bus?
+2|thing|a gift|something you give to another person|a souvenir|something you bring home from a trip|What's the worst souvenir somebody has given you?
+2|person|a roommate|a person who shares your apartment or house|a neighbor|a person who lives next to you|What's the difference between a roommate and a neighbor? Which one can you choose?
+2|person|a dentist|a doctor for your teeth|a hairdresser|a person who cuts your hair|Who do you trust more, and who do you talk to more?
+2|animal|a dolphin|a smart, friendly animal that lives in the ocean|a shark|a big fish with a lot of teeth|Which one has better PR, and is it fair?
+2|activity|running|moving fast on your feet, for exercise or because you're late|dancing|moving your body to music|Which one would you do in public?
+2|activity|texting|writing messages on your phone|calling someone|talking to somebody on the phone|When is a call better than a text? Do you answer unknown numbers?
+2|activity|taking the bus|traveling through the city on a bus|taking the metro|traveling through the city on an underground train|Which one has better stories?
+3|thing|an alarm clock|it makes a noise to wake you up|a coffee maker|a machine that makes coffee|Which one could you live without?
+3|thing|a diary|a private book where you write about your life|a to-do list|a list of things you have to do|Which one would you hate for someone to read?
+3|person|a best friend|the friend you're closest to|a sibling|a brother or a sister|What can you say to a sibling that you can't say to a friend?
+3|person|a babysitter|someone who takes care of other people's kids|a tour guide|someone who shows a place to visitors|What do these two jobs have in common?
+3|activity|gossiping|talking about other people's private lives|complaining|saying what you don't like about something|Be honest: which one are you better at?
+3|activity|daydreaming|thinking about nice things while you're awake|sleeping|resting with your eyes closed, usually at night|What do you daydream about the most?
+3|idea|a secret|something you know and don't tell people|a lie|something you say that isn't true|Is keeping a secret the same as lying?
+3|idea|a dream|something you'd love to have or do one day|a goal|something you want to do, and you have a plan for it|When does a dream become a goal?
+3|idea|a tradition|something a family or a country does again and again over the years|a habit|something you do often, almost without thinking|Is there something in your family that could be both?
+3|idea|good luck|when good things happen by chance|talent|when you're naturally good at something|Which one takes you further in life?`.split("\n").map((l)=>{const x=l.split("|");return {lv:+x[0],k:x[1],w:[x[2],x[4]],d:[x[3],x[5]],q:x[6]};});
+/* sentence starters for the clues, and questions to find the odd one out: they fit BOTH words of a pair, so they never give anything away */
+const START={place:["You usually go there to…","The last time I was there…","You'd never see a … there."],food:["I usually have it when…","The best one I've had was…","It's better with…"],event:["People usually feel … before it.","The last one I went to…","Something always goes wrong, like…"],thing:["You'd probably find it in…","You need it when…","If I lost mine, I'd…"],person:["You'd call this person if…","The best one I've known…","This person knows a lot about…"],animal:["If I met one, I'd…","People love them because…","I once saw one…"],activity:["You need … to do it.","I do it when…","Some people do it too much, like…"],idea:["I think about it when…","Kids and adults see it differently, because…","It can change your life if…"]};
+const ASK={place:["What do you usually wear there?","How long do people usually stay?","Do you have to pay to get in?","Is it louder in the morning or at night?","Would you go there alone?","What do you always take with you?","What's the most annoying thing about the people there?","Have you ever been bored there?"],
+ food:["What time of day do you usually have it?","Is it messy?","Would you have it every day?","What do you have it with?","Can you make it at home?","Is it good for you?","Would you give it to a kid?","How much would you pay for it?"],
+ event:["What do people usually wear?","Do you get nervous before it?","How long does it last?","Is there usually food?","What time does it usually start?","What would be rude to do there?","Have you ever wanted to leave early?","Who do you usually go with?"],
+ thing:["Where do you keep yours?","How often do you use it?","How much does a good one cost?","How long does it usually last?","Could you live without it for a week?","Would you lend yours to a friend?","Is it heavy?","Does everybody have one?"],
+ person:["How often do you talk to this person?","Would you invite them to your birthday?","Can you choose them?","What do you usually talk about?","Do they know a lot about you?","Have you ever had a problem with one?","Would you like to be one?","What makes a bad one?"],
+ animal:["Have you ever touched one?","Would you be scared of it?","What does it eat?","Is it smart?","Would you like to have one?","Is it fast?","Is it clean?","What would its voice sound like?"],
+ activity:["How do you feel after doing it?","Do you need any special clothes?","Is it better alone or with other people?","How long do you usually do it for?","Are you good at it?","Could you do it at work?","When did you last do it?","Is it expensive?"],
+ idea:["Was it different when you were a kid?","Do you talk about it with other people?","Can it be a bad thing?","Is it easy to forget?","Can you give an example from your week?","Is it something you choose?","Who do you know that has a lot of it?","Does it cost anything?"]};
+const FOLLOW=["Can you say more about that?","Why did you say that?","That could be anything. Can you be more specific?","Does everybody agree with that?"];
+const ACC=["That sounds suspicious.","What do you mean by that?","I don't buy it.","I think it's you, because…"],DEF=["Hang on, let me explain.","That's not what I meant.","It depends on the person!","Why are you looking at me?"];
+
+/* ---------- the same "random" numbers on every screen ---------- */
+function rnd(...a){ let h=2166136261; for(const c of a.join("|")){h^=c.charCodeAt(0);h=Math.imul(h,16777619);} h^=h>>>16;h=Math.imul(h,2246822507);h^=h>>>13;h=Math.imul(h,3266489909);h^=h>>>16; return h>>>0; }
+const mix=(list,...salt)=>list.map((x,i)=>[rnd(...salt,i),x]).sort((a,b)=>a[0]-b[0]).map((x)=>x[1]);
+function pairOrder(seed){ const L={}; [1,2,3].forEach((l)=>L[l]=mix(PAIRS.map((p,i)=>i).filter((i)=>PAIRS[i].lv===l),seed,"lv",l)); const out=[]; const want=[1,1]; while(want.length<PAIRS.length*4) want.push(2,3,2,1); for(const l of want) if(L[l].length) out.push(L[l].shift()); return out; }   /* two easy ones first, then a mix */
+let oc={};
+function deal(t){ const n=t.pl.length, o=oc[t.seed]||(oc[t.seed]=pairOrder(t.seed)), p=PAIRS[o[(t.rd-1)%o.length]], odd=t.pl[rnd(t.seed,t.rd,"odd")%n], sw=rnd(t.seed,t.rd,"swap")%2;
+  return {p,odd,main:sw,order:mix(t.pl,t.seed,t.rd,"turns"),side:(id)=>id===odd?1-sw:sw}; }
+
+/* ---------- state ---------- */
+let me=null, all=[], T=null, off=0, synced=false, pend=0, lastPost=0, bad=0, sig="", seen={}, out={}, qs=0, sure="", busy=false;
+try{me=JSON.parse(STORE.getItem(KEY)||"null");}catch(e){}
+const keep=()=>{try{STORE.setItem(KEY,JSON.stringify(me));}catch(e){}}, now=()=>Date.now()+off;
+const newId=()=>Array.from(crypto.getRandomValues(new Uint8Array(6)),(x)=>(x%36).toString(36)).join("");
+const post=(b)=>fetch(API,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(Object.assign({g:GAME},b))}).then((r)=>{if(!r.ok)throw new Error(r.status);});
+function sendMe(){ if(!me) return Promise.resolve(); return post({id:me.id,name:me.name,room:me.gone?0:1,pen:me.vr||0,last:me.vote||"",wrong:me.score||0,done:me.scored||0,start:me.start,since:Date.now()}).catch(()=>{bad++;}); }
+function sendT(tries){ const t=T; pend++; lastPost=Date.now(); return post({id:"table0",name:"table",room:t.ph,pen:t.seq,wrong:t.turn,start:t.seed,since:Math.round(t.since),done:t.rd*10000+t.ex,hints:t.pl.slice(0,4).join(""),last:t.pl.slice(4).join("")})
+  .catch(()=>{ if((tries||0)<4&&T===t) return new Promise((r)=>setTimeout(r,900)).then(()=>T===t?sendT((tries||0)+1):0); bad++; }).then(()=>{pend--;}); }
+const ids=(s)=>String(s||"").match(/[a-z0-9]{6}/g)||[];
+function pull(){ if(busy) return Promise.resolve(); busy=true; return fetch(API+"?g="+encodeURIComponent(GAME),{cache:"no-store"}).then((r)=>{if(!r.ok)throw new Error(r.status);return r.json();}).then((d)=>{ bad=0;
+    const L=(d.teams||[]), x=L.find((t)=>t.id==="table0"); all=L.filter((t)=>t.id!=="table0"&&/^[a-z0-9]{6}$/.test(t.id)).map((t)=>({id:t.id,name:String(t.name||"?"),on:+t.room===1,vr:+t.pen||0,vote:String(t.last||""),score:+t.wrong||0,scored:+t.done||0,start:+t.start||0,at:+t.at||0,sent:+t.since||0})).sort((a,b)=>a.start-b.start||(a.id<b.id?-1:1));
+    const m=me&&all.find((t)=>t.id===me.id); if(m&&m.sent&&m.at){ const o=m.at-m.sent; off=synced?Math.min(off,o):o; synced=true; }   /* everybody uses the helper's clock, so the timers match: each save carries the moment it was sent, and the fastest one is the closest */
+    if(x){ const n={ph:+x.room||0,seq:+x.pen||0,turn:+x.wrong||0,seed:+x.start||0,since:+x.since||0,rd:Math.floor((+x.done||0)/10000),ex:(+x.done||0)%10000,pl:ids(x.hints).concat(ids(x.last)).slice(0,MAX)}; if(!T||n.seq>=T.seq) T=n.pl.length?n:null; }
+    else if(!pend&&Date.now()-lastPost>10000) T=null;
+  }).catch(()=>{bad++;}).then(()=>{busy=false; tick();}); }
+function move(ch){ T=Object.assign({},T,ch,{seq:T.seq+1}); sure=""; tick(); sendT().then(pull); }
+const who=(id)=>{ if(me&&id===me.id) return {id,name:me.name,at:now(),on:true,vr:me.vr||0,vote:me.vote||"",score:me.score||0,scored:me.scored||0}; return all.find((x)=>x.id===id)||{id,name:"Someone",at:0,vr:0,vote:"",score:0,scored:0}; };
+const here=()=>{ const l=all.filter((x)=>x.on&&now()-x.at<180000&&(!me||x.id!==me.id)); if(me&&!me.gone) l.push(Object.assign(who(me.id),{start:me.start})); return l.sort((a,b)=>a.start-b.start||(a.id<b.id?-1:1)); };
+const vote=(id)=>{const w=who(id); return T&&w.vr===T.rd&&T.pl.includes(w.vote)?w.vote:"";};
+/* where the round is right now. The discussion and the vote end by themselves on every screen */
+function phase(){ if(!T||!T.ph) return {ph:0}; if(T.ph===1) return {ph:1,end:T.since+CLUE*1000};
+  const k=T.seed+"."+T.rd, talk=T.since+(talkTime(T.pl.length)+T.ex)*1000; if(T.ph===2&&now()<talk) return {ph:2,end:talk};
+  const vs=T.ph===2?talk:T.since, end=vs+VOTE*1000; if(!seen[k]){ const all=T.pl.every((id)=>vote(id)||now()-who(id).at>90000)&&T.pl.some(vote); if(all||now()>end+2500) seen[k]=Date.now(); }
+  return seen[k]?{ph:4}:{ph:3,end}; }
+function result(){ const D=deal(T), c={}; T.pl.forEach((id)=>{const v=vote(id); if(v) c[v]=(c[v]||0)+1;}); const top=Math.max(0,...Object.values(c)), caught=(c[D.odd]||0)===top&&top>0&&Object.values(c).filter((x)=>x===top).length===1;
+  const pts=(id)=>(vote(id)===D.odd?1:0)+(id===D.odd&&!caught?2:0); return {D,caught,pts}; }
+
+/* ---------- screens ---------- */
+const app=$("#app"), chip=(id)=>{const k=T&&T.pl.includes(id)?T.pl.indexOf(id):Math.max(0,here().findIndex((x)=>x.id===id)); return `<i style="--c:${COL[k%8]};font-style:normal">${esc([...who(id).name][0]||"?").toUpperCase()}</i>`;}, nm=(id)=>esc(who(id).name)+(me&&id===me.id?" (you)":"");
+const li=(a)=>a.map((x)=>`<li>${x}</li>`).join(""), two=(k,l,c)=>`<button type="button" class="btn ${c||"ghost"}" data-sure="${k}">${sure===k?"Sure? Tap again":l}</button>`;
+const RULES=`<ol class="rules"><li>Everybody gets the same secret word. One person gets a <b>similar</b> one, and nobody is told who, not even that person.</li><li><b>Clues:</b> say one sentence about your word, twice around. Never say the word. Too obvious helps the odd one out; too vague looks suspicious.</li><li><b>Talk:</b> ask questions. Who doesn't fit? Could it be you?</li><li><b>Vote:</b> 30 seconds, in secret. You can vote for yourself.</li></ol><p style="margin:10px 0 0"><b>Points:</b> 1 if you voted for the odd one out. 2 for the odd one out if the group doesn't catch them.</p>`;
+function join(){ app.innerHTML=`<h1>The <em>Odd One Out</em></h1><p class="lede">You all have the same secret word. Well, almost all of you.</p>
+  <div class="two"><div class="card"><h2>Your name</h2><div class="row"><input class="fld" id="nm" maxlength="16" autocomplete="off" placeholder="First name" aria-label="Your name"><button type="button" class="btn" id="go">Join the game</button></div><p class="muted small" style="margin:10px 0 0">Don't share your screen: your word is a secret.</p></div><div class="card"><h2>How to play</h2>${RULES}</div></div>`;
+  const go=()=>{ let v=$("#nm").value.replace(/[<>]/g,"").trim(); if(!v){$("#nm").focus();return;} const used=here().map((x)=>x.name.toLowerCase()); if(used.includes(v.toLowerCase())){let k=2;while(used.includes((v+" "+k).toLowerCase()))k++;v+=" "+k;} me={id:newId(),name:v,start:Date.now(),score:0,scored:0,vr:0,vote:""}; keep(); sig=""; sendMe().then(pull); tick(); };
+  $("#go").onclick=go; $("#nm").onkeydown=(e)=>{if(e.key==="Enter")go();}; }
+const picked=()=>{ let n=0; return here().filter((x)=>!out[x.id]&&n++<MAX).map((x)=>x.id); };
+function starter(label){ const h=here(), p=picked(); return `<h3>Who's playing the next round? (${p.length})</h3><div class="ps">${h.map((x)=>`<button type="button" data-out="${x.id}" class="${p.includes(x.id)?"":"off"}" aria-pressed="${p.includes(x.id)}">${chip(x.id)}${nm(x.id)}</button>`).join("")}</div><div class="row"><button type="button" class="btn" id="start" ${p.length<MIN?"disabled style=\"opacity:.5\"":""}>${label}</button><span class="muted small">${p.length<MIN?`You need ${MIN-p.length} more ${MIN-p.length===1?"person":"people"}.`:`Any player can press it. Tap a name to leave someone out.${h.length>MAX?" Max 8 at a time.":""}`}</span></div>`; }
+function wordCard(D,playing){ if(!playing) return `<div class="word"><small>You're watching this one</small><strong>Next round</strong><p style="margin:0">You're in as soon as this round ends.</p></div>`; const s=D.side(me.id); return `<div class="word"><small>Your secret word</small><strong id="word">${esc(D.p.w[s])}</strong><details><summary>What does it mean?</summary><p>${esc(D.p.d[s])}</p></details><p class="muted small" style="margin:0">Someone has a different word. It could be you.</p></div>`; }
+function ideas(D,ph){ const mine=mix(ASK[D.p.k],T.seed,T.rd,me.id), n=3, a=[0,1,2].map((i)=>mine[(qs*n+i)%mine.length]); return ph===1?`<div class="card"><h2>Need an idea?</h2><ul class="say">${li(START[D.p.k])}</ul><p class="muted small" style="margin:0">These work for everybody's word, so they don't give anything away.</p></div>`
+  :`<div class="card"><h2>Questions to ask</h2><ul class="say" id="asks">${li(a)}</ul><button type="button" class="btn ghost" id="more">More questions</button><h3>Follow up</h3><ul class="say">${li(mix(FOLLOW,T.seed,T.rd,"f",me.id).slice(0,2))}</ul><h3>Accuse someone</h3><ul class="say">${li(ACC)}</ul><h3>Defend yourself</h3><ul class="say">${li(DEF)}</ul></div>`; }
+function draw(E){
+  const D=T&&T.ph?deal(T):null, playing=!!(D&&T.pl.includes(me.id));
+  const top=(k)=>`<div class="head"><div><b>Round ${T.rd}</b> <span class="muted">· ${esc(me.name)} · ${me.score||0} ${me.score===1?"point":"points"}</span></div><span class="st" id="net" role="status"></span></div><ol class="steps">${["Clues","Talk","Vote","Reveal"].map((x,i)=>`<li ${i+1===k?'aria-current="step"':""}>${x}</li>`).join("")}</ol>`;
+  if(!E.ph){ app.innerHTML=`<h1>The <em>Odd One Out</em></h1><div class="two"><div class="card"><h2>${TABLE>1?"Table "+TABLE+" · ":""}Waiting to start</h2><p style="margin:0">Everybody opens the same link. Names show up here by themselves.</p>${starter("Start round 1")}<p class="st small" id="net" role="status"></p></div><div class="card"><h2>How to play</h2>${RULES}</div></div>`; }
+  if(E.ph===1){ const n=D.order.length, cur=D.order[T.turn%n], lap=Math.floor(T.turn/n)+1, mine=cur===me.id;
+    app.innerHTML=top(1)+`<div class="two"><div>${wordCard(D,playing)}</div><div class="card"><p class="big">${mine?"Your turn!":nm(cur)+"'s turn"}</p><div class="clock" id="clock" role="timer">0:30</div><p id="late" style="margin:0 0 12px">${mine?"Say one sentence about your word. Don't say the word itself.":"Listen carefully. Does it fit your word?"}</p>
+      <div class="row" style="margin:0 0 14px">${mine?`<button type="button" class="btn" id="next">Done, next person</button>`:two("skip","Skip "+esc(who(cur).name))}</div><h3>${lap===1?"First":"Second"} clues</h3><ul class="ps">${D.order.map((id,i)=>`<li class="${id===cur?"now":""}">${chip(id)}${nm(id)}${T.turn>=(lap-1)*n+i+1?" ✓":""}</li>`).join("")}</ul></div></div>${playing?ideas(D,1):""}<div class="row">${two("new","New words, start again")}</div>`; }
+  if(E.ph===2){ app.innerHTML=top(2)+`<div class="two"><div>${wordCard(D,playing)}<div class="card" style="margin-top:18px"><p class="big">Who's the odd one out?</p><div class="clock" id="clock" role="timer"></div><p style="margin:0 0 12px">Ask each other questions. The vote opens by itself when the time's up.</p><div class="row">${two("vote","We're ready to vote")}<button type="button" class="btn ghost" id="plus">+1 minute</button></div></div></div>${playing?ideas(D,2):""}</div>`; }
+  if(E.ph===3){ const v=vote(me.id), c=T.pl.filter(vote).length; app.innerHTML=top(3)+`<div class="two"><div class="card"><p class="big">Vote now</p><div class="clock" id="clock" role="timer"></div>${playing?`<div class="vote">${T.pl.map((id)=>`<button type="button" data-v="${id}" aria-pressed="${v===id}">${chip(id)}<span>${id===me.id?"It's me!":nm(id)}</span></button>`).join("")}</div>`:"<p>The players are voting.</p>"}<p class="muted" style="margin:12px 0 0">${c} of ${T.pl.length} votes in.${v?" You can still change yours.":" Nobody sees your vote until the end."}</p></div><div>${wordCard(D,playing)}</div></div>`; }
+  if(E.ph===4){ const R=result(), a=D.main, votes=T.pl.map((id)=>[id,vote(id),R.pts(id)]), sc=(id)=>{const w=who(id);return w.score+(w.scored<T.rd?R.pts(id):0);};
+    app.innerHTML=top(4)+`<div class="two"><div class="card"><p class="big">${D.odd===me.id?"It was you!":"It was "+nm(D.odd)+"!"}</p><p>${R.caught?"The group caught the odd one out.":"The odd one out got away with it."}</p><div class="vs"><div><small>Everybody</small><strong>${esc(D.p.w[a])}</strong></div><div class="odd"><small>${esc(who(D.odd).name)}</small><strong>${esc(D.p.w[1-a])}</strong></div></div><h3>Talk about it</h3><ul class="say"><li>${esc(D.p.q)}</li><li>Which clue gave it away?</li></ul></div>
+      <div class="card"><h2>The votes</h2><table><thead><tr><th>Player</th><th>Voted for</th><th>This round</th></tr></thead><tbody>${votes.map(([id,v,p])=>`<tr><td>${nm(id)}</td><td>${v?(v===id?"themselves":esc(who(v).name))+(v===D.odd?" ✓":""):"no vote"}</td><td>${p?"+"+p:"0"}</td></tr>`).join("")}</tbody></table><h3>Points so far</h3><ul class="ps">${here().map((x)=>[x.id,T.pl.includes(x.id)?sc(x.id):x.score]).sort((x,y)=>y[1]-x[1]).map(([id,s])=>`<li>${chip(id)}${nm(id)} <small>${s}</small></li>`).join("")}</ul></div></div><div class="card"><h2>Next round</h2>${starter("Start round "+(T.rd+1))}</div>`; }
+  wire();
+}
+function begin(){ const p=picked(); if(p.length<MIN) return; const o=T||{seq:0,rd:0,seed:rnd(newId(),Date.now())}; T={ph:1,seq:o.seq+1,turn:0,seed:o.seed,since:now(),rd:o.rd+1,ex:0,pl:p}; qs=0; sure=""; scrollTo(0,0); tick(); sendT().then(pull); }
+function nextTurn(){ const n=T.pl.length; T.turn+1>=n*LAPS?move({ph:2,since:now(),turn:0,ex:0}):move({turn:T.turn+1,since:now()}); }
+function wire(){ const on=(s,f)=>{const e=$(s);if(e)e.onclick=f;};
+  on("#start",begin); on("#next",nextTurn); on("#plus",()=>move({ex:T.ex+60})); on("#more",()=>{qs++;sig="";tick();});
+  $$("[data-out]").forEach((b)=>b.onclick=()=>{const k=b.dataset.out; if(out[k]) delete out[k]; else out[k]=1; sig=""; tick();});
+  $$("[data-v]").forEach((b)=>b.onclick=()=>{ me.vote=b.dataset.v; me.vr=T.rd; keep(); sig=""; tick(); sendMe().then(pull); setTimeout(sendMe,1500); });   /* sent twice, so a slow connection can't lose a vote */
+  $$("[data-sure]").forEach((b)=>b.onclick=()=>{ const k=b.dataset.sure; if(sure!==k){sure=k; sig=""; tick(); setTimeout(()=>{if(sure===k){sure="";sig="";tick();}},4000); return;} sure=""; if(k==="skip") nextTurn(); if(k==="vote") move({ph:3,since:now()}); if(k==="new") begin(); }); }
+function tick(){ if(!me||me.gone){ if(sig!=="join"){sig="join";join();} return; }
+  const E=phase();
+  if(E.ph===4&&T.pl.includes(me.id)&&(me.scored||0)<T.rd&&Date.now()-seen[T.seed+"."+T.rd]>3000){ me.score=(me.score||0)+result().pts(me.id); me.scored=T.rd; keep(); sendMe(); }
+  const s=JSON.stringify([E.ph,T&&[T.seq,T.rd,T.turn],me.score,sure,E.ph===3||E.ph===4?T.pl.map(vote):0,!E.ph||E.ph===4?here().map((x)=>[x.id,x.name,x.score]):0,out]);
+  if(s!==sig){ const old=sig; sig=s; const op=$(".word details[open]"), f=document.activeElement&&document.activeElement.id; const y=old&&JSON.parse(old==="join"?"[9]":old)[0]===E.ph; draw(E); if(op&&y&&$(".word details")) $(".word details").open=true; if(f&&$("#"+f)&&y) $("#"+f).focus({preventScroll:true}); if(!y) scrollTo(0,0); }
+  const c=$("#clock"); if(c&&E.end){ const l=Math.max(0,Math.ceil((E.end-now())/1000)); c.textContent=Math.floor(l/60)+":"+String(l%60).padStart(2,"0"); c.classList.toggle("low",l<=10); if(E.ph===1&&l===0) c.textContent="Time!"; }
+  const n=$("#net"); if(n){ const m=bad>2?"Connection problem. Trying again…":""; if(n.textContent!==m) n.textContent=m; n.classList.toggle("warn",!!m); } }
+$("#mode").onclick=()=>{const d=document.documentElement.classList.toggle("dark");try{localStorage.setItem("ncs-theme",JSON.stringify(d?"dark":"light"));}catch(e){}};
+tick(); (me?sendMe():Promise.resolve()).then(pull);
+setInterval(tick,250); setInterval(()=>{if(!document.hidden)pull();},2000); setInterval(()=>{if(me)sendMe();},25000);
+document.addEventListener("visibilitychange",()=>{ if(!document.hidden){ if(me)sendMe(); pull(); } });
+if(FAST) window.__odd={PAIRS,ASK,START,deal,get T(){return T;}};
+})();
+</script>
+</body>
+</html>
