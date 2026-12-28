@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="script-src 'self' https://apis.google.com https://www.gstatic.com https://www.google.com https://login.hibi.cl 'sha256-S2hqfKjPLrsm8LF6mmldg9uYrauf8BLbi5xrLhL/N40=' 'sha256-17db0FIJbGpLLmIh3GUp5cuPw300MUSrCKmMKxcRRpc=' 'sha256-p8+9NPS7m8wnH6aHt8P2wTeBpJUPHQaaIO7Ab+Hw6/0=' 'sha256-111CVnGN1FnswOPxPi0j+U/ohtXD9zJ+T2Gzx3N5Fa0=' 'sha256-v2GgZTIapXzubhHZuQHKKaOD7k/c/z3bXlJ+QJBEyHw=' 'sha256-dmnBRda9qon7L9EpmLLo4pQ0dxg+rxbsFNKlSPsaZfM='; object-src 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="script-src 'self' https://apis.google.com https://www.gstatic.com https://www.google.com https://login.hibi.cl 'sha256-S2hqfKjPLrsm8LF6mmldg9uYrauf8BLbi5xrLhL/N40=' 'sha256-17db0FIJbGpLLmIh3GUp5cuPw300MUSrCKmMKxcRRpc=' 'sha256-p8+9NPS7m8wnH6aHt8P2wTeBpJUPHQaaIO7Ab+Hw6/0=' 'sha256-111CVnGN1FnswOPxPi0j+U/ohtXD9zJ+T2Gzx3N5Fa0=' 'sha256-v2GgZTIapXzubhHZuQHKKaOD7k/c/z3bXlJ+QJBEyHw=' 'sha256-j7vcvszNX7PBpv2GZnTrXYWrUk+saaNUhuNQRXILLbc='; object-src 'none'; base-uri 'self'">
 <link rel="icon" href="favicon-32.png?v=3" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -364,7 +364,7 @@ function renderPending() {
   const have = new Set((students || []).map(s => (s.email || "").toLowerCase()));
   const ps = PENDING.filter(x => x.email && !have.has(x.email.toLowerCase()) && x.email.toLowerCase() !== TEACHER).sort((a, b) => (b.at || 0) - (a.at || 0));
   if (!ps.length) { box.hidden = true; box.innerHTML = ""; return; }
-  const ago = t => { if (!t) return ""; const d = Math.floor((Date.now() - t) / 864e5); return d <= 0 ? "today" : d === 1 ? "yesterday" : d + " days ago"; };
+  const ago = t => { if (!t) return ""; const d = daysSince(t); return d <= 0 ? "today" : d === 1 ? "yesterday" : d + " days ago"; };
   /* typo in the invite? someone already signed in with an almost identical email */
   const lev = (a, b) => { if (Math.abs(a.length - b.length) > 2) return 9; let p = [...Array(b.length + 1).keys()]; for (let i = 1; i <= a.length; i++) { const c = [i]; for (let j = 1; j <= b.length; j++) c[j] = Math.min(p[j] + 1, c[j - 1] + 1, p[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); p = c; } return p[b.length]; };
   const twin = x => { const e = x.email.toLowerCase(); return (students || []).find(s => s.email && lev(e, s.email.toLowerCase()) <= 2); };
@@ -403,7 +403,8 @@ $("outBtn").onclick = async () => { const ok = window.csConfirm ? await window.c
 
 const fmtDate = t => t ? new Date(t).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }) : "";
 const fmtLong = t => t ? new Date(t).toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", year: "numeric" }) : "";
-const ago = t => { if (!t) return "never"; const d = Math.floor((Date.now() - t) / 864e5); return d <= 0 ? "today" : d === 1 ? "yesterday" : d + " days ago"; };
+function daysSince(t) { return Math.round((new Date().setHours(0, 0, 0, 0) - new Date(t).setHours(0, 0, 0, 0)) / 864e5); } // calendar days: last night = yesterday, not "today" (Noa, Dec 28 2026)
+const ago = t => { if (!t) return "never"; const d = daysSince(t); return d <= 0 ? "today" : d === 1 ? "yesterday" : d + " days ago"; };
 const parse = (s, d) => { try { const v = JSON.parse(s); return v ?? d; } catch (e) { return d; } };
 
 const parseRaw = parse;
@@ -624,11 +625,20 @@ function newsEvents() {
     const ns = s.notes.filter(n => n.t).sort((a, b) => a.t - b.t); NOTE_MILES.forEach(m => { if (ns.length >= m) add(ns[m - 1].t, m, "n"); });
     // ✨ Send love on the Thought for today
     const ll = Array.isArray(s.loveLog) ? s.loveLog.filter(x => x && x.t) : [];
-    if (ll.length) ll.forEach(x => ev.push({ t: x.t, s, ico: "✨", txt: `<b>${first}</b> sent love to the Thought for today${x.tt ? `: <i>“${esc(String(x.tt).slice(0, 70))}${String(x.tt).length > 70 ? "…" : ""}”</i>` : ""}` }));
+    if (ll.length) ll.forEach(x => ev.push({ t: x.t, s, ico: "✨", love: String(x.tt || ""), txt: `<b>${first}</b> sent love to the Thought for today${x.tt ? `: ${loveQ(x.tt)}` : ""}` }));
     else if (typeof s.loveLast === "string" && s.loveLast) { const pr = s.loveLast.split("-").map(Number); if (pr.length === 3) ev.push({ t: new Date(pr[0], pr[1] - 1, pr[2], 12).getTime(), s, ico: "✨", txt: `<b>${first}</b> sent love to the Thought for today` }); }
     Object.values(best).forEach(b => ev.push({ t: b.t, s, ico: b.kind === "w" ? "📚" : "📝", txt: `<b>${first}</b> reached <b>${b.m} ${b.kind === "w" ? "words" : "class notes"}</b>`, big: b.kind === "w" && b.m >= 100, kind: "kudos", m: b.m, mk: b.kind, eid: s.uid + "-" + b.kind + b.m }));
   });
-  return ev.filter(e => e.t >= since).sort((a, b) => b.t - a.t);
+  return loveGroup(ev.filter(e => e.t >= since).sort((a, b) => b.t - a.t));
+}
+const loveQ = tt => `<i>“${esc(String(tt).slice(0, 70))}${String(tt).length > 70 ? "…" : ""}”</i>`;
+/* the same thought = one line with everybody who liked it, not one line each (Noa, Dec 28 2026). ev is newest first; each name opens that person */
+function loveGroup(ev) {
+  const out = [];
+  ev.forEach(e => { const g = e.love && out.find(x => x.love === e.love && x.t - e.t < 3 * 864e5); if (!g) { out.push(e); return; } (g.who = g.who || [g.s]).includes(e.s) || g.who.push(e.s); });
+  out.forEach(g => { if (!g.who || g.who.length < 2) return; const N = g.who.map(s => `<b data-news="${esc(s.uid)}">${esc(s.name.split(" ")[0])}</b>`), n = N.length;
+    g.txt = `${N.slice(0, -1).join(", ")} and ${N[n - 1]} sent love to the Thought for today: ${loveQ(g.love)}`; });
+  return out;
 }
 let newsOpen = false;
 const USE_L = [["word", "📚 Words saved"], ["flash", "🃏 Flashcard rounds"], ["gram", "🧩 Grammar rounds"], ["vocab", "🗂️ Vocabulary quizzes"], ["vcards", "🗂️ Vocabulary flashcards"], ["irr", "🔁 Irregular verbs rounds"], ["sentence", "✍️ Sentences checked"], ["say", "🎤 Said out loud"], ["translate", "⇄ Translations"],

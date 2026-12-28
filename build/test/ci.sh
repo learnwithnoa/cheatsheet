@@ -26,6 +26,7 @@ echo "== Today.log only with news"; node build/test/log_t.js || fail=1
 echo "== month report on Earnings"; node build/test/money_t.js || fail=1
 echo "== club list shows trials"; node build/test/clubtrial_t.js || fail=1
 echo "== Sin Nervios label on Hibi members"; node build/test/snlabel_t.js || fail=1
+echo "== Student news on Hibi members"; TZ=America/Santiago node build/test/news_t.js || fail=1
 echo "== Clock changes"; python3 build/test/tz_t.py || fail=1
 if [ $fail = 0 ]; then echo "ALL GOOD"; else echo "SOMETHING FAILED"; fi
 exit $fail
