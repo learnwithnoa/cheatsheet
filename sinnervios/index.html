@@ -99,7 +99,8 @@ h2::before{content:"";width:12px;height:12px;flex:none;background:var(--c,var(--
 .price b{display:block;font:700 22px/1.1 var(--display)}
 .price small{display:block;font:400 12px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin-top:4px}
 .price.on{background:var(--pop-wash)}
-@media (max-width:560px){.prices{grid-template-columns:1fr}}
+.prices.two{grid-template-columns:1fr 1fr}
+@media (max-width:560px){.prices,.prices.two{grid-template-columns:1fr}}
 .bank{margin:14px 0 0;background:var(--surface);border:1.5px solid var(--ink);box-shadow:4px 5px 0 rgba(26,26,26,.16)}
 .bank dl{margin:0;padding:14px 16px;display:grid;grid-template-columns:auto 1fr;gap:6px 14px}
 .bank dt{font:400 12px/1.9 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
@@ -197,8 +198,8 @@ footer{margin:40px 0 0;padding-top:14px;border-top:1px solid var(--rule);font:40
   <h2 style="--c:var(--hl1)">1 · Paga</h2>
   <p class="sub">Por transferencia o con tarjeta · el valor es por el curso completo</p>
   <div class="prices">
-    <div class="price on" style="--c:var(--pop)"><b>$75.000</b><small>Preventa · hasta el 28 de diciembre</small></div>
-    <div class="price" style="--c:var(--hl3)"><b>$85.000</b><small>Valor normal</small></div>
+    <div class="price on" data-pre style="--c:var(--pop)"><b>$75.000</b><small>Preventa · hasta el 28 de diciembre</small></div>
+    <div class="price" id="priceNormal" style="--c:var(--hl3)"><b>$85.000</b><small>Valor normal</small></div>
     <div class="price" style="--c:var(--hl2)"><b>$150.000</b><small>Dúo · 2 cupos, con un amigo o amiga</small></div>
   </div>
   <div class="bank" aria-label="Datos para la transferencia">
@@ -242,7 +243,7 @@ footer{margin:40px 0 0;padding-top:14px;border-top:1px solid var(--rule);font:40
       <div class="fld"><label for="blocker">En qué situación te bloqueas más cuando hablas inglés?</label><textarea id="blocker" placeholder="Ej: en reuniones de trabajo, cuando me preguntan algo de la nada…"></textarea></div>
       <div class="fld" id="paidF"><span class="lbl" id="paidL">Cuánto transferiste?</span>
         <div class="chips" role="radiogroup" aria-labelledby="paidL">
-          <label><input type="radio" name="paid" value="$75.000 (preventa)"><span>$75.000 preventa</span></label>
+          <label data-pre><input type="radio" name="paid" value="$75.000 (preventa)"><span>$75.000 preventa</span></label>
           <label><input type="radio" name="paid" value="$85.000"><span>$85.000</span></label>
           <label><input type="radio" name="paid" value="$150.000 (dúo)"><span>$150.000 dúo</span></label>
         </div></div>
@@ -262,7 +263,7 @@ footer{margin:40px 0 0;padding-top:14px;border-top:1px solid var(--rule);font:40
           <li>El curso se realiza aunque el grupo sea pequeño.</li>
           <li><b>El pago no es reembolsable ni transferible:</b> una vez que pagas no hay devoluciones, y el cupo no se puede traspasar a otra persona.</li>
           <li>Las clases se graban y quedan en Hibi solo para el grupo. Si faltas a una, puedes verla ahí, pero no se recupera ni se devuelve.</li>
-          <li>El precio de preventa ($75.000 por transferencia o $78.000 con tarjeta) es válido hasta el <b>28 de diciembre a las 23:59</b>.</li>
+          <li data-pre>El precio de preventa ($75.000 por transferencia o $78.000 con tarjeta) es válido hasta el <b>28 de diciembre a las 23:59</b>.</li>
           <li>Con tarjeta el valor incluye la comisión de Mercado Pago. Si eliges pagar en cuotas, los intereses los cobra tu banco o Mercado Pago.</li>
           <li>Promo dúo ($150.000): cada persona completa su propio formulario.</li>
         </ol>
@@ -286,7 +287,9 @@ footer{margin:40px 0 0;padding-top:14px;border-top:1px solid var(--rule);font:40
 const API="https://hibi-pay.learnwithnoa.workers.dev/api/course-signup", MPAPI="https://hibi-pay.learnwithnoa.workers.dev/api/course-mp", $=id=>document.getElementById(id);
 /* pay by card (Mercado Pago): the helper makes the payment link, then Mercado Pago sends them back here with ?mp=ok&payment_id=… */
 let mpPay="",mpPlan="";
-(function(){const PRE_END=Date.parse("2026-12-29T02:59:59Z");if(Date.now()>PRE_END){const b=$("mpPre");if(b)b.remove();}
+(function(){const PRE_END=Date.parse("2026-12-29T02:59:59Z");if(Date.now()>PRE_END){const b=$("mpPre");if(b)b.remove();
+    /* Dec 28 2026 (Noa): the transfer early bird goes away at the same moment (price card, "Cuánto transferiste?" option, policy line) */
+    document.querySelectorAll("[data-pre]").forEach(e=>e.remove());const n=$("priceNormal");if(n){n.classList.add("on");n.parentNode.classList.add("two");}}
   document.querySelectorAll("[data-mp]").forEach(b=>b.addEventListener("click",async()=>{const t=b.innerHTML;b.disabled=true;b.textContent="Abriendo Mercado Pago…";
     try{const r=await fetch(MPAPI,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({plan:b.dataset.mp})});const j=await r.json().catch(()=>({}));
       if(!r.ok||!j.url)throw new Error(j.error||r.status);location.href=j.url;}
