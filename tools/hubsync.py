@@ -1558,13 +1558,14 @@ def main():
         meta = get_doc(tok, tu, "t-hubmeta") or {}; q = meta.get("quiet") or {}; q.setdefault("seen", {}); q.setdefault("later", {})
         today = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=-3))).date(); D = datetime.date.fromisoformat
         roster = (meta.get("club") or {}).get("members") or []; studs = list_students(tok, tu)
-        def save():   # read again right before writing, so nothing else in t-hubmeta is overwritten
+        def save_quiet():   # never call it "save": inside main() that hides save() and breaks every student update (Dec 25 2026)
+            # read again right before writing, so nothing else in t-hubmeta is overwritten
             m2 = get_doc(tok, tu, "t-hubmeta") or {}; m2["quiet"] = q; set_doc(tok, tu, "t-hubmeta", m2)
         if len(a) > 1 and a[1] == "later":
             names = {norm_name(x.get("name", "")): x["name"] for x in list(studs) + roster if x.get("name")}; hit = names.get(norm_name(a[2]))
             if not hit: raise SystemExit("no student or club member with exactly that name: " + a[2])
             q["later"][norm_name(hit)] = {"until": D(a[3]).isoformat(), "why": a[4] if len(a) > 4 else ""}
-            save(); print("ok", hit, "until", a[3]); return
+            save_quiet(); print("ok", hit, "until", a[3]); return
         def ask(name, key, last):
             l = q["later"].get(norm_name(name)) or {}
             if l.get("until", "") > today.isoformat(): return False
@@ -1607,7 +1608,7 @@ def main():
             for x in out["club"]: q["seen"]["c:" + norm_name(x["name"])] = {"last": x["lastWeek"] or "", "at": today.isoformat()}
             ids = {summary(s)["name"]: s["id"] for s in studs}
             for x in out["private"]: q["seen"]["p:" + ids[x["name"]]] = {"last": x["lastClass"] or "", "at": today.isoformat()}
-            save()
+            save_quiet()
         print(json.dumps(out, ensure_ascii=False, indent=1)); return
     if cmd == "skool-ends":
         # Skool members moving to Hibi (Noa cancelled Skool renewals on Nov 16, 2026): each one's Skool end date, the day the pay helper's
@@ -1677,7 +1678,6 @@ def main():
         print("ok"); return
     if cmd == "add-student":
         d = json.loads(open(a[1][1:], encoding="utf-8").read() if a[1].startswith("@") else (sys.stdin.read() if a[1] == "-" else a[1]))
-        import unicodedata, re as _re
         name = str(d.get("name") or "").strip()
         if not name:
             raise SystemExit("add-student needs a name")
