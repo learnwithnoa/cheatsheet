@@ -49,16 +49,16 @@ h2{font:500 22px/1.2 var(--display);text-transform:uppercase;margin:0 0 10px}
 .tray{border:1px dashed var(--rule);background:var(--surface-2);padding:10px;margin:0 0 16px}.tray .drop{padding:0;min-height:60px}.tray h2{font-size:16px;margin:0 0 8px}
 .mv{width:112px;border:1.5px solid var(--rule);background:var(--surface);padding:0;cursor:grab;text-align:left;display:flex;flex-direction:column;justify-content:flex-start;user-select:none;-webkit-user-select:none;touch-action:manipulation;color:var(--ink)}
 .mv svg{display:block;width:100%;height:auto;border-bottom:1.5px solid var(--rule);pointer-events:none}
-.mv span{display:block;padding:4px 6px 0;font:600 14px/1.15 var(--display)}.mv small{display:block;padding:1px 6px 5px;font:400 12px/1.2 var(--display);color:var(--muted)}
+.mv span{display:block;padding:4px 6px 6px;font:600 14px/1.15 var(--display)}
 .mv.sel{outline:4px solid var(--blue);outline-offset:1px}.mv.drag{opacity:.35}.ghosty{position:fixed;z-index:99;pointer-events:none;transform:rotate(-3deg);box-shadow:5px 6px 0 rgba(0,0,0,.25)}
-@media (hover:hover){.mv:hover{background:var(--pop);color:var(--pop-ink)}.mv:hover small{color:var(--pop-ink)}}
+@media (hover:hover){.mv:hover{background:var(--pop);color:var(--pop-ink)}}
 .pick{position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--surface);border-top:1.5px solid var(--rule);padding:10px 12px calc(10px + env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center}
 .pick b{font-size:16px;flex:0 0 auto}.pick button{min-width:44px;min-height:44px;border:1.5px solid #1A1A1A;color:#1A1A1A;font:700 16px/1 var(--mono);cursor:pointer;padding:0 10px}
 .say{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:6px 18px;margin:0;padding:0;list-style:none}.say li{border-left:5px solid var(--pop);background:var(--pop-wash);padding:6px 10px;font-style:italic}
 /* Noa's view */
 .lists{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:16px;margin:0 0 18px;align-items:start}.ls{border:1.5px solid var(--rule);background:var(--surface);box-shadow:var(--shadow)}
 .ls h3{margin:0;padding:8px 12px;border-bottom:1.5px solid var(--rule);font:600 20px/1.2 var(--display);display:flex;justify-content:space-between;gap:8px}.ls h3 small{font:400 13px/1.8 var(--mono);color:var(--muted)}
-.ls .tier{grid-template-columns:44px minmax(0,1fr);min-height:52px}.ls .tl{padding:4px;align-items:center}.ls .tl b{font-size:20px}.ls .mv{width:74px;cursor:default}.ls .mv span{font-size:12px;padding:3px 4px}.ls .mv small{display:none}.ls .drop{padding:6px;gap:6px}
+.ls .tier{grid-template-columns:44px minmax(0,1fr);min-height:52px}.ls .tl{padding:4px;align-items:center}.ls .tl b{font-size:20px}.ls .mv{width:74px;cursor:default}.ls .mv span{font-size:12px;padding:3px 4px}.ls .drop{padding:6px;gap:6px}
 .dis{display:grid;gap:12px}.di{display:grid;grid-template-columns:112px minmax(0,1fr);gap:14px;align-items:center;border-bottom:1px dashed var(--line);padding:0 0 12px}.di:last-child{border:0}
 .di .who{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 6px}.di .who span{border:1.5px solid #1A1A1A;background:var(--c);color:#1A1A1A;padding:3px 9px;font:600 16px/1.3 var(--display)}.di p{margin:0;font-size:18px}
 .lk{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;border:1px dashed var(--rule);background:var(--surface-2);padding:8px 10px;margin:8px 0 0}.lk code{font:400 14px/1.3 var(--mono);word-break:break-all}
@@ -102,15 +102,15 @@ const ART={
 };
 /* ---------- topics ---------- */
 const SETS={disney:{title:"Disney & Pixar",ask:"How good is it <b>now that you're an adult</b>?",one:"movie",items:[
- ["The Lion King","El rey león","savanna"],["Beauty and the Beast","La bella y la bestia","rose"],["Aladdin","","lamp"],["Mulan","","wall"],
- ["Lilo & Stitch","","surf"],["Frozen","Una aventura congelada","peak"],["Moana","","boat"],["Zootopia","","city"],
- ["Encanto","","casa"],["Toy Story","","toys"],["Finding Nemo","Buscando a Nemo","reef"],["The Incredibles","Los Increíbles","burst"],
- ["Ratatouille","","pot"],["Up","Una aventura de altura","balloons"],["Inside Out","Intensamente","mind"],["Coco","","guitar"]]}};
+ ["The Lion King","savanna"],["Beauty and the Beast","rose"],["Aladdin","lamp"],["Mulan","wall"],
+ ["Lilo & Stitch","surf"],["Frozen","peak"],["Moana","boat"],["Zootopia","city"],
+ ["Encanto","casa"],["Toy Story","toys"],["Finding Nemo","reef"],["The Incredibles","burst"],
+ ["Ratatouille","pot"],["Up","balloons"],["Inside Out","mind"],["Coco","guitar"]]}};
 const TK=SETS[P.get("t")]?P.get("t"):"disney", SET=SETS[TK], M=SET.items, N=M.length;
 const TIERS=[["S","A masterpiece","#FF8A7A"],["A","Really good","#F9B25F"],["B","It's fine","#F2D21B"],["C","Overrated","#9BD48F"],["D","I'd rather do laundry","#8FBBF0"],["👀","Haven't seen it","#CFCBC0"]];
 const chile=()=>new Intl.DateTimeFormat("en-CA",{timeZone:"America/Santiago",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
 const CODE=((P.get("g")||"").toLowerCase().replace(/[^a-z0-9-]/g,"").slice(0,10))||chile(), GAME=("tl-"+TK+"-"+CODE).slice(0,24), HOST=P.has("host"), KEY="tl-"+GAME;
-const app=$("#app"), art=(i)=>pix(ART[M[i][2]]), cardIn=(i)=>`${art(i)}<span>${esc(M[i][0])}</span><small>${esc(M[i][1]||"\u00a0")}</small>`;
+const app=$("#app"), art=(i)=>pix(ART[M[i][1]]), cardIn=(i)=>`${art(i)}<span>${esc(M[i][0])}</span>`;
 $("#mode").onclick=()=>{const d=document.documentElement.classList.toggle("dark");try{localStorage.setItem("ncs-theme",JSON.stringify(d?"dark":"light"));}catch(e){}};
 const clean=(v)=>{const s=String(v||"").replace(/[^0-6]/g,"").slice(0,N); return s.padEnd(N,"0");};
 
