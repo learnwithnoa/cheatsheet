@@ -126,6 +126,9 @@ Usage:
       Prints the link (?map#coaching). Running it again replaces the map; check-ins already marked done are kept.
   HUB_PASSWORD=... python3 hubsync.py lessons <student-id>   ·   del-lesson <student-id> <lesson-id>
   HUB_PASSWORD=... python3 hubsync.py link-new     link new Hibi accounts to private students (only by the email they sign in with, and only people Noa let in); prints unsure ones (e.g. same name, other email)
+  HUB_PASSWORD=... python3 hubsync.py tz-check [YYYY-MM-DD]   clock changes in the next 21 days: Chile, private students abroad, club members (with the Hibi message each would get), and needsTz = people abroad with no time zone saved
+  HUB_PASSWORD=... python3 hubsync.py tz-send              queue those club messages for changes in the next 4 days (each once; only if Noa turned them on: t-hubmeta.tzMsgOn)
+  HUB_PASSWORD=... python3 hubsync.py tz-add '{"name":"…","email":"…","tz":"America/Sao_Paulo","country":"Brazil","kind":"prospect"|"club"}'   remember someone's time zone (from "Invitee timezone" in the kickoff booking); add-student copies it when they join
   HUB_PASSWORD=... python3 hubsync.py add-student '<json>'   a NEW private student, same as Private students → Add student (+ Add pack):
       {"name":"Matías Abadie","email":"x@gmail.com","level":"B1","schedule":"Mon 7:00pm","objective":"...","alwaysStd":false,"kind":"pack"|"trueque",
        "res":["fabulang","simplified","tedideas"] (homework resources from the welcome email, shown on My coaching from day one: fabulang chatterbox simplified tedideas tedtalks slow),
@@ -816,6 +819,96 @@ def norm_name(n):
     n = unicodedata.normalize("NFD", (n or "").lower())
     n = "".join(c for c in n if not unicodedata.combining(c))
     return _re.sub(r"\s+", " ", _re.sub(r"[^a-z ]", " ", n)).strip()
+
+
+def tz_off(tz, d):
+    """Hours from UTC at noon UTC on day d."""
+    from zoneinfo import ZoneInfo
+    return datetime.datetime(d.year, d.month, d.day, 12, tzinfo=datetime.timezone.utc).astimezone(ZoneInfo(tz)).utcoffset().total_seconds() / 3600
+
+
+def tz_changes(tz, today, days):
+    """Days in (today, today+days] when the clocks in tz, or in Chile, move and the difference between them is not the same as before.
+    Chile itself: every change. d = the first day on the new time (a Sunday)."""
+    CL = "America/Santiago"; out = []
+    for i in range(1, days + 1):
+        d = today + datetime.timedelta(days=i); p_ = d - datetime.timedelta(days=1)
+        cl = tz_off(CL, d) != tz_off(CL, p_); th = tz_off(tz, d) != tz_off(tz, p_)
+        b4 = tz_off(tz, p_) - tz_off(CL, p_); af = tz_off(tz, d) - tz_off(CL, d)
+        if (tz == CL and cl) or b4 != af:
+            out.append({"d": d, "chile": cl, "there": th and tz != CL, "before": b4, "after": af, "back": tz_off(CL, d) < tz_off(CL, p_)})
+    return out
+
+
+def tz_local(hm, day, tz):
+    """A Chile time ("20:00") on a day, in tz: ("7pm", 0 / 1 / -1 days away)."""
+    from zoneinfo import ZoneInfo
+    h_, m_ = [int(x) for x in hm.split(":")]
+    t = datetime.datetime(day.year, day.month, day.day, h_, m_, tzinfo=ZoneInfo("America/Santiago")).astimezone(ZoneInfo(tz))
+    return f"{t.hour % 12 or 12}" + (f":{t.minute:02d}" if t.minute else "") + ("am" if t.hour < 12 else "pm"), (t.date() - day).days
+
+
+def tz_club_text(first, tz, c, sched):
+    """The Hibi message a club member gets before a clock change."""
+    DN = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"]
+    d = c["d"]; MN = lambda x: x.strftime("%B ") + str(x.day); groups = []
+    for x in sorted(sched, key=lambda y: y["wd"]):
+        day = d + datetime.timedelta(days=(int(x["wd"]) - d.isoweekday() % 7) % 7)
+        t, k = tz_local(x["time"], day, tz); w = DN[(int(x["wd"]) + k) % 7]
+        for g in groups:
+            if g[0] == t: g[1].append(w); break
+        else: groups.append([t, [w]])
+    when = ", ".join(" and ".join(g[1]) + " at " + g[0] for g in groups)
+    if c["chile"]:
+        s_ = f"the clocks {'go back' if c['back'] else 'go forward'} one hour in Chile on the night of Saturday, {MN(d - datetime.timedelta(days=1))}"
+    else:
+        s_ = f"the clocks change where you live on Sunday, {MN(d)}, but not in Chile"
+    if tz == "America/Santiago":
+        return f"Hi {first}! Quick heads-up: {s_}. Club classes stay at the same Chile time: {when}. See you in class! ✨"
+    return f"Hi {first}! Quick heads-up: {s_}, so club classes will be at a different time for you. From then on, in your time: {when}. See you in class! ✨"
+
+
+def tz_report(tok, tu, meta, today, days):
+    CL = "America/Santiago"; out = {"chile": [], "private": [], "club": [], "needsTz": []}
+    for c in tz_changes(CL, today, days):
+        out["chile"].append({"date": c["d"].isoformat(), "clocks": "back 1 hour" if c["back"] else "forward 1 hour"})
+    where = lambda c, country: " + ".join((["Chile"] if c["chile"] else []) + ([country] if c["there"] else []))
+    known = {norm_email(x.get("email") or ""): x for x in meta.get("tzPeople") or []}
+    hubs = {}
+    for sid in meta.get("ids") or []:
+        s = get_doc(tok, tu, "t-hub-" + sid)
+        if not s: continue
+        ems = [norm_email(e) for e in [s.get("email")] + (s.get("emails") or []) if e]
+        for e in ems: hubs[e] = s
+        if s.get("status") != "active": continue
+        if not s.get("tz"):
+            k = next((known[e] for e in ems if e in known), None)
+            if k and k["tz"] != CL: out["needsTz"].append({"name": s["name"], "id": sid, "private": True, "tz": k["tz"]})
+            continue
+        if s["tz"] == CL: continue
+        for c in tz_changes(s["tz"], today, days):
+            out["private"].append({"student": s["name"], "date": c["d"].isoformat(), "where": where(c, s.get("country") or s["tz"]), "schedule": s.get("schedule", ""),
+                                   "hours_ahead_of_chile_before": c["before"], "after": c["after"]})
+    acc = {x["uid"]: x for x in get_accounts(tok)}
+    sched = ((meta.get("clubFeed") or {}).get("info") or {}).get("schedule") or []
+    for uid in meta.get("clubUids") or []:
+        if uid == tu or uid not in acc: continue
+        em = norm_email(acc[uid]["email"])
+        def loc(col):
+            try: r = http("GET", f"{BASE}/{col}/{uid}", token=tok) or {}
+            except SystemExit: r = {}
+            l = r.get("fields", {}).get("loc", {}).get("mapValue", {}).get("fields", {})
+            return {k: v.get("stringValue", "") for k, v in l.items()}
+        rl, pk = loc("roles"), loc("park")
+        k = known.get(em) or {}; h_ = hubs.get(em) or {}
+        tz = k.get("tz") or h_.get("tz") or CL; country = k.get("country") or h_.get("country") or ""
+        cc = pk.get("cc") or rl.get("cc")
+        if tz == CL and cc and cc != "CL":
+            out["needsTz"].append({"name": acc[uid]["name"], "email": em, "private": False, "place": (pk if pk.get("cc") else rl).get("n", "") + ", " + cc}); continue
+        first = rl.get("first") or (acc[uid]["name"] or "").split(" ")[0].capitalize()
+        for c in tz_changes(tz, today, days):
+            out["club"].append({"uid": uid, "name": acc[uid]["name"], "date": c["d"].isoformat(), "where": where(c, country or tz), "text": tz_club_text(first, tz, c, sched)})
+    return out
 
 
 def get_accounts(tok):
@@ -1710,6 +1803,12 @@ def main():
             st["fabLevel"] = str(d["fabLevel"]).strip()
         if d.get("slowUrl"):
             st["slowUrl"] = str(d["slowUrl"]).strip()
+        # Dec 28 2026: the time zone, given here or remembered from their kickoff booking (tz-add)
+        k0 = next((x for x in (m.get("tzPeople") or []) if em and norm_email(x.get("email") or "") == em), {})
+        if d.get("tz") or k0.get("tz"):
+            tz0 = d.get("tz") or k0["tz"]
+            if tz0 != "America/Santiago":
+                st["tz"] = tz0; st["country"] = str(d.get("country") or k0.get("country") or "")
         if d.get("alwaysStd"):
             st["alwaysStd"] = True
         pk = d.get("pack")
@@ -1996,26 +2095,39 @@ def main():
                 s["cefr"] = lv.replace("–", "-"); s["level"] = lv.replace("-", "–"); save(tok, tu, s, meta)
                 print("coaching page too:", s.get("name"))
         print("ok", u.get("name"), lv); return
-    if cmd == "tz-check":
-        # clock changes in Chile or a foreign student's country in the next 21 days (for the nightly Heads-up)
+    if cmd in ("tz-check", "tz-send"):
+        # clock changes in Chile or in a student's / club member's country (Noa, Dec 28 2026). tz-check only reads; tz-send queues the club messages once Noa approved the text (t-hubmeta.tzMsgOn)
         from zoneinfo import ZoneInfo
+        CL = "America/Santiago"
         meta = get_doc(tok, tu, "t-hubmeta") or {}
-        today = datetime.datetime.now(ZoneInfo("America/Santiago")).date()
-        def off(tz, d):
-            return datetime.datetime(d.year, d.month, d.day, 12, tzinfo=datetime.timezone.utc).astimezone(ZoneInfo(tz)).utcoffset().total_seconds() / 60
-        out = []
-        for sid in meta.get("ids") or []:
-            s = get_doc(tok, tu, "t-hub-" + sid)
-            if not s or s.get("status") != "active" or not s.get("tz") or s["tz"] == "America/Santiago":
-                continue
-            for i in range(1, 22):
-                d = today + datetime.timedelta(days=i); p_ = d - datetime.timedelta(days=1)
-                for where, z in (("Chile", "America/Santiago"), (s.get("country") or s["tz"].split("/")[-1].replace("_", " "), s["tz"])):
-                    if off(z, d) != off(z, p_):
-                        b4 = off(s["tz"], p_) - off("America/Santiago", p_); af = off(s["tz"], d + datetime.timedelta(days=1)) - off("America/Santiago", d + datetime.timedelta(days=1))
-                        if b4 != af:
-                            out.append({"student": s["name"], "date": d.isoformat(), "where": where, "hours_ahead_of_chile_before": b4 / 60, "after": af / 60})
-        print(json.dumps(out, ensure_ascii=False, indent=1)); return
+        opt = [x for x in a[1:] if x]
+        today = datetime.date.fromisoformat(opt[0]) if opt and cmd == "tz-check" else datetime.datetime.now(ZoneInfo(CL)).date()
+        rep = tz_report(tok, tu, meta, today, 21 if cmd == "tz-check" else 4)
+        if cmd == "tz-check":
+            print(json.dumps(rep, ensure_ascii=False, indent=1)); return
+        if not meta.get("tzMsgOn"):
+            print("off: Noa hasn't approved the club messages yet (t-hubmeta.tzMsgOn)"); return
+        sent = dict(meta.get("tzSent") or {}); q = list(meta.get("noaMsgQueue") or []); n = []
+        for c in rep["club"]:
+            key = c["uid"] + "_" + c["date"]
+            if key in sent: continue
+            q.append({"uid": c["uid"], "name": c["name"], "text": c["text"]}); sent[key] = today.isoformat(); n.append(c["name"])
+        if n:
+            m = get_doc(tok, tu, "t-hubmeta") or {}
+            m["noaMsgQueue"] = q; m["tzSent"] = {k: v for k, v in sent.items() if v >= (today - datetime.timedelta(days=400)).isoformat()}
+            m["at"] = datetime.datetime.now(datetime.timezone.utc).isoformat()
+            set_doc(tok, tu, "t-hubmeta", m)
+        print(json.dumps({"queued": n}, ensure_ascii=False)); return
+    if cmd == "tz-add":
+        # tz-add '{"name","email","tz","country","kind":"prospect"|"club"}': remember someone's time zone (from the kickoff booking); add-student copies it when they join
+        from zoneinfo import ZoneInfo
+        d = json.loads(a[1]); ZoneInfo(d["tz"]); em = norm_email(d.get("email") or "")
+        if not em: raise SystemExit("tz-add needs the email")
+        m = get_doc(tok, tu, "t-hubmeta") or {}
+        L = [x for x in (m.get("tzPeople") or []) if norm_email(x.get("email") or "") != em]
+        L.append({"name": d.get("name", ""), "email": em, "tz": d["tz"], "country": d.get("country", ""), "kind": d.get("kind") or "prospect", "at": datetime.date.today().isoformat()})
+        m["tzPeople"] = L[-200:]; m["at"] = datetime.datetime.now(datetime.timezone.utc).isoformat()
+        set_doc(tok, tu, "t-hubmeta", m); print("ok"); return
     if cmd == "backup":  # full copy of everything Noa's account can read, to a folder of JSON files
         out = a[1] if len(a) > 1 else "backup"; os.makedirs(out, exist_ok=True)
         TOP = {"users": ["data"], "roles": [], "access": [], "accessRequests": [], "inbox": ["msgs"], "park": ["hearts"],
