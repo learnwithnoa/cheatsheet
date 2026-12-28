@@ -1,6 +1,54 @@
 {
   "days": [
     {
+      "date": "2026-12-28",
+      "by": "claude",
+      "items": [
+        {
+          "k": "celebrate",
+          "emoji": "🃏",
+          "title": "Happy National Card Playing Day!",
+          "text": "Today the US celebrates card games, so it's a great excuse to grab a deck and play with family or friends. Cards are really old: they first appeared in China more than a thousand years ago. Who's ready to shuffle?",
+          "word": "deck",
+          "mean": "a full set of playing cards",
+          "tr": "baraja, mazo",
+          "es": "¡Hoy es el Día de Jugar a las Cartas, un buen pretexto para sacar una baraja y jugar en familia!",
+          "q": "What card or board game do you love playing with your family or friends?",
+          "link": "https://www.holidayinsights.com/moreholidays/december/cardplayingday.htm",
+          "src": "Holiday Insights",
+          "kind": "read"
+        },
+        {
+          "k": "space",
+          "emoji": "🦠",
+          "title": "A computer that grows like a living thing",
+          "text": "Scientists built a computer powered by living bacteria. As the bacteria multiply, the computer gets more powerful, so it can test many possible answers at the same time. It literally grows its own processors!",
+          "word": "multiply",
+          "mean": "to increase a lot in number",
+          "tr": "multiplicarse",
+          "es": "Científicos crearon un computador con bacterias que se vuelve más potente a medida que ellas se multiplican.",
+          "q": "If you could have any strange new invention at home, what would it be and why?",
+          "link": "https://www.sciencedaily.com/releases/2026/12/261218221246.htm",
+          "src": "ScienceDaily",
+          "kind": "read"
+        },
+        {
+          "k": "good",
+          "emoji": "🐧",
+          "title": "A record year for tiny penguins",
+          "text": "In Ōamaru, New Zealand, little blue penguins (kororā) just had a record season: nearly 1,000 chicks fledged and are ready to swim off on their own. They're the smallest penguins in the world, so that's a lot of tiny tuxedos!",
+          "word": "fledged",
+          "mean": "grew its feathers and became ready to leave the nest",
+          "tr": "emplumó, dejó el nido",
+          "es": "¡Los pingüinos azules de Ōamaru, en Nueva Zelanda, tuvieron una temporada récord con casi 1.000 polluelos!",
+          "q": "Which wild animal would you most like to see in real life, and where?",
+          "link": "https://oceanographicmagazine.com/news/record-season-for-oamarus-korora-as-nearly-1000-chicks-fledge/",
+          "src": "Oceanographic",
+          "kind": "read"
+        }
+      ]
+    },
+    {
       "date": "2026-12-27",
       "by": "claude",
       "items": [
@@ -620,54 +668,6 @@
           "q": "What's the secret to feeling happy and at home in a new place?",
           "link": "https://www.goodnewsnetwork.org/koalas-flourishing-after-long-absence-from-brisbane-needing-only-a-safe-habitat-with-a-few-boys-around/",
           "src": "Good News Network",
-          "kind": "read"
-        }
-      ]
-    },
-    {
-      "date": "2026-12-14",
-      "by": "claude",
-      "items": [
-        {
-          "k": "celebrate",
-          "emoji": "🐒",
-          "title": "Happy Monkey Day!",
-          "text": "December 14 is Monkey Day, a fun, unofficial day for our cheeky cousins. Nobody really knows who started it! People visit zoos, learn about the 260 kinds of monkeys, or just watch a monkey movie.",
-          "word": "cheeky",
-          "mean": "a little rude in a funny, playful way",
-          "tr": "pícaro / descarado",
-          "es": "¡Hoy es el Día del Mono, un día divertido para celebrar a los monos!",
-          "q": "If you could spend one day as any animal, which one would you choose and why?",
-          "link": "https://timeanddate.com/holidays/fun/monkey-day",
-          "src": "timeanddate.com",
-          "kind": "read"
-        },
-        {
-          "k": "space",
-          "emoji": "🌙",
-          "title": "Three baby moons, far, far away?",
-          "text": "The James Webb telescope may have spotted three young moons around a giant planet in the Orion Nebula, 1,500 light-years away. Each could be 3–7 times as big as Earth. They're not confirmed yet, but fingers crossed!",
-          "word": "fingers crossed",
-          "mean": "hoping that something good will happen",
-          "tr": "cruzar los dedos",
-          "es": "El telescopio James Webb podría haber encontrado tres lunas fuera de nuestro sistema solar.",
-          "q": "What's something you're keeping your fingers crossed for right now?",
-          "link": "https://www.skyatnightmagazine.com/news/storm-58-exomoons",
-          "src": "BBC Sky at Night Magazine",
-          "kind": "read"
-        },
-        {
-          "k": "good",
-          "emoji": "🐋",
-          "title": "Sei whales are making a big comeback",
-          "text": "Sei whales made a big comeback: there are now about 45,000 adults, up from about 15,000 in the 1970s. Thanks to protection, they're no longer endangered. Not bad for one of the shyest giants in the sea!",
-          "word": "comeback",
-          "mean": "a return to being strong or successful again",
-          "tr": "regreso / recuperación",
-          "es": "¡Las ballenas sei se triplicaron gracias a la protección!",
-          "q": "Tell us about something in your life that made a comeback, like an old hobby or a favourite song.",
-          "link": "https://www.bairdmaritime.com/work-boat-world/research-environment-training/population-of-one-of-the-worlds-most-elusive-whales-triple-following-protections",
-          "src": "Baird Maritime (Reuters)",
           "kind": "read"
         }
       ]
