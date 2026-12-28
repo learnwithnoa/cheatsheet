@@ -240,6 +240,14 @@ footer{margin:40px 0 0;padding-top:14px;border-top:1px solid var(--rule);font:40
           <label><input type="radio" name="level" value="C1"><span>C1</span></label>
           <label><input type="radio" name="level" value="No estoy seguro/a"><span>No estoy seguro/a</span></label>
         </div></div>
+      <div class="fld"><span class="lbl" id="srcL">Cómo me conociste?</span>
+        <div class="chips" role="radiogroup" aria-labelledby="srcL">
+          <label><input type="radio" name="src" value="Anuncio en Instagram"><span>Anuncio en Instagram</span></label>
+          <label><input type="radio" name="src" value="Un reel o post"><span>Un reel o post</span></label>
+          <label><input type="radio" name="src" value="Me recomendó alguien"><span>Me recomendó alguien</span></label>
+          <label><input type="radio" name="src" value="Grupo de Facebook"><span>Grupo de Facebook</span></label>
+          <label><input type="radio" name="src" value="Otro"><span>Otro</span></label>
+        </div></div>
       <div class="fld"><label for="blocker">En qué situación te bloqueas más cuando hablas inglés?</label><textarea id="blocker" placeholder="Ej: en reuniones de trabajo, cuando me preguntan algo de la nada…"></textarea></div>
       <div class="fld" id="paidF"><span class="lbl" id="paidL">Cuánto transferiste?</span>
         <div class="chips" role="radiogroup" aria-labelledby="paidL">
@@ -353,7 +361,7 @@ $("form").addEventListener("submit",async ev=>{
     let file=null;
     if(picked&&!friendPays&&!mpPay){const s=await shrink(picked);if(s.blob.size>5.5e6){btn.disabled=false;btn.textContent="Enviar inscripción";return oops("El archivo es muy grande. Prueba con un pantallazo.",$("file"))}
       file={type:s.type,data:await b64(s.blob)};}
-    const r=await fetch(API,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({course:"sinnervios-2027-01",name,email,rut,addr,ig:$("ig").value.trim(),level:val("level"),blocker:$("blocker").value.trim(),paid,friend:duoOn()?$("friend").value.trim():"",friendPays,accepted:true,file,mpPay,hp:$("hp").value})});
+    const r=await fetch(API,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({course:"sinnervios-2027-01",name,email,rut,addr,ig:$("ig").value.trim(),level:val("level"),src:val("src"),blocker:$("blocker").value.trim(),paid,friend:duoOn()?$("friend").value.trim():"",friendPays,accepted:true,file,mpPay,hp:$("hp").value})});
     const j=await r.json().catch(()=>({}));
     if(!r.ok||!j.ok)throw new Error(j.error||r.status);
     try{sessionStorage.removeItem("sn-mp")}catch(e){}$("mpOk").style.display="none";$("form").style.display="none";const d=$("done");d.style.display="block";d.focus();d.scrollIntoView({block:"start",behavior:"smooth"});

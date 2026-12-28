@@ -1612,7 +1612,7 @@ async function courseSignup(env, req) {
   const s = (v, n) => String(v || "").replace(/\s+/g, " ").trim().slice(0, n);
   const d = { course: s(b.course, 40) || "sinnervios-2027-01", name: s(b.name, 120), email: normEmail(b.email).slice(0, 160), ig: s(b.ig, 60).replace(/^@+/, ""),
     rut: s(b.rut, 20), addr: s(b.addr, 200),   // for Noa's boleta de honorarios (Dec 20 2026); only in Noa's email + courseSignups
-    level: s(b.level, 30), blocker: String(b.blocker || "").trim().slice(0, 1500), paid: s(b.paid, 40), friend: s(b.friend, 120), friendPays: !!b.friendPays, accepted: !!b.accepted };
+    level: s(b.level, 30), src: s(b.src, 40), blocker: String(b.blocker || "").trim().slice(0, 1500), paid: s(b.paid, 40), friend: s(b.friend, 120), friendPays: !!b.friendPays, accepted: !!b.accepted };
   const mpPaid = b.mpPay ? await courseMpPaid(env, b.mpPay) : null;
   if (b.mpPay && !mpPaid) return json({ error: "mp" }, 400, req);
   if (mpPaid) { const L = { pre: "preventa", normal: "valor normal", duo: "dúo" }; d.paid = "$" + Number(mpPaid.amount).toLocaleString("es-CL") + " con tarjeta (Mercado Pago, " + (L[mpPaid.plan] || mpPaid.plan) + ")"; d.mpPay = mpPaid.id; d.friendPays = false; }
@@ -1628,7 +1628,7 @@ async function courseSignup(env, req) {
   let mailed = false;
   if (env.RESEND_API_KEY) {
     const nd = plain(await fs(env, "GET", `users/${TEACHER}`)) || {}, to = nd.email || "learnwithnoa@gmail.com";
-    const rows = [["Nombre", d.name], ["Email", d.email], ["RUT (boleta)", d.rut || "—"], ["Dirección (boleta)", d.addr || "—"], ["Instagram", d.ig ? "@" + d.ig : "—"], ["Nivel", d.level || "—"], ["Pagó", d.paid],
+    const rows = [["Nombre", d.name], ["Email", d.email], ["RUT (boleta)", d.rut || "—"], ["Dirección (boleta)", d.addr || "—"], ["Instagram", d.ig ? "@" + d.ig : "—"], ["Nivel", d.level || "—"], ["Cómo me conoció", d.src || "—"], ["Pagó", d.paid],
       ["Dúo", d.friend ? d.friend + (d.friendPays ? " (el comprobante lo sube la otra persona)" : "") : "—"], ["Se bloquea cuando…", d.blocker || "—"], ["Políticas", "aceptadas ✓"], ["Comprobante", mpPaid ? "pago Mercado Pago N° " + mpPaid.id + " (aprobado, ya revisado por Hibi)" : fileOk ? "adjunto" : "lo sube la otra persona"]];
     const html = `<div style="font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.5;color:#1A1A1A;max-width:560px"><p style="font-size:18px"><b>🎟️ Nueva inscripción · Sin Nervios</b></p><table style="border-collapse:collapse;width:100%">${rows.map(([k, v]) => `<tr><td style="padding:6px 10px 6px 0;color:#55524A;vertical-align:top;white-space:nowrap">${escH(k)}</td><td style="padding:6px 0;border-bottom:1px solid #E8E6DF">${escH(v).replace(/\n/g, "<br>")}</td></tr>`).join("")}</table><p style="color:#55524A;font-size:13px">Responder a este correo le escribe a ${escH(d.name)}. Siguiente paso: revisar la transferencia y darle acceso en Hibi.</p></div>`;
     const text = "Nueva inscripción · Sin Nervios\n\n" + rows.map(([k, v]) => k + ": " + v).join("\n");
