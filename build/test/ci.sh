@@ -28,6 +28,8 @@ echo "== club list shows trials"; node build/test/clubtrial_t.js || fail=1
 echo "== Sin Nervios label on Hibi members"; node build/test/snlabel_t.js || fail=1
 echo "== Student news on Hibi members"; TZ=America/Santiago node build/test/news_t.js || fail=1
 echo "== Minutes watched on class recordings"; TZ=America/Santiago node build/test/recmin_t.js || fail=1
+echo "== Zoom recordings in the Library + doodles switch"; TZ=America/Santiago node build/test/zoomrec_t.js || fail=1
+echo "== Pull down to refresh"; TZ=America/Santiago node build/test/pull_t.js || fail=1
 echo "== Clock changes"; python3 build/test/tz_t.py || fail=1
 if [ $fail = 0 ]; then echo "ALL GOOD"; else echo "SOMETHING FAILED"; fi
 exit $fail

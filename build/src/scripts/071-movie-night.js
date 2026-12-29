@@ -67,7 +67,11 @@
   const DDR={globe:[.505,1],torus:[.525,.783],contours:[.547,.993],scribble:[.524,.871],orbit:[.611,1],wavegrid:[.689,.955],spiky:[.503,.971],star:[.499,.99]};
   /* Dec 21 2026 (Noa: "less is more, more natural, not in a grid"): one big doodle plus one or two small ones, floating at
      different sizes and angles. The picks and spots change every day (same for everyone that day), never on every render. */
+  /* Settings → Look & feel → "Pencil doodles" (Noa, Dec 29 2026): off = none anywhere. Saved to the account (ncs-doodles) */
+  const ddNo=()=>{ try{ return /off/.test(localStorage.getItem("ncs-doodles")||""); }catch(e){ return false; } };
+  window.__csDoodles=on=>{ if(on!=null) localStorage.setItem("ncs-doodles",JSON.stringify(on?"on":"off")); bkey=""; bdirty=true; doodles(); return !ddNo(); };
   function doodles(){
+    if(ddNo()){ document.querySelectorAll("main>.dd-blank").forEach(x=>x.remove()); bkey=""; document.querySelectorAll("[data-ddfill]").forEach(d=>{ if(d.childElementCount) d.innerHTML=""; d.dataset.k=""; }); return; }
     document.querySelectorAll(".ev-pair").forEach(p=>{ if(!p.querySelector(":scope>.ev-doodles")){ const d=document.createElement("div"); d.className="ev-doodles"; d.dataset.ddfill=p.id; d.setAttribute("aria-hidden","true"); p.append(d); } });
     tail(); log(); blanks();   /* the corner right of each title used to have its own rule (head()); blanks() finds it now */
     /* Dec 21 2026 (Noa): doodles go in ANY empty space: a container with data-ddfill="<name>" gets filled (Today.log on Home, the Movie Night gap…) */
@@ -124,7 +128,7 @@
      and the page is measured again. A box that still sits on blank paper keeps its doodles, it isn't redrawn. */
   const bfollow=m=>{ const mt=m.getBoundingClientRect().top; m.querySelectorAll(":scope>.dd-blank").forEach(t=>{ if(!t.__a||!t.__a.isConnected) return; const q=t.__a.getBoundingClientRect(); if(!q.height) return;
     const b=q.bottom-mt, d=b-t.__ab; if(Math.abs(d)>.5){ t.__ab=b; t.style.top=(parseFloat(t.style.top)+d)+"px"; } }); };
-  const bresize=()=>{ const m=document.querySelector("main"); if(!m) return; bdirty=true; if(bcost<14) return doodles(); bfollow(m); tail(); log(); clearTimeout(braf); braf=setTimeout(doodles,120); };
+  const bresize=()=>{ const m=document.querySelector("main"); if(!m||ddNo()) return; bdirty=true; if(bcost<14) return doodles(); bfollow(m); tail(); log(); clearTimeout(braf); braf=setTimeout(doodles,120); };
   function blanks(){ const m=document.querySelector("main"); if(!m) return; const mine=()=>[...m.querySelectorAll(":scope>.dd-blank")];
     const off=()=>{ mine().forEach(x=>x.remove()); bkey=""; };
     if(innerWidth<900||!matchMedia("(hover:hover)").matches||document.documentElement.classList.contains("cs-simple")) return off();

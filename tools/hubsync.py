@@ -1271,11 +1271,15 @@ def main():
             lst = []
         print(json.dumps(lst, ensure_ascii=False)); return
     if cmd == "club-add-rec":
-        # add a YouTube recording to the club Library: club-add-rec '{"url":"https://youtu.be/…","date":"2026-11-11","wd":3,"topic":"…","summary":"…"}'
+        # add a recording to the club Library: club-add-rec '{"url":"https://us06web.zoom.us/rec/share/…","until":"<auto_delete_date>","date":"2026-11-11","wd":3,"topic":"…","summary":"…"}'
         d = json.loads(a[1]) if not a[1].startswith("@") else json.load(open(a[1][1:], encoding="utf-8"))
         url = _url(d.get("url"))
-        if not url or not re.search(r"youtu\.?be", url):
-            raise SystemExit("need a YouTube url")
+        zoom = bool(url and re.match(r"https://([\w-]+\.)*zoom\.us/rec/share/", url))
+        if not url or not (zoom or re.search(r"youtu\.?be", url)):
+            raise SystemExit("need a Zoom share link (zoom.us/rec/share/…) or a YouTube url")
+        if zoom:
+            # Noa, Dec 29 2026: no more YouTube uploads. Zoom deletes its videos after a week: "until" = Zoom's auto_delete_date, shown on the card; the video leaves Hibi after it
+            datetime.date.fromisoformat(str(d.get("until") or "")[:10])
         datetime.date.fromisoformat(str(d.get("date"))[:10])
         r = http("GET", f"{BASE}/clubStats/_recordings", token=tok) or {}
         try:
@@ -1283,9 +1287,9 @@ def main():
         except ValueError:
             lst = []
         vid = re.search(r"(?:v=|youtu\.be/|embed/|shorts/|live/)([\w-]{11})", url)
-        if any(vid and vid.group(1) in (x.get("url") or "") for x in lst):
+        if any((vid and vid.group(1) in (x.get("url") or "")) or x.get("url") == url or (zoom and x.get("date") == str(d["date"])[:10] and str(x.get("wd")) == str(d.get("wd"))) for x in lst):
             print(json.dumps({"skip": "already in the Library"})); return
-        rec = {"id": "".join(random.choice(string.ascii_lowercase + string.digits) for _ in range(10)), "url": url, "date": str(d["date"])[:10],
+        rec = {"id": "".join(random.choice(string.ascii_lowercase + string.digits) for _ in range(10)), "url": url, **({"until": str(d["until"])[:10]} if zoom else {}), "date": str(d["date"])[:10],
                "wd": int(d["wd"]) if d.get("wd") is not None else None, "topic": _txt(d.get("topic"), 120), "summary": _summ(d.get("summary")),
                "at": int(datetime.datetime.now().timestamp() * 1000)}
         if d.get("name"):
@@ -1427,6 +1431,7 @@ def main():
         for x in hit:
             if "summary" in d: x["summary"] = _summ(d["summary"])
             if "topic" in d: x["topic"] = _txt(d["topic"], 120)
+            if d.get("until"): x["until"] = datetime.date.fromisoformat(str(d["until"])[:10]).isoformat()   # Zoom's deletion date changed
             if d.get("diff"): x["diff"] = max(1, min(10, int(d["diff"]))); x["diffWhy"] = _txt(d.get("diffWhy"), 160)
             if "vocab" in d:  # "Words from this class" from the chat/transcript/recording (no live board needed); [] removes them
                 x["vocab"] = [{k: _txt(v.get(k), n) for k, n in (("w", 120), ("pos", 30), ("tr", 200), ("ex", 300)) if v.get(k)} for v in (d.get("vocab") or []) if isinstance(v, dict) and _txt(v.get("w"), 120)][:25]

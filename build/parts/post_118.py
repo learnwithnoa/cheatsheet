@@ -1149,3 +1149,17 @@ if 'id:"2026-1225-pod"' not in s:
   ], quiet:1},
 ''')
     open(p,"w",encoding="utf-8").write(s)
+
+# Dec 29 2026 (Noa): Zoom recordings in the Library, doodles switch, pull down to refresh
+s=open(p,encoding="utf-8").read()
+if 'id:"2026-1229-zoomrec"' not in s:
+    assert s.count(a)==1
+    s=s.replace(a,a+'''  {id:"2026-1229-zoomrec", date:"December 29, 2026", title:"Class recordings", aud:"club", items:[
+    ["🎬","New recordings stay for a week","New class recordings now come straight from Zoom and play right in <b>Club → Library</b>. Each one shows the last day you can watch it. After that only the video goes: the summary, the words and the live board stay. Older recordings aren't changing.","club"]
+  ], quiet:1},
+  {id:"2026-1229-pull", date:"December 29, 2026", title:"Pull to refresh and a doodles switch", items:[
+    ["🔄","Pull down to refresh","On your phone, at the top of any page, pull down with your finger and let go: Hibi refreshes."],
+    ["✏️","Turn off the pencil doodles","Not a fan of the little drawings? Switch them off in <b>Settings → Look & feel → Pencil doodles</b>."]
+  ], quiet:1},
+''')
+    open(p,"w",encoding="utf-8").write(s)
