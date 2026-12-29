@@ -147,9 +147,10 @@ const MERGERS = {
   /* podcast listening stats (Dec 10 2026): per episode, the bigger count wins, except the first time heard (the earlier one) */
   "ncs-podlog": (L, C) => { if (!isObj(L) || !isObj(C)) return L; const o = deepMax(L, C); for (const id of Object.keys(o)) { const a = L[id], b = C[id]; if (isObj(a) && isObj(b) && a.first && b.first) o[id].first = Math.min(a.first, b.first); } return o; }
 };
+MERGERS["ncs-reclog"] = MERGERS["ncs-podlog"];   /* minutes watched on the club recordings (Dec 29 2026): same rules */
 const MERGED = new Set(Object.keys(MERGERS));
 /* practice progress: before saving, also add what another device saved meanwhile (one extra read per save, so only these) */
-const PUSH_MERGE = new Set(["ncs-lesson-prog", "ncs-mods", "ncs-fc", "ncs-fcsr", "ncs-usage", "ncs-mst", "ncs-wk", "ncs-podlog"]);
+const PUSH_MERGE = new Set(["ncs-lesson-prog", "ncs-mods", "ncs-fc", "ncs-fcsr", "ncs-usage", "ncs-mst", "ncs-wk", "ncs-podlog", "ncs-reclog"]);
 /* this device changed k since the last sync: keep its changes, and add what another device saved */
 function mergeDirty(k, l, c) {
   if (l == null || c == null || l === c) return l;
@@ -198,7 +199,7 @@ async function pushKey(k) {
 /* the page keeps lists in memory: after a merge brought in something from another device, reload it (not while typing) */
 let reloadWanted = false;
 /* counters, "seen" markers and progress the page re-reads anyway: never worth reloading the page for (usage minutes went back and forth between devices and reloaded the page every few seconds) */
-const QUIET = new Set(["ncs-rdt", "ncs-podlog", "ncs-natsr", "ncs-wnlast","ncs-lesson-prog", "ncs-usage", "ncs-ptime", "ncs-tnotif-read", "ncs-seen-version", "ncs-mst", "ncs-fc", "ncs-fcsr", "ncs-irr", "ncs-irrset", "ncs-wk", "ncs-buddy",
+const QUIET = new Set(["ncs-rdt", "ncs-podlog", "ncs-reclog","ncs-natsr", "ncs-wnlast","ncs-lesson-prog", "ncs-usage", "ncs-ptime", "ncs-tnotif-read", "ncs-seen-version", "ncs-mst", "ncs-fc", "ncs-fcsr", "ncs-irr", "ncs-irrset", "ncs-wk", "ncs-buddy",
   /* small settings and markers (music volume, last copied, dismissed tips, filters…): never worth a reload either */
   "ncs-music-vol", "ncs-music-mode", "ncs-music-bal", "ncs-lastcopy", "ncs-hidden-tips", "ncs-nudge-snooze", "ncs-tnotif-seen", "ncs-tnotif-dis",
   "ncs-ttlove", "ncs-ttlove-log", "ncs-recap-bg", "ncs-welcomed", "ncs-joined", "ncs-modrec", "ncs-fcpick", "ncs-photo", "ncs-kudos", "ncs-feedback",

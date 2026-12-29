@@ -97,6 +97,10 @@ Noa (he/him, spelled "Noa") is an English coach in Chile. He isn't a developer: 
   014 writes each member's own `ncs-podlog` {episodeId:{first,last,plays,sec real seconds played,pct furthest,dur,done,notes,words,skips,speed,opens,home,stars,fb}}
   (never Noa, View as, guest or preview; merged across devices in cloud.js MERGERS). Shown in Hibi members → 📊 Usage → "🎧 Who listens to the podcast" (renderPod in members.html),
   plus ⭐ ratings from clubVotes pr_<id> (those go back to the first episode). Counting started Dec 10 2026.
+- Class recording minutes (Noa, Dec 29 2026: to see if uploading recordings is worth his time; members are NOT told, not in What's new):
+  014 recTrack() listens to the YouTube player and writes each member's own `ncs-reclog` {yt_<id>:{first,last,plays,sec real seconds,pct furthest,dur,done,out = opened outside Hibi}} (never Noa, View as, guest or preview; jumps forward aren't counted; merged in cloud.js like the podcast log).
+  Shown in Hibi members → 📊 Usage → "🎬 Who watches the class recordings" (renderRecW in members.html). "Watched" = 1 minute or more. A Zoom link can only show that it was opened, not minutes. Counting started Dec 29 2026. Test: `node build/test/recmin_t.js` (in ci.sh).
+  Since Dec 29 2026 he records Mondays and Wednesdays to the Zoom cloud too (transcript, chat, summary; main room only; Zoom deletes them after about 14 days).
 - Usage + click stats (Noa, Dec 19 2026: to decide what to keep, move or remove; members are NOT told, not in What's new): each member's `ncs-usage` {day:{key:count}} (build/parts/usage.js; last 35 days; Noa / View as / guest don't count).
   Keys: p:<page> (since Nov 6), activities (word, flash, gram, ai…), and since Dec 19 2026 clicks: c:* (stuck, ticket-home, ticket-club, world, word-day, movie, santa…; the CLICKS list in usage.js), b:* buddy buttons, pr:* Practice tiles, m:<module> rounds, club:<tab>.
   Shown in Hibi members → 📊 Usage ("👆 What members click", USE_C labels in members.html). When Noa asks about stats in chat: `hubsync.py usage-stats [days]`. New things worth tracking: add a rule to CLICKS + a label to USE_C.

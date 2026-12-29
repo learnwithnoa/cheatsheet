@@ -389,8 +389,8 @@
     const wt=e.target.closest("[data-wtoggle]"); if(wt){ const id=wt.dataset.wtoggle, on=!watched().includes(id); setWatched(id,on); RFOCUS=id; render(); return; }
     const yt=e.target.closest("[data-yt]"); if(yt){ const id=yt.dataset.yt; if(!watched().includes(yt.dataset.watched)) setWatched(yt.dataset.watched,true); const box=document.createElement("div"); box.className="cl-ytf";
       box.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&playsinline=1&enablejsapi=1&rel=0&modestbranding=1&cc_load_policy=1&origin=${encodeURIComponent(location.origin)}" title="Class recording" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
-      yt.replaceWith(box); ytStart(box.querySelector("iframe")); return; }
-    const wa=e.target.closest("[data-watched]"); if(wa){ if(!watched().includes(wa.dataset.watched)){ setWatched(wa.dataset.watched,true); const id=wa.dataset.watched; setTimeout(()=>{ RFOCUS=id; render(); },300); } return; }
+      yt.replaceWith(box); recTrack(box.querySelector("iframe"),yt.dataset.watched); ytStart(box.querySelector("iframe")); return; }
+    const wa=e.target.closest("[data-watched]"); if(wa){ rlUp(wa.dataset.watched,r=>{ r.out=(r.out|0)+1; },true); if(!watched().includes(wa.dataset.watched)){ setWatched(wa.dataset.watched,true); const id=wa.dataset.watched; setTimeout(()=>{ RFOCUS=id; render(); },300); } return; }
     if(e.target.closest("[data-welcx]")){ try{ localStorage.setItem(WELC,"1"); }catch(er){} render(); return; }
     if(e.target.closest("[data-intro]")){ try{ localStorage.setItem(WELC,"1"); }catch(er){} window.__clubIntro=true; tab="wall"; render(); return; }
     const wAll=e.target.closest("[data-clwall]"); if(wAll){ let arr=[]; try{ arr=JSON.parse(wAll.dataset.clwall); }catch(er){} let n=0; arr.forEach(x=>{ try{ const had=!!(window.csHasWord&&window.csHasWord(x.w)); if(typeof window.csAddWord==="function"&&window.csAddWord(x.w,x.tr||"",x.ex||"")&&!had) n++; }catch(er){} }); wAll.closest(".cl-podn,.cl-recap,details")?.querySelectorAll("[data-clw]").forEach(b=>{ b.disabled=true; b.textContent=L("✓ Saved","✓ Guardada"); }); markSavedSoon(); wAll.disabled=true; wAll.textContent=n?L(`✓ ${n} added`,`✓ ${n} agregadas`):L("✓ Already in your words","✓ Ya están en tus palabras"); return; }
@@ -452,6 +452,22 @@
   },true);
   /* Drive's own player took over (no stats possible inside it): at least note that they reached it */
   window.__plFallback=pp=>{ const id=plId(pp); if(id) plUp(id,r=>{ r.fb=true; }); };
+  /* 🎬 minutes watched on the class recordings, only for Noa (Dec 29 2026, to decide if they're worth the work): same idea as the podcast, in the member's own ncs-reclog
+     {recordingId:{first,last,plays,sec real seconds played,pct furthest,dur,done,out opened outside Hibi (time unknown)}}. YouTube's player reports the time itself.
+     Shown in Hibi members → 📊 Usage → 🎬. Never counts Noa, View as, guest or preview; podcasts keep their own log. */
+  const RLK="ncs-reclog"; let rlBuf=null, rlT=0;
+  function rlFlush(){ clearTimeout(rlT); rlT=0; if(!rlBuf) return; const o=rlBuf; rlBuf=null; try{ localStorage.setItem(RLK,JSON.stringify(o)); }catch(e){} }
+  function rlUp(id,f,now){ if(!id||/^pod_/.test(id)||!plOn()) return; let o=rlBuf; if(!o){ try{ o=JSON.parse(localStorage.getItem(RLK)||"{}")||{}; }catch(e){ o={}; } } const r=o[id]||(o[id]={}), t=Date.now(); f(r); r.last=t; if(!r.first) r.first=t; rlBuf=o; if(now) rlFlush(); else if(!rlT) rlT=setTimeout(rlFlush,15000); }
+  addEventListener("pagehide",rlFlush); document.addEventListener("visibilitychange",()=>{ if(document.hidden) rlFlush(); });
+  function recTrack(f,id){ if(!f||!id||/^pod_/.test(id)) return; let last=null, st=-1, dur=0, rate=1, started=false;
+    const on=e=>{ if(!f.isConnected){ removeEventListener("message",on); rlFlush(); return; } if(e.source!==f.contentWindow) return; let d=null; try{ d=JSON.parse(e.data); }catch(er){ return; }
+      const i=d&&d.info; if(!i||typeof i!=="object") return;
+      if(+i.duration>0) dur=+i.duration; if(+i.playbackRate>0) rate=+i.playbackRate;
+      if(typeof i.playerState==="number"&&i.playerState!==st){ st=i.playerState; if(st===1&&!started){ started=true; rlUp(id,r=>{ if(Date.now()-(+r.lp||0)>30*60e3) r.plays=(r.plays|0)+1; r.lp=Date.now(); if(dur) r.dur=Math.round(dur); },true); } if(st===0&&started) rlUp(id,r=>{ r.done=true; r.pct=100; },true); if(st===2) rlFlush(); }
+      if(typeof i.currentTime!=="number") return; const c=i.currentTime, g=last==null?0:c-last; last=c;
+      if(st!==1||!(g>0&&g<3*Math.max(1,rate))) return;   /* real watching only: a jump forward isn't counted */
+      rlUp(id,r=>{ r.sec=Math.round(((+r.sec||0)+g/rate)*10)/10; if(dur){ r.dur=Math.round(dur); const pc=Math.min(100,Math.round(c/dur*100)); if(pc>(r.pct|0)) r.pct=pc; if(pc>=95) r.done=true; } }); };
+    addEventListener("message",on); }
   /* keep "Live now" fresh, but never while someone is typing a comment */
   setInterval(()=>{ if(feed()&&!document.hidden){ const v=document.getElementById("v-club"), typing=[...box.querySelectorAll("textarea")].some(x=>x.value.trim())||box.contains(document.activeElement)&&document.activeElement.tagName==="TEXTAREA"; if(v&&!v.hidden&&tab==="week"&&!typing&&!podOn()) render(); else home(); } },60000);
   /* a recording starts playing with the first tap (Noa, Dec 1 2026): ask the player to play; if the phone blocks sound-on autoplay, start it muted (YouTube shows its own "tap to unmute") */
