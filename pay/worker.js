@@ -360,7 +360,7 @@ async function saveBill(env, uid, b) {
   const all = await getBill(env, uid);
   await setJ(env, uid, "membership", {
     status: all.status || "none", kind: all.kind || null, amount: all.amount || null, currency: all.currency || "CLP",
-    paidThrough: all.paidThrough || null, graceUntil: all.graceUntil || null, card: all.card || null, provider: all.provider || null,
+    paidThrough: all.paidThrough || null, graceUntil: all.graceUntil || null, card: all.card || null, provider: all.provider || null, months: all.months || null, thenClp: all.thenClp || null,
     trialUntil: all.trialUntil || null, trialUsed: !!all.trialUsed, trialLen: all.trialLen || null, updated: new Date().toISOString(),
   });
   try { await payEvent(env, uid, prev, all); } catch (e) { console.log("pay event", e.message); }   // never let a notice break billing
@@ -370,16 +370,17 @@ async function saveBill(env, uid, b) {
 const PAYING = ["active", "grace", "canceling"];
 async function payEvent(env, uid, prev, all) {
   const was = prev.status || "none", now = all.status || "none";
-  if (was === now || uid === TEACHER) return;
-  let kind = null;
-  if (now === "active" && was === "grace") kind = "back";                                  // a failed payment went through after all
+  const fromPass = prev.provider === "pass" && all.provider !== "pass" && now === "active";   // after a one-time pass they set up the monthly payment
+  if ((was === now && !fromPass) || uid === TEACHER) return;
+  let kind = fromPass ? "start" : null;
+  if (kind) {} else if (now === "active" && was === "grace") kind = "back";                                  // a failed payment went through after all
   else if (now === "active" && !PAYING.includes(was)) kind = "start";                     // first payment set up (also after a trial or a cancellation)
   else if (now === "grace") kind = "failed";
   else if ((now === "canceling" || now === "cancelled") && PAYING.includes(was)) kind = "cancel";
   if (!kind) return;
   const u = plain(await fs(env, "GET", `users/${uid}`)) || {};
   const ev = { uid, name: u.name || all.name || "", email: normEmail(u.email || all.email || ""), kind, amount: all.amount || null, currency: all.currency || "CLP",
-    provider: all.provider || null, per: all.kind === "y" ? "year" : "month", until: now === "canceling" ? (all.paidThrough || null) : now === "grace" ? (all.graceUntil || null) : null, at: Date.now() };
+    provider: all.provider || null, per: all.kind === "y" ? "year" : all.kind === "pass" ? `${all.months || 2} months` : "month", until: now === "canceling" ? (all.paidThrough || null) : now === "grace" ? (all.graceUntil || null) : null, at: Date.now() };
   const cur = (await getJ(env, TEACHER, "t-pays")) || [];
   await setJ(env, TEACHER, "t-pays", [ev].concat(cur).slice(0, 100));
 }
@@ -430,6 +431,8 @@ const skoolEnd = (m) => (m && /^\d{4}-\d{2}-\d{2}$/.test(m.end || "") ? m.end : 
 // everyone switches by their end date: no grace days (the payment-failure grace below is separate)
 const moveGrace = () => 0;
 async function firstCharge(env, me) {
+  const b = me.uid ? await getBill(env, me.uid) : {};   // a one-time pass that's still running: the monthly payment starts when it ends
+  if (b.provider === "pass" && b.status === "active" && b.paidThrough > today()) return b.paidThrough;
   const r = skoolEnd(await rosterFor(env, me)); if (!r) return null;
   return r >= addDays(today(), 1) && r <= addDays(today(), 70) ? r : null;   // later than that, or already passed: charged today
 }
@@ -725,6 +728,8 @@ async function myPrice(env, req) {
   if (p && p.usd && !p.clp) o.usdOnly = true;
   if (m && m.per === "year" && !o.start && !o.ended) o.annual = true;   // within 70 days of the end of their Skool year they get the normal switch card
   if (m && !(Number(m.price) > 0) && !p) o.free = true;
+  const ps = passFor(await getJ(env, TEACHER, "t-hubmeta"), me.email);
+  if (ps && !((await passState(env))[ps.key] || {}).pay) o.pass = { clp: ps.clp, months: ps.months, then: ps.then || STD_MONTH, url: new URL(req.url).origin + "/api/club-pass?k=" + ps.key };
   if (m && m.gift) o.gift = true;   // Dec 16 2026: a free period that ends (not Skool): the Club page says "Subscribe", not "Switch"
   return json(o, 200, req);
 }
@@ -925,6 +930,74 @@ async function mpNightly(env, uid, b) {
   await saveBill(env, uid, { status, graceUntil, paidThrough });
   if (status === "ended" && b.status !== "ended") { await removeClub(env, uid); if (sub.status !== "cancelled") await mp(env, "PUT", `/preapproval/${b.mpId}`, { status: "cancelled" }).catch(() => {}); }
   return status;
+}
+
+// ---------- one-time club passes (Noa, Dec 29 2026: Jabi's summer promo, $50.000 once for the first 2 months) ----------
+// t-hubmeta.clubPass = {"<email>": {clp, months, then, key}}: a private Mercado Pago link just for that person, /api/club-pass?k=<key>.
+// The amount and the person are decided HERE, never by the page. Paid = club until (end of their free trial, or today) + months; nothing renews by itself.
+// billingConfig/clubpass remembers {key: {url, at, pay, paidOn, uid}}. Provider "pass", kind "pass" in billing/{uid}.
+const passList = (meta) => Object.entries((meta && meta.clubPass) || {}).map(([e, p]) => ({ ...p, email: normEmail(e) })).filter((p) => /^[\w-]{16,}$/.test(p.key || "") && Number(p.clp) > 0 && Number(p.months) > 0);
+const passFor = (meta, email) => passList(meta).find((p) => p.email === normEmail(email)) || null;
+async function passState(env) { try { return JSON.parse((plain(await fs(env, "GET", "billingConfig/clubpass")) || {}).list || "{}"); } catch (e) { return {}; } }
+async function passSave(env, key, o) { const st = await passState(env); st[key] = { ...st[key], ...o }; await patch(env, "billingConfig/clubpass", { list: JSON.stringify(st) }); }
+async function passGo(env, url) {   // the link itself: opens their Mercado Pago payment
+  const p = passList(await getJ(env, TEACHER, "t-hubmeta")).find((x) => x.key === url.searchParams.get("k"));
+  if (!p) return Response.redirect(SITE, 302);
+  const st = (await passState(env))[p.key] || {};
+  if (st.pay) return Response.redirect(SITE + "#club", 302);   // already paid: never twice
+  if (st.url && Date.now() - (st.at || 0) < 20 * 864e5) return Response.redirect(st.url, 302);
+  const back = url.origin + "/api/club-pass-return?k=" + p.key;
+  const pref = await mp(env, "POST", "/checkout/preferences", { items: [{ id: "club-pass", title: `Noa's English Club · ${p.months} meses`, quantity: 1, unit_price: Number(p.clp), currency_id: "CLP" }],
+    external_reference: "clubpass|" + p.key, statement_descriptor: "NOAS CLUB", auto_return: "approved", back_urls: { success: back, pending: back, failure: back } });
+  await passSave(env, p.key, { url: pref.init_point, at: Date.now() });
+  return Response.redirect(pref.init_point, 302);
+}
+// turns an approved payment into the paid months. Returns "done", "waiting" (they haven't signed in to Hibi yet) or null (not a valid payment for this pass)
+async function passFinalize(env, p, pay) {
+  if (!pay || pay.status !== "approved" || pay.external_reference !== "clubpass|" + p.key || pay.currency_id !== "CLP" || Number(pay.transaction_amount) < Number(p.clp)) return null;
+  const paidOn = String(pay.date_approved || pay.date_created || today()).slice(0, 10), id = String(pay.id);
+  const q = await fs(env, "POST", FS + ":runQuery", { structuredQuery: { from: [{ collectionId: "users" }], where: { fieldFilter: { field: { fieldPath: "email" }, op: "EQUAL", value: { stringValue: p.email } } }, limit: 1 } });
+  const doc = ((q || []).find((x) => x.document) || {}).document;
+  if (!doc) { await passSave(env, p.key, { pay: id, paidOn }); return "waiting"; }
+  const uid = doc.name.split("/").pop(), b = await getBill(env, uid);
+  if (b.passId === id) { await passSave(env, p.key, { pay: id, paidOn, uid }); return "done"; }
+  const man = (((await getJ(env, TEACHER, "t-hubmeta")) || {}).manualTrials || []).filter((t) => t && normEmail(t.email) === p.email).map((t) => t.until || "").sort().pop() || "";
+  const free = b.status === "trial" ? b.trialUntil || man : b.status && b.status !== "none" ? "" : man;   // the free days they still have come first
+  const from = free > paidOn ? free : paidOn, name = (plain(doc) || {}).name || b.name || "";
+  await saveBill(env, uid, { provider: "pass", passId: id, kind: "pass", months: Number(p.months), thenClp: Number(p.then) || STD_MONTH, amount: Number(p.clp), currency: "CLP", card: null, status: "active",
+    paidThrough: addMonths(from, Number(p.months)), graceUntil: null, since: b.since || paidOn, trialUsed: true, email: p.email, name });
+  await grantClub(env, uid, name);
+  await passSave(env, p.key, { pay: id, paidOn, uid });
+  await trialLog(env, uid, { name, email: p.email, status: "joined", joined: Date.now() }).catch(() => {});
+  await trackerRow(env, { email: p.email, status: "joined" });
+  return "done";
+}
+async function passReturn(env, url) {
+  const p = passList(await getJ(env, TEACHER, "t-hubmeta")).find((x) => x.key === url.searchParams.get("k")), id = url.searchParams.get("payment_id") || url.searchParams.get("collection_id") || "";
+  if (!p || !/^\d{5,20}$/.test(id)) return Response.redirect(SITE + "?membership=fail#club", 303);
+  const pay = await mp(env, "GET", "/v1/payments/" + id), r = await passFinalize(env, p, pay);
+  return Response.redirect(SITE + "?membership=" + (r ? "ok" : ["pending", "in_process", "authorized"].includes(pay.status) ? "wait" : "fail") + "#club", 303);
+}
+// hourly: someone paid but never came back to Hibi, or paid before signing in for the first time
+async function passSweep(env) {
+  const st = await passState(env), out = [];
+  for (const p of passList(await getJ(env, TEACHER, "t-hubmeta"))) {
+    const s = st[p.key]; if (!s || s.uid) continue;   // nobody opened the link yet, or already done
+    const r = s.pay ? [await mp(env, "GET", "/v1/payments/" + s.pay)] : ((await mp(env, "GET", "/v1/payments/search?sort=date_created&criteria=desc&external_reference=" + encodeURIComponent("clubpass|" + p.key))) || {}).results || [];
+    out.push((await passFinalize(env, p, r.find((x) => x.status === "approved"))) || "not paid yet");
+  }
+  return out;
+}
+async function passNightly(env, uid, b) {
+  if (b.status !== "active") return null;
+  const pay = await mp(env, "GET", "/v1/payments/" + b.passId).catch(() => null);
+  if ((pay && ["refunded", "charged_back", "cancelled"].includes(pay.status)) || today() > b.paidThrough) { await saveBill(env, uid, { status: "ended" }); await removeClub(env, uid); return "ended"; }
+  if (!b.passNudge && addDays(today(), 3) >= b.paidThrough) {   // only Noa gets this one
+    const to = await noaMail(env), t = `${b.name || "A member"}'s ${b.months} prepaid months in the club end on ${longDate(b.paidThrough)}. To stay, they tap "Keep going" on their Club page ($${Number(b.thenClp).toLocaleString("es-CL")} a month). If they don't, their club access ends the next morning.`;
+    if (to) await sendMail(env, to, `Club: ${b.name || "someone"}'s prepaid months end soon`, `<p>${escH(t)}</p>`, t);
+    await patch(env, `billing/${uid}`, { passNudge: today() });
+  }
+  return "active";
 }
 
 // ---------- routes ----------
@@ -1221,7 +1294,7 @@ async function cancel(env, req) {
 // runs out of Cloudflare's per-run request budget (before, one big 6:00 run checked everyone and quietly stopped partway). Each member is
 // checked once a day (billingConfig/paycheck remembers who's done today); when everyone is done, the Skool-move check runs once that day.
 const PAY_BATCH = 3;
-const needsCheck = (b) => !!(b && (b.mpId || b.ppSubId || b.subscriptionId || b.mpPending || b.ppPending));
+const needsCheck = (b) => !!(b && (b.mpId || b.ppSubId || b.subscriptionId || b.mpPending || b.ppPending || (b.provider === "pass" && b.status === "active")));
 async function payCheckBatch(env) {
   const now = chileNow(); if (now.hour < 6) return { waiting: "before 6:00" };
   const st = plain(await fs(env, "GET", "billingConfig/paycheck")) || {};
@@ -1250,6 +1323,7 @@ async function nightly(env, docs) {
         if (b.status !== "none") { await saveBill(env, uid, { status: "none", subscriptionId: null, card: null, paidThrough: null }); out.push({ uid, status: "test cleared" }); }
         continue;
       }
+      if (b.provider === "pass" && b.passId) { const st = await passNightly(env, uid, b); if (st) out.push({ uid, status: st }); continue; }
       if (b.provider === "mp" && b.mpId) { const st = await mpNightly(env, uid, b); if (st) out.push({ uid, status: st }); continue; }
       if (b.provider === "paypal" && b.ppSubId) { const st = await ppNightly(env, uid, b); if (st) out.push({ uid, status: st }); continue; }
       if (!b.subscriptionId || !sameEnv(env, b)) continue;
@@ -1740,6 +1814,9 @@ export default {
         case "/api/course-mp": return await courseMp(env, req);   // Sin Nervios: pay by card with Mercado Pago
         case "/api/course-mp-check": { try { const p = await courseMpPref(env, "normal", ""); return json({ ok: !!p.init_point, host: p.init_point ? new URL(p.init_point).host : "" }, 200, req); } catch (e) { return json({ ok: false, error: e.message }, 200, req); } }   // deploy check: can we make a payment link?
         case "/api/policies": return await policiesAccept(env, req);   // coaching policies + boleta details (hibi.cl/politicas/)
+        case "/api/club-pass": return await passGo(env, url);   // a one-time club payment made for one person
+        case "/api/club-pass-return": return await passReturn(env, url);
+        case "/api/pass-sweep": return json(await once(env, "passsweep", 60) || await passSweep(env), 200, req);   // statuses only, no names
         case "/api/my-price": return await myPrice(env, req);
         case "/api/reviews": return await publicReviews(env, req);
         case "/api/course-seats": return await courseSeats(env, req);
@@ -1789,5 +1866,5 @@ export default {
     if (event.cron === "*/5 * * * *") { ctx.waitUntil(noaDmMail(env).catch((e) => logErr(env, "email Noa his messages", e.message)).then(() => trialWaitRun(env)).catch((e) => logErr(env, "trials waiting for sign-in", e.message))); return; }   // private messages to Noa, emailed to him
     if (event.cron === "37 * * * *") { ctx.waitUntil(payCheckBatch(env).catch((e) => logErr(env, "payment check", e.message))); return; }   // the daily payment check, a few members per hour
     if (event.cron === "7 * * * *") { ctx.waitUntil(endTrials(env).catch((e) => logErr(env, "end trials", e.message)).then(() => promoRun(env)).catch((e) => logErr(env, "promo price", e.message)).then(() => specialsRun(env)).catch((e) => logErr(env, "special classes", e.message)).then(() => markFormer(env)).catch((e) => logErr(env, "former members", e.message)).then(() => santaRun(env)).catch((e) => logErr(env, "secret santa", e.message)).then(() => parkRoles(env)).catch((e) => logErr(env, "park list", e.message))); return; }   // its own run = its own request budget
-    ctx.waitUntil(Promise.all([manualTrials(env).catch((e) => console.log("manual trials", e.message)).then(() => accessMail(env)).catch((e) => console.log("access mail", e.message)).then(() => event.cron === "0 9 * * *" ? null : unreadMail(env).catch((e) => console.log("unread mail", e.message)).then(() => pendingSweep(env)).catch((e) => console.log("pending sweep", e.message)).then(() => skoolMoveNotify(env)).catch((e) => console.log("move notify", e.message)).then(() => calSync(env)).catch((e) => console.log("calendar", e.message))), ytFeed(env)])); },
+    ctx.waitUntil(Promise.all([manualTrials(env).catch((e) => console.log("manual trials", e.message)).then(() => accessMail(env)).catch((e) => console.log("access mail", e.message)).then(() => event.cron === "0 9 * * *" ? null : unreadMail(env).catch((e) => console.log("unread mail", e.message)).then(() => pendingSweep(env)).catch((e) => console.log("pending sweep", e.message)).then(() => passSweep(env)).catch((e) => logErr(env, "one-time club payments", e.message)).then(() => skoolMoveNotify(env)).catch((e) => console.log("move notify", e.message)).then(() => calSync(env)).catch((e) => console.log("calendar", e.message))), ytFeed(env)])); },
 };

@@ -1504,7 +1504,7 @@ def main():
             amt = x.get("amount")
             out.append({"name": x.get("name"), "email": x.get("email"), "kind": x.get("kind"),
                         "amount": (("US$" + str(amt)) if x.get("currency") == "USD" else ("$" + f"{int(amt):,}".replace(",", "."))) + "/" + (x.get("per") or "month") if amt else None,
-                        "via": {"mp": "Mercado Pago", "paypal": "PayPal"}.get(x.get("provider") or "", x.get("provider")), "until": x.get("until"),
+                        "via": {"mp": "Mercado Pago", "pass": "Mercado Pago (one payment)", "paypal": "PayPal"}.get(x.get("provider") or "", x.get("provider")), "until": x.get("until"),
                         "when": datetime.datetime.fromtimestamp(x["at"] / 1000).strftime("%Y-%m-%d %H:%M")})
         print(json.dumps(out, ensure_ascii=False)); return
     if cmd == "prep-sheet":
@@ -1569,6 +1569,10 @@ def main():
                     d = back(end, k * (12 if b.get("kind") == "y" else 1))
                     if d.strftime("%Y-%m") < m or (u in started and d < started[u] - datetime.timedelta(days=3)): break   # 3 days: Mercado Pago can date the charge the day before Hibi hears about it (cris, Dec 28 2026)
                     if d.strftime("%Y-%m") == m: L.append({"name": n, "date": d.isoformat(), "amount": b.get("amount"), "cur": b.get("currency")})
+            for x in pays:   # one-time passes (Noa, Dec 29 2026): counted once, the day they paid
+                if x.get("kind") == "start" and x.get("provider") == "pass":
+                    d = datetime.datetime.fromtimestamp(x["at"] / 1000 - 3 * 3600, datetime.timezone.utc).strftime("%Y-%m-%d")
+                    if d[:7] == m: L.append({"name": x.get("name"), "date": d, "amount": x.get("amount"), "cur": x.get("currency")})
             return {"clp": sum(x["amount"] or 0 for x in L if x["cur"] != "USD"), "usd": sum(x["amount"] or 0 for x in L if x["cur"] == "USD"), "charges": sorted(L, key=lambda x: x["date"])}
         def report(mon):
             prev = (D.fromisoformat(mon + "-01") - datetime.timedelta(days=1)).strftime("%Y-%m")

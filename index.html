@@ -522,7 +522,7 @@ location.replace("bienvenida.html"+location.search);}catch(e){}})();</script>
 <script src="lescheck.js?v=2"></script>
 <script src="js/h-fe55d057244b.js"></script>
 
-<script src="js/h-6c5103c6ca41.js"></script>
+<script src="js/h-8ee32928602c.js"></script>
 
 <script>
 /* the student's English level, for level-adapted feedback: Noa's private-student level, or the club level Noa set from class recordings */
@@ -554,7 +554,7 @@ document.addEventListener("click",e=>{ if(e.target.closest("#hdrWord")){ const f
 document.addEventListener("click",e=>{ const a=e.target.closest("a.brand"); if(!a||e.metaKey||e.ctrlKey||e.shiftKey) return; e.preventDefault(); e.stopPropagation(); try{ localStorage.setItem("eep-view","notes"); }catch(er){} history.replaceState(null,"",location.pathname); location.reload(); },true);
 </script>
 
-<script src="js/h-ae6dbbf94b48.js"></script>
+<script src="js/h-eb6acffb129d.js"></script>
 
 <script>document.addEventListener("click",e=>{ const b=e.target.closest("[data-vsetgo]"); if(!b) return; e.preventDefault(); if(typeof window.csVocSet==="function") window.csVocSet(b.dataset.vsetgo); });</script>
 
@@ -1690,7 +1690,7 @@ document.addEventListener("click",e=>{ const a=e.target.closest("a.brand"); if(!
    Dec 13 2026 (Noa): fewer interruptions. Normal updates never show a bar: Hibi refreshes quietly when the person comes back
    to it after 60+ minutes away and isn't busy (typing, mid-exercise), or simply the next time they open it.
    The "Hibi just got an update" bar only shows for a must-have fix: version.json "must" (from build/MUST_UPDATE) newer than this page. */
-(function(){ const BUILD="20261229142225"; let hiddenAt=0, shown=false;
+(function(){ const BUILD="20261229195340"; let hiddenAt=0, shown=false;
   const busy=()=>!!(window.__csBusy&&window.__csBusy());
   async function latest(){ try{ const r=await fetch("version.json?t="+Date.now(),{cache:"no-store"}); if(!r.ok) return null; return await r.json(); }catch(e){ return null; } }
   function offer(){ if(shown) return; shown=true; const b=document.createElement("div"); b.className="cs-upd"; b.setAttribute("role","status");
@@ -1926,7 +1926,7 @@ window.__csBusy = function(){
   setTimeout(place,1500); setTimeout(place,4000);
 })();
 </script>
-<script src="js/h-d4d4c23ea9f5.js"></script>
+<script src="js/h-ccf3a5b35158.js"></script>
 <script>
 /* step137: a real window.toast (before, window.toast was just the #toast element, so these messages never showed) */
 (function(){
@@ -1961,7 +1961,7 @@ document.addEventListener("click",e=>{ const b=e.target.closest("[data-tipstage]
     r[b.dataset.gomod]= st>0 ? st : "all"; localStorage.setItem(k,JSON.stringify(r)); if(window.__csOnSet) window.__csOnSet(k); }catch(er){}
 },true);
 </script>
-<script src="js/h-d028ba485657.js"></script>
+<script src="js/h-e692716971d0.js"></script>
 <script>
 /* step149: Settings switch for the unread-message emails */
 (function(){

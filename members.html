@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="script-src 'self' https://apis.google.com https://www.gstatic.com https://www.google.com https://login.hibi.cl 'sha256-S2hqfKjPLrsm8LF6mmldg9uYrauf8BLbi5xrLhL/N40=' 'sha256-17db0FIJbGpLLmIh3GUp5cuPw300MUSrCKmMKxcRRpc=' 'sha256-xDfB+P/iwlreTBJcc32grZWfyJcHMpNHgm2yiYDqnJg=' 'sha256-111CVnGN1FnswOPxPi0j+U/ohtXD9zJ+T2Gzx3N5Fa0=' 'sha256-v2GgZTIapXzubhHZuQHKKaOD7k/c/z3bXlJ+QJBEyHw=' 'sha256-Y3IHlvmWCQAoiDzu00/YBqBdmqzsYfUjm0nj7hD8TfQ='; object-src 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="script-src 'self' https://apis.google.com https://www.gstatic.com https://www.google.com https://login.hibi.cl 'sha256-S2hqfKjPLrsm8LF6mmldg9uYrauf8BLbi5xrLhL/N40=' 'sha256-17db0FIJbGpLLmIh3GUp5cuPw300MUSrCKmMKxcRRpc=' 'sha256-xDfB+P/iwlreTBJcc32grZWfyJcHMpNHgm2yiYDqnJg=' 'sha256-111CVnGN1FnswOPxPi0j+U/ohtXD9zJ+T2Gzx3N5Fa0=' 'sha256-v2GgZTIapXzubhHZuQHKKaOD7k/c/z3bXlJ+QJBEyHw=' 'sha256-pOImn03JkMNjRmxPcezHBdev1y4pwKSXXOwBP97a4U8='; object-src 'none'; base-uri 'self'">
 <link rel="icon" href="favicon-32.png?v=3" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -839,8 +839,8 @@ async function loadClubPay(list) {
 }
 function payInfo(m, h, hE) {
   const fd = d => { try { const x = new Date(d + "T12:00:00"); return x.toLocaleDateString("en-GB", Math.abs(x - Date.now()) > 180 * 864e5 ? { day: "numeric", month: "short", year: "numeric" } : { day: "numeric", month: "short" }); } catch (e) { return d; } };
-  const amt = p => p.amount ? (p.currency === "USD" ? "US$" + p.amount : "$" + Number(p.amount).toLocaleString("es-CL")) + "/" + (p.kind === "y" ? "year" : "month") : "";
-  const via = p => p.provider === "paypal" ? "PayPal" : p.provider === "mp" ? "Mercado Pago" : p.card || "";
+  const amt = p => p.amount ? (p.currency === "USD" ? "US$" + p.amount : "$" + Number(p.amount).toLocaleString("es-CL")) + (p.kind === "pass" ? ` once for ${Number(p.months) || 2} months` : "/" + (p.kind === "y" ? "year" : "month")) : "";
+  const via = p => p.provider === "paypal" ? "PayPal" : p.provider === "mp" || p.provider === "pass" ? "Mercado Pago" : p.card || "";
   const free = m.status === "free" || m.status === "direct" || (!(Number(m.price) > 0) && !(((hubMeta && hubMeta.clubPrices) || {})[String(m.email || "").toLowerCase()]));
   let flag = "";
   if (!h) flag = m.email ? `⚠️ No Hibi account found with ${esc(m.email)}` : "⚠️ No Hibi account found (no email on the list)";
@@ -848,7 +848,7 @@ function payInfo(m, h, hE) {
   const p = h ? clubPay[h.uid] : null;
   if (h && !(h.uid in clubPay)) return { k: "", html: `<span class="muted">…</span>`, flag };
   if (h && clubPay[h.uid] === undefined) return { k: "", html: `<span class="muted">couldn’t check</span>`, flag };
-  if (p && p.status === "active") return { k: "paying", cls: "ok", html: `<b>✅ Paying</b> <span class="muted">${esc(via(p))}</span><br>${esc(amt(p))}${p.paidThrough ? ` <span class="muted">· next ${esc(fd(p.paidThrough))}</span>` : ""}`, flag };
+  if (p && p.status === "active") return { k: "paying", cls: "ok", html: `<b>✅ Paying</b> <span class="muted">${esc(via(p))}</span><br>${esc(amt(p))}${p.paidThrough ? ` <span class="muted">· ${p.kind === "pass" ? "paid until" : "next"} ${esc(fd(p.paidThrough))}</span>` : ""}`, flag };
   if (p && p.status === "grace") return { k: "grace", cls: "warn", html: `<b>⚠️ Payment failed</b><br><span class="muted">${esc(via(p))}${p.graceUntil ? ` · trying until ${esc(fd(p.graceUntil))}` : ""}</span>`, flag };
   if (p && p.status === "canceling") return { k: "canceling", cls: "warn", html: `<b>🚪 Cancelled</b><br><span class="muted">still in until ${esc(fd(p.paidThrough || ""))}</span>`, flag };
   if (p && p.status === "trial") return { k: "trial", html: `<b>🧪 Free trial</b>${p.trialUntil ? `<br><span class="muted">until ${esc(fd(p.trialUntil))}</span>` : ""}`, flag };
@@ -1443,7 +1443,7 @@ function timelineBox(s) {
     if (x.joined) add(x.joined, "💛", "Joined the club after the trial", "club"); });
   const m = s.mem; let memLine = "";
   if (m && m.status && m.status !== "none") {
-    const price = m.amount ? (m.currency === "USD" ? "US$" + m.amount : clp(m.amount)) + (m.kind === "y" ? " a year" : " a month") + (m.provider === "paypal" ? " · PayPal" : m.provider === "mp" ? " · Mercado Pago" : "") : "";
+    const price = m.amount ? (m.currency === "USD" ? "US$" + m.amount : clp(m.amount)) + (m.kind === "pass" ? ` once for ${Number(m.months) || 2} months` : m.kind === "y" ? " a year" : " a month") + (m.provider === "paypal" ? " · PayPal" : m.provider === "mp" || m.provider === "pass" ?" · Mercado Pago" : "") : "";
     memLine = { active: `💳 Club membership: <b>active</b>${price ? " · " + price : ""}${m.paidThrough ? " · paid until " + esc(m.paidThrough) : ""}`, canceling: `💳 Club membership: <b>cancelled</b>, ends ${esc(m.paidThrough || "")}`, grace: `⚠️ Club membership: <b>payment failed</b>${m.graceUntil ? ", fix before " + esc(m.graceUntil) : ""}`, trial: `🎁 Club: <b>free trial</b> until ${esc(m.trialUntil || "")}`, "trial-ended": `⌛ Club: free trial ended ${esc(m.trialUntil || "")}` }[m.status] || `Club: ${esc(m.status)}`;
     if (m.startedAt || m.since) add(tlDate(m.startedAt || m.since), "💳", "Started paying for the club" + (price ? " (" + price + ")" : ""), "club");
   }

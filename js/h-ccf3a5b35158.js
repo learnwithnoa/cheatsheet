@@ -50,6 +50,14 @@
     const ab=row.querySelector(".cl-ask-btn"); if(ab&&!payOn()) ab.textContent="💬 Questions? Message Noa";
     const note=row.nextElementSibling; if(note&&note.classList.contains("cl-join-note")) note.hidden=true;
   }
+  /* Dec 29 2026 (Noa): a one-time price made just for one person (summer promo): one payment for their first months, through their own link */
+  const PASS=()=>{ const p=window.__hbPass; return p&&/^https:\/\//.test(p.url||"")&&p.clp>0?p:null; };
+  const passNote=p=>`Your promo: one payment for ${p.months} months. Nothing renews by itself. After that it’s ${clp(p.then)} a month, only if you want to stay.`;
+  function decoratePass(){
+    const p=PASS(); if(!p) return; const box=document.querySelector("#v-club .cl-lock .hb-pay"); if(!box||box.dataset.pass) return; box.dataset.pass="1";
+    box.innerHTML=`<div class="hb-pay-row"><a class="hb-pay-btn" href="${p.url.replace(/"/g,"")}" style="text-decoration:none">💛 Join now<small>${clp(p.clp)} once · your first ${p.months} months</small></a></div><p class="hb-pay-note">${passNote(p)} Card payment with Mercado Pago.</p>`;
+  }
+  document.addEventListener("hb-pass",()=>{ if(MEM) drawMem(); decoratePass(); });
   function askMp(b){
     document.querySelectorAll(".hb-mpbox").forEach(x=>x.remove());
     const box=document.createElement("div"); box.className="hb-mpbox";
@@ -101,7 +109,8 @@
     if(!el){ el=document.createElement("div"); el.id="hbMem"; main.parentNode.insertBefore(el,main); }
     const price=m.amount?`${m.currency==="USD"?"US$"+m.amount:clp(m.amount)} ${m.kind==="y"?"a year":"a month"}${m.provider==="paypal"?" · PayPal":""}`:"";
     let tag="Active", warn=false, line="";
-    if(m.status==="active") line=`${price}${m.paidThrough?` · renews on ${day(m.paidThrough)}`:""}`;
+    if(m.status==="active"&&m.provider==="pass") line=`Your ${m.months||2} months are paid: you’re in until <b>${day(m.paidThrough)}</b>. Nothing renews by itself.`;
+    else if(m.status==="active") line=`${price}${m.paidThrough?` · renews on ${day(m.paidThrough)}`:""}`;
     else if(m.status==="canceling"){ tag="Ending"; line=`You cancelled. You keep everything until ${day(m.paidThrough)}.`; }
     else if(m.status==="grace"){ tag="Payment failed"; warn=true; line=`Your last payment didn’t go through. Update your card before ${day(m.graceUntil)} to keep your club access.`; }
     else if(m.status==="trial"){ const left=Math.max(0,Math.round((new Date(m.trialUntil+"T23:59:00")-Date.now())/864e5));
@@ -109,9 +118,12 @@
     else if(m.status==="trial-ended"){ tag="Trial ended"; warn=true; line=`Your free trial ended on ${day(m.trialUntil)}. Hope you enjoyed it! You can join anytime below.`; }
     else if(m.status==="ended"){ tag="Ended"; warn=true; line=`Your membership ended${m.paidThrough?` on ${day(m.paidThrough)}`:""}. You can join again anytime below.`; }
     const links=[];
-    if(m.status==="active"||m.status==="grace") links.push(m.provider==="paypal"?`<a href="https://www.paypal.com/myaccount/autopay/" target="_blank" rel="noopener" style="font:700 13.5px var(--body);color:var(--accent,#2E6FD8)">${m.status==="grace"?"Fix my payment in PayPal ↗":"Manage in PayPal ↗"}</a>`:`<button data-hbmem="card">${m.status==="grace"?"Update my card":"Change card"}</button>`);
-    if(m.status==="active") links.push(`<button class="danger" data-hbmem="cancel">Cancel membership</button>`);
-    const cta=m.status==="trial"?(payOn()?`<div class="hb-mem-cta"><button class="hb-pay-btn" data-hbjoin="monthly">💛 Stay in the club<small>${clp(35000)} a month</small></button></div><p class="hb-pay-note hb-pp">Outside Chile? Pay in US dollars with PayPal: <button class="hb-pp-btn" data-hbjoin="monthly" data-pp="1">US$35 a month</button></p>`
+    if((m.status==="active"||m.status==="grace")&&m.provider!=="pass") links.push(m.provider==="paypal"?`<a href="https://www.paypal.com/myaccount/autopay/" target="_blank" rel="noopener" style="font:700 13.5px var(--body);color:var(--accent,#2E6FD8)">${m.status==="grace"?"Fix my payment in PayPal ↗":"Manage in PayPal ↗"}</a>`:`<button data-hbmem="card">${m.status==="grace"?"Update my card":"Change card"}</button>`);
+    if(m.status==="active"&&m.provider!=="pass") links.push(`<button class="danger" data-hbmem="cancel">Cancel membership</button>`);
+    const pass=PASS(), soon=m.provider==="pass"&&m.status==="active"&&m.paidThrough&&new Date(m.paidThrough+"T23:59:00")-Date.now()<21*864e5;
+    const cta=soon&&payOn()?`<div class="hb-mem-cta"><button class="hb-pay-btn" data-hbjoin="monthly">💛 Keep going<small>${clp(m.thenClp||35000)} a month · first payment on ${day(m.paidThrough)}</small></button></div>`
+      :m.status==="trial"&&pass&&payOn()?`<div class="hb-mem-cta"><a class="hb-pay-btn" href="${pass.url.replace(/"/g,"")}" style="text-decoration:none">💛 Stay in the club<small>${clp(pass.clp)} once · your first ${pass.months} months</small></a></div><p class="hb-pay-note">${passNote(pass)} Pay whenever you like: your ${pass.months} months start when your free trial ends.</p>`
+      :m.status==="trial"?(payOn()?`<div class="hb-mem-cta"><button class="hb-pay-btn" data-hbjoin="monthly">💛 Stay in the club<small>${clp(35000)} a month</small></button></div><p class="hb-pay-note hb-pp">Outside Chile? Pay in US dollars with PayPal: <button class="hb-pp-btn" data-hbjoin="monthly" data-pp="1">US$35 a month</button></p>`
       :`<div class="hb-mem-cta"><a class="hb-pay-btn" href="#" data-joindm="stay" style="text-decoration:none">💛 I want to stay</a></div>`):"";
     const YEARLY=false;   /* Dec 29 2026 (Noa): the club is monthly only, no new yearly plans (people already on one keep it) */
     const upAmt=m.currency==="USD"?210:210000, upPct=m.amount?Math.round((1-upAmt/(12*m.amount))*100):0;
@@ -148,10 +160,10 @@
 
   /* ---- coming back from Flow ---- */
   try{ const q=new URLSearchParams(location.search), st=q.get("membership");
-    if(st){ setTimeout(()=>say(st==="yearly"?"Done! You’re on the yearly plan now. 💛 It starts when your paid month ends, and the monthly payments stop.":st==="ok"?"Welcome to Noa’s English Club! 💛 Your membership is active.":st==="card"?"Your card is updated. 💳":"The payment didn’t go through, so nothing was charged. You can try again, or message Noa."),1200);
+    if(st){ setTimeout(()=>say(st==="yearly"?"Done! You’re on the yearly plan now. 💛 It starts when your paid month ends, and the monthly payments stop.":st==="ok"?"Welcome to Noa’s English Club! 💛 Your membership is active.":st==="wait"?"Mercado Pago is still checking your payment. Your membership starts by itself as soon as it’s approved. 💛":st==="card"?"Your card is updated. 💳":"The payment didn’t go through, so nothing was charged. You can try again, or message Noa."),1200);
       q.delete("membership"); q.delete("why"); history.replaceState(null,"",location.pathname+(q.toString()?"?"+q:"")+location.hash); } }catch(e){}
 
-  const tick=()=>{ decorateJoin(); decorateTrial(); if(!loaded&&F().uid&&F().uid()) loadMem(); else if(MEM&&!document.getElementById("hbMem")) drawMem(); };
+  const tick=()=>{ decorateJoin(); decorateTrial(); decoratePass(); if(!loaded&&F().uid&&F().uid()) loadMem(); else if(MEM&&!document.getElementById("hbMem")) drawMem(); };
   new MutationObserver(tick).observe(document.documentElement,{childList:true,subtree:true});
   setTimeout(tick,1500);
 })();
