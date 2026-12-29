@@ -564,7 +564,7 @@ document.addEventListener("click",e=>{ const a=e.target.closest("a.brand"); if(!
   <div class="cl-wrap" id="clubMain"><p class="muted">Loading…</p></div>
 </section>
 <script src="js/h-d6d2f62ee08f.js"></script>
-<script src="js/h-9659f761998b.js"></script>
+<script src="js/h-638318abcd91.js"></script>
 <section class="view" id="v-translate" hidden>
   <h1><em>Translator</em></h1>
   <p class="lede">Write a word or sentence in Spanish <i>or</i> English and tap <b>Translate here</b>. It figures out the language for you, and shows you how to say the English part. You can also open it in Google Translate, DeepL or WordReference.</p>
@@ -1690,7 +1690,7 @@ document.addEventListener("click",e=>{ const a=e.target.closest("a.brand"); if(!
    Dec 13 2026 (Noa): fewer interruptions. Normal updates never show a bar: Hibi refreshes quietly when the person comes back
    to it after 60+ minutes away and isn't busy (typing, mid-exercise), or simply the next time they open it.
    The "Hibi just got an update" bar only shows for a must-have fix: version.json "must" (from build/MUST_UPDATE) newer than this page. */
-(function(){ const BUILD="20261229101339"; let hiddenAt=0, shown=false;
+(function(){ const BUILD="20261229111211"; let hiddenAt=0, shown=false;
   const busy=()=>!!(window.__csBusy&&window.__csBusy());
   async function latest(){ try{ const r=await fetch("version.json?t="+Date.now(),{cache:"no-store"}); if(!r.ok) return null; return await r.json(); }catch(e){ return null; } }
   function offer(){ if(shown) return; shown=true; const b=document.createElement("div"); b.className="cs-upd"; b.setAttribute("role","status");
