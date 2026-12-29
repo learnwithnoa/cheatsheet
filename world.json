@@ -1,6 +1,54 @@
 {
   "days": [
     {
+      "date": "2026-12-29",
+      "by": "claude",
+      "items": [
+        {
+          "k": "celebrate",
+          "emoji": "⏰",
+          "title": "Happy Tick Tock Day! The year is almost over",
+          "text": "Today is Tick Tock Day, also called Still Need To Do Day. The clock is ticking on the year, so it's the perfect moment to check your to-do list and finish one thing you planned for this year. Just one counts!",
+          "word": "to-do list",
+          "mean": "a list of things you need to do",
+          "tr": "lista de pendientes",
+          "es": "Hoy es el Día del Tic Tac: queda poco del año, así que es buen momento para terminar algún pendiente.",
+          "q": "What is one thing you still want to do before this year ends?",
+          "link": "https://nationaldaycalendar.com/celebrations/tick-tock-day-december-29",
+          "src": "National Day Calendar",
+          "kind": "read"
+        },
+        {
+          "k": "space",
+          "emoji": "🫧",
+          "title": "New maps of the bubble around our solar system",
+          "text": "The Sun blows a giant bubble around our solar system, called the heliosphere, and it protects us. NASA's IMAP probe just mapped its edge and found new shapes: the boundary looks scalloped, with a wispy filament, and it keeps changing.",
+          "word": "boundary",
+          "mean": "the edge or line where one area ends",
+          "tr": "límite, borde",
+          "es": "La sonda IMAP de la NASA mapeó el borde de la burbuja que protege al sistema solar y encontró formas nuevas.",
+          "q": "If you could travel to any place in space, where would you go and what would you take?",
+          "link": "https://science.nasa.gov/svs/multimedia-nasa-finds-new-structures-at-solar-systems-edge/",
+          "src": "NASA Science",
+          "kind": "read"
+        },
+        {
+          "k": "good",
+          "emoji": "🤝",
+          "title": "A record year for volunteers in the US",
+          "text": "Nearly 84 million Americans volunteered in 2025, about 1 in 3 people. That's the most ever recorded! Lots of people gave their free time to help their neighbours, schools and communities.",
+          "word": "volunteered",
+          "mean": "helped or worked for free because you wanted to",
+          "tr": "hicieron voluntariado",
+          "es": "Casi 84 millones de personas en EE. UU. hicieron voluntariado en 2025, ¡un récord!",
+          "q": "What kind of volunteer work would you like to do, or have you ever done?",
+          "link": "https://www.goodgoodgood.co/articles/new-study-points-of-light-volunteering-rates",
+          "src": "Good Good Good",
+          "kind": "read"
+        }
+      ]
+    },
+    {
       "date": "2026-12-28",
       "by": "claude",
       "items": [
@@ -619,54 +667,6 @@
           "es": "Unas gacelas viven felices a la sombra de paneles solares en Arabia Saudita.",
           "q": "Where do you like to go to cool down on a really hot day?",
           "link": "https://www.goodnewsnetwork.org/saudi-solar-park-proves-brilliant-breeding-ground-for-threatened-sand-gazelles/",
-          "src": "Good News Network",
-          "kind": "read"
-        }
-      ]
-    },
-    {
-      "date": "2026-12-15",
-      "by": "claude",
-      "items": [
-        {
-          "k": "celebrate",
-          "emoji": "🍵",
-          "title": "Happy International Tea Day!",
-          "text": "Today is International Tea Day! It was first celebrated in New Delhi, India, in 2005, and tea-growing countries like Kenya and Sri Lanka join in. So put the kettle on and pour yourself a nice cup.",
-          "word": "put the kettle on",
-          "mean": "to start heating water to make tea or coffee",
-          "tr": "poner el hervidor / poner agua a hervir",
-          "es": "¡Hoy es el Día Internacional del Té, celebrado en muchos países productores!",
-          "q": "What do you usually drink to relax, and when do you like to drink it?",
-          "link": "https://www.worldatlas.com/articles/when-is-international-tea-day.html",
-          "src": "WorldAtlas",
-          "kind": "read"
-        },
-        {
-          "k": "space",
-          "emoji": "🪐",
-          "title": "A Moon, Saturn and Neptune triangle",
-          "text": "This week, it's worth it to look up! Saturn shines in the evening sky, and on December 17–18 the Moon forms a triangle with Saturn and Neptune. You'll need binoculars for Neptune, but the view works from both hemispheres.",
-          "word": "look up",
-          "mean": "to raise your eyes to see something above you",
-          "tr": "mirar hacia arriba",
-          "es": "Esta semana la Luna forma un triángulo con Saturno y Neptuno en el cielo.",
-          "q": "What's the most beautiful thing you've ever seen in the night sky?",
-          "link": "https://starwalk.space/en/news/night-sky-tonight",
-          "src": "Star Walk",
-          "kind": "read"
-        },
-        {
-          "k": "good",
-          "emoji": "🐨",
-          "title": "Koalas are back in a Brisbane forest",
-          "text": "After decades without koalas, a forest near Brisbane, Australia, is full of them again. Five young females moved there in 2022, and now there are more than 25! The secret? A safe home and \"a few boys around.\"",
-          "word": "The secret",
-          "mean": "the special reason why something works well",
-          "tr": "el secreto",
-          "es": "¡Los koalas volvieron a un bosque cerca de Brisbane y ya son más de 25!",
-          "q": "What's the secret to feeling happy and at home in a new place?",
-          "link": "https://www.goodnewsnetwork.org/koalas-flourishing-after-long-absence-from-brisbane-needing-only-a-safe-habitat-with-a-few-boys-around/",
           "src": "Good News Network",
           "kind": "read"
         }
