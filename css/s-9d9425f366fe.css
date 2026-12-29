@@ -1063,6 +1063,7 @@ html.rd .cl-pvmore{border-radius:0;border-color:var(--rule)}.cl-pvmore span{padd
 .cl-zr .cl-ytp{position:static;transform:none;margin:0}
 .cl-zrf{aspect-ratio:auto;height:clamp(430px,62vw,560px);background:#101418}
 .cl-until,.cl-gone{margin:10px 0 12px;font-size:14px}
+.cl-until.soon b{background:var(--pop,#F2D21B);color:var(--pop-ink,#1A1A1A);padding:1px 6px}
 .cl-gone{padding:10px 12px;border:1.5px dashed var(--rule,var(--line));max-width:720px}
 .cl-watch.cl-zout{background:transparent!important;color:var(--ink)!important;border:1.5px solid var(--rule,var(--line))}
 /* Nov 20 2026: one "Students" menu item, two tabs inside */
