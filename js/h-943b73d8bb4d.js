@@ -11,7 +11,8 @@
   async function load(){
     asked=true; const tok=F().token&&await F().token(); if(!tok) { asked=false; return; }
     try{ const r=await fetch(API+"/api/my-price",{method:"POST",headers:{authorization:"Bearer "+tok,"content-type":"application/json"},body:"{}"}); if(r.ok) P=await r.json(); }catch(e){}
-    if(P&&P.pass){ window.__hbPass=P.pass; document.dispatchEvent(new Event("hb-pass")); }   /* a one-time price Noa made just for them (034 shows the button) */
+    if(P&&P.clp) window.__hbClp=P.clp;   /* the price they would pay today, from the pay helper */
+    if(P&&(P.pass||(window.__hbMemInfo||{}).provider==="pass")){ window.__hbPass=P.pass||null; document.dispatchEvent(new Event("hb-pass")); }   /* a one-time price Noa made just for them (034 shows the button) */
     draw();
   }
   function personalJoin(){

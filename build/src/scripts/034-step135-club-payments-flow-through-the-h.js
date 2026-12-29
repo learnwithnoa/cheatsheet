@@ -52,7 +52,7 @@
   }
   /* Dec 29 2026 (Noa): a one-time price made just for one person (summer promo): one payment for their first months, through their own link */
   const PASS=()=>{ const p=window.__hbPass; return p&&/^https:\/\//.test(p.url||"")&&p.clp>0?p:null; };
-  const passNote=p=>`Your promo: one payment for ${p.months} months. Nothing renews by itself. After that it’s ${clp(p.then)} a month, only if you want to stay.`;
+  const passNote=p=>`Your promo: one payment for ${p.months} months. Nothing renews by itself. After that you can stay with the normal monthly membership, only if you want to.`;
   function decoratePass(){
     const p=PASS(); if(!p) return; const box=document.querySelector("#v-club .cl-lock .hb-pay"); if(!box||box.dataset.pass) return; box.dataset.pass="1";
     box.innerHTML=`<div class="hb-pay-row"><a class="hb-pay-btn" href="${p.url.replace(/"/g,"")}" style="text-decoration:none">💛 Join now<small>${clp(p.clp)} once · your first ${p.months} months</small></a></div><p class="hb-pay-note">${passNote(p)} Card payment with Mercado Pago.</p>`;
@@ -121,7 +121,7 @@
     if((m.status==="active"||m.status==="grace")&&m.provider!=="pass") links.push(m.provider==="paypal"?`<a href="https://www.paypal.com/myaccount/autopay/" target="_blank" rel="noopener" style="font:700 13.5px var(--body);color:var(--accent,#2E6FD8)">${m.status==="grace"?"Fix my payment in PayPal ↗":"Manage in PayPal ↗"}</a>`:`<button data-hbmem="card">${m.status==="grace"?"Update my card":"Change card"}</button>`);
     if(m.status==="active"&&m.provider!=="pass") links.push(`<button class="danger" data-hbmem="cancel">Cancel membership</button>`);
     const pass=PASS(), soon=m.provider==="pass"&&m.status==="active"&&m.paidThrough&&new Date(m.paidThrough+"T23:59:00")-Date.now()<21*864e5;
-    const cta=soon&&payOn()?`<div class="hb-mem-cta"><button class="hb-pay-btn" data-hbjoin="monthly">💛 Keep going<small>${clp(m.thenClp||35000)} a month · first payment on ${day(m.paidThrough)}</small></button></div>`
+    const cta=soon&&payOn()?`<div class="hb-mem-cta"><button class="hb-pay-btn" data-hbjoin="monthly">💛 Keep going<small>${window.__hbClp?clp(window.__hbClp)+" a month":"Monthly membership"} · first payment on ${day(m.paidThrough)}</small></button></div>`
       :m.status==="trial"&&pass&&payOn()?`<div class="hb-mem-cta"><a class="hb-pay-btn" href="${pass.url.replace(/"/g,"")}" style="text-decoration:none">💛 Stay in the club<small>${clp(pass.clp)} once · your first ${pass.months} months</small></a></div><p class="hb-pay-note">${passNote(pass)} Pay whenever you like: your ${pass.months} months start when your free trial ends.</p>`
       :m.status==="trial"?(payOn()?`<div class="hb-mem-cta"><button class="hb-pay-btn" data-hbjoin="monthly">💛 Stay in the club<small>${clp(35000)} a month</small></button></div><p class="hb-pay-note hb-pp">Outside Chile? Pay in US dollars with PayPal: <button class="hb-pp-btn" data-hbjoin="monthly" data-pp="1">US$35 a month</button></p>`
       :`<div class="hb-mem-cta"><a class="hb-pay-btn" href="#" data-joindm="stay" style="text-decoration:none">💛 I want to stay</a></div>`):"";

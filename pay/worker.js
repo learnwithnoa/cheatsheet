@@ -360,7 +360,7 @@ async function saveBill(env, uid, b) {
   const all = await getBill(env, uid);
   await setJ(env, uid, "membership", {
     status: all.status || "none", kind: all.kind || null, amount: all.amount || null, currency: all.currency || "CLP",
-    paidThrough: all.paidThrough || null, graceUntil: all.graceUntil || null, card: all.card || null, provider: all.provider || null, months: all.months || null, thenClp: all.thenClp || null,
+    paidThrough: all.paidThrough || null, graceUntil: all.graceUntil || null, card: all.card || null, provider: all.provider || null, months: all.months || null,
     trialUntil: all.trialUntil || null, trialUsed: !!all.trialUsed, trialLen: all.trialLen || null, updated: new Date().toISOString(),
   });
   try { await payEvent(env, uid, prev, all); } catch (e) { console.log("pay event", e.message); }   // never let a notice break billing
@@ -729,7 +729,7 @@ async function myPrice(env, req) {
   if (m && m.per === "year" && !o.start && !o.ended) o.annual = true;   // within 70 days of the end of their Skool year they get the normal switch card
   if (m && !(Number(m.price) > 0) && !p) o.free = true;
   const ps = passFor(await getJ(env, TEACHER, "t-hubmeta"), me.email);
-  if (ps && !((await passState(env))[ps.key] || {}).pay) o.pass = { clp: ps.clp, months: ps.months, then: ps.then || STD_MONTH, url: new URL(req.url).origin + "/api/club-pass?k=" + ps.key };
+  if (ps && !((await passState(env))[ps.key] || {}).pay) o.pass = { clp: ps.clp, months: ps.months, url: new URL(req.url).origin + "/api/club-pass?k=" + ps.key };
   if (m && m.gift) o.gift = true;   // Dec 16 2026: a free period that ends (not Skool): the Club page says "Subscribe", not "Switch"
   return json(o, 200, req);
 }
@@ -933,7 +933,7 @@ async function mpNightly(env, uid, b) {
 }
 
 // ---------- one-time club passes (Noa, Dec 29 2026: Jabi's summer promo, $50.000 once for the first 2 months) ----------
-// t-hubmeta.clubPass = {"<email>": {clp, months, then, key}}: a private Mercado Pago link just for that person, /api/club-pass?k=<key>.
+// t-hubmeta.clubPass = {"<email>": {clp, months, key}} (no later price here: afterwards they pay the club price of that day, because prices change in 2027): a private Mercado Pago link just for that person, /api/club-pass?k=<key>.
 // The amount and the person are decided HERE, never by the page. Paid = club until (end of their free trial, or today) + months; nothing renews by itself.
 // billingConfig/clubpass remembers {key: {url, at, pay, paidOn, uid}}. Provider "pass", kind "pass" in billing/{uid}.
 const passList = (meta) => Object.entries((meta && meta.clubPass) || {}).map(([e, p]) => ({ ...p, email: normEmail(e) })).filter((p) => /^[\w-]{16,}$/.test(p.key || "") && Number(p.clp) > 0 && Number(p.months) > 0);
@@ -964,7 +964,7 @@ async function passFinalize(env, p, pay) {
   const man = (((await getJ(env, TEACHER, "t-hubmeta")) || {}).manualTrials || []).filter((t) => t && normEmail(t.email) === p.email).map((t) => t.until || "").sort().pop() || "";
   const free = b.status === "trial" ? b.trialUntil || man : b.status && b.status !== "none" ? "" : man;   // the free days they still have come first
   const from = free > paidOn ? free : paidOn, name = (plain(doc) || {}).name || b.name || "";
-  await saveBill(env, uid, { provider: "pass", passId: id, kind: "pass", months: Number(p.months), thenClp: Number(p.then) || STD_MONTH, amount: Number(p.clp), currency: "CLP", card: null, status: "active",
+  await saveBill(env, uid, { provider: "pass", passId: id, kind: "pass", months: Number(p.months), amount: Number(p.clp), currency: "CLP", card: null, status: "active",
     paidThrough: addMonths(from, Number(p.months)), graceUntil: null, since: b.since || paidOn, trialUsed: true, email: p.email, name });
   await grantClub(env, uid, name);
   await passSave(env, p.key, { pay: id, paidOn, uid });
@@ -993,7 +993,7 @@ async function passNightly(env, uid, b) {
   const pay = await mp(env, "GET", "/v1/payments/" + b.passId).catch(() => null);
   if ((pay && ["refunded", "charged_back", "cancelled"].includes(pay.status)) || today() > b.paidThrough) { await saveBill(env, uid, { status: "ended" }); await removeClub(env, uid); return "ended"; }
   if (!b.passNudge && addDays(today(), 3) >= b.paidThrough) {   // only Noa gets this one
-    const to = await noaMail(env), t = `${b.name || "A member"}'s ${b.months} prepaid months in the club end on ${longDate(b.paidThrough)}. To stay, they tap "Keep going" on their Club page ($${Number(b.thenClp).toLocaleString("es-CL")} a month). If they don't, their club access ends the next morning.`;
+    const to = await noaMail(env), t = `${b.name || "A member"}'s ${b.months} prepaid months in the club end on ${longDate(b.paidThrough)}. To stay, they tap "Keep going" on their Club page ($${Number(await priceFor(env, b.email, b.name)).toLocaleString("es-CL")} a month, the club price today). If they don't, their club access ends the next morning.`;
     if (to) await sendMail(env, to, `Club: ${b.name || "someone"}'s prepaid months end soon`, `<p>${escH(t)}</p>`, t);
     await patch(env, `billing/${uid}`, { passNudge: today() });
   }
