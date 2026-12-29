@@ -158,6 +158,13 @@ html.dark .check input{accent-color:#F2D21B}
 .done{display:none;margin:28px 0 0;background:var(--pop);color:var(--pop-ink);padding:24px 20px;border:2px solid var(--ink);box-shadow:5px 5px 0 var(--ink)}
 .done h3{font:600 28px/1.1 var(--display);text-transform:uppercase;margin:0 0 10px}
 .done p{margin:0 0 10px;font-size:16px}.done p:last-child{margin:0}
+/* sign-up closed (started or full) */
+[hidden]{display:none!important}
+.shut{margin:32px 0 0;background:var(--pop);color:var(--pop-ink);padding:24px 20px;border:2px solid var(--ink);box-shadow:5px 5px 0 var(--ink)}
+.shut h3{font:600 28px/1.1 var(--display);text-transform:uppercase;margin:0 0 10px}
+.shut p{margin:0 0 16px;font-size:16px;line-height:1.5}
+.shut-b{display:inline-flex;align-items:center;min-height:48px;padding:10px 16px;background:#1A1A1A;color:#fff;font:700 14px/1.2 var(--mono);text-transform:uppercase;letter-spacing:.04em;text-decoration:none}
+.shut-l{display:block;margin:14px 0 0;min-height:44px;padding:0;background:none;border:0;color:var(--pop-ink);font:600 15px/1.4 var(--display);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 footer{margin:40px 0 0;padding-top:14px;border-top:1px solid var(--rule);font:400 12px/1.6 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
@@ -195,12 +202,18 @@ footer{margin:40px 0 0;padding-top:14px;border-top:1px solid var(--rule);font:40
     </div>
   </section>
 
+  <!-- Dec 29 2026 (Noa): closed by itself when class 1 starts, or when the 6 spots are taken -->
+  <section class="shut" id="shut" hidden role="status"><h3 id="shutT"></h3><p id="shutP"></p>
+    <a class="shut-b" href="https://ig.me/m/learnwithnoa">Escríbeme por Instagram →</a>
+    <button type="button" class="shut-l" id="shutPaid" hidden>Ya pagaste? Completa tus datos</button></section>
+
+  <div id="s1">
   <h2 style="--c:var(--hl1)">1 · Paga</h2>
   <p class="sub">Por transferencia o con tarjeta · el valor es por el curso completo</p>
   <div class="prices">
     <div class="price on" data-pre style="--c:var(--pop)"><b>$75.000</b><small>Preventa · hasta el 28 de diciembre</small></div>
     <div class="price" id="priceNormal" style="--c:var(--hl3)"><b>$85.000</b><small>Valor normal</small></div>
-    <div class="price" style="--c:var(--hl2)"><b>$150.000</b><small>Dúo · 2 cupos, con un amigo o amiga</small></div>
+    <div class="price" id="priceDuo" style="--c:var(--hl2)"><b>$150.000</b><small>Dúo · 2 cupos, con un amigo o amiga</small></div>
   </div>
   <div class="bank" aria-label="Datos para la transferencia">
     <dl>
@@ -223,6 +236,8 @@ footer{margin:40px 0 0;padding-top:14px;border-top:1px solid var(--rule);font:40
     </div>
   </div>
 
+  </div>
+  <div id="s2">
   <h2 style="--c:var(--hl2)">2 · Tus datos</h2>
   <p class="sub">Después de pagar</p>
   <div class="mpok" id="mpOk" role="status"></div>
@@ -288,6 +303,7 @@ footer{margin:40px 0 0;padding-top:14px;border-top:1px solid var(--rule);font:40
     <p>Recibí tu inscripción. Reviso el pago y te escribo pronto con tu acceso a Hibi y el link de Zoom.</p>
     <p>Nos vemos el martes 5 de enero a las 20:00 🫰🏻</p>
   </section>
+  </div>
 
   <footer><span>Hibi 日々 · Learn with Noa</span><span><a href="https://ig.me/m/learnwithnoa">Dudas? Escríbeme por Instagram</a></span></footer>
 </div>
@@ -301,7 +317,7 @@ let mpPay="",mpPlan="";
   document.querySelectorAll("[data-mp]").forEach(b=>b.addEventListener("click",async()=>{const t=b.innerHTML;b.disabled=true;b.textContent="Abriendo Mercado Pago…";
     try{const r=await fetch(MPAPI,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({plan:b.dataset.mp})});const j=await r.json().catch(()=>({}));
       if(!r.ok||!j.url)throw new Error(j.error||r.status);location.href=j.url;}
-    catch(e){b.disabled=false;b.innerHTML=t;alertMp(/ended/.test(e.message)?"La preventa ya terminó. Elige el valor normal o el dúo.":"No se pudo abrir Mercado Pago. Prueba de nuevo, o paga por transferencia. Si sigue fallando, escríbeme por Instagram.",true);}}));
+    catch(e){b.disabled=false;b.innerHTML=t;if(/^full$/.test(e.message)&&b.dataset.mp!=="duo")return shut("full");if(/^closed$/.test(e.message))return shut("started");alertMp(/^full$/.test(e.message)?"Queda solo 1 cupo, así que el dúo ya no está disponible.":/ended/.test(e.message)?"La preventa ya terminó. Elige el valor normal o el dúo.":"No se pudo abrir Mercado Pago. Prueba de nuevo, o paga por transferencia. Si sigue fallando, escríbeme por Instagram.",true);}}));
   const q=new URLSearchParams(location.search),st=q.get("mp");let saved=null;try{saved=JSON.parse(sessionStorage.getItem("sn-mp")||"null")}catch(e){}
   if(st==="ok"&&q.get("payment_id")&&q.get("status")==="approved"){saved={id:q.get("payment_id"),plan:(q.get("external_reference")||"").split("|")[1]||""};try{sessionStorage.setItem("sn-mp",JSON.stringify(saved))}catch(e){}history.replaceState(null,"",location.pathname);}
   else if(st==="pending"){history.replaceState(null,"",location.pathname);alertMp("Tu pago quedó <b>pendiente</b> en Mercado Pago. Cuando se apruebe, te llega el comprobante por email: completa el formulario y súbelo como comprobante.",true);}
@@ -312,6 +328,18 @@ let mpPay="",mpPlan="";
     setTimeout(()=>{$("mpOk").scrollIntoView({block:"start",behavior:"smooth"})},300);}
   function alertMp(h,bad){const e=$("mpOk");e.innerHTML=h;e.classList.toggle("bad",!!bad);e.style.display="block";if(bad)e.scrollIntoView({block:"center",behavior:"smooth"});}
   window.__snAlert=alertMp;})();
+/* Dec 29 2026 (Noa): sign-up closes when class 1 starts (Tue Jan 5, 20:00 Chile) or when the 6 spots are taken.
+   Full = no more paying, but whoever already paid (or the friend of a dúo) can still send their details. The pay helper checks the same (COURSE_CLOSE in worker.js). */
+const CLOSE=Date.parse("2027-01-05T23:00:00Z"),SEATS="https://hibi-pay.learnwithnoa.workers.dev/api/course-seats";let shutNow="";
+function shut(why){if(shutNow==="started"||shutNow===why)return;shutNow=why;const full=why==="full";
+  $("shutT").textContent=full?"El curso está lleno":"Las inscripciones están cerradas";
+  $("shutP").textContent=full?"Ya se tomaron los 6 cupos. Si quieres, escríbeme y te aviso cuando abra el próximo grupo :)":"El curso ya empezó. Si quieres, escríbeme y te aviso cuando abra el próximo grupo :)";
+  $("shut").hidden=false;$("s1").hidden=true;$("shutPaid").hidden=!full||!!mpPay;if(!mpPay)$("s2").hidden=true;}
+$("shutPaid").addEventListener("click",()=>{$("s2").hidden=false;$("shutPaid").hidden=true;$("s2").scrollIntoView({behavior:"smooth",block:"start"})});
+const sent=()=>$("done").style.display==="block",chkClose=()=>{if(!sent()&&Date.now()>=CLOSE)shut("started")};chkClose();setInterval(chkClose,30000);
+let leftNow=6;
+fetch(SEATS).then(r=>r.ok?r.json():null).then(d=>{if(!d||!Number.isFinite(d.left))return;leftNow=d.left;if(d.left<1&&!sent())shut("full");
+  else if(d.left===1){const b=document.querySelector('[data-mp="duo"]');if(b)b.remove();const pd=$("priceDuo");if(pd)pd.remove();}}).catch(()=>{});
 /* light / dark switch (shared ncs-theme with hibi.cl) */
 (function(){const b=$("mode"),h=document.documentElement,m=document.querySelector('meta[name="theme-color"]');
   const set=d=>{h.classList.toggle("dark",d);m.content=d?"#17171A":"#E8E6DF";b.setAttribute("aria-label",d?"Modo claro":"Modo oscuro")};
@@ -366,7 +394,7 @@ $("form").addEventListener("submit",async ev=>{
     if(!r.ok||!j.ok)throw new Error(j.error||r.status);
     try{sessionStorage.removeItem("sn-mp")}catch(e){}$("mpOk").style.display="none";$("form").style.display="none";const d=$("done");d.style.display="block";d.focus();d.scrollIntoView({block:"start",behavior:"smooth"});
   }catch(e){btn.disabled=false;btn.textContent="Enviar inscripción";
-    oops(/^mp$/.test(e.message)?"No pude confirmar tu pago de Mercado Pago. Escríbeme por Instagram y lo revisamos.":/file/.test(e.message)?"No pude leer el comprobante. Prueba con un pantallazo (JPG o PNG) o un PDF.":"No se pudo enviar. Revisa tu conexión y vuelve a intentarlo. Si sigue fallando, escríbeme por Instagram.");}
+    oops(/^closed$/.test(e.message)?"Las inscripciones ya están cerradas. Si ya pagaste, escríbeme por Instagram y lo vemos.":/^mp$/.test(e.message)?"No pude confirmar tu pago de Mercado Pago. Escríbeme por Instagram y lo revisamos.":/file/.test(e.message)?"No pude leer el comprobante. Prueba con un pantallazo (JPG o PNG) o un PDF.":"No se pudo enviar. Revisa tu conexión y vuelve a intentarlo. Si sigue fallando, escríbeme por Instagram.");}
 });
 </script>
 </body>

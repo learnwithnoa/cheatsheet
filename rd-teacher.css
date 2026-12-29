@@ -250,3 +250,9 @@ html.rd #qLinks .ql-b button[data-qlcopy].ok:not(#_a){background:var(--pop)!impo
 @media print{#qLinks{display:none}}
 /* computers: the groups sit side by side, label on top */
 @media (min-width:641px){#qLinks .ql-all{display:flex;flex-wrap:wrap;gap:10px 26px;padding-top:8px;border-top:1px dotted var(--line)}#qLinks .ql-g{display:block;padding:0;border:0}#qLinks .ql-k{display:block;margin-bottom:5px}}
+
+/* Dec 29 2026: dates and amounts readable on the light paper, whatever older theme is saved on the device */
+html.rd:not([data-rdt="night"]){--c-green:#0B6B41;--c-amber:#8A5200;--c-sky:#1C5FB0;--c-coral:#A8431F}
+/* Student news in normal letters, not capitals */
+html.rd .news-list .news-i:not(#_x):not(#_y){text-transform:none!important;letter-spacing:0;font:500 15px/1.45 var(--display)!important}
+@media (max-width:640px){html.rd .club-t select{padding-left:8px!important;padding-right:22px!important;font-size:13px!important;letter-spacing:0!important}}

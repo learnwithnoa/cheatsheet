@@ -2951,7 +2951,7 @@ const FB_MAIL="learnwithnoa@gmail.com";
 const fbSection=document.getElementById("fbSection"), fbMsg=document.getElementById("fbMsg"), fbName=document.getElementById("fbName"), fbGmail=document.getElementById("fbGmail"), fbErr=document.getElementById("fbErr");
 let fbType="Something's missing";
 /* Dec 24 2026 (sweep, Noa): a few clear parts of Hibi instead of every page in the menu (it was a list of 48) */
-const fbOpts=[["General","General / the whole page"],["home","Home"],["coaching","My coaching or Sin Nervios (my classes)"],["club","Club: classes, wall, recordings, podcast"],["notebook","My notebook: words, notes, flashcards"],
+const fbOpts=[["General","General / the whole page"],["home","Home"],["coaching","My coaching or Sin Nervios (my classes)"],["club","Club: classes, wall, recordings"],["notebook","My notebook: words, notes, flashcards"],
   ["quiz","Practice: grammar and pronunciation"],["packs","Practice: word packs and job interviews"],["grammar","Grammar pages in the menu (verb tenses, articles…)"],["tools","Translator, I'm stuck! and other tools"],
   ["buddy","Study buddy, Buddy park, duels, members map"],["settings","Sign-in, my profile, settings, music, timer"]];
 fbSection.innerHTML=fbOpts.map(o=>'<option value="'+o[0]+'">'+esc(o[1])+'</option>').join("");

@@ -1574,6 +1574,7 @@ async function health(env) {
 // The page asks for a plan; the amount is decided HERE (never by the page). After paying, MP sends them back to hibi.cl/sinnervios/?mp=ok&payment_id=…, and the form sends that id instead of a receipt.
 const COURSE_MP = { pre: { amt: 78000, title: "Curso Sin Nervios · preventa", until: "2026-12-29T02:59:59Z" }, normal: { amt: 88500, title: "Curso Sin Nervios" }, duo: { amt: 156000, title: "Curso Sin Nervios · dúo (2 cupos)" } };
 const COURSE_REF = "sinnervios-2027-01";
+const COURSE_CLOSE = "2027-01-05T23:00:00Z";   // class 1, Tue Jan 5 2027 20:00 Chile (same time in sinnervios/index.html)
 async function courseMpPref(env, plan, origin) {
   const P = COURSE_MP[plan]; if (!P) throw new Error("plan");
   const back = "https://hibi.cl/sinnervios/";
@@ -1589,6 +1590,9 @@ async function courseMp(env, req) {
   let b; try { b = JSON.parse(await req.text()); } catch (e) { return json({ error: "bad request" }, 400, req); }
   const plan = String(b.plan || ""); const P = COURSE_MP[plan]; if (!P) return json({ error: "plan" }, 400, req);
   if (P.until && Date.now() > Date.parse(P.until)) return json({ error: "ended" }, 400, req);
+  if (Date.now() >= Date.parse(COURSE_CLOSE)) return json({ error: "closed" }, 400, req);   // Noa, Dec 29 2026: no more payments once class 1 starts or it's full
+  const left = await courseSeats(env, req).then((r) => r.json()).then((x) => (Number.isFinite(x && x.left) ? x.left : 6)).catch(() => 6);
+  if (left < (plan === "duo" ? 2 : 1)) return json({ error: "full" }, 400, req);
   const st = plain(await fs(env, "GET", "billingConfig/coursemp")) || {}, hr = Math.floor(Date.now() / 3600e3);
   const n = +st.hour === hr ? (+st.n || 0) : 0; if (n >= 60) return json({ error: "busy" }, 429, req);
   await patch(env, "billingConfig/coursemp", { hour: String(hr), n: String(n + 1) });
@@ -1609,7 +1613,8 @@ async function courseSignup(env, req) {
   const raw = await req.text(); if (raw.length > 9000000) return json({ error: "too big" }, 413, req);
   let b; try { b = JSON.parse(raw); } catch (e) { return json({ error: "bad request" }, 400, req); }
   if (b.hp) return json({ ok: true }, 200, req);   // hidden field only bots fill in
-  const s = (v, n) => String(v || "").replace(/\s+/g, " ").trim().slice(0, n);
+  if (Date.now() >= Date.parse(COURSE_CLOSE) && !b.mpPay) return json({ error: "closed" }, 400, req);   // (someone who had already paid by card can still finish)
+  const s =(v, n) => String(v || "").replace(/\s+/g, " ").trim().slice(0, n);
   const d = { course: s(b.course, 40) || "sinnervios-2027-01", name: s(b.name, 120), email: normEmail(b.email).slice(0, 160), ig: s(b.ig, 60).replace(/^@+/, ""),
     rut: s(b.rut, 20), addr: s(b.addr, 200),   // for Noa's boleta de honorarios (Dec 20 2026); only in Noa's email + courseSignups
     level: s(b.level, 30), src: s(b.src, 40), blocker: String(b.blocker || "").trim().slice(0, 1500), paid: s(b.paid, 40), friend: s(b.friend, 120), friendPays: !!b.friendPays, accepted: !!b.accepted };

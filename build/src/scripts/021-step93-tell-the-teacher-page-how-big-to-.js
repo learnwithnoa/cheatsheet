@@ -8,7 +8,8 @@
     const open=full||vis(document.getElementById("musicPanel"))||vis(document.getElementById("authPanel"))||vis(document.getElementById("csPanel"))||vis(document.getElementById("clBellPanel"))||!!document.querySelector("#tNotif .tn-box")||!!document.getElementById("clDm");
     const h=document.querySelector("header.top"), r=h?h.getBoundingClientRect():{width:0,height:0};
     const cs=getComputedStyle(document.documentElement).colorScheme||"normal";
-    return {tbx:1,open,full,w:Math.ceil(r.width),h:Math.ceil(r.height),cs};
+    const first=h&&!open?[...h.querySelectorAll("button")].filter(vis).reduce((m,b)=>Math.min(m,b.getBoundingClientRect().left),1e9):1e9;   /* Dec 29 2026: the first button's edge was cut off */
+    return {tbx:1,open,full,w:Math.ceil(Math.max(r.width,first<1e8?r.right-first+3:0)),h:Math.ceil(r.height),cs};
   }
   function send(){ q=0; const st=state(), k=JSON.stringify(st); if(k===last) return; last=k; try{ parent.postMessage(st,location.origin); }catch(e){} }
   let q=0; const kick=()=>{ if(!q) q=requestAnimationFrame(send); };

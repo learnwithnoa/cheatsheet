@@ -1026,7 +1026,7 @@ if 'id:"2026-1221-map"' not in s:
 # Dec 21: Hibi 3.3 — word packs become stage modules (quiet: no pop-up)
 s=open(p,encoding="utf-8").read()
 if 'id:"2026-1221-packs"' not in s:
-    s=s.replace(a,a+'''  {id:"2026-1221-packs", date:"December 21, 2026", title:"Hibi 3.3: word packs with real exercises", items:[
+    s=s.replace(a,a+'''  {id:"2026-1221-packs", big:true, date:"December 21, 2026", title:"Hibi 3.3: word packs with real exercises", items:[
     ["📦","Seven new practice packs","Everyday expressions, Everyday phrasal verbs, More word pairs, Travel, English at work, Meetings and workshops, and Pets and animals now work like Grammar: a short lesson to read first, stages with exercises, a test and a ⭐ Advanced stage. Find them in <b>Practice → Word packs</b>.",""],
     ["🧸","Fourteen new toys","Finish a pack to get a toy for your study buddy, and pass its ⭐ Advanced stage for a second one.",""],
     ["📋","Word lists","The plain word lists with flashcards are still there, under the packs.",""]
@@ -1160,6 +1160,16 @@ if 'id:"2026-1229-zoomrec"' not in s:
   {id:"2026-1229-pull", date:"December 29, 2026", title:"Pull to refresh and a doodles switch", items:[
     ["🔄","Pull down to refresh","On your phone, at the top of any page, pull down with your finger and let go: Hibi refreshes."],
     ["✏️","Turn off the pencil doodles","Not a fan of the little drawings? Switch them off in <b>Settings → Look & feel → Pencil doodles</b>."]
+  ], quiet:1},
+''')
+    open(p,"w",encoding="utf-8").write(s)
+
+# Dec 29 2026 (Noa): sweep
+s=open(p,encoding="utf-8").read()
+if 'id:"2026-1229-sweep"' not in s:
+    assert s.count(a)==1
+    s=s.replace(a,a+'''  {id:"2026-1229-sweep", date:"December 29, 2026", title:"An easier menu on phones", items:[
+    ["📱","Menu names you can read","On phones and tablets, the name of the folder you're in was dark on black. Now it's easy to read."]
   ], quiet:1},
 ''')
     open(p,"w",encoding="utf-8").write(s)

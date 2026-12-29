@@ -99,7 +99,7 @@ location.replace("bienvenida.html"+location.search);}catch(e){}})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap">
-<link rel="stylesheet" href="css/s-12065e805681.css"><link rel="stylesheet" href="css/s-9d9425f366fe.css"><link rel="stylesheet" href="css/s-1156cbf356cc.css"><link rel="stylesheet" href="css/s-e7d5e2fe4644.css">
+<link rel="stylesheet" href="css/s-12065e805681.css"><link rel="stylesheet" href="css/s-9d9425f366fe.css"><link rel="stylesheet" href="css/s-bea5d2f550d7.css"><link rel="stylesheet" href="css/s-e7d5e2fe4644.css">
 
 <header class="top">
   <div class="top-in">
@@ -554,7 +554,7 @@ document.addEventListener("click",e=>{ if(e.target.closest("#hdrWord")){ const f
 document.addEventListener("click",e=>{ const a=e.target.closest("a.brand"); if(!a||e.metaKey||e.ctrlKey||e.shiftKey) return; e.preventDefault(); e.stopPropagation(); try{ localStorage.setItem("eep-view","notes"); }catch(er){} history.replaceState(null,"",location.pathname); location.reload(); },true);
 </script>
 
-<script src="js/h-ba9f0c51e4f7.js"></script>
+<script src="js/h-ae6dbbf94b48.js"></script>
 
 <script>document.addEventListener("click",e=>{ const b=e.target.closest("[data-vsetgo]"); if(!b) return; e.preventDefault(); if(typeof window.csVocSet==="function") window.csVocSet(b.dataset.vsetgo); });</script>
 
@@ -563,7 +563,7 @@ document.addEventListener("click",e=>{ const a=e.target.closest("a.brand"); if(!
   <p class="lede">This week's classes and Zoom links, the community wall, recordings, the calendar and everyone in the club.</p>
   <div class="cl-wrap" id="clubMain"><p class="muted">Loading…</p></div>
 </section>
-<script src="js/h-cc021039a896.js"></script>
+<script src="js/h-c60b324da919.js"></script>
 <script src="js/h-638318abcd91.js"></script>
 <section class="view" id="v-translate" hidden>
   <h1><em>Translator</em></h1>
@@ -1684,13 +1684,13 @@ document.addEventListener("click",e=>{ const a=e.target.closest("a.brand"); if(!
   <div class="note-actions"><button class="pill-btn pill-green" type="submit">Save word</button><span class="count kbd-hint">Enter saves · Esc closes</span></div>
 </form>
 
-<script src="js/h-a64f3edf6cf8.js"></script>
+<script src="js/h-270fbc6e56b7.js"></script>
 <script>
 /* ---- a newer Hibi is online ----
    Dec 13 2026 (Noa): fewer interruptions. Normal updates never show a bar: Hibi refreshes quietly when the person comes back
    to it after 60+ minutes away and isn't busy (typing, mid-exercise), or simply the next time they open it.
    The "Hibi just got an update" bar only shows for a must-have fix: version.json "must" (from build/MUST_UPDATE) newer than this page. */
-(function(){ const BUILD="20261229122107"; let hiddenAt=0, shown=false;
+(function(){ const BUILD="20261229142225"; let hiddenAt=0, shown=false;
   const busy=()=>!!(window.__csBusy&&window.__csBusy());
   async function latest(){ try{ const r=await fetch("version.json?t="+Date.now(),{cache:"no-store"}); if(!r.ok) return null; return await r.json(); }catch(e){ return null; } }
   function offer(){ if(shown) return; shown=true; const b=document.createElement("div"); b.className="cs-upd"; b.setAttribute("role","status");
@@ -1736,7 +1736,8 @@ document.addEventListener("click",e=>{ const a=e.target.closest("a.brand"); if(!
     const open=full||vis(document.getElementById("musicPanel"))||vis(document.getElementById("authPanel"))||vis(document.getElementById("csPanel"))||vis(document.getElementById("clBellPanel"))||!!document.querySelector("#tNotif .tn-box")||!!document.getElementById("clDm");
     const h=document.querySelector("header.top"), r=h?h.getBoundingClientRect():{width:0,height:0};
     const cs=getComputedStyle(document.documentElement).colorScheme||"normal";
-    return {tbx:1,open,full,w:Math.ceil(r.width),h:Math.ceil(r.height),cs};
+    const first=h&&!open?[...h.querySelectorAll("button")].filter(vis).reduce((m,b)=>Math.min(m,b.getBoundingClientRect().left),1e9):1e9;   /* Dec 29 2026: the first button's edge was cut off */
+    return {tbx:1,open,full,w:Math.ceil(Math.max(r.width,first<1e8?r.right-first+3:0)),h:Math.ceil(r.height),cs};
   }
   function send(){ q=0; const st=state(), k=JSON.stringify(st); if(k===last) return; last=k; try{ parent.postMessage(st,location.origin); }catch(e){} }
   let q=0; const kick=()=>{ if(!q) q=requestAnimationFrame(send); };
@@ -1925,7 +1926,7 @@ window.__csBusy = function(){
   setTimeout(place,1500); setTimeout(place,4000);
 })();
 </script>
-<script src="js/h-d5fba45b6278.js"></script>
+<script src="js/h-d4d4c23ea9f5.js"></script>
 <script>
 /* step137: a real window.toast (before, window.toast was just the #toast element, so these messages never showed) */
 (function(){

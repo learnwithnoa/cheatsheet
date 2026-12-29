@@ -23,9 +23,8 @@
     row.dataset.hbPay="1";
     const wrap=document.createElement("div"); wrap.className="hb-pay";
     wrap.innerHTML=`<div class="hb-pay-row">
-        <button class="hb-pay-btn" data-hbjoin="monthly">💛 Join now<small>${clp(35000)} a month · cancel anytime</small></button>
-        <button class="hb-pay-btn alt" data-hbjoin="yearly">Join for a year<small>${clp(210000)} · half price</small></button></div>
-      <p class="hb-pay-note">Secure card payment with Mercado Pago. You can cancel anytime, right here on Hibi.</p><p class="hb-pay-note hb-pp">Outside Chile? Pay in US dollars with PayPal: <button class="hb-pp-btn" data-hbjoin="monthly" data-pp="1">US$35 a month</button> · <button class="hb-pp-btn" data-hbjoin="yearly" data-pp="1">US$210 a year</button></p>`;
+        <button class="hb-pay-btn" data-hbjoin="monthly">💛 Join now<small>${clp(35000)} a month · cancel anytime</small></button></div>
+      <p class="hb-pay-note">Secure card payment with Mercado Pago. You can cancel anytime, right here on Hibi.</p><p class="hb-pay-note hb-pp">Outside Chile? Pay in US dollars with PayPal: <button class="hb-pp-btn" data-hbjoin="monthly" data-pp="1">US$35 a month</button></p>`;
     row.parentNode.insertBefore(wrap,row);
     const jb=row.querySelector(".cl-join-btn"); if(jb) jb.hidden=true;                    /* the pay buttons replace "I want to join" */
     const ab=row.querySelector(".cl-ask-btn"); if(ab) ab.textContent="💬 Questions first? Message Noa";
@@ -112,10 +111,11 @@
     const links=[];
     if(m.status==="active"||m.status==="grace") links.push(m.provider==="paypal"?`<a href="https://www.paypal.com/myaccount/autopay/" target="_blank" rel="noopener" style="font:700 13.5px var(--body);color:var(--accent,#2E6FD8)">${m.status==="grace"?"Fix my payment in PayPal ↗":"Manage in PayPal ↗"}</a>`:`<button data-hbmem="card">${m.status==="grace"?"Update my card":"Change card"}</button>`);
     if(m.status==="active") links.push(`<button class="danger" data-hbmem="cancel">Cancel membership</button>`);
-    const cta=m.status==="trial"?(payOn()?`<div class="hb-mem-cta"><button class="hb-pay-btn" data-hbjoin="monthly">💛 Stay in the club<small>${clp(35000)} a month</small></button><button class="hb-pay-btn alt" data-hbjoin="yearly">A year<small>${clp(210000)}</small></button></div><p class="hb-pay-note hb-pp">Outside Chile? Pay in US dollars with PayPal: <button class="hb-pp-btn" data-hbjoin="monthly" data-pp="1">US$35 a month</button> · <button class="hb-pp-btn" data-hbjoin="yearly" data-pp="1">US$210 a year</button></p>`
+    const cta=m.status==="trial"?(payOn()?`<div class="hb-mem-cta"><button class="hb-pay-btn" data-hbjoin="monthly">💛 Stay in the club<small>${clp(35000)} a month</small></button></div><p class="hb-pay-note hb-pp">Outside Chile? Pay in US dollars with PayPal: <button class="hb-pp-btn" data-hbjoin="monthly" data-pp="1">US$35 a month</button></p>`
       :`<div class="hb-mem-cta"><a class="hb-pay-btn" href="#" data-joindm="stay" style="text-decoration:none">💛 I want to stay</a></div>`):"";
+    const YEARLY=false;   /* Dec 29 2026 (Noa): the club is monthly only, no new yearly plans (people already on one keep it) */
     const upAmt=m.currency==="USD"?210:210000, upPct=m.amount?Math.round((1-upAmt/(12*m.amount))*100):0;
-    const upHTML=m.status==="active"&&m.kind==="m"&&payOn()&&upPct>=5?`<div class="hb-up"><button class="hb-up-pill" data-hbup="1" aria-expanded="false">📅 Switch to yearly <span>· ${upPct}% off</span></button></div>`:"";
+    const upHTML=YEARLY&&m.status==="active"&&m.kind==="m"&&payOn()&&upPct>=5?`<div class="hb-up"><button class="hb-up-pill" data-hbup="1" aria-expanded="false">📅 Switch to yearly <span>· ${upPct}% off</span></button></div>`:"";
     let min=false; try{ min=localStorage.getItem("hibi-mem-min")==="1"; }catch(e){}
     el.innerHTML=`<div class="hb-mem${warn?" warn":""}${min?" min":""}"><div class="hb-mem-h"><b>${String(m.status).startsWith("trial")?"🎁 Your free trial":"💛 Your membership"}</b><span class="hb-tag">${tag}</span><button class="hb-mem-min" data-hbmem="min" aria-expanded="${!min}" title="${min?"Show details":"Minimize"}">${min?"Show ▾":"Minimize ▴"}</button></div>
       <p>${line}</p>${m.card&&m.status!=="ended"?`<p class="hb-pay-note">Card: ${String(m.card).replace(/[<>&]/g,"")}</p>`:""}
