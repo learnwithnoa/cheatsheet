@@ -1,6 +1,54 @@
 {
   "days": [
     {
+      "date": "2026-12-30",
+      "by": "claude",
+      "items": [
+        {
+          "k": "celebrate",
+          "emoji": "🍇",
+          "title": "Madrid practises for New Year's Eve!",
+          "text": "In Spain, people eat 12 grapes at midnight on New Year's Eve, one for each chime of the clock. It's harder than it sounds! So tonight, December 30, crowds meet in Madrid's Puerta del Sol for a free rehearsal called the \"preúvas\".",
+          "word": "rehearsal",
+          "mean": "a practice before the real event",
+          "tr": "ensayo",
+          "es": "Hoy en Madrid se hacen las preúvas: un ensayo de las 12 uvas de Año Nuevo en la Puerta del Sol.",
+          "q": "What do people in your family do at midnight on New Year's Eve?",
+          "link": "https://www.que.es/2026/12/28/preuvas-puerta-del-sol-madrid",
+          "src": "Qué!",
+          "kind": "read"
+        },
+        {
+          "k": "space",
+          "emoji": "☀️",
+          "title": "This weekend, Earth is closest to the Sun",
+          "text": "Around January 3, Earth reaches its closest point to the Sun of the whole year, called perihelion. Wait, then why is it cold up north? Because seasons depend on how Earth is tilted, not on how far away the Sun is.",
+          "word": "tilted",
+          "mean": "leaning to one side, not straight",
+          "tr": "inclinado",
+          "es": "Cerca del 3 de enero la Tierra está en su punto más cercano al Sol, aunque en el norte sea invierno.",
+          "q": "Which season do you enjoy the most where you live, and why?",
+          "link": "https://earthsky.org/tonight/earth-comes-closest-to-sun-every-year-in-early-january/",
+          "src": "EarthSky",
+          "kind": "read"
+        },
+        {
+          "k": "good",
+          "emoji": "🌻",
+          "title": "The best good news of 2026",
+          "text": "Good Good Good, a news site that shares only positive stories, has listed its readers' favourite good news of 2026. It's a nice reminder that lots of good things happened this year too. Perfect reading for the last days of December!",
+          "word": "reminder",
+          "mean": "something that helps you remember",
+          "tr": "recordatorio",
+          "es": "Good Good Good reunió las buenas noticias favoritas de sus lectores en 2026.",
+          "q": "What was the best thing that happened to you this year?",
+          "link": "https://www.goodgoodgood.co/articles/top-good-news-stories-2026",
+          "src": "Good Good Good",
+          "kind": "read"
+        }
+      ]
+    },
+    {
       "date": "2026-12-29",
       "by": "claude",
       "items": [
@@ -620,54 +668,6 @@
           "q": "If you could break a world record, what would it be?",
           "link": "https://www.guinnessworldrecords.com/news/2026/12/best-world-records-of-2026-from-huge-chocolate-sculpture-to-woman-with-the-longest-hair",
           "src": "Guinness World Records",
-          "kind": "read"
-        }
-      ]
-    },
-    {
-      "date": "2026-12-16",
-      "by": "claude",
-      "items": [
-        {
-          "k": "celebrate",
-          "emoji": "🪅",
-          "title": "Las Posadas start tonight in Mexico!",
-          "text": "From today until December 24, groups in Mexico and Central America walk from house to house with candles. They sing to ask for a place to stay, and each night ends with a piñata and a big feast. Nine parties in a row!",
-          "word": "in a row",
-          "mean": "one after another, without a break",
-          "tr": "seguidas",
-          "es": "¡Hoy empiezan Las Posadas: nueve noches de cantos, piñatas y comida!",
-          "q": "What's a tradition your family or town has in December?",
-          "link": "https://en.wikipedia.org/wiki/Las_Posadas",
-          "src": "Wikipedia",
-          "kind": "read"
-        },
-        {
-          "k": "space",
-          "emoji": "🔭",
-          "title": "A new telescope's first look at Orion",
-          "text": "NASA's new Roman Space Telescope took a huge photo of the Orion Nebula, a cloud where baby stars are born. It needed only about 10 hours! The nebula is 1,500 light-years away, but you can see it without a telescope.",
-          "word": "without a telescope",
-          "mean": "just with your eyes",
-          "tr": "sin telescopio",
-          "es": "El nuevo telescopio Roman de la NASA fotografió la Nebulosa de Orión.",
-          "q": "What's the most beautiful thing you've ever seen in the night sky?",
-          "link": "https://scitechdaily.com/nasas-roman-space-telescope-reveals-what-has-been-hiding-inside-the-orion-nebula/",
-          "src": "SciTechDaily",
-          "kind": "read"
-        },
-        {
-          "k": "good",
-          "emoji": "🦌",
-          "title": "Gazelles chill under solar panels",
-          "text": "In Saudi Arabia, a solar park is now home to 38 sand gazelles. The panels give them shade up to 18 degrees cooler, and a fence keeps them safe. The plan: grow the herd to over 500!",
-          "word": "shade",
-          "mean": "a cooler, darker place out of the sun",
-          "tr": "sombra",
-          "es": "Unas gacelas viven felices a la sombra de paneles solares en Arabia Saudita.",
-          "q": "Where do you like to go to cool down on a really hot day?",
-          "link": "https://www.goodnewsnetwork.org/saudi-solar-park-proves-brilliant-breeding-ground-for-threatened-sand-gazelles/",
-          "src": "Good News Network",
           "kind": "read"
         }
       ]
