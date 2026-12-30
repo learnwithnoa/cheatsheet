@@ -33,6 +33,7 @@ echo "== Pull down to refresh"; TZ=America/Santiago node build/test/pull_t.js ||
 echo "== Send a message opens the chat"; TZ=America/Santiago node build/test/chatto_t.js || fail=1
 echo "== Sin Nervios sign-up closes"; node build/test/snclose_t.js || fail=1
 echo "== One-time club payments"; node build/test/clubpass_t.js || fail=1
+echo "== Class notes with formatting"; out=$(node build/test/notefmt_t.js 2>&1); echo "$out" | grep -v "^ok"; echo "$out" | grep -q "^notes format: all good" || fail=1
 echo "== Clock changes"; python3 build/test/tz_t.py || fail=1
 if [ $fail = 0 ]; then echo "ALL GOOD"; else echo "SOMETHING FAILED"; fi
 exit $fail

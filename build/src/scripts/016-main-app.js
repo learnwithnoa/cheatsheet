@@ -1075,7 +1075,7 @@ fcShuffle();
     else if(s) body='<div class="nb-sum">'+render(s.s)+'</div>'+(fresh?"":'<p class="nb-stale">You added or changed notes since this summary. <button class="foot-link" type="button" data-nbsum="'+key+'">Update summary</button></p>');
     else if(errs[key]) body='<p class="nb-err" role="alert">'+esc(errs[key])+'</p><button class="pill-btn" type="button" data-nbsum="'+key+'">Try again</button>';
     else body= aiReady()? '<button class="pill-btn pill-green" type="button" data-nbsum="'+key+'">✨ Summarize this week</button>' : '<p class="muted" style="margin:0">Summaries will appear here when the AI is available.</p>';
-    const orig='<details class="nb-orig"><summary>My notes ('+g.list.length+')</summary>'+g.list.map(n=>'<div class="nb-note"><div class="nb-day">'+dayTxt(n.t)+'</div><div class="nb-txt">'+esc(n.text)+'</div></div>').join("")+'</details>';
+    const orig='<details class="nb-orig"><summary>My notes ('+g.list.length+')</summary>'+g.list.map(n=>'<div class="nb-note"><div class="nb-day">'+dayTxt(n.t)+'</div><div class="nb-txt">'+window.__rn.note(n)+'</div></div>').join("")+'</details>';
     return '<article class="card nb-week">'+head+body+orig+'</article>';
   }
   let G=[];
@@ -2493,15 +2493,19 @@ const fmtTime=t=>new Date(t).toLocaleTimeString("en-US",{hour:"numeric",minute:"
 const fmtMonth=t=>new Date(t).toLocaleDateString("en-US",{month:"long",year:"numeric"});
 document.getElementById("cnToday").textContent="Today · "+new Date().toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric"});
 freeNotes.value=LS.get("ncs-freenotes","");
-freeNotes.addEventListener("input",()=>{ clearTimeout(freeT); freeT=setTimeout(()=>{ freeSaved.textContent= LS.set("ncs-freenotes",freeNotes.value)?"Draft saved as you type ✓":"This browser blocks storage, so notes won't be kept"; },500); });
-document.getElementById("cnDraft").addEventListener("click",()=>{ clearTimeout(freeT); const ok=LS.set("ncs-freenotes",freeNotes.value); freeSaved.textContent=ok?"Draft saved ✓ "+new Date().toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit"}):"This browser blocks storage, so notes won't be kept"; toast(ok?"💾 Draft saved. It stays here until you move it to your notes.":"This browser blocks storage"); });
+/* Dec 29 2026 (Noa): formatting (078-note-format.js). ncs-freenotes = the plain text, as always; ncs-freenotes-h {t,h} = the formatted copy, used only if t is still the same text */
+const fnRN=window.__rn.mount(freeNotes,(()=>{ const f=LS.get("ncs-freenotes-h",null); return f&&f.t===freeNotes.value?f.h:""; })());
+const saveDraft=()=>{ const h=fnRN.html(); if(h||LS.get("ncs-freenotes-h",null)) LS.set("ncs-freenotes-h",h?{t:freeNotes.value,h}:null); return LS.set("ncs-freenotes",freeNotes.value); };
+freeNotes.addEventListener("input",()=>{ clearTimeout(freeT); freeT=setTimeout(()=>{ freeSaved.textContent= saveDraft()?"Draft saved as you type ✓":"This browser blocks storage, so notes won't be kept"; },500); });
+document.getElementById("cnDraft").addEventListener("click",()=>{ clearTimeout(freeT); const ok=saveDraft(); freeSaved.textContent=ok?"Draft saved ✓ "+new Date().toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit"}):"This browser blocks storage, so notes won't be kept"; toast(ok?"💾 Draft saved. It stays here until you move it to your notes.":"This browser blocks storage"); });
 document.getElementById("cnSave").addEventListener("click",()=>{
   const text=freeNotes.value.trim();
   if(!text){ toast("Write something first"); freeNotes.focus(); return; }
-  cnotes.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),text,t:Date.now()});
+  clearTimeout(freeT); const h=fnRN.html();
+  cnotes.push(Object.assign({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),text,t:Date.now()},h?{h}:{}));
   setTimeout(()=>{ if(window.csSuggestWords) window.csSuggestWords(text); },400);
   const ok=LS.set("ncs-classnotes",cnotes);
-  freeNotes.value=""; LS.set("ncs-freenotes",""); freeSaved.textContent="Your draft is saved as you type";
+  fnRN.set("",""); saveDraft(); freeSaved.textContent="Your draft is saved as you type";
   renderCN(); toast(ok?"📥 Moved to your class notes in My notebook":"Saved for now, but this browser blocks storage");
 });
 function renderCN(){
@@ -2520,15 +2524,19 @@ function renderCN(){
     if(x.id===cnEditing){
       html+='<form class="card cn-card" data-cnform="'+x.id+'"><div class="cn-head"><span class="cn-day">'+fmtLong(x.t)+'</span></div><label for="cnEdit" class="sr">Edit note</label><textarea id="cnEdit">'+esc(x.text)+'</textarea><div class="note-actions"><button class="pill-btn" type="submit">Save changes</button><button class="swap" type="button" data-cncancel>Cancel</button></div></form>';
     } else {
-      html+='<article class="card cn-card"><div class="cn-head"><span class="cn-day">'+fmtLong(x.t)+'</span><span class="cn-time">'+fmtTime(x.t)+'</span><div class="wbtns"><button class="del edit" type="button" data-cnwords="'+x.id+'" title="Find new words and expressions in this note">✨ Find words</button><button class="del edit" type="button" data-cncopy="'+x.id+'">📋 Copy</button><button class="del edit" type="button" data-cnedit="'+x.id+'">✏️ Edit</button><button class="del cn-delb" type="button" data-cndel="'+x.id+'">🗑️ Delete</button></div></div><div class="cn-text">'+esc(x.text)+'</div></article>';
+      html+='<article class="card cn-card"><div class="cn-head"><span class="cn-day">'+fmtLong(x.t)+'</span><span class="cn-time">'+fmtTime(x.t)+'</span><div class="wbtns"><button class="del edit" type="button" data-cnwords="'+x.id+'" title="Find new words and expressions in this note">✨ Find words</button><button class="del edit" type="button" data-cncopy="'+x.id+'">📋 Copy</button><button class="del edit" type="button" data-cnedit="'+x.id+'">✏️ Edit</button><button class="del cn-delb" type="button" data-cndel="'+x.id+'">🗑️ Delete</button></div></div><div class="cn-text" data-cnt="'+x.id+'">'+window.__rn.note(x)+'</div></article>';
     }
   });
   cnList.innerHTML=html;
+  { const t=document.getElementById("cnEdit"), x=t&&cnotes.find(y=>y.id===cnEditing); if(x) window.__rn.mount(t,x.h||""); }
 }
+const cnHead=x=>fmtLong(x.t);
 const noteToText=x=>fmtLong(x.t)+"\n"+x.text;
 cnList.addEventListener("click",async e=>{
+  /* tick a checklist in a saved note */
+  const li=e.target.closest(".cn-text .ck>li"); if(li&&e.clientX-li.getBoundingClientRect().left<28){ const w=li.closest("[data-cnt]"), x=cnotes.find(y=>y.id===w.dataset.cnt); if(x&&window.__rn.tick(x,[...w.querySelectorAll(".ck>li")].indexOf(li))){ LS.set("ncs-classnotes",cnotes); li.classList.toggle("on"); } return; }
   const fw=e.target.closest("[data-cnwords]"); if(fw){ const x=cnotes.find(y=>y.id===fw.dataset.cnwords); const card=fw.closest(".cn-card"); if(!x||!card) return; let box=card.querySelector(".cn-sug"); if(!box){ box=document.createElement("div"); box.className="cn-sug"; box.setAttribute("aria-live","polite"); const hd=card.querySelector(".cn-head"); if(hd) hd.after(box); else card.appendChild(box); } if(window.csSuggestWords) window.csSuggestWords(x.text,box,true); return; }
-  const c=e.target.closest("[data-cncopy]"); if(c){ const x=cnotes.find(y=>y.id===c.dataset.cncopy); if(x) toast(await copyText(noteToText(x))?"Note copied":"Your browser blocked copying"); return; }
+  const c=e.target.closest("[data-cncopy]"); if(c){ const x=cnotes.find(y=>y.id===c.dataset.cncopy); if(x) toast((await window.__rn.copy([x],cnHead))||(await copyText(noteToText(x)))?"Note copied":"Your browser blocked copying"); return; }
   const ed=e.target.closest("[data-cnedit]"); if(ed){ cnEditing=ed.dataset.cnedit; renderCN(); const t=document.getElementById("cnEdit"); if(t) t.focus(); return; }
   if(e.target.closest("[data-cncancel]")){ cnEditing=null; renderCN(); return; }
   const d=e.target.closest("[data-cndel]"); if(!d) return;
@@ -2539,14 +2547,14 @@ cnList.addEventListener("submit",e=>{
   const f=e.target.closest("[data-cnform]"); if(!f) return; e.preventDefault();
   const x=cnotes.find(y=>y.id===f.dataset.cnform); const v=document.getElementById("cnEdit").value.trim();
   if(!v){ document.getElementById("cnEdit").focus(); return; }
-  if(x){ x.text=v; LS.set("ncs-classnotes",cnotes); } cnEditing=null; renderCN(); toast("Changes saved");
+  if(x){ const rn=document.getElementById("cnEdit").__rn, h=rn?rn.html():""; x.text=v; if(h) x.h=h; else delete x.h; LS.set("ncs-classnotes",cnotes); } cnEditing=null; renderCN(); toast("Changes saved");
 });
 cnList.addEventListener("keydown",e=>{ if(e.key==="Escape"&&cnEditing){ cnEditing=null; renderCN(); } });
 cnSearch.addEventListener("input",renderCN);
 document.getElementById("cnCopyAll").addEventListener("click",async()=>{
   if(!cnotes.length){ toast("No notes to copy yet"); return; }
-  const txt=cnotes.slice().sort((a,b)=>a.t-b.t).map(noteToText).join("\n\n");
-  toast(await copyText(txt)? cnotes.length+(cnotes.length===1?" note":" notes")+" copied. Paste them into your Doc or notes app.":"Your browser blocked copying");
+  const all=cnotes.slice().sort((a,b)=>a.t-b.t), txt=all.map(noteToText).join("\n\n");
+  toast((await window.__rn.copy(all,cnHead))||(await copyText(txt))? cnotes.length+(cnotes.length===1?" note":" notes")+" copied. Paste them into your Doc or notes app.":"Your browser blocked copying");
 });
 renderCN();
 renderWords();

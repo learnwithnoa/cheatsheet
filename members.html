@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="script-src 'self' https://apis.google.com https://www.gstatic.com https://www.google.com https://login.hibi.cl 'sha256-S2hqfKjPLrsm8LF6mmldg9uYrauf8BLbi5xrLhL/N40=' 'sha256-17db0FIJbGpLLmIh3GUp5cuPw300MUSrCKmMKxcRRpc=' 'sha256-xDfB+P/iwlreTBJcc32grZWfyJcHMpNHgm2yiYDqnJg=' 'sha256-111CVnGN1FnswOPxPi0j+U/ohtXD9zJ+T2Gzx3N5Fa0=' 'sha256-v2GgZTIapXzubhHZuQHKKaOD7k/c/z3bXlJ+QJBEyHw=' 'sha256-pOImn03JkMNjRmxPcezHBdev1y4pwKSXXOwBP97a4U8='; object-src 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="script-src 'self' https://apis.google.com https://www.gstatic.com https://www.google.com https://login.hibi.cl 'sha256-S2hqfKjPLrsm8LF6mmldg9uYrauf8BLbi5xrLhL/N40=' 'sha256-17db0FIJbGpLLmIh3GUp5cuPw300MUSrCKmMKxcRRpc=' 'sha256-xDfB+P/iwlreTBJcc32grZWfyJcHMpNHgm2yiYDqnJg=' 'sha256-111CVnGN1FnswOPxPi0j+U/ohtXD9zJ+T2Gzx3N5Fa0=' 'sha256-v2GgZTIapXzubhHZuQHKKaOD7k/c/z3bXlJ+QJBEyHw=' 'sha256-boJDoPu3+P1Q490t6EJvwDJA/LN/HNcZBAeeGW/Whgo='; object-src 'none'; base-uri 'self'">
 <link rel="icon" href="favicon-32.png?v=3" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -667,7 +667,7 @@ function renderUsage() {
     ${clicksHtml(per)}` : `<p class="hint" style="margin:6px 0 0">No data yet. Counting started on November 6, 2026, so give it a few days.</p>`}`;
 }
 /* Dec 19 2026 (Noa): what members click (usage.js CLICKS), to decide what to keep, move or remove. Counting started Dec 19, 2026. Members aren't told. */
-const USE_C = { "c:stuck": "🆘 I'm stuck (Home)", "c:ticket-home": "🎫 Boarding pass on Home", "c:ticket-club": "🎫 Next-class pass on Club", "c:buddy-note": "🐾 \"Say hi to your buddy\" (Home)",
+const USE_C = { "c:note-format": "✏️ Formatting in class notes", "c:stuck": "🆘 I'm stuck (Home)", "c:ticket-home": "🎫 Boarding pass on Home", "c:ticket-club": "🎫 Next-class pass on Club", "c:buddy-note": "🐾 \"Say hi to your buddy\" (Home)",
   "c:thought-love": "💛 I like this (Thought for today)", "c:thought": "🖼️ Thought for today picture", "c:movie": "🎬 Movie Night card", "c:santa": "🎅 Secret Santa card", "c:arrange": "✏️ Arrange Home",
   "c:home-club": "🌼 This week in the club (Home card)", "c:word-day": "📖 Word of the day", "c:world": "🌍 Around the world", "c:review": "🔁 Words to review", "c:duels": "⚔️ Duels card", "c:stoic": "🏛️ Daily Stoic",
   "c:recording": "🎬 Opened a club recording", "c:stage-start": "▶️ Started a practice stage", "b:go": "🐾 Buddy: go to a page", "b:feed": "🍪 Fed the buddy", "b:pet": "✋ Petted the buddy", "b:open": "🏠 Opened the buddy's home",

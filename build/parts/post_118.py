@@ -1173,3 +1173,15 @@ if 'id:"2026-1229-sweep"' not in s:
   ], quiet:1},
 ''')
     open(p,"w",encoding="utf-8").write(s)
+
+# Dec 29 2026 (Noa): class notes with formatting
+s=open(p,encoding="utf-8").read()
+if 'id:"2026-1229-notes"' not in s:
+    assert s.count(a)==1
+    s=s.replace(a,a+'''  {id:"2026-1229-notes", date:"December 29, 2026", title:"Class notes with bold, colors and lists", items:[
+    ["✏️","Format your class notes","In <b>My notebook → Class notes</b> you now have <b>bold</b>, <i>italic</i>, underline, strikethrough, three highlighters, headings, bullets, numbers and checklists. The notes you already have stay the same.","classnotes"],
+    ["✅","Fix a mistake","Select what you got wrong and press <b>✗→✓</b>. It gets crossed out and you write the right version next to it.","classnotes"],
+    ["⌨️","Keyboard shortcuts","On a computer, tap <b>Shortcuts</b> above your notes to see them all. You can also type <b>-</b> and a space for a list, or <b>[]</b> and a space for a checklist.","classnotes"]
+  ], quiet:1},
+''')
+    open(p,"w",encoding="utf-8").write(s)
