@@ -216,29 +216,42 @@ trBtn.addEventListener("click",async()=>{
   const t=trIn.value.trim(); if(!t||!sample) { trIn.focus(); return; }
   if(ctrl) ctrl.abort(); ctrl=new AbortController();
   trOut.classList.remove("placeholder"); trOut.textContent="Translating…"; trBtn.disabled=true; trOut.dataset.tr=""; trOut.dataset.en="";
-  document.getElementById("trNote").hidden=true; document.getElementById("trSay").hidden=true;
+  const tip=document.getElementById("trTip"), note=document.getElementById("trNote"); let force="";
+  note.hidden=true; tip.hidden=true; document.getElementById("trSay").hidden=true;
+  const bare=x=>String(x||"").toLowerCase().replace(/[\s.,;:!?¡¿"“”'’]+/g," ").trim();
   const prompt="You help a Spanish-speaking (Chilean) English learner. The text below is in Spanish or English. The learner chose "+(dir==="es-en"?"Spanish → English":"English → Spanish")+", but they may have written in the other language: detect the real language yourself.\n"+
     "Translate it into the other language: Spanish into natural, everyday English; English into natural Chilean Spanish.\n"+
     "Reply with ONLY a JSON object, no code fences:\n"+
     "{\"from\": \"es\" or \"en\", \"translation\": \"the translation\", \"also\": \"a more natural or common alternative, or an empty string\", \"say\": \"a learner-friendly American English pronunciation respelling of the ENGLISH text (the original if it is English, otherwise the translation), with the stressed syllable in CAPITALS and hyphens between syllables, like KUMF-ter-buhl for comfortable or ai-m LUK-ing FOR-werd tuh it. Use simple English spelling, no IPA. Empty string if the English text is longer than 10 words.\"}\n\nText:\n"+t;
   try{
     const r=await sample(prompt,{modelTier:"quick",signal:ctrl.signal});
-    let j=null; try{ j=JSON.parse(String(r.text||"").replace(/^[^{]*/,"").replace(/[^}]*$/,"")); }catch(er){}
-    if(!j||!j.translation){ trOut.textContent=r.text; trOut.dataset.tr=String(r.text||"").split("\n")[0]; return; }
-    const from=j.from==="en"?"en":"es";
-    if((from==="en")!==(dir==="en-es")){ dir=from==="en"?"en-es":"es-en"; updateLinks(); const n=document.getElementById("trNote"); n.hidden=false; n.textContent=from==="en"?"✨ That looks like English, so I translated it into Spanish.":"✨ That looks like Spanish, so I translated it into English."; }
+    const read=x=>{ try{ return JSON.parse(String(x||"").replace(/^[^{]*/,"").replace(/[^}]*$/,"")); }catch(er){ return null; } };
+    let j=read(r.text), same=false;
+    if(!j||!j.translation){ trOut.textContent=r.text; trOut.dataset.tr=String(r.text||"").split("\n")[0]; tip.hidden=false; return; }
+    let from=j.from==="en"?"en":"es";
+    /* Dec 30 2026 (Noa): "seemed" came back as "seemed" because the AI guessed Spanish. The same word back = ask once more as the OTHER language
+       (not the chosen direction: it starts on Spanish → English, so it's often the wrong one). Still the same = it really is the same word (hotel). */
+    if(bare(j.translation)===bare(t)){
+      trOut.textContent="Checking again…"; force=from==="en"?"es":"en";
+      const r2=await sample(prompt.replace("The text below is in Spanish or English.","The text below is in "+(force==="en"?"English":"Spanish")+".").replace(/ The learner chose [^\n]*\n/,"\n")+"\n\n(Set \"from\" to \""+force+"\". Repeat the same word only if it is really spelled the same in both languages.)",{modelTier:"quick",signal:ctrl.signal});
+      const k=read(r2.text); if(!k||!k.translation) throw new Error("no answer");
+      same=bare(k.translation)===bare(t); if(!same){ j=k; from=force; }
+    }
+    tip.hidden=false;
+    if(same){ note.hidden=false; note.textContent="It's the same word in both languages."; }
+    else if((from==="en")!==(dir==="en-es")){ dir=from==="en"?"en-es":"es-en"; updateLinks(); const n=note; n.hidden=false; n.textContent=from==="en"?"✨ That looks like English, so I translated it into Spanish.":"✨ That looks like Spanish, so I translated it into English."; }
     trOut.innerHTML=esc(j.translation)+(j.also&&String(j.also).trim()?'<span class="tr-also">Also: '+esc(j.also)+'</span>':"");
     trOut.dataset.tr=j.translation; trOut.dataset.en= from==="en"? t : j.translation;
     if(j.say&&String(j.say).trim()){ document.getElementById("trSayP").textContent=j.say; document.getElementById("trSay").hidden=false; }
   }catch(e){
     if(window.csCheckUpdate) window.csCheckUpdate();
     if(!(e&&e.name==="AbortError")){
-      let ok=false;
+      let ok=false; if(force&&dir.slice(0,2)!==force){ dir=force==="en"?"en-es":"es-en"; updateLinks(); }
       try{ const r2=await fetch("https://api.mymemory.translated.net/get?q="+encodeURIComponent(t.slice(0,480))+"&langpair="+(dir==="es-en"?"es|en":"en|es"),{signal:ctrl.signal});
         const j2=await r2.json(); const tx=j2&&j2.responseData&&j2.responseData.translatedText;
         if(r2.ok&&tx&&!/MYMEMORY WARNING|INVALID|QUERY LENGTH/i.test(tx)){ const clean=String(tx).replace(/&#39;/g,"’").replace(/&quot;/g,'"').replace(/&amp;/g,"&");
           trOut.innerHTML=esc(clean)+'<span class="tr-also">Quick translation (the smart translator is busy). For more options, try Google Translate or DeepL below.</span>';
-          trOut.dataset.tr=clean; trOut.dataset.en= dir==="es-en"? clean : t; ok=true; } }catch(er){}
+          trOut.dataset.tr=clean; trOut.dataset.en= dir==="es-en"? clean : t; tip.hidden=false; ok=true; } }catch(er){}
       if(!ok) trOut.textContent=(e&&e.code==="rate_limited")?"The translator is busy right now. Try again in a minute, or use Google Translate or DeepL below.":"That didn't work. Use Google Translate or DeepL below.";
     }
   }finally{ trBtn.disabled=false; }

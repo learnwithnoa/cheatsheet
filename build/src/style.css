@@ -2277,6 +2277,8 @@ html.cs-calm .park-b .pb-aura,html.cs-calm .park-b .pb-aura i{animation:none}
 .rc-dlg{max-width:380px;text-align:center}
 
 .tr-also{display:block;margin-top:8px;font-size:15px;color:var(--muted)}
+.tr-tip{margin:12px 0 0;padding:4px 0 4px 10px;border-left:4px solid var(--pop,#F2D21B);font-size:15px;line-height:1.45}
+.tr-tip[hidden]{display:none}
 .tr-note{margin:10px 0 0;font-size:14px;color:var(--bright)}
 .tr-say{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px;padding:10px 12px;border-radius:12px;background:var(--surface-2)}
 .tr-say-l{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}

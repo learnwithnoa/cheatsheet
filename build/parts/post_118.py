@@ -1185,3 +1185,14 @@ if 'id:"2026-1229-notes"' not in s:
   ], quiet:1},
 ''')
     open(p,"w",encoding="utf-8").write(s)
+
+# Dec 30 2026 (Noa): the translator checks itself
+s=open(p,encoding="utf-8").read()
+if 'id:"2026-1230-translator"' not in s:
+    assert s.count(a)==1
+    s=s.replace(a,a+'''  {id:"2026-1230-translator", date:"December 30, 2026", title:"A smarter Translator", items:[
+    ["🔁","It checks itself","If the <b>Translator</b> gives you back the same word you wrote, it now tries again in the other language. Words like <i>hotel</i> say they're the same in both.","translate"],
+    ["💡","Looks wrong?","Add more words or write the whole sentence. One word can mean many things: <i>banco</i> can be a bank or a bench.","translate"]
+  ], quiet:1},
+''')
+    open(p,"w",encoding="utf-8").write(s)

@@ -99,7 +99,7 @@ location.replace("bienvenida.html"+location.search);}catch(e){}})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap">
-<link rel="stylesheet" href="css/s-12065e805681.css"><link rel="stylesheet" href="css/s-9d9425f366fe.css"><link rel="stylesheet" href="css/s-daddbf86e687.css"><link rel="stylesheet" href="css/s-e7d5e2fe4644.css">
+<link rel="stylesheet" href="css/s-3942433fbe6d.css"><link rel="stylesheet" href="css/s-9d9425f366fe.css"><link rel="stylesheet" href="css/s-daddbf86e687.css"><link rel="stylesheet" href="css/s-e7d5e2fe4644.css">
 
 <header class="top">
   <div class="top-in">
@@ -587,6 +587,7 @@ document.addEventListener("click",e=>{ const a=e.target.closest("a.brand"); if(!
       <div class="out placeholder" id="trOut" aria-live="polite">Your translation shows up here.</div>
       <p class="tr-note" id="trNote" hidden></p>
       <div class="tr-say" id="trSay" hidden><span class="tr-say-l">How to say it</span><span class="tr-say-p" id="trSayP"></span><button class="say" type="button" id="trSayBtn" aria-label="Listen">🔊</button></div>
+      <p class="tr-tip" id="trTip" hidden>Looks wrong? <b>Add more words</b> or write the whole sentence.</p>
       <div class="note-actions" style="margin-top:12px"><button class="pill-btn pill-green" id="trSave" type="button">+ Save to My notebook</button></div>
     </div>
   </div>
@@ -1685,13 +1686,13 @@ document.addEventListener("click",e=>{ const a=e.target.closest("a.brand"); if(!
 </form>
 
 <script src="js/h-552ec3c5306d.js"></script>
-<script src="js/h-29fc987ec929.js"></script>
+<script src="js/h-050fd1961403.js"></script>
 <script>
 /* ---- a newer Hibi is online ----
    Dec 13 2026 (Noa): fewer interruptions. Normal updates never show a bar: Hibi refreshes quietly when the person comes back
    to it after 60+ minutes away and isn't busy (typing, mid-exercise), or simply the next time they open it.
    The "Hibi just got an update" bar only shows for a must-have fix: version.json "must" (from build/MUST_UPDATE) newer than this page. */
-(function(){ const BUILD="20261229211241"; let hiddenAt=0, shown=false;
+(function(){ const BUILD="20261230094814"; let hiddenAt=0, shown=false;
   const busy=()=>!!(window.__csBusy&&window.__csBusy());
   async function latest(){ try{ const r=await fetch("version.json?t="+Date.now(),{cache:"no-store"}); if(!r.ok) return null; return await r.json(); }catch(e){ return null; } }
   function offer(){ if(shown) return; shown=true; const b=document.createElement("div"); b.className="cs-upd"; b.setAttribute("role","status");
