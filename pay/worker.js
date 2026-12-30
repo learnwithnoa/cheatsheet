@@ -1804,7 +1804,8 @@ export default {
         case "/api/ai": return req.method === "POST" ? await aiRoute(env, req) : json({ error: "POST only" }, 405, req);
         case "/api/tts": return req.method === "POST" ? await ttsRoute(env, req, null) : json({ error: "POST only" }, 405, req);
         case "/api/tts-check": { if (Date.now() - (globalThis.__ttsChk || 0) < 60000) return json({ error: "once a minute" }, 429, req); globalThis.__ttsChk = Date.now(); try { const r = await ttsGenerate(env, "What are you gonna do?", "natural", "", "m"); return json({ ok: !!r.data, model: r.model, via: r.via, bytes: r.data.length, mime: r.mime }, 200, req); } catch (e) { return json({ ok: false, error: String(e.message).replace(/projects\/[^\s/'"]+/g, "projects/…").slice(0, 600) }, 200, req); } }   // deploy log: is the voice route working? (fixed text)
-        case "/api/ai-check": { try { const r = await aiGenerate(env, "Reply with the single word OK."); return json({ ok: /ok/i.test(r.text), model: r.model, via: r.via }, 200, req); } catch (e) { return json({ ok: false, error: String(e.message).replace(/projects\/[^\s/'"]+/g, "projects/…").slice(0, 400) }, 200, req); } }   // deploy log: is the AI route working? (fixed prompt, no data)
+        case "/api/ai-check": { try { const w = await once(env, "aicheck", 60); if (w) return json(w, 200, req);   // Dec 30 2026 (Noa): once a minute, so nobody can use up the AI with it
+          const r = await aiGenerate(env, "Reply with the single word OK."); return json({ ok: /ok/i.test(r.text), model: r.model, via: r.via }, 200, req); } catch (e) { return json({ ok: false, error: String(e.message).replace(/projects\/[^\s/'"]+/g, "projects/…").slice(0, 400) }, 200, req); } }   // deploy log: is the AI route working? (fixed prompt, no data)
         case "/api/subscribe": return await subscribe(env, req, url);
         case "/api/card-return": return await cardReturn(env, req, url);
         case "/api/cancel": return await cancel(env, req);
@@ -1812,7 +1813,7 @@ export default {
         case "/api/trial": return await startTrial(env, req);
         case "/api/course-signup": return await courseSignup(env, req);   // Sin Nervios sign-up form (hibi.cl/sinnervios/)
         case "/api/course-mp": return await courseMp(env, req);   // Sin Nervios: pay by card with Mercado Pago
-        case "/api/course-mp-check": { try { const p = await courseMpPref(env, "normal", ""); return json({ ok: !!p.init_point, host: p.init_point ? new URL(p.init_point).host : "" }, 200, req); } catch (e) { return json({ ok: false, error: e.message }, 200, req); } }   // deploy check: can we make a payment link?
+        case "/api/course-mp-check": { try { const w = await once(env, "mpcheck", 60); if (w) return json(w, 200, req); const p = await courseMpPref(env, "normal", ""); return json({ ok: !!p.init_point, host: p.init_point ? new URL(p.init_point).host : "" }, 200, req); } catch (e) { return json({ ok: false, error: e.message }, 200, req); } }   // deploy check: can we make a payment link?
         case "/api/policies": return await policiesAccept(env, req);   // coaching policies + boleta details (hibi.cl/politicas/)
         case "/api/club-pass": return await passGo(env, url);   // a one-time club payment made for one person
         case "/api/club-pass-return": return await passReturn(env, url);
