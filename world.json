@@ -1,6 +1,54 @@
 {
   "days": [
     {
+      "date": "2027-01-01",
+      "by": "claude",
+      "items": [
+        {
+          "k": "celebrate",
+          "emoji": "🎬",
+          "title": "Happy Public Domain Day! Dracula and Frankenstein go free",
+          "text": "Today is Public Domain Day. In the US, famous works from 1931 are now free for everyone to use, like the classic Dracula and Frankenstein films. You can share them, remix them or make your own monster story!",
+          "word": "remix",
+          "mean": "to change something that already exists to make something new",
+          "tr": "remezclar, reinventar",
+          "es": "Hoy es el Día del Dominio Público: las películas Drácula y Frankenstein de 1931 ya son libres para todos en EE. UU.",
+          "q": "If you could make a new version of an old film or story, which one would you choose and why?",
+          "link": "https://www.popsci.com/technology/dracula-frankenstein-enter-public-domain-2027/",
+          "src": "Popular Science",
+          "kind": "read"
+        },
+        {
+          "k": "space",
+          "emoji": "🌕",
+          "title": "2027 starts with a date: the Wolf Supermoon",
+          "text": "Time to save the date! On January 22, the full Wolf Moon will be a supermoon, so it will look a little bigger and brighter than usual. It's the first full moon of 2027, a lovely start to a year of looking up.",
+          "word": "save the date",
+          "mean": "remember a day because something special will happen then",
+          "tr": "reserva la fecha, anótalo",
+          "es": "El 22 de enero la luna llena del Lobo será una superluna, la primera luna llena de 2027.",
+          "q": "What is one thing you want to save the date for this year?",
+          "link": "https://starwalk.space/en/news/full-moon-january",
+          "src": "Star Walk",
+          "kind": "read"
+        },
+        {
+          "k": "good",
+          "emoji": "🦜",
+          "title": "The kākāpō had its best year ever",
+          "text": "New Zealand's kākāpō, a big green parrot that can't fly, just had the best breeding season in its history. After a long wait for rimu fruit, the birds had lots of chicks, and now there are about 325 of them. What a comeback!",
+          "word": "comeback",
+          "mean": "a return to being strong or successful after a difficult time",
+          "tr": "recuperación, regreso",
+          "es": "El kākāpō, un loro de Nueva Zelanda que no vuela, tuvo su mejor temporada de crías y ya hay unos 325.",
+          "q": "What animal from your country would you like to see make a comeback?",
+          "link": "https://www.earthtoseanews.com/kakapo-record-season/",
+          "src": "Earth to Sea News",
+          "kind": "read"
+        }
+      ]
+    },
+    {
       "date": "2026-12-31",
       "by": "claude",
       "items": [
@@ -620,54 +668,6 @@
           "q": "What's the cutest or most unusual animal you've ever seen at a zoo or in nature?",
           "link": "https://www.londonzoo.org/zoo-stories/news/london-zoo-welcomes-endangered-okapi-calf-just-time-christmas",
           "src": "ZSL London Zoo",
-          "kind": "read"
-        }
-      ]
-    },
-    {
-      "date": "2026-12-18",
-      "by": "claude",
-      "items": [
-        {
-          "k": "celebrate",
-          "emoji": "✍️",
-          "title": "Happy World Arabic Language Day!",
-          "text": "Today the world celebrates Arabic, a language spoken by hundreds of millions of people. The UN chose December 18 because Arabic became one of its official languages on this day in 1973. Fun fact: it's written from right to left!",
-          "word": "official languages",
-          "mean": "the languages a country or organisation uses for its work and documents",
-          "tr": "idiomas oficiales",
-          "es": "¡Hoy es el Día Mundial de la Lengua Árabe, que se escribe de derecha a izquierda!",
-          "q": "Which language would you love to learn next, and why?",
-          "link": "https://www.un.org/en/observances/arabiclanguageday",
-          "src": "United Nations",
-          "kind": "read"
-        },
-        {
-          "k": "space",
-          "emoji": "☀️",
-          "title": "The solstice is this Monday",
-          "text": "On Monday, December 21, we get the solstice. Here in the south it's the longest day of the year, and up north it's the shortest. Around the same nights, the small Ursid meteor shower peaks, so look up for a shooting star or two!",
-          "word": "longest day",
-          "mean": "the day with the most hours of sunlight in the year",
-          "tr": "el día más largo",
-          "es": "El lunes 21 de diciembre es el solsticio: el día más largo del año en el hemisferio sur.",
-          "q": "What's your favourite way to spend a long summer evening?",
-          "link": "https://www.timeanddate.com/calendar/december-solstice.html",
-          "src": "timeanddate.com",
-          "kind": "read"
-        },
-        {
-          "k": "good",
-          "emoji": "🐭",
-          "title": "Meet Colorado's brand-new tiny shrew",
-          "text": "Scientists in Colorado found a new kind of shrew, the Miipʉvʉchi shrew. It weighs less than a coin! It's the first new land mammal found in the US since 1938, which shows nature can still surprise us.",
-          "word": "surprise",
-          "mean": "to do something people didn't expect",
-          "tr": "sorprender",
-          "es": "Científicos encontraron en Colorado una musaraña nueva, el primer mamífero terrestre nuevo de EE.UU. desde 1938.",
-          "q": "What's the most surprising animal you've ever seen in real life?",
-          "link": "https://www.cpr.org/2026/12/16/colorado-new-shrew-species/",
-          "src": "Colorado Public Radio",
           "kind": "read"
         }
       ]
