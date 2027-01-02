@@ -106,7 +106,6 @@ page = f"""<!doctype html>
 <body data-auth="out">
 <script>{shim}</script>
 <script>{src}</script>
-<script src="snow.js?v=2" defer></script>
 </body>
 </html>
 """

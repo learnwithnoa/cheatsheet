@@ -62,7 +62,6 @@ location.replace("bienvenida.html"+location.search);}catch(e){}})();</script>
 <link rel="stylesheet" href="comfort.css?v=26">
 <script>(function(){try{var s=JSON.parse(localStorage.getItem("ncs-comfort")||"{}"),r=document.documentElement;if(s.size)r.style.setProperty("--cs-zoom",s.size);if(s.calm)r.classList.add("cs-calm");if(s.space)r.classList.add("cs-space");if(s.focus)r.classList.add("cs-focus");if(s.inshort===false)r.classList.add("cs-no-inshort");if(s.read===false)r.classList.add("cs-no-read");if(s.font&&s.font!=="default")r.classList.add("cs-font-"+s.font);}catch(e){}})();</script>
 <script src="comfort.js?v=39" defer></script>
-<script src="snow.js?v=2" defer></script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=3">
 <meta name="theme-color" content="#1D4ED8">
@@ -99,7 +98,7 @@ location.replace("bienvenida.html"+location.search);}catch(e){}})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap">
-<link rel="stylesheet" href="css/s-3942433fbe6d.css"><link rel="stylesheet" href="css/s-9d9425f366fe.css"><link rel="stylesheet" href="css/s-daddbf86e687.css"><link rel="stylesheet" href="css/s-e7d5e2fe4644.css">
+<link rel="stylesheet" href="css/s-78ca5bf792c5.css"><link rel="stylesheet" href="css/s-9d9425f366fe.css"><link rel="stylesheet" href="css/s-daddbf86e687.css"><link rel="stylesheet" href="css/s-e7d5e2fe4644.css">
 
 <header class="top">
   <div class="top-in">
@@ -554,7 +553,7 @@ document.addEventListener("click",e=>{ if(e.target.closest("#hdrWord")){ const f
 document.addEventListener("click",e=>{ const a=e.target.closest("a.brand"); if(!a||e.metaKey||e.ctrlKey||e.shiftKey) return; e.preventDefault(); e.stopPropagation(); try{ localStorage.setItem("eep-view","notes"); }catch(er){} history.replaceState(null,"",location.pathname); location.reload(); },true);
 </script>
 
-<script src="js/h-eb6acffb129d.js"></script>
+<script src="js/h-8a3a03936539.js"></script>
 
 <script>document.addEventListener("click",e=>{ const b=e.target.closest("[data-vsetgo]"); if(!b) return; e.preventDefault(); if(typeof window.csVocSet==="function") window.csVocSet(b.dataset.vsetgo); });</script>
 
@@ -1553,7 +1552,7 @@ document.addEventListener("click",e=>{ const a=e.target.closest("a.brand"); if(!
 </div>
 </section>
 
-<footer><div class="foot-row"><button class="foot-link" type="button" data-welcome>How this page works</button><button class="foot-link" type="button" id="kdLink" hidden>💌 Messages from Noa</button><button class="foot-link" type="button" data-install>📲 Install the app</button><button class="foot-link" type="button" id="restoreTips">Show all hidden tips again</button><button class="foot-link" type="button" data-go="feedback">Something missing or broken? Tell Noa</button><button class="foot-link" type="button" data-snow="en" hidden aria-pressed="false">❄ Snow</button></div><div>Hibi · by Learn with Noa</div><div class="foot-v"><button type="button" class="foot-ver" data-go="changelog" title="What's new in this version" aria-label="What's new (version 3.3)">v3.3</button></div></footer>
+<footer><div class="foot-row"><button class="foot-link" type="button" data-welcome>How this page works</button><button class="foot-link" type="button" id="kdLink" hidden>💌 Messages from Noa</button><button class="foot-link" type="button" data-install>📲 Install the app</button><button class="foot-link" type="button" id="restoreTips">Show all hidden tips again</button><button class="foot-link" type="button" data-go="feedback">Something missing or broken? Tell Noa</button></div><div>Hibi · by Learn with Noa</div><div class="foot-v"><button type="button" class="foot-ver" data-go="changelog" title="What's new in this version" aria-label="What's new (version 3.3)">v3.3</button></div></footer>
 <script>/* buddy.js: after the page has loaded (Dec 16 2026) + Nunito only when a club live board opens */(function(){ function add(){ if(document.getElementById("bdJs")) return; var x=document.createElement("script"); x.id="bdJs"; x.src="buddy.js?v=113"; document.body.appendChild(x); } function later(){ (window.requestIdleCallback||function(f){ setTimeout(f,300); })(add,{timeout:1500}); } if(document.readyState==="complete") later(); else window.addEventListener("load",later); var nu=0; try{ new MutationObserver(function(ms){ if(nu) return; if(document.querySelector(".lb-ov")){ nu=1; var l=document.createElement("link"); l.rel="stylesheet"; l.href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap"; document.head.appendChild(l); } }).observe(document.body,{childList:true}); }catch(e){} })();</script>
   </main>
 </div>
@@ -1686,13 +1685,13 @@ document.addEventListener("click",e=>{ const a=e.target.closest("a.brand"); if(!
 </form>
 
 <script src="js/h-552ec3c5306d.js"></script>
-<script src="js/h-050fd1961403.js"></script>
+<script src="js/h-15fb1ac26fbc.js"></script>
 <script>
 /* ---- a newer Hibi is online ----
    Dec 13 2026 (Noa): fewer interruptions. Normal updates never show a bar: Hibi refreshes quietly when the person comes back
    to it after 60+ minutes away and isn't busy (typing, mid-exercise), or simply the next time they open it.
    The "Hibi just got an update" bar only shows for a must-have fix: version.json "must" (from build/MUST_UPDATE) newer than this page. */
-(function(){ const BUILD="20261230094814"; let hiddenAt=0, shown=false;
+(function(){ const BUILD="20270102110911"; let hiddenAt=0, shown=false;
   const busy=()=>!!(window.__csBusy&&window.__csBusy());
   async function latest(){ try{ const r=await fetch("version.json?t="+Date.now(),{cache:"no-store"}); if(!r.ok) return null; return await r.json(); }catch(e){ return null; } }
   function offer(){ if(shown) return; shown=true; const b=document.createElement("div"); b.className="cs-upd"; b.setAttribute("role","status");
