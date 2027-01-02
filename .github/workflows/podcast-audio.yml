@@ -5,8 +5,7 @@ on:
   push:
     paths: ["pod/queue.txt"]
   workflow_dispatch:
-  schedule:
-    - cron: "17 */3 * * *"   # every 3 hours: picks up new episodes added to Hibi
+  # No schedule since Jan 2 2027: the podcast stopped (Dec 25 2026), and every run here also re-published the whole site for nothing.
 permissions:
   contents: write
 jobs:
