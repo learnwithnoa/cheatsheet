@@ -1,0 +1,54 @@
+# Keep It Simple, Stupid
+**KISS** is an old design rule: simple things work better. It works for English too.
+
+We make our English too complicated because we translate long Spanish sentences, or because we're afraid of sounding basic. But native speakers use simple sentences most of the time, and clear English sounds **more** professional, not less.
+# Three rules
+1. **One idea, one sentence.** If you need three commas, you need two sentences.
+2. **Use words you know well.** *Help* is as good as *assist*, and you'll say it without thinking.
+3. **Start with the person.** *We postponed the event* is stronger than *The event was postponed by us*.
+# Long phrase → short word
+- *due to the fact that* → **because**
+- *in the event that* → **if**
+- *despite the fact that* → **although / but**
+- *in order to* → **to**
+- *at this moment in time* → **now**
+- *is in the process of looking for* → **is looking for**
+- *has the ability to* → **can**
+- *made the decision to leave* → **decided to leave**
+- *do not hesitate to contact me* → **let me know**
+# Before and after
+❌ *In spite of the fact that I was tired, I continued working.*
+✅ *I was tired, but I kept working.*
+
+❌ *The reason why I left was because I had an appointment.*
+✅ *I left because I had an appointment.*
+
+❌ *He possesses the ability to resolve problems effectively.*
+✅ *He's good at solving problems.*
+# Simple isn't rude
+Keep the polite words and cut the rest: *Could you send it today, **please**?* is short *and* kind. And longer, more formal sentences are still useful in contracts, academic papers and very formal letters.
+!! 1. Which version is the clearest?
+Due to the fact that it was raining, we postponed the event. | It was raining, so we postponed the event. | Because of it was raining, we postponed the event. | The event was postponed due to the existence of rain. | Raining, we postponed the event. | Two short ideas with *so*.
+At this point in time, I am unable to attend. | I can't come right now. | I'm not able of coming. | Now I don't come. | Attending isn't a possibility at present. | Short and natural.
+He made the decision to leave his job. | He decided to leave his job. | He took the decision of leaving his job. | He did a decision to leave. | The decision to leave his job was made by him. | One verb does the work of four words.
+In the event that you require assistance, do not hesitate to contact me. | If you need help, let me know. | If you require, contact. | In case of assistance, call me. | You need help? Don't hesitate. | *Require assistance = need help.*
+Which email sounds professional, clear and polite? | Could you send me the report by Friday, please? | Send the report. | I would be most grateful if it were possible for you to send the report in question. | I need that you send me the report. | Short, with *could* and *please*.
+__ 2. Replace the long phrase with ONE word
+(In order to) ___ learn faster, I practice every day. | To
+I stayed home (due to the fact that) ___ I was sick. | because / since / as
+(In the event that) ___ it rains, we'll go to the movies. | If
+She (has the ability to) ___ speak four languages. | can
+We (made the decision to) ___ to sell the car. | decided
+I'll call you (at a later time) ___. | later
+We don't have the information (at this moment in time) ___. | now / yet
+>> 3. Make it simple
+The reason why I didn't call is because I forgot. | I didn't call because I forgot. / I forgot to call.
+She is currently in the process of learning how to code. | She's learning how to code. / She's learning to code. / She is learning how to code. / She is learning to code.
+Despite the fact that we disagreed, we remained friends. | We disagreed, but we stayed friends. / We didn't agree, but we stayed friends. / We disagreed, but we remained friends. / Although we disagreed, we stayed friends. / Although we disagreed, we remained friends.
+I am in possession of a driver's license. | I have a driver's license. / I've got a driver's license.
+~~ 4. Your turn
+Make it short and clear: *It is of utmost importance that we address this issue before the end of the day.* | We need to fix this today.
+Make it short and clear: *He has the ability to manage interpersonal conflicts in a highly effective manner.* | He's good at solving problems between people.
+Explain your job to a ten-year-old, in three short sentences. | I work with computers. When something is broken, people call me. I find the problem and fix it.
+Answer in fewer than 15 words: *What's something you want to improve this year?* | I want to sleep more and look at my phone less.
+@ Answer these out loud, with fewer than 15 words each: Why are you learning English? What do you do when you're stressed? What was the best part of your week?

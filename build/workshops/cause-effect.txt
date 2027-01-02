@@ -1,0 +1,53 @@
+# What comes after each one?
+This is the part that causes most mistakes. Ask yourself: is there a **subject + verb** next, or just a **noun**?
+
+- **because / since / as** + subject + verb: *because **it was raining***
+- **because of / due to / thanks to** + noun: *because of **the rain***
+- **so** + subject + verb: *It was raining, **so** we stayed home.*
+- **therefore / as a result** start a new sentence and take a comma: *It was raining. **As a result**, we stayed home.*
+
+The classic mistake: ❌ *because of he was late* → ***because** he was late* or *because of **the traffic***.
+# Saying the cause
+- **because** = the normal choice, in speaking and writing.
+- **since** and **as** = a reason that the other person already knows. They often start the sentence: ***Since** you're here, can you help me?*
+- **because of** = *because* for nouns. Neutral.
+- **due to** = like *because of*, but more formal. Good for emails and announcements: *The flight was canceled **due to** bad weather.*
+- **thanks to** = for good results: ***Thanks to** your help, I passed.* With bad results it sounds sarcastic.
+# Saying the effect
+- **so** = everyday English. It joins two parts of one sentence, usually with a comma.
+- **therefore** = formal, for writing and presentations.
+- **as a result** = neutral to formal.
+
+Never use *because* and *so* together: ❌ *Because I was tired, so I left.* → *Because I was tired, I left.*
+%% Connectors to save
+because of | connector | a causa de, por | The game was canceled because of the rain.
+due to | connector | debido a | The delay is due to technical problems.
+thanks to | connector | gracias a | Thanks to her advice, I got the job.
+since | connector | como, ya que | Since it's late, let's take a taxi.
+therefore | connector | por lo tanto | The store lost money. Therefore, it closed.
+as a result | connector | como resultado | He missed the bus. As a result, he was late.
+!! 1. Choose the best option
+We arrived late ___ the traffic. | because of | because | since | as a result | *The traffic* is a noun.
+___ you don't like fish, I made pasta. | Since | Because of | Due to | Therefore | Subject + verb next, and the reason is already known.
+The office was closed. ___, we had to work from home. | As a result | Because | So that | Due to | A new sentence with a comma.
+___ my grandmother, I can cook really well. | Thanks to | Because | Since | So | A good result + noun.
+I was hungry, ___ I made a sandwich. | so | because | therefore of | due to | The effect, in the same sentence.
+The concert was canceled ___ the singer was sick. | because | because of | due to | as a result | *The singer was sick* has a subject and a verb.
+Which one is best for a formal email? *The meeting has been moved ___ a scheduling conflict.* | due to | because | thanks to | so | Formal, and followed by a noun.
+__ 2. Complete with one connector (one, two or three words)
+I didn't buy it ___ it was too expensive. | because / as / since
+He practiced every day. As a ___, he won the competition. | result
+The roads are closed ___ of the snow. | because
+The flight is delayed ___ to fog. | due
+She didn't feel well, ___ she went home early. | so
+We finished on time thanks ___ the whole team. | to
+>> 3. Fix the mistake
+We stayed home because of it was raining. | We stayed home because it was raining. / We stayed home because of the rain.
+Because I was tired, so I went to bed. | Because I was tired, I went to bed. / I was tired, so I went to bed. / I was tired so I went to bed.
+Due to I was sick, I missed the class. | Because I was sick, I missed the class. / Since I was sick, I missed the class. / As I was sick, I missed the class.
+Thanks to the accident, she broke her arm. | Because of the accident, she broke her arm. / Due to the accident, she broke her arm. | *Thanks to* is for good results.
+~~ 4. Rewrite it or translate it
+Rewrite with **because of**: *The show was postponed because there was a storm.* | The show was postponed because of the storm.
+Perdió el vuelo. Como resultado, tuvo que comprar otro pasaje. | He missed his flight. As a result, he had to buy another ticket.
+Como era tarde, tomamos un taxi. | Since it was late, we took a taxi.
+Write two sentences about a change in your life. Use **so** and **thanks to**. | I wanted a better job, so I started studying English. Thanks to that, I work with people from all over the world now.

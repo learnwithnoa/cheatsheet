@@ -1,0 +1,46 @@
+# Two parts, one comma
+Every conditional has an **if** part (the condition) and a **result**. You can change the order. Use a comma only when **if** comes first: ***If** it rains, we'll stay home. · We'll stay home **if** it rains.*
+
+The golden rule: in standard English, **will** and **would** go in the result, not in the *if* part.
+# Zero: always true
+**If + present, present.** *If you heat ice, it melts. · If I drink coffee at night, I can't sleep.*
+# First: a real possibility
+**If + present, will + verb.** *If I see her, I'll tell her.* You can also use *can, might* or *should* in the result: *If you're tired, you **should** rest.*
+
+In Spanish it works the same way: *Si la **veo**, le digo*. You don't say *si la veré*.
+# Second: imagining now or the future
+**If + past simple, would + verb.** *If I had more time, I'd travel.* (But I don't.) The past form doesn't mean past here. It means *unreal*.
+
+For advice: *If I **were** you, I'd talk to him.* **Were** works with every person. In conversation you'll also hear *if I was*.
+# Third: the past can't change
+**If + had + participle, would have + participle.** *If you **had called** me, I **would have helped** you.* (You didn't call.) With *could have* or *might have*, the result is only possible.
+# Mixed: past and present together
+- Past cause, result now: *If I **had slept** well, I **wouldn't be** so tired now.*
+- General situation, past result: *If he **spoke** English, he **would have gotten** the job.*
+!! 1. Choose the best option
+If I ___ you, I'd take the job. | were | am | would be | had been | Advice: *If I were you*.
+If you ___ me yesterday, I would have picked you up. | had called | called | would call | would have called | A past that can't change.
+If it ___ tomorrow, we'll have the party inside. | rains | will rain | would rain | rained | No *will* after *if*.
+I'd have more energy now if I ___ last night. | had slept more | slept more | would have slept more | have slept more | Past cause, result now.
+Plants die if they ___ water. | don't get | won't get | wouldn't get | didn't got | Always true.
+We don't have a car. If we ___ one, we'd visit you more often. | had | have | would have | had had | Imagining the present.
+"I didn't know you were in town! If I had known, I ___ you to dinner." | would have invited | would invite | will invite | had invited | The result is in the past too.
+__ 2. Complete with the verb in the right form
+If you don't hurry, we ___ (miss) the bus. | will miss / 'll miss / are going to miss / 're going to miss / might miss / could miss
+What would you do if you ___ (win) the lottery? | won
+If they had studied, they ___ (pass) the test. | would have passed / 'd have passed / could have passed / might have passed
+If I ___ (not / forget) my umbrella this morning, I wouldn't be wet now. | hadn't forgotten
+If she ___ (have) more patience, she'd be a great teacher. | had
+I ___ (call) you if I hear anything. | will call / 'll call / am going to call / 'm going to call
+If he ___ (not / be) so shy, he would have talked to her last night. | weren't / wasn't
+>> 3. Fix the mistake
+If I will see her, I will tell her. | If I see her, I will tell her.
+If I would have money, I would buy a house. | If I had money, I would buy a house.
+If I had more time, I will travel. | If I had more time, I would travel. / If I have more time, I will travel.
+If I would have known, I would have come. | If I had known, I would have come.
+If you had told me, I would help you yesterday. | If you had told me, I would have helped you yesterday.
+~~ 4. Your turn
+What will you do this weekend if the weather is good? | If the weather is good, I'll go hiking with my dog.
+If you could live in any city for a year, where would you live and why? | If I could live anywhere, I'd live in Lisbon because I love the sea.
+Write about something in your past that you'd change. | If I had started learning English earlier, I would have traveled more.
+How would your life be different **now** if you had made another decision? | If I had stayed in my old job, I would be much more stressed now.

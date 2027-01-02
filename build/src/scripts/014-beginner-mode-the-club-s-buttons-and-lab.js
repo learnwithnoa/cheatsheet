@@ -254,22 +254,6 @@
     return recAddHTML(f)+`<div class="cl-rhead">${pills}<span class="cl-rcount">${n}/${list.length} ${L("watched","vistas")}</span></div>
       <div class="cl-rlist">${vis.map(it=>recCard(it,open===it.id)).join("")}</div>${more>0||RSHOW>8?`<div class="cl-rmrow">${more>0?`<button type="button" class="cl-rmore" data-rmore="1">${L("Show more","Ver más")} <span class="muted">(${more})</span></button>`:""}${RSHOW>8?`<button type="button" class="cl-rmore" data-rless="1">${L("Show less","Ver menos")}</button>`:""}</div>`:""}${shown.length?"":`<p class="cl-empty">${L("No recordings of this class yet.","Todavía no hay grabaciones de esta clase.")}</p>`}`; }
   let RCLS="", RSHOW=8;
-  /* ---------- 🛠️ workshops (Noa, Jan 2 2027): his old Skool videos, a finished collection (no new ones). Members-only data in clubStats/_workshops (hubsync club-ws);
-     they play from Loom inside Hibi (data-lm) and count watched minutes like the recordings (ids ws_…) ---------- */
-  let WOPEN=false, WCARD="";
-  const loomId=u=>(String(u||"").match(/loom\.com\/(?:share|embed)\/([a-f0-9]{32})/)||[])[1]||"";
-  function wsHTML(){ const gs=((window.__clubWs||{}).groups||[]).filter(g=>g&&(g.list||[]).length); if(!gs.length) return "";
-    const W=watched();
-    return gs.map(g=>{ const n=g.list.filter(x=>W.includes("ws_"+x.id)).length;
-      return `<details class="cl-sec cl-ws" data-ws="${esc(g.id)}"${WOPEN?" open":""}><summary><span class="cl-wsi" aria-hidden="true">${esc(g.ico||"🛠️")}</span><span class="cl-wst"><b>${esc(g.name)}</b><small>${g.list.length} ${L("short videos with Noa","videos cortos con Noa")}${n?` · ${n} ${L("watched","vistos")}`:""}</small></span></summary>
-      ${g.intro?`<p class="cl-note">${esc(g.intro)}</p>`:""}<div class="cl-rlist">${g.list.map(wsCard).join("")}</div></details>`; }).join(""); }
-  function wsCard(x){ const id="ws_"+x.id, w=watched().includes(id), lm=loomId(x.url), pr=x.prac&&/^#quiz\/[\w/-]+$/.test(x.prac.to||"")?x.prac:null, gd=/^https:\/\//.test(x.guide||"")?x.guide:"";
-    return `<details class="cl-rcard${w?" seen":""}" data-rid="${esc(id)}" data-q="${esc((x.title+" "+x.summary).toLowerCase())}"${WCARD===id?" open":""}><summary><span class="cl-rico" aria-hidden="true">${esc(x.ico||"🛠️")}</span><span class="cl-rt"><b>${esc(x.title)}</b><small>${esc(x.min)} min · ${L("Level","Nivel")} ${esc(x.lvl)}</small></span>${w?`<span class="cl-wtick" title="${L("Watched","Visto")}">✓</span>`:""}</summary>
-      <div class="cl-rbody">${lm?`<button type="button" class="cl-yt cl-zr cl-lm" data-lm="${lm}" data-watched="${esc(id)}"><span class="cl-ytp" aria-hidden="true">▶</span><b>${L("Play the workshop","Ver el taller")}</b></button>`:""}
-        <p>${esc(x.summary)}</p>
-        <div class="cl-ract">${pr?`<a class="cs-act" href="${esc(pr.to)}">✏️ ${L("Practice:","Practicar:")} ${esc(pr.label)}</a>`:""}${gd?`<a class="cs-act" href="${esc(gd)}" target="_blank" rel="noopener">📝 ${L("Study guide + exercises (in Spanish)","Guía de estudio + ejercicios")}<span class="cl-ext" aria-hidden="true">↗</span></a>`:""}<button type="button" class="cs-act" data-wtoggle="${esc(id)}" aria-pressed="${w}">${w?L("✓ Watched","✓ Visto"):L("Mark as watched","Marcar como visto")}</button></div>
-        ${(x.vocab||[]).length&&window.__clVocCards?`<div class="cl-bwords">${window.__clVocCards(x.vocab,`📚 ${L("Words from this workshop","Palabras de este taller")}`)}</div>`:""}</div></details>`; }
-  document.addEventListener("toggle",e=>{ const d=e.target; if(!d||!d.isConnected||d.tagName!=="DETAILS") return; if(d.matches(".cl-ws")) WOPEN=d.open; else if(/^ws_/.test(d.dataset.rid||"")){ if(d.open) WCARD=d.dataset.rid; else if(WCARD===d.dataset.rid) WCARD=""; } },true);
   document.addEventListener("click",e=>{ const pc=e.target.closest("[data-rcls]"); const keep=fn=>{ const y=window.scrollY; fn(); render(); window.scrollTo(0,y); }; if(pc){ keep(()=>{ RCLS=pc.dataset.rcls; RSHOW=8; }); return; } if(e.target.closest("[data-rmore]")) keep(()=>{ RSHOW+=8; });
     if(e.target.closest("[data-rless]")){ RSHOW=8; render(); const h=document.querySelector("#v-club .cl-rhead"); if(h) h.scrollIntoView({block:"start"}); } });
   /* missed a class this week? */
@@ -390,7 +374,7 @@
     if(tab==="wall"||tab==="say"){ tab="wall"; body='<div class="cl-say" data-say="1"></div><div class="cl-wallbar" data-wallbar hidden><span data-wallbar-n></span><button type="button" class="cl-wallread" data-wallread="1">✓ '+L("Mark all as read","Marcar todo como leído")+'</button></div><div class="cl-wall" data-wall="1"></div>'; }
     else if(tab==="members"){ body='<div class="cl-members" data-members="1"></div>'; }
     else if(tab==="insights"){ body='<div class="cl-insights" data-insights="1"></div>'; }
-    else if(tab==="recordings"||tab==="past"){ tab="recordings"; body=wsHTML()+recTab(f)+pastHTML(f,ps,now)+podHTML(f);   /* the podcast stopped (Noa, Dec 25 2026): old episodes stay, at the very bottom */ }
+    else if(tab==="recordings"||tab==="past"){ tab="recordings"; body=recTab(f)+pastHTML(f,ps,now)+podHTML(f);   /* the podcast stopped (Noa, Dec 25 2026): old episodes stay, at the very bottom */ }
     else if(tab==="calendar"||tab==="links"){ tab="calendar"; body=`<div class="cl-keyinfo"><span>✅ ${L("All classes are optional, for level B1 and up","Todas las clases son opcionales, desde nivel B1")}</span><span>🔗 ${L("The Zoom links stay the same every week","Los links de Zoom son los mismos cada semana")}</span><span>🙋 ${L("Come to as many as you like","Ven a todas las que quieras")}</span></div>`+calTab(f,now)+`<div class="cl-infogrid">${faqHTML()}${rulesHTML(f,false)}</div>`+linksHTML(f); }
     else if(tab==="week"){ body=ps[0]?welcomeHTML(f)+'<div class="cl-bdays" hidden></div>'+nextHTML(f,ps[0],now)+catchHTML(f,ps[0],now)+postHTML(f,ps[0],now,true,true)+`<p class="cl-towall">💬 ${L("Questions or something to share?","¿Preguntas o algo que compartir?")} <button type="button" class="cs-act" data-clt="wall">${L("Post it in Community","Publícalo en Comunidad")} →</button></p>`:`<p class="cl-empty">${L("This week’s post isn’t up yet. It usually arrives on Monday.","El post de esta semana aún no está. Normalmente llega el lunes.")}</p>`; if(ps[0]&&!window.__csPreview&&document.getElementById("v-club")&&!document.getElementById("v-club").hidden){ markSeen(ps[0].id); setTimeout(nav,0); } }
     igTop(); igNudge();
@@ -399,7 +383,7 @@
     if(window.__csSyncUrl) window.__csSyncUrl("club");
   }
   document.addEventListener("click",e=>{ const g=e.target.closest("[data-recgo]"); if(!g) return; const id=g.dataset.recgo, away=location.hash!=="#club";
-    const apply=()=>{ RFOCUS=id; WOPEN=false; WCARD=""; tab="recordings"; render(); setTimeout(()=>{ const c=document.querySelector(`.cl-rcard[open]`); if(c){ window.csScrollTop?window.csScrollTop(c):c.scrollIntoView({block:"start",behavior:"smooth"}); c.classList.add("cs-flash"); } },120); };
+    const apply=()=>{ RFOCUS=id; tab="recordings"; render(); setTimeout(()=>{ const c=document.querySelector(`.cl-rcard[open]`); if(c){ window.csScrollTop?window.csScrollTop(c):c.scrollIntoView({block:"start",behavior:"smooth"}); c.classList.add("cs-flash"); } },120); };
     if(away){ const n=document.querySelector('.navbtn[data-go="club"]'); if(n) n.click(); else location.hash="#club"; setTimeout(apply,300); } else setTimeout(apply,0); });
   document.addEventListener("keydown",e=>{ if(e.key==="Escape"&&CALPOP){ CALPOP=false; render(); } });
   document.addEventListener("cs-club-bdays",()=>{ const v=document.getElementById("v-club"); if(tab==="calendar"&&v&&!v.hidden&&!CALPOP) render(); });
@@ -409,10 +393,7 @@
     const cd=e.target.closest("[data-cald]"); if(cd){ CALD=cd.dataset.cald; CALPOP=true; render(); return; }
     if(e.target.closest("[data-calx]")){ CALPOP=false; render(); return; }
     if(CALPOP&&e.target.closest(".cl-cal")&&!e.target.closest(".cl-cpop")){ CALPOP=false; render(); return; }
-    const wt=e.target.closest("[data-wtoggle]"); if(wt){ const id=wt.dataset.wtoggle, on=!watched().includes(id); setWatched(id,on); if(/^ws_/.test(id)){ WOPEN=true; WCARD=id; } else RFOCUS=id; render(); return; }
-    const lm=e.target.closest("[data-lm]"); if(lm){ const id=lm.dataset.watched; if(!watched().includes(id)) setWatched(id,true);
-      const box=document.createElement("div"); box.className="cl-ytf cl-lmf"; box.innerHTML=`<iframe src="https://www.loom.com/embed/${lm.dataset.lm}?autoplay=1&hide_owner=true&hide_share=true&hide_title=true&hideEmbedTopBar=true" title="Workshop" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
-      lm.replaceWith(box); lmTrack(box.querySelector("iframe"),id); return; }
+    const wt=e.target.closest("[data-wtoggle]"); if(wt){ const id=wt.dataset.wtoggle, on=!watched().includes(id); setWatched(id,on); RFOCUS=id; render(); return; }
     const yt=e.target.closest("[data-yt]"); if(yt){ const id=yt.dataset.yt; if(!watched().includes(yt.dataset.watched)) setWatched(yt.dataset.watched,true); const box=document.createElement("div"); box.className="cl-ytf";
       box.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&playsinline=1&enablejsapi=1&rel=0&modestbranding=1&cc_load_policy=1&origin=${encodeURIComponent(location.origin)}" title="Class recording" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
       yt.replaceWith(box); recTrack(box.querySelector("iframe"),yt.dataset.watched); ytStart(box.querySelector("iframe")); return; }
@@ -506,6 +487,7 @@
       if(!started){ started=true; rlUp(id,r=>{ if(now-(+r.lp||0)>30*60e3) r.plays=(r.plays|0)+1; r.lp=now; if(dur) r.dur=Math.round(dur); },true); }
       rlUp(id,r=>{ r.sec=Math.round(((+r.sec||0)+el)*10)/10; if(dur){ r.dur=Math.round(dur); const pc=Math.min(100,Math.round(c/dur*100)); if(pc>(r.pct|0)) r.pct=pc; if(pc>=95) r.done=true; } }); };
     addEventListener("message",on); }
+  window.__clWatch={ loom:lmTrack, list:watched, set:setWatched };   /* used by Practice → Workshops (079) */
   /* keep "Live now" fresh, but never while someone is typing a comment */
   setInterval(()=>{ if(feed()&&!document.hidden){ const v=document.getElementById("v-club"), typing=[...box.querySelectorAll("textarea")].some(x=>x.value.trim())||box.contains(document.activeElement)&&document.activeElement.tagName==="TEXTAREA"; if(v&&!v.hidden&&tab==="week"&&!typing&&!podOn()) render(); else home(); } },60000);
   /* a recording starts playing with the first tap (Noa, Dec 1 2026): ask the player to play; if the phone blocks sound-on autoplay, start it muted (YouTube shows its own "tap to unmute") */

@@ -626,10 +626,9 @@
   /* the first load can happen before sign-in has finished: try again a few times instead of showing nothing */
   const RETRY={}; function retryLoad(k,fn){ RETRY[k]=(RETRY[k]||0)+1; if(RETRY[k]>6) return; setTimeout(fn,1500*RETRY[k]); }
   let RECS=null, recsAt=0;
-  /* 🛠️ workshops (clubStats/_workshops, written by hubsync club-ws): they never change, so one load is enough */
-  let wsOK=false; async function loadWs(){ if(G()||wsOK) return; wsOK=true;
-    try{ const r=await api("GET","/clubStats/_workshops"); const j=r&&r.fields&&r.fields.json?JSON.parse(r.fields.json.stringValue):{}; window.__clubWs=j; if((j.groups||[]).length) document.dispatchEvent(new CustomEvent("cs-club-recs")); }catch(e){ wsOK=false; retryLoad("ws",loadWs); } }
-  async function loadRecs(force){ if(G()) return; loadWs(); if(RECS&&!force&&Date.now()-recsAt<120000) return; recsAt=Date.now();
+  /* 🎬 the workshops' video links (clubPublic/workshops, for everyone Noa let in; hubsync ws-links). The guides and exercises are ws/*.json; the page is 079 */
+  let wsP=null; window.__wsLinks=()=>{ if(G()) return Promise.resolve(null); if(!wsP) wsP=api("GET","/clubPublic/workshops").then(r=>r&&r.fields&&r.fields.json?JSON.parse(r.fields.json.stringValue).links||{}:{}).catch(e=>{ wsP=null; throw e; }); return wsP; };
+  async function loadRecs(force){ if(G()) return; if(RECS&&!force&&Date.now()-recsAt<120000) return; recsAt=Date.now();
     try{ const r=await api("GET","/clubStats/_recordings"); const j=r&&r.fields&&r.fields.json?JSON.parse(r.fields.json.stringValue):{}; RECS=j.list||[]; }catch(e){ RECS=RECS||[]; retryLoad("recs",()=>loadRecs(true)); }
     window.__clubRecs=RECS; document.dispatchEvent(new CustomEvent("cs-club-recs")); }
   /* lesson plans: the helper uploads each class's plan only AFTER the class (clubStats/_plans index + _plans_<week>) */

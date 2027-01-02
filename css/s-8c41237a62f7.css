@@ -1066,14 +1066,6 @@ html.rd .cl-pvmore{border-radius:0;border-color:var(--rule)}.cl-pvmore span{padd
 .cl-until.soon b{background:var(--pop,#F2D21B);color:var(--pop-ink,#1A1A1A);padding:1px 6px}
 .cl-gone{padding:10px 12px;border:1.5px dashed var(--rule,var(--line));max-width:720px}
 .cl-watch.cl-zout{background:transparent!important;color:var(--ink)!important;border:1.5px solid var(--rule,var(--line))}
-/* workshops in the Library (Jan 2 2027) */
-.cl-ws{margin-bottom:16px}.cl-ws>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;min-height:44px}.cl-ws>summary::-webkit-details-marker{display:none}
-.cl-wsi{font-size:28px;line-height:1}.cl-wst{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}.cl-wst b{font-size:18px}.cl-wst small{color:var(--muted);font-size:13px}
-.cl-ws>.cl-note{margin:12px 0}
-.cl-lm,.cl-lmf{aspect-ratio:4/3;max-width:640px}
-.cl-ws .cl-ract a.cs-act{text-decoration:none}
-@media (max-width:640px){#v-club .cl-ws{padding:12px 0}#v-club .cl-ws>summary,#v-club .cl-ws>.cl-note{padding-left:12px;padding-right:12px}#v-club .cl-ws[open]{border-left:0!important;border-right:0!important}
-#v-club .cl-ws .cl-rico{display:none}#v-club .cl-ws .cl-rcard summary{padding:10px 12px}html.rd #v-club .cl-ws .cl-rcard summary b{font-size:18px;line-height:1.3}#v-club .cl-ws .cl-rcard{margin-right:4px}}
 /* Nov 20 2026: one "Students" menu item, two tabs inside */
 #navMembers{display:none!important}
 .adm-head{display:flex;margin:4px 0 14px}
@@ -1087,7 +1079,7 @@ html.rd .cl-pvmore{border-radius:0;border-color:var(--rule)}.cl-pvmore span{padd
 
 /* English for Specific Purposes (Nov 21 2026) */
 .pb-esp{border-top:5px solid #22B3A6}.pb-esp:hover{border-color:#22B3A6}
-#v-quiz .pr-big .pb-esp{grid-column:1/-1;min-height:0}
+.pb-ws{border-top:5px solid #E5533D}.pb-ws:hover{border-color:#E5533D}
 .esp-more{margin-top:14px;font-size:14px}
 .intv-cta{margin-top:14px}
 .intv-q{display:flex;flex-direction:column;gap:12px}

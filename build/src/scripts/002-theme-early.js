@@ -1,3 +1,4 @@
+window.__hash0=location.hash;   /* the address this page was opened with (the Practice page shortens unknown ones before 079 runs) */
 (function(){var t="dark";try{t=localStorage.getItem("ncs-theme")||"dark";if(t==="soft"){t="sepia";localStorage.setItem("ncs-theme",t);}}catch(e){}document.documentElement.setAttribute("data-theme",t);
 /* Nov 24 2026: nobody has signed in on this device (no ncs-sync-uid) → probably a visitor: hide Hibi until we know, so the landing page shows
    straight away instead of Hibi flashing first. 012 shows the landing page right away and removes the class if they turn out to be signed in. */

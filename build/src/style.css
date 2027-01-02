@@ -2330,7 +2330,7 @@ nav.side .tr-ico{display:inline-flex;align-items:center;justify-content:center;h
 
 /* English for Specific Purposes (Nov 21 2026) */
 .pb-esp{border-top:5px solid #22B3A6}.pb-esp:hover{border-color:#22B3A6}
-#v-quiz .pr-big .pb-esp{grid-column:1/-1;min-height:0}
+.pb-ws{border-top:5px solid #E5533D}.pb-ws:hover{border-color:#E5533D}
 .esp-more{margin-top:14px;font-size:14px}
 .intv-cta{margin-top:14px}
 .intv-q{display:flex;flex-direction:column;gap:12px}

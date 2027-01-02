@@ -5,6 +5,7 @@ set -e
 B="$(cd "$(dirname "$0")" && pwd)"; ROOT="$(dirname "$B")"
 cd "$B"
 mkdir -p site
+python3 ws_build.py                   # Practice -> Workshops: workshops/*.txt -> ../ws/*.json (stops if a question is wrong)
 python3 build_site.py >/dev/null      # english-pack.html + parts/step*.py + cloud.js -> site/index.html (+ ../version.json)
 python3 gen_music.py >/dev/null       # writes ../music.js
 cp site/index.html "$ROOT/index.html"

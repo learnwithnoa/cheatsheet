@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="script-src 'self' https://apis.google.com https://www.gstatic.com https://www.google.com https://login.hibi.cl 'sha256-S2hqfKjPLrsm8LF6mmldg9uYrauf8BLbi5xrLhL/N40=' 'sha256-17db0FIJbGpLLmIh3GUp5cuPw300MUSrCKmMKxcRRpc=' 'sha256-xDfB+P/iwlreTBJcc32grZWfyJcHMpNHgm2yiYDqnJg=' 'sha256-111CVnGN1FnswOPxPi0j+U/ohtXD9zJ+T2Gzx3N5Fa0=' 'sha256-v2GgZTIapXzubhHZuQHKKaOD7k/c/z3bXlJ+QJBEyHw=' 'sha256-h/YX98Cn0MwXNi9ikA4VgobsbTOw9/KHBF0iPkv1y84='; object-src 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="script-src 'self' https://apis.google.com https://www.gstatic.com https://www.google.com https://login.hibi.cl 'sha256-S2hqfKjPLrsm8LF6mmldg9uYrauf8BLbi5xrLhL/N40=' 'sha256-17db0FIJbGpLLmIh3GUp5cuPw300MUSrCKmMKxcRRpc=' 'sha256-xDfB+P/iwlreTBJcc32grZWfyJcHMpNHgm2yiYDqnJg=' 'sha256-111CVnGN1FnswOPxPi0j+U/ohtXD9zJ+T2Gzx3N5Fa0=' 'sha256-v2GgZTIapXzubhHZuQHKKaOD7k/c/z3bXlJ+QJBEyHw=' 'sha256-bu1lG/DSGwX2YTOkN51WQ0ii1suk/sp6jjVzbse5IRM='; object-src 'none'; base-uri 'self'">
 <link rel="icon" href="favicon-32.png?v=3" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -667,7 +667,7 @@ function renderUsage() {
     ${clicksHtml(per)}` : `<p class="hint" style="margin:6px 0 0">No data yet. Counting started on November 6, 2026, so give it a few days.</p>`}`;
 }
 /* Dec 19 2026 (Noa): what members click (usage.js CLICKS), to decide what to keep, move or remove. Counting started Dec 19, 2026. Members aren't told. */
-const USE_C = { "c:note-format": "✏️ Formatting in class notes", "c:stuck": "🆘 I'm stuck (Home)", "c:ticket-home": "🎫 Boarding pass on Home", "c:ticket-club": "🎫 Next-class pass on Club", "c:buddy-note": "🐾 \"Say hi to your buddy\" (Home)",
+const USE_C = { "pr:ws": "🎬 Practice: Workshops", "c:note-format": "✏️ Formatting in class notes", "c:stuck": "🆘 I'm stuck (Home)", "c:ticket-home": "🎫 Boarding pass on Home", "c:ticket-club": "🎫 Next-class pass on Club", "c:buddy-note": "🐾 \"Say hi to your buddy\" (Home)",
   "c:thought-love": "💛 I like this (Thought for today)", "c:thought": "🖼️ Thought for today picture", "c:movie": "🎬 Movie Night card", "c:santa": "🎅 Secret Santa card", "c:arrange": "✏️ Arrange Home",
   "c:home-club": "🌼 This week in the club (Home card)", "c:word-day": "📖 Word of the day", "c:world": "🌍 Around the world", "c:review": "🔁 Words to review", "c:duels": "⚔️ Duels card", "c:stoic": "🏛️ Daily Stoic",
   "c:recording": "🎬 Opened a club recording", "c:stage-start": "▶️ Started a practice stage", "b:go": "🐾 Buddy: go to a page", "b:feed": "🍪 Fed the buddy", "b:pet": "✋ Petted the buddy", "b:open": "🏠 Opened the buddy's home",
@@ -731,7 +731,7 @@ async function renderRecW() {
   const box = $("recWBox"); if (!box) return;
   if (!RECW) { try { const d = await getDoc(doc(db, "clubStats", "_recordings")); RECW = d.exists() ? ((JSON.parse(d.data().json || "{}") || {}).list || []) : []; } catch (e) { console.warn("recordings list", e); RECW = []; }
     /* 🛠️ workshops (Jan 2 2027): same log, ids ws_… */
-    try { const d = await getDoc(doc(db, "clubStats", "_workshops")), j = d.exists() ? JSON.parse(d.data().json || "{}") || {} : {}; RECW = RECW.concat((j.groups || []).flatMap(g => (g.list || []).map(x => ({ id: "ws_" + x.id, key: "ws_" + x.id, url: x.url, topic: x.title, name: "🛠️ Workshop", date: j.at || "2027-01-02" })))); } catch (e) { console.warn("workshops list", e); } }
+    try { const j = await (await fetch("ws/index.json")).json(); RECW = RECW.concat((j.groups || []).flatMap(g => (g.list || []).map(x => ({ id: "ws_" + x.id, key: "ws_" + x.id, topic: x.title, name: "🎬 Workshop", date: "2026-01-01", ws: 1 })))); } catch (e) { console.warn("workshops list", e); } }   /* they only show up here once somebody has watched them */
   box.hidden = false;
   const DAY = { 1: "🧠 Deep Dive Monday", 3: "🃏 Wildcard Wednesday", 4: "💬 Word Up Thursday", 5: "😎 Free Talk Friday" }, n = x => Math.max(0, +x || 0);
   const rows = RECW.slice().sort((a, b) => String(b.date).localeCompare(String(a.date))).map(e => {
@@ -745,7 +745,7 @@ async function renderRecW() {
   box.innerHTML = `<div class="news-top"><h2 style="margin:0">🎬 Who watches the class recordings and workshops</h2></div>
     <p class="hint" style="margin:6px 0 10px">Real minutes played inside Hibi, counted since December 29, 2026 (nothing from before). "Watched" = one minute or more. For Zoom videos, Hibi only knows who opened them, not for how long. Only you see this. Tap a class to see who.</p>
     ${days.length ? `<p style="margin:0 0 10px">${days.map(d => `<b>${d.t}</b>: ${d.p} ${d.p === 1 ? "person" : "people"}, ${podMin(d.s)}`).join("<br>")}</p>` : ""}
-    ${seen.length ? `<div style="overflow-x:auto"><table class="pstbl" style="max-width:760px"><thead><tr><td><b>Class</b></td><td><b>Watched</b></td><td><b>Finished</b></td><td><b>Total time</b></td><td><b>Avg. got to</b></td></tr></thead><tbody>${seen.map(r => `<tr><td><button type="button" class="seg" data-recwep="${esc(r.e.id)}" aria-expanded="${recWOpen === String(r.e.id)}" style="text-align:left;white-space:normal;max-width:240px">${esc(r.e.topic || r.day)}<br><span class="small muted">${esc(r.day)} · ${esc(podDay(new Date(r.e.date + "T12:00:00").getTime()))}</span></button></td><td>${r.w.length}${r.zoom ? " opened" : ""}</td><td>${r.zoom ? "–" : r.done.length}</td><td>${r.zoom ? "–" : podMin(r.secs)}</td><td>${r.w.length && !r.zoom ? r.avg + "%" : "–"}</td></tr>${recWOpen === String(r.e.id) ? `<tr><td colspan="5">${detail(r)}</td></tr>` : ""}`).join("")}</tbody></table></div>` : `<p class="hint" style="margin:0">No recordings yet.</p>`}`;
+    ${seen.length ? `<div style="overflow-x:auto"><table class="pstbl" style="max-width:760px"><thead><tr><td><b>Class</b></td><td><b>Watched</b></td><td><b>Finished</b></td><td><b>Total time</b></td><td><b>Avg. got to</b></td></tr></thead><tbody>${seen.map(r => `<tr><td><button type="button" class="seg" data-recwep="${esc(r.e.id)}" aria-expanded="${recWOpen === String(r.e.id)}" style="text-align:left;white-space:normal;max-width:240px">${esc(r.e.topic || r.day)}<br><span class="small muted">${esc(r.day)}${r.e.ws ? "" : " · " + esc(podDay(new Date(r.e.date + "T12:00:00").getTime()))}</span></button></td><td>${r.w.length}${r.zoom ? " opened" : ""}</td><td>${r.zoom ? "–" : r.done.length}</td><td>${r.zoom ? "–" : podMin(r.secs)}</td><td>${r.w.length && !r.zoom ? r.avg + "%" : "–"}</td></tr>${recWOpen === String(r.e.id) ? `<tr><td colspan="5">${detail(r)}</td></tr>` : ""}`).join("")}</tbody></table></div>` : `<p class="hint" style="margin:0">No recordings yet.</p>`}`;
 }
 document.addEventListener("click", e => { const b = e.target.closest("[data-recwep]"); if (!b) return; recWOpen = recWOpen === b.dataset.recwep ? "" : b.dataset.recwep; renderRecW(); });
 /* ---------- practice tips from class recordings (written by the nightly helper) ---------- */

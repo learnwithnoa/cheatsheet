@@ -8,11 +8,11 @@
   const STEPS=[
     {t:["#hdrWord"],k:"My notebook",h:"This is <b>Add a word</b>",p:"Heard a new word in class? Tap here and type it. Just the word is enough: Hibi adds the meaning, how to say it and an example.",tip:"Or double-click any word on Hibi (press and hold on a phone)."},
     {t:['nav.side .navbtn[data-go="words"]','nav.side .navbtn[data-go="notebook"]'],k:"My notebook",h:"Your <b>notebook</b>",p:"Every word you save lives here, with flashcards that bring back the ones you miss. Class notes and weekly summaries too."},
-    {t:['nav.side .navbtn[data-go="quiz"]'],k:"Practice",h:"Time to <b>practice</b>",p:"Grammar step by step, word packs, pronunciation and job interviews. Short rounds count, and your buddy gets treats."},
+    {t:['nav.side .navbtn[data-go="quiz"]'],k:"Practice",h:"Time to <b>practice</b>",p:"Grammar step by step, word packs, pronunciation, job interviews and short video workshops with Noa. Short rounds count, and your buddy gets treats."},
     {id:"coaching",t:['nav.side .navbtn[data-go="coaching"]'],k:"Your classes",h:"<b>My coaching</b>",p:"Your private classes with Noa: next class, recaps with exercises, guides and progress reports."},
     {id:"sinnervios",t:['nav.side .navbtn[data-go="sinnervios"]'],k:"Your course",h:"<b>Sin Nervios</b>",p:"Your 4-week course: the dates, the Zoom link, the class recordings and recaps, and Noa's notes for you."},
     /* Dec 20 2026: members and non-members get different words (it used to tell members to "try it free") */
-    {id:"club",t:['nav.side .navbtn[data-go="club"]'],k:"Your classes",h:"The <b>Club</b>",p:()=>window.__csClub||window.__csTeacher?"This week's live classes, the wall, recordings, workshops and the calendar.":"Noa's English Club: live conversation classes on Zoom with other learners. Open it to see this week's classes and how to join."},
+    {id:"club",t:['nav.side .navbtn[data-go="club"]'],k:"Your classes",h:"The <b>Club</b>",p:()=>window.__csClub||window.__csTeacher?"This week's live classes, the wall, recordings and the calendar.":"Noa's English Club: live conversation classes on Zoom with other learners. Open it to see this week's classes and how to join."},
     {t:["#clBellWrap","#dmTopBtn"],k:"Messages",h:"Your <b>messages</b>",p:"Notes from Noa and chats with the club show up under the bell."},
     {t:["#rdTama","#buddy"],k:"Study buddy",h:"Your <b>study buddy</b>",p:"It starts as an egg: tap it to hatch it. Feed it treats you earn by studying, dress it up and visit Buddy park, where a map shows where everyone studies from."},
     {t:["#tmBtn","#musicBtn"],k:"Focus",h:"Timer &amp; <b>music</b>",p:"Focus for 25 minutes with lo-fi or rain. Short rounds, real breaks."},

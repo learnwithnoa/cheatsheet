@@ -1,0 +1,40 @@
+== grammar | 📐 | Grammar | Tenses, modal verbs and the small words that cause big mistakes.
+tenses-present | 🕐 | Verb tenses 1: the present | 18 | A2–B1 | Present simple, continuous, perfect and perfect continuous: when to use each one, and why "I live here since 2015" doesn't work. | present-simple | Present simple | tenses
+tenses-past | 🕰️ | Verb tenses 2: the past | 17 | B1 | Tell a story with the four past tenses: what happened, what was happening, and what had happened before. | past-perfect-and-telling-stories | Past perfect | tenses
+tenses-future | 🔮 | Verb tenses 3: the future | 12 | B1–B2 | Will or going to? Plus the future continuous and the future perfect, for plans, promises and deadlines. | talking-about-the-future | Talking about the future | tenses
+conditionals | 🤔 | Verb tenses 4: conditionals | 14 | B1–B2 | The five types of if sentences, from "if it rains" to "if I had slept well, I wouldn't be so tired". | conditionals | Conditionals | conditionals
+tenses-mistakes | 🧯 | Verb tenses 5: avoid the mistakes | 8 | B1 | The typical tense mistakes of Spanish speakers, if vs when, and mixed practice with everything from this series. | past-simple-vs-present-perfect | Past simple vs present perfect | tenses
+modals-ability | 💪 | Modal verbs 1: ability, permission, requests | 9 | A2–B1 | Can, could, may and would. And why "yesterday I could finish" isn't what you want to say. | modal-verbs | Modal verbs | modals
+modals-deduction | 🕵️ | Modal verbs 2: possibility and deduction | 7 | B1–B2 | Might, must, can't and should have: say how sure you are, about now and about the past. | modal-verbs | Modal verbs | modals
+modals-rules | 🚦 | Modal verbs 3: rules and obligations | 5 | A2–B1 | Must, have to, can't, and the big trap: mustn't or don't have to. | modal-verbs | Modal verbs | modals
+modals-advice | 🧭 | Modal verbs 4: advice and decisions | 8 | B1 | Should, had better, shall, would rather: give advice, make offers and sound polite. | modal-verbs | Modal verbs | modals
+mistakes-a | 🩹 | Common mistakes: A1–A2 | 10 | A1–A2 | Eleven mistakes that almost every Spanish speaker makes at the beginning, and how to fix them. | there-is-there-are | There is / there are | mistakes
+mistakes-b | 🩹 | Common mistakes: B1–B2 | 12 | B1–B2 | Bored or boring, say or tell, depend on, explain me… Ten mistakes to leave behind. | confused-words | Confused words | mistakes
+mistakes-c | 🩹 | Common mistakes: C1 | 9 | B2–C1 | Despite of, suggest me, actually… Small details that make advanced English sound really good. | reported-speech | Reported speech | mistakes
+in-on-at | 📍 | In, on and at | 10 | A2–B1 | One word in Spanish, three in English. Places, times, transportation and the exceptions. | prepositions | Prepositions | place,time
+to-for | 🎁 | To or for? | 14 | A2–B1 | "Para" isn't always for. Learn when to use to, for, to + verb and for + -ing. | prepositions | Prepositions | tofor
+comparatives | ⚖️ | Comparative adjectives | 14 | A2–B2 | Bigger, more expensive, much better. From the basic rules to sounding precise: slightly, far, not as… as. | comparatives-and-superlatives | Comparatives and superlatives | compare
+because-like | 🚫 | Because, since, as… but never like | 6 | B1 | Why "like I was tired, I went home" is wrong, and what to say when "como" means "porque". | | | linking
+any-no | 🕳️ | Anybody, nobody, anything, nothing | 12 | A2–B1 | English uses only one negative. Learn when to use any- and no- words, and say goodbye to "I didn't see nobody". | some-any-much-many | Some, any, much, many | quantity
+used-to | 🔁 | Used to, be used to, get used to | 14 | B1–B2 | Three phrases that look the same and mean different things: old habits, what's normal for you, and getting there. | verb-ing | Verb + -ing | usedto
+either-neither | 🙅 | Either and neither | 9 | B1 | Yo tampoco, ninguno de los dos, o… o… All the ways to use either and neither, and how to pronounce them. | short-answers | Short answers |
+indirect-questions | 🎩 | Indirect questions | 7 | B1 | Do you know where she is? Ask politely, with the words in the right order. | indirect-questions | Indirect questions | questions
+== vocab | 📚 | Vocabulary | Phrasal verbs, idioms and words for real situations.
+phrasal-1 | 🧩 | 8 phrasal verbs for fluency: part 1 | 11 | B1+ | Eight very common phrasal verbs for real situations: coming up with ideas, solving problems, running into people and getting your point across. | everyday-phrasal-verbs | Everyday phrasal verbs | phrasal
+phrasal-2 | 🧩 | 8 phrasal verbs for fluency: part 2 | 13 | B1+ | Five new phrasal verbs, plus second meanings for three that you already know. Watch part 1 first. | everyday-phrasal-verbs | Everyday phrasal verbs | phrasal
+business | 💼 | Business English expressions | 12 | B1–B2 | Eight expressions to communicate better at work and sound natural in meetings, emails and conversations, without being too formal. | english-at-work | English at work | email
+make-do | 🔨 | Make or do? | 9 | A2–B1 | In Spanish, both are "hacer". Learn the general idea, and the common expressions that don't follow it. | confused-words | Confused words | domake
+get | 💥 | All about get | 8 | B1–B2 | Get a job, get tired, get married, get over it. One small verb with dozens of uses. | the-verb-get | The verb get | phrasal
+cause-effect | 🔗 | Cause and effect | 9 | B1–B2 | Because, because of, due to, thanks to, so, therefore: what comes after each one, and which ones sound formal. | | | linking
+idioms | 🧠 | 8 essential idioms | 8 | B1–B2 | Eight idioms that you'll hear at work, in series and in everyday conversations. | everyday-expressions | Everyday expressions |
+emergencies | 🚨 | Emergencies and asking for help | 7 | A2–B1 | Short, clear phrases for stressful moments when you travel: a doctor, a lost passport, a stolen wallet. | travel | Travel |
+== fluency | 🗣️ | Fluency and pronunciation | Speak with less fear, and understand people who speak fast.
+stop-translating | 🧩 | Fluency 1: stop translating | 14 | A2–B2 | Ready-made phrases and the shadowing technique: two ways to speak without building every sentence word by word. | sound-natural | Sound natural (Pronunciation) | conversation
+small-talk | ☕ | Fluency 2: small talk | 12 | A2–B1 | Start a conversation, keep it going and finish it politely, with no awkward silences. | sound-natural | Sound natural (Pronunciation) | conversation
+monologues | 🎤 | Fluency 3: talk to yourself | 11 | A2–B2 | Practice speaking on your own, every day, with a simple structure that always gives you something to say. | sound-natural | Sound natural (Pronunciation) | conversation
+kiss | 💋 | KISS: keep it simple | 10 | B1–C1 | Short, clear sentences sound better than long, complicated ones. Learn what to cut. | sound-natural | Sound natural (Pronunciation) | summary
+think-in-english | 🌀 | Think in English | 14 | B1–C1 | Five habits to stop translating in your head, and what to do when you don't know a word. | sound-natural | Sound natural (Pronunciation) | conversation
+vowels | 🔤 | The names of the vowels | 2 | A1–A2 | A two-minute trick to remember A, E, I, O and U, and to spell your name and your email without mistakes. | | | pronunciation
+ed-endings | 🔚 | How to pronounce -ed | 16 | A2–B1 | Worked, played, wanted: one ending, three sounds. Three simple rules and lots of practice. | ed-endings | -ed endings | pronunciation
+connected-speech | ⛓️ | Connected speech | 18 | B1–C1 | Why words join, change and disappear when people speak fast, and how to understand them. | sound-natural | Sound natural (Pronunciation) | pronunciation
+reductions | ✂️ | Reductions: gonna, wanna, gotta | 13 | B1–B2 | The short forms that everyone uses in conversation: what they mean, how they sound, and when not to write them. | sound-natural | Sound natural (Pronunciation) | pronunciation

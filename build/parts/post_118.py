@@ -1197,11 +1197,11 @@ if 'id:"2026-1230-translator"' not in s:
 ''')
     open(p,"w",encoding="utf-8").write(s)
 s=open(p,encoding="utf-8").read()
-if 'id:"2027-0102-workshops"' not in s:
+if 'id:"2027-0102-workshops2"' not in s:
     assert s.count(a)==1
-    s=s.replace(a,a+'''  {id:"2027-0102-workshops", date:"January 2, 2027", title:"Vocabulary workshops", aud:"club", items:[
-    ["🛠️","8 short video workshops","Noa explains phrasal verbs, idioms, make vs. do, GET and more in 7 to 13 minutes each (in Spanish, with examples in English). They're at the top of <b>Club → Library</b>.","club"],
-    ["📚","With their words","Save the words from each workshop to My notebook with one tap, and open the study guide to practice."]
+    s=s.replace(a,a+'''  {id:"2027-0102-workshops2", date:"January 2, 2027", title:"Workshops with Noa, for everyone", items:[
+    ["🎬","37 short video workshops","Grammar, vocabulary, fluency and pronunciation. Noa explains each topic in 2 to 18 minutes, in Spanish with lots of examples in English. Find them in <b>Practice → Workshops</b>.","quiz"],
+    ["✏️","Each one with a study guide and exercises","Hibi checks your answers, and when you write your own sentences you get feedback on them. You'll also see a link to the workshop on the notes about the same topic."]
   ]},
 ''')
     open(p,"w",encoding="utf-8").write(s)
