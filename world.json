@@ -1,6 +1,54 @@
 {
   "days": [
     {
+      "date": "2027-01-02",
+      "by": "claude",
+      "items": [
+        {
+          "k": "celebrate",
+          "emoji": "🖌️",
+          "title": "Kakizome: Japan's first brushstrokes of the year",
+          "text": "Today many people in Japan do kakizome, the first calligraphy of the new year. With a brush and black ink, they write a word or a wish for the months ahead. It's like a New Year's resolution, but much more beautiful!",
+          "word": "resolution",
+          "mean": "a promise you make to yourself to do something better",
+          "tr": "propósito",
+          "es": "Hoy en Japón muchos hacen kakizome: escriben con pincel una palabra o un deseo para el nuevo año.",
+          "q": "If you could write one word for your 2027 with a brush, what word would you choose and why?",
+          "link": "https://en.wikipedia.org/wiki/Kakizome",
+          "src": "Wikipedia",
+          "kind": "read"
+        },
+        {
+          "k": "space",
+          "emoji": "☄️",
+          "title": "Comet Encke is back in our sky",
+          "text": "This month, stargazers are looking for Comet Encke. It goes around the Sun faster than any other famous comet: about every 3.3 years! It's faint, so you'll need binoculars or a small telescope and a dark place far from city lights.",
+          "word": "faint",
+          "mean": "not bright or strong, so it is hard to see or hear",
+          "tr": "tenue, débil",
+          "es": "Este mes vuelve el cometa Encke, que da la vuelta al Sol cada 3,3 años; se ve con binoculares.",
+          "q": "What's the most amazing thing you have ever seen in the night sky?",
+          "link": "https://starwalk.space/en/news/comet-encke",
+          "src": "Star Walk",
+          "kind": "read"
+        },
+        {
+          "k": "good",
+          "emoji": "🐻‍❄️",
+          "title": "13,536 brave swimmers start 2027 with a splash",
+          "text": "On New Year's Day, 13,536 people ran into the cold sea at English Bay in Vancouver, Canada. That broke the Polar Bear Swim record from 2025! Imagine thousands of people shivering and laughing together. Brrr!",
+          "word": "shivering",
+          "mean": "shaking a little because you are cold",
+          "tr": "tiritando",
+          "es": "¡Récord! 13.536 personas se lanzaron al mar helado de Vancouver el 1 de enero.",
+          "q": "What's the bravest or craziest thing you have done to celebrate something?",
+          "link": "https://cbc.ca/news/canada/british-columbia/polar-bear-swim-vancouver-2027-9.7479157",
+          "src": "CBC News",
+          "kind": "read"
+        }
+      ]
+    },
+    {
       "date": "2027-01-01",
       "by": "claude",
       "items": [
@@ -620,54 +668,6 @@
           "q": "What wild animal would you love to see in real life, and where?",
           "link": "https://www.theweather.com/news/trending/historic-record-in-cancun-more-than-1-3-million-sea-turtle-hatchlings-emerged-on-its-beaches-in.html",
           "src": "The Weather",
-          "kind": "read"
-        }
-      ]
-    },
-    {
-      "date": "2026-12-19",
-      "by": "claude",
-      "items": [
-        {
-          "k": "celebrate",
-          "emoji": "🧁",
-          "title": "Happy National Oatmeal Muffin Day!",
-          "text": "In the US, December 19 is National Oatmeal Muffin Day. Oats make muffins soft, filling and a little bit healthier, so you can have a treat for breakfast without feeling guilty. Add bananas, raisins or chocolate chips!",
-          "word": "filling",
-          "mean": "food that makes your stomach feel full",
-          "tr": "contundente, que llena",
-          "es": "Hoy en EE.UU. se celebra el Día del Muffin de Avena.",
-          "q": "What's your favourite thing to eat for breakfast on a weekend?",
-          "link": "https://nationaldaycalendar.com/national-oatmeal-muffin-day-december-19/",
-          "src": "National Day Calendar",
-          "kind": "read"
-        },
-        {
-          "k": "space",
-          "emoji": "🤖",
-          "title": "Robots with skin that glows when they move",
-          "text": "Scientists have given soft robots a special skin that lights up with every move. When the robot bends or stretches, it glows, so people can see exactly how it is moving. It looks like something from a sci-fi film!",
-          "word": "lights up",
-          "mean": "starts to shine or give light",
-          "tr": "se ilumina",
-          "es": "Científicos crearon una piel para robots que brilla cada vez que se mueven.",
-          "q": "If you could have a robot at home, what job would you give it?",
-          "link": "https://www.sciencedaily.com/releases/2026/12/261211205618.htm",
-          "src": "ScienceDaily",
-          "kind": "read"
-        },
-        {
-          "k": "good",
-          "emoji": "🦓",
-          "title": "A baby 'African unicorn' for Christmas",
-          "text": "London Zoo just welcomed a baby okapi, a rare animal that people call the African unicorn. Okapis have zebra stripes on their legs, but they are actually cousins of the giraffe. What a lovely early Christmas present!",
-          "word": "welcomed",
-          "mean": "received someone new in a happy way",
-          "tr": "dio la bienvenida a",
-          "es": "¡Nació una cría de okapi, el \"unicornio africano\", en el Zoológico de Londres!",
-          "q": "What's the cutest or most unusual animal you've ever seen at a zoo or in nature?",
-          "link": "https://www.londonzoo.org/zoo-stories/news/london-zoo-welcomes-endangered-okapi-calf-just-time-christmas",
-          "src": "ZSL London Zoo",
           "kind": "read"
         }
       ]
