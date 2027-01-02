@@ -9,6 +9,7 @@ Sin Nervios course page (Dec 20 2026):
   course-class N '{"rec":"…","recap":"…"}' add a class's recording link and recap (also title, topic, date)
   course-note '<email or full name>' '<text>' [YYYY-MM-DD]   a private note for one student (only they and Noa see it)
   course-pay '<email or full name>' '{"amount":78000,"date":"YYYY-MM-DD","method":"Mercado Pago","ref":"<operation id>","fee":2777,"cur":"CLP","note":"…"}'   log a course payment (same ref twice = ignored); counts in Earnings → Money in
+  course-duo '<email or full name>' '<who paid for both>|off' ['<new note on that payment>']   their place was paid by someone else (dúo): shows as paid, adds no money
   course-boleta '<email or full name>' '<number|issued|off>'   mark the boleta for their payment (private to Noa)
   course-sync                              rewrite everyone's page (e.g. after they sign in for the first time)
 
@@ -1045,7 +1046,7 @@ def course_cmd(tok, tu, a):
     if cmd == "course":
         out = {k: c.get(k) for k in ("name", "zoom", "time", "clubWeeks")}
         out["classes"] = [{"n": x["n"], "date": x["date"], "title": x.get("title"), "rec": bool(x.get("rec")), "recap": bool(x.get("recap"))} for x in c.get("classes", [])]
-        out["members"] = [{"name": x.get("name"), "email": x.get("email"), "onHibi": bool(x.get("uid")), "notes": len((c.get("notes") or {}).get(x.get("uid") or "-", [])), "paid": sum(float(p.get("amount") or 0) for p in x.get("pay", [])), "boleta": x.get("boleta", False)} for x in c.get("members", [])]
+        out["members"] = [{"name": x.get("name"), "email": x.get("email"), "onHibi": bool(x.get("uid")), "notes": len((c.get("notes") or {}).get(x.get("uid") or "-", [])), "paid": sum(float(p.get("amount") or 0) for p in x.get("pay", [])), "paidBy": x.get("paidBy"), "boleta": x.get("boleta", False)} for x in c.get("members", [])]
         out["saved"] = bool(m.get("snCourse"))
         print(json.dumps(out, ensure_ascii=False, indent=1)); return
     if cmd == "course-add":       # course-add '<email>' ['<name>']
@@ -1078,6 +1079,14 @@ def course_cmd(tok, tu, a):
         if o.get("ref") and any(str(p.get("ref")) == str(o["ref"]) for p in pay):
             print(json.dumps({"ok": True, "note": "already logged"})); return
         pay.append({k: o[k] for k in ("amount", "date", "cur", "method", "ref", "fee", "note") if k in o})
+    elif cmd == "course-duo":     # course-duo '<who>' '<payer>|off' ['<note>']
+        x = sn_find(c, a[1])
+        if a[2].strip().lower() in ("off", "-"): x.pop("paidBy", None)
+        else:
+            y = sn_find(c, a[2])
+            if y is x or not y.get("pay"): raise SystemExit("The other person has no payment logged.")
+            x["paidBy"] = y.get("name") or y.get("email")
+            if len(a) > 3: y["pay"][-1]["note"] = a[3]
     elif cmd == "course-boleta":  # course-boleta '<who>' '<number|issued|off>'
         x = sn_find(c, a[1]); v = (a[2] if len(a) > 2 else "issued").strip()
         if v.lower() in ("off", "no", "-"): x.pop("boleta", None)
