@@ -37,6 +37,7 @@ echo "== Zoom recordings in the Library + doodles switch"; TZ=America/Santiago a
 echo "== Pull down to refresh"; TZ=America/Santiago again node build/test/pull_t.js || fail=1
 echo "== Send a message opens the chat"; TZ=America/Santiago again node build/test/chatto_t.js || fail=1
 echo "== Sin Nervios sign-up closes"; again node build/test/snclose_t.js || fail=1
+echo "== Sin Nervios live board + recording end"; again node build/test/snboard_t.js || fail=1
 echo "== One-time club payments"; again node build/test/clubpass_t.js || fail=1
 echo "== Class notes with formatting"; must "^notes format: all good" node build/test/notefmt_t.js; echo "$out" | grep -v "^ok"; echo "$out" | grep -q "^notes format: all good" || fail=1
 echo "== Translator checks itself"; must "^translator: all good" node build/test/transl_t.js; echo "$out" | grep -v "^ok"; echo "$out" | grep -q "^translator: all good" || fail=1

@@ -43,10 +43,13 @@
         <div class="snv-t">${esc(next.title||"")}</div>${next.topic?`<p class="snv-tp">${esc(next.topic)}</p>`:""}<div class="snv-acts">${zoom}</div></div>`; }
     else h+=`<div class="snv-next snv-fin"><div class="snv-k">Course finished 🎉</div><div class="snv-t">You did it. Four classes of speaking without freezing.</div>${D.clubWeeks?`<p class="snv-tp">Your gift: <b>${esc(D.clubWeeks)} free weeks in Noa's English Club</b>. Noa turns them on for you, and you'll see the Club in your menu.</p>`:""}</div>`;
     h+=`<h2 class="snv-h">The ${cls.length} classes</h2><ol class="snv-list">`+cls.map(c=>{ const s=st(c);
-      const rec=okUrl(c.rec)?`<a class="snv-btn" href="${esc(c.rec)}" target="_blank" rel="noopener">▶ Watch the recording</a>`:s==="done"?`<span class="snv-wait">Recording: coming soon</span>`:"";
+      /* Jan 2 2027 (Noa): Zoom recordings last a week: "until" = last day to watch; after it only the recap and the board stay */
+      const gone=c.until&&Date.now()>chileMs(c.until,"23:59"), untilTxt=c.until&&!gone?`<span class="snv-until">Watch it until ${esc(dayTxt(c.until))}</span>`:"";
+      const rec=okUrl(c.rec)&&!gone?`<a class="snv-btn" href="${esc(c.rec)}" target="_blank" rel="noopener">▶ Watch the recording</a>${untilTxt}`:s==="done"&&!c.rec?`<span class="snv-wait">Recording: coming soon</span>`:"";
+      const brd=c.board&&Array.isArray(c.board.cards)&&c.board.cards.length?`<button type="button" class="snv-btn snv-brd" data-board="sn|${esc(c.n)}">🧩 Live board</button>`:"";
       const recap=c.recap?`<details class="snv-recap"><summary>📝 Class recap</summary><div class="snv-md">${md(c.recap)}</div></details>`:"";
       return `<li class="snv-c snv-${s}"><div class="snv-cn">${esc(c.n)}</div><div class="snv-cb"><div class="snv-cd">${esc(dayTxt(c.date))} · ${esc(time[0])}${s==="done"?' · <span class="snv-ok">✓ done</span>':s==="live"?' · <span class="snv-lv">live now</span>':""}</div>
-        <div class="snv-ct">${esc(c.title||"")}</div>${c.topic?`<div class="snv-ctp">${esc(c.topic)}</div>`:""}${rec||recap?`<div class="snv-cx">${rec}${recap}</div>`:""}</div></li>`; }).join("")+`</ol>`;
+        <div class="snv-ct">${esc(c.title||"")}</div>${c.topic?`<div class="snv-ctp">${esc(c.topic)}</div>`:""}${rec||brd||recap?`<div class="snv-cx">${rec}${brd}${recap}</div>`:""}</div></li>`; }).join("")+`</ol>`;
     if(noa){ const ms=D.members||[], N=D.notes||{};
       const tot=ms.reduce((n,m)=>n+(m.pay||[]).reduce((a,p)=>a+(+p.amount||0),0),0), paidN=ms.filter(m=>(m.pay||[]).length||m.paidBy).length;
       h+=`<h2 class="snv-h">Who's in (${ms.length})</h2>`+(ms.length?`<p class="snv-sum">💰 <b>${clp(tot)}</b> collected · ${paidN} of ${ms.length} paid${ms.length-paidN?` · ${ms.length-paidN} no payment yet`:""}</p>`:"")+(ms.length?`<ul class="snv-who">${ms.map(m=>{ const ns=(m.uid&&N[m.uid])||[]; return `<li><div class="snv-wn"><b>${esc(m.name||m.email||"?")}</b>${m.uid?"":' <span class="snv-wait">not signed in to Hibi yet</span>'}</div>${payBox(m)}${ns.length?`<div class="snv-wnotes">${ns.slice().reverse().map(n=>`<div class="snv-note"><div class="snv-nd">${esc(n.date?dayTxt(n.date):"")}</div><div class="snv-md">${md(n.text)}</div></div>`).join("")}</div>`:'<div class="snv-wait">No notes yet</div>'}</li>`; }).join("")}</ul>`:`<p class="muted">Nobody yet. When someone signs up, tell Claude their email and they'll appear here (and get this page).</p>`); }
@@ -54,10 +57,11 @@
       h+=`<h2 class="snv-h">Noa's notes for you</h2>`+(ns.length?ns.slice().reverse().map(n=>`<div class="snv-note"><div class="snv-nd">${esc(n.date?dayTxt(n.date):"")}</div><div class="snv-md">${md(n.text)}</div></div>`).join(""):`<p class="snv-empty">After the classes, Noa leaves you a note here: what went well and what to work on next. Only you can see it.</p>`); }
     h+=`<h2 class="snv-h">How it works</h2><ul class="snv-how">
       <li><b>${cls.length} Tuesdays</b>, ${esc(time[0])}–${esc(time[1])} (Chile time), live on Zoom. Small group: max 6 people.</li>
-      <li>Every class is <b>recorded</b>. The recording stays here, only for this group. Missed one? Watch it here.</li>
-      <li>After each class you get a <b>recap</b> with the phrases from that day, and Noa's notes for you.</li>
+      <li>Every class is <b>recorded</b>, only for this group. Missed one? Watch it here during the week after the class.</li>
+      <li>After each class you get a <b>recap</b> with the phrases from that day, the class's <b>live board</b> (save any phrase to My notebook), and Noa's notes for you.</li>
       ${D.clubWeeks?`<li>Finish the course and you get <b>${esc(D.clubWeeks)} free weeks</b> in Noa's English Club.</li>`:""}
       <li>Questions? <button type="button" class="snv-link" data-go="feedback">Write to Noa</button></li></ul>`;
+    window.__snBoards={}; cls.forEach(c=>{ if(c.board&&Array.isArray(c.board.cards)) window.__snBoards[c.n]=c.board; });   // opened by the club's board viewer (data-board="sn|N")
     box.innerHTML=h;
   }
   async function load(){ const u=me(); if(!u) return false;

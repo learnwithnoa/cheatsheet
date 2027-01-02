@@ -204,3 +204,28 @@ if 'lb-addpop' not in s:
 _b='<div class="lb-badge"><b>${n}</b><span>${esc(b.countLabel||L("ideas","ideas"))}</span></div>'
 if s.count(_b)==1: s=s.replace(_b,'${n?`'+_b+'`:""}')
 open(p,"w",encoding="utf-8").write(s)
+
+# Jan 2 2027 (Noa): Sin Nervios boards open in the same viewer: data-board="sn|<class number>", boards from window.__snBoards (073)
+s=open(p,encoding="utf-8").read()
+a='try{ if(!BOARDDOC[wk]){ const r=await api("GET","/clubStats/_boards_"'
+if s.count(a)==1:
+    s=s.replace(a,'try{ if(wk==="sn") BOARDDOC.sn={boards:window.__snBoards||{}}; if(!BOARDDOC[wk]){ const r=await api("GET","/clubStats/_boards_"')
+    open(p,"w",encoding="utf-8").write(s)
+else:
+    raise SystemExit("post_board: Sin Nervios board hook not found")
+# Jan 2 2027 (Noa): a Sin Nervios board says "Sin Nervios" at the top, not the club's name (board.label, set by hubsync course-board)
+s=open(p,encoding="utf-8").read()
+a='<div class="lb-lbl">Noa\'s English Club${b.date?'
+if s.count(a)==1:
+    s=s.replace(a,'<div class="lb-lbl">${esc(b.label||"Noa\'s English Club")}${b.date?')
+    open(p,"w",encoding="utf-8").write(s)
+else:
+    raise SystemExit("post_board: board label not found")
+# ... and its own logo (the Sin Nervios group picture) instead of the club's
+s=open(p,encoding="utf-8").read()
+a='<div class="lb-ov${bd.theme==="dark"?" dark":""}"'
+if s.count(a)==1:
+    s=s.replace(a,'<div class="lb-ov${bd.theme==="dark"?" dark":""}${bd.label==="Sin Nervios"?" lb-sn":""}"')
+    open(p,"w",encoding="utf-8").write(s)
+else:
+    raise SystemExit("post_board: board overlay not found")

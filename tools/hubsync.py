@@ -6,7 +6,8 @@ Sin Nervios course page (Dec 20 2026):
   course-add '<email>' ['<name>']          add a student (they see the Sin Nervios page once they sign in to Hibi)
   course-remove '<email or full name>'     take someone out (their page disappears)
   course-set '{"zoom":"https://…"}'        change name / zoom / time ["20:00","21:30"] / clubWeeks / hide
-  course-class N '{"rec":"…","recap":"…"}' add a class's recording link and recap (also title, topic, date)
+  course-class N '{"rec":"…","recap":"…","until":"YYYY-MM-DD"}' add a class's recording link (+ last day to watch, for Zoom) and recap (also title, topic, date)
+  course-board N @board.json               the class's live board on the students' page (🧩 Live board, same look as the club's)
   course-note '<email or full name>' '<text>' [YYYY-MM-DD]   a private note for one student (only they and Noa see it)
   course-pay '<email or full name>' '{"amount":78000,"date":"YYYY-MM-DD","method":"Mercado Pago","ref":"<operation id>","fee":2777,"cur":"CLP","note":"…"}'   log a course payment (same ref twice = ignored); counts in Earnings → Money in
   course-duo '<email or full name>' '<who paid for both>|off' ['<new note on that payment>']   their place was paid by someone else (dúo): shows as paid, adds no money
@@ -518,6 +519,26 @@ def _txt(x, n=1200):
 # saved live board: the word cards (part of speech at the start of the meaning, or a words/expressions/video section), Spanish from
 # "Spanish: …" / "🇨🇱 …", first example sentence.
 _POS = re.compile(r"^\s*(?:🇨🇱[^·]*·\s*)?\(?(noun|verb|adjective|adverb|idiom|phrasal verb|expression|phrase|preposition|interjection|slang)\b", re.I)
+def board_clean(d):
+    """A live board from class, cleaned for members (club-board and course-board)."""
+    cards = []
+    for c in (d.get("cards") or [])[:120]:
+        if not isinstance(c, dict) or c.get("hidden") or not _txt(c.get("text"), 200):
+            continue
+        x = {k: _txt(c.get(k), n) for k, n in (("emoji", 16), ("text", 200), ("meaning", 600), ("example", 400), ("english", 200), ("uk", 200), ("section", 80), ("who", 60)) if c.get(k)}
+        x["n"] = float(c.get("n") or len(cards) + 1)
+        qs = [_txt(q, 320) for q in (c.get("questions") or []) if _txt(q, 320)][:6]
+        if qs: x["questions"] = qs
+        its = [_txt(t, 200) for t in (c.get("items") or []) if isinstance(t, str) and _txt(t, 200)][:12]
+        if its: x["items"] = its                                          # bullet list, one item per line
+        if isinstance(c.get("save"), bool): x["save"] = c["save"]          # force "+ My notebook" on (true) or off (false)
+        if c.get("style") in ("wrap", "chip"): x["style"] = c["style"]   # chip = small pill in the "Your words" panel
+        if c.get("nocount"): x["nocount"] = True                          # not counted in the board's number
+        cards.append(x)
+    return {"title": _txt(d.get("title"), 120), "subtitle": _txt(d.get("subtitle"), 200), "prompt": _txt(d.get("prompt"), 200),
+            "countLabel": _txt(d.get("countLabel"), 40), "theme": "dark" if d.get("theme") == "dark" else "light", "cards": cards}
+
+
 def _board_vocab(tok, date):
     day = datetime.date.fromisoformat(str(date)[:10]); wd = (day.weekday() + 1) % 7
     wk = (day - datetime.timedelta(days=day.weekday())).isoformat()
@@ -1066,8 +1087,15 @@ def course_cmd(tok, tu, a):
         n, o = int(a[1]), json.loads(a[2])
         cl = [x for x in c["classes"] if x["n"] == n]
         if not cl: raise SystemExit("No class number %d." % n)
-        for k in ("rec", "recap", "title", "topic", "date"):
+        for k in ("rec", "recap", "title", "topic", "date", "until"):   # until = last day to watch a Zoom recording (YYYY-MM-DD)
             if k in o: cl[0][k] = o[k]
+    elif cmd == "course-board":   # course-board N @board.json  (Jan 2 2027, Noa: the class's live board on the students' Sin Nervios page, same look as the club's)
+        n = int(a[1]); d = json.load(open(a[2][1:], encoding="utf-8")) if a[2].startswith("@") else json.loads(a[2])
+        cl = [x for x in c["classes"] if x["n"] == n]
+        if not cl: raise SystemExit("No class number %d." % n)
+        b = board_clean(d)
+        if not b["cards"]: raise SystemExit("need the board's cards")
+        b["date"] = cl[0].get("date", ""); b["label"] = "Sin Nervios"; cl[0]["board"] = b
     elif cmd == "course-note":    # course-note '<email or full name>' '<text>' [YYYY-MM-DD]
         x = sn_find(c, a[1])
         if not x.get("uid"): raise SystemExit("They haven't signed in to Hibi yet, so the note has nowhere to go. Add it after they sign in.")
@@ -1373,20 +1401,7 @@ def main():
         if now < datetime.datetime(day.year, day.month, day.day, int(hh), int(mm), tzinfo=cl) + datetime.timedelta(minutes=int(s0.get("dur") or 90)):
             raise SystemExit("not yet: the board only goes to members after the class has ended")
         d = json.load(open(a[2][1:], encoding="utf-8")) if a[2].startswith("@") else json.loads(a[2])
-        cards = []
-        for c in (d.get("cards") or [])[:120]:
-            if not isinstance(c, dict) or c.get("hidden") or not _txt(c.get("text"), 200):
-                continue
-            x = {k: _txt(c.get(k), n) for k, n in (("emoji", 16), ("text", 200), ("meaning", 600), ("example", 400), ("english", 200), ("uk", 200), ("section", 80), ("who", 60)) if c.get(k)}
-            x["n"] = float(c.get("n") or len(cards) + 1)
-            qs = [_txt(q, 320) for q in (c.get("questions") or []) if _txt(q, 320)][:6]
-            if qs: x["questions"] = qs
-            its = [_txt(t, 200) for t in (c.get("items") or []) if isinstance(t, str) and _txt(t, 200)][:12]
-            if its: x["items"] = its                                          # bullet list, one item per line
-            if isinstance(c.get("save"), bool): x["save"] = c["save"]          # force "+ My notebook" on (true) or off (false)
-            if c.get("style") in ("wrap", "chip"): x["style"] = c["style"]   # chip = small pill in the "Your words" panel
-            if c.get("nocount"): x["nocount"] = True                          # not counted in the board's number
-            cards.append(x)
+        cards = board_clean(d)["cards"]
         if not cards:
             raise SystemExit("need the board's cards")
         board = {"title": _txt(d.get("title"), 120), "subtitle": _txt(d.get("subtitle"), 200), "prompt": _txt(d.get("prompt"), 200),

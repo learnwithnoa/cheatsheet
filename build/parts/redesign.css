@@ -1296,6 +1296,8 @@ html.rd .lb-ov .lb-sec>.lb-lbl::before{content:"";width:11px;height:11px;flex:no
 html.rd .lb-ov .lb-sec.alt>.lb-lbl::before{background:var(--lp2)}
 html.rd .lb-ov .lb-sec>.lb-lbl::after{content:"";flex:1;min-width:30px;border-top:1px solid var(--lline)}
 html.rd .lb-ov .lb-head>div:first-child::before{content:"";display:block;width:clamp(96px,11vw,140px);aspect-ratio:1;margin-bottom:6px;background:url(img/brand/nec-logo.png) center/contain no-repeat;mix-blend-mode:multiply}
+/* Jan 2 2027 (Noa): Sin Nervios boards show the course's own picture, not the club logo */
+html.rd .lb-ov.lb-sn .lb-head>div:first-child::before{background-image:url(img/brand/sin-nervios-logo.webp);mix-blend-mode:normal;border:1.5px solid var(--rule)}
 html.rd .lb-ov.dark .lb-head>div:first-child::before{mix-blend-mode:normal;background-color:#EFEBE1;border:2px solid var(--lin);box-shadow:4px 4px 0 var(--lpop);transform:rotate(-2deg)}
 html.rd .lb-ov .lb-h{font-family:"Saira",sans-serif;font-weight:800;text-transform:uppercase;color:var(--lin)!important}
 html.rd .lb-ov .lb-ul{background:linear-gradient(var(--lpop),var(--lpop)) 0 .8em/100% .26em no-repeat!important;padding-bottom:0}
@@ -1762,6 +1764,9 @@ html.rd .va-banner button:hover{background:var(--pop,#F2D21B)!important;color:#1
 #v-sinnervios .snv-btn{display:inline-flex;align-items:center;min-height:38px;padding:0 12px;border:1.5px solid var(--rule);background:var(--bg);color:var(--ink);font:700 12px var(--mono);text-transform:uppercase;letter-spacing:.04em;text-decoration:none}
 #v-sinnervios .snv-btn:hover{background:var(--pop);color:var(--pop-ink,#1A1A1A)}
 #v-sinnervios .snv-wait{font:400 12px var(--mono);color:var(--muted)}
+/* Jan 2 2027 (Noa): last day to watch a Zoom recording, under the Watch button; the 🧩 Live board button sits next to it */
+#v-sinnervios .snv-until{display:inline-block;margin-left:8px;font:400 12px var(--mono);color:var(--muted)}
+#v-sinnervios .snv-brd{cursor:pointer}
 #v-sinnervios .snv-recap{width:100%}
 #v-sinnervios .snv-recap summary{cursor:pointer;font:700 12px var(--mono);text-transform:uppercase;letter-spacing:.04em;min-height:36px;display:flex;align-items:center}
 #v-sinnervios .snv-md{font-size:15px;line-height:1.55}
