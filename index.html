@@ -83,7 +83,7 @@ location.replace("bienvenida.html"+location.search);}catch(e){}})();</script>
    window.__lz("banks") -> a promise with what the piece returns. A piece calls window.__lzGot(name, fn) when it arrives.
    The map is filled in by build/parts/post_zzz_split.py; sw.js keeps the files for offline. */
 (function(){
-  const MAP={"news": "js/h-8f100f1f614c.js", "banks": "js/h-a3959f359ff7.js", "lessons": "js/h-226f708766b0.js"}, P={}, got={};
+  const MAP={"news": "js/h-7d18e590ecbe.js", "banks": "js/h-a3959f359ff7.js", "lessons": "js/h-226f708766b0.js"}, P={}, got={};
   window.__lzGot=(n,fn)=>{ got[n]=fn; };
   window.__lz=n=>P[n]||(P[n]=new Promise((ok,no)=>{ const s=document.createElement("script"); s.src=MAP[n]; s.async=true;
     const bad=e=>{ delete P[n]; s.remove(); no(e||new Error("lazy piece "+n)); };
@@ -98,7 +98,7 @@ location.replace("bienvenida.html"+location.search);}catch(e){}})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap">
-<link rel="stylesheet" href="css/s-78ca5bf792c5.css"><link rel="stylesheet" href="css/s-9d9425f366fe.css"><link rel="stylesheet" href="css/s-cfc7079a21ad.css"><link rel="stylesheet" href="css/s-e7d5e2fe4644.css">
+<link rel="stylesheet" href="css/s-78ca5bf792c5.css"><link rel="stylesheet" href="css/s-5fcc37a3ecef.css"><link rel="stylesheet" href="css/s-cfc7079a21ad.css"><link rel="stylesheet" href="css/s-e7d5e2fe4644.css">
 
 <header class="top">
   <div class="top-in">
@@ -562,8 +562,8 @@ document.addEventListener("click",e=>{ const a=e.target.closest("a.brand"); if(!
   <p class="lede">This week's classes and Zoom links, the community wall, recordings, the calendar and everyone in the club.</p>
   <div class="cl-wrap" id="clubMain"><p class="muted">Loading…</p></div>
 </section>
-<script src="js/h-c60b324da919.js"></script>
-<script src="js/h-4128e697d870.js"></script>
+<script src="js/h-10bd987e3d34.js"></script>
+<script src="js/h-64ebc3149581.js"></script>
 <section class="view" id="v-translate" hidden>
   <h1><em>Translator</em></h1>
   <p class="lede">Write a word or sentence in Spanish <i>or</i> English and tap <b>Translate here</b>. It figures out the language for you, and shows you how to say the English part. You can also open it in Google Translate, DeepL or WordReference.</p>
@@ -1685,13 +1685,13 @@ document.addEventListener("click",e=>{ const a=e.target.closest("a.brand"); if(!
 </form>
 
 <script src="js/h-552ec3c5306d.js"></script>
-<script src="js/h-15fb1ac26fbc.js"></script>
+<script src="js/h-8bb91335e109.js"></script>
 <script>
 /* ---- a newer Hibi is online ----
    Dec 13 2026 (Noa): fewer interruptions. Normal updates never show a bar: Hibi refreshes quietly when the person comes back
    to it after 60+ minutes away and isn't busy (typing, mid-exercise), or simply the next time they open it.
    The "Hibi just got an update" bar only shows for a must-have fix: version.json "must" (from build/MUST_UPDATE) newer than this page. */
-(function(){ const BUILD="20270102114552"; let hiddenAt=0, shown=false;
+(function(){ const BUILD="20270102132414"; let hiddenAt=0, shown=false;
   const busy=()=>!!(window.__csBusy&&window.__csBusy());
   async function latest(){ try{ const r=await fetch("version.json?t="+Date.now(),{cache:"no-store"}); if(!r.ok) return null; return await r.json(); }catch(e){ return null; } }
   function offer(){ if(shown) return; shown=true; const b=document.createElement("div"); b.className="cs-upd"; b.setAttribute("role","status");
@@ -2244,7 +2244,7 @@ document.addEventListener("click",e=>{ const b=e.target.closest("[data-ppet]"); 
   if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",()=>setTimeout(mark,300)); else setTimeout(mark,300);
   setTimeout(mark,2000);
 })();
-</script><script defer src="js/h-bec20f4ff5ca.js"></script><script defer src="js/h-f07172a0a3ea.js"></script><script defer src="js/h-3b54d5c4ca85.js"></script><script defer src="js/h-9522c35bac4e.js"></script><script defer src="js/h-3b56077094e5.js"></script><script defer src="js/h-2a7daf7d4556.js"></script><script defer src="js/h-a68b6c666a53.js"></script><script defer src="js/h-a60d0e4f9c11.js"></script><script defer src="js/h-983e9eb3d655.js"></script><script defer src="js/h-01a4e75c7450.js"></script><script defer src="js/h-33bd5f2657b0.js"></script>
+</script><script defer src="js/h-f078154d40d5.js"></script><script defer src="js/h-f07172a0a3ea.js"></script><script defer src="js/h-3b54d5c4ca85.js"></script><script defer src="js/h-9522c35bac4e.js"></script><script defer src="js/h-3b56077094e5.js"></script><script defer src="js/h-2a7daf7d4556.js"></script><script defer src="js/h-a68b6c666a53.js"></script><script defer src="js/h-a60d0e4f9c11.js"></script><script defer src="js/h-983e9eb3d655.js"></script><script defer src="js/h-01a4e75c7450.js"></script><script defer src="js/h-33bd5f2657b0.js"></script>
 
 <script type="module" src="m-0f24938811b4.js"></script>
 <script>

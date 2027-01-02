@@ -1196,3 +1196,12 @@ if 'id:"2026-1230-translator"' not in s:
   ], quiet:1},
 ''')
     open(p,"w",encoding="utf-8").write(s)
+s=open(p,encoding="utf-8").read()
+if 'id:"2027-0102-workshops"' not in s:
+    assert s.count(a)==1
+    s=s.replace(a,a+'''  {id:"2027-0102-workshops", date:"January 2, 2027", title:"Vocabulary workshops", aud:"club", items:[
+    ["🛠️","8 short video workshops","Noa explains phrasal verbs, idioms, make vs. do, GET and more in 7 to 13 minutes each (in Spanish, with examples in English). They're at the top of <b>Club → Library</b>.","club"],
+    ["📚","With their words","Save the words from each workshop to My notebook with one tap, and open the study guide to practice."]
+  ]},
+''')
+    open(p,"w",encoding="utf-8").write(s)

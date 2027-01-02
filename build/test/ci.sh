@@ -33,6 +33,7 @@ echo "== club list shows trials"; again node build/test/clubtrial_t.js || fail=1
 echo "== Sin Nervios label on Hibi members"; again node build/test/snlabel_t.js || fail=1
 echo "== Student news on Hibi members"; TZ=America/Santiago again node build/test/news_t.js || fail=1
 echo "== Minutes watched on class recordings"; TZ=America/Santiago again node build/test/recmin_t.js || fail=1
+echo "== Workshops in the club Library"; again node build/test/ws_t.js || fail=1
 echo "== Zoom recordings in the Library + doodles switch"; TZ=America/Santiago again node build/test/zoomrec_t.js || fail=1
 echo "== Pull down to refresh"; TZ=America/Santiago again node build/test/pull_t.js || fail=1
 echo "== Send a message opens the chat"; TZ=America/Santiago again node build/test/chatto_t.js || fail=1

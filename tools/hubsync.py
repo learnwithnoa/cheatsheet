@@ -68,6 +68,7 @@ Usage:
   HUB_PASSWORD=... python3 hubsync.py access-sync        approve every existing account · access-add <email> ['Name']   approve one email
   HUB_PASSWORD=... python3 hubsync.py club-rec-nowords   recordings still missing "Words from this class" · club-rec-board-words <date>   fill them from that class's live board
       (Noa, Dec 1 2026: EVERY recording gets words: club-add-rec takes "vocab", else uses the live board, else warns; club-board fills them too, only when empty)
+  HUB_PASSWORD=... python3 hubsync.py club-ws   ·   club-ws @file.json   the workshops in the club Library (Loom videos): show / replace all
   HUB_PASSWORD=... python3 hubsync.py club-recs   ·   club-add-rec '{"url":"https://youtu.be/…","date":"YYYY-MM-DD","wd":3,"topic":"…","summary":"…"}'
       YouTube recordings in the club Library (wd = weekday of the class: 1 Mon, 3 Wed, 4 Thu, 5 Fri). Skips links already there.
       Special classes (Movie Night etc.): add "name":"Special classes","ico":"🎬" → their own filter pill in the Library (Noa, Dec 11 2026); topic = the class's own title.
@@ -1307,6 +1308,17 @@ def main():
         except ValueError:
             lst = []
         print(json.dumps(lst, ensure_ascii=False)); return
+    if cmd == "club-ws":
+        # the workshops in the club Library (clubStats/_workshops): club-ws = show, club-ws @file.json = replace everything
+        r = http("GET", f"{BASE}/clubStats/_workshops", token=tok) or {}
+        cur = json.loads(r.get("fields", {}).get("json", {}).get("stringValue") or "{}")
+        if len(a) < 2: print(json.dumps(cur, ensure_ascii=False, indent=1)); return
+        new = json.load(open(a[1][1:], encoding="utf-8")) if a[1].startswith("@") else json.loads(a[1])
+        for g in new["groups"]:
+            for x in g["list"]:
+                if not all(x.get(k) for k in ("id", "title", "url", "summary", "lvl", "min")): raise SystemExit("workshop needs id, title, url, summary, lvl, min: " + str(x.get("id")))
+        http("PATCH", f"{BASE}/clubStats/_workshops", {"fields": {"uid": {"stringValue": "_workshops"}, "json": {"stringValue": json.dumps(new, ensure_ascii=False)}}}, token=tok)
+        print(json.dumps({"ok": True, "workshops": sum(len(g["list"]) for g in new["groups"])})); return
     if cmd == "club-add-rec":
         # add a recording to the club Library: club-add-rec '{"url":"https://us06web.zoom.us/rec/share/…","until":"<auto_delete_date>","date":"2026-11-11","wd":3,"topic":"…","summary":"…"}'
         d = json.loads(a[1]) if not a[1].startswith("@") else json.load(open(a[1][1:], encoding="utf-8"))
